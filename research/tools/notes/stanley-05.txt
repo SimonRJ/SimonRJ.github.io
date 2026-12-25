@@ -1,0 +1,726 @@
+@s \operatorname{link}_\Delta\sigma | The link of $\sigma$: all faces that fit together with $\sigma$ in $\Delta$ without touching it.
+@s \tilde H_i | The reduced homology group of dimension $i$. It is 0 when the shape has no hole of that dimension.
+@s \tilde H_{i-1} | The reduced homology group one dimension lower.
+@s \Bbbk | A field, for example the rational numbers or the two numbers 0 and 1.
+@s 2^{[k]} | All subsets of $\{1,\dots,k\}$, ordered by inclusion. There are $2^k$ of them.
+@s 2^{[n]} | All subsets of $\{1,\dots,n\}$.
+@s f(\Delta,t) | The $f$-polynomial: the number of faces with $i$ points stands in front of $t^i$.
+@s f(\Gamma,t) | The $f$-polynomial of $\Gamma$.
+@s \langle F_1,\ldots,F_j\rangle | The complex with these facets: they and all their subsets.
+@s \langle v\rangle\star\Delta | The cone: a new point $v$, joined to every face of $\Delta$.
+@s \star | The join: all unions of one face from the left and one face from the right.
+@s \sqcup | A union of sets that have no common element.
+@s \bigsqcup | A union of many sets, no two of which have a common element.
+@s \Omega_N | $N$ copies of $\Delta$, glued together along $\Gamma$.
+@s \Omega_3 | Three copies of $\Delta$, glued along $\Gamma$. It has 472 faces.
+@s \Omega_6 | Six copies of $\Delta$, glued along $\Gamma$.
+@s \Phi | The relative complex $(\Delta,\Gamma)$: the faces of $\Delta$ that are not in $\Gamma$.
+@s \Psi | The relative complex $(\Sigma,\Upsilon)$ of Example 3.3. It has 20 faces.
+@s \Sigma | The complex of five tetrahedra on six points in Example 3.3.
+@s \Upsilon | The complex of the four triangles 125, 124, 246, 346 inside $\Sigma$.
+@s S(\Delta) | The algebraic shifting of $\Delta$: a very regular complex with the same number of faces of each size.
+@s \operatorname{init} | How far a facet goes along with $1,2,3,\dots$ without a gap.
+@s \beta^k[r] | The iterated Betti number: how many shifted facets have $k+1$ points and initial part $r$.
+@s \beta_i | The Betti number: how many independent holes of dimension $i$ there are.
+@s \Delta^{(r)} | The subcomplex at level $r$ of the chain in Theorem 4.2.
+@s \Delta^{(i)} | The subcomplex at level $i$ of the chain in Theorem 4.2.
+@s B^{(r)} | The unmatched faces at level $r$. Iterated Betti numbers count them.
+@s \Omega^{(r+1)} | The partners at level $r$: each is one point bigger than its face in the next level.
+@s \eta^{(r)} | The matching: it gives every face of level $r$ a partner with one point more.
+@s \mathcal F(\Delta) | The facet-ridge graph: one node for each facet, one line for each shared wall.
+@s [v_i,F_i] | The block of all faces of $F_i$ that contain the point $v_i$.
+@s \mathbb R^3 | Ordinary three-dimensional space.
+@s \mathbb R^d | Space with $d$ dimensions.
+= 56h3m4p | In 1993 Stanley showed that if a simplicial complex is acyclic over so
+What Stanley proved | A simplicial complex is a shape made of points, edges, triangles and so on, its faces. Acyclic means: without holes. For such a shape all faces can be sorted into pairs, a face and one that has one point more. | This is the starting point of the paper. The smaller faces of all pairs form a shape again. | pack@tri:1:s
++ Such a pair is a block of rank 1. The triangle has 8 faces, so it gives 4 pairs.
+= i9uz2t3m | Stanley further conjectured that complexes with a higher notion of acy
+What Stanley guessed | If a shape is free of holes in a stronger sense, then bigger blocks should work: groups of 4, of 8, and so on. | A block of rank $k$ has $2^k$ faces: one starts with a face and adds any choice of $k$ further points. | pack@sigma:2:m
+= vb0x561d | We provide an explicit counterexample to this conjecture.
+The answer is no | The paper gives a shape for which the guess fails. | It is explicit: one can write down all its facets and check everything. It has 20 points and 99 tetrahedra. | idea@3
+= 7h23413m | We also prove a version of the conjecture for boolean trees and show t
+What remains true | Two statements survive. With looser groups, called boolean trees, the guess is always right. And in the highest possible case even the strict version is right. | So the paper does not only destroy something, it also shows how to repair it. | map@b
+= rrb8kti | block 1. Introduction
+Section 1 | What is asked, what was known, and what this paper adds. | Everything needed for the question is explained in this section. | story@0
+= 1ld5pl641 | The interplay between combinatorial and topological properties of simp
+Two views of a shape | One can look at a shape as a list of faces, or as a solid thing with holes. How the two views are connected has been studied for a long time. | Counting belongs to the first view, holes to the second. | count@two:0
++ A classical example is Euler's formula: corners minus edges plus faces is 2 for every convex solid.
+= 70bw243t | One particularly beautiful result due to Stanley connects the homology
+Holes and sorting | The result says: whether the shape has holes decides how its list of faces can be sorted. | It is surprising, since sorting a list has nothing to do with geometry at first sight. | pack@two:1:s
+= 110pwy51m | Let \Delta be a simplicial complex that is acyclic over some field \Bb
+Theorem 1.1: the condition | $\Delta$ is a shape without holes. | Holes are counted with a field $\Bbbk$. Here one field is enough: the shape may have holes for another one. | hole@two:
+= f6sfcr3x | The face poset of \Delta can be written as the disjoint union of rank 
+Theorem 1.1: the claim | All faces split into pairs. A pair is a face and one with one point more. The smaller faces of the pairs form a complex. | That last part means: if a face is the smaller one of its pair, so are all its subsets. | pack@path:1:s
++ For the path with 4 points: the bottoms are $\varnothing$ and three points. Together they form a complex.
+= 1vb3ky91v | This theorem was generalized by Stanley [15, Proposition 2.1] and Duva
+Generalisations | Stanley and Duval proved versions for shapes that do have holes. Then a few faces remain without a partner. | The number of these is the number of holes. A hollow triangle has 7 faces, so at least one must stay alone. | layer@hollow:0
+= r6korb3x | Stanley further conjectured [15, Conjecture 2.4] that complexes with a
+The guess of 1993 | Stronger freedom from holes should give bigger blocks. | The next definition says what stronger means. | pack@two:2:m
++ For $k=2$ the blocks have four faces, for $k=3$ they have eight.
+= o71u4037 | A simplicial complex is k -fold acyclic if \operatorname{link}_\Delta\
+$k$-fold acyclic | The link of $\sigma$ is what one sees around $\sigma$. The condition: the link of every face with fewer than $k$ points has no holes. | For $k=2$ these are the empty face, whose link is the whole shape, and the single points. | hole@two:2
++ Two triangles that share an edge pass the test for $k=2$. Two triangles that share only a point fail: around this point one sees two separate edges.
+= 13sr0j92o | Observe that 1 -fold acyclicity is equivalent to acyclicity, so the fo
+The case $k=1$ | Only the empty face has fewer than 1 point. Its link is $\Delta$ itself. So 1-fold acyclic is the same as acyclic. | The conjecture therefore contains Theorem 1.1 as its first case. | hole@path:
+= 4ccywv14 | Let \Delta be a k -fold acyclic simplicial complex.
+Conjecture 1.3: the condition | $\Delta$ is $k$-fold acyclic. | For example $\Sigma$ later in the paper is 2-fold acyclic, and there the claim is true. | hole@fan:1
+= 25z2g62u | Then \Delta can be decomposed into disjoint rank k boolean intervals, 
+Conjecture 1.3: the claim | All faces split into blocks of $2^k$ faces, and the bottoms of the blocks form a complex. | These are two demands. The counterexample already fails the first one. | pack@fan:2:m
++ In the picture: 16 faces, four blocks of 4. The bottoms are $\varnothing$ and three points.
+= 1doo93g1d | Conjecture 1.3 also appears as [16, Problem 27] and [17, Problem 5].
+A well-known problem | Stanley printed the question again in his book of 1996 and in his problem list of 2000. | Such lists are read by many people. It stayed open until 2018. | story@1
+= 1o9bdoo4t | Central to this problem is the f -polynomial f(\Delta,t) of a d -dimen
+The $f$-polynomial | Count the faces with 0 points, 1 point, 2 points and so on. Put these numbers in front of $1,t,t^2,\dots$ | The number $f_i$ counts faces of dimension $i$. These have $i+1$ points, so $f_i$ stands in front of $t^{i+1}$. And $f_{-1}=1$ counts the empty face. | count@two:0
+> $f=1+4t+5t^2+2t^3$ | two triangles that share an edge: 4 points, 5 edges, 2 triangles
+= ynbxrd25 | Theorem 1.1 shows that if \Delta is acyclic, then f(\Delta,t)=(1+t)f(\
+A factor $1+t$ | Pairs of faces give a factor: a face with $i$ points and its partner contribute $t^i+t^{i+1}=t^i(1+t)$. | Add this over all pairs. What stands behind the factor counts the bottoms, and these are the faces of $\Gamma$. | count@two:1
+= 1liqqz2n | Earlier, Kalai [11] showed this equality holds for some complex \Gamma
+Kalai was earlier | Kalai had found that the counts always fit. But his $\Gamma$ need not lie inside $\Delta$. | A formula for numbers says less than a rule that says which face goes with which. | count@path:1
+= 5acuke3m | Using results from Kalai’s algebraic shifting [12], Stanley [15, Propo
+The counts for all $k$ | With algebraic shifting, a tool that Section 4 explains, Stanley proved the same for $k$ factors. | This is a strong hint for the conjecture: the numbers never contradict it. | count@sigma:2
+= vubsul1b | f(\Delta,t)=\sum_{\sigma\in\Delta}t^{¦\sigma¦}=f_{-1}+f_0t+f_1t^2+\cdo
+The $f$-polynomial, written out | The sum over all faces, and the same sum sorted by size. Each face $\sigma$ gives one term $t^{\lvert\sigma\rvert}$. | $\lvert\sigma\rvert$ is the number of points of $\sigma$. | count@sigma:0
+= 1aam5q4h | f(\Delta,t)=(1+t)^kf(\Gamma,t)
+$k$ factors $1+t$ | For a $k$-fold acyclic shape the counts can be divided by $1+t$ again and again, $k$ times. | Each factor stands for one free point: take it or leave it. | count@omega:2
+> $(1+t)^2(1+18t+99t^2)=1+20t+136t^2+216t^3+99t^4$ | the counterexample itself obeys this rule
+= 1itcasj1m | for some complex \Gamma (which is not necessarily a subcomplex of \Del
+Only numbers | $\Gamma$ is some complex with the right counts. It need not be a part of $\Delta$. | So the formula does not say how to sort the faces of $\Delta$. | count@sigma:2
+= ityci01x | If Conjecture 1.3 were true, it would provide a combinatorial witness 
+What the conjecture would give | If the blocks existed, their bottoms would be such a $\Gamma$, found inside $\Delta$. | A combinatorial witness is an object that one can point to, not only a number. | pack@ups:2:m
+= 1615tt21b | We provide an explicit counterexample to Conjecture 1.3.
+The main result | The conjecture is false. | One shape is enough to refute a statement about all shapes. | map@o
++ Nobody has to trust a long theory here. The list of 99 tetrahedra can be checked by a small program.
+= 2688qn1n | We also prove a weaker version of the original conjecture in Theorem 4
+The repair | Theorem 4.5 replaces blocks by boolean trees. Then the statement is true for every $k$. | Trees have the same numbers of faces as blocks, but fewer rules inside. | loose@t
+= 1jh0vi61m | In Section 2, we review definitions and relevant background material.
+The next section | The words: faces, links, cones, relative complexes, blocks, trees, stacked shapes. | You can come back to it whenever a word is unclear. | faces
+= gqu2lw5s | In Section 3, we describe our construction of the counterexample to Co
+Then the counterexample | The counterexample is built from a small part that resists. Then many copies of it are glued together. | The same trick had been used shortly before for another conjecture. | map@t
+= 1knqztm2e | In Section 4, we prove a weaker version of Conjecture 1.3, replacing b
+Then the weaker statement | The version with boolean trees is proved there. | The tools are algebraic shifting and iterated homology. | map@b
++ Boolean trees contain the blocks as special cases, but they are much easier to find.
+= 1a5hynl1d | This result gives a witness for the behavior observed in (1.1).
+An explanation for the numbers | The trees show inside $\Delta$ why the counts can be divided by $(1+t)^k$. | So the numerical formula gets a reason after all. | grow@sigma:2
+= 1doebdd23 | In Section 5, we show that Conjecture 1.3 holds when k is equal to the
+Then the special case | If $k$ is the dimension of the shape, the original conjecture is true. | For $k$ equal to the dimension the condition is so strong that only stacked shapes are left. | map@d
+= zrl5x6w | We end with a section of open questions.
+At the end, questions | Several questions about smaller or nicer counterexamples. | They were open when the paper was written. | story@4
++ Counting, geometry and chance each lead to one of these questions.
+= sjttlsj | block 2. Preliminaries
+Section 2: the words | The basic words. | Each one is explained with a small example. | faces
++ If you know them already, you can jump to Section 3, where the counterexample is built.
+= 1695k2bp | We let [n] denote the set \{1,\ldots,n\} .
+The set $[n]$ | A short name for the first $n$ numbers. | $[3]=\{1,2,3\}$ and $[0]=\varnothing$. | cube@3:0
++ The points of a shape get these numbers as names. A face is then simply a set of numbers.
+= bogp892m | A simplicial complex \Delta on [n] is a subset of 2^{[n]} such that if
+Simplicial complex | A list of subsets of $[n]$ with one rule: if a set is in the list, all its subsets are too. | A triangle cannot be there without its edges and corners. This is the only rule. | hole@tri:
++ For example $\{\varnothing,1,2,3,12,23\}$ is a complex. $\{\varnothing,1,2,12,123\}$ is not, since 3 is missing.
+= a7l7xo1e | The elements of \Delta are faces, and maximal faces are facets.
+Faces and facets | Every set in the list is a face. A facet is a face that lies in no bigger one. | The path with the edges 12, 23, 34 has 8 faces and 3 facets. | pack@path:1
+= 1amxci330 | If F_1,\ldots,F_j are the facets of \Delta , we will often write \Delt
+Facets are enough | One writes only the facets, in angle brackets. All other faces are their subsets. | $\langle123,234\rangle$ stands for 12 faces. | hole@two:23
+= 15sta72q | The dimension of a face \sigma is \dim\sigma=¦\sigma¦-1 and the dimens
+Dimension | A face with 3 points is a triangle and has dimension 2: always one less than the number of points. The dimension of $\Delta$ is that of its biggest face. | The empty face has dimension $-1$. | count@sigma:0
+= zghtkp19 | A complex is pure if all facets have the same dimension.
+Pure | All facets have the same size. | A triangle with an extra edge hanging on it is not pure. | hole@fan:
++ $\Sigma$ is pure: all its facets are tetrahedra. $\Gamma$ and $\Delta$ are pure as well.
+= 1rp0n2h1o | For a pure complex, a ridge is a face of one dimension lower than the 
+Ridge | In a shape of triangles the ridges are the edges, in a shape of tetrahedra they are the triangles. | Two facets can share a ridge. Then they touch along a whole wall. | dual@fan:3
+= 1qtyynl1j | Unless otherwise specified, we assume throughout that \dim\Delta=d .
+A fixed letter | $d$ is the dimension of $\Delta$ unless something else is said. | For $\Sigma$ it is 3. | count@sigma:0
++ So the facets of highest dimension have $d+1$ points, and walls have $d$ points.
+= 1jqh0k31x | A subcomplex of \Delta is a simplicial complex \Gamma such that \Gamma
+Subcomplex | A part of the list that is a complex itself. | The boundary edges of a triangle form a subcomplex of the triangle. | induce@tri:12
+= hfdmmc24 | If W\subseteq[n] , then the induced subcomplex on W is \Delta¦_W:=\{\s
+Induced subcomplex | Choose some points $W$. Take every face of $\Delta$ that uses only points of $W$. | Nothing may be left out. In two triangles 123 and 234 the points 1, 2, 4 give the edges 12 and 24. | induce@two:124
++ The hollow triangle inside a full triangle is not induced: it uses all three points, but the triangle itself is missing.
+= 1ite22o5l | Given a face \sigma\in\Delta , the link of \sigma in \Delta is \operat
+Link | Take all faces that do not touch $\sigma$ but form a face together with it. | It is the view from $\sigma$. For a point in the middle of a disc the link is the ring around it. | hole@sub:7
++ If it is clear which $\Delta$ is meant, one writes only $\operatorname{link}\sigma$.
+= 1t94m7g3h | Given two complexes \Delta_1 and \Delta_2 on disjoint vertex sets, the
+Join | Every face of the first shape is united with every face of the second one. | The join of a point with a shape is a cone. The join of two edges is a tetrahedron. | cone@path:1
+= vf4cri1i | If \Delta_1 is a (k-1) -simplex, then this join is the k -fold cone of
+$k$-fold cone | A $(k-1)$-simplex has $k$ points. Joining it with $\Delta_2$ is the same as adding $k$ new points one after another. | A 1-fold cone has one tip, a 2-fold cone has two tips joined by an edge. | cone@path:2
+= mr7rzb26 | \operatorname{link}_\Delta\sigma=\{\tau\in\Delta\mid\tau\cup\sigma\in\
+The link as a formula | Two conditions for $\tau$: together with $\sigma$ it is a face, and it has no point in common with $\sigma$. | The set $\tau=\varnothing$ always qualifies, so the link is never empty as a list. | hole@fan:1
+> $\operatorname{link}(2)=\{\varnothing,1,3,4,13,34\}$ | in the shape $\langle123,234\rangle$: a path, so no holes
+= 399uho20 | A complex is acyclic (over a field \Bbbk ) if all of its reduced homol
+Acyclic | Homology counts holes of each dimension. Reduced means that one connected piece counts as no hole. Acyclic: all these numbers are 0. | So an acyclic shape is in one piece, has no loop around nothing and no empty room inside. | hole@hollow:
+= d9hf0e2y | Recalling Definition 1.2, we note that 1 -fold acyclicity is equivalen
+Two known facts together | For $k=1$ the conjecture is Stanley's Theorem 1.1. | So the first open case was $k=2$. This is exactly where the counterexample lies. | hole@path:2
+= 1ew8dfp1a | When k>1 , k -fold acyclicity is not a topological property.
+It depends on the cutting | A property is topological if it depends only on the shape as a rubber body, not on how it is cut into pieces. For $k>1$ this fails here. | The next sentence gives an example. | hole@sub:7
+= 1v9luy92e | For example, the d -simplex is (d+1) -fold acyclic, but its barycentri
+The same body, cut finer | A triangle is 3-fold acyclic. Cut it into six triangles by its middle lines: the body is the same, but the link of the middle point is now a ring. | A ring has a hole, so the condition for $k=2$ fails. | hole@sub:7
++ Cutting like this is called barycentric subdivision. The paper says it for every dimension $d\geqslant1$.
+= 13n27x35j | The construction of our counterexample relies on relative simplicial c
+Relative complex | Take the faces of $\Delta$ and cross out those of $\Gamma$. | What is left is usually no complex. A triangle can be left while its edges are gone. | minus@2
+= d93q1528 | Given a poset P and two elements x,y\in P , the interval from x to y i
+Interval | All elements between $x$ and $y$, both included. | In a list of faces, between means: contains $x$ and lies in $y$. For $x=1$ and $y=123$ these are 1, 12, 13, 123. | cube@2:0
+= es87kgr | If [x,y]=\{x,y\} , then we say that y covers x .
+Cover | Nothing lies between $x$ and $y$. | For faces this means: $y$ has exactly one point more. | tree@1
++ In a picture of the list a cover is a single line upwards. 12 covers 1, but 123 does not cover 1.
+= 1gw88mr17 | An interval I is a rank k boolean interval if I\cong2^{[k]} .
+Boolean interval | It looks like the list of all subsets of a set with $k$ elements. | Between $\sigma$ and $\tau$ one can add any choice of the $k$ points of $\tau$ that are not in $\sigma$. So there are $2^k$ faces. | cube@3:0
+= g8dp6d5r | A boolean interval decomposition of P is a collection \mathcal B of di
+Decomposition into blocks | Every element of $P$ lies in exactly one block. In a rank $k$ decomposition all blocks have the same size $2^k$. | No overlap, nothing left over: like tiling a floor. | pack@two:2:s
+= n5rq9419 | We also refer to this as a rank k boolean decomposition.
+A shorter name | The word interval is dropped. | From here on, a rank 2 boolean decomposition means a tiling by blocks of four. | pack@sigma:2:s
+= 13l674el | P=\bigsqcup_{I\in\mathcal B}I.
+The tiling as a formula | $P$ is the union of all blocks $I$ in the collection $\mathcal B$. The square sign says that no two blocks overlap. | So the sizes add up. | pack@ups:2:s
+> $20=5\cdot4$ | the 20 faces of $\Upsilon$ and five blocks of four
+= s29cs72u | A boolean tree of rank i is a subposet T_i of a poset P , that has a u
+Boolean tree | A looser group of $2^i$ faces with a lowest element $r$. It is defined step by step. | Recursive means: big trees are built from smaller trees. | tree@0
+= vvpr2m1h | Any subposet with exactly one element is a boolean tree of rank 0 .
+The start | A single face is a tree of rank 0. | $2^0=1$. | tree@0
++ Every single face of a shape can be used as such a start, even the empty face.
+= 1aehc4p35 | Now assume T_1 and T_2 are two disjoint boolean trees of rank (i-1) , 
+Two trees to join | Take two separate trees of the same rank. The bottom $r_2$ of one is one step above the bottom $r_1$ of the other. | Only the two bottoms must be neighbours. Nothing is asked about the other faces. | tree@1
+= 12ae33t1r | Then T_1\cup T_2 is a boolean tree of rank i , with r_1 as its unique 
+The joined tree | Put both together. The new rank is one higher, and $r_1$ is the bottom. | The size doubles in each step: 1, 2, 4, 8. | tree@2
++ In a block, every face of the lower half would need a neighbour in the upper half. In a tree only the bottom has one.
+= 1cdl98s3z | A (rank k ) boolean tree decomposition of a poset is defined the same 
+Decomposition into trees | The same as before, with trees in place of blocks. | Every block is also a tree. So a tiling by blocks is a tiling by trees, but not the other way round. | loose@t
+= kqkn9t3z | When the rank is 1 , both boolean trees and boolean intervals are simp
+Rank 1 | Both notions are the same: a face and one with one point more. | So for $k=1$ Theorem 1.1 speaks about both. | loose@b
+= z3su364q | A simplicial complex \Delta is a stacked simplicial complex if \Delta 
+Stacked | Order the facets. Each new facet must meet all earlier ones together in exactly one of its walls. | So one builds the shape by gluing one piece at a time, always along one whole wall. | stack@4:2
+= 1p5y32410 | Such an order is known as a stacked shelling.
+The name of the order | A shelling is an order in which a shape can be built up nicely. This is a very simple kind. | Shellings are a standard tool. General ones may glue along several walls at once. | dual@strip:5
+= 1ohrim3u | Another characterization of stacked complexes, equivalent to Definitio
+One new point | Gluing a facet along one wall adds exactly the point opposite to the wall. | All new faces contain this point, so it is the smallest new face. | stack@5:2
+= pc5li64n | That is, a pure complex \Delta is stacked if and only if there exists 
+The new faces form a block | $\langle F_{i+1}\rangle\setminus\langle F_1,\dots,F_i\rangle$ are the new faces. They are all faces of $F_{i+1}$ that contain the new point $v_{i+1}$. | This is an interval from $v_{i+1}$ to $F_{i+1}$, a block of rank $d$. It will be used in Section 5. | stack@5:2
+> $[4,234]=\{4,24,34,234\}$ | gluing the triangle 234 onto 123: four new faces
+= 1hjg8d31y | We note that stacked complexes are Cohen–Macaulay quasi-forests (see, 
+Another name | In algebra the same shapes appear as quasi-forests with an extra condition. | This sentence is a pointer for specialists. The proofs here do not need it. | dual@star:4
+= 11kf7vei | block 3. Construction
+Section 3: the construction | The counterexample is built here, step by step. | First a recipe, then the ingredients. | map@t
++ The section ends with the surprise that only three copies are needed.
+= 1g293vl3g | To construct our counterexample, we first show that we can reduce the 
+The first idea | It is enough to find a pair: a shape $\Delta$ with a part $\Gamma$ such that the rest cannot be tiled. | The rest is smaller than the final counterexample, so it is easier to find. | map@t
+= w23f4h3d | Then we construct a relative pair (\Delta,\Gamma) that meets the neces
+The second step | Such a pair is constructed, and the recipe turns it into a counterexample. | The pair has 200 faces in $\Delta$ and 64 in $\Gamma$. | count@delta:2
+= 1k9p2p630 | This technique of reducing to a relative complex has been used success
+Not a new trick | It worked before for a related conjecture about blocks. | One of the two authors had been part of that earlier work. | story@1
+= 2ai4io3d | Let \Delta_1 and \Delta_2 be simplicial complexes such that \Delta_1 i
+Lemma 3.1: the condition | Two shapes and their common part are free of holes in the strong sense, each for its own number of folds. | The letters $j$, $k$, $\ell$ may be different. | glue@0
+= 10nn7811b | Then \Delta_1\cup\Delta_2 is m -fold acyclic, where m=\min\{j,k,\ell\}
+Lemma 3.1: the claim | The glued shape is as good as the worst of the three. | For example $j=2$, $k=3$, $\ell=2$ give $m=2$. | glue@1
+= 17rsgpc14 | Let ¦\sigma¦<m and assume \sigma\in\Delta_1\cup\Delta_2 .
+Proof: choose a face | We must look at the link of every face with fewer than $m$ points. | Such a face is small enough for all three conditions, since $m$ is the smallest number. | hole@two:2
+= 5hwsuy44 | If \sigma\in\Delta_1\setminus\Delta_2 , then \operatorname{link}_{(\De
+A face in only one part | If $\sigma$ lies only in $\Delta_1$, everything around it lies in $\Delta_1$ too. So nothing has changed. | A face that contains $\sigma$ cannot be in $\Delta_2$, otherwise $\sigma$ would be in $\Delta_2$ as well. | hole@two:1
+= 834wuo15 | The same holds if \sigma\in\Delta_2\setminus\Delta_1 .
+The other part | The same argument with 1 and 2 exchanged. | The statement is symmetric. | hole@two:4
++ In the picture the point 4 belongs only to the right triangle. Its link is the edge 23, and the left triangle plays no role.
+= v7gksu6r | If instead \sigma\in\Delta_1\cap\Delta_2 , then we note that \operator
+A face in the common part | Around such a face one sees both parts. The view in the union is the union of the views, and the view in the overlap is the overlap of the views. | So the question about links is again a question about gluing, one size smaller. | hole@bow:3
+= ywg50i5w | We then have the Mayer–Vietoris sequence \cdots\to\tilde H_i(\operator
+The Mayer–Vietoris sequence | It is a chain of maps between homology groups. In it the holes of the union stand between the holes of the parts and the holes of the overlap. | Exact means: what comes in at one place is precisely what is sent to 0 at the next one. | glue@3
+= 1dqnu073f | Since \Delta_1 , \Delta_2 , and \Delta_1\cap\Delta_2 are m -fold acycl
+The neighbours are 0 | The links in the two parts and in the overlap have no holes, since $\lvert\sigma\rvert<m$. | So on both sides of the unknown group stands 0. | glue@3
+= 1324mx81u | This implies that \tilde H_i(\operatorname{link}_{\Delta_1\cup\Delta_2
+The unknown group is 0 | Between two zeros of an exact sequence there is room only for 0. | Whatever is in the middle comes from the left, where nothing is, or shows on the right, where nothing is. | glue@3
+= 1ve6eri12 | Therefore \Delta_1\cup\Delta_2 is m -fold acyclic.
+End of the proof | All links of small faces in the union are free of holes. | This is the definition of $m$-fold acyclic. | glue@1
+= laprd04y | \cdots\to\tilde H_i(\operatorname{link}_{\Delta_1}\sigma)\oplus\tilde 
+The sequence written out | The first group: holes of the two parts. The second: holes of the union. The third: holes of the overlap, one dimension lower. | Example: two arcs that meet in two points. The overlap has a gap in dimension 0, and the union gets a hole in dimension 1. | glue@2
+= 1xrhp461n | Lemma 3.1 is used to preserve k -fold acyclicity in the following theo
+What the lemma is for | In the next theorem many copies are glued. The lemma says that no holes appear. | One uses it again for each further copy. | pigeon@17:a
+= 1pu5lmo16 | Let \Phi=(\Delta,\Gamma) be a relative complex such that
+Theorem 3.2: the ingredients | $\Phi$ is $\Delta$ without $\Gamma$, and three conditions must hold. | They are listed in the next lines. | map@t
++ The difficulty is to satisfy all three at once. The first example of the paper will fail the second one.
+= 1c8ck0ps | \Delta and \Gamma are k -fold acyclic;
+Condition 1 | Both shapes are $k$-fold acyclic. | This is needed for the gluing lemma and for the counting. | count@gamma:2
++ In the example of this paper $k=2$. Both counts can then be divided by $(1+t)^2$.
+= r8lip310 | \Gamma is an induced subcomplex of \Delta ; and
+Condition 2 | $\Gamma$ contains every face of $\Delta$ on its points. | Otherwise the copies would share points but not the face between them, and the glued list would have the same face twice. | induce@two:14
+= 1ctzitj1l | \Phi cannot be written as a disjoint union of rank k boolean intervals
+Condition 3 | The rest $\Phi$ cannot be tiled by blocks of $2^k$ faces. | This is the stubborn part. It will infect the big shape. | pack@psi:2
+= 1i8ysx71c | Let \ell be the total number of faces of \Gamma and let N>\ell/2^k .
+How many copies | $\ell$ is the number of faces of $\Gamma$. Take more than $\ell/2^k$ copies. | For $\ell=64$ and $k=2$: more than 16, so 17. | pigeon@17:a
+= 10912xi4g | If \Omega=\Omega_N is the complex formed by gluing N copies of \Delta 
+Theorem 3.2: the claim | Glue $N$ copies of $\Delta$ along the common part $\Gamma$. The result has the strong property, but cannot be tiled by blocks. | So one resisting pair gives a real counterexample. | pigeon@17:a
+= lw9hd42x | Since \Gamma is an induced subcomplex of \Delta , gluing copies of \De
+It is a complex | All copies share the points of $\Gamma$, and the other points are new in each copy. Because $\Gamma$ is induced, two different faces never get the same points. | Without this, an edge outside $\Gamma$ between two points of $\Gamma$ would appear $N$ times. | minus@3
+= sem56m1c | By Lemma 3.1, this resulting complex \Omega is k -fold acyclic.
+It is $k$-fold acyclic | Glue one copy after the other. The overlap is always $\Gamma$. | Lemma 3.1 with $j=k=\ell$ at each step. | glue@1
++ So one never has to look at the big shape itself. The three small checks are enough.
+= u67eoh1v | The face poset of \Omega is precisely N disjoint copies of \Phi and on
+The faces, sorted | $\Omega$ contains each face of $\Gamma$ once and each face of $\Phi$ exactly $N$ times. | For the shapes of this paper and $N=17$: $64+17\cdot136=2376$ faces. | count@phi:2
+= n11x351t | We note that there are at most \ell/2^k disjoint rank k boolean interv
+How much $\Gamma$ can give | Blocks of $2^k$ faces that do not overlap: at most $\ell/2^k$ of them fit into $\ell$ faces. | It is only a division. $64/4=16$. | pigeon@16:a
+= t58h8t24 | Since each of \Delta and \Gamma is k -fold acyclic, their f -polynomia
+Both counts are divisible | By Stanley's formula (1.1), $(1+t)^k$ divides both polynomials. | This holds because both shapes are $k$-fold acyclic. | count@delta:2
+> $1+12t+60t^2+88t^3+39t^4=(1+t)^2(1+10t+39t^2)$ | the shape $\Delta$ of this paper
+= 1xqxq951o | This implies that the f -polynomial of \Phi is p(t)(1+t)^k , for some 
+The difference is divisible | The counts of $\Phi$ are the counts of $\Delta$ minus those of $\Gamma$. So $(1+t)^k$ divides them too. | $p(t)$ is what remains after the division. | count@phi:2
+> $4t+38t^2+64t^3+30t^4=(1+t)^2(4t+30t^2)$ | the shapes of this paper, so $p(1)=34$
+= t61zn9s | Therefore \Phi has p(1)2^k many faces.
+The number of faces | Put $t=1$: each $1+t$ becomes 2. | For this paper $34\cdot4=136$ faces. So the number of faces is right for a tiling with 34 blocks. | count@phi:2
+= 1uigl6t4b | Since \Phi cannot be decomposed using only p(1) boolean intervals, a c
+More blocks than expected | $p(1)$ blocks would fit exactly, but only if they stay inside $\Phi$ and tile it. That is impossible. So one needs more blocks. | Some blocks must use faces outside $\Phi$ as well. | stuck@3
+= vd60qg1v | Such a collection must also contain at least 2^k faces of \Omega which
+The borrowed faces | One block more means at least $2^k$ faces more. All these are outside $\Phi$. | At least $p(1)+1$ blocks have $2^kp(1)+2^k$ faces. Only $2^kp(1)$ of them are in $\Phi$. | books@3
+= y2trl51s | Since the copies of \Phi in \Omega are incomparable, these faces must 
+Where they come from | A block is a chain of steps up and down. It cannot jump from one copy to another without passing through $\Gamma$. | Incomparable means: no face of one copy lies inside a face of another copy. | pigeon@6:a
++ A block that touches $\Phi$ in one copy has its top there. All its faces lie below this top, so in the same copy of $\Delta$.
+= 18bbeh92p | There are at most \ell/2^k mutually disjoint collections of 2^k faces 
+Count the claims | Each copy wants its own $2^k$ faces of $\Gamma$. That can work for at most $\ell/2^k$ copies. But there are more. | A face of $\Gamma$ can be used only once. | pigeon@17:a
+= n3qig23j | By the pigeonhole principle, any rank k boolean decomposition of \Omeg
+The pigeonhole principle | More pigeons than holes: at least one pigeon gets none. Here at least one copy of $\Phi$ gets no help and is tiled alone. | It is the simplest counting argument there is, and it decides everything here. | pigeon@17:a
+= 1avx3sw1k | This is a contradiction, so \Omega is not rank k boolean decomposable.
+The contradiction | $\Phi$ alone cannot be tiled, by condition 3. So the tiling of $\Omega$ does not exist. | The proof does not say which copy fails, only that one must. | pigeon@18:a
+= ehvb1914 | The face poset of \Psi=(\Sigma,\Upsilon) in Example 3.3.
+Figure 3.1 | The 20 faces of $\Psi$, drawn in three rows: edges at the bottom, triangles, tetrahedra at the top. | A line means that the lower face lies in the upper one. | pack@psi:2
+= mrddpy3j | We now start the construction of our counterexample, beginning with th
+The first ingredient | A small relative complex $\Psi$ is described. It was known from the earlier paper [5]. | It has the resisting property, but it does not satisfy condition 2. | minus@2
+= of7jie25 | We have shortened the notation for faces so instead of writing \{1,2,3
+Short names | 1234 is the set of the four points, not a big number. | This saves many brackets and commas. | minus@0
++ It cannot be misunderstood here, because no point has a name with two digits.
+= 1d41e8o2j | Let \Sigma and \Upsilon be the following simplicial complexes and let 
+Example 3.3: the setting | $\Sigma$ is the big shape, $\Upsilon$ the part inside, $\Psi$ the difference. | The Greek letters are Sigma, Upsilon and Psi. | minus@1
+= 10xv7gx5u | \begin{aligned}\Sigma&=\langle1234,1235,2345,2456,3456\rangle,\\\Upsil
+The three shapes | $\Sigma$ has five tetrahedra on six points, $\Upsilon$ has four triangles. Both are 2-fold acyclic. The difference $\Psi$ has 20 faces and cannot be tiled by blocks of four. | 20 is divisible by 4, so counting alone does not see the problem. | stuck@0
++ We checked it by computer: all links have no holes, and every arrangement of blocks fails.
+> $f(\Sigma)-f(\Upsilon)=(1,6,14,14,5)-(1,6,9,4,0)=(0,0,5,10,5)$ | five edges, ten triangles, five tetrahedra
+= 13qdusp1m | The face poset of \Psi appears in Figure 3.1 for the reader to verify 
+Try it yourself | The figure is small enough to find the reason by hand. | Start with triangle 134. It allows only one block. After three steps the edge 23 is left alone. | stuck@1
+= fg7lv52x | \begin{aligned}\Sigma&=\langle1234,1235,2345,2456,3456\rangle,\\\Upsil
+The lists | The first line gives the facets of $\Sigma$, the second those of $\Upsilon$, the third says: take the difference. | 1234 and 1235 share the triangle 123, 2345 shares 235 with the second one, and so on. | minus@0
+= 1krjvai36 | Since \Upsilon is not an induced subcomplex of \Sigma , we cannot imme
+The obstacle | All six points belong to $\Upsilon$. But edges like 13 are in $\Sigma$ and not in $\Upsilon$. So $\Upsilon$ is not induced. | If one glued copies of $\Sigma$, the edge 13 would be there many times. | minus@3
+= aouh372q | However, this complex is the foundation of our counterexample and will
+It is still useful | The example will be put into a bigger shape, where this problem disappears. | Six copies of it will be used. | six@0
+= sattnb1w | Our goal is to create a new pair (\Delta,\Gamma) that meets the condit
+The goal | A new pair with all three conditions, in particular an induced $\Gamma$. | Then Theorem 3.2 does the rest. | map@f
++ The idea is to glue six copies of $\Sigma$ onto one common ball, so that they share their weak places.
+= zz2i1711 | We now consider the following complex, \Gamma .
+The base shape | $\Gamma$ will be a solid ball made of tetrahedra. | Copies of $\Upsilon$ must be found on it. | ball@9
++ A ball is a good base, since it is free of holes and so are the views from its surface points.
+= 18detix3e | \Gamma=\langle ABCE,BCEF,BCDF,ABCG,BCGH,BCDH,ABEG,BEFG,BFGH\rangle Sin
+The ball $\Gamma$ | Nine tetrahedra on eight points $A,\dots,H$. Together they form a solid ball, and no point lies inside. | Around a point on the surface of a ball one sees a disc, and a disc has no holes. So $\Gamma$ is 2-fold acyclic. | ball@0
++ We checked it by computer for every point.
+> $f(\Gamma)=(1,8,22,24,9)$ | together 64 faces
+= yvqyrm26 | Within \Gamma there are six pairs of triangles which are listed below 
+Six strips | Two triangles that share an edge form a strip. Six such strips are chosen in $\Gamma$. | Each strip connects two of the edges $AB$, $CD$, $EF$, $GH$. | six@1
+= 5k4wge1h | \Gamma=\langle ABCE,BCEF,BCDF,ABCG,BCGH,BCDH,ABEG,BEFG,BFGH\rangle
+The nine tetrahedra | They come in three groups of three. Each group fills a prism with a triangular base. | $ABCE,BCEF,BCDF$ fill the prism between $AB$, $CD$ and $EF$. The middle edge $AB$ belongs to all three prisms. | ball@2
+= sb75qj1l | \begin{array}{lll}\{ABC,BCD\},&\{ABE,BEF\},&\{ABG,BGH\},\\\{CDF,CEF\},
+The list of strips (3.1) | $\{ABC,BCD\}$ connects $AB$ with $CD$, and so on. Four edges can be paired in $\binom42=6$ ways. | In each strip the two triangles share an edge. For $\{ABC,BCD\}$ it is $BC$. | six@2
+= 1mvnkvrw | We now begin the construction of \Delta .
+Now $\Delta$ | The ball is made bigger by gluing things onto it. | At the end it has 12 points and 39 tetrahedra. | count@delta:0
+= sxs8du2q | To each of the edges AB , CD , EF , and GH , we add cone points I , J 
+Four new points | Each of the four special edges gets a new point and a triangle with it. | $I$ belongs to $AB$, $J$ to $CD$, $K$ to $EF$, $L$ to $GH$. | six@4
+= 1r02xq5c | ABI,CDJ,EFK,GHL.
+The four triangles (3.2) | They stand on the ball like small flags, each on its edge. | None of them is in $\Gamma$, since the points $I,J,K,L$ are new. | six@5
+= l0lbwbm | The triangles listed in (3.1).
+Figure 3.2 | The six strips of the ball. | You can turn the ball in the activity. | ball@9:12
++ Each strip is a side wall of a prism. Three such walls enclose a prism like a tent.
+= 1p2em781u | Each hollow triangular prism that appears is filled in by three facets
+Hollow prisms | Three strips around a prism leave its inside empty. Three tetrahedra fill it. | A prism with triangular base can always be cut into three tetrahedra. | ball@6
+= 1a7zgo03q | For any pair of triangles from (3.2) there is a unique pair of triangl
+Two flags and one strip | Choose two of the four flags. There is exactly one strip between their edges. These four triangles together look exactly like $\Upsilon$. | Isomorphic means: after renaming the points they are the same list. | rename@0
+= 11ra2g82k | For example, the two triangles \{ABI,CDJ\} from (3.2) together with \{
+An example | Flags $ABI$ and $CDJ$, strip $ABC$, $BCD$. | Rename $1,2,3,4,5,6$ to $A,B,J,C,I,D$. Then 125, 124, 246, 346 become $ABI$, $ABC$, $BCD$, $CDJ$. | rename@0
+= 1tt9ivc29 | For these four triangles, we will glue a copy of \Sigma to \Gamma alon
+Glue on $\Sigma$ | On each copy of $\Upsilon$ stands a copy of $\Sigma$, with the same renaming. | It brings five new tetrahedra, but no new points. | six@0
+= 16tnx2y2s | We obtain \Delta as the result of gluing six copies of \Sigma to \Gamm
+Six copies | There are six ways to choose two flags. So six copies of $\Sigma$ are glued on. | Together $6\cdot5=30$ new tetrahedra. | six@3
+= 1qdwkgc1i | For clarity, we list all of the facets of \Delta that are not in \Gamm
+The list | The next table shows all 30 new facets. | One can type it into a computer and check every claim. We did that. | six@0
+= 1eji4j3z | \begin{array}{lllll}ABCJ,&ABIJ,&BCIJ,&BCDI,&CDIJ,\\ABEK,&ABIK,&BEIK,&B
+The table (3.3) | Each row is one copy of $\Sigma$. The five entries are the images of 1234, 1235, 2345, 2456, 3456, in this order. | First row: the flags $I$ and $J$ on the edges $AB$ and $CD$. | rename@0
+> $9+30=39$ | all tetrahedra of $\Delta$
+= 1nqfftz2x | It is straightforward to verify that \Delta is 2 -fold acyclic (see ou
+Two conditions checked | $\Delta$ is 2-fold acyclic, and $\Gamma$ is induced. The authors used a computer algebra program. | We repeated both checks with our own program and got the same. All new faces contain one of $I,J,K,L$, so $\Gamma$ is all that lives on $A,\dots,H$. | count@delta:2
+= 13d7qxd3l | It only remains to be shown that (\Delta,\Gamma) is not decomposable i
+One condition is left | $\Phi$ must resist the tiling. | Then the recipe can start. | books@0
++ The first two conditions could be checked by a program. This one gets a short proof by counting.
+= 13thmhy16 | \Phi=(\Delta,\Gamma) is not rank 2 boolean decomposable.
+Theorem 3.4 | $\Phi=(\Delta,\Gamma)$ cannot be tiled by blocks of four faces. | It has $136=34\cdot4$ faces, so the number is no obstacle. | books@0
+= 10ovw0s1q | The following proof follows a similar structure to the proof of Theore
+The same idea again | Stubborn copies, and not enough faces to help them. | Only here the copies are inside $\Phi$ itself. | books@1
++ In Theorem 3.2 copies of $\Phi$ share $\Gamma$. Here copies of $\Psi$ share the 16 faces at the new points.
+= 1sj6xon2s | The face poset of \Phi contains six copies of the face poset of \Psi ,
+Six copies of $\Psi$ | Each glued $\Sigma$ brings its 20 faces of $\Psi$. | $6\cdot20=120$ of the 136 faces. | books@1
+> $5+10+5=20$ | edges, triangles and tetrahedra in one copy
+= 1gylazs3w | Each of the six copies of \Psi is not rank 2 boolean decomposable, so 
+What each copy needs | A copy with 20 faces cannot be tiled by five blocks. So at least six blocks touch it. These have at least 24 faces, 4 more than the copy has. | Six copies need $6\cdot4=24$ extra faces. | books@3
+= 28ir1w1p | These six copies of \Psi are pairwise disjoint and pairwise incomparab
+The copies do not mix | No face belongs to two copies. And no face of one copy lies inside a face of another. | So no block can serve two copies at once. | books@1
+= kev7fo23 | The only faces of \Phi not contained in a copy of \Psi are the interva
+The other faces | Only four small blocks are left, one at each new point. $[I,ABI]$ consists of $I$, $AI$, $BI$, $ABI$. | $4\cdot4=16$, and $120+16=136$. | books@2
+= y754j3q | These 16 additional faces are not sufficient for every copy of \Psi to
+Not enough | 24 faces are needed, 16 are there. | So the tiling is impossible. The proof needs no computer for this step. | books@3
+= 1lfd7l62p | Since f(\Gamma)=(1,8,22,24,9) , Theorem 3.2 immediately implies that \
+The first counterexample | $\Gamma$ has $1+8+22+24+9=64$ faces. With $k=2$ one needs more than $64/4=16$ copies. | So $\Omega_{17}$ is a counterexample. It has 2376 faces. | pigeon@17:a
+= 1ch7dbz3l | In the proof of Theorem 3.4, \Phi had only 16 faces that were not incl
+Remark 3.5: look closer | $\Phi$ was missing more than one block. Of the 24 faces that are needed only 16 are there. | So each copy of $\Phi$ must borrow at least $24-16=8$ faces from $\Gamma$. | books@3
+= 12j42v51g | This difference of 8 is greater than the 4 assumed in Theorem 3.2.
+A better number | The theorem assumed that a copy borrows at least 4. Here it is at least 8. | So fewer copies are enough. | pigeon@8:b
+= 1isykzv2h | Furthermore, only the 43 faces of \Gamma that are below \Phi can be us
+Fewer faces can help | A face of $\Gamma$ helps only if it lies inside some face of $\Phi$. That is true for 43 of the 64 faces. | For example no tetrahedron of $\Gamma$ lies below a face of $\Phi$, since tetrahedra are the biggest faces. We counted the 43 by computer. | pigeon@5:b
+= 1pnlpmu1y | With these improvements, we know that \Omega_6 is a smaller counterexa
+Six copies are enough | $6\cdot8=48$ faces are needed, only 43 can help. | In the form of the paper: $6>43/8=5.375$. | pigeon@6:b
++ With five copies the count gives $40\leqslant43$, so counting alone no longer helps.
+= 1wmhclk16 | In fact, we can find an even smaller counterexample.
+Even smaller | Counting stops at six. A computer goes further. | The next sentence gives the result. | weights@0
++ To go below six copies one has to look at how the blocks really lie, not only at how many there are.
+= xxstj51x | A linear program [3] verifies that \Omega=\Omega_3 is a counterexample
+Three copies | A linear program is a system of equations and inequalities that a computer can solve. Here it shows that no tiling of $\Omega_3$ exists. | Counting alone needed six copies. Here one looks at every single block. | weights@0
++ There is also a proof that can be checked by simple addition. Give each face $+1$ or $-1$ so that every block has a sum of at least 0. If all faces together have a negative sum, no tiling exists.
++ This library has such weights: 235 faces with $+1$, 237 with $-1$. The sum is $-2$. The check is also written in the proof language Lean.
+= 5udk3n21 | The f -polynomial of this counterexample is f(\Omega_3,t)=1+20t+136t^2
+The counts of $\Omega_3$ | 20 points, 136 edges, 216 triangles, 99 tetrahedra. They are divisible by $(1+t)^2$, as formula (1.1) demands. | So the numbers allow $1+18+99=118$ blocks. But the blocks do not exist. | count@omega:2
+> $64+3\cdot136=472=118\cdot4$ | all faces of $\Omega_3$
+= 1dnhlhj1e | This is the smallest known counterexample to Conjecture 1.3.
+The record | At the time of the paper nobody knew a smaller counterexample. | It is not claimed that there is none. | story@2
+= 1ks0ljh4j | Considering the above discussion showing that \Omega_6 is a counterexa
+A wish | The proof for six copies is short. For three copies one would like a proof of the same kind. | The weights $+1$ and $-1$ are a step in this direction: they can be checked by hand, though it takes patience. | weights@1
+= ck5axls | Let \Delta be a simplicial complex.
+Proposition 3.6: the setting | Any complex $\Delta$. | It need not be acyclic here. | cone@path:0
++ A path, a hollow triangle or the counterexample $\Omega_3$: the statement covers all of them.
+= 1k9ly0c30 | Then \Delta has a rank k boolean decomposition if and only if the cone
+Proposition 3.6: the claim | $\Delta$ can be tiled by blocks of rank $k$ exactly when its cone can be tiled by blocks of rank $k+1$. | If and only if means that two directions must be proved. | cone@two:1
+= 17h5wgm4w | If \Delta has a rank k boolean decomposition, then each interval [\sig
+From $\Delta$ to the cone | Give every block the new point $v$ as one more free choice. | A block with $2^k$ faces becomes one with $2^{k+1}$. All faces with and without $v$ are used once. | tip@0
+= 1bi74yg3f | Assume instead that \Delta does not have a rank k boolean decompositio
+From the cone back | Suppose the cone can be tiled, but $\Delta$ cannot. This must lead to a contradiction. | Such a proof is called indirect. | tip@1
+= 19p7p719 | Consider an interval [\sigma,\tau] in this decomposition.
+Look at one block | There are three possibilities, depending on where the tip $v$ is. | $v$ in $\sigma$, or only in $\tau$, or in neither. | tip@1
+= 1w7cixg16 | If v\in\sigma,\tau , none of these faces appear in \Delta .
+Case 1: $v$ is in the bottom | Then every face of the block contains $v$, so none of them is a face of $\Delta$. | Such a block can be ignored. | tip@1
+= goardo47 | If v\in\tau but v\notin\sigma , [\sigma,\tau] can be decomposed into [
+Case 2: $v$ is one of the free points | Cut the block into the faces without $v$ and those with $v$. The first half is a block of rank $k$ inside $\Delta$. | The second half lies outside $\Delta$. | tip@2
+= 1rdhjz62q | If instead v\notin\sigma,\tau , then [\sigma,\tau] can be decomposed i
+Case 3: $v$ does not occur | The whole block lies in $\Delta$, but it is too big by a factor of 2. Cut it into two halves by any free point $x$. | Both halves are blocks of rank $k$. In the paper $x\in\tau$ must be a point that is not in $\sigma$. | tip@3
+= zc6ofg2l | These intervals together give a decomposition of \Delta into rank k bo
+Collect the pieces | All blocks from cases 2 and 3 together tile $\Delta$. That contradicts the assumption. | Each face of $\Delta$ was in one block of the cone, so now it is in exactly one piece. | cube@3:2
+= 1mgbwyj3g | Since the cone of a k -fold acyclic complex is (k+1) -fold acyclic, Pr
+Higher dimensions | The cone over $\Omega_3$ is 3-fold acyclic, has dimension 4 and cannot be tiled by blocks of 8. | Repeat it: there are counterexamples for every $k\geqslant2$. | cone@two:1
+= 3w2j0fi | block 4. Boolean Trees
+Section 4: trees | The weaker statement with trees, and its proof. | This part shows what is really behind the counting formula. | map@b
++ It also explains why nobody saw from the numbers alone that the conjecture was wrong.
+= kkd2ti36 | While Conjecture 1.3 is false, we will use this section to prove a wea
+The plan | The conjecture is false for blocks, but true for trees. | Weakened means: the conclusion asks for less. | loose@t
++ In a block of eight faces there are 12 lines between neighbours, in a tree of eight faces only 7 are needed.
+= 1ux9ctu35 | We will rely on algebraic shifting, developed by Kalai in [12] and ite
+Two tools | Algebraic shifting turns a shape into a very regular one. Iterated homology looks for holes again and again, after taking away cone points. | Both tools were developed by other authors, and their results are quoted here. | shift@two
+= 6jhs0e25 | We include all necessary results from these sources here for notation 
+Quoted results | The next four statements come from these papers. | They are used without repeating the long proofs. | shift@fan
++ For each of them you find small examples in the activities, computed with a random matrix.
+= ugmue91i | We use S(\Delta) to denote the (exterior) algebraic shifting of \Delta
+The shifted complex $S(\Delta)$ | A new complex on the points $1,2,\dots$ with the same number of faces of each size, but pushed towards small numbers. | One mixes the points with random coefficients and notes which sets of small numbers stay independent. Exterior is the kind of algebra used for this. | shift@sigma
+= 1ho9ib3s | Let \Delta be a d -dimensional simplicial complex, S(\Delta) its algeb
+Proposition 4.1: the setting | The iterated Betti numbers have two indices: $k$ for the dimension and $r$ for the number of cone points taken away. | For $r=0$ they are the ordinary Betti numbers. | shift@bow
+= 15u3mso48 | Then \beta^k[r](\Delta)=\left¦\{\text{facets }T\in S(\Delta):¦T¦=k+1\t
+Read them from the shifted shape | Look at the facets of $S(\Delta)$. For each one write down its size and its initial part: how far it contains $1,2,3,\dots$ without a gap. | $\operatorname{init}(124)=2$, $\operatorname{init}(15)=1$, $\operatorname{init}(23)=0$. | shift@bow
++ So the difficult numbers are found by reading a list.
+> $\beta^2[3]=1,\quad\beta^2[2]=1,\quad\beta^1[1]=1$ | two triangles at a point: the shifted facets are 123, 124, 15
+= c8ozxf1v | \beta^k[r](\Delta)=\left¦\{\text{facets }T\in S(\Delta):¦T¦=k+1\text{ 
+The formula | The number of shifted facets $T$ with $k+1$ points and initial part $r$. | The bars around the set count its elements. The bars around $T$ count its points. | shift@fan
+= 1r90azl22 | A set B of faces of a simplicial complex \Delta is an r -Betti set if 
+Betti set | A set $B$ of faces with prescribed sizes: it has $\beta^k[r]$ faces of dimension $k-r$, for each $k$. | It will hold the faces without a partner. For $r=0$ and the hollow triangle it is a single edge. | layer@hollow:0
+= 1bn77ne14 | Let \Delta be a d -dimensional simplicial complex.
+Theorem 4.2: the setting | $\Delta$ is any complex, with holes or without. | The theorem is due to Duval and Zhang, following Duval and Rose. | layer@bow:0
+= 1pxlryj7j | Then there exists a chain of subcomplexes \{\varnothing\}=\Delta^{(d+1
+Theorem 4.2: the layers | There is a chain of smaller and smaller subcomplexes. Each level splits into three parts: the next level, a Betti set, and partners for the next level. | $\eta$ says which partner belongs to which face. So nearly everything is sorted in pairs, at every level. | layer@two:0
+= 14segs82x | \{\varnothing\}=\Delta^{(d+1)}\subseteq\cdots\subseteq\Delta^{(r)}\sub
+The chain | It begins with $\Delta$ itself, level 0, and ends with only the empty face, level $d+1$. | For two triangles: 12 faces, then 6, then 3, then 1. | layer@two:1
+= 1difkcl1j | \Delta^{(r)}=\Delta^{(r+1)}\sqcup B^{(r)}\sqcup\Omega^{(r+1)}\quad(0\l
+The three parts | Level $r$ is level $r+1$, plus the faces without partner, plus the partners. | The parts do not overlap. For the picture: $7=3+1+3$. | layer@bow:1
+= 4aa6e616 | \eta^{(r)}:\Delta^{(r)}\to\Omega^{(r)}\quad(1\leqslant r\leqslant d+1)
+The matching | $\eta$ is a bijection: each face of level $r$ has exactly one partner, and different faces have different partners. | So $\Delta^{(r)}$ and $\Omega^{(r)}$ have the same number of faces. | layer@path:0
+= 1b2u4q11b | \Delta^{(r+1)} and \Delta^{(r+1)}\sqcup B^{(r)} are subcomplexes of \D
+Property 1 | The next level is a subcomplex, and it stays one when the Betti set is added. | So the unpaired faces do not float around: all their subsets are in the next level. | layer@path:1
+= s7c1cli | B^{(r)} is an r -Betti set; and
+Property 2 | The unpaired faces are counted by iterated Betti numbers. | This is where holes come in: no holes of the right kind, no unpaired faces. | layer@hollow:0
+= 18qk012b | for any \sigma\in\Delta^{(r)} , we have \sigma\subsetneq\eta^{(r)}(\si
+Property 3 | The partner contains the face and has exactly one point more. | $\sigma\subsetneq\eta(\sigma)$ says contained and not equal. In the picture it is one step up. | layer@fan:1
+= hsn0pr1x | If \Delta is k -fold acyclic, then its algebraic shifting S(\Delta) is
+Proposition 4.3 | Shifting does not destroy the strong property. | Two triangles with a common edge are 2-fold acyclic. After shifting, the facets are 123 and 124, again 2-fold acyclic. | shift@two
+= t246fr1g | If \Delta is shifted and k -fold acyclic, then \Delta is a k -fold con
+Proposition 4.4 | A shifted shape with the strong property has $k$ points that belong to every facet. | In the picture the gold beginnings always contain 1 and 2. | shift@sigma
+= 1k2h8pdu | Since \Delta is shifted, \Delta=S(\Delta) .
+Proof: nothing to shift | A complex that is already shifted does not change. | Shifting is like sorting: a sorted list stays as it is. | shift@tri
+= 1bedqwj3g | By [2, Theorem 4.3], \beta_i(\Delta)=\left¦\{\text{facets }T\in\Delta:
+Holes and the point 1 | In a shifted shape the holes of dimension $i$ are counted by the facets of that dimension without the point 1. | The hollow triangle has the shifted facets 12, 13, 23. Only 23 does not contain 1. One hole, one such facet. | shift@hollow
+= xpqewy2e | Thus \beta_i(\Delta)=0 for all i , which implies that \Delta=\langle1\
+No holes: 1 is everywhere | All Betti numbers are 0, so every facet contains 1. That means: the shape is a cone with tip 1. | $\Gamma_1$ is what remains if 1 is taken away. | shift@path
+= 4ekn6f2j | By [7, Proposition 2.3], \Gamma_1 is shifted on the remaining vertices
+The rest is good as well | $\Gamma_1$ is shifted again, and it is $(k-1)$-fold acyclic. | A cone gains one fold, so its base has one less. | cone@path:1
+= 1x1epdf4q | Repeating this argument, we see that \Delta=\langle1\rangle\star\langl
+Repeat | Take away the point 1, then 2, and so on, $k$ times. | At the end the shape is written as the simplex $12\dots k$ joined with a rest $\Delta'$. | shift@ups
+= yie81e1i | \beta_i(\Delta)=\left¦\{\text{facets }T\in\Delta:¦T¦=i+1\text{ and }1\
+The formula for the holes | The number of facets $T$ with $i+1$ points and without the point 1. | It is Proposition 4.1 for $r=0$: initial part 0 means that 1 is missing. | shift@square
+= 1u83zoo1j | We are now able to prove the following relaxation of Conjecture 1.3.
+The main result of the section | Everything is ready for Theorem 4.5. | Relaxation is another word for a weaker version. | grow@two:0
++ The proof builds the trees round by round. Each round doubles their size.
+= 17xcq6rm | Let \Delta be k -fold acyclic.
+Theorem 4.5: the condition | $\Delta$ is $k$-fold acyclic, exactly as in the conjecture. | No further condition is needed. | grow@fan:0
++ Try the different shapes in the activity. The slider stops at the number of folds of the shape.
+= ts4jlo1m | Then \Delta can be written as a disjoint union of boolean trees of ran
+Theorem 4.5: the claim | All faces split into boolean trees with $2^k$ faces each. | This holds for the counterexample $\Omega_3$ too: it splits into 118 trees of four faces. | grow@sigma:2
+= 1kw1pus21 | Furthermore, the minimal faces of these boolean trees together form a 
+The bottoms | The lowest faces of the trees form a subcomplex $\Delta'$. | So both parts of Stanley's guess are saved, only the inner structure of the groups is looser. | grow@fan:2
+= bnesd915 | The proof is similar to the proof of [8, Corollary 3.5].
+A known pattern | Duval and Zhang had used the same idea for another statement. | Credit is given to them. | grow@bow:0
++ There the levels of the chain were used in the same way to build trees, one level after the other.
+= t1zufc1o | We will make use of Theorem 4.2, and we will use the notation of that 
+The tool | Theorem 4.2 with its chain, its Betti sets and its matchings. | Keep the three colours of the picture in mind: next level, unpaired, partners. | layer@fan:0
+= 1daptgd22 | By Propositions 4.3 and 4.4, S(\Delta)=\langle1\ldots k\rangle\star\De
+The shifted shape is a cone | Proposition 4.3 keeps the property, Proposition 4.4 gives the cone. | So every facet of $S(\Delta)$ contains $1,2,\dots,k$. | shift@fan
++ For $\Sigma$ with $k=2$ the shifted facets are 1234, 1235, 1236, 1245, 1246. All contain 1 and 2.
+= k5eyft31 | Since S(\Delta) is a k -fold cone, \operatorname{init}(T)\geqslant k f
+No unpaired faces | All initial parts are at least $k$. So there is no facet with initial part $r<k$, and $\beta^i[r]=0$ for these $r$. | The Betti sets of the levels $0,\dots,k-1$ are empty. | layer@sigma:1
+> $\operatorname{init}=4,3,3,2,2$ | the shifted facets of $\Sigma$, where $k=2$
+= 1m0aecf1j | Step 0: Note that all faces of \Delta=\Delta^{(0)} form rank 0 boolean
+Round 0 | Every face alone is a tree of rank 0. | $\Sigma$ has 40 faces, so there are 40 trees at the beginning. | grow@sigma:0
+= 332adk3t | We will perform the following step k times: Assume this step has been 
+What is true before each step | After $i$ steps the trees have $2^i$ faces, and their bottoms are exactly the faces of level $i$. | For $i=0$ this is the start: the bottoms are all faces. | grow@sigma:1
+= qy7dh63g | By Theorem 4.2, \begin{aligned}\Delta^{(i)}&=\Delta^{(i+1)}\sqcup B^{(
+Two parts instead of three | The Betti set of level $i$ is empty because $i<k$. So level $i$ consists of the next level and its partners only. | Nothing is left over. | layer@fan:0
+= rohhrd37 | For each face \sigma\in\Delta^{(i+1)} , we combine the rank i boolean 
+Join the trees | Each face $\sigma$ of the next level has a partner $\eta(\sigma)$, one step higher. Both are bottoms of trees. Join these two trees. | This is exactly the rule from the definition of a boolean tree. | grow@fan:1
++ Two triangles: 12 single faces, then 6 pairs, then 3 trees with four faces.
+= ye6ojv1u | Since B^{(i)}=\varnothing , there are no rank i boolean trees remainin
+Every tree is used | Each bottom is either in the next level or a partner. So every tree is joined with exactly one other. | The number of trees is halved: 40, 20, 10 for $\Sigma$. | grow@sigma:2
+= 1e5usu321 | \begin{aligned}\Delta^{(i)}&=\Delta^{(i+1)}\sqcup B^{(i)}\sqcup\Omega^
+The two lines | First the general splitting of Theorem 4.2, then the same without $B^{(i)}$, which is empty. | For $\Sigma$ at level 0: $40=20+0+20$. | layer@sigma:0
+= 1u6aoq93r | Furthermore, if we stop this process after k iterations, we see that t
+The end: which faces are the bottoms? | After $k$ rounds the bottoms are the faces of level $k$. | The theorem is not affected. Only this formula for the bottoms needs one more part. | grow@two:2
++ We think that a term is missing in the printed formula. Level $k$ is $\Delta^{(k+1)}\sqcup B^{(k)}\sqcup\Omega^{(k+1)}$, and the last part is not mentioned.
++ Check it with two triangles and $k=2$. After two rounds the bottoms are $\varnothing$, 3 and 4. Without the last part one would get only $\varnothing$ and 4: too few for three trees.
+= 1ucnuz857 | We know that \Delta^{(k+1)}\sqcup B^{(k)}\subseteq\Delta^{(k)}\subsete
+The bottoms form a subcomplex | All levels of the chain are subcomplexes, so level $k$ is one. That proves the last claim of the theorem. | For two triangles and $k=2$ it is the complex $\{\varnothing,3,4\}$. | layer@two:2
++ The proof is correct if one reads $\Delta'=\Delta^{(k)}$. The printed formula leaves out the partners $\Omega^{(k+1)}$. We report this as a small slip.
+= 15yptfo23 | \Delta^{(k+1)}\sqcup B^{(k)}\subseteq\Delta^{(k)}\subseteq\Delta^{(k-1
+The chain again | Each level lies inside the one before it, down from $\Delta$. | The set on the left is a subcomplex by property 1 of Theorem 4.2. The bottoms of the trees are the whole level $\Delta^{(k)}$ next to it. | layer@fan:1
+= uae7eq2u | The subcomplex \Delta^{(k+1)}\sqcup B^{(k)} described in Theorem 4.5 i
+The explanation of the numbers | Stanley's formula says that some complex $\Gamma$ has the right counts. Here such a complex is found inside $\Delta$, as the bottoms of the trees. | With the correction from the proof above it is the level $\Delta^{(k)}$. | count@two:2
+> $1+4t+5t^2+2t^3=(1+t)^2(1+2t)$ | two triangles: the bottoms $\varnothing$, 3, 4 give $1+2t$
+= hp37cn2u | This shows that a correct generalization of Stanley’s acyclic matching
+The right generalisation | A pair is both a block and a tree of rank 1. For bigger groups one has to follow the trees. | The word matching means sorting into pairs. | loose@t
+= 1k5mtm52n | We note the similarity between the resolution of this conjecture and t
+A similar story | The Partitionability Conjecture was another old guess about blocks. It was refuted in 2016. | The two stories have the same pattern: blocks fail, trees work. | story@1
+= 1jkohb3i | A complex \Delta is partitionable if its face poset can be written as 
+Partitionable | Here the blocks may have different sizes, but every facet must be the top of exactly one block. | The blocks from gluing a stacked shape are an example: the tops are the facets. | stack@4:2
+= 14zo1no5h | Though there exist Cohen–Macaulay complexes which are not partitionabl
+Trees rescue that one too | Cohen–Macaulay is a condition about holes in links. Such complexes need not split into blocks, but they always split into trees. | So trees are the natural notion in both cases. | loose@t
+= t3yer0r | block 5. d -fold Acyclic Complexes
+Section 5: the top case | Now $k$ is as big as the dimension. | Then the original conjecture is true. | map@d
++ The way there: stacked shapes are easy, and in this case no other shapes exist.
+= jcyrfy2a | In this section, we will show that Conjecture 1.3 holds for d -fold ac
+The claim | For $d$-dimensional shapes that are $d$-fold acyclic, blocks of rank $d$ exist, with bottoms that form a complex. | For $d=2$: shapes made of triangles, blocks of four. | pack@fan:2:m
+= ipzwj1f | We first show that Conjecture 1.3 holds for stacked complexes.
+Step 1 | Stacked shapes can be tiled. | It is easy to see, because each new facet brings one new block. | stack@4:2
++ The new faces of each step are those with the new point. They form a block by themselves.
+= 6qn8rv1o | We then show that d -dimensional d -fold acyclic complexes must be sta
+Step 2 | Every shape in question is stacked. | This is the harder part. | dual@star:4
++ One has to find an order for gluing, starting only from the fact that there are no holes.
+= 1jkfks6y | Thus Conjecture 1.3 holds when k=\dim\Delta .
+Put together | Both steps give the conjecture for $k=\dim\Delta$. | The counterexample has $k=2$ and dimension 3, so it just escapes. | map@d
++ So the paper settles the first two dimensions completely and shows that the third one is different.
+= n284j91f | Our interest in this case was sparked by the following result.
+Where it began | A result for dimension 2 had been found by three colleagues. | It made the authors ask about every dimension. | stack@3:2
+= gofqw12b | [Duval–Klivans–Martin, unpublished] If \Delta is 2 -dimensional and 2 
+Theorem 5.1 | A 2-dimensional shape that is 2-fold acyclic is stacked. | Unpublished means: it was communicated privately. Theorem 5.5 below proves a more general statement, so nothing is missing. | stack@6:2
+= sf0j892h | Theorem 5.1 together with the following proposition shows that Conject
+Dimension at most 2 | In these dimensions the conjecture is always true. | $k=1$ is Stanley's theorem, $k=2$ follows from here, and $k=3$ in dimension 2 allows only a single triangle. So a counterexample needs dimension 3. | map@d
+= ma858r1b | Let \Delta be a d -dimensional stacked simplicial complex.
+Proposition 5.2: the setting | $\Delta$ is stacked and has dimension $d$. | It was built by gluing facets along single walls. | stack@5:2
++ The number of facets does not matter. In the activity you can glue on as many triangles as fit.
+= lffe053y | Then \Delta is d -fold acyclic and \Delta can be written as the disjoi
+Proposition 5.2: two claims | It has the strong property for $k=d$. And it splits into blocks of rank $d$ whose bottoms form a complex. | The bottoms are just the empty face and some points. Any set of points together with $\varnothing$ is a complex. | stack@5:2
+= 1alhepi1b | Furthermore, Conjecture 1.3 holds for stacked complexes.
+More than that | The conjecture holds for stacked shapes with every $k$. | Smaller blocks come from cutting bigger ones. | stack@5:1
++ For $k=1$ and triangles this gives pairs again, as in Stanley's theorem.
+= 1ocu0721s | We will first show that stacked complexes are d -fold acyclic by induc
+The first claim, by induction | One proves it for dimension 1 and shows that each dimension follows from the lower ones. | The links have lower dimension, so the method fits. | hole@fan:1
+= 1w9i4v33a | As a base case, notice that if \dim\Delta=1 , then \Delta is stacked i
+Dimension 1 | Gluing edges one at a time, each at one point, gives a tree in the sense of graphs: connected, without a loop. | A tree has no holes, so it is 1-fold acyclic. | hole@path:
+= 1mgffa212 | Assume the result holds for lower dimensions.
+The induction step | Suppose the claim is known for all smaller dimensions. | Now it must be shown for $d$. | hole@fan:3
++ The step uses that a link of a non-empty face always has smaller dimension than the whole shape.
+= 123a13bt | Let \sigma\in\Delta such that ¦\sigma¦<d .
+Choose a small face | $\sigma$ has fewer than $d$ points. Its link must be free of holes. | For $d=2$ these are the empty face and the points. | hole@fan:4
+= 1op8tn2o | We note that \operatorname{link}_\Delta\sigma has a stacked shelling o
+Links are stacked too | Go through the facets that contain $\sigma$, in the old order. Without $\sigma$ they form a stacked order of the link. | In a fan of three triangles the link of the common point is a path of three edges. | hole@fan:1
+= 11xa5c045 | If \sigma\ne\varnothing , then \dim\operatorname{link}_\Delta\sigma<\d
+If $\sigma$ is not empty | The link has a smaller dimension and is stacked. By the assumption it has no holes. | This is where the induction is used. | hole@fan:1
+= hn8mba3r | If instead \sigma=\varnothing , then \operatorname{link}_\Delta\sigma=
+If $\sigma$ is empty | The link is $\Delta$ itself. Gluing a facet along one wall never makes a hole. | One can also fold the last facet back onto its wall, again and again, until a single simplex remains. | stack@4:2
+= 7efh5j19 | Thus \Delta is d -fold acyclic by induction on dimension.
+The first claim is proved | All links of faces with fewer than $d$ points are free of holes. | That is the definition of $d$-fold acyclic. | stack@6:2
+= 1x09vib5x | Given a stacked complex \Delta , its stacked shelling F_1,\ldots F_j g
+The blocks | The first facet brings all its faces, a block of rank $d+1$. Each later facet brings the block of faces with its new point. | The first block is too big. Cut it by one of its points $v_1$ into two halves. | dual@strip:5
+= i6o7hg49 | Therefore \Delta can be decomposed as \Delta=[\varnothing,F_1\setminus
+All blocks have rank $d$ | Now there are $j+1$ blocks with $2^d$ faces each. Their bottoms are $\varnothing,v_1,\dots,v_j$. | For four triangles: 5 blocks of 4 faces, together 20. | stack@4:2
+> $1+6+9+4=20=5\cdot4$ | four stacked triangles have 6 points, 9 edges, 4 triangles
+= 1q4b6oo4y | For any choice of k\leqslant d , a stacked complex can be decomposed i
+Smaller blocks | For $k<d$ cut every block again, until all have rank $k$. One must choose the cuts well, so that the bottoms form a complex. | Every cut halves a block. With $d=2$ and $k=1$ each block of 4 gives two pairs. | stack@4:1
+= 2racoi3n | One way to do this is to totally order the vertices by their order of 
+How to choose the cuts | Number the points in the order in which they appear. Use this order to decide which points of a block stay free. | In the activity the points that came first stay free, and the bottoms use later points. We tested this rule with 4000 random stacked shapes. The opposite choice fails for some of them. | stack@6:1
+= 1x6yl7714 | Thus Conjecture 1.3 holds for stacked complexes.
+Result | For stacked shapes the conjecture is true. | Next one needs to know which shapes are stacked. | stack@6:0
++ For a stacked shape with $j$ facets there are $(j+1)\,2^{d-k}$ blocks of rank $k$.
+= xgalkl1i | \Delta=[\varnothing,F_1]\sqcup[v_2,F_2]\sqcup[v_3,F_3]\sqcup\cdots\sqc
+The first splitting | The block of $F_1$, then one block for each later facet. | The square signs say that nothing is counted twice: every face appears first in exactly one facet. | dual@fan:3
+= 7frps821 | \Delta=[\varnothing,F_1\setminus\{v_1\}]\sqcup[v_1,F_1]\sqcup[v_2,F_2]
+The refined splitting | Only the first block has changed: it is cut into the faces without $v_1$ and with $v_1$. | Now all blocks have the same size $2^d$. | cube@3:1
+= uc5ork11 | Let \Delta be d -dimensional and d -fold acyclic.
+Lemma 5.3: the setting | The dimension and the number of folds are equal. | Nothing is said about stacked yet. | count@fan:2
++ For $d=2$ think of triangles, where the whole shape and the view from each point have no holes.
+= 3iwv7b20 | Then the f -polynomial of \Delta is f(\Delta,t)=(1+t)^d(1+nt) where n 
+Lemma 5.3: the counts | The numbers of faces are known completely if one knows the number $n$ of facets. | They are the same as for a stacked shape with $n$ facets. | tally@2:3
+> $(1+t)^2(1+3t)=1+5t+7t^2+3t^3$ | three triangles, $d=2$
+= 1wg8hmm15 | This follows immediately from [15, Proposition 2.3].
+Proof | Formula (1.1) with $k=d$: after the $d$ factors only a polynomial of degree 1 is left, $1+nt$. | The highest coefficient of the product is $n$, and it counts the facets of dimension $d$. | count@fan:2
+= uc5ork11.2 | Let \Delta be d -dimensional and d -fold acyclic.
+Lemma 5.4: the setting | Again dimension $d$ and $d$-fold acyclic. | So there are no holes around any face with fewer than $d$ points. | hole@two:3
+= 1ogxomi1b | Then \Delta is pure and its facet-ridge graph is connected.
+Lemma 5.4: the claim | All facets have the same size. And one can walk from any facet to any other through common walls. | The graph has a node for each facet. | dual@strip:5
+= 5ihexp5f | Let \mathcal F(\Delta) denote the facet-ridge graph of \Delta , the gr
+The facet-ridge graph | Draw a node for each facet. Connect two nodes if the facets have equal size and share all but one point. | Two triangles are connected if they share an edge. Sharing a single point is not enough. | dual@star:4
+= an5dea20 | By definition, this graph is disconnected if there are facets of diffe
+Different sizes | Facets of different size are never connected. So a shape with both kinds has a disconnected graph. | That is why it is enough to prove that the graph is connected. | dual@bow
+= yl4xo7y | Suppose \mathcal F(\Delta) is disconnected.
+Suppose it is disconnected | The proof is indirect again. | We look for a small face with a bad link. | dual@bow
++ The picture shows the simplest case: two triangles that meet in one point only.
+= 1uwldwr1x | Let C_1 be the collection of d -dimensional facets in one component of
+One part | $C_1$: the $d$-dimensional facets in one connected part of the graph. | There is at least one, since $\Delta$ has dimension $d$. | dual@bow
+= 147dz5b3u | Let C_2 be a different collection of facets in a component of \mathcal
+A second part | Choose another part $C_2$ that touches $C_1$ as much as possible: the common faces should have the highest dimension. | $I$ is what the two parts have in common. In the picture it is the point 3. | dual@bow
+= 1gp8gayj | Let \sigma be a facet of I .
+A biggest common face | $\sigma$ is a facet of $I$: a common face that lies in no bigger common face. | In the picture $\sigma=3$. | hole@bow:3
+= 1bocuk2r | In \mathcal F(\Delta) , the components containing C_1 and C_2 are not 
+Common faces are small | The two parts have no common wall. So every common face has dimension at most $d-2$. | For triangles: they can share points, but no edge. | dual@bow
+= 1n72o2l27 | Otherwise that face would appear in \mathcal F(\Delta) as either a ver
+Why | A common face of dimension $d-1$ would be a wall between facets of both parts. Then the parts would be connected. | A common face of dimension $d$ would be a facet in both, which is impossible for the same reason. | dual@fan:2
+= yr6u2912 | In particular, \sigma is at most (d-2) -dimensional.
+The size of $\sigma$ | At most $d-2$ dimensions, so at most $d-1$ points. | This is fewer than $d$ points. So the condition speaks about its link. | hole@bow:3
+= pputhd3j | Since \sigma is in I , \operatorname{link}_{\langle C_1\rangle}\sigma 
+What the links contain | From $\sigma$ one sees into the first part at least an edge, and into the second part at least something. | A $d$-dimensional facet minus at most $d-1$ points leaves at least 2 points. | hole@bow:3
+= 80zl1j41 | Since \sigma is a facet of I , the intersection \operatorname{link}_{\
+The two views do not meet | If they shared a point $x$, then $\sigma$ with $x$ would be a bigger common face. But $\sigma$ was the biggest. | So the two views have only the empty face in common. | hole@bow:3
+= 1uvjfyo3m | In fact, for any other component C_i of \mathcal F(\Delta) , \operator
+The same for all other parts | No other part can share more with $C_1$ around $\sigma$, because $C_2$ was chosen with the biggest common part. | So the view into $C_1$ stands alone. | dual@bow
+= oq60a31z | Therefore \operatorname{link}_\Delta\sigma is disconnected and of dime
+The link falls apart | It has at least two separate pieces, and one of them contains an edge. | In the picture: the edges 12 and 45, with nothing between them. | hole@bow:3
+= 1s9wk961r | Since \Delta is d -fold acyclic, \operatorname{link}_\Delta\sigma must
+But it must not | $\sigma$ has fewer than $d$ points, so its link has to be free of holes. In particular it must be in one piece. | Two separate pieces count as a hole of dimension 0. | hole@bow:3
+= 11u4tf61e | This is a contradiction, so \mathcal F(\Delta) must be connected.
+Contradiction | So the graph is connected. | The assumption that it falls apart was wrong. | dual@star:4
++ With it, one can now travel through the shape from facet to facet and never has to jump over a point.
+= ogcl0o18 | Since \mathcal F(\Delta) is connected, \Delta must be pure.
+So the shape is pure | A connected graph means that all facets have the same size. | Lines only join facets of equal size. | dual@strip:5
++ In particular there are no loose edges or triangles besides the $d$-dimensional facets.
+= fjj74c5b | We prove the following theorem using combinatorial methods, but we not
+Other possible proofs | The authors use only counting and trees. They mention that algebra or graph theory could give a shorter proof. | A chordal graph is one in which every long loop has a shortcut. The edges of a stacked shape form such a graph. | dual@strip:3
+= uc5ork11.3 | Let \Delta be d -dimensional and d -fold acyclic.
+Theorem 5.5: the condition | The dimension is $d$ and the shape is $d$-fold acyclic. | From the lemmas we know its counts and that its graph is connected. | dual@star:1
+= 1skiursq | Then \Delta is a stacked complex.
+Theorem 5.5: the claim | It is stacked. | This is the opposite direction of Proposition 5.2. | dual@star:4
++ So for such shapes the hole condition alone forces a simple way of building.
+= g1eoexy | Let T be a spanning tree of \mathcal F(\Delta) .
+A spanning tree | Choose lines of the graph that connect all facets without forming a loop. | Every connected graph has such a tree. In the picture it is gold. | dual@wheel:6
+= aqhi3h2o | Assume \Delta has j facets and order its facets F_1,\ldots,F_j so that
+An order of the facets | Number the facets so that each new one is connected by a tree line to an earlier one. | Start anywhere and follow the tree. | dual@star:3
+= 6n88fa1c | We will show that this order is a stacked shelling of \Delta .
+The claim for this order | It is a stacked order. | So each new facet must bring exactly one new point. That has to be proved, it is not automatic. | dual@strip:4
++ The wheel of six triangles shows what could go wrong: the last triangle brings no new point.
+= r7w6r011 | Each edge in T corresponds to a ridge of \Delta .
+Lines are walls | Each tree line joins two facets with a common wall. | A wall is a ridge, a face with $d$ points. | dual@strip:2
+= 1tpt3uq3p | For each 1<i\leqslant j , T restricted to F_1,\ldots F_i differs from 
+One step of the order | Adding $F_i$ adds one node and one line to the tree. | More lines at once would close a loop, and a tree has none. | dual@strip:3
+= 1bbuchd1h | We will call this edge R_i and note that R_i=F_i\cap F_\ell for some \
+The wall $R_i$ | It is the common wall of $F_i$ and the earlier facet $F_\ell$ to which the tree connects it. | $F_\ell$ need not be the facet just before. | dual@star:4
+= ok2o9519 | We derive from this a collection of intervals in \Delta .
+Blocks from the tree | From this order one gets a list of blocks. | At first it is not clear that they do not overlap. | dual@wheel:4
+= dl4uq4w | One special interval is [\varnothing,F_1] .
+The first block | All faces of $F_1$. | It has $2^{d+1}$ faces. | dual@strip:1
++ For a triangle these are 8 faces, for a tetrahedron 16.
+= 17qrdrj1p | The rest of the intervals are [v_i,F_i] , where v_i=F_i\setminus R_i f
+The other blocks | $v_i$ is the point of $F_i$ that is not on the wall $R_i$. The block contains all faces of $F_i$ with this point. | It has $2^d$ faces. | dual@strip:4
+> $F_i=234,\ R_i=23,\ v_i=4:\quad[4,234]=\{4,24,34,234\}$ | the second facet of the strip
+= 1fnv3yh2r | Let i<j , let \sigma be a face in \langle F_1,\ldots,F_i\rangle , and 
+Is every face in some block? | Take a face $\sigma$ and the first facet $F_m$ that contains it. | We show that $\sigma$ lies in the block of $F_m$. | dual@strip:5
+= 1vz2izi21 | We note that R_m is contained in F_\ell for some \ell<m , and \sigma\n
+The wall belongs to an earlier facet | $R_m$ lies in some $F_\ell$ with $\ell<m$. But $\sigma$ lies in no earlier facet. | So $\sigma$ cannot be a part of the wall $R_m$. | dual@star:4
+= 11w9mvq1s | Therefore it must be that \sigma\notin[\varnothing,R_m] and instead \s
+So it contains $v_m$ | A face of $F_m$ that does not lie in the wall must contain the point opposite to it. | So $\sigma\in[v_m,F_m]$. | cube@3:3
+= 1c02rcz2n | This means that any initial collection of intervals contains the compl
+The blocks cover everything | At every moment the blocks so far contain all faces of the facets so far. | They could still overlap. The next step excludes this by counting. | dual@wheel:5
+= 1r1yilp3o | Since there are j facets in the total facet order, this gives a formul
+Add up the blocks | The first block gives $(1+t)^{d+1}$, each of the $j-1$ others gives $t(1+t)^d$. | The factor $t$ stands for the point $v_i$, which is always there. | tally@2:4
+> $(1+t)^d\bigl((1+t)+(j-1)t\bigr)=(1+t)^d(1+jt)$ | take out the common factor
+= pcd8hi17 | By Lemma 5.3, this is exactly the f -polynomial of \Delta .
+The same number | Lemma 5.3 says that $\Delta$ has exactly these counts. | So the blocks together have as many faces as $\Delta$, for every size. | tally@3:5
+= 14eqbfp1p | By the converse of the addition principle, the intervals must be disjo
+So nothing overlaps | The blocks cover all faces, and their sizes add up to exactly the number of faces. If a face were in two blocks, the sum would be bigger. | The addition principle says: disjoint sets add up. Here it is used backwards. | tally@2:6
++ For the wheel of six triangles the sum is too big: $4(1+6)=28$, but it has only $1+7+12+6=26$ faces. So the wheel cannot be 2-fold acyclic.
+= 1nozta94y | The facet order F_1,\ldots,F_j determines a collection of intervals su
+What has been shown | Each new block starts at a single point, is disjoint from the others, and the first blocks always give the complex of the first facets. | These are the conditions from the second description of stacked shapes in Section 2. | stack@5:2
+= 1ut2msr1y | Therefore F_1,\ldots,F_j is a stacked shelling order, and \Delta must 
+The end of the proof | The order is a stacked order. So $\Delta$ is stacked. | Counting did the main work. | dual@star:4
++ The tree gave the order, and the known number of faces left no room for an overlap.
+= 1qfygp52v | Applying Proposition 5.2 and Theorem 5.5, we see that a d -dimensional
+Both directions | A $d$-dimensional shape is stacked exactly when it is $d$-fold acyclic. | One side is about building, the other about holes. | stack@6:2
+= 3eis811c | This leads immediately to our main result of this section.
+The consequence | Now the conjecture for $k=\dim\Delta$ follows. | Stacked shapes can be tiled, and all shapes in question are stacked. | map@d
++ No computer and no long list is needed for this case.
+= 1gztd0uu | Conjecture 1.3 holds when k=\dim\Delta .
+Corollary 5.6 | If $k$ is the dimension of $\Delta$, Stanley's conjecture is true. | For $k=\dim\Delta-1$ it is false in general, as $\Omega_3$ shows with $k=2$ and dimension 3. | map@d
+= uwsnxlj | block 6. Open Questions
+Section 6: questions | What the authors would like to know next. | These questions are printed as open. We add no answers. | story@4
++ They can be understood with the words of this paper, although answers may be hard to find.
+= 4840gf49 | While our construction gives a counterexample to Conjecture 1.3, our r
+What has been reached | A counterexample on one side, and trees as an explanation on the other. | So the structure behind the numbers is understood, even though the guess was wrong. | map@b
+= e434l93c | Perhaps the most interesting questions in light of Remark 3.5 are in d
+The main question | For which shapes is the conjecture still true? | One looks for an extra condition that excludes the bad examples. | map@o
+= 5it4n738 | We know that \Omega_3 is the lowest dimensional counterexample possibl
+Smallest in one sense | In dimension 2 and below there is no counterexample. So dimension 3 is the lowest possible. | But there could be examples with fewer points or fewer facets. | count@omega:0
+= 17lfrrl2w | What is a minimal counterexample to Conjecture 1.3 with respect to the
+Question 6.1 | What is the smallest counterexample, if one counts faces, points or facets? | The one in the paper has 472 faces, 20 points and 99 facets. | count@omega:0
+= 1gxf2011z | Though our counterexample is three-dimensional, it cannot be embedded 
+It does not fit into our space | $\Omega_3$ is made of solid tetrahedra, but one cannot build it in ordinary space without pieces running through each other. | One reason: some triangles belong to three tetrahedra, for example $ABC$ to $ABCE$, $ABCG$ and $ABCJ$. A triangle has only two sides. | sides@3
+= 1a1pziv1n | It is unknown if non-embeddability is necessary to be a counterexample
+Is that necessary? | Perhaps every counterexample has this defect, perhaps not. | Necessary means: without it there is no counterexample. | sides@2
++ If it were necessary, every shape that can be built in our space would obey the conjecture.
+= 1utz38n1x | Is it possible to find a counterexample to Conjecture 1.3 that embeds 
+Question 6.2, first part | Is there a counterexample that can be built in ordinary space? | Embed means: place it there without crossings. | sides@1
++ A shape in ordinary space has at most two tetrahedra at each triangle, one on each side.
+= ag2vlz24 | In general, is it possible to find a d -dimensional counterexample tha
+Question 6.2, second part | The same question for each dimension $d$. | A flat example would have dimension 2. By Section 5 there is none, so $d\geqslant3$. | hole@sub:
+= tghbqb2u | It is also unknown whether complexes with additional topological or co
+Nicer shapes | Extra structure may exclude counterexamples. | Balls are the most natural candidates. | ball@3
++ The ball $\Gamma$ of this paper is one: it is solid, without holes, and all its points are on the surface.
+= 16p4rds1y | Do all k -fold acyclic simplicial balls have a rank k boolean interval
+Question 6.3, first part | Does every solid ball that is $k$-fold acyclic split into blocks? | $\Gamma$ is such a ball, and there a tiling exists: 16 blocks of four. Our program found one. | ball@5
+= 5qj2x529 | If they do, must there be a decomposition so that the bottoms of these
+Question 6.3, second part | If yes, can the bottoms always be chosen as a complex? | These are the two demands of the conjecture, asked one after the other. | pack@sigma:2:s
+= 1qmiwt52t | Although a bit further afield from the techniques developed in this pa
+Chance | One can also ask about random shapes. | Then one does not ask whether something always holds, but how often. | stack@4:1
+= 1j9oz6q28 | For a fixed triple of k,d,v , there are finite k -fold acyclic complex
+A finite list | With $v$ points there are only finitely many complexes at all. So one can choose one of them at random. | There are $2^v$ subsets of the points, and a complex is a choice of such subsets. | cube@4:0
+= 4btwix32 | Sampling from this set with the uniform distribution, what is the prob
+Question 6.4, first part | Choose each complex with the same probability. How likely is a tiling by blocks? | Uniform means that no complex is preferred. | pack@fan:2:s
+= 1bxurx61b | What is the limiting probability as v goes towards \infty ?
+Question 6.4, second part | What happens to this probability when the number of points grows? | It could go to 1, to 0, or to something between. The paper gives no guess. | stack@8:2
+= l8wqgrl | block Acknowledgements
+Acknowledgements | Thanks to colleagues and reviewers. | Mathematics is done by talking to each other. | story@3
++ Here they are named one by one, with what they did.
+= 1xwsoi42l | The second author would like to thank Jeremy Martin for all his suppor
+Thanks to Jeremy Martin | The second author, Bennet Goeckner, thanks Jeremy Martin for years of support. | Martin is also one of the authors of the paper [5], from which the example $\Psi$ comes. | story@1
+= 1h90llf3e | Both authors thank Steve Klee, Isabella Novik, John Shareshian, and Ma
+Thanks for conversations | Four colleagues helped to present the results well. | How something is explained matters as much as the proof. | -
++ The paper is short, 5 sections and one of questions, and it can be read with few tools.
+= 1xyhuq83y | We are especially grateful to Christos Athanasiadis, Justin Lyle, Alex
+Thanks for comments | Four more people read earlier drafts. | Such readers find gaps before a paper is printed. | -
++ It is good practice to thank them by name.
+= 1e6622k1y | We also thank the anonymous referees for their careful reading and hel
+Thanks to the referees | Referees check a paper for the journal without giving their names. | This paper was refereed and appeared in Combinatorial Theory in 2021. | story@3
+= 1ma9jhx1j | The open-source software Sage [18] was used throughout this project.
+The software | Sage is a free program for mathematics. | The authors put their code online. So others can repeat the checks. | weights@1
