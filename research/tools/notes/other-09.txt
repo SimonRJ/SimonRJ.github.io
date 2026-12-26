@@ -1,0 +1,161 @@
+@s n | The number of different symbols.
+@s n! | The number of ways to put $n$ symbols in order.
+@s \sum_{i=1}^{n}i! | The sum $1!+2!+\dots+n!$, the conjectured shortest length.
+@s w | The weight of the cheapest path.
+@l i | A counter that runs from 1 to $n$.
+@l k | The length of a superpermutation.
+@l k | How many new symbols are needed for the next order. | @34
+@l s | One order of the symbols.
+@l t | The order that comes after $s$.
+@l o | The starting order $12\dots n$.
+@l w | The weight of the cheapest path.
+@l − | Leave out this many symbols.
+= 29pc4q2x | A superpermutation on n symbols is a string that contains each of the 
+What a superpermutation is | It is a word in which every possible order of $n$ symbols appears somewhere without gaps. | For three symbols there are 6 orders. The word 123121321 contains them all. | try3
++ What is this about? Imagine a lock with a keypad and a code that uses each of $n$ digits once. You may type without a break, and the lock always looks at the last $n$ digits. What is the shortest text that surely opens it?
+= 1wqfglj1y | The shortest superpermutation on n symbols was conjectured to have len
+The old guess | People guessed that the shortest word has length $1!+2!+\dots+n!$. | For $n=3$ this is $1+2+6=9$. | growth@2
+> $1!+2!+3!+4!+5!=1+2+6+24+120=153$ | the guess for five symbols
+= 3di9pl10 | The conjecture had been verified for n\leq 5 .
+Where it was known | Computers had confirmed the guess for up to 5 symbols. | For 5 symbols the length is 153. | known@5
+= 81ja5w1h | We disprove it by exhibiting an explicit counterexample for n=6 .
+The guess is false | For 6 symbols the authors found a word that is shorter. | One such word is enough to disprove a guess about all $n$. | known@6
++ This is a short paper from 2014 by Robin Houston. The result was easy to check, since a computer can test the word in a moment. After it, the search for short words became popular again.
+= c18hih46 | This counterexample was found by encoding the problem as an instance o
+How it was found | The search was turned into a travel problem with one-way roads. A program that finds good routes quickly did the rest. | A good translation lets one use existing programs. | circuit
+= acjm9513 | block 1 The Minimal Superpermutation Problem
+The problem | This section tells the history and shows the usual way to build such words. | It explains why the old guess was believable. | growth@4
+= 29pc4q2x.2 | A superpermutation on n symbols is a string that contains each of the 
+The definition again | All $n!$ orders must appear as pieces of the word, with neighbouring symbols. | The pieces may overlap. That is what makes the word short. | windows@1
+= 1phku9b1x | For the sake of concreteness, we’ll assume that the n symbols are the 
+Digits as symbols | The symbols are called $1,2,\dots,n$. | Any other names would do as well. | rename@0
+= 15qa2yz45 | The problem of finding minimal-length superpermutations was posed by A
+The origin | Ashlock and Tillotson asked for the shortest words. They had words of length $1!+\dots+n!$ and guessed that nothing is shorter. | “Suffice” means: words of this length exist. | growth@5
+= 1pz0s6t3c | There is a simple construction that takes a superpermutation on n-1 sy
+From n−1 to n symbols | A word for $n-1$ symbols can be made into one for $n$ symbols. It becomes $n!$ longer. | So $9$ becomes $9+24=33$. | growWord@3
+> $1+2=3,\quad 3+6=9,\quad 9+24=33,\quad 33+120=153$ | each step adds $n!$
+= 19fn2na2i | Iterating this construction gives a sequence of palindromic superpermu
+Palindromes | Repeat this from the word 1. Each result reads the same forwards and backwards. | The lengths are 1, 3, 9, 33, 153 and so on. | growWord@2
+= 11qe17nt | The construction is the following.
+How it is built | The next sentences give the steps. | One can carry them out by hand for small $n$. | block@0
+= 8r4in667 | Order the (n-1)! permutations of n-1 symbols according to the order th
+One order becomes n orders | Take each old order $s$ and put the new symbol $n$ behind it. Then move the first symbol to the end, again and again. | After $n-1$ moves $sn$ has become $ns$. This gives $n$ orders. | block@2,1
+> $123\,|\,4\,|\,123:\quad 1234,\ 2341,\ 3412,\ 4123$ | the order 123 with the new symbol 4
+= 1wssq5823 | Finally eliminate overlap between adjacent permutations to obtain a su
+Overlap them | Write neighbouring orders so that equal parts lie on top of each other. | Only then does the word become short. | prices@1
+= 1v3fxbe1s | For example, the superpermutation 121 on two symbols gives the sequenc
+An example | The word 121 contains the orders 12 and 21. | They are the input for three symbols. | try3@4
+= 1b0esi03j | The permutation 12 is expanded to 123, 231, 312, and the permutation 2
+Two blocks of three | 12 gives 123, 231, 312. And 21 gives 213, 132, 321. | These are all 6 orders. | rotate@3
+= 190xjc511 | Overlaps are eliminated to yield 123121321.
+The finished word | After overlapping, 123121321 is left. It has 9 digits. | Without overlaps the six orders would need 18 digits. | rotate@5
+> $123\,1\,2\ +\ 21321\ \to\ 123121321$ | the blocks 12312 and 21321 share the digit 2: $5+5-1=9$
+= q7rpuy48 | It is easy to show, by exhaustive enumeration using a computer, that f
+Small cases are certain | For up to 4 symbols a computer tried everything. The palindromes are shortest, and there is only one shortest word if names do not matter. | A small program for this page confirmed this for 3 and 4 symbols. | waste@6
+> $3+24+6=33$ | four symbols: the first three digits, then 24 orders and 6 wasted digits
+= 15b3m0e2j | Johnston [7] showed that uniqueness fails for n\geq 5 : there is more 
+Many words of the same length | From 5 symbols on there are several words of the conjectured length. | So the palindrome is no longer special. | rename@4
+= c9464n4b | More recently Benjamin Chaffin used a clever exhaustive computer searc
+Five symbols | Benjamin Chaffin found all eight shortest words with 5 symbols. Nothing is shorter than 153. | His program asks how many orders fit if only a few symbols are wasted. | waste@3
+= 13ccxe134 | The minimal length is still unknown for n\geq 6 , but we can show that
+Six and more | The shortest length is not known from 6 symbols on. But it is smaller than the guess, always. | One saved symbol for $n=6$ is passed on to every larger $n$. | chain@9
+= yx7y1ay | block 2 The Travelling Salesman Problem
+The travel problem | This section turns words into routes. | Then programs for routes can search for words. | graph3
+= 1qlwcib2s | The Travelling Salesman Problem (TSP) is the problem of finding a mini
+Visit every town | In the Travelling Salesman Problem one visits every town once and returns home as cheaply as possible. | Such a round trip through all towns is called a Hamiltonian circuit. | circuit@6
+= 12y5sr31q | We are interested mainly in the asymmetric TSP, where the graph is dir
+One-way prices | Here the way from a town to another can cost more than the way back. | From 123 to 231 one new digit is needed, but two from 231 to 123. | graph3@1
+= fcxqr62v | For an n -symbol alphabet, we may construct a complete directed graph 
+Orders are towns | Each order of the symbols is a town. Roads go from every town to every other town. | For 6 symbols there are 720 towns. | routes@6
+= 7loqlf2i | The weight of the edge from s to t is the least 0\leq k\leq n such tha
+What a road costs | Count how many new digits are needed to write $t$ after $s$, with as much overlap as possible. | The end of $s$ and the beginning of $t$ must agree. | glue@0,9
+> $1234\to3421:\ k=2$ | the last two digits 34 agree with the first two of 3421; the last three, 234, do not agree with 342
+= 1t6yszn2j | Then a minimum-weight Hamiltonian path in this graph corresponds to a 
+The cheapest route is the shortest word | Follow a route and write only the new digits. The result is a superpermutation. | Fewer new digits mean a shorter word. | circuit@5
+= 18inzr72p | The length of the corresponding superpermutation is n+w where w is the
+From weight to length | The first town costs $n$ digits. All others together cost $w$. | For $n=3$ the best path has $w=6$, and $3+6=9$. | circuit@4
+> $w=1+1+2+1+1=6,\qquad 3+6=9$ | the route 123, 231, 312, 213, 132, 321
+= 4orrcj2u | So far this is not quite an instance of the TSP, since we are looking 
+A path, not a round trip | The word may begin and end anywhere. But the travel problem asks for a round trip. | So the two problems do not match yet. | patho@1
+= ur2cj11v | To relate it to the TSP it is sufficient to change the weights of cert
+A small repair | Change some prices to 0. | Then the way home costs nothing. | patho@2
+= axgain25 | Specifically, let o be the identity permutation 12\dots n and let the 
+Free roads to the start | $o$ is the order $12\dots n$. Every road that leads to $o$ becomes free. | One may choose $o$ freely, because the symbols can be renamed. | patho@2
+= j435892w | A minimum-weight Hamiltonian circuit on the resulting graph correspond
+The same best route | Cut the cheapest round trip just before $o$. What is left is the cheapest path from $o$. | So a solver for round trips finds the word. | patho@3
+= tcx1fx3t | The TSP has been intensively studied, and though it is NP-hard – hence
+Hard, but often solvable | No fast method is known that works for every travel problem. Still there are very good programs. | NP-hard names a class of problems of this kind. | routes@4
+= 1paecoi30 | In particular we used Concorde [2], which finds provably-minimal solut
+Two programs | Concorde proves that its route is the best. LKH is fast and uses chance, but proves nothing. | The authors used both, each for what it does well. | luck@20
+= 15i6umr5e | Concorde only works for the symmetric TSP, so to apply Concorde it was
+Remove the direction | Concorde needs prices that are equal in both directions. A known trick doubles the number of towns for this. | 720 towns become 1440. | double
+= or40453t | We were able to use Concorde to solve the five-symbol instance in 1929
+Five symbols are confirmed | Concorde needed about 32 minutes to prove that 153 is the best for 5 symbols. | Chaffin had found the same by another method. | clock@0
+> $1929.02/60\approx32.2$ | minutes
+= 1hlovw332 | We have not found an exact solution to the six-symbol instance – Conco
+Six symbols remain open | Here Concorde stopped with an error after several days. | So the best length for 6 symbols was not proved. | clock@2
+= m9j93a1m | Nevertheless we conjecture it is within reach of current technology.
+A hope | The authors think that the exact answer can be reached. | This is an opinion, not a result. | known@6
+= 1p3x9cy7i | On the other hand, we were able to falsify the minimal-length conjectu
+The counterexample | LKH found a round trip of weight 866. The word has $6+866=872$ digits, one less than 873. | To disprove the guess one shorter word is enough. It need not be the shortest. | certificate@29
+> $575\cdot1+141\cdot2+3\cdot3=866$ | the 719 steps of the word: 575 cost one digit, 141 cost two, 3 cost three
+= 1euanxu2s | Since LKH supports the asymmetric TSP directly, it was not necessary t
+No doubling needed | LKH can work with one-way prices. | So 720 towns are enough. | double@0
+= 4zq76w41 | The first superpermutation of length 872 was found on the 9228th run –
+Patience | The word appeared in run number 9228. Each run took 2 to 4 seconds. | Together this is between 5 and 10 hours on a laptop. | luck@40
+> $9228\cdot2/3600\approx5.1,\quad 9228\cdot4/3600\approx10.3$ | hours
+= oxple55w | The parameters used were: BACKTRACKING = YES MAX_CANDIDATES = 6 SYMMET
+The settings | These lines tell LKH how to search. For example, only 6 good neighbours of each town are considered. | With them others can repeat the search. | swap@2
+= yjpg8p14 | block 3 A short superpermutation on six symbols
+The word itself | This section prints the word with 872 digits. | Anyone can check it. | certificate@10
+= 1xvcxtm2s | The following superpermutation on six symbols has length 872, which is
+One less than the guess | $1!+2!+\dots+6!=873$, but the word has 872 digits. | For this page a program found all 720 orders in it, each exactly once. | certificate@29
++ Why is every order found only once? The word has $872-5=867$ windows of six digits. 720 of them are orders, and they are all different. The other 147 contain a digit twice.
+= 1a9r1a23g | The recursive construction described in Section 1 may then be used to 
+All larger numbers too | Use the construction from Section 1 on this word. For 7 symbols it gives $872+5040=5912$ digits, one below the guess 5913. | It never uses that the word is a palindrome. | chain@8
+> $872+7!=872+5040=5912<5913$ | the program for this page built this word and found all 5040 orders
+= 79723vd | block 4 Remarks
+Remarks | The last remarks look at the method and at open questions. | They were written in 2014. | pipe
+= 1ivy4tw33 | General-purpose solvers for NP-hard problems – SAT, SMT, TSP, etc. – a
+Strong general programs | Programs for hard general problems can help in many parts of mathematics. | SAT and SMT solvers search for values that satisfy given logical conditions. | pipe@1
+= v7vw6c52 | The world of pure mathematics has been slow to exploit this opportunit
+A new habit | Pure mathematics began only slowly to use such programs. One success was the Erdős Discrepancy Problem. | There a SAT solver settled a special case. | luck@30
+= o6x3xw3w | It seems plausible that the minimal superpermutation problem for n=6 c
+How long for six symbols? | The authors guess that weeks or months of computing could be enough. | Later the length was shown to be at least 867. The exact value is not known to this page. | known@6
++ What happened later? In 2018 a general lower bound became known: $n!+(n-1)!+(n-2)!+n-3$. For $n=6$ it gives 867. In the same year Greg Egan published a construction with $n!+(n-1)!+(n-2)!+(n-3)!+n-3$ digits. For $n=7$ this is 5908, and later 5906 was reached.
+= 1e5jbgq28 | More generally, these instances seem to present an interesting challen
+A challenge | Such travel problems are also a good test for the solvers themselves. | They have very much symmetry, and many roads cost the same. | graph3@2
+= 1kzups7k | block 5 Ancillary files
+Extra files | This section lists the files that belong to the paper. | They make the result easy to check. | pipe@3
+= 1e4t40l1m | Several ancillary files are included, listed with the arXiv abstract.
+Where they are | The files are stored next to the paper on arXiv. | Everybody can download them. | pipe
+= 3q3896w | block Python scripts and their output
+The scripts | These are small programs in the language Python. | Each one does a single step. | pipe@2
+= qjcyx92y | mkatsp.py Generate an instance of the asymmetric TSP representing the 
+Write the travel problem | This script writes all towns and prices for a chosen $n$. | For $n=6$ the table has $720\cdot720$ places. | graph3@3
+= m9smefw | The output is a TSPLIB file of type ATSP.
+The file format | TSPLIB is a common format for travel problems. ATSP stands for the one-way kind. | So other programs can read the file. | pipe@0
+= hkni361j | The files 5.atsp and 6.atsp are the output of this script for n=5 and 
+Two results | There is one such file for 5 symbols and one for 6. | The first was for testing, the second gave the discovery. | routes@5
+= 1xpojqh34 | symmetrise.py Apply the Jonker-Volgenant transformation to transform a
+Make it symmetric | This script does the doubling of the towns. | The result can be given to Concorde. | double@2
+= vpstlw20 | The files 5.tsp and 6.tsp are the result of applying this to 5.atsp an
+Again two results | These are the doubled problems for 5 and 6 symbols. | They have 240 and 1440 towns. | double@3
+= 2pcgad2d | mkpalindromic.py Produce a simple palindromic superpermutation on the 
+Build the palindrome | This script builds the usual word, as in Section 1. | Its length is the old guess. | growWord@4
+= 8g4j9e21 | printtour.py Take a tour produced by LKH and print the corresponding s
+From route to word | This script writes the word that belongs to a route found by LKH. | It writes the first town and then only new digits. | pipe@2
+= p4hpyy1i | splitsuperperm.py Split a superpermutation into permutations.
+Cut the word | This script finds the orders inside a word. | It undoes the overlapping. | windows@6
+= j3w9x745 | This is useful for analysing the structure of a superpermutation, and 
+A simple test | Sort the orders and compare them with the full list. Then one sees whether any is missing. | This test does not depend on how the word was found. | try3@2
+= cqcjdrf | block Other files
+More files | The other files are records and settings. | They show what the programs really did. | pipe@1
+= uv73521i | concorde-output-5-symbols.txt The log of running Concorde on 5.tsp.
+The record of Concorde | It shows how the case of 5 symbols was solved. | It belongs to the 32 minutes from Section 2. | clock@0
+= 9x9awe13 | 6.par The parameter file used to run LKH on 5.atsp.
+The settings for LKH | This file holds the settings from Section 2. | The text says that it was used on the file for 5 symbols. Its name suggests the file for 6. | swap@3
+= 1nov2zj21 | 6.866.lkh The first tour of weight 866 obtained when running LKH with 
+The first good route | This file holds the route of weight 866. | The text names the settings file 5.par. Probably 6.par is meant, since only that one is listed. | swap@0
+= e2je5g2b | superperm-6-866.txt The superpermutation of length 872, obtained by ru
+The word as a file | This file contains the word with 872 digits. | It was made from the route by the script. | jumps@2
