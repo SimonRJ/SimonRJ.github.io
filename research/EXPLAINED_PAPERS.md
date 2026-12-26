@@ -33,7 +33,7 @@ The page fetches the text from arXiv, so the workspace must be able to reach `ar
 - [x] opac-017
 - [x] opac-020
 - [x] opac-030
-- [ ] opac-021 and opac-022 (the same paper, two pages)
+- [x] opac-021 and opac-022 (the same paper, two pages)
 - [ ] stanley-01b, stanley-04
 - [ ] other-06, other-08, other-09, other-11, other-12, other-15, other-16
 
