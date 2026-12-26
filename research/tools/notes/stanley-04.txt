@@ -1,0 +1,2055 @@
+@s \mathbb{F}_{2} | The field with the two members 0 and 1.
+@s \pi_{1}(X) | The fundamental group: all loops in $X$.
+@s b^{(2)}_{j}(X) | The $j$-th $\ell^2$-Betti number: the size of the homology of the universal cover, compared with the group.
+@s b^{(2)}_{j}(X;\mathbb{F}_{2}) | The same number, calculated modulo 2.
+@s \gamma_{j}(K) | The $j$-th $\gamma$-number: the coefficient of $t^j(1+t)^{d-2j}$ in $h$.
+@s \gamma_{K}(t) | The polynomial with the $\gamma$-numbers as coefficients.
+@s h_{K}(t) | The $h$-polynomial. It contains the same information as the face numbers.
+@s h_{K}(-1) | The value of the $h$-polynomial at $-1$.
+@s \mathbb{R}\mathcal{Z}_{K} | The space of cubes that is built from $K$.
+@s f_{0}(K) | The number of vertices.
+@s f_{i}(K) | The number of faces of dimension $i$.
+@s f_{1}(K) | The number of edges.
+@s f_{i-1}(K) | The number of faces with $i$ vertices.
+@s \chi | The Euler characteristic: an alternating sum.
+@s |\sigma| | The number of vertices of $\sigma$.
+@s \lk_{K}(\sigma) | The link: the faces around $\sigma$ without a vertex of it.
+@s \lk_{K}(v) | The link of the vertex $v$.
+@s \lk_{K}(e) | The link of the edge $e$.
+@s \lk_{T}(v) | The link of $v$ in $T$.
+@s \lk_{F_{H}}(\tau_{i}) | The link of $\tau_i$ in $F_H$.
+@s \lk_{B}(\tau_{i}) | The link of $\tau_i$ in $B$.
+@s \lk_{M}(a) | The link of $a$ in $M$.
+@s \st_{K}(\sigma) | The star: all faces that form a face together with $\sigma$.
+@s N_{K}(v) | The neighbours of $v$.
+@s N_{K}[v] | The neighbours of $v$ and $v$ itself.
+@s N_{B}(v) | The neighbours of $v$ in $B$.
+@s \mathcal{O}_{j} | The octahedral sphere of dimension $j$.
+@s \mathcal{O}_{j-1} | The octahedral sphere of dimension $j-1$.
+@s A_{\Gamma} | The right-angled Artin group of the graph $\Gamma$.
+@s W_{K} | The right-angled Coxeter group of $K$.
+@s G_{K} | The fundamental group of the space of cubes.
+@s \Sigma_{K} | The Davis complex: the universal cover of the space of cubes.
+@s \mathbb{R}\mathrm{DJ}_{K} | The real Davis–Januszkiewicz space.
+@s (\mathbb{R}\mathbb{P}^{\infty})^{V} | A product of infinite projective spaces, one for each vertex.
+@s (D^{1},S^{0})^{K} | The coordinates of one face run through a segment, the others only through its ends.
+@s \tilde{X} | The universal cover of $X$.
+@s C_{\bullet}(\tilde{X}) | The chains of the universal cover.
+@s C_{j}(\tilde{X}) | The chains of dimension $j$ of the universal cover.
+@s C^{j}(X;M) | The cochains of degree $j$ with values in $M$.
+@s C_{j}(X;M) | The chains of degree $j$ with values in $M$.
+@s H^{j}(X;M) | Cohomology in degree $j$ with values in $M$.
+@s H_{n-j}(X;M) | Homology in degree $n-j$ with values in $M$.
+@s H_{j}(X;\mathcal{D}_{G}) | Homology with values in the division ring $\mathcal D_G$.
+@s H^{j}(X;\mathcal{D}_{G}) | Cohomology with values in the division ring $\mathcal D_G$.
+@s \Hom | All maps that respect the action.
+@s \Tor^{kG}_{j} | Measures what the tensor product over $kG$ fails to see.
+@s \Tor | Measures what the tensor product fails to see.
+@s \otimes_{kG} | The tensor product in which elements of $kG$ may move across.
+@s \otimes_{k} | The tensor product over $k$.
+@s \mathcal{D}_{G} | The Hughes-free division ring of $kG$.
+@s \mathcal{D}_{H} | The part of $\mathcal D_G$ that belongs to the subgroup $H$.
+@s \widehat{\mathcal{D}} | Laurent series with coefficients in $\mathcal D$.
+@s \mathcal{E}[[u]] | Power series in $u$ with coefficients in $\mathcal E$.
+@s \mathcal{E}((u)) | Laurent series in $u$ with coefficients in $\mathcal E$.
+@s \mathbb{F}_{2}((u)) | Laurent series in $u$ over $\mathbb F_2$.
+@s \rk_{\mathcal{E}} | The rank over the division ring $\mathcal E$.
+@s \rk_{\mathcal{D}_{G}} | The rank over $\mathcal D_G$.
+@s T_{G} | The product $\mathcal D\otimes_k\mathcal D$, on which $G$ acts between the two factors.
+@s z_{e} | The basic element that belongs to the edge $e$.
+@s U_{x} | The product of the weights from the root to $x$.
+@s U_{gx} | The product of the weights from the root to $gx$.
+@s U_{go} | The product of the weights from the root to $go$.
+@s G_{s} | The elements of $G$ that fix $s$.
+@s k[E] | The space with the edges as a basis.
+@s k[V] | The space with the vertices as a basis.
+@s [G:H] | The index: the number of copies of $H$ that fill $G$.
+@s \inf_{H} | The infimum over all subgroups $H$.
+@s \dim_{\mathcal{D}_{G}} | The dimension over the division ring $\mathcal D_G$.
+@s \Delta_{i} | Steenrod's map: a sum of pairs of faces.
+@s \Delta_{i-1} | Steenrod's map with the next lower number.
+@s \Delta_{p} | Steenrod's map with the highest number.
+@s \beta_{j}(T;\mathbb{F}_{2}) | The $\ell^2$-Betti number of the space of cubes of $T$ modulo 2, divided by its number of corners.
+@s \beta_{k}(T;\mathbb{F}_{2}) | The $\ell^2$-Betti number of the space of cubes of $T$ modulo 2, divided by its number of corners.
+@s \kappa(T) | The sum of $(-\frac12)$ to the number of vertices, over all faces.
+@s \kappa(A) | The number $\kappa$ of $A$.
+@s \kappa(M) | The number $\kappa$ of $M$.
+@s C_{\sigma} | The cochains on the cubes of type $\sigma$.
+@s s_{\eta} | The number $d-|\eta|$.
+@s \Lambda_{b}(\eta) | A short complex: one matrix between two spaces.
+@s \Lambda(\eta) | The product of these short complexes.
+@s \Lambda^{q}(\eta) | The part of degree $q$ of this product.
+@s A_{b,\eta} | The matrix without the columns of $\eta$.
+@s \Phi(s) | The product $s(s-2)(s-4)\cdots$ with $r$ factors.
+@s B^{n} | The part of degree $n$ of the large complex.
+@s H^{r}(B) | The cohomology of the large complex in degree $r$.
+@s F(x) | A polynomial made from the faces of $K$.
+@s \theta^{r} | Differentiate and divide by $x$, $r$ times.
+@s \gamma_{2}(K) | The third $\gamma$-number. The theorem asks when it is 0.
+@s \gamma_{r}(K) | The number that is shown to be at least 0.
+@s \gamma_{K}^{(r)}(0) | The $r$-th derivative of the $\gamma$-polynomial at 0.
+@s K/e | The complex after contracting the edge $e$.
+@s K_{1} | One cap: a side closed by a new vertex.
+@s K_{2} | The other cap.
+@s K^{\prime} | The double of $K$ at a vertex.
+@s F_{H} | The full part of $B$ on $H$, $p$ and all $y_i$.
+@s V(F_{H}) | The vertices of $F_H$.
+@s \mathcal{K} | The smallest counterexample.
+@s f_{0}(M) | The number of vertices of $M$.
+@s f_{1}(M) | The number of edges of $M$.
+@s \deg v | The number of neighbours of $v$.
+@s E^{1}_{q,t} | The first page of the spectral sequence.
+@s Z_{q} | The union of all blocks up to dimension $q$.
+@s M_{c} | The values at the midpoint of the cube $c$.
+@s \{-1,1\}^{R} | A choice of a sign for each vertex in $R$.
+@l X | The space.
+@l X | A space, a part of which is called $A$. | @151
+@l X | The space. | @177
+@l X | The vertices of $L$ with 4 neighbours. | @1035
+@l A | A part of the space $X$.
+@l A | A matrix. | @195
+@l A | The link of $\sigma$ in the common link $B$. | @773
+@l K | The simplicial complex, mostly a flag sphere.
+@l V | The set of vertices.
+@l G | A group.
+@l M | A module: the values of chains and cochains.
+@l M | The left side of the border map. | @266
+@l M | A module. | @341
+@l M | A flag homology sphere. | @735
+@l N | A module or a normal subgroup.
+@l H | Homology or cohomology.
+@l H | A subgroup. | @199
+@l H | Homology, cohomology or a subgroup. | @219
+@l H | An exposed ridge. | @824
+@l F | A map from the vertices into power series.
+@l F | A polynomial made from the faces. | @638
+@l F | The full part of $B$ on $H$, $p$ and all $y_i$. | @855
+@l E | The set of edges of the tree.
+@l E | A full sphere of one dimension less. | @686
+@l R | The number ring: whole numbers, fractions or $\mathbb F_2$.
+@l R | A ring. | @195
+@l R | One member of each orbit. | @308
+@l R | The vertices neither in $\eta$ nor in its link. | @572
+@l B | The group without the letter $x$, or a block.
+@l B | The large complex. | @551
+@l B | The common link of $a$ and $b$. | @768
+@l C | Chains, cochains or a subgroup.
+@l D | A segment.
+@l L | A second complex.
+@l L | The link of $a$. | @773
+@l L | The link of $v$. | @1035
+@l S | A set or a pair of points.
+@l S | The symmetric tensors. | @405
+@l S | A set of vertices. | @625
+@l I | The sums of a tensor and its mirror image.
+@l T | A module or a flag complex.
+@l U | A product of weights.
+@l U | A full subcomplex. | @735
+@l W | A right-angled Coxeter group.
+@l P | A free resolution.
+@l Y | One copy of the space of the link.
+@l Z | The union of blocks.
+@l Q | A clique: vertices that are all joined.
+@l J | An index.
+@l d | One more than the dimension of $K$.
+@l n | The dimension of the duality.
+@l n | A degree. | @611
+@l n | The dimension of the ball. | @682
+@l n | The number of vertices of $M$. | @1001
+@l k | A field.
+@l k | A degree. | @723
+@l k | A second index. | @835
+@l j | A degree.
+@l j | The dimension of the sphere. | @676
+@l i | An index.
+@l i | The dimension of the link $M$. | @975
+@l t | A variable.
+@l t | An element that moves one level up. | @199
+@l t | The second degree of the spectral sequence. | @511
+@l t | A variable or a basis tensor. | @551
+@l r | The number of the $\gamma$-number that is studied.
+@l s | A generator, a member of a set or a simplex.
+@l s | A number: one more than the dimension of a link. | @551
+@l q | A degree.
+@l q | The vertex that completes $H$ outside $B$. | @827
+@l q | A vertex of $Q$. | @948
+@l p | A prime number, or an element of the resolution.
+@l p | The smallest degree with cohomology. | @421
+@l p | The vertex that completes $H$ inside $B$. | @827
+@l m | An element of the module.
+@l m | The number of vertices. | @557
+@l b | An element of the division ring.
+@l b | A Betti number. | @10
+@l b | An element of the division ring. | @219
+@l b | The number of the matrix. | @592
+@l b | A vertex. | @672
+@l a | An element of the division ring.
+@l a | A cocycle. | @433
+@l a | A number of vertices. | @562
+@l a | A vertex. | @672
+@l c | A cochain or a cube.
+@l c | A vertex. | @1039
+@l e | An edge.
+@l e | A basis vector. | @415
+@l e | An edge. | @666
+@l f | A face number or a cochain.
+@l g | An element of the group.
+@l h | The $h$-polynomial.
+@l h | The number of the other regions. | @802
+@l u | A variable that commutes with everything.
+@l u | A vertex. | @932
+@l v | A vertex.
+@l w | An element of the group or a vertex.
+@l w | A cochain. | @451
+@l w | A vertex. | @670
+@l x | A vertex, or an element of a ring.
+@l x | A variable. | @640
+@l x | A vertex. | @666
+@l y | A vertex, or an element of a ring.
+@l y | The number $(1-x^2)/4$. | @653
+@l y | A vertex. | @666
+@l z | An element that belongs to an edge.
+@l z | A vertex. | @932
+@l o | The root of the tree.
+@l \gamma | The $\gamma$-numbers.
+@l \chi | The Euler characteristic.
+@l \sigma | A face.
+@l \tau | A face.
+@l \tau | The exchange of the two factors. | @405
+@l \tau | A face. | @551
+@l \eta | A face, mostly the smaller one of two.
+@l \delta | The coboundary: it raises the degree by 1.
+@l \partial | The border map.
+@l \rho | A map of $kG$ into power series.
+@l \psi | A map of $kG$ into a division ring.
+@l \varphi | The map that takes the diagonal.
+@l \varepsilon | A choice of signs.
+@l \alpha | An index, or an isomorphism.
+@l \beta | An index, or an $\ell^2$-Betti number.
+@l \Gamma | A graph.
+@l \Sigma | The Davis complex.
+@l \Delta | Steenrod's map.
+@l \Lambda | A small complex made of matrices.
+@l \Phi | The product $s(s-2)(s-4)\cdots$.
+@l \lambda | The number that belongs to a vertex.
+@l \theta | Differentiate and divide by $x$.
+@l \kappa | A weighted count of all faces.
+@l \ell | The length of the border of a region.
+@l \mathcal{D} | The Hughes-free division ring of $kG$.
+@l \mathcal{E} | A division ring.
+@l \mathcal{K} | The smallest counterexample.
+@l \mathcal{O} | An octahedral sphere.
+@l \mathcal{T} | The tree.
+@l \mathcal{Z} | Part of the name of the space of cubes.
+@l \mathbb{F} | A finite field.
+@l \mathbb{P} | A projective space.
+@l \bigoplus | The direct sum: all parts side by side.
+@l \oplus | The direct sum: side by side.
+@l \otimes | The tensor product.
+@l \cong | Is the same up to names.
+@l \longrightarrow | A map from left to right.
+@l \setminus | Without.
+@l ∙ | A place holder: all degrees at once.
+@l im | The image: everything that is reached.
+@l 𝜑 | The map that takes the diagonal.
+@l \varnothing | The empty set.
+= 1qaxemb3t | We prove Singer vanishing for finite aspherical Poincaré duality compl
+The first result | Certain numbers of a space vanish. They belong to finite spaces with duality whose groups almost fit into a right-angled Artin group. | “Virtually” means: a subgroup of finite index is enough. | dual@4,1
+= x5cfez2y | As an application, we prove Gal’s conjecture by showing that every fla
+The second result | It is used to prove Gal's conjecture for every flag sphere over the field with two elements. | The numbers $\gamma$ count faces in a clever way. This is a preprint, not yet checked by referees. | gamma@6
++ Why $\gamma$? For flag spheres the $h$-numbers contain a large part that is always there. The $\gamma$-numbers count what is left.
+= d2hsg234 | Furthermore, in dimensions at least three, we show that \gamma_{2}=0 c
+The third result | From dimension 3 on, the case $\gamma_2=0$ is described completely. | These spheres can be built from the simplest one, step by step. | reduce@3,1
+= rrb8kti | block 1. Introduction
+1. Introduction | The problems, the theorems and the plan. | The main words are explained along the way. | road@0
+= awdczh3o | The Singer conjecture predicts that the \ell^{2} -Betti numbers of the
+The Singer conjecture | For a closed aspherical manifold only the middle $\ell^2$-Betti number can be different from 0. | “Aspherical” means: the universal cover has no holes of any kind. | dual@4,2
++ An $\ell^2$-Betti number compares the holes of an endless space with the size of its group. In a finite cover one divides the usual number of holes by the number of sheets. For larger and larger covers this has a limit.
+= haw6tz15 | We write \mathbb{F}_{2} for the field with two elements.
+Two numbers only | $\mathbb F_2$ has the members 0 and 1, and $1+1=0$. | So plus and minus are the same. | swap@2,0
+= x9bgq53h | Let X be a finite connected aspherical simplicial complex that satisfi
+Theorem 1.1, the space | A finite connected space, put together from simplices. It is aspherical and has duality in dimension $n$. | “All local coefficients” is a strong form of duality. | block@3
+= lqic8e1s | If a subgroup of finite index in \pi_{1}(X) embeds in a right-angled A
+Theorem 1.1, the group | A subgroup of finite index lies in a right-angled Artin group. | Many important groups have this property. | raag@0
+= thvf6ph | b^{(2)}_{j}(X)=b^{(2)}_{j}(X;\mathbb{F}_{2})=0
+The formula | Both kinds of Betti numbers are 0 in degree $j$. | One counts with real numbers, the other with $\mathbb F_2$. | dual@5,2
++ So a theorem about real numbers is proved with a calculation modulo 2. The reason is that the diagonal argument in Section 4 needs $1+1=0$.
+= rjd1t5h | for all j with 2j\neq n .
+For which $j$ | For all degrees but the middle one. | The middle is $j=n/2$. It exists only if $n$ is even. | dual@6,1
+= tqtp3u39 | Here b^{(2)}_{j}(X) is the j th \ell^{2} -Betti number of the universa
+The two symbols | The first number is the usual $\ell^2$-Betti number. The second is its version modulo 2. | It was introduced in an earlier paper. | tower@2,8
+= 15gf8421g | We recall these notions and the duality condition in Section 4.
+Where they are explained | In Section 4. | There the word duality is made exact, too. | road@2
+= 12p5tf829 | The inequality b^{(2)}_{j}(X)\leq b^{(2)}_{j}(X;\mathbb{F}_{2}) shows 
+One implies the other | The number modulo 2 is at least as large. So if it is 0, the usual one is 0, too. | Both are never negative. | tower@3,4
+= 124owa22c | For every odd prime p , the mod- p Singer conjecture fails in its homo
+Not for odd primes | For $p=3,5,7,\ldots$ the same statement is false. | So the number 2 plays a special role in the proof. | swap@3,2
+= i2w97a3a | Every closed aspherical n -manifold has the homotopy type of a finite 
+Manifolds are included | Closed aspherical manifolds fulfil the conditions on the space. | For $\mathbb F_2$ one need not care about orientation. | block@0
+= b60o413i | Thus Theorem 1.1 proves the Singer conjecture for closed aspherical ma
+So for manifolds | The Singer conjecture holds if the group almost lies in a right-angled Artin group. | This is a special case of Theorem 1.1. | dual@4,1
+= kf8lmz1i | We next describe the consequences of Theorem 1.1 for face numbers.
+Now to faces | The next part is about counting the faces of spheres. | At first sight it has nothing to do with groups. | gamma@2
+= 1nni9cvu | Let R be \mathbb{Z} , \mathbb{Q} , or \mathbb{F}_{2} .
+Which numbers | $R$ stands for whole numbers, for fractions or for $\mathbb F_2$. | Homology depends on this choice. | swap@2,0
+= sa30yd4a | An R -homology (d-1) -sphere is a finite simplicial complex of dimensi
+Homology sphere | Around each face the complex looks like a sphere, as far as homology can see. | It need not be a true sphere. | link@3,0
++ In dimension 2 this gives nothing new: all homology spheres are true spheres. From dimension 3 on there are others. A famous one was found by Poincaré.
+= 1j13a2l23 | Here ¦\sigma¦ denotes the number of vertices of \sigma , and we regard
+The size of a face | $|\sigma|$ is the number of its vertices. The empty complex counts as a sphere of dimension $-1$. | This makes the formulas uniform. | sphere@0
+= yfbfoh2r | A simplicial sphere is a triangulation of a topological sphere, and we
+Two words | A simplicial sphere is a sphere cut into simplices. The word sphere alone means the tame kind, PL. | From dimension 5 on not every sphere is tame. | sphere@3
+= 1e49i3f2s | The g -theorem characterizes the face numbers of simplicial polytopes 
+The $g$-theorem | It tells exactly which face numbers a polytope can have. | It was extended to all rational homology spheres. | gamma@2
+= 1tsuift3d | In particular, the h -numbers h_{i} of a rational homology sphere, def
+In particular | The numbers $h_i$ read the same from both sides. They rise to the middle and then fall. | This is called unimodal. | expand@6
+= 1c5lyyp1i | A simplicial complex is flag if every clique in its graph is a face.
+Flag | If all pairs of a set of vertices are joined, the set is a face. | So the edges determine everything. | flag@3
+= e1m7f03j | By the Dehn–Sommerville relations, the h -polynomial of a homology (d-
+Another way to write $h$ | A symmetric polynomial has exactly one expansion with these symmetric pieces. | The equations of Dehn and Sommerville say that $h$ is symmetric. | expand@6
+= 1jfl9811k | The coefficients are called the \gamma -numbers \gamma_{j} of the sphe
+The numbers $\gamma$ | They are the coefficients in this expansion. | They are integers but may be negative in general. | expand@7
+= 1gzb8la38 | Each polynomial t^{j}(1+t)^{d-2j} is symmetric and unimodal with cente
+Why they are useful | Each piece rises and falls with the same middle. If no $\gamma_j$ is negative, $h$ does the same. | A sum of such hills is again a hill. | expand@6
+= 18t59b52q | Gal’s conjecture asserts that all \gamma -numbers of a flag integral h
+Gal's conjecture | For flag spheres all $\gamma_j$ are at least 0. | It was stated in 2005. | gamma@4
+= soil8s1s | The top \gamma -number of a flag integral homology (2k-1) -sphere K is
+The last number | For spheres of odd dimension the last $\gamma$ is, up to sign, the value of $h$ at $-1$. | At $t=-1$ all other pieces contain the factor $1+t=0$. | expand@6
+= 1x4580j20 | The Charney–Davis conjecture asserts that this number is nonnegative [
+The Charney–Davis conjecture | This last number is not negative. | It is the conjecture of this library page, Stanley-04. | gamma@6
+= 2kmdn23f | It was motivated by the Euler characteristic conjecture [19, Conjectur
+Where it came from | From a question about the Euler characteristic of manifolds of even dimension. | $\chi$ should have a fixed sign. | rz@5
+= kkmpil33 | Since \chi(M) is the alternating sum of the \ell^{2} -Betti numbers of
+The connection | $\chi$ is the alternating sum of the $\ell^2$-Betti numbers. If only the middle one is left, the sign is clear. | So Singer implies this sign. | dual@4,2
+= 1mjnxb43t | For a finite flag complex K of dimension d-1 , the real moment-angle c
+From complex to space | Each flag complex $K$ gives a space of cubes. At each corner it looks like $K$. | $D^1$ is a segment, $S^0$ its two ends. | box@1
++ Think of $m$ switches, one for each vertex. Each can stand at $-1$ or 1. The switches of one face may move freely at the same time, all others must stand at an end.
+= aiavyn1m | If K is a sphere, then \mathbb{R}\mathcal{Z}_{K} is a closed d -manifo
+If $K$ is a sphere | Then the space is a closed manifold, one dimension higher. | Around each corner there is a ball. | corner@3
+= 1ucae1y1d | It has 2^{f_{0}(K)} vertices, where f_{0}(K) is the number of vertices
+How many corners | $2$ to the number of vertices of $K$. | For each vertex of $K$ one chooses a sign. | rz@5
+= 1f62w731v | Counting each cube of dimension i with weight (-1/2)^{i} at each of it
+Count with weights | Each cube of dimension $i$ has $2^i$ corners. So it is shared out in parts among its corners. | Then all corners give the same sum. | rz@6
+= 1q70xme1p | \chi(\mathbb{R}\mathcal{Z}_{K})=2^{f_{0}(K)}\sum_{\sigma\in K}\Bigl(-\
+The formula | The Euler characteristic of the space is a power of 2 times $h_K(-1)$. | For a pentagon: $2^{5-2}\cdot(1-3+1)=-8$. | rz@5
+> $2^{5-2}\,(1-3+1)=-8$ | The pentagon: 5 vertices, $d=2$, $h=1+3t+t^2$.
+> $32-80+40=-8$ | The same by counting corners, edges and squares.
+= 1ree8c6v | where the sum includes the empty face.
+The empty face | It belongs to the sum and gives the term 1. | It stands for the corner itself. | kappa@7
+= 1e7w1cd3d | For a flag (2k-1) -sphere K the Euler characteristic conjecture for \m
+Two conjectures agree | For this space the sign of $\chi$ and the Charney–Davis conjecture say the same. | The factor $2^{f_0-d}$ is positive. | rz@6
+= 113v0522j | The Singer conjecture for \mathbb{R}\mathcal{Z}_{K} was established fo
+Known before | For spheres up to dimension 3 this was proved in 2001. | So Charney–Davis was known there. | road@2
+= vovatd48 | For right-angled Coxeter groups associated to flag PL spheres, the mod
+An earlier reduction | Another paper reduced the question modulo 2 to certain smallest spheres. | “Minimal” means: no edge can be contracted. | adm@0,0
+= 9ape601w | Gal’s conjecture was previously known in dimensions at most four [22, 
+What was known of Gal | Dimensions up to 4. | So higher dimensions are new here. | gamma@5
+= 1wgsevx1i | Further background and special cases can be found in [2, Section 3.1].
+More to read | A survey contains the background. | It is reference [2] of the paper. | road@0
+= 1rlz2c92q | For a flag \mathbb{F}_{2} -homology sphere K , the space \mathbb{R}\ma
+One needs duality | The space of cubes has duality, also if $K$ is only a homology sphere. | This is Lemma 4.6. | block@3
+= 1ms20a91s | Its fundamental group embeds in a right-angled Artin group [27, Propos
+One needs the group | Its fundamental group lies in a right-angled Artin group. | This is a known theorem from 2012. | raag@0
+= 1emarxa2v | To prove the next theorem, we apply Theorem 1.1 to \mathbb{R}\mathcal{
+How it is used | Theorem 1.1 is applied not only to $K$ but to the links of all faces. | So one gets much information at once. | link@3,3
+= 17zs74rz | Let K be a flag \mathbb{F}_{2} -homology (d-1) -sphere.
+Theorem 1.2, the data | $K$ is a flag homology sphere over $\mathbb F_2$. | Its dimension is $d-1$. | sphere@3
++ This is the statement for which many cases were proved one by one before. The paper was put on arXiv in December 2026 and has not been refereed. The program with these notes only tests examples. It cannot confirm the proof.
+= fh07zvm | Then \gamma_{j}(K)\geq 0 for all j .
+Theorem 1.2 | All its $\gamma$-numbers are at least 0. | This contains Gal's conjecture. | gamma@4
+= 1y2lxos36 | Applying the universal coefficient theorem to each face link shows tha
+Why it contains it | A homology sphere over the whole numbers is also one over $\mathbb F_2$. | The universal coefficient theorem translates between them. | swap@2,0
+= 1dnjevh2b | Thus Theorem 1.2 implies Gal’s conjecture and applies in particular to
+So | Gal's conjecture follows. In particular for each flag triangulation of a sphere. | That is the most important case. | sphere@2
+= 1ebvesj1w | It also implies the Charney–Davis conjecture for flag \mathbb{F}_{2} -
+Also | The Charney–Davis conjecture follows. | It is the statement about the last $\gamma$ only. | gamma@6
+= ato9x33k | For simplicial spheres of dimension at least three, the classical lowe
+An older inequality | For spheres without the word flag one has $h_1\le h_2$. Equality holds only for stacked spheres. | The new theorem is a flag version of it. | expand@7
+= 1joq8ed2l | A stacked sphere is obtained from the boundary of a simplex by success
+Stacked spheres | Start with the border of a simplex. Put a new vertex into a facet, again and again. | Each step replaces one facet by a small pyramid. | contract@2
+= hf6qjj1l | The inequality \gamma_{2}\geq 0 provides a flag analogue of this theor
+The flag version | $\gamma_2\ge0$ takes the place of $h_1\le h_2$. | So one asks again: when is it equal? | gamma@7
+= a1cjgg1y | The boundary of the d -dimensional cross-polytope is called the octahe
+The octahedral sphere | It is the border of the cross-polytope. | For $d=3$ it is the octahedron. | oct@3
+= kiw3zs1s | It has \gamma_{2}=0 , and it takes the place of the simplex boundary f
+The simplest flag sphere | It has $\gamma_2=0$. It is the start for all flag spheres. | It has the fewest vertices, $2d$. | oct@4
+= 8u0ric4j | We call a flag (d-1) -sphere flag-stacked if it can be reduced to the 
+Flag-stacked | One can contract edges until the octahedral sphere is left. All spheres on the way are flag, and each contracted edge has an octahedral link. | In dimension 3 this link is a 4-cycle. | reduce@3,0
+= 1oxzmae1d | Figure 1 shows an example of such edge contractions with d=3 .
+The figure | It shows such steps for a sphere of dimension 2. | There the link of an edge is always two points. | reduce@2,0
+= 1i8su8v2l | Figure 1. A flag 2 -sphere with eight vertices is reduced to the octah
+The caption | A sphere with 8 vertices becomes the octahedron by two contractions. | The thick edges disappear. | reduce@2,1
+= 1cl7afm2e | In fact, every flag 2 -sphere is flag-stacked [8, Theorem 0.1], and ou
+Dimension 2 | Every flag sphere of dimension 2 is flag-stacked. | The program tested this for all 43 of them with up to 11 vertices. | reduce@3,2
+= p7vp613e | The Lutz–Nevo conjecture asserts that a flag simplicial (d-1) -sphere 
+The Lutz–Nevo conjecture | From $d=4$ on, $\gamma_2=0$ holds exactly for flag-stacked spheres. | It was stated in 2016. | reduce@3,3
+= 1cla0cg37 | For duals of flag nestohedra, the conjecture was deduced in [29, Secti
+Known cases | For a family of spheres from polytopes the statement was already known. | “Nestohedra” are built by cutting corners off a simplex. | contract@0
+= t5c98j32 | A related existence result for flag unimodular triangulations of bound
+A related result | It is about symmetric edge polytopes. | It shows that some triangulation has the property. | gamma@5
+= d04ge31t | We show that the characterization extends to flag \mathbb{F}_{2} -homo
+More general here | The statement also holds for homology spheres. | So one learns that they are true spheres in this case. | sphere@3
+= 1pxv2jo18 | Let K be a flag \mathbb{F}_{2} -homology (d-1) -sphere with d\geq 4 .
+Theorem 1.3, the data | $K$ is a flag homology sphere of dimension at least 3. | $d\ge4$ is needed, since in dimension 2 there is no $\gamma_2$. | gamma@7
+= 1jnjuip18 | Then \gamma_{2}(K)=0 if and only if K is a flag-stacked sphere.
+Theorem 1.3 | $\gamma_2=0$ exactly if $K$ is flag-stacked. | The program found no exception among 304 spheres of dimension 3. | reduce@3,3
++ The test: contract admissible edges at random until none is left. If $\gamma_2=0$, one always ended at the octahedral sphere, and each contracted edge had a 4-cycle as its link. If $\gamma_2>0$, this never happened.
+= 5jj2ty2n | The Tor vanishing theorem of Section 3 and a diagonal argument in char
+Sections 3 and 4 | First an algebraic theorem, then Theorem 1.1. | The step from one to the other works only modulo 2. | road@2
+= bhv5652s | Corollary 4.8 extends the vanishing conjectured in [19, Conjecture 0.5
+A corollary | It treats complexes that lie inside a sphere. | It is needed later for links. | kappa@7
+= 1e8zben11 | Section 5 deduces Theorem 1.2 from Theorem 1.1.
+Section 5 | It proves Gal's conjecture. | The tool is one large complex. | road@3
+= 1efb6s42e | Sections 6 and 7 use Corollaries 4.7 and 4.8 together with the nonnega
+Sections 6 and 7 | They prove the Lutz–Nevo conjecture. | They are combinatorial. | road@5
+= sjttlsj | block 2. Preliminaries
+2. Preliminaries | Words and known facts. | One can come back here when a word is unclear. | flag@1
+= 196hpzs1j | Unless otherwise specified, all simplicial complexes are finite.
+Finite | All complexes have finitely many vertices, unless something else is said. | The universal cover is infinite. | sphere@1
+= 1w0jkd2k | We write V(K) for the vertex set of a simplicial complex K and K[U] fo
+Full subcomplex | Choose some vertices and keep all faces that use only these. | One may not leave out a face between chosen vertices. | match@0
+= 8p1v5b11 | The deletion of a vertex v is K-v=K[V(K)\setminus\{v\}] .
+Take away a vertex | $K-v$ keeps all faces without $v$. | It is the full subcomplex on the other vertices. | double@1
+= besi1v1w | For a face \sigma of K we write \lk_{K}(\sigma) for its link and \st_{
+Link and star | They are written $\operatorname{lk}$ and $\operatorname{st}$. | The star contains the face itself, the link does not. | link@1,2
+= 12j736k | A facet is a maximal face.
+Facet | A face that is not contained in a larger one. | In a sphere all facets have the same dimension. | gallery@0
+= 15o3g342d | The open and closed neighborhoods of a vertex v in the graph of K are 
+Neighbours | Round brackets: only the neighbours. Square brackets: the vertex itself, too. | $N[v]$ has one member more than $N(v)$. | link@3,6
+= v32qie18 | We omit subscripts when the ambient complex is clear.
+Short forms | The name of the complex is left out when it is clear. | This saves space. | link@3,4
+= 1fonrcw1f | If K is flag, then the link of every face is a full subcomplex of K .
+Links in flag complexes | They are full subcomplexes. | If all vertices of a set are joined to $\sigma$ and to each other, the set and $\sigma$ form a face. | link@3,3
+= 1ml2zhxk | In particular, \lk_{K}(v)=K[N_{K}(v)] .
+For a vertex | The link of $v$ is the full subcomplex on its neighbours. | So the graph is enough to draw it. | link@3,8
+= 1dkykre1m | We write K\mathbin{\ast}L for the join of two simplicial complexes K a
+Join | $K*L$ connects each face of $K$ with each face of $L$. | Two pentagons give a sphere of dimension 3. | gamma@6
+= 4w33bm24 | The octahedral j -sphere is the join \mathcal{O}_{j}=(S^{0})^{\mathbin
+Octahedral spheres | Join $j+1$ pairs of points. | The points of one pair are not joined. | oct@2
+= rlmlzi1b | Its nonadjacent vertex pairs are called opposite pairs.
+Opposite | The two points of a pair. | They are the only vertices that are not joined. | oct@3
+= lsnnda18 | The join S^{0}\mathbin{\ast}K is called the suspension of K .
+Suspension | The join with two points. | It raises the dimension by 1. | sphere@1
+= 16oha9a1f | The join v\mathbin{\ast}K with a single vertex v is the cone over K .
+Cone | The join with one point. | It has no holes. | union@1
+= 1spslvx11 | Write S^{0}_{\{u,v\}} for the 0 -sphere on vertices u and v .
+A name for two points | $S^0_{\{u,v\}}$ is the pair $u$, $v$ without an edge. | The index names the points. | box@1
+= 19ozbbj21 | For a simplicial complex K , let f_{i}(K) denote the number of its i -
+Face numbers | $f_i$ counts the faces of dimension $i$. The empty face gives $f_{-1}=1$. | Vertices have dimension 0. | gamma@2
+= lx0ie9r | If \dim K=d-1 , the h -polynomial of K is
+The $h$-polynomial | It is made from the face numbers. | It follows in the next line. | gamma@0
+= a0ma8yj | h_{K}(t)=\sum_{i=0}^{d}f_{i-1}(K)t^{i}(1-t)^{d-i}.
+The formula | Each face with $i$ vertices gives the term $t^i(1-t)^{d-i}$. | For a pentagon: $(1-t)^2+5t(1-t)+5t^2=1+3t+t^2$. | gamma@0
++ The formula turns the face numbers into numbers with symmetry. For the octahedron the faces are $1,6,12,8$, and $h$ is $1,3,3,1$.
+= ysvdeo1b | If K is a homology sphere, its \gamma -numbers are defined by
+The $\gamma$-numbers | They are defined for homology spheres. | There $h$ is symmetric. | expand@0
+= 1fzhf2m10 | h_{K}(t)=\sum_{j=0}^{\lfloor d/2\rfloor}\gamma_{j}(K)t^{j}(1+t)^{d-2j}
+The formula | $h$ is written with the pieces $t^j(1+t)^{d-2j}$. | For a pentagon: $1+3t+t^2=(1+t)^2+1\cdot t$. | expand@0
+> $1+6t+11t^2+6t^3+t^4$ | The $h$-polynomial of the join of two pentagons.
+> $=(1+t)^4+2t(1+t)^2+t^2$ | So $\gamma=1,2,1$.
+= ne5tdnk | We set \gamma_{j}(K)=0 when 2j>d .
+Beyond the end | For $j>d/2$ one sets $\gamma_j=0$. | Then later formulas need no exceptions. | expand@4
+= 1a97qjm1f | We write \gamma_{K}(t)=\sum_{j}\gamma_{j}(K)t^{j} for the \gamma -poly
+The $\gamma$-polynomial | The numbers $\gamma_j$ are put into one polynomial. | So sums and products are easy to write. | curve@6
+= dgpces15 | Comparing coefficients gives \gamma_{1}(K)=f_{0}(K)-2d and
+The first numbers | $\gamma_1$ counts how many vertices there are more than in the octahedral sphere. | That one has $2d$ vertices. | oct@4
+= 12zv0hrk | \gamma_{2}(K)=f_{1}(K)-(2d-3)f_{0}(K)+2d(d-2).
+The formula | $\gamma_2$ depends on the numbers of vertices and edges only. | Join of two pentagons: $35-5\cdot10+16=1$. | gamma@6
+> $35-5\cdot10+2\cdot4\cdot2=1$ | Join of two pentagons: 10 vertices, 35 edges, $d=4$.
+= 4goet018 | The suspension of K has the same \gamma -polynomial as K .
+Suspension changes nothing | The $\gamma$-polynomial stays the same. | $h$ gets a factor $1+t$, and each piece does so as well. | gamma@7
+= 18bw4a2m | Right-angled Artin groups.
+A paragraph title | The next lines explain right-angled Artin groups. | They are needed for Theorem 1.1. | raag@0
+= 1g8toabw | Let \Gamma be a finite simplicial graph.
+Start with a graph | It is finite and has no loops and no double edges. | It need not come from a sphere. | raag@0
+= oku3kf3b | The right-angled Artin group A_{\Gamma} has one generator for each ver
+The group | One letter for each vertex. Two letters may change places if the vertices are joined. | So the graph is a list of allowed swaps. | raag@1
++ Such groups lie between two extremes. If all vertices are joined, all letters commute, and one gets $\mathbb Z^n$. If none are joined, one gets the free group.
+= ahlh25o | There are no other relations.
+Nothing else | No other rules hold. | Without edges one gets the free group. | raag@2
+= 1knxl0p1v | For a vertex x of \Gamma we write \Gamma-x for the full subgraph on th
+Leave out a vertex | $\Gamma-x$ is the graph without $x$. | Induction goes over the number of vertices. | raag@0
+= 1iy37i63x | For any full subgraph \Gamma^{\prime} the inclusion induces an embeddi
+Subgraphs give subgroups | One can send all other letters to 1. This map leaves the smaller group as it is. | So no new rules arise in it. | raag@3
+= csm63t3e | By the defining relations, A_{\Gamma} is obtained from A_{\Gamma-x} by
+Add one letter | The large group comes from the smaller one by one new letter $x$. It commutes with its neighbours only. | $xh=hx$ for these. | raag@1
+= c5s6f811 | This is an HNN extension with stable letter x .
+Its name | This is an HNN extension with stable letter $x$. | HNN stands for Higman, Neumann and Neumann. | tree@0
+= ew0oou36 | A group is residually torsion-free nilpotent if every nontrivial eleme
+A property of groups | Each element other than 1 can still be seen in some simple quotient. | “Simple” here means nilpotent and without elements of finite order. | hughes@0
+= uiiioh22 | Right-angled Artin groups and their subgroups are residually torsion-f
+Our groups have it | Right-angled Artin groups and all their subgroups. | It passes on to subgroups. | raag@3
+= 9v33ur2o | A group is locally indicable if every nontrivial finitely generated su
+A weaker property | Each finitely generated subgroup other than 1 can be mapped onto the whole numbers. | It is called locally indicable. | hughes@1
+= 1br4d1d1m | Every residually torsion-free nilpotent group is locally indicable.
+One implies the other | The first property is stronger. | The next two sentences prove it. | hughes@0
+= rylb4f2y | Indeed, any nontrivial finitely generated subgroup maps onto a nontriv
+First step | Take such a subgroup and look at a suitable quotient $N$. | It is nilpotent and not trivial. | hughes@1
+= 1k9zcqy3a | Since a finitely generated nilpotent group with finite abelianization 
+Second step | A nilpotent group with a finite largest commutative quotient is finite. $N$ is infinite, so it maps onto $\mathbb Z$. | Without elements of finite order $N$ cannot be finite. | hughes@1
+= 13lfcswo | Right-angled Coxeter groups.
+A paragraph title | Now right-angled Coxeter groups. | They are groups of reflections. | cox@0
+= vth74hi | Let K be a flag complex.
+The data | $K$ is a flag complex. | The group will need the graph only. | flag@3
+= 6rq7ou32 | Its right-angled Coxeter group W_{K} has one generator s_{v} for each 
+The group | One reflection for each vertex. Reflections of joined vertices may change places. | $s_v^2=1$: reflecting twice changes nothing. | cox@1
+= 1rr6fax14 | Write \mathbb{Z}_{2} for the cyclic group of order two.
+Two elements | $\mathbb Z_2$ is the group with 0 and 1, where $1+1=0$. | One reflection generates such a group. | cox@0
+= 1f7oiti2e | For each face \sigma of K , the generators s_{v} with v\in\sigma gener
+A face gives a finite group | All its reflections commute. So there are $2^{|\sigma|}$ elements. | For an edge there are 4. | cox@2
+= 1otamx5w | In particular, W_{\varnothing} is trivial.
+The empty face | It gives the group with one element. | $2^0=1$. | cox@0
+= 1vlqdo31t | The Davis complex \Sigma_{K} is a contractible cube complex of dimensi
+The Davis complex | An infinite space of cubes without holes. | Its dimension is one more than that of $K$. | corner@3
+= y8r2k222 | Its cubes correspond to the cosets wW_{\sigma} with w\in W_{K} and \si
+Its cubes | They belong to cosets, that is, to moved copies of the finite groups. | $w$ says where the copy lies. | cox@2
+= hgqkq71y | The cube corresponding to wW_{\sigma} has dimension ¦\sigma¦ and is sa
+The type of a cube | It is the face $\sigma$. The dimension is the number of its vertices. | A square belongs to an edge. | corner@1
+= 1mggcvh2i | The action of W_{K} by left multiplication is proper and cocompact, an
+The group moves it | Only finitely many elements fix a cube. Finitely many cubes are enough to reach all others. | “Proper” and “cocompact” are the names for this. | cox@3
+= 1ts9zgj11 | For a pair (X,A) , the polyhedral product over K is
+A general building rule | Take a space $X$ and a part $A$ of it. | For us $X$ is a segment and $A$ its two ends. | box@0
+= 1b1wwe51h | (X,A)^{K}=\bigcup_{\sigma\in K}X^{\sigma}\times A^{V\setminus\sigma}\s
+The formula | For each face $\sigma$ the coordinates in $\sigma$ are free, the others lie in $A$. Then one takes the union. | So $K$ tells which coordinates may be free together. | box@2
+= pb5h9y26 | The real Davis–Januszkiewicz space is \mathbb{R}\mathrm{DJ}_{K}=(\math
+A second example | $X$ is an infinite projective space and $A$ one point. | This space has the group with two elements as its group. | cover@0
++ One free coordinate alone gives the infinite projective space. Its universal cover has no holes, and its group has two elements.
+= agyw0a1z | The inclusion of \mathbb{R}\mathrm{DJ}_{K} into the full product gives
+Fibration | The three spaces stand in a row. | It relates their groups to each other. | exact@0
+= g3vnp32d | \mathbb{R}\mathcal{Z}_{K}=(D^{1},S^{0})^{K}\longrightarrow\mathbb{R}\m
+The formula | First the space of cubes, then the space of $K$, then the product. | The first one is the fibre of the last map. | exact@0
+= d7u40l1t | Since K is flag, \mathbb{R}\mathrm{DJ}_{K} is a classifying space for 
+The middle space | Its group is $W_K$, and it has no other holes. | This needs that $K$ is flag. | flag@3
+= 98ozic2k | The inclusion induces the abelianization W_{K}\to\mathbb{Z}_{2}^{V} , 
+Count reflections modulo 2 | Send each reflection to its own coordinate. | The result forgets the order. | cox@2
+= tzcsih21 | Thus \mathbb{R}\mathcal{Z}_{K} is aspherical with fundamental group G_
+The group of the space | It is the kernel $G_K$, generated by commutators. Its index is $2^{f_0}$. | The space has $2^{f_0}$ corners, all alike. | rz@5
+= c5w7qr1j | The group G_{K} embeds in a right-angled Artin group [27, Proposition 
+It fits | $G_K$ lies in a right-angled Artin group. | This is proved in the cited paper. | raag@3
+= 7j43lf25 | Hence G_{K} and all its subgroups are residually torsion-free nilpoten
+So it is well-behaved | It has both properties from above, and so have its subgroups. | They are inherited. | hughes@3
+= 1wq85sc34 | The universal covering \Sigma_{K}\to\mathbb{R}\mathcal{Z}_{K} identifi
+The universal cover | The Davis complex is the universal cover of the space of cubes. | $G_K$ moves it, and the quotient is the space. | cover@2
+= 1w7mdpw2x | The cubes of type \sigma in \mathbb{R}\mathcal{Z}_{K} are the products
+Cubes by formula | In $\sigma$ all numbers from $-1$ to 1 are allowed. Elsewhere a sign is fixed. | For $\sigma=\varnothing$ one gets the corners. | box@1
+= y0412m23 | A cube c of type \sigma lies in exactly one cube of type \tau for each
+How cubes meet | For each larger face $\tau$ a cube lies in exactly one cube of type $\tau$. | One frees some more coordinates. | corner@0
+= ic09omp | Hence the link of c is \lk_{K}(\sigma) .
+The link of a cube | It is the link of $\sigma$ in $K$. | Larger cubes belong to larger faces. | corner@2
+= 1unn68330 | In particular, if K is an \mathbb{F}_{2} -homology (d-1) -sphere, then
+If $K$ is a sphere | Then the links of all cubes are homology spheres. | This is what duality needs. | corner@3
+= 1s91q9h1s | If K is a PL sphere, then \mathbb{R}\mathcal{Z}_{K} is a closed PL man
+If $K$ is a PL sphere | Then the space is a closed PL manifold. | Around each point there is a ball. | corner@3
+= 1bwhhm230 | Moreover, whenever \mathbb{R}\mathcal{Z}_{K} is a topological manifold
+Smooth | If it is a manifold at all, it can be made smooth. | “Parallelizable” means: directions can be carried over everywhere. | rz@4
+= 1muy31hr | Let k be a field and let G be a group.
+Field and group | From now on $k$ is a field and $G$ a group. | Often $k$ will be $\mathbb F_2$. | act@0
+= 1lxub0cz | We write kG for the group algebra of G over k .
+The group algebra | Its elements are sums of group elements with coefficients. | Multiply them like polynomials. | rank@2
+= z7n5fv16 | Modules are left modules unless stated otherwise.
+Left modules | The ring acts from the left if nothing else is said. | Order matters, since $gh$ and $hg$ may differ. | act@1
+= 1hnzbqs25 | Let X be a connected simplicial complex with fundamental group G and u
+A space with its cover | $\tilde X$ is the universal cover. | $G$ is the fundamental group. | cover@2
+= 1odn5f816 | The group G acts on \tilde{X} by deck transformations.
+Moving sheets | $G$ moves the points above each point of $X$. | These are the deck transformations. | cover@2
+= f4wwgk2a | The simplicial chain complex C_{\bullet}(\tilde{X}) with coefficients 
+Chains of the cover | They form modules over the group algebra. These are free. | No element but 1 fixes a simplex. | cover@2
+= 1m4n6u41e | A basis in each degree is given by one lift of each simplex of X .
+A basis | For each simplex of $X$ choose one simplex above it. | All others are moved copies. | cover@1
+= rlgxk21p | For a kG -module M , the cochains and the chains of X with coefficient
+Coefficients in $M$ | One can define chains and cochains with values in a module. | The group acts on the values, too. | act@3
+= 107alv41i | C^{j}(X;M)=\Hom_{kG}(C_{j}(\tilde{X}),M)\quad\text{ and }\quad C_{j}(X
+The formula | Cochains are maps that respect $G$. Chains are tensor products over $kG$. | Two ways to combine $M$ with the cover. | act@3
+= 1fvg70g1o | where in the second formula we give M the right action m\cdot g=g^{-1}
+Change of side | To let $G$ act from the right one uses the inverse. | $g^{-1}$ turns the order round. | act@2
+= 1hx5rir1w | The coboundary is given by \delta f=f\circ\partial , where \partial is
+The coboundary | First take the border, then apply $f$. | So $\delta$ raises the degree by 1. | pairs@0
+= dopfhv1s | We write H^{j}(X;M) and H_{j}(X;M) for the cohomology and the homology
+Homology and cohomology | They are formed as usual from these complexes. | Cycles modulo boundaries. | exact@0
+= 1ax9ggz1n | For the trivial module M=k we get the usual groups with coefficients i
+The simplest module | For $M=k$ nothing is moved, and one gets the ordinary groups. | So this is a true extension. | cover@0
+= mp2oyh2a | The same conventions apply to cube complexes, using the cellular chain
+The same for cubes | Cubes are used in place of simplices. | The rules do not change. | box@2
+= 1pjbbzx3l | For a right kG -module N , the group homology H_{j}(G;N)=\Tor^{kG}_{j}
+Homology of a group | It is calculated from a free resolution. | $\operatorname{Tor}$ is another name for it. | exact@0
+= rkndsb2o | If X is aspherical, then C_{\bullet}(\tilde{X}) is such a resolution, 
+The space gives one | If $X$ is aspherical, the chains of its cover are such a resolution. | So space and group have the same homology. | cover@2
+= eewegdi | block 3. Tor vanishing
+3. Tor vanishing | An algebraic statement about groups in right-angled Artin groups. | It is the engine of the paper. | road@1
+= ppsfn21t | A division ring is a nonzero ring in which every nonzero element has a
+Division ring | One can divide by everything except 0. But $ab$ and $ba$ may differ. | Fields are the commutative examples. | rank@2
+= 1qg9g052q | The rank \rk_{\mathcal{E}}A of a matrix over a division ring \mathcal{
+Rank | It is the number of independent columns, or of independent rows. | One must fix a side, since order matters. | rank@1
+= 148di5h1p | It is unchanged by extension of division rings, as is seen by row redu
+The rank stays | A larger division ring does not change it. | Row reduction uses only the entries themselves. | rank@2
+= 1rrn25837 | For a subring R of a division ring \mathcal{E} , the division closure 
+Division closure | The smallest division ring that contains $R$. | One adds inverses again and again. | series@3
+= fsiiww12 | Let G be a locally indicable group and k a field.
+The setting | $G$ is locally indicable, $k$ a field. | So there are maps onto $\mathbb Z$ to work with. | hughes@1
+= jrlhbx2y | A Hughes-free division ring for kG is a division ring \mathcal{D} that
+Hughes-free | A division ring around $kG$ with two properties. | It plays the role of the field of fractions. | hughes@3
+= 16mts4l11 | First, \mathcal{D} is the division closure of kG .
+First property | It is not larger than needed. | Everything in it comes from $kG$ by division. | series@2
+= 3s4vqx3q | Second, let H be a nontrivial finitely generated subgroup of G , let N
+Second property, data | $H$ is a subgroup, $N$ its layer of level 0, and $t$ moves one level up. | $H/N$ is like the whole numbers. | hughes@1
+= 5gagyo2f | Then the powers t^{i} with i\in\mathbb{Z} are linearly independent ove
+Second property | The powers of $t$ are independent over what comes from $N$. | No clever division creates a hidden relation. | hughes@2
++ For $G=\mathbb Z$ the group algebra consists of polynomials in $t$ and $t^{-1}$. The division ring is the field of fractions of such polynomials. The powers of $t$ are independent there.
+= 1q2lov92v | This means that if \sum_{i}x_{i}t^{i}=0 for elements x_{i} of this div
+In plain words | A finite sum $\sum x_it^i$ is 0 only if all $x_i$ are 0. | Polynomials behave like this. | hughes@3
+= o2f38z32 | Hughes proved that a Hughes-free division ring for kG is unique up to 
+Only one | There is at most one such division ring. | This is a theorem by Hughes from 1970. | hughes@3
+= qxbiox22 | When it exists, we denote this division ring by \mathcal{D}_{G} , supp
+Its name | It is called $\mathcal D_G$. | The field $k$ is not written, though it matters. | rank@0
+= jtjisb2f | The field k is central in \mathcal{D}_{G} since it is central in kG an
+$k$ commutes | Elements of $k$ commute with everything. | This holds in $kG$, and division keeps it. | series@1
+= 14wx45e27 | If G is residually torsion-free nilpotent, then \mathcal{D}_{G} exists
+It exists | For our groups there is such a ring, and it is universal. | The next sentence explains the word. | rank@1
+= 1dg1zy72w | Universality means that for every ring homomorphism \psi from kG to a 
+Universal | Compare with any map of $kG$ into another division ring. | One looks at the ranks of matrices. | rank@1
+= 1xonazbt | \rk_{\mathcal{E}}\psi(A)\leq\rk_{\mathcal{D}_{G}}A,
+The formula | After the map the rank is never larger. | So $\mathcal D_G$ keeps as much independence as possible. | rank@1
++ An example with $G=\mathbb Z$: the entry $t-1$ is not 0. But if one puts $t=1$, it becomes 0, and the rank falls.
+= 1e1biwq1b | where \psi(A) is obtained by applying \psi to the entries of A .
+How $\psi$ acts | It is applied to each entry of the matrix. | In the picture $t$ is replaced by a number. | rank@0
+= 1y6lcnp1b | Suppose that \mathcal{D}_{G} exists and let H be a subgroup of G .
+Subgroups | Let $H$ lie in $G$. | One wants the ring for $H$. | tree@1
+= vp7py41r | The division closure of kH in \mathcal{D}_{G} is a Hughes-free divisio
+It is already there | Take the division closure of $kH$ inside $\mathcal D_G$. | No new construction is needed. | hughes@2
+= 1w4xce13z | Indeed, the finitely generated subgroups of H are finitely generated s
+Why | The condition speaks only about subgroups. Those of $H$ are also subgroups of $G$. | So it is inherited. | hughes@3
+= 8cf27j16 | We identify this division closure with \mathcal{D}_{H} .
+One name | This part of $\mathcal D_G$ is called $\mathcal D_H$. | By uniqueness it does not matter where one builds it. | hughes@2
+= 1ffditl1c | We first express the Tor groups in terms of group homology.
+First step | Tor groups are translated into homology of a group. | There one can use a tree. | tree@0
+= gx6qbs25 | Let k be a field, let G be a residually torsion-free nilpotent group, 
+The data | A field, a group as before, and its division ring $\mathcal D$. | The index $G$ is left out. | rank@0
+= gruw1w31 | In \Tor^{kG}_{j}(\mathcal{D},\mathcal{D}) , kG acts by right multiplic
+Two actions | On the first copy $kG$ acts from the right, on the second from the left. | So both can be glued along $kG$. | act@0
+= f2mcux18 | Give T_{G}=\mathcal{D}\otimes_{k}\mathcal{D} the right G -action
+One module for both | $T_G$ is the tensor product over $k$ with a right action. | The formula follows. | act@0
+= 1g42j2vo | (a\otimes b)\cdot g=ag\otimes g^{-1}b.
+The formula | $g$ goes to the right of $a$, and its inverse to the left of $b$. | So the product $ab$ does not change. | act@3
++ One needs the inverse because of the order. First $g$ and then $h$ from the right must be the same as $gh$. For $b$ this gives $h^{-1}g^{-1}b=(gh)^{-1}b$.
+= un2rz22g | Left multiplication on the first factor and right multiplication on th
+Two free sides | One can still multiply $a$ from the left and $b$ from the right. | This does not disturb the action. | act@3
+= 47x5zot | We call them the outer actions on T_{G} .
+Their name | They are the outer actions. | They act on the outside of $a\otimes b$. | act@0
+= zd47if1a | For every j we have \Tor^{kG}_{j}(\mathcal{D},\mathcal{D})\cong H_{j}(
+Lemma 3.1 | The Tor groups are the homology of $G$ with values in $T_G$. | Two copies become one module. | act@3
+= h0f1k11l | In degree zero multiplication identifies both sides with \mathcal{D} .
+Degree 0 | Both sides are $\mathcal D$ itself. | The map is $a\otimes b\mapsto ab$. | act@3
+= 14revnhv | Take a free kG -resolution P_{\bullet} of k .
+The proof begins | Take a free resolution of $k$. | It exists for each group. | exact@0
+= 1eqccph27 | Then P_{\bullet}\otimes_{k}\mathcal{D} with diagonal action resolves \
+Use it for $\mathcal D$ | Tensor it with $\mathcal D$. This gives free modules again. | $G$ acts on both factors. | act@3
+= 4k3qob31 | Indeed, on each free summand the map g\otimes b\mapsto g\otimes g^{-1}
+Why free | A twist changes the action on both factors into an action on the first one only. | $g\otimes b\mapsto g\otimes g^{-1}b$. | act@2
+= 1rdgh309 | Now the map
+A map | It is written in the next line. | It compares two complexes. | exact@0
+= wzdkqd1x | \mathcal{D}\otimes_{kG}(P_{\bullet}\otimes_{k}\mathcal{D})\longrightar
+The formula | Left the complex for Tor, right the one for the homology of $G$. | Only the brackets are placed differently. | act@3
+= eiydt41m | sending a\otimes(p\otimes b) to (a\otimes b)\otimes p is a chain isomo
+What it does | It moves $p$ to the last place. | It is one-to-one and onto, and it respects boundaries. | act@3
+= 3omecd1j | The action defining T_{G} makes both the map and its inverse balanced.
+It is allowed | It respects the gluing along $kG$. | This is the reason for the inverse in the definition. | act@2
+= 1v8tqh51m | In \mathcal{D}\otimes_{kG}\mathcal{D} we have ax\otimes b=a\otimes xb 
+For degree 0 | Elements of $kG$ can be moved over the sign $\otimes$. | This is the rule of the tensor product. | act@1
+= 11sjngi1g | The set of x for which this holds for all a,b is a division subring.
+Which $x$ can move? | All such $x$ form a division ring. | Sums and products are easy to check. | act@1
+= 1b4wx2b12 | For inverses, apply the identity to ax^{-1} and x^{-1}b .
+For inverses | Use the rule with $ax^{-1}$ and $x^{-1}b$. | Then $ax^{-1}\otimes b=ax^{-1}\otimes x\,x^{-1}b=a\otimes x^{-1}b$. | act@2
+= 1ow8gfc20 | Thus it holds for every x\in\mathcal{D} , and multiplication has inver
+So all $x$ can move | $a\otimes b=1\otimes ab$. Therefore multiplication has an inverse. | The division ring generated by $kG$ is everything. | act@3
+= 1cchavj33 | When G is a subgroup of a right-angled Artin group, we compute H_{j}(G
+What comes next | For our groups one calculates this homology with a tree. | The tree belongs to the added letter $x$. | tree@0
+= ndw1yz2h | The main step is to show that the boundary map of the tree remains inj
+The hard part | The border map of the tree must stay one-to-one after tensoring. | Usually tensoring can destroy this. | weight@4
+= 1rlax9q1x | For this we first show that certain homomorphisms defined on kG extend
+A tool | Certain maps on $kG$ can be extended to $\mathcal D$. | This is Lemma 3.2. | series@3
+= 5tvo5h3j | For a division ring \mathcal{E} we use a central variable u and write 
+Power series | $u$ is a new variable that commutes with everything. Laurent series may also have finitely many negative powers. | There one can divide. | series@3
+= gy9vv015 | We write f(0) for the constant term of f\in\mathcal{E}[[u]] .
+The constant term | $f(0)$ is the part without $u$. | Set $u=0$. | series@1
+= xla9kt2f | A square matrix over \mathcal{E}[[u]] is invertible if its constant te
+Invertible matrices | If the constant term has an inverse, the whole matrix has one. | It is the sum $1+x+x^2+\cdots$. | series@4
+= shvden2v | Let \mathcal{E} be a division ring containing \mathcal{D} , and let \r
+Lemma 3.2, data | A map of $kG$ into power series whose constant term is $x$ itself. | So $\rho(x)=x+u(\ldots)$. | series@2
+= 13wwczt1v | Then \rho extends to a homomorphism \mathcal{D}\to\mathcal{E}[[u]] wit
+Lemma 3.2 | It extends to all of $\mathcal D$. | The constant term stays $x$. | series@3
+= 11yox5g1i | Let \mathcal{D}^{\prime} be the division closure of \rho(kG) in \mathc
+The proof begins | $\mathcal D'$ is the division ring generated by the image. | It lies in the Laurent series. | series@3
+= 1d5z69g45 | A square matrix over kG invertible over \mathcal{D} becomes invertible
+One direction | A matrix that is invertible over $\mathcal D$ stays invertible after $\rho$. | Its constant term is the old matrix. | rank@2
+= 1jne4o1b | The converse follows from the universality of \mathcal{D} .
+The other direction | It follows since $\mathcal D$ is universal. | Its rank is the largest possible. | rank@1
+= 15uhy2q1j | Thus \mathcal{D} and \mathcal{D}^{\prime} invert the same matrices ove
+Both together | The same matrices are invertible in both rings. | So they have the same fractions. | rank@2
+= 77g0q23p | Since each is generated as a division ring by the image of kG , Cohn’s
+Cohn's criterion | It then gives an isomorphism $\alpha$. | A division ring is determined by the matrices that become invertible. | rank@2
+= ds2r3928 | The elements x for which \alpha(x)\in\mathcal{E}[[u]] and \alpha(x)(0)
+Is it a power series? | Look at all $x$ whose image has no negative powers and has constant term $x$. | They form a division ring. | series@2
+= s3czjhq | This subring is all of \mathcal{D} . ∎
+So all of them | It contains $kG$, so it is $\mathcal D$. | The smallest such division ring is $\mathcal D$ itself. | series@3
+= uhlrf62k | For a left G -set S , write k[S] for the permutation module with basis
+A module from a set | $S$ is a set on which $G$ acts. Its members become basis vectors. | So $G$ shuffles the basis. | tree@0
+= yc61sn28 | Let G be a residually torsion-free nilpotent group acting on a tree \m
+Lemma 3.3, data | $G$ acts on a tree and never turns an edge round. | Otherwise the edge would have no clear direction. | tree@0
+= 1mgiloc2c | Choose a G -invariant orientation of the edges, and let E and V be the
+Directions | Choose an arrow on each edge so that $G$ respects it. $E$ and $V$ are the sets of edges and vertices. | Then “end minus start” makes sense. | weight@0
+= 1b7gt30e | The boundary map
+The border map | It sends an edge to its end minus its start. | It is tensored with $T_G$. | weight@4
+= zbvydp1a | \partial:M=T_{G}\otimes_{kG}k[E]\longrightarrow T_{G}\otimes_{kG}k[V]
+The formula | From edges to vertices. | $M$ is the name of the left side. The lemma says that this map is one-to-one. | exact@1
++ For a finite tree with coefficients in a field it is easy: a chain of edges with border 0 would have an edge at an end point, and there nothing can cancel. With the coefficients $T_G$ over $kG$ all edges of an orbit are glued together, so one needs a new proof.
+= 15lh4mb1y | We assign a weight to each edge and multiply the weights along paths f
+The idea | Each edge gets a weight. Along a path one multiplies the weights. | So a vertex gets a product. | weight@1
+= cb8w1g33 | We recover the generator of M corresponding to each edge from the line
+Find the edge again | Compare the products at both ends of an edge. The part with $u^1$ is the edge itself. | So nothing is lost. | weight@4
+= r03dm115 | The outer actions on T_{G} make M a \mathcal{D} -bimodule.
+$M$ has two sides | One can multiply by $\mathcal D$ from the left and from the right. | These are the outer actions. | act@0
+= wzy3kcr | For e\in E put z_{e}=(1\otimes 1)\otimes e .
+Basic elements | $z_e$ belongs to the edge $e$. | Its coefficient is $1\otimes1$. | weight@0
+= owl81np | The balancing relation gives
+The rule of gluing | It tells what $G$ does with $z_e$. | The formula follows. | act@3
+= 1p2c5b3o | z_{ge}=(g\otimes g^{-1})\otimes e=gz_{e}g^{-1}.
+The formula | Moving the edge by $g$ is the same as multiplying by $g$ on the left and by $g^{-1}$ on the right. | This is called conjugation. | act@3
+= 1ihafiv14 | To multiply these elements, take the tensor ring
+Products are needed | $M$ is only a module, so one builds a ring around it. | The ring contains all possible products. | series@2
+= tbnc4x19 | \mathcal{D}\oplus M\oplus(M\otimes_{\mathcal{D}}M)\oplus\cdots.
+The formula | First $\mathcal D$, then $M$, then products of two, and so on. | It works like polynomials whose letters do not commute. | series@4
+= ln0frn21 | By [16, Corollaries 2.5.2 and 7.5.14] this ring is a free ideal ring a
+Division again | This ring lies in a division ring, by theorems of Cohn. | So one can take inverses of weights. | series@3
+= 1pm0ovh15 | Let \mathcal{E} be the division closure of its image.
+Its name | $\mathcal E$ is the smallest such ring. | All calculations take place there. | series@3
+= 1r2c3yr1v | Then \mathcal{D}\subseteq\mathcal{E} , and M embeds in \mathcal{E} as 
+Both lie inside | $\mathcal D$ and $M$ are parts of $\mathcal E$. | Multiplying inside agrees with the old actions. | rank@0
+= 8n4ikt26 | The field k is central in \mathcal{E} , since it is central in \mathca
+$k$ commutes with all | On $M$ it does not matter whether $k$ stands left or right. | So $k$ stays in the middle of $\mathcal E$. | act@0
+= 57u8bf1o | Give e the weight 1+uz_{e} and give the reverse traversal the inverse 
+The weights | Along the arrow $1+uz_e$, against it the inverse. | So going forward and back gives 1. | weight@3
+= 16u8xtp27 | Fix a vertex o and let U_{x} be the product of the weights along the p
+Products of paths | Fix a vertex $o$. $U_x$ is the product along the way from $o$ to $x$. | In a tree there is only one way without detours. | weight@1
+= 11sqe1g1n | Backtracking cancels, and translation by g conjugates each weight by g
+Two facts | Detours cancel. If one moves a path by $g$, each weight is conjugated by $g$. | The second fact is the formula for $z_{ge}$. | weight@3
+= 1o486yo23 | Following the path from o to go and then the translate of the path fro
+Two paths in a row | First go from $o$ to $go$, then along the moved path to $gx$. | Together this gives $U_{gx}$. | tree@0
+= z1hnywb | U_{gx}=U_{go}gU_{x}g^{-1}.
+The formula | The product for $gx$ from the product for $x$. | The part $gU_xg^{-1}$ is the moved path. | weight@1
++ With this rule one checks the map of the group: $\rho(gh)=U_{gho}\,gh=U_{go}\,gU_{ho}g^{-1}\,gh=\rho(g)\rho(h)$.
+= 2h9iok1x | It follows that \rho(g)=U_{go}g defines a group homomorphism into the 
+A map of the group | $\rho(g)=U_{go}\,g$ respects multiplication. | Put $x=ho$ into the formula to see it. | weight@1
+= 11tiduy2v | Since k is central in \mathcal{E} , the k -linear extension of \rho is
+A map of the ring | It extends to sums. Its constant term is the element itself. | Each weight has the constant term 1. | series@1
+= deefxp10 | Lemma 3.2 therefore extends \rho to \mathcal{D} .
+Use Lemma 3.2 | So $\rho$ extends to $\mathcal D$. | This is the only place where the lemma is needed. | series@3
+= vt24a313 | Define a k -linear map on the target of \partial by
+A map backwards | $F$ goes from the vertices into power series. | It will show that nothing is lost. | weight@4
+= c4lyva16 | F\bigl((a\otimes b)\otimes x\bigr)=\rho(a)U_{x}b\in\mathcal{E}[[u]].
+The formula | Put $U_x$ between $\rho(a)$ and $b$. | So the vertex $x$ is replaced by its product. | weight@1
+= ua7wuz14 | It is well defined because \rho(ag)U_{x}g^{-1}b=\rho(a)U_{gx}b .
+It makes sense | Two ways of writing the same element give the same value. | It follows from the formula for $U_{gx}$. | act@3
+= eadss1g | For e:x\to y we have U_{y}=U_{x}(1+uz_{e}) , even if the path to x pas
+One edge | At the end of the edge the product has one more factor. | This also holds if the way to $x$ passes through $y$, since the inverse weight cancels. | weight@2
+= 59dj401e | F\partial\bigl((a\otimes b)\otimes e\bigr)=\rho(a)(U_{y}-U_{x})b=u\rho
+The formula | The border of an edge goes to $u\,\rho(a)U_xz_eb$. | The term $U_y-U_x$ equals $uU_xz_e$. | weight@4
+= 18nd94512 | The coefficient of u is az_{e}b=(a\otimes b)\otimes e .
+Read off $u^1$ | There one finds $a\,z_e\,b$, and this is the element we started with. | $\rho(a)$ and $U_x$ begin with $a$ and 1. | weight@4
+= rx0qd72l | Thus taking this coefficient in F\partial gives the embedding M\hookri
+The end | So one can recover each element of $M$ from its border. Therefore the border map is one-to-one. | This finishes the lemma. | exact@1
+= ou3ovu1b | Let G be a group, k a field, N a right kG -module, and S a left G -set
+Lemma 3.4, data | A group, a field, a module and a set with an action. | It is a well-known fact, named after Shapiro. | tree@1
+= 1njd3q818 | Choose a set R of representatives for the G -orbits in S .
+One from each orbit | $R$ contains one member of each orbit. | An orbit is everything that $G$ can reach from one point. | cover@2
+= 1nka7p4j | For every j\geq 0 we have
+For each degree | The formula holds for all $j\ge0$. | So also in degree 0. | exact@0
+= zz1kiuu | \Tor^{kG}_{j}(N,k[S])\cong\bigoplus_{s\in R}H_{j}(G_{s};N),
+The formula | The Tor group splits into one part for each orbit. | Each part is the homology of a smaller group. | tree@2
+= 1qadzq81v | where G_{s} is the stabilizer of s and N is viewed as a right kG_{s} -
+The smaller groups | $G_s$ contains the elements that fix $s$. | It acts on $N$, as $G$ does. | tree@1
+= w3o85g2o | Let G be a subgroup of a right-angled Artin group, let k be a field, a
+Theorem 3.5, data | A subgroup of a right-angled Artin group and its division ring. | Any field $k$ is allowed. | raag@0
+= n3dg8422 | Then \mathcal{D}\otimes_{kG}\mathcal{D}\cong\mathcal{D} and \Tor^{kG}_
+Theorem 3.5 | $\mathcal D\otimes_{kG}\mathcal D$ is again $\mathcal D$, and all higher Tor groups are 0. | So $\mathcal D$ behaves like an ordinary field of fractions. | exact@3
++ Compare with ordinary fractions: $\mathbb Q\otimes_{\mathbb Z}\mathbb Q=\mathbb Q$. In a similar way the division ring glued to itself along $kG$ gives nothing new.
+= 1ug2u7613 | By Lemma 3.1 it remains to show that H_{j}(G;T_{G})=0 for j>0 .
+What must be shown | Only that the homology of $G$ with values in $T_G$ vanishes from degree 1 on. | Degree 0 was done in Lemma 3.1. | act@3
+= 6d5mvw1e | Let G\leq A_{\Gamma} and induct on the number of vertices of \Gamma .
+Induction | Go over the number of vertices of the graph. | One vertex is removed in each step. | raag@0
+= 1vot81ax | The empty graph gives the trivial group.
+The start | Without vertices the group has one element. | Then there is nothing to show. | raag@0
+= 1x07l3y1p | Otherwise choose a vertex x of \Gamma and put B=A_{\Gamma-x} and C=A_{
+The step | Choose a vertex $x$. $B$ is the group without $x$, $C$ the group of its neighbours. | $C$ contains the letters that commute with $x$. | raag@1
+= 1j5fg2f1r | Consider the graph with vertex set V=A_{\Gamma}/B and oriented edge se
+A graph | Its vertices are the cosets of $B$, its edges the cosets of $C$. | $V$ and $E$ are again vertices and edges. | tree@0
+= kvebp710 | For g\in A_{\Gamma} , the edge gC runs from gB to gxB .
+How they meet | The edge $gC$ goes from $gB$ to $gxB$. | One step in direction $x$. | tree@2
+= 3o3xlh1v | The endpoints are well defined since C\leq B and x commutes with every
+This is consistent | $C$ lies in $B$, and $x$ commutes with $C$. | So the ends do not depend on the choice of $g$. | raag@1
+= 1atwbs52g | By [35, Section I.5.3, Theorem 12], this graph is a tree, called the B
+It is a tree | This is a theorem from the theory of groups acting on trees. | It is named after Bass and Serre. | tree@0
+= cc4z3d26 | The action of G by left multiplication preserves the orientation and h
+No edge is turned | Multiplying by $g$ keeps the arrows. | So Lemma 3.3 can be used. | tree@0
+= 1b6zb021o | The stabilizers in G of gB and gC are G\cap gBg^{-1} and G\cap gCg^{-1
+Who fixes what? | Elements that fix $gB$ lie in a moved copy of $B$. For $gC$ it is a copy of $C$. | One takes only those that belong to $G$. | tree@1
+= 1yddffa1s | Thus each stabilizer H embeds in a right-angled Artin group on fewer v
+Fewer vertices | These groups lie in Artin groups of smaller graphs. | $x$ is missing in both. | tree@3
+= zxxi7fw | By induction and Lemma 3.1, H_{j}(H;T_{H})=0 for j>0 .
+Use the induction | For them the homology is already known to vanish. | One combines it with Lemma 3.1. | exact@3
+= bocrsw3j | Choosing a right \mathcal{D}_{H} -basis of the first copy of \mathcal{
+From small to large | $T_G$ is a sum of copies of $T_H$, seen from $H$. | One chooses a basis on each side. | swap@2,0
+= wu7ohp2l | Since the tree is contractible, its augmented cellular chain complex g
+The tree has no holes | So its chains form an exact sequence. | It connects edges, vertices and $k$. | exact@0
+= 34xzz31r | 0\longrightarrow k[E]\longrightarrow k[V]\longrightarrow k\longrightar
+The formula | Edges, vertices, one copy of $k$. | It says: a tree is connected and has no circles. | exact@3
+= w183ru1o | Applying Lemma 3.4 to E and V with N=T_{G} gives \Tor^{kG}_{j}(T_{G},k
+Both middle terms vanish | Lemma 3.4 splits them into parts that are 0. | This holds for all $j>0$. | exact@3
+= 1bedboj2v | The long exact sequence in \Tor now gives H_{j}(G;T_{G})=0 for j\geq 2
+The third term | So the homology of $G$ vanishes from degree 2 on. In degree 1 it is the kernel of the border map. | This is what the long exact sequence says. | exact@0
+= 148p5j7q | This map is injective, so H_{1}(G;T_{G})=0 . ∎
+The last step | By Lemma 3.3 this kernel is 0. | So the theorem is proved. | exact@1
+= wfym1zl | block 4. Singer vanishing
+4. Singer vanishing | The algebra is applied to spaces. | At the end stands Theorem 1.1. | road@2
+= 1vyzquv2q | To prove Theorem 1.1, we first relate cohomology with division ring co
+First | Compare cohomology with values in $\mathcal D$ and the two kinds of Betti numbers. | So the question becomes algebraic. | tower@2,16
+= 1u6t62q36 | A diagonal argument over \mathbb{F}_{2} then allows us to deduce vanis
+Then | A diagonal argument modulo 2 gives the result below the middle. | “Diagonal” means: the elements $m\otimes m$. | swap@3,2
+= rspmo81o | Let X be a finite connected simplicial complex with fundamental group 
+The space | It is finite and connected, with the group $G$. | From now on it is called $X$. | cover@0
+= 1wxl8rf42 | For our purposes, we say that X satisfies Poincaré duality of dimensio
+Definition of duality | The next formula must hold for all modules. | This is a stronger condition than for one field. | dual@4,1
+= 19pmj4wd | H^{j}(X;M)\cong H_{n-j}(X;M)
+The formula | Cohomology in degree $j$ equals homology in degree $n-j$. | So both ends are connected. | dual@5,1
++ For a closed surface, $n=2$: cohomology in degree 0 is homology in degree 2, and both see the whole surface.
+= 1ujpqtdx | for every \mathbb{F}_{2}G -module M and every j .
+For all modules | Each $\mathbb F_2G$-module $M$ and each degree. | This includes very large modules such as $\mathcal D$. | dual@4,2
+= 1s2zzke4x | Every finite simplicial complex homotopy equivalent to a closed n -man
+Manifolds have it | Over $\mathbb F_2$ one does not need an orientation. | A minus sign does not exist there. | block@3
+= p6t8xe1x | If X satisfies this condition, then so does every connected finite cov
+Covers have it, too | If $X$ has duality, so has each finite cover. | One can therefore pass to subgroups. | cover@3
+= i7tsrc2y | Indeed, the fundamental group G^{\prime} of X^{\prime} is a subgroup o
+The reason, part 1 | The group of the cover is a subgroup, and both have the same universal cover. | So one can compare modules. | cover@2
+= 1afkn201a | For an \mathbb{F}_{2}G^{\prime} -module M^{\prime} , adjunction gives
+The reason, part 2 | A module for the small group gives a module for the large one. | There are two ways to do this. | cover@3
+= 1e75eea3o | H^{j}(X^{\prime};M^{\prime})\cong H^{j}\bigl(X;\Hom_{\mathbb{F}_{2}G^{
+The formula | Cohomology uses maps, homology uses the tensor product. | Both are called Shapiro's lemma. | cover@3
+= voq3f92d | and the two coefficient modules are isomorphic since G^{\prime} has fi
+Both ways agree | For a subgroup of finite index the two modules are the same. | Finite sums and finite products do not differ. | cover@1
+= 1c4c4d22n | Let k be a field and let G be a locally indicable group for which the 
+Lemma 4.1, data | A field and a group with its division ring. | $G$ need not be the group of a space. | rank@0
+= 1nqu11v21 | The map g\mapsto g^{-1} extends uniquely to a k -linear anti-involutio
+Lemma 4.1 | Taking the inverse of group elements extends to all of $\mathcal D_G$. | It turns the order of products round. | act@2
+= 1qqn4c814 | It preserves \mathcal{D}_{H} for every subgroup H of G .
+Subgroups are kept | Each $\mathcal D_H$ is sent to itself. | $H$ contains the inverses of its members. | hughes@2
+= nuq1sg1x | Embed kG in the opposite ring \mathcal{D}_{G}^{\mathrm{op}} by extendi
+The opposite ring | It has the same elements, but products are read backwards. | So turning round becomes an ordinary map. | act@2
+= c5onh51p | Taking the opposite ring leaves all division closures unchanged as set
+Closures stay | Whether one reads forward or backward, the same elements arise. | Division does not depend on the side. | series@1
+= 1w81qni3o | For H,N,t as in the definition of Hughes-freeness in Section 3, a rela
+Check the condition | A relation between powers of $t$ now has its coefficients on the right. | One wants to see that all are 0. | hughes@2
+= 1br4swr14 | Since t normalizes N , we have t^{-i}x_{i}t^{i}\in\mathcal{D}_{N} .
+Move past $t$ | $t$ changes elements of $\mathcal D_N$ into elements of $\mathcal D_N$. | $N$ is normal. | hughes@1
+= o4iek91n | Moving the coefficients to the left therefore shows that all x_{i} van
+So all are 0 | After moving, the coefficients stand on the left. Then the old condition applies. | So the opposite ring is Hughes-free as well. | hughes@3
+= 1acxlij28 | Hughes’ uniqueness theorem now gives the desired isomorphism \mathcal{
+Uniqueness | Both rings are Hughes-free, so they are the same. | This gives the map $x\mapsto x^*$. | hughes@3
+= 1lgzwh516 | It preserves each \mathcal{D}_{H} since it preserves kH .
+Again subgroups | Since $kH$ is kept, its division closure is kept. | This proves the second sentence of the lemma. | hughes@2
+= 1l0zpdu2e | As \mathcal{D}_{G} is generated by kG as a division ring, the extensio
+Twice is nothing | Doing it twice gives the identity, since it does so on $kG$. | The map is determined there. | act@3
+= f2ow132l | Let X be a finite connected simplicial complex whose fundamental group
+From here on | $X$ is finite, and its group is of the good kind. | So $\mathcal D_G$ exists. | cover@0
+= 1s0mwgl1l | The Linnell skew field of [4, Section 2.1] is \mathcal{D}_{G} by Hughe
+Two names, one ring | What another paper calls the Linnell skew field is $\mathcal D_G$. | “Skew field” is another word for division ring. | hughes@3
+= 6z3esg4n | Indeed, the Linnell condition gives linear independence of coset repre
+Why | Its defining condition contains that of Hughes. | Powers of $t$ lie in different cosets of $N$. | hughes@2
+= 1sa32636 | Left multiplication gives the kG -action on \mathcal{D}_{G} , so H^{j}
+Finite dimension | With values in $\mathcal D_G$, homology is a vector space of finite dimension. | $X$ has finitely many simplices. | tower@2,2
+= 1rqvrdbr | For k=\mathbb{F}_{2} we call the number
+A definition | For $\mathbb F_2$ this dimension gets a name. | It follows as a formula. | tower@2,8
+= 4xsbcp10 | b^{(2)}_{j}(X;\mathbb{F}_{2})=\dim_{\mathcal{D}_{G}}H_{j}(X;\mathcal{D
+The formula | The number is the dimension of homology with values in $\mathcal D_G$. | It is a whole number, as $G$ has no elements of finite order. | tower@3,8
+= s9cdoru | the j th mod-two \ell^{2} -Betti number of X .
+The name | It is the $j$-th mod-two $\ell^2$-Betti number. | It belongs to $X$. | tower@3,16
+= eoaif413 | It is the \mathbb{F}_{2} - L^{2} -Betti number of [4, Section 2].
+The same as elsewhere | The earlier paper uses the same notion. | So its theorems can be used. | tower@2,32
+= 84y26y39 | For k=\mathbb{Q} the number \dim_{\mathcal{D}_{G}}H_{j}(X;\mathcal{D}_
+With fractions | For $k=\mathbb Q$ one gets the usual $\ell^2$-Betti number. | So both have the same algebraic form. | tower@2,64
+= 1xfv8v1m | In [4] the right kG -action on \mathcal{D}_{G} is given by right multi
+Another habit | In that paper $kG$ acts from the right by multiplication. | Here the inverse is used. | act@1
+= ygb7by1m | For x,y\in\mathcal{D}_{G} and g\in G , the anti-involution of Lemma 4.
+They fit | The map $x\mapsto x^*$ translates between them. | The formula shows how. | act@2
+= bb0mgm7 | (yxg)^{*}=g^{-1}x^{*}y^{*}.
+The formula | A product $yxg$ becomes $g^{-1}x^*y^*$. | The order is turned round. | act@2
+= 1tjst221n | Thus x\mapsto x^{*} identifies this right action with our action x\cdo
+One action becomes the other | So both habits describe the same module. | Only the names of the elements change. | act@3
+= o001cm2b | It exchanges left and right scalar multiplication, so the two conventi
+Same dimensions | Left and right multiplication by numbers are exchanged. | The dimension does not notice this. | rank@2
+= 4oa0sxx | For X and G as above, and any field k , we have
+Lemma 4.2, data | $X$ and $G$ as before, any field. | It compares homology and cohomology. | dual@4,1
+= 1az9fp91c | \dim_{\mathcal{D}_{G}}H^{j}(X;\mathcal{D}_{G})=\dim_{\mathcal{D}_{G}}H
+The formula | In each degree both have the same dimension. | Here the degrees are equal; no duality is used. | dual@4,2
+= me5cu12z | Write \mathcal{D}=\mathcal{D}_{G} and form P_{\bullet}=\mathcal{D}\oti
+The proof begins | Write the chains with values in $\mathcal D$ as a complex $P$. | All spaces have finite dimension. | exact@0
+= 1cxabfk30 | By adjunction C^{\bullet}(X;\mathcal{D})=\Hom_{\mathcal{D}}(P_{\bullet
+Cochains are dual | They are the maps from $P$ to $\mathcal D$. | The same as for ordinary vector spaces. | exact@0
+= 1lmhy711p | Duality is exact, so the claim follows from the change of convention a
+The end | Taking duals keeps exactness. So the dimensions agree. | A matrix and its transpose have the same rank. | rank@2
+= 1nnaua4t | For k=\mathbb{Q} and k=\mathbb{F}_{2} we have
+Large covers | The next formula connects the numbers with finite covers. | It is a theorem from the earlier paper. | tower@2,4
+= nu6ah91c | \dim_{\mathcal{D}_{G}}H_{j}(X;\mathcal{D}_{G})=\inf_{H}\frac{\dim_{k}H
+The formula | Take the ordinary Betti number of a finite cover, divide by the index, and take the infimum over all covers. | The infimum is the largest number that is not above any of them. | tower@2,64
+= cocdg1g | where H runs over the subgroups of finite index in G [4, Theorem 2.5].
+Which subgroups | All subgroups of finite index. | Each gives one finite cover. | cover@3
+= wz1q582u | For every finite complex Y the universal coefficient theorem gives \di
+Compare two fields | Modulo 2 a Betti number is at least as large as with fractions. | Torsion can add something, but nothing is lost. | rank@1
+= 1p9thw4o | Hence b^{(2)}_{j}(X)\leq b^{(2)}_{j}(X;\mathbb{F}_{2}) .
+So | The same holds after dividing and taking the limit. | This proves the claim from the introduction. | tower@3,64
+= gfotl94n | More generally, let X be a finite connected simplicial complex such th
+More general spaces | It is enough that a subgroup $G'$ of finite index is of the good kind. | One passes to its cover $X'$. | cover@3
+= 1hjhea82j | We put b^{(2)}_{j}(X;\mathbb{F}_{2})=b^{(2)}_{j}(X^{\prime};\mathbb{F}
+The definition | Divide the number of the cover by the index. | The choice of the subgroup does not matter. | tower@2,8
+= 1y20b7z1y | The ordinary \ell^{2} -Betti numbers satisfy b^{(2)}_{j}(X)=b^{(2)}_{j
+The usual numbers | They follow the same rule. | A cover of index $m$ has $m$ times the number. | tower@3,8
+= u54qt52e | Let k=\mathbb{F}_{2} , let X be a connected simplicial complex with fu
+Now the diagonal | $k=\mathbb F_2$ from here on. $M$ is any module. | This part works only modulo 2. | swap@2,0
+= b8uby112 | Give M\otimes M=M\otimes_{k}M the diagonal action.
+The product with itself | $G$ acts on both factors at the same time. | This is the diagonal action. | swap@3,0
+= 9t9hjp1i | The interchange \tau of the two factors commutes with this action.
+Exchange | $\tau$ exchanges the two factors. | It is the mirror at the diagonal of a table. | swap@3,1
+= 1x0hckux | Put S=\ker(1+\tau) and I=\operatorname{im}(1+\tau) .
+Two parts | $S$ contains what $1+\tau$ sends to 0. $I$ contains what it reaches. | Modulo 2, $S$ are the symmetric tables. | swap@4,0
+= 1idgdjqr | Since (1+\tau)^{2}=0 , we have I\subseteq S .
+One lies in the other | $(1+\tau)^2=1+2\tau+\tau^2=0$ modulo 2. | $\tau^2=1$ and $2=0$. | swap@4,1
+= 3iz12e1l | The map m\mapsto m\otimes m induces an isomorphism of kG -modules M\to
+Lemma 4.3 | $S/I$ is a copy of $M$. The element $m$ goes to $m\otimes m$. | Only the diagonal is left. | swap@3,2
++ With odd primes there is no such simple picture. The map $m\mapsto m\otimes m$ respects sums only because the mixed terms cancel in pairs modulo 2.
+= 1n5s9gc2m | The cross terms in (m+m^{\prime})\otimes(m+m^{\prime}) sum to (1+\tau)
+It respects sums | The mixed terms $m\otimes m'+m'\otimes m$ lie in $I$. | Over $\mathbb F_2$ the only factors are 0 and 1, so this is enough. | swap@2,1
+= jj3mzug | It is G -equivariant.
+It respects $G$ | $gm\otimes gm$ is the moved $m\otimes m$. | So it is a map of modules. | swap@2,2
+= 1sn3jp347 | For a basis (e_{\alpha}) of M over k , the tensors e_{\alpha}\otimes e
+A basis of $S$ | The squares $e_\alpha\otimes e_\alpha$ and the symmetric sums of two different ones. | For 3 basis vectors these are $3+3=6$. | swap@3,0
+= 1bdoyrep | The sums alone form a basis of I . ∎
+A basis of $I$ | Only the symmetric sums. | So the squares are what remains in $S/I$. | swap@3,1
+= 1eau1v313 | Let X and M be as above, and let n\geq 0 be an integer.
+Proposition 4.4, data | $X$, $M$ and a number $n$. | $n$ will be the dimension. | dual@6,2
+= 1z0zrbc1a | If H^{j}(X;M\otimes_{k}M)=0 for all j<n , then H^{j}(X;M)=0 for all j 
+Proposition 4.4 | If the cohomology of $M\otimes M$ vanishes below $n$, that of $M$ vanishes below $n/2$. | The square doubles the degree. | climb@3
+= srjfm61f | Suppose otherwise and let p be the least integer with H^{p}(M)\neq 0 .
+Suppose not | Let $p$ be the smallest degree in which $M$ has cohomology. | Then $2p<n$. One looks for a contradiction. | climb@0
+= t27runy | Lemma 4.3 gives two short exact sequences
+Two sequences | Lemma 4.3 connects $M$, $S$ and $I$. | They are written now. | swap@3,2
+= aym11g44 | 0\longrightarrow S\longrightarrow M\otimes M\xrightarrow{1+\tau}I\long
+The formula | $M\otimes M$ consists of $S$ and $I$, and $S$ consists of $I$ and $M$. | Each sequence is exact. | swap@4,2
+= 1n9y40kk | where \varphi(m\otimes m)=m .
+The map $\varphi$ | It takes the diagonal and forgets the rest. | It is the inverse of $m\mapsto m\otimes m$. | swap@4,2
+= 1n9xdj2j | We first show that H^{p}(S)=0 .
+First goal | $S$ has no cohomology in degree $p$. | Later we shall find something there. | climb@3
+= 13nwzc91a | Indeed H^{0}(S)=0 by the first sequence, and for 0\leq q<p we have
+The start | In degree 0 it holds, since $S$ lies in $M\otimes M$. | Then one climbs. | climb@0
+= 19fvee81l | H^{q}(S)=0\quad\Longrightarrow\quad H^{q}(I)=0\quad\Longrightarrow\qua
+The formula | From $S$ in degree $q$ to $I$ in degree $q$, then to $S$ in degree $q+1$. | It is like climbing a ladder. | climb@2
++ Put in numbers: for $p=2$ one starts with $S$ in degree 0, then $I$ in degree 0, $S$ in degree 1, $I$ in degree 1, and at last $S$ in degree 2.
+= gf58l11c | The first implication uses the second sequence and H^{q-1}(M)=0 .
+First arrow | It needs that $M$ has nothing in degree $q-1$. | True, because $q-1<p$. | climb@1
+= u2743218 | The second uses the first sequence and H^{q+1}(M\otimes M)=0 .
+Second arrow | It needs that $M\otimes M$ has nothing in degree $q+1$. | True, because $q+1\le p<n$. | climb@2
+= 8a7t9c1u | We now lift a cocycle a representing a nonzero class in H^{p}(M) to an
+Second goal | Take a cocycle $a$ that is not trivial. Lift it to one with values in $S$. | Then $S$ has something in degree $p$. | ladder@0
+= rord9i1j | Order the vertices of X and lift the order on each simplex to \tilde{X
+Order the vertices | Then each simplex has a first, second, … vertex. | The formulas of Steenrod need it. | cup@0
+= 92m21q1m | For Steenrod’s cup- i diagonals [37], we use the formulas in [31, Defi
+Known formulas | They come from a paper with a new description of Steenrod's maps. | The program checked them up to dimension 5. | cup@1
+= 1m89y0j2q | These are natural maps \Delta_{i}\colon C_{\bullet}(\tilde{X})\to C_{\
+What they are | $\Delta_i$ sends a simplex to a sum of pairs of its faces. | The dimensions add up to $i$ more than before. | cup@0
+= 13qfxj41v | \partial\Delta_{i}+\Delta_{i}\partial=(1+\tau)\Delta_{i-1}\quad\text{ 
+The formula | The border of $\Delta_i$ is, up to the border inside, the symmetrised $\Delta_{i-1}$. At the end stands $s\otimes s$. | So $\Delta_i$ explains why $\Delta_{i-1}$ is nearly symmetric. | cup@2
++ On a triangle: $\Delta_0$ is $012\otimes2+01\otimes12+0\otimes012$. If one exchanges the factors, one gets a different sum. The map $\Delta_1$ measures this difference.
+= 13eyw5v1s | for every i\geq 0 and every simplex s of dimension p [31, (5), Example
+For which $i$ | For all $i\ge0$, and the last rule for simplices of dimension $p$. | For a triangle: $\Delta_2(012)=012\otimes012$. | cup@2
+= 10oqzkd11 | Here \tau also denotes interchange on chains.
+The same letter | $\tau$ also exchanges the factors for chains. | It does the same thing there. | swap@2,1
+= 1ji90eo1y | The maps are G -equivariant since deck transformations preserve the si
+They respect $G$ | The order of the vertices was chosen on $X$ and lifted. | So moved simplices have moved orders. | cover@2
+= 1bckzzl2a | Put c_{-1}=0 and c_{i}=(a\otimes a)\Delta_{i}\in C^{2p-i}(X;M\otimes M
+Cochains from $a$ | $c_i$ applies $a$ to both parts of $\Delta_i$. | $a$ is 0 in all degrees but $p$. | cup@1
+= nl7z0612 | Since a is a cocycle, the identities above give
+Use the rules | $a$ is a cocycle, so one border disappears. | What is left follows. | cup@0
+= 1xns90616 | \delta c_{i}=(1+\tau)c_{i-1}\quad\text{ and }\quad c_{p}(s)=a(s)\otime
+The formula | $\delta c_i$ is the symmetrised $c_{i-1}$. The last one is $a\otimes a$. | So $c_p$ is nearly what one wants. | ladder@2
+= 1glbglxw | Thus c_{p} takes values in S and \varphi c_{p}=a .
+Good and not good | $c_p$ has values in $S$ and gives back $a$. | But it need not be a cocycle. | ladder@3
+= bcegbk19 | We correct c_{p} by an I -valued cochain to make it a cocycle.
+The plan | Change it by something with values in $I$. | $\varphi$ does not notice this. | swap@3,1
+= 49lbojn | Start with the cocycle b_{0}=c_{0} .
+Start on top | $b_0=c_0$ is a cocycle, as $c_{-1}=0$. | It has the degree $2p$. | ladder@0
+= d9wik62c | For 0\leq i<p , given a cocycle b_{i} with b_{i}-c_{i} taking values i
+One step | Find $w_i$ whose coboundary is $b_i$. Then $b_{i+1}=c_{i+1}+(1+\tau)w_i$. | The second formula is a short line that has no note of its own. | ladder@1
+= cgrd3x1c | Such a cochain exists since 2p-i<n and hence H^{2p-i}(M\otimes M)=0 .
+It exists | In degree $2p-i$ the cohomology of $M\otimes M$ is 0. | Because $2p-i\le2p<n$. | ladder@1
+= 1318mnqr | Then b_{i+1}-c_{i+1} takes values in I and
+Next one | $b_{i+1}$ differs from $c_{i+1}$ only by values in $I$. | It has the form $(1+\tau)(\ldots)$. | ladder@2
+= 18d1xeby | \delta b_{i+1}=(1+\tau)c_{i}+(1+\tau)\delta w_{i}=(1+\tau)(c_{i}+b_{i}
+The formula | Its coboundary is $(1+\tau)(c_i+b_i)=0$. | So it is a cocycle again. | ladder@2
++ Step by step: the coboundary of $c_{i+1}$ is $(1+\tau)c_i$, and that of $(1+\tau)w_i$ is $(1+\tau)b_i$. Together this is $(1+\tau)$ of something with values in $I$.
+= mhu6alx | since I\subseteq\ker(1+\tau) and k=\mathbb{F}_{2} .
+Why 0 | $c_i+b_i$ has values in $I$, and $1+\tau$ kills $I$. | Plus and minus are the same modulo 2. | swap@4,1
+= vznr8211 | Thus b_{p} is a cocycle and b_{p}-c_{p} takes values in I .
+At the end | $b_p$ is a cocycle and nearly $c_p$. | $p$ steps were needed. | ladder@3
+= 18xro3d1o | Since c_{p} takes values in S and I=\ker\varphi , we have b_{p}\in C^{
+It gives $a$ | $b_p$ has values in $S$, and $\varphi$ sends it to $a$. | The correction in $I$ disappears. | ladder@3
+= 1jxfvee1c | This contradicts H^{p}(S)=0 since a represents a nonzero class. ∎
+The contradiction | $S$ has no cohomology in degree $p$. So $b_p$ is trivial, and then $a$ is trivial. | But $a$ was not. So such a $p$ does not exist. | climb@3
+= 13eefyj27 | We first treat the case where the fundamental group itself embeds in a
+First case | The whole group lies in a right-angled Artin group. | The general case follows with a cover. | raag@0
+= oot6od2t | Let X be a finite connected aspherical simplicial complex that satisfi
+Proposition 4.5, data | A finite aspherical space with duality in dimension $n$. | As in Theorem 1.1. | block@3
+= 1fa5mfa1k | If its fundamental group G embeds in a right-angled Artin group, then
+The condition | Its group $G$ lies in a right-angled Artin group. | Then Theorem 3.5 can be used. | raag@3
+= 1eb1byp15 | H^{j}(X;\mathcal{D}_{G})=0\quad\text{ and }\quad H_{j}(X;\mathcal{D}_{
+The formula | Cohomology and homology with values in $\mathcal D_G$ vanish. | $\mathcal D_G$ takes the place of $\ell^2$. | dual@4,1
+= rjd1t5h.2 | for all j with 2j\neq n .
+For which $j$ | All but the middle degree. | In the middle something may remain. | dual@4,2
+= 1sftm6g1y | Write \mathcal{D}=\mathcal{D}_{G} and give \mathcal{D}\otimes_{k}\math
+The proof begins | Take $M=\mathcal D$ and form $\mathcal D\otimes\mathcal D$. | $k$ is $\mathbb F_2$. | swap@2,0
+= 1l2us5v1h | As a right module it has the action (a\otimes b)\cdot g=g^{-1}a\otimes
+From the right | $g$ acts on both factors by its inverse. | This is the usual change of side. | act@2
+= 1ej9a1r2f | The map a\otimes b\mapsto a^{*}\otimes b is an isomorphism from this r
+It is $T_G$ | Turning the first factor round gives the module from Section 3. | $g^{-1}a$ becomes $a^*g$. | act@3
+= 7x7ln412 | For j<n , Poincaré duality and asphericity give
+Put all together | Duality first, then the group in place of the space. | $j<n$ makes $n-j$ positive. | dual@6,1
+= 1edwvqx1w | H^{j}(X;\mathcal{D}\otimes_{k}\mathcal{D})\cong H_{n-j}(X;\mathcal{D}\
+The formula | Cohomology of the square equals homology of $G$ with values in $T_G$, and this is 0. | Three facts in one line. | dual@6,2
++ The important point is $n-j>0$. Homology of $G$ with values in $T_G$ vanishes in all positive degrees. So the cohomology of the square vanishes in all degrees below $n$.
+= 1kghpzu1e | where the last equality follows from Lemma 3.1 and Theorem 3.5.
+The last equality | It is the vanishing of Tor. | From Lemma 3.1 and Theorem 3.5. | exact@3
+= i8bg5q13 | Proposition 4.4 now gives H^{j}(X;\mathcal{D})=0 for 2j<n .
+Below the middle | Proposition 4.4 gives the vanishing for $2j<n$. | The square was fully understood, so the single one is known up to half. | climb@3
+= 1709ilsz | By Poincaré duality, H_{j}(X;\mathcal{D})=0 for 2j>n .
+Above, for homology | Duality exchanges $j$ and $n-j$. | So homology vanishes above the middle. | dual@4,1
+= 176d5j213 | The remaining assertions follow from Lemma 4.2. ∎
+The rest | Homology and cohomology have the same dimension in each degree. | So both vanish on both sides. | dual@4,0
+= ssxlb136 | Let G^{\prime} be a subgroup of finite index in \pi_{1}(X) that embeds
+Proof of Theorem 1.1 | Take the subgroup that lies in the Artin group and its cover $X'$. | It has finite index. | cover@3
+= sxu6cd30 | The finite cover X^{\prime} is connected and aspherical, and it inheri
+The cover is good | It is connected and aspherical and has duality. | This was shown above. | cover@3
+= jzpud81k | The group G^{\prime} is residually torsion-free nilpotent by Section 2
+The group is good | It has the property needed for $\mathcal D$. | From Section 2. | hughes@3
+= 1safryg1b | For 2j\neq n , Proposition 4.5 and the comparison above give
+Apply both results | Proposition 4.5 for the numbers modulo 2, the comparison for the usual ones. | Away from the middle. | dual@4,1
+= xhgkx3y | 0\leq b^{(2)}_{j}(X^{\prime})\leq b^{(2)}_{j}(X^{\prime};\mathbb{F}_{2
+The formula | The usual number lies between 0 and 0. | So it is 0. | dual@5,2
+= 1e84t5813 | Dividing by [\pi_{1}(X):G^{\prime}] gives both assertions. ∎
+Back to $X$ | Divide by the index. | $0$ divided by the index is 0. | tower@2,8
+= 1qxfhk12f | For a flag complex T , the square-summable cellular chains of \Sigma_{
+Infinite sums | For the Davis complex one allows infinite chains with finite sum of squares. | They form Hilbert spaces, as in quantum physics. | tree@0
+= 1rkc24o26 | Its reduced \ell^{2} -homology is the space of cycles modulo the closu
+Reduced homology | One divides by the closure of the boundaries. | Limits of boundaries count as boundaries. | exact@0
+= 1fsmo2b24 | We write \beta_{j}(T) for the von Neumann dimension of this homology i
+The numbers $\beta_j$ | They measure the size of this homology compared with the group $W_T$. | They can be fractions. | kappa@7
+= 4q9r7g30 | Since \Sigma_{T} is the universal cover of \mathbb{R}\mathcal{Z}_{T} a
+Compare | $\beta_j$ is the $\ell^2$-Betti number divided by $2^{f_0}$. | The group $G_T$ has this index in $W_T$. | rz@5
+= upe7l922 | With the same normalization, we set \beta_{j}(T;\mathbb{F}_{2})=2^{-f_
+Modulo 2 | One uses the same factor. | So both kinds can be compared. | rz@4
+= 1ccmaue2w | To verify Poincaré duality for \mathbb{R}\mathcal{Z}_{K} , we use the 
+What is missing | The space of cubes must have duality. | For manifolds this is known, but $K$ is only a homology sphere. | block@0
+= 17zs74rz.2 | Let K be a flag \mathbb{F}_{2} -homology (d-1) -sphere.
+Lemma 4.6, data | $K$ is a flag homology sphere over $\mathbb F_2$. | Dimension $d-1$. | sphere@3
+= 187ikrq17 | H^{j}(\mathbb{R}\mathcal{Z}_{K};M)\cong H_{d-j}(\mathbb{R}\mathcal{Z}_
+The formula | Cohomology in degree $j$ is homology in degree $d-j$. | For all modules. | dual@4,1
+= qg0sz4y | for every \mathbb{F}_{2}G_{K} -module M and every j .
+For all modules | Each module over the group algebra and each $j$. | So the strong form of duality holds. | dual@5,1
+= vgh2f124 | In particular \mathbb{R}\mathcal{Z}_{K} satisfies Poincaré duality of 
+In short | The space has duality of dimension $d$. | This was needed for Theorem 1.1. | dual@4,2
+= 1it8q602q | In the barycentric subdivision of \mathbb{R}\mathcal{Z}_{K} , let B(c)
+Blocks | $B(c)$ collects all chains of cubes that begin at $c$ or later. | Think of the part of the space around the midpoint of $c$. | block@2
+= 1qwyqds24 | This is the cone on the subcomplex \partial B(c) of chains whose least
+A cone | The midpoint of $c$ is its tip. The border consists of chains that begin later. | So a block has no holes. | block@2
+= 1u9dy9g1r | If c has type \sigma , its cofaces correspond to the faces of K contai
+Which cubes are larger? | They belong to the faces of $K$ that contain $\sigma$. | One face for each. | corner@2
+= 3q99db3p | Thus \partial B(c) is the barycentric subdivision of \lk_{K}(\sigma) ,
+The border of a block | It is the link of $\sigma$, cut finer. So it looks like a sphere. | Therefore the block looks like a ball. | block@2
+= 1203hm81j | For a top-dimensional cube the block is a point with empty boundary.
+The smallest blocks | For the largest cubes a block is one point. | The word “block” is missing in this copy of the sentence. | block@1
+= 1prjr7429 | Filter the subdivision by the unions Z_{q} of the blocks with \dim c\g
+Build up the space | First the points, then the segments, and so on. | $Z_q$ contains the blocks up to dimension $q$. | block@1
+= f48b481t | For \dim c=d-q we have B(c)\cap Z_{q-1}=\partial B(c) , and distinct n
+How new blocks meet | A new block touches the old part only in its border. Two new ones meet only there. | So each can be treated alone. | block@2
+= aczodp2g | Each block is contractible, so the coefficient system on B(c) is const
+Values on a block | A block has no holes, so the values do not turn round inside it. | One may use the value at the midpoint. | block@2
+= 1vllvdj1c | By excision the spectral sequence of this filtration has
+A spectral sequence | It calculates homology step by step. | “Excision” means: cut away what does not matter. | exact@0
+= 1ocnsl32d | E^{1}_{q,t}=H_{q+t}(Z_{q},Z_{q-1};M)\cong\begin{cases}\displaystyle\bi
+The formula | Only one row is different from 0. It has one copy of $M$ for each cube of dimension $d-q$. | The other rows vanish because blocks look like balls. | block@3
+= 7xmp522e | Hence the single row E^{1}_{*,0} , with the connecting maps of success
+So | This one row calculates the homology of the space. | It is again a chain complex. | exact@0
+= 1f8wvj138 | The generator of H_{q}(B(c),\partial B(c);\mathbb{F}_{2}) is represent
+The generator | It is the sum of all flags of cubes from $c$ up to a largest cube. | It fills the whole block. | pairs@0
+= 1c2xg4a1n | To represent m\in M_{c} , give each flag the coefficient m at its firs
+With a value $m$ | Each flag gets the value $m$ at its first member. | $m$ belongs to the cube $c$. | pairs@0
+= cg5nb42s | In the boundary, each term obtained by deleting an intermediate cube o
+Leave out a middle cube | The result occurs twice. | Between two cubes with a gap of one there are exactly two cubes. | pairs@1
+= 154mhr121 | Deleting the last cube also gives pairs, since each (d-1) -cube has tw
+Leave out the last cube | It occurs twice, too. | Each cube of dimension $d-1$ lies in two of dimension $d$. | pairs@3
+= 16fd90ts | These terms cancel over \mathbb{F}_{2} .
+They cancel | Two equal terms give 0 modulo 2. | So no signs are needed. | pairs@2
+= 1wiodsh14 | Deleting c_{0} transports m to the barycenter of c_{1} .
+Leave out the first cube | Then the value moves on to the next cube. | This is the only term that stays. | pairs@0
+= 4midn2g | Grouping the remaining flags by c_{1} therefore gives exactly the cubi
+The result | Sorted by the second cube one gets the coboundary of the cubes. | So homology from the top is cohomology from the bottom. | block@3
+= 17zs74rz.3 | Let K be a flag \mathbb{F}_{2} -homology (d-1) -sphere.
+Corollary 4.7, data | $K$ is a flag homology sphere. | Now all conditions are fulfilled. | sphere@1
+= 1lf5ymz2a | Then H^{j}(\mathbb{R}\mathcal{Z}_{K};\mathcal{D}_{G_{K}})=0 and H_{j}(
+First statement | Homology and cohomology of the space vanish away from the middle. | With values in the division ring. | dual@4,1
+= b9zzg01a | Moreover \beta_{j}(K)=\beta_{j}(K;\mathbb{F}_{2})=0 for all j with 2j\
+Second statement | So do both kinds of numbers $\beta$. | The dimension is $d$, the middle is $d/2$. | dual@6,1
+= 19d7t4v47 | By Section 2, the barycentric subdivision of \mathbb{R}\mathcal{Z}_{K}
+Check the space | Cut the cubes into simplices. Then it is finite, connected and aspherical. | Its group lies in an Artin group. | box@3
+= 19ifovu1n | By Lemma 4.6 it satisfies Poincaré duality of dimension d over \mathbb
+Check duality | This is Lemma 4.6. | Dimension $d$. | block@3
+= gj0cd213 | Hence Proposition 4.5 and Theorem 1.1 apply to it. ∎
+Apply | Proposition 4.5 and Theorem 1.1. | Nothing else is needed. | road@2
+= 1qjj4693s | The next corollary extends the vanishing conjectured in [19, Conjectur
+More general | The next statement treats complexes inside a sphere. | It was conjectured in 2001 for the usual numbers. | kappa@7
+= xjgp4j1r | Let Q be a flag complex that is a subcomplex of an \mathbb{F}_{2} -hom
+Corollary 4.8, data | $Q$ is flag and lies in a homology sphere of dimension $n-1$. | It need not be a sphere itself. | match@0
+= 1fn8txy13 | Then \beta_{j}(Q)=\beta_{j}(Q;\mathbb{F}_{2})=0 for all j with 2j>n .
+Corollary 4.8 | All numbers $\beta_j$ with $2j>n$ vanish. | Below the middle nothing is claimed. | dual@6,1
+= 2bh75t18 | We argue by induction on n , the case n=0 being immediate.
+Induction | It goes over $n$. | For $n=0$ the complex is empty. | kappa@0
+= 1br1l1i2r | Let K be the ambient \mathbb{F}_{2} -homology sphere and let L=b(K,Q) 
+Make it flag | Cut the sphere finer, but leave $Q$ as it is. | The new sphere is called $L$. | flag@1
+= 36cxkb1m | Since Q is flag, L is a flag \mathbb{F}_{2} -homology (n-1) -sphere in
+The result | $L$ is a flag sphere, and $Q$ is full in it. | This uses that $Q$ is flag. | flag@3
+= kfvnwms | By Corollary 4.7, \beta_{j}(L;\mathbb{F}_{2})=0 .
+For the sphere | The number is 0 by Corollary 4.7. | $2j>n$ is not the middle. | dual@6,1
+= 1hmbrwi12 | Delete the vertices of L outside Q one at a time.
+Take away vertices | Remove all vertices outside $Q$, one after the other. | In the end $Q$ is left. | double@1
+= rfq95u2n | When we delete v from the current full subcomplex T of L , its link \l
+Look at the link | The link of the removed vertex lies in a sphere of one dimension less. | So the induction can be used there. | link@3,1
+= 1bdx5n415 | Since 2j>n-1 , induction gives \beta_{j}(\lk_{T}(v);\mathbb{F}_{2})=0 
+It vanishes | Because $2j>n-1$. | For this smaller sphere. | link@3,2
+= eick4sf | Hence, by [4, Lemma 3.2],
+A known inequality | It compares $\beta_j$ before and after removing a vertex. | It follows from the sequence of Mayer and Vietoris. | exact@0
+= 1qss07pw | \beta_{j}(T-v;\mathbb{F}_{2})\leq\beta_{j}(T;\mathbb{F}_{2}).
+The formula | The number cannot grow. | The only thing that could make it larger was in the link. | exact@3
+= anmafi1k | As the final complex is Q , we obtain 0\leq\beta_{j}(Q)\leq\beta_{j}(Q
+The end | It starts with 0 and never grows. So it is 0 for $Q$. | The usual number lies below it. | tower@3,64
+= 1o7aa5ck | block 5. Gal’s conjecture
+5. Gal's conjecture | The vanishing is turned into a statement about numbers. | Here $\gamma_r$ becomes the size of a space. | road@3
+= 1vm3nq1f | Let K be a flag \mathbb{F}_{2} -homology (d-1) -sphere, and fix 1\leq 
+The setting | $K$ is a flag homology sphere, and $r$ is one of the numbers from 1 to $d/2$. | One proves $\gamma_r\ge0$ for this $r$. | sphere@3
+= ak4juf31 | To prove Theorem 1.2, we assemble the cubical cochains of the real mom
+One large complex | The cochains of the spaces for all links are put together into $B$. | One link for each face of $K$. | triple@0
+= qj50yf1m | By Corollary 4.7, a link of dimension s-1 can contribute only in degre
+Where links contribute | A link of dimension $s-1$ has something only in degree $s/2$. | That is the vanishing theorem. | filter@6,2
+= 1ljnhqk1z | To eliminate the contributions below degree r , we use one matrix for 
+Remove the low ones | For each even $s$ below $2r$ one uses a matrix. | Each matrix kills the links of one size. | filter@6,3
+= 1fqewfu1n | We will show that the dimension of H^{r}(B) is a positive multiple of 
+The aim | The dimension of $H^r(B)$ will be a positive multiple of $\gamma_r$. | A dimension is never negative. So $\gamma_r$ is not negative either. | road@3
+= 13ivc0i1r | Put V=V(K) , m=¦V¦ , G=G_{K} , and let \mathcal{D} be the Hughes-free 
+Short names | $V$ are the vertices, $m$ is their number, $G$ the group, $\mathcal D$ its division ring. | They belong to $K$. | rz@5
+= vs0ni828 | To have enough distinct scalars for the matrices, take a central varia
+More numbers | $\mathbb F_2$ has only 0 and 1. One needs many different numbers, so one adds a variable $u$. | Powers of $u$ are all different. | vander@4,0
+= l1sek1d | k=\mathbb{F}_{2}((u))\quad\text{ and }\quad\widehat{\mathcal{D}}=\math
+The formula | $k$ are the Laurent series over $\mathbb F_2$. $\widehat{\mathcal D}$ are those over $\mathcal D$. | Both are division rings, and $k$ is a field. | series@3
+= fpqc7i36 | The field k is central in \widehat{\mathcal{D}} , and extension of sca
+Nothing is lost | Going to the larger ring keeps dimensions and exactness. | So the vanishing theorem still holds. | rank@2
+= ftacxg3k | With coefficients in \widehat{\mathcal{D}} , the cubical cochains of \
+Sort by type | The cochains are sorted by the face $\sigma$ to which a cube belongs. | $C_\sigma$ is the part of $\sigma$. | corner@1
+= gl69nu2t | C^{a}=\bigoplus_{\begin{subarray}{c}\sigma\in K\\ ¦\sigma¦=a\end{subar
+The formula | In degree $a$ stand the faces with $a$ vertices. Each has the dimension $2^{m-|\sigma|}$. | For a pentagon and an edge: $2^{5-2}=8$ squares. | rz@5
+= wv9duv1l | since each choice of signs outside \sigma gives one cube of type \sigm
+Why this power | For each vertex outside $\sigma$ one chooses a sign. | Each choice is one cube. | box@1
+= 1508phg14 | The coboundary \delta adds one vertex to the type.
+The coboundary | It goes from a cube to the cubes with one more free direction. | So $\sigma$ gets one more vertex. | triple@1
+= 6nb4i02b | For each face \eta put s_{\eta}=d-¦\eta¦ and let C^{\bullet}(\eta) be 
+One complex for each face | For a face $\eta$ keep only the types that contain $\eta$. $s_\eta$ is $d$ minus its size. | The link of $\eta$ has the dimension $s_\eta-1$. | triple@0
+= 7k4h0g20 | C^{j}(\eta)=\bigoplus_{\begin{subarray}{c}\eta\subseteq\sigma\in K\\ ¦
+The formula | The degree counts how many vertices $\sigma$ has more than $\eta$. | So $\eta$ itself has degree 0. | triple@1
+= 1v3tjol19 | For every \eta\in K we have H^{j}(C^{\bullet}(\eta))=0 unless 2j=s_{\e
+Lemma 5.1 | This complex has cohomology at most in the middle degree. | If $s_\eta$ is odd, there is none at all. | filter@7,2
+= 13er3vlx | Write L=\lk_{K}(\eta) and R=V\setminus(\eta\cup V(L)) .
+The proof begins | $L$ is the link of $\eta$. $R$ are the vertices that lie neither in $\eta$ nor in $L$. | So all vertices are divided into three groups. | link@3,4
+= l349es1d | The slice of \mathbb{R}\mathcal{Z}_{K} defined by x_{v}=0 for v\in\eta
+A slice | Set the coordinates in $\eta$ to 0. | It cuts each cube in the middle. | block@1
+= q0y3frx | \{0\}^{\eta}\times\mathbb{R}\mathcal{Z}_{L}\times\{-1,1\}^{R}.
+The formula | The slice is: one point, times the space of $L$, times signs for $R$. | So it consists of $2^{|R|}$ copies. | box@3
+= aqcphy2x | Intersecting each cube of type \sigma\supseteq\eta with the slice give
+Cubes in the slice | A cube of type $\sigma$ becomes one with $|\eta|$ dimensions less. | What meets before still meets. | block@1
+= 1kx48wd2x | The straight segment joining the centers of any two such incident cube
+The values agree | The way from midpoint to midpoint stays inside the slice. | So nothing changes when values are moved. | block@1
+= 1d4tokv21 | Thus C^{\bullet}(\eta) computes the cohomology of the slice with the r
+So | The complex of $\eta$ calculates the cohomology of the slice. | One has a space for it. | exact@0
+= 1fb1l6g11 | Fix a copy Y of \mathbb{R}\mathcal{Z}_{L} in the slice.
+One copy | $Y$ is one of the copies of the space of $L$. | All copies behave alike. | cover@3
+= ijno3m | Since K is flag, L is full in K .
+$L$ is full | This holds because $K$ is flag. | Two neighbours of $\eta$ that are joined are joined in $L$, too. | link@3,3
+= 1p6f3gy2y | Hence the coordinate projection \mathbb{R}\mathcal{Z}_{K}\to\mathbb{R}
+A projection | Forget the coordinates outside $L$. This is allowed since $L$ is full. | On $Y$ it is one-to-one. | box@2
+= nl7ldt2c | Thus the inclusion Y\hookrightarrow\mathbb{R}\mathcal{Z}_{K} induces a
+Loops stay different | So the group of $Y$ lies in the group of the whole space. | A loop in $Y$ that shrinks outside also shrinks inside. | cover@0
+= 1w87lcy2d | Identify \pi_{1}(Y) with its image H\leq G , and let \mathcal{D}_{H} b
+The subgroup | It is called $H$, and its division ring lies in $\mathcal D$. | This was shown in Section 3. | hughes@2
+= vptsenq | Since Y has finitely many cubes,
+Finitely many cubes | So one may exchange cochains and tensor product. | For infinite sums this could fail. | swap@3,0
+= hrb2ed22 | C^{\bullet}(Y;\mathcal{D}_{H})\otimes_{\mathcal{D}_{H}}\widehat{\mathc
+The formula | Values in the large ring come from values in the small one. | Only the coefficients are extended. | rank@2
+= 17jnxrm1c | Now L is a flag \mathbb{F}_{2} -homology (s_{\eta}-1) -sphere and H\co
+The link is a sphere | $L$ is a flag homology sphere, and $H$ is its group. | So the theorem applies to $L$. | link@3,0
+= 1qaaxid1n | The claim follows from Corollary 4.7 and exactness of scalar extension
+The end | Use Corollary 4.7 for $L$ and extend the coefficients. | Then all copies vanish away from the middle. | dual@4,1
+= oz2am310 | For a facet \eta , each copy is a point and s_{\eta}=0 . ∎
+The smallest links | For a facet the link is empty, $s_\eta=0$, and each copy is a point. | A point has cohomology in degree 0, the middle. | chain@0
+= ktrqbr1n | Choose distinct \lambda_{v}\in k for v\in V , for instance distinct po
+Choose numbers | Each vertex $v$ gets its own number $\lambda_v$ in $k$. | All must be different. | vander@3,0
+= 1kxf0zex | For 0\leq b<r , define A_{b}\colon k^{V}\to k^{m-d+2b} by
+Matrices | $A_b$ is a matrix with one column for each vertex and $m-d+2b$ rows. | There is one for each $b$ from 0 to $r-1$. | vander@4,0
+= 1rhop4h10 | A_{b}e_{v}=(1,\lambda_{v},\ldots,\lambda_{v}^{m-d+2b-1})^{\mathrm{T}}.
+The formula | The column of $v$ contains the powers of $\lambda_v$. | It starts with $\lambda_v^0=1$. | vander@3,0
++ Such matrices are also used in technology. The codes on CDs and in QR codes are built from powers of different numbers in just this way.
+= saur3z27 | For each face \eta of K , let A_{b,\eta} be the restriction of A_{b} t
+Restrict | For a face $\eta$ leave out the columns of its vertices. | So the matrix has $m-|\eta|$ columns. | vander@2,0
+= 9jzwla1h | \Lambda_{b}(\eta)=\left[k^{V\setminus\eta}\xrightarrow{A_{b,\eta}}k^{m
+The formula | A very short complex: two spaces and the matrix between them. | It vanishes if the matrix is invertible. | exact@1
+= cv880qj | in degrees zero and one.
+Its degrees | The left space stands in degree 0, the right one in degree 1. | So its Euler characteristic is columns minus rows. | exact@1
+= sns8sll | Since K is not a simplex, m>d .
+More vertices than $d$ | $K$ is not a single simplex, so $m>d$. | So each matrix has at least one row. | oct@3
+= mfy8fe1h | The number of columns of A_{b,\eta} minus the number of rows is s_{\et
+Columns minus rows | $(m-|\eta|)-(m-d+2b)=s_\eta-2b$. | The number of vertices $m$ cancels. | phi@2
+= 1yswb7b29 | Thus A_{b,\eta} is square when s_{\eta}=2b , and in this case it is in
+Square matrices | If $s_\eta=2b$, the matrix is square. It is invertible, since all $\lambda_v$ differ. | This is the determinant of Vandermonde. | vander@4,0
+= 17g5aah25 | Let \Lambda(\eta)=\bigotimes_{b=0}^{r-1}\Lambda_{b}(\eta) over k , wit
+Multiply the complexes | $\Lambda(\eta)$ is the tensor product of these short complexes. | One factor for each $b$. | phi@3
+= 11ybqaz1c | Its Euler characteristic is \chi\Lambda(\eta)=\Phi(s_{\eta}) , where
+Its Euler characteristic | It is the product of the single ones. | This gives a function $\Phi$ of $s_\eta$. | phi@2
+= fdwcg8f | \Phi(s)=\prod_{b=0}^{r-1}(s-2b).
+The formula | $\Phi(s)=s(s-2)(s-4)\cdots$, with $r$ factors. | It vanishes for all even $s$ below $2r$. | phi@3
++ Example $r=2$: $\Phi(4)=4\cdot2=8$, $\Phi(3)=3$, but $\Phi(2)=\Phi(0)=0$.
+> $\Phi(5)=5\cdot3=15$ | For $r=2$ and $s=5$.
+= 1vlyc71w | Deleting a vertex v from \eta gives a cochain map \Lambda(\eta)\to\Lam
+Smaller $\eta$ | If $\eta$ loses a vertex, the matrices get one more column. | So there is a map to the larger complex. | triple@2
+= vb73eu3c | In each factor the map is the coordinate inclusion in degree zero and 
+What the map does | In degree 0 it adds a coordinate, in degree 1 it does nothing. | It fits, as all matrices are parts of the same $A_b$. | vander@3,0
+= ieynz828 | Place \Lambda^{q}(\eta)\otimes_{k}C_{\sigma} in degree ¦\sigma¦-¦\eta¦
+Put all together | Pairs of faces $\eta\subseteq\sigma$ and a degree $q$ of $\Lambda$. | The total degree follows. | triple@4
+= 8lgywc2k | B^{n}=\bigoplus_{\begin{subarray}{c}\eta\subseteq\sigma\in K,\ q\geq 0
+The formula | $B^n$ collects all parts of total degree $n$. | Each part is a tensor product of two spaces. | triple@4
+= 2wv3171h | There are three operations, each raising the total degree by one.
+Three operations | Each raises the total degree by 1. | They are explained in the next sentence. | triple@1
+= 13rfm1x3d | The cubical coboundary \delta enlarges \sigma , the sum \partial of th
+Which ones | Enlarge $\sigma$, make $\eta$ smaller, or raise $q$. | All three can be seen in the picture. | triple@2
+= qw7kit1h | The three operations commute pairwise and each squares to zero.
+They fit together | The order of two different operations does not matter. Doing one twice gives 0. | So they form one complex. | pairs@2
+= 1tjv1np25 | For \partial this holds because the two orders of deleting a pair of v
+Why twice is 0 | Two vertices can be deleted in two orders with the same result. | Two equal terms cancel modulo 2. | pairs@1
+= i0l60z1r | Since the characteristic is two, d_{B}=\delta+\partial+d_{\Lambda} is 
+The sum | $d_B$ is the sum of all three, and its square is 0. | Signs are not needed in characteristic 2. | pairs@2
+= ofluwyi | We have H^{n}(B)=0 for n\neq r .
+Lemma 5.2 | $B$ has cohomology only in degree $r$. | This is the heart of the section. | filter@6,2
+= ye4op4p | We use two finite filtrations.
+The method | Look at $B$ in two ways, in layers. | One gives the vanishing below $r$, the other above. | exact@0
+= rrltk13c | In each, vanishing in a given degree on all successive quotients impli
+Layers | If all layers have nothing in some degree, $B$ has nothing there. | This follows from the long exact sequence. | exact@3
+= ta2eg09y | Filter by the subcomplexes with ¦\eta¦\leq a . On a successive quotien
+Vanishing below | Sort by the size of $\eta$. In one layer stands, for each $\eta$, the product of $C(\eta)$ and $\Lambda(\eta)$. If $s_\eta$ is odd, it vanishes. If $s_\eta=2j$ with $j<r$, the matrix for $j$ is invertible, and it vanishes. Otherwise it starts in degree $j\ge r$. | So nothing is left below $r$. | filter@7,3
++ So the matrices are made to measure. Each kills exactly the links that could disturb below degree $r$. The price is that the total degree can become larger, and this is the subject of the next paragraph.
+= huyrkl9g | Filter instead by the subcomplexes with ¦\sigma¦+q\geq a . Now only de
+Vanishing above | Now sort by $|\sigma|+q$. Only the shrinking of $\eta$ is left. Fix $\sigma$ and a basis element $t$. It uses at most $r-q$ vertices, and these form the set $S$. | For the vertices in $S$ one has no freedom. | triple@3
+= vzp34b22 | The tensor t occurs precisely for \eta\subseteq\sigma\setminus S , and
+Where $t$ occurs | Exactly for those $\eta$ inside $\sigma$ that avoid $S$. | A column of $\eta$ does not exist in the matrix. | triple@2
+= 1f48avd30 | The corresponding summands form the augmented simplicial chain complex
+A known complex | The parts form the chain complex of a full simplex on $\sigma\setminus S$. | All subsets occur, also the empty one. | chain@3
+= 1ms9on11j | Here a face \eta of dimension ¦\eta¦-1 occurs in total degree ¦\sigma¦
+The degree | A face $\eta$ stands in degree $|\sigma|+q-|\eta|$. | Larger $\eta$ means lower degree. | triple@4
+= ae08ym1a | If \sigma\setminus S is nonempty, this complex is acyclic.
+A simplex has no holes | If something is left of $\sigma$ outside $S$, the complex vanishes. | The subsets cancel in pairs. | chain@4
+= omr6xp14 | Otherwise only \eta=\varnothing occurs, in degree
+The other case | If $\sigma\subseteq S$, only the empty $\eta$ is left. | Then one must look at the degree. | chain@0
+= 1srharrf | ¦\sigma¦+q\leq¦S¦+q\leq r.
+The formula | The degree is at most $|S|+q\le r$. | So nothing lies above $r$. | triple@4
+= 2u84f8v | This proves the remaining vanishing. ∎
+Both parts together | Below and above $r$ nothing remains. | So the lemma holds. | filter@6,3
+= hqtg7ge | We have \gamma_{0}(K)=1 .
+Proof of Theorem 1.2 | $\gamma_0$ is always 1. | At $t=0$ the polynomial $h$ is 1. | expand@4
+= 96ydv29 | For 1\leq r\leq d/2 we compute the Euler characteristic of B using dim
+The other ones | Calculate the Euler characteristic of $B$ in two ways. | One way counts faces, the other uses the lemma. | curve@6
+= 19tyytp13 | Consider the polynomial F\in\mathbb{Q}[x] given by
+A polynomial | $F$ is built from the faces of $K$. | It will contain all $\gamma$-numbers. | curve@6
+= 1jvc4gl15 | F(x)=\sum_{\sigma\in K}\left(\frac{1-x}{2}\right)^{¦\sigma¦}x^{d-¦\sig
+The formula | Each face gives a product of powers of $(1-x)/2$ and $x$. | For $x=1$ only the empty face counts, and $F(1)=1$. | curve@0
+= qqggck15 | By the definitions of the h - and \gamma -polynomials,
+Compare | Use the definitions of $h$ and $\gamma$. | One puts in $t=(1-x)/(1+x)$. | gamma@6
+= 1iw561h1p | F(x)=\left(\frac{1+x}{2}\right)^{d}h_{K}\left(\frac{1-x}{1+x}\right)=\
+The formula | $F(x)$ is the $\gamma$-polynomial at $(1-x^2)/4$. | The program tested it for 356 spheres. | curve@6
++ Check for the pentagon: $F(x)=x^2+5\cdot\frac{1-x}2x+5\cdot\frac{(1-x)^2}4=\frac{5-x^2}4=1+\frac{1-x^2}4$. The factor of $y$ is $\gamma_1=1$.
+= 144dvxp22 | The operator \theta=x^{-1}\frac{\mathrm{d}}{\mathrm{d}x} on \mathbb{Q}
+A special derivative | $\theta$ differentiates and divides by $x$. Doing it $r$ times to $x^s$ gives the factor $\Phi(s)$. | $\theta x^s=s\,x^{s-2}$, then $s(s-2)x^{s-4}$, and so on. | phi@2
+= 1alxpgtl | Expanding (1-x)^{¦\sigma¦} gives
+Multiply out | $(1-x)$ to the power $|\sigma|$ is a sum over all subsets of $\sigma$. | Each subset $\eta$ gives a sign and a power of $x$. | chain@3
+= gdbgkc24 | \left(\frac{1-x}{2}\right)^{¦\sigma¦}x^{d-¦\sigma¦}=\left(-\frac{1}{2}
+The formula | Each pair $\eta\subseteq\sigma$ gives $\pm x^{s_\eta}$. | These are the same pairs as in $B$. | triple@0
+= 1mvaayk1u | Since \chi\Lambda(\eta)=\Phi(s_{\eta}) and \dim_{\widehat{\mathcal{D}}
+Put in the sizes | The two Euler characteristics are known. | One is $\Phi(s_\eta)$, the other $2^{m-|\sigma|}$. | phi@3
+= 1oak4gt2i | (\theta^{r}F)(1)=\sum_{\sigma\in K}\left(-\frac{1}{2}\right)^{¦\sigma¦
+The formula | The $r$-th derivative of $F$ at 1 is $2^{-m}$ times the Euler characteristic of $B$. | Counting faces has become counting dimensions. | curve@6
+= xfo7tg16 | On the other hand, for y=(1-x^{2})/4 we have \theta y=-1/2 and y(1)=0 
+The other way | With $y=(1-x^2)/4$ the operator $\theta$ is $-\frac12$ times the derivative in $y$. | $\theta y=\frac1x\cdot\left(-\frac{2x}4\right)=-\frac12$. | curve@4
+= hck0xa1k | (\theta^{r}F)(1)=\left(-\frac{1}{2}\right)^{r}\gamma_{K}^{(r)}(0)=\lef
+The formula | At $y=0$ only the term with $y^r$ is left. It gives $r!\,\gamma_r$. | So the derivative contains exactly one $\gamma$-number. | curve@6
+= 18rny7k1f | By Lemma 5.2, \chi_{\widehat{\mathcal{D}}}(B)=(-1)^{r}\dim_{\widehat{\
+Use the lemma | $B$ has cohomology only in degree $r$. So its Euler characteristic is $\pm$ this dimension. | The sign is $(-1)^r$. | dual@4,2
+= tqnpz7d | It follows that
+Compare both | The signs $(-1)^r$ cancel. | So a formula without signs remains. | road@3
+= ul2bdr14 | \gamma_{r}(K)=\frac{2^{r-m}}{r!}\dim_{\widehat{\mathcal{D}}}H^{r}(B)\g
+The formula | $\gamma_r$ is a positive number times a dimension. So it is not negative. | This proves the theorem. For a pentagon and $r=1$ the dimension is 16. | gamma@0
++ This is stronger than an inequality. The paper gives a space whose dimension is the number. For the join of two pentagons and $r=2$ its dimension is $2!\cdot2^{10-2}\cdot1=512$.
+> $\frac{2^{1-5}}{1!}\cdot16=1$ | The pentagon with $r=1$: $m=5$, dimension 16.
+= roqr1hs | block 6. Common links when \gamma_{2}=0
+6. Common links when $\gamma_2=0$ | Now one asks when $\gamma_2$ is exactly 0. | This is preparation for Theorem 1.3. | road@4
+= ma5lqm2i | For a flag \mathbb{F}_{2} -homology sphere with \gamma_{2}=0 , we stud
+The question | Two vertices are not joined. What do their common neighbours look like? | In the octahedral sphere they are all the other vertices. | match@0
+= 1c0yszt2d | Proposition 6.4 gives conditions under which the missing edges among t
+The answer | Under some conditions the missing edges between them do not touch each other. | Proposition 6.4 states it exactly. | match@1
+= 1kk97at1c | We use this property in Section 7 to find admissible edges.
+What for | In this way one finds edges that may be contracted. | This happens in Section 7. | adm@3,1
+= 1eeced31b | The contraction K/e identifies the endpoints of an edge e .
+Contraction | $K/e$ makes one vertex out of the two ends of $e$. | All other vertices stay. | contract@2
+= 1wb32yv17 | An edge is admissible if it lies in no induced 4 -cycle.
+Admissible | The edge lies in no 4-cycle without diagonals. | “Induced” means: no diagonals. | adm@3,0
+= 15shiax2f | In a flag complex K , the contraction of e=xy is flag if and only if e
+Why this condition | After contraction the complex is flag exactly for admissible edges. | The program confirmed it for all its spheres. | adm@2,1
+= vdjlsj1i | Indeed, an induced 4 -cycle through e becomes an unfilled triangle.
+One direction | A 4-cycle through $e$ becomes a triangle whose inside is missing. | So flagness is lost. | flag@0
+= k3frxl1s | Conversely, consider a clique S\cup\{w\} of K/e , where w is the new v
+The other direction | Take a set of joined vertices in $K/e$ that contains the new vertex $w$. | One must show that it is a face. | contract@2
+= 1136g891l | If S\subseteq N_{K}(x) or S\subseteq N_{K}(y) , the clique is the imag
+Easy case | If all others are neighbours of $x$, or all of $y$, it comes from a face of $K$. | Put $x$ or $y$ in place of $w$. | contract@0
+= 96mgjl1c | Otherwise choose a\in S\setminus N_{K}(y) and b\in S\setminus N_{K}(x)
+Difficult case | One vertex $a$ is not joined to $y$, another one $b$ not to $x$. | Then $a$ is joined to $x$, and $b$ to $y$. | adm@3,2
+= rexe0bp | Then (x,y,b,a) is an induced 4 -cycle.
+A 4-cycle | $x,y,b,a$ is a 4-cycle without diagonals. | So $e$ would not be admissible. | adm@3,3
+= z0rdd92q | Thus both thick edges in Figure 1 are admissible at the time of contra
+The figure again | The thick edges there are admissible at their time. | Each step gives a flag sphere again. | reduce@2,1
+= 15kqcw917 | Let K be a flag \mathbb{F}_{2} -homology j -sphere with j\geq 2 .
+Lemma for contraction, data | $K$ is a flag homology sphere of dimension at least 2. | The result is known from an earlier paper. | sphere@3
+= vqm35t1t | If e is admissible, then K/e is a flag \mathbb{F}_{2} -homology j -sph
+What it says | Contracting an admissible edge gives such a sphere again. | It has one vertex less. | reduce@3,1
+= 1497feqq | \gamma_{K}(t)=\gamma_{K/e}(t)+t\,\gamma_{\lk_{K}(e)}(t)
+The formula | The $\gamma$-polynomial of $K$ is that of $K/e$ plus $t$ times that of the link of $e$. | In dimension 2: $\gamma_1$ falls by 1. | reduce@3,2
++ In dimension 2 the link of an edge consists of two points and has the polynomial 1. So $\gamma_1$ falls by 1 in each step, and $\gamma_1$ is the number of steps to the octahedron.
+= 162agdtd | by [26, Lemma 2.3(ii)].
+The source | It is a lemma of Labbé and Nevo. | The program tested it for 2718 edges. | reduce@2,0
+= 1typgm74r | An \mathbb{F}_{2} -homology n -ball is an n -dimensional simplicial co
+Homology balls | They are like spheres with a border. | Around inner faces there are spheres, around border faces there is nothing to see. | caps@1
+= 1h5erj52t | The faces whose links have the homology of a point form its boundary, 
+The border | It consists of the faces whose link looks like a point. | The border must be a sphere. | caps@1
+= qs883u4a | If two \mathbb{F}_{2} -homology n -balls intersect precisely in their 
+Glue two balls | If two balls have exactly the border in common, the union is a sphere. | Like two half-spheres along the equator. | caps@0
+= 6kn9os12 | Let E be a full \mathbb{F}_{2} -homology (j-1) -sphere in K .
+A cut | $E$ is a full sphere in $K$ with one dimension less. | Think of the equator. | caps@0
+= oq3pzw14 | Deleting V(E) leaves two components [26, Lemma 2.1(iv)].
+Two parts | Without the vertices of $E$ the rest falls into two parts. | One on each side. | caps@1
+= 1lg0e1228 | Each component together with E induces an \mathbb{F}_{2} -homology j -
+Each part is a ball | Together with $E$ each part is a homology ball. | Its border is $E$. | caps@1
+= sw5pi2t | Call these balls the sides D_{1},D_{2} of E .
+Their names | They are the sides $D_1$ and $D_2$. | $E$ belongs to both. | caps@1
+= 1mxnvvg1y | Their interior vertices are those outside E , with no edges between th
+Inside | The vertices outside $E$ are the inner ones. No edge joins the two insides. | One must cross $E$. | minimal@0
+= u6sejb1r | For new vertices v_{1},v_{2} , form the caps K_{i}=D_{i}\cup(v_{i}\mat
+Caps | Close each side with a new vertex that is joined to all of $E$. | So one gets two new spheres. | caps@2
+= 1xpwlyk28 | By the gluing argument above, each K_{i} is an \mathbb{F}_{2} -homolog
+They are good | Both are flag homology spheres. | This uses that $E$ is full. | caps@2
+= tzykec2q | The union of the two caps is also the union of K and S^{0}_{\{v_{1},v_
+Count in two ways | Both caps together contain the same faces as $K$ together with the suspension of $E$. | In both cases $E$ is common. | caps@3
+= 16h6j3ci | Counting faces gives
+So | One can add the face numbers. | It gives a formula for $h$. | caps@3
+= 10bz8a9g | h_{K_{1}}(t)+h_{K_{2}}(t)=h_{K}(t)+(1+t)h_{E}(t).
+The formula | The $h$-polynomials of the caps add up to that of $K$ and $(1+t)$ times that of $E$. | $(1+t)h_E$ belongs to the suspension of $E$. | caps@3
+= 3vtbhd1b | Equivalently, \gamma_{K_{1}}(t)+\gamma_{K_{2}}(t)=\gamma_{K}(t)+\gamma
+For $\gamma$ | The same with $\gamma$ and without the factor $1+t$. | Suspension does not change $\gamma$. | caps@3
+= 1puxw7gt | Taking the coefficient of t^{2} gives
+One coefficient | Look only at $t^2$. | This gives $\gamma_2$. | caps@3
+= 1k4v0r6u | \gamma_{2}(K_{1})+\gamma_{2}(K_{2})=\gamma_{2}(K)+\gamma_{2}(E).
+The formula | $\gamma_2$ of both caps is $\gamma_2(K)+\gamma_2(E)$. | The program tested it for 1368 cuts. | caps@3
+= 14hk02fv | Now let v be a vertex of K and take E=\lk_{K}(v) .
+A special cut | $E$ is now the link of a vertex $v$. | It is full, since $K$ is flag. | double@0
+= 1todn7jk | Its sides are \st_{K}(v) and K-v .
+Its sides | One is the star of $v$, the other is $K$ without $v$. | The first has only one inner vertex. | double@1
+= 1bjfsd722 | Gluing two copies of K-v along E gives the double K^{\prime} of K at v
+Doubling | Take $K$ without $v$ twice and glue both along $E$. | The result is $K'$. | double@2
+= 1ixfzsw17 | As above, K^{\prime} is a flag \mathbb{F}_{2} -homology j -sphere.
+It is good, too | $K'$ is a flag homology sphere. | The reason is the same as for the caps. | double@2
+= h219d717 | Both caps of K^{\prime} along E are copies of K , so (6.2) gives
+Its caps | Both caps of $K'$ are copies of $K$. | The new vertex takes the place of $v$. | double@3
+= e5q4jlu | 2\gamma_{2}(K)=\gamma_{2}(K^{\prime})+\gamma_{2}(\lk_{K}(v)).
+The formula | Twice $\gamma_2(K)$ is $\gamma_2(K')$ plus $\gamma_2$ of the link. | So the links are controlled by $K$. | double@3
+= 1rvkto01i | Let K be a flag \mathbb{F}_{2} -homology j -sphere with j\geq 2 and \g
+Lemma 6.1, data | $K$ is a flag homology sphere with $\gamma_2=0$. | Dimension at least 2. | reduce@3,0
+= 16fmu21u | Then every face link of K has \gamma_{2}=0 .
+Lemma 6.1, links | All links have $\gamma_2=0$, too. | The property passes on to smaller spheres. | link@3,0
+= 1jmmvi01m | For every admissible edge e of K , we have \gamma_{2}(K/e)=0 and \lk_{
+Lemma 6.1, edges | After contracting an admissible edge $\gamma_2$ is still 0. The link of the edge is an octahedral sphere. | This is what “flag-stacked” asks for. | oct@2
+= 1endpsd28 | Both terms on the right of (6.3) are nonnegative by Theorem 1.2 and ou
+The proof begins | In the formula for the double both terms are at least 0. | By Theorem 1.2. | double@3
+= 1wsiaryu | Thus \gamma_{2}(\lk_{K}(v))=0 for every vertex v .
+So both are 0 | Their sum is $2\cdot0=0$. | This gives the result for vertices. | double@3
+= 1lkaoj82c | Iterating gives the assertion for every face link \lk_{K}(\sigma) , in
+For all faces | The link of a larger face is a link in a link. | So one repeats the argument. | link@3,6
+= 2g92ml1a | For an admissible edge e , (6.1) gives 0=\gamma_{2}(K/e)+\gamma_{1}(\l
+For an edge | The contraction formula gives 0 as a sum of two numbers. | They belong to $K/e$ and to the link of $e$. | reduce@3,1
+= svbzgn14 | Again both terms are nonnegative, so both vanish.
+Again both are 0 | Neither is negative. | So $\gamma_1$ of the link of $e$ is 0. | gamma@5
+= 1oes36eg | Set L=\lk_{K}(e) , so f_{0}(L)=2j-2 .
+How many vertices | The link $L$ of $e$ has $2j-2$ vertices. | $\gamma_1=0$ means: as few as possible. | oct@2
+= qbfbzw2e | As in [22, Lemma 2.1.14], each vertex of L has at least 2j-4 neighbors
+How many neighbours | Each vertex of $L$ has at least $2j-4$ of them. | Its own link needs so many vertices. | oct@3
+= 1nohpgc23 | It also has a nonneighbor, since a flag complex with a vertex adjacent
+At least one is missing | A vertex joined to all others would make $L$ a cone. | A cone is not a sphere. | union@1
+= 19pcgeg1q | Thus every vertex has exactly one nonneighbor, so L=\mathcal{O}_{j-2} 
+So exactly one | Each vertex misses exactly one other. This is the octahedral sphere. | $2j-2-1-(2j-4)=1$. | oct@3
+= 2dtmavj | For a flag complex T , set
+A new number | $\kappa$ is defined for each flag complex. | It is a kind of weighted Euler characteristic. | kappa@0
+= k1t1gc11 | \kappa(T)=\sum_{\sigma\in T}\left(-\frac{1}{2}\right)^{¦\sigma¦},
+The formula | Each face counts $(-\frac12)$ to the power of its number of vertices. | For a point: $1-\frac12=\frac12$. | kappa@0
++ $2^{f_0}\kappa$ is the Euler characteristic of the space of cubes. For the pentagon: $32\cdot(-\frac14)=-8$.
+= 1ree8c6v.2 | where the sum includes the empty face.
+The empty face | It counts 1. | So the empty complex has $\kappa=1$. | kappa@0
+= 1vbjgnt22 | We have \kappa(v\mathbin{\ast}T)=\kappa(T)/2 and, for an \mathbb{F}_{2
+Two rules | A cone has half the $\kappa$. For a sphere $\kappa$ is $2^{-d}h(-1)$. | For a pentagon: $\frac14\cdot(-1)$. | kappa@7
+= 1gpadog1o | By the cube count in the introduction and the normalization in Section
+Compare | Two earlier results are put together. | One counts cubes, the other fixes the factor. | rz@5
+= slfq7h1d | \kappa(T)=2^{-f_{0}(T)}\chi(\mathbb{R}\mathcal{Z}_{T})=\sum_{k}(-1)^{k
+The formula | $\kappa$ is the alternating sum of the numbers $\beta_k$. | It is the Euler characteristic of the space of cubes, divided by its number of corners. | kappa@7
+> $1-\tfrac52+\tfrac54=-\tfrac14$ | $\kappa$ of the pentagon.
+> $\beta_1=\tfrac14=\tfrac{8}{32}$ | The surface with 5 holes has $-\chi=8$, and there are 32 corners.
+= 1oyjfl1z | If T is not a simplex, then \beta_{0}(T;\mathbb{F}_{2})=0 .
+The first number | $\beta_0$ is 0 unless $T$ is a simplex. | So the sum begins with $-\beta_1$. | kappa@3
+= ctn2xn3n | Indeed, two nonadjacent vertices give a pair of generators of W_{T} wh
+Why | Two vertices without an edge give two reflections that do not commute. | They generate infinitely many elements. | cox@3
+= 6tj4a2q | Thus G_{T} is nontrivial, so H^{0}(\mathbb{R}\mathcal{Z}_{T};\mathcal{
+So | The group $G_T$ is not trivial, and nothing in $\mathcal D$ is fixed by it. | In degree 0 only fixed elements count. | act@1
+= 1pgx3yf1p | Let M be a flag \mathbb{F}_{2} -homology sphere of dimension i\geq 2 w
+Lemma 6.2, data | $M$ is a flag homology sphere with $\gamma_2=0$. | Dimension $i\ge2$. | sphere@3
+= aqhrkk28 | Then \kappa(M)=0 , and \kappa(U)\leq 0 for every full subcomplex U of 
+Lemma 6.2 | $\kappa(M)=0$, and $\kappa(U)\le0$ for each full part $U$ that is not a simplex. | The program tested 154,824 such parts. | kappa@8
+= 1uyy4ln26 | We show by induction on i that \beta_{k}(U;\mathbb{F}_{2})=0 for every
+Induction | One shows that $\beta_k$ vanishes for all $k\ge2$, for each full part. | The induction goes over the dimension. | exact@3
+= 15ujiywv | For i=2 this follows from Corollary 4.8.
+The start | For $i=2$ it follows from Corollary 4.8. | There $2k\ge4>3$. | dual@3,1
+= 1cijkq8u | We first show that \beta_{2}(M;\mathbb{F}_{2})=0 .
+First $\beta_2$ of $M$ | One wants to see that it is 0. | Then it stays 0 when vertices are removed. | dual@4,2
+= frn3f721 | Corollary 4.7 gives \beta_{k}(M;\mathbb{F}_{2})=0 for all k with 2k\ne
+Dimension 4 and more | Then degree 2 is not the middle of $i+1$. | So it vanishes by Corollary 4.7. | dual@5,2
+= 12zkuw1y | If i=3 , the formula above and Section 2 give
+Dimension 3 | Here degree 2 is the middle. One needs $\gamma_2=0$. | This is the only place where it is used directly. | dual@4,2
+= za5z4zz | \beta_{2}(M;\mathbb{F}_{2})=\kappa(M)=2^{-4}h_{M}(-1)=\gamma_{2}(M)/16
+The formula | $\beta_2=\kappa=h(-1)/16=\gamma_2/16=0$. | $d=4$, so $2^{-4}=\frac1{16}$. | expand@7
++ In dimension 3: $h(-1)=1-h_1+h_2-h_3+1$. In the $\gamma$-expansion all pieces but $t^2$ contain $1+t$, so $h(-1)=\gamma_2$.
+= gxdwl820 | Delete vertices of M one at a time, passing through U on the way to th
+Take away vertices | One after the other, until nothing is left. On the way one meets $U$. | Such an order exists for each $U$. | double@1
+= 1g1hdo52d | When we delete v from the current full subcomplex T , its link is full
+The link | The link of the removed vertex lies in a sphere with $\gamma_2=0$. | By Lemma 6.1. | link@3,2
+= efpg8u11 | By induction \beta_{k}(\lk_{T}(v);\mathbb{F}_{2})=0 for k\geq 2 .
+Use the induction | For the link the numbers vanish from degree 2 on. | It has a smaller dimension. | link@3,1
+= eick4sf.2 | Hence, by [4, Lemma 3.2],
+A known lemma | It compares the numbers before and after. | The same source as for Corollary 4.8. | exact@0
+= c5j8br24 | \beta_{2}(T-v;\mathbb{F}_{2})\leq\beta_{2}(T;\mathbb{F}_{2})\quad\text
+The formula | $\beta_2$ cannot grow, and the higher numbers do not change. | A change would have to come from the link. | exact@3
+= plr76l2r | Thus the second Betti number stays zero from the start, and the higher
+So all vanish | $\beta_2$ starts with 0. The higher ones end with 0 and never changed. | For the empty complex there is nothing. | exact@3
+= 1ncjem21m | Finally \beta_{0}(M;\mathbb{F}_{2})=\beta_{1}(M;\mathbb{F}_{2})=0 by C
+For $M$ itself | $\beta_0$ and $\beta_1$ vanish as well. So $\kappa(M)=0$. | All terms of the sum are 0. | kappa@9
+= 1h7ya1v19 | For a nonsimplex U we have \kappa(U)=-\beta_{1}(U;\mathbb{F}_{2})\leq 
+For $U$ | Only $-\beta_1$ is left in the sum. | This is not positive. | kappa@7
+= 1vfxu0v1c | A complex is pure if all its facets have the same dimension.
+Pure | All facets have the same dimension. | Spheres are pure. | gallery@0
+= tmn1sc17 | A ridge is a face of codimension one in a pure complex.
+Ridge | A face with one vertex less than a facet. | In dimension 2 the ridges are the edges. | gallery@1
+= 80ovss1q | A gallery is a sequence of facets in which consecutive facets share a 
+Gallery | A list of facets in which neighbours share a ridge. | It is a walk from room to room through doors. | gallery@1
+= slq8f71l | In an \mathbb{F}_{2} -homology sphere any two facets are joined by a g
+Always possible | In a homology sphere such a walk leads from each facet to each other one. | So a sphere is connected in a strong sense. | gallery@1
+= 1yudx0d19 | In dimension zero the two facets share the empty ridge.
+Dimension 0 | Two points. The empty face is their common ridge. | This starts the induction. | box@1
+= 123nkcx2s | In positive dimensions, induction on the vertex links gives a gallery 
+Around a vertex | Two facets with a common vertex: walk in the link of this vertex. | The link has a smaller dimension. | link@3,0
+= 1spd2n62m | Since the graph is connected, we can concatenate such galleries along 
+In general | Go along a path of vertices and put the walks together. | The graph is connected. | gallery@1
+= 1a7vfdt11 | We call this property gallery connectivity.
+The name | This property is called gallery connectivity. | It is used several times below. | gallery@1
+= 16o25au1y | In particular, two nested \mathbb{F}_{2} -homology spheres of the same
+A consequence | A sphere cannot lie in a larger one of the same dimension. | If one contains the other, they are equal. | gallery@3
+= 19t4jr335 | Indeed, no gallery in the larger sphere can leave the smaller one, sin
+Why | Each ridge of the small sphere has its two facets already. So no walk can leave it. | But a walk reaches every facet of the large one. | gallery@2
+= 121x1xa21 | A pair of nonadjacent vertices a and b of a simplicial complex is call
+Missing edge | Two vertices that are not joined. | One writes $ab$ as for an edge. | match@0
+= oto4el1r | The missing edges of a complex form a matching if no two of them share
+Matching | The missing edges have no common vertices. | So each vertex misses at most one other. | match@2
+= lf6fhy1l | For a missing edge ab of K we call B=K[N_{K}(a)\cap N_{K}(b)] the comm
+Common link | $B$ is the full subcomplex on the common neighbours of $a$ and $b$. | $a$ and $b$ themselves do not belong to it. | union@3
+= 144cuiz1y | For a connected graph embedded in a 2 -sphere, a region is a component
+Regions | Draw a connected graph on a sphere. The pieces between the lines are the regions. | The outside is a region, too. | region@2
+= rzzopl1w | The length of its boundary walk counts an edge twice if the walk trave
+Length of a border | Walk around the region and count edges. An edge with the region on both sides counts twice. | A dead end is walked forward and back. | region@0
+= mpk70h1i | Let K be a flag \mathbb{F}_{2} -homology j -sphere with j\geq 3 and \g
+Lemma 6.3, data | $K$ has dimension at least 3 and $\gamma_2=0$. | Now one looks at common links. | gamma@7
+= 1rz4tv61d | Let B be the common link of a missing edge ab of K , and put L=\lk_{K}
+The names | $B$ is the common link of $a$ and $b$. $L$ is the link of $a$. | $B$ lies in $L$. | union@0
+= h55spq1j | For a face \sigma of B , possibly empty, with ¦\sigma¦\leq j-3 , put A
+A smaller part | $A$ is the link of a face $\sigma$ in $B$. | For $\sigma=\varnothing$ it is $B$ itself. | link@3,4
+= 1mf1otnx | If A contains an edge, then A is connected.
+First statement | If $A$ contains an edge, it is connected. | So it has no separate parts. | sides@0
+= 1bsbljf2n | If ¦\sigma¦=j-3 and A contains a triangle, then every region of the gr
+Second statement | If $A$ contains a triangle and lies in a sphere of dimension 2, all regions have at most 4 edges around them. | So the graph has no large gaps. | region@4
+= 5ivs6sc | Put M=\lk_{K}(\sigma) .
+The proof begins | $M$ is the link of $\sigma$ in $K$. | One works in $M$ only. | link@3,0
+= sms29325 | Then M is a flag \mathbb{F}_{2} -homology sphere of dimension at least
+$M$ is good | It is a flag homology sphere with $\gamma_2=0$ and dimension at least 3. | By Lemma 6.1. | gamma@7
+= tjaffr10 | By flagness, A is the common link of a and b in M .
+$A$ inside $M$ | $A$ is the common link of $a$ and $b$ in $M$. | Flagness allows to change the order of the steps. | union@0
+= xu7oxa2m | The full subcomplex of M on N_{M}[a]\cup\{b\} is the union of a\mathbi
+Two cones | One tip is $a$ over its link, the other is $b$ over $A$. They meet in $A$. | Together they are a full part of $M$. | union@3
+= 1msmcsn10 | It is not a simplex since ab is a missing edge.
+Not a simplex | $a$ and $b$ are not joined. | So Lemma 6.2 applies. | match@0
+= ce27hhp | By Lemmas 6.1 and 6.2, \kappa(\lk_{M}(a))=0 .
+The link of $a$ | It is a sphere with $\gamma_2=0$, so its $\kappa$ is 0. | By Lemmas 6.1 and 6.2. | kappa@9
+= rp4mfau | Applying Lemma 6.2 to the union gives
+Use Lemma 6.2 | $\kappa$ of the union is not positive. | One calculates it from the parts. | union@3
+= 1kz08731y | 0\geq\kappa\bigl(M[N_{M}[a]\cup\{b\}]\bigr)=\frac{1}{2}\kappa(\lk_{M}(
+The formula | Half of 0, plus half of $\kappa(A)$, minus $\kappa(A)$ for the common part. | Together $-\frac12\kappa(A)\le0$. | union@3
++ So a condition on the whole sphere becomes a condition on the small part $A$. Everything that follows uses only $\kappa(A)\ge0$.
+= 10em46vf | Hence \kappa(A)\geq 0 .
+So | $\kappa(A)$ is not negative. | A strong condition for such a complex. | kappa@6
+= z3xq0uu | If A contains an edge, it is connected.
+First statement | Suppose $A$ contains an edge. | One shows that it is connected. | sides@0
+= 14hca7u29 | Indeed, otherwise let A_{1} be a component containing an edge and A_{2
+Suppose it is not | One part $A_1$ contains an edge, $A_2$ is all the rest. | This will lead to a contradiction. | sides@0
+= 1hsmucde | Both are full in M .
+Both are full | So Lemma 6.2 can be used for each. | No edge joins them. | sides@0
+= 1s76xtl1y | A simplex on s vertices has \kappa=2^{-s} , so Lemma 6.2 gives \kappa(
+How large is $\kappa$? | A simplex with $s$ vertices has $\kappa=2^{-s}$. Everything else has at most 0. So $\kappa(A_1)\le\frac14$ and $\kappa(A_2)\le\frac12$. | $A_1$ has at least 2 vertices, $A_2$ at least 1. | kappa@1
+= 13y3abf13 | Since the empty face is counted only once, we get
+The empty face | It belongs to both parts but counts only once. | So one subtracts 1. | sides@2
+= 19yqgi812 | \kappa(A)=\kappa(A_{1})+\kappa(A_{2})-1\leq\frac{1}{4}+\frac{1}{2}-1<0
+The formula | $\kappa(A)\le\frac14+\frac12-1<0$. | But it must not be negative. | sides@3
+> $\tfrac14+\tfrac12-1=-\tfrac14$ | This is less than 0.
+= 1x93evf16 | Suppose now that ¦\sigma¦=j-3 and A contains a triangle.
+Second statement | Now $A$ contains a triangle, and $\sigma$ has $j-3$ vertices. | Then everything lies on a sphere of dimension 2. | region@2
+= 18gy0yr3j | Every \mathbb{F}_{2} -homology 2 -sphere is a PL 2 -sphere by the clas
+Dimension 2 is simple | There each homology sphere is a true sphere. | This follows from the list of all surfaces. | sphere@2
+= zomrea1i | Thus the connected graph of A is embedded in the 2 -sphere \lk_{L}(\si
+A drawing | The graph of $A$ is drawn on this sphere. It is connected. | By the first statement. | region@4
+= 1az4nqw1o | The interiors of the triangles of A are regions of boundary length thr
+Filled triangles | Their insides are regions with 3 edges. | They belong to $A$. | region@1
+= 1miqrr1l | Let \ell_{1},\ldots,\ell_{h} be the boundary lengths of the remaining 
+The other regions | Their lengths are $\ell_1,\ldots,\ell_h$. | There are $h$ of them. | region@2
+= 1wij7wo1d | Euler’s formula and a count of the two sides of each edge give
+Two equations | Euler's formula, and counting each edge from both sides. | Together they give $\kappa$. | region@0
+= 17y8ow018 | f_{0}(A)-f_{1}(A)+f_{2}(A)+h=2\quad\text{ and }\quad 3f_{2}(A)+\sum_{i
+The formula | Vertices minus edges plus regions is 2. All lengths together are twice the number of edges. | $f_2+h$ is the number of regions. | region@1
+= 12xrdrsi | 8\kappa(A)=\sum_{i=1}^{h}(4-\ell_{i}).
+The formula | $8\kappa(A)$ is the sum of all $4-\ell_i$. | So long regions make $\kappa$ negative. | region@2
++ Calculation: $8\kappa=8-4f_0+2f_1-f_2$. With $f_0=2+f_1-f_2-h$ this becomes $-2f_1+3f_2+4h$. The second equation gives $2f_1-3f_2=\sum\ell_i$.
+> $8\kappa=4-5=-1$ | A triangle with one more edge at a corner: one region of length 5.
+= 1pyvf1b21 | A boundary walk of length two would force the connected graph to consi
+Length 2 | Then the whole graph would be one edge. | But $A$ contains a triangle. | kappa@1
+= 1my2lyv1p | If some \ell_{i}=3 , the boundary is a 3 -cycle and spans a triangle o
+Length 3 | The border is a triangle, and flagness fills it. | So it is a face of $A$. | flag@1
+= zx8mh61z | One side of the cycle is the interior of this triangle and the other i
+Both sides | One side is this triangle, the other the region. | So nothing else fits on the sphere. | region@3
+= ax3xzy16 | By connectivity, A consists of this triangle alone.
+So | $A$ is this one triangle. | Its outer region has length 3, and that is fine. | region@3
+= 1bi4l6t1x | Otherwise every \ell_{i} is at least four, so \kappa(A)\geq 0 forces e
+Otherwise | All $\ell_i\ge4$, but the sum of $4-\ell_i$ must not be negative. So all are 4. | This proves the lemma. | region@4
+= mpk70h1i.2 | Let K be a flag \mathbb{F}_{2} -homology j -sphere with j\geq 3 and \g
+Proposition 6.4, data | $K$ has dimension at least 3 and $\gamma_2=0$. | Two more conditions follow. | gamma@7
+= iredaw2k | Suppose that K is not a suspension and that every full subcomplex of K
+Two conditions | $K$ is not a suspension. Each full octahedral sphere of one dimension less is the link of a vertex. | In the tested spheres both never held at once. The paper needs this case only inside a proof by contradiction. | oct@3
++ The program looked at 30 different runs of spheres with $\gamma_2=0$ that are not suspensions. All of them contain a full octahedral sphere that is not a link.
+= tjlq8p1h | Let ab be a missing edge of K whose common link B contains a (j-1) -fa
+The common link | $a$ and $b$ are not joined, and $B$ contains a face of dimension $j-1$. | So $B$ is as thick as the link of $a$. | union@3
+= 1l6b5rb1j | Then B is the join of a nonempty simplex and zero or more copies of S^
+Proposition 6.4 | $B$ is the join of a simplex and pairs of points. | The simplex is not empty. | match@1
+= 1w12tm717 | In particular, the missing edges of B form a matching.
+In particular | The missing edges of $B$ form a matching. | Each pair of points is one missing edge. | match@1
+= 6bron1z | Put L=\lk_{K}(a) , so that B is a full subcomplex of L .
+The proof begins | $L$ is the link of $a$, and $B$ lies in it as a full part. | So one compares $B$ and $L$. | union@0
+= zkwplu2e | If B=L , then S^{0}_{\{a,b\}}\mathbin{\ast}L is an \mathbb{F}_{2} -hom
+If $B=L$ | Then $a$, $b$ and $L$ form a whole sphere in $K$. So it is $K$. | By gallery connectivity. | gallery@3
+= 1yudcprw | This would make K a suspension, so B\neq L .
+Impossible | $K$ would be a suspension. | This was excluded. | sphere@1
+= avlq3q1u | A ridge H of L is exposed if exactly one of the two facets of L contai
+Exposed ridge | A ridge of $L$ with one facet inside $B$ and one outside. | It lies on the border of $B$. | ridge@0
+= 1qmu9hm20 | Since B contains a facet of L and B\neq L , an exposed ridge exists by
+There is one | A walk from a facet in $B$ to one outside must cross such a ridge. | Both kinds of facets exist. | gallery@1
+= 145lo85u | Let H=\{x_{1},\ldots,x_{j-1}\} be an exposed ridge.
+Names | $H$ is this ridge, with the vertices $x_1,\ldots,x_{j-1}$. | $j-1$ of them, since $L$ has dimension $j-1$. | ridge@0
+= 1yswgos1h | Let H\cup\{p\} and H\cup\{q\} be the facets of L containing H , with H
+Two neighbours | $p$ completes $H$ inside $B$, $q$ completes it outside. | These are the two facets at $H$. | ridge@1
+= 1id6ti419 | Since B is full in L and H\cup\{q\} is not in B , we have q\notin V(B)
+$q$ is not in $B$ | Otherwise the whole facet would lie in $B$, as $B$ is full. | All its vertices would be there. | ridge@1
+= 1molt67q | For each i put \tau_{i}=H\setminus\{x_{i}\} .
+Leave one out | $\tau_i$ is $H$ without $x_i$. | So it has $j-2$ vertices. | ridge@0
+= 1p8ykrz11 | The link \lk_{L}(\tau_{i}) is a circle through x_{i} , p and q .
+A circle | The link of $\tau_i$ in $L$ is a circle. $x_i$, $p$ and $q$ lie on it. | A link of this size has dimension 1. | ridge@0
+= 18ibe9u12 | Start at x_{i} and move along this circle toward q .
+Walk | Go from $x_i$ along the circle in the direction of $q$. | So first one leaves $B$. | ridge@2
+= 11jeea016 | Let y_{i} be the first vertex of B encountered after x_{i} .
+The first return | $y_i$ is the first vertex of $B$ that one meets. | It is the end of the way outside. | ridge@2
+= 1q72p59j | It exists since p is in B .
+It exists | At the latest one meets $p$. | $p$ lies in $B$. | ridge@1
+= 1n4rr09w | Let i\neq k and put \sigma=H\setminus\{x_{i},x_{k}\} .
+Two at once | Take two different numbers $i$ and $k$ and leave out both $x_i$ and $x_k$. | The rest is called $\sigma$. | region@4
+= wd1f601u | In the 2 -sphere \lk_{L}(\sigma) the subcomplex A=\lk_{B}(\sigma) cont
+A sphere of dimension 2 | In the link of $\sigma$ the part $A$ contains the triangle $x_ix_kp$. | So Lemma 6.3 can be used. | region@1
+= 1wlf3kb20 | By Lemma 6.3, the graph of A is connected and every region has boundar
+No large gaps | The graph of $A$ is connected, and each region has at most 4 edges around it. | This is the key. | region@4
+= 1h50vsk13 | The circle \lk_{L}(\tau_{i}) is the link of x_{k} in \lk_{L}(\sigma) .
+The same circle again | It is the circle around $x_k$ in this sphere. | $\tau_i$ is $\sigma$ together with $x_k$. | link@3,0
+= k33kk11f | Hence y_{i} is the first neighbor of x_{k} in A after x_{i} on the sid
+Read off $y_i$ | It is the next neighbour of $x_k$ after $x_i$ on the side of $q$. | Between them lies a gap. | ridge@2
+= 3dpv6p1m | In the same way y_{k} is the first neighbor of x_{i} in A after x_{k} 
+The same for $y_k$ | It is the next neighbour of $x_i$ after $x_k$. | Only the roles are exchanged. | ridge@2
+= fn83hk24 | Thus the boundary walk of the region containing q passes through y_{i}
+Walk around the gap | The border of the region with $q$ passes $y_i,x_k,x_i,y_k$ in this order. | These are four corners. | region@2
+= orxtph1m | Its length is at most four, so y_{i} and y_{k} are adjacent if they ar
+At most 4 edges | So $y_k$ must be joined to $y_i$, or both are the same. | Otherwise the way round would be longer. | region@4
+= 1vcgagaz | Each y_{i} is adjacent to every vertex of \tau_{i} .
+Neighbours of $y_i$ | It is joined to all $x$ but perhaps $x_i$. | It lies in the link of $\tau_i$. | ridge@3
+= 1gcy8qf1l | If y_{i} is adjacent to x_{i} , then H\cup\{y_{i}\} is a facet of B by
+If also to $x_i$ | Then $H$ and $y_i$ form a facet in $B$. There is only one, so $y_i=p$. | $H$ is exposed. | ridge@1
+= 1as06glp | Conversely p is adjacent to x_{i} .
+The other way round | $p$ is joined to $x_i$. | $H$ and $p$ form a facet. | ridge@1
+= ac3iag1x | If y_{i}=y_{k} for some i\neq k , then y_{i} is adjacent to every vert
+If two agree | If $y_i=y_k$, this vertex is joined to all of $H$. So it is $p$. | $\tau_i$ and $\tau_k$ together are $H$. | ridge@3
+= cqck3g2z | Hence the missing edges of B on the vertex set H\cup\{y_{1},\ldots,y_{
+The missing edges | On these vertices only the pairs $x_iy_i$ are missing. No two of them touch. | So here one has a matching. | match@1
+= 10apm1j1l | If some y_{i} equals p , then p is adjacent to every other vertex in t
+First case | If some $y_i$ is $p$, then $p$ is joined to all others. | All $y$ are joined to each other. | match@1
+= 19bk4p9m | Suppose that no y_{i} equals p .
+Second case | No $y_i$ is $p$. | One must show the same for $p$. | match@0
+= erccsr1p | Then the full subcomplex of B on this vertex set is an octahedral (j-2
+An octahedral sphere | Then the $x_i$ and $y_i$ form one, with $j-1$ pairs. | Each vertex misses exactly one. | oct@3
+= pf8bxd1l | Its join with S^{0}_{\{a,b\}} is a full subcomplex of K isomorphic to 
+Add $a$ and $b$ | They are one more pair. So one has an octahedral sphere of dimension $j-1$. | All $x_i$ and $y_i$ are joined to $a$ and $b$. | oct@4
+= 1ey96imz | By hypothesis this is the link of a vertex w .
+Use the condition | It is the link of a vertex $w$. | This was assumed. | link@3,6
+= 1twdhly1e | The vertex w lies in B and is adjacent to every vertex of H , so w=p .
+$w$ is $p$ | $w$ is joined to $a$, $b$ and all of $H$. Only $p$ has this property in $B$. | So $p$ is joined to all $y_i$. | link@3,7
+= 936lk6s | In both cases the full subcomplex
+Both cases | Look at the full part on all these vertices. | It gets a name. | match@1
+= c053xpi | F_{H}=B[H\cup\{p,y_{1},\ldots,y_{j-1}\}]
+The formula | $F_H$ is spanned by $H$, $p$ and all $y_i$. | It lies in $B$. | match@0
+= 6ftw5i24 | is the join of a simplex containing p and one copy of S^{0} for each m
+Its form | A simplex that contains $p$, joined with one pair for each missing edge. | This is the form claimed for $B$. | match@1
+= dtarp41f | Thus F_{H} is a (j-1) -ball, and p is adjacent to every other vertex o
+It is a ball | $p$ is joined to all others, so it is a cone. | A cone over a sphere or a ball is a ball. | union@1
+= na12sr1h | The ridge H lies in only one facet of F_{H} , so H is a facet of \part
+$H$ lies on its border | Only one facet of $F_H$ contains $H$. | The other neighbour, $q$, is outside. | ridge@1
+= 1ogb1veb | We claim that
+A claim | Around $\tau_i$ the parts $F_H$ and $B$ look the same. | Then nothing of $B$ is missing there. | ridge@3
+= 5yn93hf | \lk_{F_{H}}(\tau_{i})=\lk_{B}(\tau_{i})
+The formula | The two links are equal. | It is formula (6.4) of the paper. | ridge@3
+= 3oo8mld | for 1\leq i\leq j-1 .
+For which $i$ | For all $i$ from 1 to $j-1$. | One for each vertex of $H$. | ridge@0
+= urk13019 | The circle \lk_{L}(\tau_{i}) is the union of two arcs from x_{i} to y_
+Two arcs | The circle consists of two ways from $x_i$ to $y_i$. | One passes $q$, the other $p$. | ridge@2
+= wx8ukv1n | By the choice of y_{i} , the arc through q has no vertex of B other th
+The way over $q$ | No vertex of $B$ lies on it, only its ends. | So $y_i$ was chosen. | ridge@2
+= nfabtms | If y_{i}=p , the other arc is the edge x_{i}p .
+If $y_i=p$ | The other way is the edge $x_ip$. | It is as short as possible. | ridge@1
+= 242r11h | If y_{i}\neq p , the other arc is the path x_{i}py_{i} , since p is ad
+If $y_i\ne p$ | The other way goes over $p$ and has two edges. | $p$ is joined to $x_i$ and to $y_i$. | ridge@3
+= 1g9088y1h | In both cases \lk_{B}(\tau_{i}) is the arc avoiding q , and this arc l
+In both cases | $B$ contains exactly this second way, and it lies in $F_H$. | So both links are the same. | ridge@3
+= 13c4mpri | This proves the claim.
+The claim is proved | It holds for each $i$. | Now one goes on to other ridges. | ridge@3
+= 1w5rlxiy | It follows that for every exposed ridge H ,
+A description | The vertices of $F_H$ can be described by $H$ alone. | This helps to compare different ridges. | match@0
+= cyigzz11 | V(F_{H})=H\cup\{v\in V(B)\setminus H:¦H\setminus N_{B}(v)¦\leq 1\}.
+The formula | They are $H$ and all vertices of $B$ that miss at most one vertex of $H$. | “Miss” means: are not joined to it. | match@1
+= 9i7v12j | Indeed, each vertex of F_{H} outside H has at most one nonneighbor in 
+One direction | A vertex of $F_H$ misses at most one, since missing edges form a matching. | This is clear from the form of $F_H$. | match@1
+= 1ts27ue31 | Conversely, a vertex of B outside H adjacent to all but at most one ve
+The other direction | A vertex that misses only one $x_i$ lies in the link of $\tau_i$. There $B$ and $F_H$ agree. | So it belongs to $F_H$. | ridge@3
+= w905dir | Fix an exposed ridge H and put F=F_{H} .
+Fix one ridge | Write $F$ for $F_H$. | One wants to see $F=B$. | match@1
+= 19zq6fl1d | Let H^{\prime} be a facet of \partial F that meets H in a (j-3) -face 
+Go to a neighbour | $H'$ is another facet of the border of $F$. It shares all vertices but one with $H$. | Their common part is $\tau$. | gallery@1
+= 1jt9ua71g | Then \tau=\tau_{i} for some i , and (6.4) shows that \lk_{B}(\tau)=\lk
+Use the claim | $\tau$ is one of the $\tau_i$. So $B$ looks like $F$ there, namely like a path. | A path has two ends. | ridge@3
+= 1xrtfcu1l | The ends of this path are the two vertices of (H\cup H^{\prime})\setmi
+The ends | They are the two vertices in which $H$ and $H'$ differ. | One belongs to $H$, one to $H'$. | ridge@3
+= 1jyk8mp1z | The end in H^{\prime} lies on only one edge of the path, so only one f
+Only one facet | The end of a path has one edge. So only one facet of $B$ contains $H'$. | In a circle there would be two. | ridge@3
+= 1o0c4cvr | Hence H^{\prime} is an exposed ridge.
+So | $H'$ is an exposed ridge as well. | The whole argument can be repeated for it. | ridge@1
+= s6k4vo2s | Since H^{\prime}\subseteq V(F_{H}) and the missing edges of F_{H} form
+Compare vertices | $H'$ lies in $F_H$. By the description all vertices of $F_H$ belong to $F_{H'}$. | Each misses at most one vertex of $H'$. | match@1
+= bscfu1v | In particular H\subseteq V(F_{H^{\prime}}) , so the reverse inclusion 
+And back | The same holds with exchanged roles. | So both have the same vertices. | match@1
+= or8xfr14 | Both complexes are full in B , and hence F_{H}=F_{H^{\prime}} .
+So both are equal | Both are full parts of $B$ on the same vertices. | $F_H=F_{H'}$. | match@1
+= 1rvcar223 | Since \partial F is a (j-2) -sphere, we can reach every facet of \part
+Walk along the border | It is a sphere, so one reaches each of its facets by a gallery. | Each step leaves $F$ the same. | gallery@1
+= izeufq2a | Repeating the argument along such galleries gives \lk_{F}(\tau)=\lk_{B
+All faces on the border | For these faces with $j-2$ vertices $B$ and $F$ look the same. | One more repetition for each step. | ridge@3
+= wcvcpe1d | If \tau is a (j-3) -face of F not in \partial F , then \lk_{F}(\tau) i
+Faces inside | Their link in $F$ is a whole circle. | They do not lie on the border. | ridge@0
+= 1333em212 | It is then all of \lk_{L}(\tau) , and so it equals \lk_{B}(\tau) .
+A circle is everything | The link in $L$ is a circle, too. So all three agree. | A circle cannot lie in another one as a part. | gallery@3
+= 4zxrgp2j | We now show that \lk_{F}(\sigma)=\lk_{B}(\sigma) for every face \sigma
+Smaller faces | Now one shows the same for faces with fewer vertices. | One goes down step by step to the empty face. | chain@4
+= 8qytnjs | We have just done this for ¦\sigma¦=j-2 .
+The start | For $j-2$ vertices it is done. | This was the last paragraph. | ridge@3
+= 1m9l42yd | Let ¦\sigma¦\leq j-3 .
+The step | Let $\sigma$ have at most $j-3$ vertices. | For larger faces the result is known. | chain@3
+= 1izqves1r | The link \lk_{B}(\sigma) contains an edge of \lk_{F}(\sigma) , so it i
+It is connected | The link in $B$ contains an edge. So Lemma 6.3 says that it is connected. | This is the use of the first statement. | sides@0
+= 114q9sg2j | For each vertex v of \lk_{F}(\sigma) , the equality at \sigma\cup\{v\}
+No edge leaves | At each vertex of the part in $F$ all edges of $B$ stay in $F$. | This is the result for larger faces. | gallery@2
+= 11p3i1p1g | Since \lk_{B}(\sigma) is connected, it has no vertex outside \lk_{F}(\
+So nothing is outside | One cannot walk out, and everything is connected. | So all vertices lie in $F$. | gallery@3
+= 1jbkqab19 | Both links are full subcomplexes of B , so they are equal.
+Both are full | The same vertices, both full. So both are equal. | This finishes the step. | match@1
+= j0vrr1t | For \sigma=\varnothing this gives B=F . ∎
+The empty face | For $\sigma=\varnothing$ the links are $B$ and $F$ themselves. So $B=F$. | $F$ has the claimed form. | match@1
+= h2ssqxr | block 7. The Lutz–Nevo conjecture
+7. The Lutz–Nevo conjecture | Now Theorem 1.3 is proved. | All earlier parts are used. | road@5
+= 8ncve41g | The key step in proving Theorem 1.3 is to find an admissible edge.
+What is needed | An edge that may be contracted. | Then the sphere becomes smaller, and one repeats. | adm@3,1
+= 1eyb0ow25 | In Proposition 7.5 we show that such an edge can be chosen disjoint fr
+Even more | Such an edge exists even away from any given clique. | A clique is a set of vertices that are all joined. | adm@3,2
+= p1kbe3l | Call (K,Q) a counterexample if K is a nonoctahedral flag \mathbb{F}_{2
+Counterexample | A pair of a sphere $K$ with $\gamma_2=0$ and a clique $Q$ that touches each admissible edge. | $K$ is not the octahedral sphere. One will show that no such pair exists. | adm@2,3
+= gad5cs2t | For the next four lemmas, suppose a counterexample exists and let (\ma
+The smallest one | Suppose there is one. Take the smallest dimension $j$, and then the fewest vertices. | Its name is $\mathcal K$. All smaller spheres behave well. | minimal@0
+= 1a8bqbr1v | If Q^{\prime} is a clique containing Q , then (\mathcal{K},Q^{\prime})
+A larger clique | If one adds vertices to $Q$, it still touches all these edges. | So the pair stays a counterexample. | adm@3,4
+= wpiim11e | We therefore take Q to be the vertex set of a facet of \mathcal{K} .
+As large as possible | So $Q$ may be taken as a whole facet. | Then it has $j+1$ vertices. | gallery@0
+= 15jb22g1s | Every full subcomplex of \mathcal{K} isomorphic to \mathcal{O}_{j-1} i
+Lemma 7.1 | Each full octahedral sphere of one dimension less is the link of a vertex. | This is one of the conditions in Proposition 6.4. | link@3,6
+= 1s4c7nw1h | Let E be a full subcomplex of \mathcal{K} isomorphic to \mathcal{O}_{j
+The proof begins | Let $E$ be such an octahedral sphere in $\mathcal K$. | It cuts $\mathcal K$ into two sides. | caps@0
+= 56jdno16 | Let D_{1} and D_{2} be its sides and let K_{1} and K_{2} be the caps.
+Sides and caps | They are named as in Section 6. | The caps are smaller spheres. | caps@2
+= wavx6q2e | If a side has only one interior vertex v , then every facet of E exten
+One inner vertex | Suppose a side has only one, $v$. Then $v$ completes each facet of $E$. | There is no other vertex for this. | double@0
+= pqvw011b | Thus the side is the cone v\mathbin{\ast}E and E=\lk_{\mathcal{K}}(v) 
+Then we are done | The side is the cone over $E$, and $E$ is the link of $v$. | This is the claim. | union@1
+= 1lbedi01c | Suppose that each side has at least two interior vertices.
+Otherwise | Each side has at least two inner vertices. | This must lead to a contradiction. | minimal@0
+= gqbtt1l | Since Q is a clique, it cannot contain interior vertices of both sides
+Where is $Q$? | It cannot have inner vertices on both sides, because these are never joined. | All vertices of $Q$ are joined. | minimal@0
+= 1c22f5116 | We may assume that no interior vertex of D_{1} lies in Q .
+Choose a side | Let $D_1$ be the side without inner vertices of $Q$. | The names may be exchanged. | minimal@0
+= 1p379w011 | Since \gamma_{2}(E)=0 , (6.2) gives \gamma_{2}(K_{1})+\gamma_{2}(K_{2}
+Use the formula for caps | $\gamma_2$ of both caps adds up to 0. | $\gamma_2(\mathcal K)=0$ and $\gamma_2(E)=0$. | caps@3
+= gkpm9m25 | Both terms are nonnegative by Theorem 1.2 and our convention for low d
+So both are 0 | Neither is negative. | By Theorem 1.2. | caps@3
+= gxmjht20 | The cap K_{1} has fewer vertices than \mathcal{K} since D_{2} has at l
+The cap is smaller | At least two vertices are replaced by one. | So $K_1$ is not a counterexample. | caps@2
+= dy0121h | It is nonoctahedral since v_{1} has at least two nonneighbors in K_{1}
+It is not octahedral | $v_1$ misses at least two vertices there. | In an octahedral sphere it would miss only one. | oct@3
+= 1xyh8j6u | The set (Q\cap V(E))\cup\{v_{1}\} is a clique of K_{1} .
+A clique | Take the vertices of $Q$ on $E$ and add $v_1$. | $v_1$ is joined to all of $E$. | minimal@1
+= 175g8p424 | By the minimality of \mathcal{K} there is an admissible edge xy of K_{
+A good edge | Since $K_1$ is smaller, it has an admissible edge $xy$ away from this clique. | This is what “minimal” gives. | minimal@1
+= 1q1ppcq1v | The edge xy lies in D_{1} , and it is disjoint from Q since every vert
+It avoids $Q$ | It does not contain $v_1$, so it lies in $D_1$. There $Q$ has vertices only on $E$. | These belong to the clique. | minimal@1
+= m8m3pw1e | Every edge of E lies in an induced 4 -cycle of E , and E is full in K_
+Edges of $E$ are bad | In an octahedral sphere each edge lies in a 4-cycle without diagonals. | Such edges are not admissible. | adm@0,0
+= 145p7ue1q | Hence xy is not an edge of E , and we may assume that x is an interior
+So | $xy$ does not lie in $E$. One end, say $x$, is an inner vertex. | The other end may lie on $E$. | minimal@1
+= 1utq7m0z | We claim that xy is admissible in \mathcal{K} .
+The claim | This edge is also admissible in the large sphere. | Then one has the contradiction. | minimal@2
+= 1fi8czz1c | Suppose that xy lies in an induced 4 -cycle (x,y,z,u) of \mathcal{K} .
+Suppose not | Then it lies in a 4-cycle $x,y,z,u$ of $\mathcal K$. | It has no diagonals. | minimal@2
+= 1198thw1p | This cycle does not lie in D_{1} , since D_{1} is full in K_{1} and xy
+It leaves the side | It cannot lie in $D_1$ completely. | There $xy$ is admissible. | minimal@2
+= t19no91g | The neighbors y and u of x lie in D_{1} , so z is an interior vertex o
+Which vertex is outside? | $y$ and $u$ are neighbours of $x$, so they lie in $D_1$. Only $z$ is on the other side. | No edge joins the two insides. | minimal@2
+= 124r13q14 | Then y and u are also neighbors of z , so they lie in E .
+Two corners on $E$ | $y$ and $u$ are joined to both insides. So they lie on $E$. | Only vertices of $E$ can do this. | minimal@2
+= 1u1qcz1o | Replacing z by v_{1} gives an induced 4 -cycle (x,y,v_{1},u) of K_{1} 
+Replace $z$ | With $v_1$ in place of $z$ one gets such a 4-cycle in $K_1$. | But $xy$ was admissible there. | minimal@3
+= o7e61625 | Thus xy is an admissible edge of \mathcal{K} disjoint from Q , contrar
+The end | So $xy$ is admissible in $\mathcal K$ and avoids $Q$. This contradicts the choice of the pair. | So the lemma holds. | minimal@3
+= 8on0ie12 | We have j\geq 3 , and \mathcal{K} is not a suspension.
+Lemma 7.2 | The smallest counterexample has dimension at least 3 and is not a suspension. | Then Proposition 6.4 can be used. | sphere@1
+= 16bb4ov1a | Suppose first that j=2 , so Q is the vertex set of a triangle.
+Dimension 2 | Suppose $j=2$. Then $Q$ is a triangle. | One looks for a contradiction. | sphere@3
+= 1i93bmc1e | Every vertex link is an induced cycle of length at least four.
+Links are cycles | They have no diagonals and at least 4 vertices. | A cycle of length 3 would not be flag. | link@3,6
+= 11xx3uw28 | Suppose that a vertex x outside Q has degree four, and write \lk_{\mat
+Degree 4 | Suppose a vertex $x$ outside $Q$ has only 4 neighbours $a_1,\ldots,a_4$. | They form a 4-cycle. | four@0
+= ljd2to1s | Each opposite pair has a vertex outside the clique Q , so we may take 
+Two of them outside $Q$ | Opposite vertices are not joined. So from each pair at least one is not in $Q$. | One may call them $a_1$ and $a_2$. | four@0
+= 1ydbtme1o | For i=1,2 , the edge xa_{i} is disjoint from Q and hence lies in an in
+Two edges | $xa_1$ and $xa_2$ avoid $Q$, so they are not admissible. Each lies in a 4-cycle without diagonals. | Otherwise there would be no counterexample. | four@1
+= ne1cfv2r | Since a_{i+2} is the only other neighbor of x not adjacent to a_{i} , 
+How they look | The 4-cycle must use the opposite neighbour $a_{i+2}$ and one vertex $w_i$ outside the star. | $a_{i+2}$ is the only choice. | four@2
+= 1eiavkg1f | By Lemma 7.1, the cycle (x,a_{1},w_{1},a_{3}) is \lk_{\mathcal{K}}(q) 
+Use Lemma 7.1 | This 4-cycle is an octahedral sphere of dimension 1. So it is the link of a vertex $q$. | $\mathcal O_1$ is a 4-cycle. | link@3,7
+= 1y6gqsv1b | As q is adjacent to x and does not lie on this cycle, q\in\{a_{2},a_{4
+Which vertex? | $q$ is joined to $x$, so it is $a_2$ or $a_4$. | The neighbours $a_1$ and $a_3$ lie on the cycle. | four@1
+= 1dn0ctr25 | The second cycle shows that w_{2} is adjacent to q , whose only neighb
+The other cycle | $w_2$ is joined to $a_2$ and $a_4$, so to $q$ as well. But $q$ has only one neighbour outside the star, $w_1$. | $q$ has degree 4. | four@2
+= 17up21p27 | Hence w_{1}=w_{2} , and by flagness S^{0}_{\{x,w_{1}\}}\mathbin{\ast}\
+So $w_1=w_2$ | Then $x$, this vertex and the 4-cycle form an octahedron. | All faces exist, as the complex is flag. | four@3
+= 1uc6r8c1f | It equals \mathcal{K} by gallery connectivity, a contradiction.
+It is everything | So $\mathcal K$ is the octahedron. This was excluded. | By gallery connectivity. | gallery@3
+= 1p211tu17 | Thus every vertex outside Q has degree at least five.
+First result | Each vertex outside $Q$ has at least 5 neighbours. | Degree 4 is impossible, and less than 4 cannot occur. | sphere@3
+= aiaq6cl | Let v be a vertex outside Q .
+A second look | Let $v$ be a vertex outside $Q$. | Now one bounds its degree from above. | link@3,0
+= 7hh1u2z | By flagness v has at most two neighbors in Q .
+Neighbours in $Q$ | There are at most two. | With three, $v$ and $Q$ would form a tetrahedron. | flag@1
+= 1jbylkqq | Let w be a neighbor of v outside Q .
+Neighbours outside | Let $w$ be one of them. | One asks how many there are. | link@3,1
+= a889w26 | The edge vw lies in an induced 4 -cycle, and this cycle is \lk_{\mathc
+The edge $vw$ | It avoids $Q$, so it lies in a 4-cycle, and this is the link of some $q$. | By Lemma 7.1. | link@3,6
+= 9i3zfx1a | The vertex q has degree four, so q\in Q , and q is adjacent to v .
+$q$ lies in $Q$ | It has degree 4, and outside $Q$ this is impossible. $q$ is joined to $v$. | By the first result. | link@3,8
+= 1hz0h2h28 | The 4 -cycle \lk_{\mathcal{K}}(q) contains the two other vertices of Q
+The 4-cycle | It contains the other two vertices of $Q$. They stand next to each other. | $Q$ is a triangle with $q$. | link@3,7
+= 1l9ybel1b | Hence w is the only neighbor of v in \lk_{\mathcal{K}}(q) outside Q .
+So | The cycle consists of these two, of $v$ and of $w$. So $w$ is the only neighbour of $v$ there outside $Q$. | A cycle gives each member two neighbours. | flag@2
+= 10jcydv21 | It follows that v has at most two neighbors outside Q , at most one fo
+Count | Each neighbour of $v$ in $Q$ allows at most one neighbour outside. So there are at most 2 outside. | At most two neighbours lie in $Q$. | match@1
+= sxu1zp12 | Thus v has degree at most four, a contradiction.
+The contradiction | $v$ has at most $2+2=4$ neighbours. But it needs 5. | So $j=2$ is impossible. | sphere@0
+= 17fnvxv1c | Finally suppose that \mathcal{K}=S^{0}\mathbin{\ast}L with j\geq 3 .
+Suspensions | Suppose $\mathcal K$ is a suspension over $L$, and $j\ge3$. | $L$ has one dimension less. | sphere@1
+= 109vp6i19 | Then L is nonoctahedral and \gamma_{2}(L)=\gamma_{2}(\mathcal{K})=0 .
+$L$ is smaller | It is not octahedral, and $\gamma_2(L)=0$. | Suspension does not change $\gamma$. | gamma@4
+= ne30zd1s | By the minimality of j there is an admissible edge xy of L disjoint fr
+A good edge in $L$ | It exists, since $L$ is not a counterexample. It avoids $Q$. | $j$ was the smallest dimension. | adm@3,1
+= 1c79rkj2t | An induced 4 -cycle of \mathcal{K} through xy cannot contain a suspens
+Still admissible | A pole cannot lie in a 4-cycle through $xy$. It is joined to both ends, so there would be a diagonal. | So all such cycles lie in $L$. | sphere@1
+= 1pxeoft1r | Hence xy is admissible in \mathcal{K} , and it is disjoint from Q , a 
+The contradiction | $xy$ is admissible in $\mathcal K$ and avoids $Q$. | So $\mathcal K$ is no suspension. | adm@3,2
+= 17bhd4z1o | By Lemmas 7.1 and 7.2, \mathcal{K} satisfies the hypotheses of Proposi
+The conditions hold | $\mathcal K$ fulfils what Proposition 6.4 asks for. | By the last two lemmas. | match@3
+= 14e0g0n2c | We use the matching property to bound the number of vertices in a nono
+What comes next | One uses matchings to show that links have many vertices. | Only links that are not octahedral. | bound@3
+= 174urqk1u | Here and below we include \mathcal{K}=\lk_{\mathcal{K}}(\varnothing) a
+The sphere itself counts | $\mathcal K$ is the link of the empty face. | So it is one of its own links. | link@3,0
+= 1c5hxdz2w | Let M be a nonoctahedral i -dimensional face link of \mathcal{K} , whe
+Lemma 7.3, data | $M$ is a link of dimension $i$ and not octahedral. $x$ is a vertex whose link $E$ in $M$ is octahedral. | So $E$ consists of $i$ opposite pairs. | oct@2
+= 10fqgpq1x | Then no vertex of M outside \st_{M}(x) is adjacent to both vertices of
+First statement | No vertex outside the star of $x$ is joined to both vertices of an opposite pair. | Such a vertex would lie opposite to $x$. | link@3,6
+= 1hphqh819 | In particular every edge of M at x is admissible in M , and
+Second statement | Each edge at $x$ is admissible. And $M$ has many vertices. | The number follows. | adm@3,9
+= 12b8nb6b | f_{0}(M)\geq 2i+1+2^{i}.
+The formula | At least $2i+1+2^i$ vertices. | For $i=3$: $6+1+8=15$. | bound@3
++ The first terms are easy to see: $x$, its $2i$ neighbours, and then one more vertex behind each of the $2^i$ facets of the link.
+> $2\cdot3+1+2^3=15$ | Dimension $i=3$.
+= 17jzrlqj | Let M=\lk_{\mathcal{K}}(\sigma) .
+The proof begins | $M$ is the link of a face $\sigma$ in $\mathcal K$. | One wants to use the common link in $\mathcal K$. | link@3,3
+= 1f5wfa326 | Suppose that a vertex y of M outside \st_{M}(x) is adjacent to both ve
+Suppose | A vertex $y$ outside the star is joined to $a$ and $b$, an opposite pair. | One looks for a contradiction. | match@0
+= 1ktuaje13 | The common link of a and b in \mathcal{K} contains y .
+The common link | $y$ lies in the common link of $a$ and $b$. | $a$ and $b$ are not joined. | union@0
+= qyb0142f | It also contains the (j-1) -face consisting of \sigma , x and one vert
+A large face | $\sigma$, $x$ and one vertex from each other pair form a face there. | It has $j$ vertices, as Proposition 6.4 needs. | oct@3
+= 2vzaos1j | Every vertex of E other than a and b also belongs to this common link.
+More members | All vertices of $E$ but $a$ and $b$ lie in it, too. | They are joined to $a$ and $b$. | oct@3
+= v935km1y | Since xy is a missing edge, Proposition 6.4 shows that y is adjacent t
+Use the matching | $y$ misses $x$, so it misses nothing else. So $y$ is joined to all of $E$. | $a$ and $b$ were joined to it from the start. | match@1
+= y7s9v71d | Then S^{0}_{\{x,y\}}\mathbin{\ast}E is an \mathbb{F}_{2} -homology i -
+A whole sphere | $x$, $y$ and $E$ form an octahedral sphere in $M$. | It has the dimension of $M$. | oct@3
+= 1vk7ho11q | It equals M by gallery connectivity, and so M is octahedral, a contrad
+The contradiction | It is all of $M$, but $M$ is not octahedral. | By gallery connectivity. | gallery@3
+= 6hubvx1s | An induced 4 -cycle through an edge at x would have the form (x,a,y,b)
+4-cycles at $x$ | Such a cycle would be $x,a,y,b$ with $a$ and $b$ opposite and $y$ outside. | This was just excluded. | four@1
+= 1rx59wuz | Hence every edge of M at x is admissible in M .
+So | Each edge at $x$ is admissible. | This is the second statement. | adm@3,9
+= 1n8gk9k25 | Each facet \eta of E lies in two facets of M , namely \eta\cup\{x\} an
+Now count | Each facet $\eta$ of $E$ lies in two facets of $M$. One contains $x$, the other a vertex $y_\eta$. | $\eta$ is a ridge of $M$. | gallery@1
+= klmnsw23 | Every vertex of E outside \eta is opposite to a vertex of \eta , so it
+Vertices of $E$ | Each one outside $\eta$ is opposite to one in $\eta$. | $\eta$ contains one vertex of each pair. | oct@3
+= r3m9wa13 | Hence y_{\eta} is not in E , and so it lies outside \st_{M}(x) .
+So $y_\eta$ is outside | It lies neither in $E$ nor is it $x$. | So it is outside the star. | link@3,6
+= 15ztroa1e | Two different facets of E together contain an opposite pair.
+Two facets | Together they contain an opposite pair. | They differ in at least one pair. | oct@2
+= 1yghiyu1o | By the first part, the vertices y_{\eta} for the 2^{i} facets \eta of 
+All are different | One vertex cannot serve two facets, by the first statement. There are $2^i$ facets. | It would be joined to an opposite pair. | bound@3
+= 1kyhfxd1l | Counting them together with x and the 2i vertices of E gives the bound
+Add up | $x$, the $2i$ vertices of $E$ and these $2^i$ vertices. | This is the formula. | bound@2
+= 1ixsv711o | Let M be a nonoctahedral i -dimensional face link of \mathcal{K} , whe
+Lemma 7.4, data | $M$ is again a link that is not octahedral. | Now nothing is assumed about a vertex $x$. | sphere@3
+= vkqjnh15 | Then f_{0}(M)\geq 4i+1 , with equality possible only if i=2 .
+Lemma 7.4 | It has at least $4i+1$ vertices. Equality is possible only for $i=2$. | For $i=2$ these are 9 vertices. | bound@2
+= 17sc0q51p | Since \gamma_{2}(M)=0 by Lemma 6.1, (2.1) with d=i+1 shows that the av
+The average degree | It follows from $\gamma_2(M)=0$. $n$ is the number of vertices. | The sum of all degrees is twice the number of edges. | average@2,9
+= s6c45el | \frac{2f_{1}(M)}{n}=4i-2-\frac{4(i^{2}-1)}{n}.
+The formula | It is a little less than $4i-2$. | For $i=2$ and $n=9$: $6-\frac{12}9=\frac{14}3$. | average@2,9
+> $6-\tfrac{12}9=\tfrac{14}3=\tfrac{42}9$ | 9 vertices and 21 edges.
+= 17ax6whn | We proceed by induction on i .
+Induction | It goes over $i$. | One assumes $n\le4i+1$ and shows that only equality for $i=2$ is possible. | average@3,13
+= 1jnv9ve1d | Since 4(i^{2}-1)>4i+1 for i\geq 2 , the average degree is less than 4i
+A small average | Then it is less than $4i-3$. | $4(i^2-1)$ is larger than $n$. | average@3,12
+= qgts1hv | Choose a vertex x of degree at most 4i-4 .
+A vertex with few neighbours | Some vertex $x$ has at most $4i-4$. | Not all can lie above the average. | average@2,8
+= 1n7vv5bv | If i=2 , its link is a cycle of length four.
+For $i=2$ | Then $x$ has 4 neighbours, and they form a 4-cycle. | A 4-cycle is octahedral. | link@3,6
+= 13h47ap1s | If i\geq 3 and \lk_{M}(x) were nonoctahedral, induction would give \de
+For $i\ge3$ | If the link of $x$ were not octahedral, it would have at least $4i-3$ vertices. | This is the induction for $i-1$. | bound@3
+= 8bzsyqw | Thus in either case \lk_{M}(x) is octahedral.
+So | The link of $x$ is octahedral in each case. | Now Lemma 7.3 can be used. | oct@3
+= 1azrztuf | n\geq 2i+1+2^{i}\geq 4i+1,
+The formula | So $n\ge2i+1+2^i\ge4i+1$. | $2^i\ge2i$ for $i\ge2$. | bound@4
+= 18n5wvv12 | where the last inequality is strict for i\geq 3 .
+Equality | From $i=3$ on the last step is strict. | $2^3=8$ is more than 6. | bound@3
+= 8fzmzg1v | Let K be a nonoctahedral flag \mathbb{F}_{2} -homology j -sphere with 
+Proposition 7.5, data | $K$ is a flag homology sphere with $\gamma_2=0$ and not octahedral. | Dimension at least 2. | sphere@3
+= kx6hyb1i | For every clique Q of K there is an admissible edge disjoint from Q .
+Proposition 7.5 | For each clique there is an admissible edge that avoids it. | The program tested 27,696 pairs of a sphere and a clique. | adm@3,1
+= gy28bq1y | Suppose the assertion fails and let (\mathcal{K},Q) be a minimal count
+The proof begins | Suppose it is false. Take the smallest counterexample. | It is the pair from above. | minimal@0
+= 1nrmi9nk | By Lemma 7.2 we have j\geq 3 .
+Its dimension | It is at least 3. | By Lemma 7.2. | count@3
+= gk8r5h15 | Every vertex v outside Q has a nonoctahedral link.
+Vertices outside $Q$ | Their links are not octahedral. | The next two sentences say why. | link@3,0
+= 3fh1us2l | Indeed, if \lk_{\mathcal{K}}(v) were octahedral, at least one vertex a
+Suppose one is | From each opposite pair one vertex lies outside $Q$. Call it $a$. | Opposite vertices are never both in a clique. | oct@3
+= ob9o8s1w | Lemma 7.3 applied to \mathcal{K} would then give an admissible edge va
+Then | The edge $va$ would be admissible and avoid $Q$. | By Lemma 7.3. This is impossible. | adm@3,9
+= 7qexvip | Put N[Q]=\bigcup_{q\in Q}N_{\mathcal{K}}[q] .
+Around $Q$ | $N[Q]$ contains $Q$ and all neighbours of its vertices. | The other vertices are far from $Q$. | link@3,3
+= 18qq7wvp | Applying (7.1) to \mathcal{K} gives
+Use the average | Formula (7.1) is written as a sum over all vertices. | It holds for $\mathcal K$ with $i=j$. | average@3,14
+= 5ntyuvq | \sum_{v\in V(\mathcal{K})}(4j-2-\deg v)=4(j^{2}-1).
+The formula | Each vertex contributes $4j-2$ minus its degree. The sum is $4(j^2-1)$. | It is positive, so some degrees must be small. | average@3,13
+> $4(3^2-1)=32$ | For $j=3$.
+= 1oxx1x62u | By Lemma 7.4 applied to the vertex links, every vertex outside Q has d
+Large degrees | Outside $Q$ each vertex has at least $4j-3$ neighbours. | By Lemma 7.4 for its link of dimension $j-1$. | bound@2
+= ox6me31a | Suppose every vertex outside N[Q] has degree at least 4j-2 .
+Suppose | Every vertex far from $Q$ has at least $4j-2$ neighbours. | Then it contributes nothing positive. | count@3
+= ltm82q2p | Only vertices of N[Q] can then contribute positively to the sum, and e
+Who contributes? | Only vertices in $N[Q]$. Those outside $Q$ give at most 1 each. | $4j-2-(4j-3)=1$. | count@3
+= 1l0zqx18 | Since each q\in Q has exactly j neighbors in Q , we obtain
+Now count | Each $q$ in $Q$ has $j$ neighbours in $Q$ and the rest outside. | The formula of the paper gives $4(j^2-1)\le(j+1)(3j-2)$. | count@3
++ In detail: the vertices of $Q$ contribute $\sum(4j-2-\deg q)$. Those next to $Q$ are at most $\sum(\deg q-j)$, and each gives at most 1. The degrees cancel, and $(j+1)(3j-2)$ remains.
+= 17pdp4rz | This is impossible since 4(j-1)>3j-2 for j\geq 3 .
+Impossible | Divided by $j+1$ it says $4(j-1)\le3j-2$. This is false for $j\ge3$. | For $j=3$: $8\le7$. | count@4
+= ic7zfh1h | Thus some vertex v outside N[Q] has degree 4j-3 , forcing j=3 and \deg
+So | Some vertex $v$ far from $Q$ has exactly $4j-3$ neighbours. Then $j=3$, and it has 9. | Equality in Lemma 7.4 needs $i=j-1=2$. | bound@2
+= 10gpj3mf | Put L=\lk_{\mathcal{K}}(v) .
+The link $L$ | It is a sphere of dimension 2 with 9 vertices. | The last part of the proof looks only at it. | prism@0
+= 1jufd2q1k | Since L misses Q , every edge at v lies in an induced 4 -cycle of \mat
+Its edges at $v$ | None avoids being in a 4-cycle, since none touches $Q$. | So no edge at $v$ is admissible. | adm@3,0
+= 1qtwswvz | Let X be the set of degree-four vertices of L .
+The set $X$ | It contains the vertices of $L$ with 4 neighbours. | One will see that there are 3. | prism@0
+= 1qeapec1g | Suppose x,y\in X are adjacent, with common neighbors c,c^{\prime} in L
+Suppose two are joined | Let $x$ and $y$ in $X$ be neighbours. They have two common neighbours $c$ and $c'$. | An edge lies in two triangles. | contract@0
+= 1gk003h25 | In the 4 -cycle \lk_{L}(y) , the vertex opposite x lies outside \st_{L
+Around $y$ | The vertex opposite to $x$ is joined to $c$ and $c'$. | $y$ has 4 neighbours, which form a 4-cycle. | four@1
+= 1vrz0tq21 | But c,c^{\prime} are opposite in \lk_{L}(x) , contradicting Lemma 7.3 
+Impossible | $c$ and $c'$ are opposite around $x$. This contradicts Lemma 7.3. | $L$ is not octahedral, as it has 9 vertices. | match@2
+= 1b2kl0zi | Thus X is independent.
+So | No two vertices of $X$ are joined. | $X$ is called independent. | prism@1
+= 1642ikp1w | Since the flag 2 -sphere L has 9 vertices, 21 edges and 14 triangles, 
+Count degrees | $L$ has 9 vertices, 21 edges and 14 triangles. So the sum of $5$ minus degree is $45-42=3$. | Each edge counts at two vertices. | sphere@3
+= lfg8xj15 | Every vertex of L has degree at least four, so ¦X¦\geq 3 .
+At least three | Only vertices of degree 4 give a positive number, namely 1. | So $X$ has at least 3 members. | prism@0
+= 1t6i7dq24 | Each vertex of X lies in four triangles, and no triangle contains two 
+At most three | Each member lies in 4 triangles, and no triangle has two of them. So $4|X|\le14$. | $4\cdot4=16$ is too many. | prism@1
++ This sphere with 9 vertices is the only flag one with three independent vertices of degree 4. The program found it among the 4 flag spheres with 9 vertices.
+= wqnf6q19 | Thus ¦X¦=3 , and the other six vertices of L have degree five.
+So exactly three | The other six vertices have degree 5. | Otherwise the sum would not be 3. | prism@0
+= u536ll1x | The link of each of the six vertices is a 5 -cycle and contains at mos
+Around the six | Their link is a 5-cycle. It contains at most two members of $X$. | Members of $X$ are not joined, so they are not next to each other. | link@3,0
+= 1iwuglo29 | Since the twelve edges from X go to these six vertices, each is adjace
+Exactly two | From $X$ go $3\cdot4=12$ edges to six vertices. So each gets exactly 2. | None can get more than 2. | prism@1
+= 1byu4y2e | We claim that two nonadjacent vertices a and b of L outside X have no 
+A claim | Take two vertices $a,b$ of $L$ outside $X$ that are not joined. They have no common neighbour far from $v$. | “Far” means: neither $v$ nor joined to $v$. | prism@2
+= 1gowmjl24 | Each of a and b is adjacent to two of the three vertices of X , so the
+A common neighbour in $X$ | Both are joined to two of three members. So they share one, $x$. | $2+2>3$. | prism@2
+= 53ajg4z | Then a and b are opposite in the 4 -cycle \lk_{L}(x) .
+Opposite | They are not joined, so they lie opposite each other around $x$. | $x$ has only 4 neighbours. | prism@2
+= 1ib9sk910 | Let c be one of the two other vertices of \lk_{L}(x) .
+A helper | $c$ is one of the two other neighbours of $x$. | It lies between $a$ and $b$. | prism@2
+= 1dvlvl11g | The common link of a and b in \mathcal{K} contains the triangle vxc .
+A triangle | $v$, $x$ and $c$ form a triangle in the common link of $a$ and $b$. | So Proposition 6.4 can be used. | match@1
+= 1qr2ro11e | Suppose that it also contains a vertex z outside N_{\mathcal{K}}[v] .
+Suppose | A vertex $z$ far from $v$ also lies in this common link. | This would break the claim. | match@0
+= u8gp6b1l | Since vz is a missing edge, Proposition 6.4 shows that z is adjacent t
+Use the matching | $z$ misses $v$, so it does not miss $x$. | Each vertex misses at most one other. | match@1
+= re7hti1p | In the flag 2 -sphere \lk_{\mathcal{K}}(x) the vertex v has the octahe
+Look around $x$ | In the link of $x$ the vertex $v$ has a 4-cycle as its link. | It is the link of $x$ in $L$. | four@0
+= 1omdw6h27 | The vertex z lies in \lk_{\mathcal{K}}(x) outside the star of v and is
+$z$ is there, too | It lies outside the star of $v$ and is joined to $a$ and $b$, an opposite pair. | This is what Lemma 7.3 forbids. | four@1
+= 1f9dniq21 | The link \lk_{\mathcal{K}}(x) is nonoctahedral since x is outside Q , 
+Is the lemma allowed? | Yes: the link of $x$ is not octahedral, since $x$ lies outside $Q$. | $v$ is far from $Q$, and $x$ is its neighbour. | oct@3
+= 13c4mpri.2 | This proves the claim.
+The claim holds | There is no such $z$. | It is used below. | prism@2
+= 16kvoeb17 | Exactly twelve of the fourteen triangles of L meet X .
+Triangles | $3\cdot4=12$ of the 14 triangles contain a member of $X$. | No triangle contains two. | prism@1
+= hk9bzp29 | Choose a triangle \sigma disjoint from X and, for each c\in\sigma , le
+One of the others | Let $\sigma$ be a triangle without members of $X$. Each corner $c$ misses exactly one member, $m_c$. | It is joined to two of three. | prism@3
+= 1hdix7s23 | No vertex of X is adjacent to all three vertices of \sigma , since L i
+No member sees all | A vertex of $X$ joined to all of $\sigma$ would give a tetrahedron. | $L$ has dimension 2. | flag@1
+= m8g0g21m | Thus c\mapsto m_{c} is a surjection from \sigma onto X and hence a bij
+So one to one | Each member of $X$ is missed by exactly one corner. | Three corners and three members. | prism@3
+= qm1o6c1g | Write \lk_{\mathcal{K}}(\sigma)=S^{0}_{\{v,u\}} , so vu is a missing e
+A new vertex | The triangle $\sigma$ lies in two tetrahedra of $\mathcal K$. One has the tip $v$, the other the tip $u$. | $v$ and $u$ are not joined. | prism@4
+= nhogn311 | We show that u is adjacent to every vertex of X .
+The aim | $u$ is joined to each member of $X$. | Then the matching will be violated. | prism@4
+= 3s3p181d | Fix c\in\sigma and choose an induced 4 -cycle (v,c,z,m) in \mathcal{K}
+One corner | Take $c$ in $\sigma$. The edge $vc$ lies in a 4-cycle $v,c,z,m$. | No edge at $v$ is admissible. | four@1
+= qcvb1924 | Then m is a vertex of L not adjacent to c , and z is a common neighbor
+What $m$ and $z$ are | $m$ is a neighbour of $v$ that misses $c$. $z$ is joined to $c$ and $m$ and is far from $v$. | The cycle has no diagonals. | four@1
+= hxzmu1n | By the claim m lies in X , so m=m_{c} .
+Use the claim | $m$ must lie in $X$. So it is $m_c$. | Two vertices outside $X$ have no such $z$. | prism@3
+= 1sf2tol1n | Each c^{\prime}\in\sigma\setminus\{c\} is adjacent to m_{c} because m_
+The other corners | They are joined to $m_c$. | Each misses a different member. | prism@3
+= pd4gvt1u | Thus the common link of c and m_{c} contains z and the triangle \{v\}\
+The common link | That of $c$ and $m_c$ contains $z$, $v$ and the other two corners. | $v$ and these two form a triangle. | match@1
+= fgxwi02c | Since vz is a missing edge, Proposition 6.4 shows that z is adjacent t
+Use the matching | $z$ misses $v$. So it is joined to both other corners. | By Proposition 6.4. | match@1
+= yolmqz1e | By flagness z\in\lk_{\mathcal{K}}(\sigma) , so z=u and u is adjacent t
+So $z=u$ | $z$ is joined to all of $\sigma$ and is not $v$. So it is $u$. | And $z$ is joined to $m_c$. | prism@4
+= y0kbdk1q | The common link of v and u therefore contains the triangle \sigma and 
+All together | The common link of $v$ and $u$ contains $\sigma$ and all three members of $X$. | This holds for each corner $c$. | prism@4
+= 8qu4ok2z | Since X is an independent set of size three, the missing edges of this
+The contradiction | The three members of $X$ are pairwise not joined. So each lies in two missing edges. This is no matching. | So there is no counterexample. | match@2
+= kamj5519 | Let K be a flag \mathbb{F}_{2} -homology j -sphere with j=d-1\geq 3 .
+Proof of Theorem 1.3 | $K$ is a flag homology sphere of dimension at least 3. | Two directions must be shown. | road@5
+= 1dpjmp423 | If K is flag-stacked, then \gamma_{2}(K)=0 by (6.1), since the octahed
+The easy direction | If $K$ is flag-stacked, each contraction leaves $\gamma_2$ as it is. At the end it is 0. | The link of the edge has $\gamma_1=0$. | reduce@3,3
+= s8lzm2p | Conversely, suppose \gamma_{2}(K)=0 .
+The other direction | Now $\gamma_2(K)=0$. | One looks for the contractions. | reduce@3,0
+= 1ktquy418 | We induct first on j and then on the number of vertices.
+Induction | First over the dimension, then over the number of vertices. | So smaller cases are known. | reduce@3,1
+= ht0zzpy | By Lemma 6.1, every vertex link has \gamma_{2}=0 .
+Links | Each vertex link has $\gamma_2=0$. | By Lemma 6.1. | link@3,0
+= 1hskl5s1u | Each is a PL sphere by the classification of surfaces if j=3 and by in
+They are true spheres | In dimension 2 by the list of surfaces, in higher dimensions by induction. | PL is the tame kind. | sphere@2
+= iumi0lo | Thus K is a closed PL manifold.
+So | $K$ is a closed PL manifold. | Around each vertex there is a ball. | corner@3
+= cuqds1r | We may assume K is nonoctahedral.
+The octahedral case | Then nothing is to be done. | Zero contractions are enough. | oct@4
+= 11tpy3f1r | Apply Proposition 7.5 with Q=\varnothing to obtain an admissible edge 
+Find an edge | Proposition 7.5 with an empty clique gives an admissible edge $e$. | An empty clique forbids nothing. | adm@3,1
+= u9oxsl1z | By Lemma 6.1, \lk_{K}(e)=\mathcal{O}_{j-2} and K/e is a flag \mathbb{F
+Contract it | The link is octahedral, and the smaller sphere again has $\gamma_2=0$. | By Lemma 6.1. | reduce@3,1
+= ogwmp2q | By induction K/e is flag-stacked.
+Use the induction | $K/e$ is flag-stacked. | It has fewer vertices. | reduce@3,2
+= uvajyz28 | Flagness gives the link condition \lk_{K}(x)\cap\lk_{K}(y)=\lk_{K}(e) 
+The shape stays | The common part of both links is the link of the edge. So the contraction does not change the shape. | This is a theorem by Nevo. | contract@1
+= 1qa37oc2e | Hence K is a PL sphere, and prepending the contraction of e to a reduc
+The end | $K$ is a PL sphere. Put the contraction of $e$ in front of the others. So $K$ is flag-stacked. | Theorem 1.3 is proved. | reduce@3,3
+= 177heqa50 | By Lemma 6.1 and Proposition 7.5, if K is a flag \mathbb{F}_{2} -homol
+A last remark | One cannot choose wrongly. However one contracts admissible edges, one ends at the octahedral sphere. | In each case that is not octahedral a next edge exists. | reduce@2,2
+= c8do5ql | Statement on the Use of AI.
+A statement about AI | The author says how AI was used. | Many journals ask for this today. | road@0
+= o8tmh82a | The author used AI to develop and check the mathematical arguments and
+What AI did | It helped to find and check the arguments and to write the text. | So the result especially needs careful human referees. | road@0
+= g1zyul1i | The author takes full responsibility for the entire manuscript.
+Who is responsible | The author alone. | This is the usual rule in science. | road@0
