@@ -1,0 +1,536 @@
+@s D(n) | The largest number of grid points without three in line.
+@s G_{n} | The grid with $n$ rows and $n$ columns.
+@s t_{n} | The number of triples of grid points that lie in line.
+@s q_{n} | The chance that three random grid points lie in line.
+@s C(n,k) | The estimated number of good sets with $k$ points.
+@s \lambda | The number of points divided by $n$.
+@s \lambda_{c} | The value of $\lambda$ at which the estimate changes its sign.
+@s [n]_{0} | The numbers $0,1,\dots,n-1$.
+@s x_{ij} | It is 1 if the point $(i,j)$ is chosen, otherwise 0.
+@s y_{ij} | It is 1 if the point $(i,j)$ and its turned copies are chosen.
+@s \mathcal{L}^{n}_{\geq q} | All lines with at least $q$ grid points.
+@s \mathcal{L}^{n}_{\geq 3} | All lines with at least three grid points.
+@s \mathcal{L}^{n,\Gamma}_{\geq 3} | From each family of turned lines one member.
+@s \mathcal{F}_{n} | All good choices with two points in each row.
+@s \mathcal{F}_{n}^{\mathrm{sym}} | All good choices with the wanted symmetry.
+@s \rho | The quarter turn about the centre of the grid.
+@s \langle\rho\rangle | The four turns by 0, 90, 180 and 270 degrees.
+@s \langle\rho^{2}\rangle | The turns by 0 and 180 degrees.
+@s H_{n} | The part of the grid in which one chooses.
+@s O(i,j) | All points that are switched on together with $(i,j)$.
+@s A_{n} | The second diagonal, which stays empty for odd $n$.
+@s \Gamma_{n} | The turns that every allowed choice survives.
+@s c_{\ell}(i,j) | How many points of the family of $(i,j)$ lie on the line $\ell$.
+@s d_{r}(i,j) | How many points of the family of $(i,j)$ lie in row $r$.
+@s T_{M} | The time until the first of $M$ runs succeeds.
+@s F(t) | The chance that one run has finished by time $t$.
+@s S(t) | The chance that one run is still searching at time $t$.
+@s F_{M}(t) | The chance that one of $M$ runs has finished by time $t$.
+@s t_{0} | The time before any success is possible.
+@s t_{1} | The mean extra time of a single run in the model.
+@s t_{p} | The time by which the chance of success is $p$.
+@s M | The number of runs at the same time.
+@s \tau | The time at which the runs were stopped.
+@l n | The side of the grid.
+@l k | The number of chosen points.
+@l k | The column of a point. | @113
+@l T | A random set of $k$ points.
+@l T | The time that one run needs. | @165
+@l t | With an index: the number of triples in line.
+@l t | The number of quarter turns. | @76
+@l t | A time in seconds. | @165
+@l a | How far one goes across.
+@l b | How far one goes up.
+@l i | The column of a point.
+@l j | The row of a point.
+@l l | The row of a point.
+@l ℓ | A straight line.
+@l r | The number of a row.
+@l q | A smallest number of points.
+@l p | A chance between 0 and 1.
+@l c | The number 1.81 in the conjecture.
+@l o | Something that is small compared with what stands in the brackets.
+@l O | Something that is at most a constant times what stands in the brackets.
+@l Θ | About as large as, up to constant factors.
+@l gcd | The greatest common divisor.
+@l log | The natural logarithm.
+@l max | The largest value.
+@l min | The smallest value.
+@l exp | A power of $e$. As a mark: the exponential model.
+@l sym | With symmetry.
+@l even | A number divisible by 2.
+@l odd | A number not divisible by 2.
+@l ℙ | The chance of an event.
+@l 𝔼 | The mean value.
+@l ℝ | The real numbers.
+@l ℤ | The whole numbers.
+@l F | The chance that a run has finished.
+@l S | The chance that a run is still searching.
+@l C | With brackets: the estimated number of good sets.
+@l Γ | With an index: the turns that every allowed choice survives.
+@l \vdots | And so on, down the column.
+= 15syrkd39 | Using a constraint satisfaction approach, we exhibit configurations of
+The result | On every square grid up to $60\times60$ one can choose $2n$ points so that no three are in line. | More than $2n$ is impossible. So these choices are perfect. | small
++ What is this about? Put points on squared paper. No straight line may pass through three of them. How many points can you place on a grid with $n$ rows and $n$ columns?
+= 3k3lwn21 | Consequently, the smallest n for which it is unknown whether D(n)=2n i
+The first open case moves | Before, the first unknown size was 47. Now it is 61. | $D(n)=2n$ means: the largest possible number is really reached. | coverage@11
+= rrb8kti | block 1 Introduction
+Introduction | This section tells the history and explains why large grids should be difficult. | It also shows an estimate and its weakness. | three
+= 9dizxy68 | The no-three-in-line problem, first posed more than one hundred years 
+An old puzzle | Henry Dudeney asked this for a chessboard more than a hundred years ago. | “In line” means any straight line, also steep or slanted ones. | slope
+= 1r9zzof34 | An obvious upper bound is D(n)\leq 2n , and for large n it is conjectu
+Upper bound and guess | Each row may hold at most two points, so at most $2n$ are possible. For very large $n$ people expect fewer, about $1.81n$. | The guess comes from an estimate with chances. It is not proved. | levels3@100
+> $\lambda_c=\frac{\pi}{\sqrt3}\approx1.8138$ | for $n=1000$ this means about 1814 points in place of 2000
+= 1qr5rbr2s | Best known constructions for large n give configurations with \frac{3}
+What is surely possible | For large $n$ a construction gives about $\frac32n$ points. It uses the curve $xy\equiv k$ in clock arithmetic. | Between $1.5n$ and $2n$ nothing is decided for large $n$. | hyper
+= 17hzpku2e | Recent extensions include generalizations to the infinite square grid 
+Relatives of the problem | One can ask the same for an endless grid or for cubes in more dimensions. | Other rules, but the same idea. | three@2,5
+= 328kpk46 | It is worth noting that the classical no-three-in-line problem discuss
+A larger family | The question belongs to the study of points in general position. There, no three points of a set may lie on one line. | Such questions also exist for networks. | three@6,1
+= 1d48ik41u | Until recently, examples with D(n)=2n were known only for n\leq 46 and
+What was known | Perfect choices were known up to 46, and also for 48, 50 and 52. | Even sizes are easier because of the quarter turn. | coverage@0
+= 191k4fd7h | Harborth, Oertel, and Prellberg [10] showed that symmetry reduction is
+Symmetry helps | One looks only for choices that look the same after a quarter turn. For odd $n$ one diagonal is an exception. | Then there is much less to choose. | turn@7
+= 1hbdwhs1d | The work presented here also makes use of these symmetries.
+Used here again | The new search uses the same symmetries. | Section 3 explains them exactly. | orbit4
+= 1u2wmh219 | Figure 1: 2n lattice points with no three in line for n=60 .
+Figure 1 | It shows a perfect choice of 120 points for $n=60$. | This is the largest size of the paper. | cert60@29
+= 7lehy447 | The 120 occupied sites (red) are shown together with the \binom{120}{2
+All connecting lines | The figure also draws the lines between any two points. There are 7140 of them. | No line passes through a third point. | links@12
+> $\binom{120}2=\frac{120\cdot119}2=7140$ | lines between any two of the 120 points
+= 3xc4kj49 | There has been renewed interest in the computational aspect of this an
+New interest | Several groups have used modern methods on this problem, including artificial intelligence. | So one can compare methods. | race
+= k6nfte2r | Using a computer search based on constraint satisfaction and CP-SAT [1
+The method | The author uses a program for conditions with yes-or-no variables. It is called CP-SAT. | It is made for timetables and similar tasks, not for this puzzle. | solver
+= iakmo918 | Figure 1 shows the largest such configuration at n=60 .
+The largest one | Figure 1 shows the choice for $n=60$. | It is made of 30 choices, each turned four times. | cert60@5
+= i997401e | Thus the smallest n for which it is unknown whether D(n)=2n is 61 .
+The next open case | Nobody knows whether 122 points are possible for $n=61$. | “Unknown” does not mean impossible. | coverage@10
+= kokfb820 | We conclude this section with detailing the probabilistic counting heu
+An estimate | Now an estimate with chances follows. It is taken from an older paper. | It explains the number 1.81. | count
+= 1rnut3w23 | Let G_{n} be the square grid of n^{2} points, and let t_{n} denote the
+Count the bad triples | $t_n$ says how many triples of grid points are in line. | For $n=3$ there are 8: three rows, three columns, two diagonals. | triples@8
+= 5j1wtt1i | t_{n}=2\sum_{a=1}^{n-1}\sum_{b=1}^{n-1}(n-a)(n-b)\gcd(a,b)-\frac{1}{6}
+A formula for the number | Choose the two ends of a triple. If the ends are $a$ across and $b$ up, then $\gcd(a,b)-1$ grid points lie between them. | Adding over all ends gives an exact formula. For large $n$ it grows like $n^4\log n$. | between
+> $t_3=8,\quad t_4=44,\quad t_5=152$ | tested for this page by looking at every triple up to $n=8$
++ The second part of the formula corrects the first one. The first part counts every pair of ends as if there were $\gcd(a,b)$ points between them. That is one too many for each pair. Rows and columns are included in the correction too.
+= 142dcvz1w | A uniformly random triple of points is collinear with probability q_{n
+A chance | Divide the number of bad triples by the number of all triples. | For $n=3$ this is $\frac8{84}\approx0.095$. | triples@3
+> $q_3=\frac8{\binom93}=\frac8{84}\approx0.0952$ | the chance for three rows and three columns
+= 1o229v817 | Now choose a k -subset T\subset G_{n} uniformly at random.
+Choose at random | Now take $k$ points without any plan. | The question is whether they are good by luck. | small@4,3
+= 1l9atuft | There are \binom{k}{3} triples inside T .
+Many triples | $k$ points contain $\binom k3$ triples. | For 120 points there are 280,840. | cert60@10
+> $\binom{120}3=\frac{120\cdot119\cdot118}6=280{,}840$ | triples among 120 points
+= 1r8o542t | Approximating the events that these triples are collinear as independe
+A simplification | Pretend that the triples have nothing to do with each other. | This is wrong in detail, but it makes a simple formula possible. | allfail
+= pdl91c1h | \mathbb{P}(\text{$T$ contains no collinear triple})\approx(1-q_{n})^{\
+The chance of being good | Each triple must be good. So one multiplies $1-q_n$ by itself, once for each triple. | It is like throwing many dice without a six. | allfail@2,60
+= 12piri11n | Multiplying by the number of candidate sets gives the heuristic count
+From chance to number | Multiply the chance by the number of all sets. | This gives the expected number of good sets. | count@60,10
+= 11idbnu | C(n,k)=\binom{n^{2}}{k}\left(1-q_{n}\right)^{\binom{k}{3}}.
+The estimate | It is the number of all sets times the chance of being good. | The first factor grows with $k$, the second one shrinks. | count@60,15
+= 1k7cynx14 | Next fix \lambda>0 and set k=\lfloor\lambda n\rfloor .
+How many points? | Write the number of points as $\lambda n$ and round down. | $\lambda=2$ is the perfect case. | levels3@50
+= vgjxfl24 | Using standard asymptotics for \binom{n^{2}}{k} with k=O(n) and the ex
+For very large n | Two known rough formulas simplify the logarithm. | Only the largest terms remain. | threshold@0
+= 1yizb5t2j | \log C(n,\lfloor\lambda n\rfloor)\sim\left(\lambda-\frac{3\lambda^{3}}
+The leading term | The logarithm is about $\left(\lambda-\frac{3\lambda^3}{\pi^2}\right)$ times $n\log n$. | If this number is positive, very many good sets are expected. If it is negative, none. | threshold@8
+> $2-\frac{3\cdot2^3}{\pi^2}\approx-0.432$ | for $\lambda=2$ the leading number is negative
+= 16y4jm41a | In particular, the leading coefficient changes sign at
+Where the sign changes | Set the bracket to zero. | $1=\frac{3\lambda^2}{\pi^2}$ gives the answer. | threshold@12
+> $\lambda=\frac{3\lambda^3}{\pi^2}\ \Rightarrow\ \lambda^2=\frac{\pi^2}3$ | divide by $\lambda$ and solve
+= 166zj2lr | \lambda_{c}=\frac{\pi}{\sqrt{3}}\approx 1.81,
+The number 1.81 | The change is at $\frac\pi{\sqrt3}$, about $1.8138$. | This is the source of the conjecture for large $n$. | threshold@13
+= vd05qn20 | suggesting that 2n -point no-three-in-line configurations should becom
+So perfect sets should be rare | Since 2 is above $1.81$, perfect sets should disappear for large $n$. | The estimate says this. It is not a proof. | count@200,20
+= mz0z9f2r | Moreover, using the exact expression for t_{n} , we find that the heur
+From 493 on | With exact numbers the estimate for $2n$ points falls below one at $n=493$. | The program for this page found the same number. | cutoff@3
++ Why so late, if the leading term is negative for $\lambda=2$? For small $n$ the smaller terms still matter. They are positive. Only at 493 does the leading term win.
+= 5s6o8n3a | While this crude heuristic should not be taken too seriously, we note 
+Sixty is far away | One should not trust the estimate too much. But 60 is much smaller than 493. | So by this estimate very many perfect sets exist for $n=60$. | count@60,20
+= qbd64z60 | Maybe more importantly, if one additionally incorporates rotational sy
+A strange failure | Count only sets with half-turn symmetry in the same way. Then the estimate is below one at once. | Yet such sets exist for many sizes. | halfturn
++ For this page a simple version of this estimate was calculated. For $n=60$ it gives about $10^{25}$ perfect sets without symmetry, but only about $10^{-89}$ with half-turn symmetry. The paper shows that such a set exists.
+= dcvy5n1x | This exposes a clear weakness of this heuristic and casts doubts as to
+So be careful | The estimate is wrong for symmetric sets. So it may be wrong in other cases too. | Symmetric triples are not independent at all. | halfturn@1
+= 1ylv0wes | block 2 Results and formulations
+Results and conditions | This section writes the puzzle as a list of conditions and states the theorem. | A computer can read such conditions. | rules
+= 1frtfoyw | block 2.1 Satisfiability formulation
+The puzzle as conditions | Every point becomes a yes-or-no question. | Every line becomes a rule. | rows
+= urxgrk1c | Let [n]_{0}:=\{0,1,\dots,n-1\}\subset\mathbb{Z} and G_{n}:=[n]_{0}^{2}
+Numbers for the points | Columns and rows are numbered from 0 to $n-1$. | Computers like to start with 0. | three@0,0
+= y5guxg25 | Associate a binary variable x_{ij}\in\{0,1\} to each (i,j)\in G_{n} , 
+Yes or no | $x_{ij}=1$ means that the point $(i,j)$ is chosen. | $0$ means that it stays empty. | rows@1
+= tvhu0ne | For q\geq 2 define
+Collect lines | The next line defines a set of lines. | $q$ is the smallest number of points on them. | rules@0,2
+= xa8wyx1u | \mathcal{L}^{n}_{\geq q}:=\{\ell\subset\mathbb{R}^{2}:\ell\text{ is an
+Lines with enough points | The set contains every straight line with at least $q$ grid points. | Lines with fewer than three points can never break the rule. | rules@2,3
+= 14b4q7u1i | The no-three-in-line problem can be written as the integer program
+The puzzle as a sum | One wants as many ones as possible and has to obey one rule for each line. | Such a task is called an integer program. | rules@1,3
+= ld87m320 | D(n):=\max\left\{\sum_{(i,j)\in G_{n}}x_{ij}:\sum_{(i,j)\in\ell\cap G_
+At most two per line | For every line with at least three grid points the sum of its variables is at most 2. | This says exactly: no three in line. | rules@4,1
+= 1txsjiq2p | Since no-three-in-line implies \leq 2 per row, any configuration with 
+Two in every row | $2n$ points in $n$ rows, at most two in each: so every row has exactly two. | If one row had fewer, the total would be too small. | rows@4
+= qy1nnl28 | Therefore we also consider the satisfiability variant obtained by enfo
+Ask only for perfect sets | So one can demand two points per row from the start. | Then the question is only: does such a set exist? | rows@3
+= 1vkh6hk3g | \mathcal{F}_{n}:=\left\{(x_{ij})_{(i,j)\in G_{n}}\in\{0,1\}^{G_{n}}\,:
+The first model | It has a rule for each line and an equation for each row. | $\mathcal F_n$ contains all solutions. | small@6,1
+= 1fpefxan | block 2.2 Existence up to n=60
+Existence up to 60 | Here the main result is stated. | The proof is a list of examples. | allChecks@0
+= sj0f621d | For 2\leq n\leq 60 there exists a configuration in \mathcal{F}_{n} .
+The theorem | For each $n$ from 2 to 60 there is a perfect choice. | For $n=1$ there is only one point. | small@2,1
+= npaitkt | In particular, D(n)=2n for 2\leq n\leq 60 .
+In other words | The upper bound $2n$ is reached for all these sizes. | So $D(n)$ is known exactly there. | levels3@60
+= 1n3xs791z | For n\leq 46 and for n\in\{48,50,52\} the existence of configurations 
+The old cases | They were found in earlier papers. | The theorem combines old and new examples. | coverage@0
+= 1r1tk9p2d | Table 1 supplies configurations in \mathcal{F}_{n} for the remaining v
+The new cases | Table 1 gives eleven new examples. | All of them were tested again for this page: no three points are in line. | allChecks@10
+= 1b9ciau17 | Since D(n)\leq 2n , this implies D(n)=2n for all 2\leq n\leq 60 . ∎
+The proof is complete | The examples show at least $2n$, and the rows show at most $2n$. | So the number is exactly $2n$. | allChecks@5
+= 11wq10b15 | Table 1: Representatives of occupied-site orbits.
+The table | It lists only some points of each example. | The others follow by turning. | cert47@23
+= kyd0k91o | Here \rho(i,j)=(j,n-1-i) is the 90^{\circ} rotation about the center (
+The quarter turn | $\rho$ sends the point $(i,j)$ to $(j,n-1-i)$. | Four such turns bring every point back. | orbit4@8,0,1
+= 4e88xd2f | For n odd, bold entries lie on the main diagonal and generate 2 -cycle
+Bold entries | For odd $n$ the bold points lie on the diagonal. They get only one partner, on the opposite side. | The other diagonal stays empty. | domain@2
+= 14lkgy435 | The full configuration is obtained by applying \rho (off-diagonal entr
+How to unfold the table | Turn each ordinary entry three times, and each bold one by half a turn. | For $n=60$: $30\cdot4=120$ points. | cert60@3
+= 1p3ylkmn | block 3 Symmetry reduction
+Fewer choices by symmetry | This section explains how the turning makes the task smaller. | It gives the second model. | orbit4@10,2,3
+= 11x1jm51l | The configurations in Table 1 have additional rotational symmetry.
+Symmetric examples | All examples in the table keep their form when they are turned. | For odd $n$ there is the exception on the diagonal. | cert57@28
+= 1x901ph1m | Let \rho:G_{n}\to G_{n} denote the 90^{\circ} rotation about the cente
+The turn once more | $\rho$ is the turn by 90 degrees about the centre. | The next line gives the formula. | orbit4@6,0,0
+= hsc91t9 | \rho(i,j)=(j,n-1-i),
+The formula of the turn | The old row becomes the new column. The new row counts the old column from the other side. | For $n=8$ the point $(1,2)$ goes to $(2,6)$. | orbit4@8,1,2
+> $n=8:\ (1,2)\to(2,6)\to(6,5)\to(5,1)\to(1,2)$ | four quarter turns
+= 1733kd71c | and let \langle\rho\rangle be the cyclic group it generates.
+All its turns | Repeating the turn gives four different turns. | Mathematicians call them a cyclic group. | orbit4@8,3,0
+= 1uotge6f | Table 1 lists occupied sites only in a fundamental domain H_{n}\subset
+One quarter is enough | The table lists points from one part of the grid only. The rest is obtained by turning. | This part is called a fundamental domain. | orbit4@10,4,4
+= 19bxp8f1x | H_{n}:=\begin{cases}[\,n/2\,]_{0}\times[\,n/2\,]_{0},&n\text{ even},\\
+The part in which one chooses | For even $n$ it is a square quarter. For odd $n$ it is a rectangle with $\frac{n+1}2$ columns and $\frac{n-1}2$ rows. | The centre of an odd grid is not in it. | orbit4@9,4,0
+= qqtjnr1f | Under \rho , a generic site has a \langle\rho\rangle -orbit of size 4 
+Four points at once | An ordinary point has four different turned positions. | So one decision fixes four points. | turn@3
+= p426ns40 | When n is odd we require the anti-diagonal \{(i,n-1-i)\} to be empty, 
+The exception for odd n | One diagonal is kept empty. Points on the other one get only the half turn. | Otherwise a quarter turn would carry them to the empty diagonal. | orbit4@9,2,2
+= 16cwh1c3c | For even n , every site in H_{n} has a \langle\rho\rangle -orbit of si
+The count for even n | $\frac n2$ choices with four points each give $2n$ points. | For $n=60$ one needs 30 choices. | cert60@29
+= 10y29wy35 | For odd n , off-diagonal sites in H_{n} have \langle\rho\rangle -orbit
+The two sorts for odd n | Points off the diagonal give four points, points on it give two. | So the count has to be mixed. | domain@1
+= gibp062v | Thus choosing (n-1)/2 off-diagonal representatives and one diagonal re
+The count for odd n | $\frac{n-1}2$ choices with four points and one with two give $2n$ points. | For $n=47$: $23\cdot4+2=94$. | cert47@23
+> $4\cdot\frac{47-1}2+2=94=2\cdot47$ | the count for $n=47$
+= aiedym44 | To encode these symmetry requirements in the satisfiability model, int
+New variables | Each place in the small part gets its own yes-or-no variable $y$. | The old variables are copies of the new ones. | turn@5
+= 1t1m5oo1x | If n is even, then every \langle\rho\rangle -orbit meets H_{n} in exac
+Even n is simple | Every family of turned points has exactly one member in the small part. | So nothing is counted twice. | orbit4@6,2,1
+= j1fq3d19 | x_{\rho^{t}(i,j)}:=y_{ij}\qquad\text{for all }(i,j)\in H_{n}\text{ and
+The same value four times | A point and its turned copies are chosen together or not at all. | $t$ counts the quarter turns. | orbit4@10,1,3
+= x7hwqt23 | If n is odd, we keep the anti-diagonal empty and distinguish off-diago
+Odd n needs care | The two diagonals are treated separately. | A quarter turn exchanges them. | domain@3
+= b496x9l | For (i,j)\in H_{n} with i\neq j set
+Off the diagonal | The next line is for places with $i\ne j$. | These are most of the places. | orbit4@9,3,1
+= 1xncdsct | x_{\rho^{t}(i,j)}:=y_{ij}\qquad\text{for }t\in\{0,1,2,3\},
+Four copies | Again all four turned points get the same value. | It is the same rule as for even $n$. | orbit4@11,4,2
+= 16skhuru | while for diagonal sites (i,i)\in H_{n} set
+On the diagonal | Here $i=j$, and another rule holds. | It follows next. | orbit4@11,3,3
+= ejqr8jk | x_{i,i}=x_{\rho^{2}(i,i)}=x_{n-1-i,n-1-i}:=y_{ii},
+Two copies | A diagonal point and the opposite one get the same value. | The half turn exchanges them. | orbit4@7,1,1
+= 133ye9jq | x_{i,n-1-i}=0\qquad\text{for all }i\in[n]_{0}.
+The empty diagonal | On the second diagonal all variables are 0. | These points are never chosen. | domain@0
+= 1ulmf54r | Equivalently, for (i,j)\in H_{n} define
+Give the family a name | The next line defines the family $O(i,j)$. | Then all cases can be written in the same way. | orbit4@7,2,0
+= 1q18202l | O(i,j):=\begin{cases}\{\rho^{t}(i,j):t=0,1,2,3\},&\text{if $n$ is even
+The two cases | Normally the family has four points. For odd $n$ and $i=j$ it has two. | $O$ stands for orbit. | orbit4@9,1,1
+= cb3z8w19 | and for odd n let A_{n}:=\{(i,n-1-i):i\in[n]_{0}\} denote the anti-dia
+The empty diagonal gets a name | $A_n$ is the set of these places. | For $n=9$ these are 9 places, with the centre among them. | orbit4@9,0,0
+= 1dcgeu11t | Then all sites in O(i,j) share the common value y_{ij} , and all sites
+The rule in short | Each family has a common value, and $A_n$ has the value 0. | So the numbers $y$ decide everything. | orbit4@11,5,0
+= m4nscm1u | Let \Gamma_{n}:=\langle\rho\rangle if n is even and \Gamma_{n}:=\langl
+The turns that are kept | For even $n$ the picture survives a quarter turn, for odd $n$ only a half turn. | Because of the diagonal, a quarter turn would change it. | domain@2
+= l50o3b33 | Let \mathcal{L}^{n,\Gamma}_{\geq 3}\subseteq\mathcal{L}^{n}_{\geq 3} b
+Fewer lines too | Lines that go into each other by turning give the same rule. One keeps a single one. | This makes the list of rules shorter. | sizes@4
+= 11fkh6d13 | For any affine line \ell\subset\mathbb{R}^{2} define
+Count on a line | The next line says how many points of a family lie on a given line. | One choice can put two points on the same line. | coefficients@1
+= 10i7e1ty | c_{\ell}(i,j):=\bigl¦\ell\cap O(i,j)\bigr¦\qquad((i,j)\in H_{n}),
+The number c | It is the number of common points of the line and the family. | For example it is 2 if a line passes through a point and its opposite. | coefficients@0
++ If a line contains two points of a family, the number is 2. Then this one choice already fills the line, and every other point on it is forbidden.
+= zcwdons | and for any row index r\in[n]_{0} define
+Count in a row | The same is needed for the rows. | $r$ is the number of the row. | coefficients@3
+= 5o7u1ku | d_{r}(i,j):=\bigl¦\{(k,r)\in O(i,j)\}\bigr¦\qquad((i,j)\in H_{n}).
+The number d | It counts the points of a family in row $r$. | In every row the total must be 2. | coefficients@2
+= sfike210 | The reduced satisfiability model becomes
+The second model | It uses only the variables $y$. | It is smaller, but it finds only symmetric solutions. | sizes@0
+= 1bouus63z | \mathcal{F}_{n}^{\mathrm{sym}}:=\left\{(y_{ij})_{(i,j)\in H_{n}}\in\{0
+The small list of rules | Each line rule and each row equation now contains the numbers $c$ and $d$. | The meaning is the same: at most two on a line, exactly two in a row. | coefficients@2
+= 196p7lu15 | block 4 Implementation and computational setup
+How it was computed | This section describes the program and the computer. | Such details decide between minutes and years. | solver@0
+= 1p7srz939 | Although the no-three-in-line problem is classical, obtaining new exac
+Not simply press a button | A general program does not solve such a puzzle by itself. | One needs experience with it. | solver@1
+= 1v4z8ih8k | The formulation given earlier is necessary but, in practice, far from 
+Right but too slow | A correct model may still be useless if the program cannot use it well. | Small details of the search can change the time enormously. | solver@2
+= wtdjnn6h | These mechanisms are not designed with this particular combinatorial g
+Made for other tasks | The search methods of the program were not designed for this puzzle. So one has to try things out. | One learns what the program can see and what not. | solver@3
+= 1qqdkua2b | For this reason we describe our implementation choices and computation
+So here are the details | The author describes the choices exactly. | Then others can repeat the work. | samekey@0
+= 1vb2ph884 | Beyond enabling verification and reproducibility, these details are in
+A lesson for others | Many puzzles are short to write but hard to compute. | The text wants to show how to deal with that. | howmany@20
+= unxm0j8e | We expect that the modelling decisions, symmetry handling, and restart
+Useful elsewhere | The advice should help with other searches of this kind. | It is an expectation of the author. | first
+= 7vvhdjq | block 4.1 Hardware and software
+Computer and program | This part names the machine. | Times only make sense together with it. | first@48,2
+= 1npa95k2h | Most computations reported here were carried out on an AMD EPYC 9965 C
+A very large computer | It has 192 cores and can run 384 threads. Its memory is about a hundred times that of a good laptop. | A thread is one line of work. | first@64,3
+= t863jo42 | Unless stated otherwise, run times refer to this architecture and are 
+What the times mean | 384 searches run at the same time. The clock stops when the first one succeeds. | So the times are not the work of a single search. | race@6
+= 5rq2or2b | All CP-SAT runs use a single search worker per instance (i.e. no inter
+Each search stays alone | Every search uses only one thread. | So 384 different attempts fit onto the machine. | first@64,1
+= 1jul6bq4k | In cases when runs were terminated after the maximal job length of ten
+The very long runs | Some runs lasted longer than ten days or were spread over several computers. Their time was estimated. | So these times are less exact. | extend@60
+= 7p1blj17 | block 4.2 Constraint generation and deduplication
+Writing the rules | This part explains how the line rules are produced. | No rule may be missing. | samekey@1
+= vcx8lp3q | Implementing the satisfiability model (1) is straightforward, and a cl
+The first model is easy to write | A very similar model was solved before with another program. | The difference is in the search. | rules@1,5
+= 1tgbk6u3n | The CP-SAT implementation is similar: introduce binary variables x_{ij
+Variables and rules | One variable for each point and one rule for each line. | It is the model from Section 2. | rules@3,2
+= 1i3lzd51w | The resulting model has n^{2} binary variables and ¦\mathcal{L}^{n}_{\
+How large it is | There are $n^2$ variables. The number of rules is the number of lines. | For $n=60$ these are 3600 variables. | howmany@60
+= m6gm5429 | Moreover ¦\mathcal{L}^{n}_{\geq 3}¦=\Theta(n^{4}) ; more precisely, ¦\
+Very many lines | Their number grows like $n^4$. The factor is $\frac5{12\pi^2}$, about $0.0422$. | Double the side: about 16 times as many lines. | howmany@30
+> $\frac{5}{12\pi^2}\cdot60^4\approx547{,}134$ | the exact number is 546,354
+= 14s888c3z | For comparison, \binom{n^{2}}{2} is a crude upper bound on the number 
+Compared with all pairs | Each pair of points gives a line. Only about 8.4 percent as many lines have at least three points. | Many pairs give the same line, and many lines have only two points. | samekey@0
+= kl9v212c | In the implementation, each line constraint is represented by its fini
+A line as a list | The program stores for each line the list of its grid points. | Two equal lists are the same line. | samekey@1
+= ojuukm43 | Concretely, we build a dictionary whose keys are canonical encodings o
+A dictionary | The list itself is the key. So each line is stored once. | A dictionary finds an entry quickly by its key. | samekey@2
+= vv39br22 | The resulting collection of constraints is then passed to CP-SAT as li
+Hand them over | The finished rules are given to the solver. | After that the search begins. | rules@0,6
+= zjxemu4d | The computational cost of generating these constraints and performing 
+This costs almost nothing | Writing the rules is very quick compared with the search. | So there is no need to improve it. | howmany@50
+= tzj0el6m | After rewriting constraints in terms of orbit variables y_{ij} in the 
+New repetitions | After the step to the variables $y$, different lines may give the same rule. | Different lines can look the same from the point of view of the families. | coefficients@3
+= myvs323s | We therefore optionally deduplicate again at this stage by keeping one
+Remove them if you like | One can keep only one of the equal rules. | Repeated rules do no harm. | samekey@2
+= 8hkier6q | In addition, some line inequalities become tautological after symmetry
+Rules that say nothing | Some lines have at most two free places left. Then the rule is always true. | Such rules are thrown away. | taut@2
+= q6uktih | block 4.3 Model sizes
+How large the models are | This part compares both models in a table. | It shows what symmetry saves. | sizes@1
+= 19qugq82y | Table 2: Model sizes for the satisfiability formulation (1) (“no restr
+The table | It has the sizes with and without symmetry. | The numbers belong to $n=56$ to $60$. | sizes@2
+= c07taz2k | The table reports the number of Boolean decision variables and the num
+What is counted | The number of variables and the number of rules. | Both influence the time, but not in a simple way. | sizes@3
+= 10j5fw34d | Constraint counts include the n row equalities enforcing two occupied 
+How the rows are counted | For the rows there are equations. The weaker rule “at most two” for a row is not counted again. | A program for this page found the same totals for all five sizes. | rows@2
+= b7fmid4k | In the symmetry-reduced model we additionally discard line inequalitie
+Empty rules do not count | Rules that are always true were left out in the smaller model. | So its number is honest. | taut@1
+= 1elpufl2g | Table 2 illustrates the substantial reduction in model size obtained b
+A great saving | The table shows how much smaller the second model is. | The next sentences give the factor. | sizes@4
+= 1ukyq6h2f | The number of variables drops from n^{2} to ¦H_{n}¦ , i.e. by a factor
+Variables | Their number falls to a quarter. For odd $n$ it is $\frac{n^2-1}4$. | $n=60$: from 3600 to 900. | sizes@4
+> $\frac{59^2-1}4=870$ | variables for $n=59$
+= 1a7klom5j | The number of constraints is reduced by roughly the same factor, refle
+Rules | They also fall to about a quarter. | $n=60$: from 546,354 to 136,660. | sizes@4
+= 1tv411411 | block 4.4 Parallel protocol and termination
+Many searches at once | This part describes how the 384 searches work together. | They do not talk to each other. | first@20,4
+= 1ab33ac15 | Our parallel protocol is “run-until-first-success”.
+Stop at the first success | All searches run until one of them finds a solution. | One solution is enough. | race@3
+= hcww2g2q | Specifically, we launch M=384 independent CP-SAT runs, each with a fre
+Different seeds | Each search starts with another random number. So each takes another way. | Otherwise all would do the same. | first@32,5
+= tka3583x | Runs proceed independently until the first solver reports a feasible s
+The end | As soon as one succeeds, the others are stopped. | Their work is lost, but the answer is there. | race@6
+= 8xu55o2p | Reported wall times therefore correspond to T_{M}=\min\{T^{(1)},\dots,
+The measured time | It is the smallest of the 384 times. | One bad search does no harm. | first@12,6
+= 1jnn0hcq | block 5 Solve times and scaling
+How long it takes | This section measures the times and looks for a pattern. | With the pattern one can guess the time for larger grids. | extend@44
+= cnxcyym | block 5.1 Baseline timings
+First measurements | Here both models are compared. | The symmetric one is much faster. | extend@34
+= 11wz8273s | Figure 2: Wall-clock time (log scale) to the first solution in a singl
+Figure 2 | It shows the time to the first success for each size. | On a logarithmic scale each step multiplies the time. | evenPlot@2
+= a46zze17 | Red squares: direct model (1) (no symmetry restriction).
+Red squares | They belong to the search without symmetry. | It has four times as many variables. | sizes@0
+= 16ujztt1n | Blue circles: symmetry-reduced model (2) enforcing rotational symmetry
+Blue circles | They belong to the search with symmetry. | The circles reach much larger sizes. | orbit4@8,2,3
+= ntfe553w | As can be seen from Figure 2, without symmetry restrictions the solver
+Without symmetry | In one hour the computer gets to about $n=20$. | The number of choices is too large. | small@6,20
+= ufvyzd4z | Restricting the search space to configurations with 90^{\circ} rotatio
+With symmetry | The task becomes smaller, and there are still solutions in it. | The second fact is a lucky one. Nobody had to expect it. | halfturn@2
+= 1j8xhfw39 | Together, these reductions make much larger instances tractable: as Fi
+Much farther | With symmetry even $n=50$ takes only about one hour. | So the step from 20 to 50 comes from the symmetry. | extend@50
+= 3pxy8f43 | Since large runs are inherently stochastic, we now quantify the distri
+Luck plays a part | The same task may take short or long. So one has to look at many runs. | One number alone would mislead. | first@16,7
+= 7botfz1g | block 5.2 Empirical solve-time distributions and parallelism
+Chances of finishing | This part describes the times with chances. | Then one can calculate with them. | delay@2,30
+= vjkm4a4p | Let T denote the wall-clock time to the first solution in a single CP-
+Two functions | $F(t)$ is the chance that a search has finished by time $t$. $S(t)$ is the chance that it has not. | Together they are 1. | allfail@30,1
+= 1p3w4hv23 | When running M independent solver instances in parallel, the time to t
+Several at once | Now $M$ searches run, and only the fastest counts. | They are independent of each other. | first@8,8
+= h6mrxyd | T_{M}:=\min\{T^{(1)},\dots,T^{(M)}\},
+The shortest time | $T_M$ is the smallest of $M$ times. | It can only shrink when there are more searches. | race@6
+= n2590c1e | S_{M}(t)=\mathbb{P}(T_{M}>t)=S(t)^{M},\qquad\text{equivalently}\qquad 
+Multiply the failures | No success by time $t$ means: all $M$ searches are still running. So one multiplies $S(t)$ by itself $M$ times. | This is the rule for independent events. | allfail@10,20
+> $0.99^{384}\approx0.021$ | so 384 searches succeed with about 97.9 percent if each has a chance of 1 percent
+= hymx0m1z | Thus, the small- t behaviour of F(t) controls the practically relevant
+Only the beginning matters | With many searches only the very early successes count. | So one must know $F(t)$ well for small $t$. | amplify@6
+= 5p9nj6r | block Data collection protocol.
+How the data were collected | This part says how many searches were made and when they were stopped. | Without this the curves could not be judged. | first@40,9
+= 1xe037n3n | For n=33,\dots,44 we generated empirical solve-time distributions by f
+Find a stopping time | For the sizes 33 to 44 a short test showed when 384 searches succeed with 99 percent. | A single search then has a chance of only about 1.2 percent. | allfail@1,100
+> $1-0.01^{1/384}\approx0.0119$ | the chance of one search that is needed for 99 percent with 384
+= 1ksez7a22 | We then ran a larger batch of independent single-run experiments with 
+Then many single runs | After that many searches were made with this same stopping time. | Each of them counts on its own. | first@64,10
+= 1v0pi7a41 | Over the time windows shown in Figures 3 and 4, censoring effects are 
+Hardly anything is cut off | In the range of the figures the stopping does not matter. So one can simply count the finished searches. | Cut-off times would make the count wrong. | curve34@10
+= 18dwgom4m | (If heavy censoring were present—for example, if a substantial fractio
+If it were otherwise | With many stopped runs one would need a special method, named after Kaplan and Meier. | It comes from medicine, where one also cannot always wait for the end. | allfail@25,4
+= a7b4el3k | Figure 3: Empirical cumulative distribution function F(t) of the time 
+Figure 3 | The blue curve shows the chance for one search at $n=34$. It comes from 10,436 searches. | More searches give a smoother curve. | curve34@20
+= hw92ds3t | Also shown is the derived CDF F_{384}(t) for the first success among M
+Two more curves | Orange is the chance for 384 searches, green is a simple formula that fits it. | The formula follows in the next part. | curve34@6
+= 1bg5fs61e | The inset magnifies the small-time region relevant for F_{384} .
+The small window | It enlarges the first seconds. | There the curve for 384 searches rises. | curve34@4
+= a0mimn16 | Figure 3 illustrates this transformation for n=34 .
+What the figure shows | It shows the change from one search to 384. | One can see how strong it is. | amplify@3
+= u49rvq2h | The blue curve is the empirical single-run CDF F(t) , while the orange
+Measured and calculated | Blue is measured. Orange is calculated from blue. | So no groups of 384 had to be tested. | curve34@12
+= 1734rc23p | The latter concentrates heavily at small times: a small success probab
+Small chances become large | A small chance for each search becomes a large one for all together. | One percent becomes almost 98 percent with 384 searches. | amplify@6
+= 1goqapav | block 5.3 A shifted-exponential model
+A simple model | This part gives a formula with two numbers. | It describes the early times well. | delay@0,50
+= 1gon1gs2u | Motivated by the near-linearity of -\log(1-F_{384}(t)) over the early-
+Why this formula | The logarithm of the remaining chance falls almost on a straight line. | A straight line there means an exponential curve. | delay@3,60
+= 1jb2lhv1u | F^{\exp}_{M}(t)=\begin{cases}0,&t\leq t_{0},\\[5.69054pt] 1-\exp\!\lef
+Wait, then luck | Before $t_0$ nothing can happen. After it the chance of success is the same in every second. | Such a law also describes radioactive decay. | delay@5,40
+= 1se1bki3h | where t_{0} captures an effective deterministic overhead (model constr
+The two numbers | $t_0$ is the time to get started. $t_1$ says how long a search needs on average after that. | The program first has to read and simplify the rules. | workers@0
+= 1ds81kh4r | If the underlying single-run time T itself were shifted exponential wi
+Only a description | If the formula held for a single search, it would hold for many exactly. Here it is only used because it fits. | That is honest: it is no law of nature. | curve44@8
+= 1vdqmmb1d | For T_{M} distributed as (4), the mean and quantiles are explicit.
+Easy numbers | With this formula one can write down mean and deadlines directly. | The next line does so. | deadlines@2
+= xg3ht61l | \mathbb{E}[T_{M}]=t_{0}+\frac{t_{1}}{M},\qquad t_{p}:=F_{M}^{-1}(p)=t_
+Mean and deadline | The mean is $t_0+\frac{t_1}M$. The time $t_p$ belongs to the chance $p$. | Doubling $M$ halves only the second part. | workers@4
+> $33.24+\frac{144613.52}{384}\approx409.8$ | seconds, the mean time for $n=44$
+= sxub0334 | Figure 4: For n=44 : derived CDF F_{384}(t) for the first success amon
+Figure 4 | It shows the case $n=44$: the chance for 384 searches and the formula. | Here the times are much longer. | curve44@20
+= 5hm53v2k | On this time window the empirical single-run CDF F(t) is extremely sma
+The single search is not visible | Its chance is so small in this window that the curve lies on the axis. | A single search needs about 40 hours. | curve44@5
+= 18o925c12 | block 5.4 Parameter growth and extrapolation
+Growth of the two numbers | This part looks at how the times change with $n$. | Then it looks ahead to larger $n$. | deadlines@5
+= 1ip48cw3q | Table 3 reports the fitted parameters (t_{0},t_{1}) for even n from 34
+Table 3 | It lists the two numbers for the even sizes from 34 to 44, and the mean time. | Even and odd sizes are treated separately. | deadlines@0
+= vp7n7m3z | While the fitted threshold t_{0} grows moderately, the delay scale t_{
+Waiting grows quickly | The starting time grows slowly, the mean search time fast. For $n=44$ it is 40 hours, but 384 searches need only minutes. | $144{,}614$ seconds are about 40 hours. | workers@7
+= 9pfldp2o | Table 3: Fitted threshold time t_{0} and delay time scale t_{1} for ev
+What the table contains | The numbers were fitted to the measurements with the formula. | They are not measured directly. | delay@4,50
+= 1633w1q2c | The final column is the implied mean time to first solution when runni
+The last column | It is the mean time for 384 searches. | For $n=44$ it is about 410 seconds. | workers@7
+= 1bntt5w1l | For practical scheduling, quantiles are more relevant than the mean.
+Deadlines are more useful | Whoever plans needs to know: by when is it almost surely finished? | The mean does not say this. | deadlines@4
+= 167lhbcz | Using (5), the median and 98\% quantile of T_{M} are
+Two deadlines | The median is the time by which half of the experiments succeed. The other one is for 98 percent. | Both follow from the formula. | delay@5,98
+= 1tzol0m13 | t_{0.5}=t_{0}+\frac{t_{1}}{M}\log 2,\qquad t_{0.98}=t_{0}+\frac{t_{1}}
+The formulas | Only the factor differs: $\log2\approx0.69$ and $\log50\approx3.91$. | $50=\frac1{1-0.98}$. | delay@5,50
+> $33.24+376.6\cdot0.6931\approx294.3,\quad 33.24+376.6\cdot3.912\approx1506.5$ | seconds, median and 98 percent for $n=44$
+= pz9luz42 | Figure 5 plots, on a semi-logarithmic scale, (i) observed single-run s
+Figure 5 | It shows measured times and the two deadlines for even $n$. | One unit up on the scale means ten times as long. | evenPlot@5
+= 3nomh632 | Least-squares fits of \log t against n over the measured range suggest
+Straight lines | On this scale the points lie almost on a line. So the time grows by about the same factor in each step. | This is exponential growth. | extend@44
++ From the rounded numbers in Table 3 one can fit such lines. For this page the median came out about 2.3 times as long for each step from $n$ to $n+2$. The deadline for 98 percent grows by a factor of about 2.7.
+= hdgllg3e | Extrapolating these fits gives a rough indication of which sizes may b
+Look ahead | Extend the lines until they reach ten days. | Then one sees which sizes may still be possible. | extend@56
+= 1j34ile3i | We emphasize that this extrapolation is heuristic: modest curvature in
+But carefully | If the curve bends only a little, the prediction can be very wrong. | Far from the measured points small errors grow. | extend@64
+= c449v41r | Figure 5: Even sizes: semi-log plot of solve-time statistics versus gr
+The caption | The figure shows even sizes on a logarithmic scale. | The next sentences explain the symbols. | evenPlot@0
+= 1v7uqk51o | Blue circles: observed wall-clock times to first solution in single ru
+The circles | They are times that were really measured. | Each is only one experiment, so they jump. | race@2
+= ydqmo83k | Green triangles and cyan inverted triangles: estimated 50\% and 98\% c
+The triangles | They show the calculated deadlines for 50 and 98 percent. | They come from the fitted formula. | deadlines@3
+= xxxsrp13 | Solid lines: least-squares fits of \log t versus n .
+The lines | They are the straight lines that fit best. | “Least squares” is a rule for finding such a line. | extend@40
+= xuan1t1c | The horizontal line indicates a ten-day wall-clock budget.
+The ten-day line | It marks the longest time that one job may run. | Above it things become difficult. | extend@58
+= 1osfgw1j | Reported times over 10 days are aggregated from multiple job runs.
+Added times | Times above ten days were put together from several jobs. | So they are not from a single run. | extend@60
+= 1wdh5aq3y | Even and odd n behave differently under our enforced symmetry (for odd
+Odd sizes are different | Their symmetry is weaker because of the diagonal. So they are studied separately. | Different rules, different times. | domain@3
+= jpykl029 | Figure 6 presents the analogous semi-log plot for odd n (with fits obt
+Figure 6 | It is the same figure for odd $n$. | The lines have another slope. | cert59@20
+= 1f5rpyb3k | The extrapolations are consistent with our computational results: odd 
+The prediction fits | Odd sizes up to 59 were found within ten days, as expected. | This supports the straight line in this range. | cert59@29
+= 1vahyhl1t | Figure 6: Odd sizes: solve-time statistics versus grid size n , shown 
+The caption for odd sizes | The symbols are the same as before. | So both figures can be compared. | evenPlot@4
+= 1gcca9a2t | Because the enforced symmetry is weaker for odd n , the corresponding 
+Why a separate line | Less symmetry changes the growth of the time. | One line for all sizes would fit badly. | domain@1
+= nln12sw | block 5.5 Attempts at further speedups
+Attempts to be faster | This part reports what did not help. | That is useful too: others need not try it again. | warm@0
+= 1vl8aj01x | Given the effectiveness of CP-SAT on this problem, we explored several
+Ideas were tried | The author tested several improvements. | They follow one by one. | solver@1
+= 18y6n3b3e | CP-SAT exposes a large number of parameters, but in our experiments pa
+Other settings | Changing the settings of the program brought nothing beyond chance. | One must be careful not to mistake luck for progress. | first@24,11
+= b9yrj63a | In line with standard practice, we also ran portfolios of parameter ch
+A mixture of settings | Different searches with different settings did not help either. | This is called hedging: not putting everything on one card. | first@48,12
+= 1ckfot76r | We additionally tested: (i) mild guidance via objective functions or b
+Four more ideas | Hints about good places, fixed numbers on the diagonals, fixed points, and starting from a partial solution. | They all restrict or steer the search. | solver@0
+= wyss721o | None of these improved performance reliably, and some were detrimental
+No success | None of them was reliably faster, and some were slower. | More rules are not always better. | warm@2
+= 1lpmqit2o | In particular, warm-starting an instance at size n+2 by embedding a so
+A smaller solution as a start | One put a solution of size $n$ into the middle of size $n+2$. The search often got stuck. | The old points block too many places in the border. | warm@4
+= atckxx2j | Overall, the best-performing strategy was to allow the solver to opera
+Leave it alone | The program was best when it could work freely. | It chooses its own way. | solver@3
+= 10nz7x33e | While CP-SAT is partly a black box, its strength is widely attributed 
+Why it is so strong | It learns new rules from its failures while it searches. | Such rules cut off many dead ends at once. | solver@3
+= 6h39uj4i | External restrictions can change the search trajectory and may inhibit
+A possible reason | Extra rules change its path and may prevent it from learning well. | The author calls this plausible. It is not proved. | solver@2
+= 1cpvcirq | block 6 Conclusion and outlook
+Conclusion | This section sums up and names open questions. | The next case is $n=61$. | coverage@11
+= 3qr83h3m | We have shown, using a symmetry-reduced CP-SAT formulation, that confi
+What was shown | Perfect choices exist for all sizes up to 60. | The examples prove it, no matter how they were found. | cert60@29
+= csz6153a | Combined with earlier results for n\leq 46 and n\in\{48,50,52\} , this
+From 47 to 61 | With the older results the first open case is now 61. | All smaller ones are settled. | coverage@11
+= 68nrk459 | From a computational perspective, enforcing rotational symmetry reduce
+What helped | Symmetry makes the model four times smaller, and a large computer does the rest. | Sizes near 60 become possible this way. | sizes@4
+= 1hu1yxt64 | Empirically, for parallel “run-until-first-success” experiments, the e
+The model for the times | The simple formula describes the early times well. One can plan with it. | “Heuristically” means: without a guarantee. | delay@5,80
+= jgsqm14c | The resulting extrapolations are suggestive but should be interpreted 
+A warning | For larger sizes the prediction is uncertain. | A small bend changes much. | extend@62
+= 1fwrqsi1m | The remaining open problem is to determine whether D(61)=122 (and beyo
+The open question | Are 122 points possible for $n=61$? | And how does it go on after that? | coverage@11
+= 141kx7433 | We attempted n=61 and n=62 with the current method; however, no soluti
+It was tried | For 61 and 62 nothing was found within $10^7$ seconds. | This does not show that nothing exists. | extend@62
+> $10^7/86400\approx115.7$ | days
+= 1faxvcq7m | On the algorithmic side, an interesting direction is to identify addit
+Ideas for later | One could look for more structure that makes the search smaller but keeps solutions. | Or combine own rules with the learning of the program. | orbit4@10,3,2
+= op9cfhw | block Data and software availability
+Data and program | This part says where to find both. | So everybody can check the result. | cert53@26
+= 1gufri53g | The configurations listed in Table 1 are representatives of rotational
+From the table to the picture | The entries of Table 1 must be turned as in Section 3. | The picture does this step by step. | cert54@10
+= 1edwxcf4y | A reference implementation of the CP-SAT model described in this manus
+A program written with help | The program was written by a language model from the description in the text. | The author names this openly. | samekey@1
+= 1tkup0s32 | The generated code was then run and validated against a verification p
+It was tested | The program was compared with a separate checking program and with the known examples. | The examples count, not the way to them. | allChecks@8
+= ni25ch1j | This code and the configuration data from Table 1 are available at
+Where it is | Program and data are on a public page. | The address follows. | cert55@27
+= 1ijml9o1b | https://github.com/ThomasPrellberg/no-three-in-line---CP-SAT
+The address | It is a page on GitHub. | GitHub is a place where people store programs. | cert56@27
+= 18gh9zcr | to facilitate reproducibility.
+The purpose | Others should be able to repeat the work. | This is part of good science. | allChecks@6
+= 11nmyq529 | Independent verification of each listed configuration takes seconds an
+Checking is quick | To test an example takes seconds and needs no solver. | One only tests whether three points are in line. | det@2
++ How does one test it? For three points one calculates one number, as in the picture. It is 0 exactly if the points are in line. For $n=60$ this has to be done 280,840 times.
+= gxgtoxz | block Declaration of competing interest
+Interests | Here authors must say whether someone might influence them. | Journals ask for this. | three@3,5
+= 169brei11 | The author declares no competing interests.
+None | The author says that there are none. | So nothing has to be considered here. | three@2,2
+= l8wqgrl | block Acknowledgements
+Thanks | The author thanks for the computer. | Without it the large sizes would not have been possible. | first@64,13
+= zqwy4b2u | This research utilized Queen Mary’s Apocrita HPC facility, supported b
+The computer centre | The computations ran at Queen Mary University of London. | HPC means high-performance computing. | first@64,14
+= 1p5uafy2g | block Declaration of generative AI and AI-assisted technologies in the
+Artificial intelligence | This part says how a language model was used for the paper. | Journals ask for this too. | solver@0
+= 1hgwco64j | During the preparation of this work the author used OpenAI ChatGPT (Ch
+What it did | It wrote the program for both models and helped with checks of the text. | The two models are the ones marked (1) and (2). | rules@2,1
+= 1vdg2xf3l | After using this tool/service, the author reviewed and edited the cont
+Who is responsible | The author checked everything and takes full responsibility. | A program cannot be responsible. | allChecks@10
