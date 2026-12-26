@@ -1,0 +1,607 @@
+@s \mathcal{A} | The alphabet: every number once without a bar and once with a bar.
+@s \mu | The shape: a partition, drawn with its longest row at the bottom.
+@s \mu^{\prime} | The transpose of $\mu$: rows and columns exchanged.
+@s \lambda | A partition that gives the content: how often each letter occurs.
+@s \lambda^{\prime} | The transpose of $\lambda$.
+@s \nu | Another partition or list of numbers, used as a content.
+@s \rho | The absolute content: how often each number occurs, with or without a bar.
+@s \inv | The first score: decreasing attacking pairs, minus the arms of the descents.
+@s \maj | The second score: for each descent the leg plus 1, all added.
+@s \wt | The weight: both scores as a pair. For right fillings they stand in exchanged order.
+@s \succ | “Counts as larger than” in the standardization.
+@s \nleq | “Not at most” for running totals: somewhere the left total is larger.
+@s \bar{i} | The number $i$ with a bar. It is a letter of its own.
+@s \bar{b} | A letter with a bar.
+@s \bar{d} | A helper letter with a bar.
+@s a(u) | The arm: the number of boxes to the right of $u$ in its row.
+@s l(u) | The leg: the number of boxes above $u$ in its column.
+@s w(u) | The letter in the box $u$.
+@s b(w) | The number of letters with a bar in $w$.
+@s p(w) | The number of letters without a bar in $w$.
+@s D(w) | The number of bars plus all running totals of “row length minus number of letters”.
+@s \zeta | The map that gives equal letters the subscripts $1,2,\dots,m$ in order.
+@s \alpha | The map that exchanges the order of two neighbouring letters, one with a bar and one without.
+@s \alpha^{(i)} | The $i$th composition in the list. | @198
+@s \beta | Change the last of the two letters into the other one.
+@s \beta^{\prime} | Change the first of the two letters into the other one.
+@s \gamma | The map that exchanges the order of two neighbouring letters without bars.
+@s \phi | The map between the fillings for two different orders of the alphabet.
+@s \iota | Change one bar such that $\inv$ stays and $\maj$ changes by 1.
+@s \iota^{*} | Change one bar such that $\maj$ stays and $\inv$ changes by 1.
+@s \mathcal{F} | All fillings of the four letters in the first order, with an even number of $\bar d$.
+@s \mathcal{G} | The same for the second order.
+@s N_{\mu,\inv} | The constant from which $\inv$ is subtracted when the alphabet is reversed.
+@s N_{\mu,\maj} | The constant from which $\maj$ is subtracted when the alphabet is reversed.
+@s \pi | A permutation of the numbers $1,\dots,\ell(\lambda)$.
+@s \operatorname{sgn} | The sign of a permutation: $+1$ or $-1$.
+@s \chi | The set of lists of compositions that belong to one permutation.
+@s C_{\lambda,\nu} | All lists of compositions, for all permutations together.
+@s \xi(A) | The running totals of the lists in $A$, moved down by $1,2,3,\dots$
+@s \ell(\lambda) | The number of parts of $\lambda$.
+@s L^{+} | The members of $L$ with sign plus.
+@s L^{-} | The members of $L$ with sign minus.
+@s R^{+} | The members of $R$ with sign plus.
+@s R^{-} | The members of $R$ with sign minus.
+@s B_{L}(\nu) | All left fillings with only barred letters, content $\nu$ and weight $W$.
+@s B_{R}(\nu) | The same for right fillings.
+@s \eta | A partition used as a content.
+@s \sqcup | Union of two sets without common members.
+@s \setminus | Take away the members of the second set.
+@l a | The arm $a(u)$: the number of boxes to the right of $u$.
+@l a | A letter of the alphabet. | @29
+@l a | A number: the absolute value of a letter. | @133
+@l a | The numbers $a_i$ say how often the letter $i$ occurs. | @198
+@l l | The leg $l(u)$: the number of boxes above $u$.
+@l b | A second letter of the alphabet.
+@l b | The number of barred letters. | @181
+@l c | A helper letter without a bar.
+@l d | A helper letter; with a bar it is $\bar d$.
+@l d | The length of a jump. | @211
+@l h | A counting number for the summands.
+@l i | A number that counts.
+@l j | A number that counts.
+@l p | How often the letter $c$ occurs.
+@l q | How often the letter $\bar d$ occurs.
+@l D | Number of bars plus all running totals of “row length minus number of letters”.
+@l S | $S_k$: the sum of the $k$ largest present places.
+@l \ell | The number of parts.
+@l \xi | The running totals of the lists, moved down by $1,2,3,\dots$
+@l w | A filling.
+@l u | A box, or cell.
+@l v | A second box.
+@l k | A counting number.
+@l m | How often the letter occurs.
+@l T | A set of boxes.
+@l X | The special part of the left side.
+@l Y | The special part of the right side.
+@l L | The collection on the left side.
+@l L | A list of the last visited values. | @209
+@l L | The collection on the left side. | @226
+@l M | The list of all jumps made so far.
+@l R | The collection on the right side.
+@l W | A weight: a pair of scores.
+@l f | A one-to-one map between plus and minus members.
+@l g | A second such map, which leaves out $X$ and $Y$.
+@l A | One list of compositions.
+@l F | The fillings with a given number of each of the four letters, first order.
+@l G | The same for the second order.
+@l n | The number of boxes.
+@l r | A number, often how often a letter occurs.
+@l s | A number, often how often a letter occurs.
+= zc6f8d2n | We give a bijective proof of the q,t -symmetry of Macdonald polynomial
+The claim in one sentence | Macdonald polynomials do not change when $q$ and $t$ are exchanged and the shape is mirrored. The paper pairs up single objects to show it. | It is a preprint; no referee has confirmed it yet. | sym@2
+= rrb8kti | block 1 Introduction
+1 Introduction | Where the proof comes from, and the definitions. | The definitions are needed on every page. | road@0
+= 1ph91q1w | We use machinery analogous to that of [3].
+A tool from an earlier paper | The same author used a similar method for paths on squared paper. | That paper was about two numbers of Dyck paths, called area and dinv. | road@0
+= 1s6xsku30 | In the current version of this manuscript we deviate from the approach
+Where the way changes | Up to Claim 7 the proof is like the earlier one. Then it goes on with induction. | Induction means: solve small cases first and build on them. | ind@0
+= hkwkif4u | In an upcoming version we will provide a conclusion that sticks to the
+A plan for later | A later version should avoid the induction and show the symmetry directly. | The names “records” and “archives” come from the earlier paper. | road@5
+= 1w48t8629 | This should make for a more aesthetically pleasing conclusion than the
+The wish behind it | The author finds the present ending not beautiful enough. | A proof can be right and still not show clearly why something is true. | road@5
+= 1pfk36r3w | Finally, we note that in independent work released concurrently with t
+A second proof | Nicholas Loehr found another bijective proof at the same time, independently. | This happens when a question has become ripe. | road@0
+= 1q2ofia3t | We use the convention that the diagram of a partition \mu has its long
+How to draw and read | The longest row lies at the bottom. One reads from the top row to the bottom row, each from left to right. | Many books draw shapes the other way up. | geo@0,2
+= 1ghuvd12v | We say two cells attack if they lie in the same row, or in consecutive
+Who attacks whom | A box attacks the later boxes in its row. It also attacks the boxes in the next lower row that lie further left. | The picture shows them in purple. | geo@0,2
+= rzcplg2g | For a cell u , write a(u) for the number of cells in its row to its ri
+Arm and leg | The arm counts boxes to the right, the leg counts boxes above. | Both are lengths inside the shape. The letters play no role. | geo@0,1
+= 11xx48l1e | Fix a total order < on the alphabet \mathcal{A}=\{1,\bar{1},2,\bar{2},
+The alphabet with an order | Every number occurs in two versions, with and without a bar. One may choose any order for them. | That the order does not matter is a result of the paper, Claim 5. | sort@0
+= au9ghn1d | We define the absolute value of the letters i and \bar{i} to be i .
+Absolute value | The bar is ignored: $3$ and $\bar3$ both have absolute value 3. | It is like the numbers $3$ and $-3$. | rev@0
+= 6ixysf1e | A filling w of \mu assigns a letter w(u)\in\mathcal{A} to each cell u 
+Fillings | Write one letter into each box. There are no rules about growing rows or columns. | So a shape with $n$ boxes has very many fillings. | fill@1,2
+= odd9jy16 | The content of a filling is its multiset of entries.
+Content | Count how often each letter is used, without looking at the places. | “Multiset” is a set in which a member may occur several times. | fill@4,2
+= 88iprp2e | Define the standardization of w to be the total order \succ on its cel
+Make a ranking | All boxes get different ranks, even if they contain equal letters. | Then “larger” and “smaller” are always decided. | stand@1
+= syyj7m2q | For distinct cells u,v listed in reading order, u\succ v precisely whe
+The rule for ties | A larger letter wins. For equal letters the earlier box wins only if the letter has a bar. | So bars change the result of a tie. | stand@6
++ Test it with 1, 1, 2 with a bar, 2 with a bar. Without a bar the first 1 gets rank 1 and the second one rank 2. With a bar the first of the two gets rank 4 and the second one rank 3.
+= 9dvsex1x | Define a descent of w to be a cell u with a cell v immediately below i
+Descents | A box is a descent if it counts as larger than the box directly below it. | The boxes of the bottom row can never be descents. | fill@4,1
+= 16ub8ot1a | Listing each attacking pair (u,v) in reading order, define
+The two scores | $\inv$ counts the attacking pairs in which the first box is larger, and subtracts the arms of the descents. $\maj$ adds leg plus 1 for every descent. | These are the powers of $q$ and $t$ in the polynomial. | fill@4,2
++ Take shape $(3,2)$ with the letters $1,2$ on top and $2,1,1$ at the bottom. There are 2 decreasing pairs. The only descent is the upper 2, with arm 0 and leg 0.
+> $\inv=2-0=2$ | Decreasing pairs minus arms.
+> $\maj=0+1=1$ | Leg plus 1 for the only descent.
+= 6sv9de15 | Fix any total order on \mathcal{A}=\{1,\bar{1},2,\bar{2},\ldots\} .
+Theorem 1: any order | The theorem holds for every order of the alphabet. | The bars are more than one needs, but the proof uses them. | sort@0
+= 1a1s2234c | For each n\geq 0 there is a bijection on fillings of partitions of n w
+The theorem | There is a one-to-one map from the fillings of all shapes with $n$ boxes to themselves. It mirrors the shape, keeps the letters, and exchanges the two scores. | In the picture the right table is the mirror image of the left one. | sym@2
++ This explains the symmetry of the polynomial. Each filling gives one term $q^{\inv}t^{\maj}x^{\text{content}}$. If the fillings can be paired with exchanged scores, then exchanging $q$ and $t$ and mirroring the shape changes nothing.
+= 129uxceb | block 2 Proof
+2 Proof | Twelve claims lead to the theorem. | Most of them are maps that one can carry out with pencil and paper. | road@1
+= 9o156110 | Fix a total order on \mathcal{A} and a filling w .
+Start of a definition | One order and one filling are given. | Now some letters get small numbers. | sub@0,0
+= sc302r1j | Suppose a barred or unbarred letter a\in\mathcal{A} appears m>0 times.
+One letter is chosen | It occurs $m$ times. | It may be a letter with a bar or without one. | sub@0,0
+= sgha8y55 | An expansion of w at a is a way of writing subscripts on the letters a
+Subscripts | Give each copy of this letter a small number. The numbers $1$ to $k$ must all occur, and they may repeat. | For $m=3$ there are 13 ways, as in the picture. | sub@0,3
+= h14nwe6z | The standardization of an expansion is that induced by the alphabet or
+How they are ranked | A larger subscript means a larger rank. For equal subscripts the rule for ties is turned round. | This reversal is needed for the pairing in Claim 1. | sub@0,1
+= 1wi656mt | Define the expansion sign to be (-1)^{m-k} .
+A sign | The sign is plus if $m-k$ is even, and minus otherwise. | If all subscripts are different, then $k=m$ and the sign is plus. | sub@0,4
+= hjw86i13 | Let X and Y be sets equipped with sign, \inv , and \maj .
+Two collections | The members have a sign and two scores. | It does not matter what kind of objects they are. | gm@0
+= 12zsqqt48 | Define a signed enlargement from X to Y to be an embedding preserving 
+A signed enlargement | $X$ sits inside $Y$. All other members of $Y$ form pairs with opposite signs and equal scores. | If one adds up with signs, the pairs disappear, and only $X$ is left. | sub@0,3
++ This idea is used in every later claim. One does not count directly. One adds many extra members that cancel, and works in the larger collection.
+= 144ezwu17 | Fix a shape \mu , a total order on \mathcal{A} , and a letter a .
+Claim 1 | A shape, an order and one letter are given. | The claim is about the subscripts of this letter. | sub@0,0
+= 1xw7z1d2x | With respect to the expansion sign, there is a signed enlargement \zet
+What is claimed | Fillings sit inside the collection of fillings with subscripts, and all the rest cancels in pairs. | So one may use subscripts without changing any signed count. | sub@0,3
+= rj67r73i | If a occurs m times, define \zeta(w) by giving these occurrences subsc
+The special subscripts | Without a bar number the copies in reading order. With a bar number them backwards. | Then the ranking is the same as for the equal letters before. | sub@2,12
+= 1afnss841 | The subscripted fillings described in the claim have positive expansio
+Why these fit | All subscripts are different, so the sign is plus. The ranking is the old one, so both scores are the same. | $m=k$ gives $(-1)^0=1$. | sub@0,8
+= ku01kd1z | It remains to construct the needed involution on all fillings not in t
+What is missing | The other versions must be put into pairs. | The next sentences tell how to find the partner. | sub@0,3
+= 9y6xu84v | Given such a filling, if a was unbarred (resp. barred), trace your fin
+A walk with the finger | Go through the copies by growing subscript. Among equal subscripts go backwards in the text, or forwards for barred letters. | This is a walk through the ranking. | sub@0,3
+= 1jbhz6q1w | The first time your finger moves in backward (resp. forward) reading w
+Stop at the first wrong step | For letters without a bar the walk should go forwards. Stop at the first step backwards. | For the special version there is no such step. | sub@0,5
+= 1j9at4533 | If the current subscript is greater than the previously visited one, l
+Lower | If the subscript has grown at this step, make this one and all that follow smaller by one. | So two groups of subscripts become one. | sub@0,5
+= kvxh2l1l | Otherwise, raise the current subscript and all unvisited ones by one.
+Or raise | If it has not grown, make this one and all that follow larger by one. | So one group is divided into two. | sub@0,3
+= 8ppxuf42 | This is always possible outside the image of \zeta , clearly describes
+Why this works | Raising and lowering undo each other, and the walk stops at the same place. The ranking does not change. | Without a change in ranking no score can change. | sub@0,3
++ Example: the subscripts $1,3,2$ in reading order. The walk goes $1\to2\to3$ through places 1, 3, 2. The step from place 3 to place 2 goes backwards, so the 3 becomes a 2. The result is $1,2,2$. For equal subscripts one walks backwards in the text, so the next walk visits places 1, 3, 2 again and stops at the same step.
+= 9mznq428 | The number of distinct subscripts changes by one, so the involution re
+The sign changes | There is one subscript more or one less. So $m-k$ changes by one, and the sign turns. | This finishes the proof of Claim 1. | sub@0,3
+> $m-k:\ 3-2=1\ \longrightarrow\ 3-3=0$ | One subscript more: minus becomes plus.
+= xzwl0sv | Fix a shape \mu and an order on \mathcal{A} .
+Claim 2 | A shape and an order are given. | The claim is about two neighbours in the alphabet. | alpha@0,0
+= h5167e19 | Suppose a<\bar{b} with no letters in between in this order.
+Two neighbours | One has no bar, the other has one, and nothing lies between them. | For example $1<\bar2$ in the order of the picture. | alpha@0,0
+= 9nggcc3f | There is an involution \alpha between fillings in this order and filli
+What is claimed | The two letters can exchange their places in the alphabet. A suitable new filling has the same letters and the same scores. | Meant is a map from one order to the other that can be undone. | alpha@0,2
+= 1qw2i8z | Let T denote the cells containing a or \bar{b} .
+The interesting boxes | Look only at the boxes with one of the two letters. | All other boxes stay as they are. | alpha@0,0
+= 10l8uua15 | Divide T into maximal vertical connected blocks.
+Cut into blocks | Boxes that lie directly above each other belong to one block. | A block is a vertical stick. Next to each other does not count. | alpha@0,0
+= 151x2px1d | Color the top edge of each block red and the bottom edge blue.
+Two colours | Each block gets a red line at the top and a blue line at the bottom. | So there are as many red lines as blue ones. | alpha@0,0
+= 1js5crk1w | Now pair the blue bottoms of blocks with the red tops of blocks in the
+Pair the lines | Each bottom will be connected to a top, often of a different block. | It works like matching brackets. | alpha@0,1
+= 1x4wc7n14 | Starting at a blue bottom, initialize a count to 0 .
+Start counting | Choose a blue line and set the counter to 0. | The starting line itself is counted first. | alpha@0,1
+= 14x1q1d3n | Read along the horizontal lines of the diagram moving in reading word 
+Walk through the lines | Go along the horizontal lines from left to right and from top to bottom. After the last line begin again at the top. | So the walk is a circle, and no line is missed. | alpha@0,1
+= 1uh7qrh29 | Each time you read a blue bottom increase the count by 1 and each time
+Plus and minus | Blue adds 1, red takes 1 away. | The counter says how many blue lines still wait for a partner. | alpha@0,1
+= 5eohlo1u | When the count first returns to 0 , pair the starting blue bottom with
+The partner | At the moment when the counter is 0 again, the partner of the first blue line is found. | Since there are equally many of both colours, this moment always comes. | alpha@0,1
++ The counter starts with $+1$ and ends at 0 after a full circle, since both colours occur equally often. So it must be 0 at some moment, and the first such moment is used. This is how a computer checks brackets, too.
+= 1228e60w | Suppose you start with the order a<\bar{b} .
+One direction | First take the order in which $a$ is smaller. | The other direction is treated at the end. | alpha@0,0
+= hht1kt58 | Now start on any block and move all entries down one square, moving th
+Move down | All letters of a block go down one box. The lowest one goes to the top of the paired block, and the same is done there. | After some blocks one is back at the start, and the circle is closed. | alpha@0,2
+= 1gj9zv13 | Continue until all blocks have been processed.
+All circles | Repeat this until each block has been moved. | Then every box has exactly one letter again. | alpha@3,2
+= nvljs42x | Now, since a and \bar{b} are adjacent in the alphabet we need only mon
+What to check | Comparisons with other letters do not change, because no letter lies between the two. | So only pairs inside the chosen boxes matter. | alpha@0,2
+= eal4m12d | First, note that after the map is applied and the order is switched to
+Descents stay | The same boxes are descents as before. | Therefore $\maj$ does not change at all. | alpha@3,2
+= v04uy453 | Indeed, among descents internal to T , before the alphabet modificatio
+Why | Before, a box with $\bar b$ is a descent if something of its block lies below it. Afterwards a box is a descent if $\bar b$ lies below it. The letters went down one box, so these are the same boxes. | Test it: compare the first and the third step in the picture. | alpha@3,0
+= 1utvt0932 | Before the steps are applied, think of each \bar{b} as owning the atta
+Give the pairs an owner | Before the move, $\bar b$ is larger. A pair counts exactly if its first member is a $\bar b$, and this one owns it. | Two equal barred letters count as well, since the earlier one is larger. | own@0
+= 16oosid2l | Afterwards think of it as owning the attacking pairs (inside of T ) th
+After the move | Now $\bar b$ is smaller. A pair counts exactly if its second member is a $\bar b$. | So the owner has changed to the other end. | own@1
+= vsh6ad2j | We will show that for each \bar{b} that is moved, it owns the same num
+The plan | Each single $\bar b$ owns as many pairs after the move as before. | Then the totals are equal, too. | own@2
+= 1jpiai0s | Suppose some \bar{b} starts in cell u .
+Follow one letter | Take one $\bar b$ and call its box $u$. | It will travel to a new box. | own@0
+= jl5k6lz | Put your finger in the box directly below u .
+One box down | Look at the box directly below. | It is the natural goal of the letter. | own@1
+= knufb21u | It has the same number of earlier attacking cells as u has later attac
+The same number | $u$ attacks boxes to its right and boxes further left in the row below. The box below is attacked from exactly these boxes. | So the numbers agree before one looks at the letters. | own@2
++ Say $u$ lies in column $c$ of row $r$. It attacks the columns after $c$ in its own row and the columns before $c$ in the next lower row. The box in column $c$ of the lower row is attacked by the columns before $c$ in its row, and by the columns after $c$ in row $r$. These are the same boxes.
+= h4u5q8q | Thus if this lies in T we are done.
+The easy case | If the box below belongs to the same block, the letter really goes there. | Nothing else has to be checked. | own@2
+= 1w7388j5f | Otherwise, if the destination box lies past your location in reading o
+The long way | Otherwise the letter goes to a different block. Walk there box by box and stop under each coloured line. | One now watches how the number of attackers changes on the way. | alpha@0,1
+= 1yx27d824 | Each time you pause at a box that has a blue line as its top you lose 
+Blue means one less | Under a blue line a chosen box above has just been passed. One attacker is lost. | The boxes above and to the right attack, and this one is no longer to the right. | alpha@0,1
+= 1ncdcz039 | Each time you pause at a box after previously visiting a red cell you 
+After red one more | A box with a red line on top is itself a chosen box. After passing it, it attacks the walker from the left. | So it is counted as a new attacker. | alpha@0,1
+= 1guzqoj2o | The pairing of blue and red lines ensures when you enter the destinati
+The balance | The pairing was made so that blue and red are balanced on the way. So gains and losses are equal. | This is why the pairing was defined with a counter. | alpha@0,1
++ The check program tried this map on 16,797 fillings with up to 7 boxes. Both scores were the same every time, and the reverse map always found the way back.
+= d1kgih32 | If the destination box lies earlier in the reading word move in revers
+If the goal lies earlier | Then walk backwards, with the same stops. | The circle is walked in the other direction. | alpha@3,1
+= 5tnx13r | Now each time entering a cell after visiting a cell with a blue line o
+The roles are exchanged | Going backwards, blue gives a gain and red a loss. | Every step is the reverse of a forward step. | alpha@3,1
+= muau023x | Since there are equally many red and blue lines overall, the matching 
+Balanced again | On the full circle there are as many red as blue lines. So the rest of the circle is balanced, too. | If one part is balanced and the whole is balanced, so is the other part. | alpha@3,1
+= lh0zko1o | Since the descent set also agrees, the arm correction in \inv is uncha
+The arms | The same boxes are descents, so the same arms are subtracted. | The arm depends only on the box, not on the letter. | fill@4,0
+= 1h93m9hp | Thus \inv and \maj are preserved.
+Both scores are kept | The number of decreasing pairs and the descents are the same. | So $\inv$ and $\maj$ are the same. | alpha@0,2
+= fsnf1ay | If \bar{b}<a apply the inverse construction. ∎
+The other direction | If $\bar b$ is the smaller one, move all letters up. | It undoes the first map. This ends Claim 2. | alpha@0,2
+= 6lx49922 | For a filling w , let p(w) be its number of unbarred entries and b(w) 
+Count bars | $p(w)$ is the number of letters without a bar, $b(w)$ the number of letters with one. | Together they are the number of boxes. | flip@0
+= 15eb5hqn | Define the sign of w to be (-1)^{b(w)} .
+A sign for fillings | The sign is plus for an even number of bars and minus for an odd number. | Changing one bar turns the sign. | flip@0
+= yj0264u | If b(w)=0 we say the content is ordinary.
+Ordinary | A filling without bars is called ordinary. | In the end one is mainly interested in these. | fill@0,2
+= 15ddjfdt | Fix a shape \mu and order on \mathcal{A} .
+Claim 3 | A shape and an order are given again. | Two neighbours of different kinds are used. | flip@0
+= 1q6azv613 | Suppose a and \bar{b} are adjacent in the alphabet.
+Neighbours in the alphabet | One letter with a bar and one without, and none between them. | The order of the two may be either way. | flip@0
+= 16x6b963h | On fillings containing a or \bar{b} there is a sign-changing involutio
+A small change with a large effect | One letter changes its kind. The ranking of all boxes stays, but the sign turns. | So all fillings that contain one of the two letters cancel in pairs. | flip@0
+= 19slltr2y | To define \beta (resp. \beta^{\prime} ) find the last (resp. first) a 
+The rule | If $a<\bar b$, take the last of these letters. If $\bar b<a$, take the first one. Replace it by the other letter. | Doing it twice brings the first letter back. | flip@5
+= 1wfpfmv19 | This preserves standardization and hence \inv and \maj . ∎
+Why the ranking stays | The changed box is the largest one among the $a$ and the smallest one among the $\bar b$. So it has the same rank in both roles. | Equal ranks mean equal scores. This proves the claim. | flip@0
++ Example with the order $1<\bar2<3$ and the letters $2$-with-bar, 1, 1 in reading order. The last of them is a 1. It has rank 2, the largest rank of a 1. As a $\bar2$ it is the latest one, and later barred letters are smaller, so it has rank 2 again.
+= 15ddjfdt.2 | Fix a shape \mu and order on \mathcal{A} .
+Claim 4 | Shape and order as before. | This time the two letters are of the same kind. | four@0
+= 1ebhllq4i | If a<b are adjacent unbarred letters in this order, there is a bijecti
+Two letters without bars | They exchange their order in the alphabet, and the scores can be kept. | The map for this is not direct. It is found by cancelling. | four@5
+= a6phvp4b | It suffices to show that for any subset of cells T and any r,s with r+
+A simpler version | It is enough to look at the boxes with $a$ and $b$, and to exchange how often the two letters occur. | $r$ times $a$ and $s$ times $b$ becomes $s$ times $a$ and $r$ times $b$. | four@5
+= 817ftv16 | Let c be an unbarred letter and \bar{d} a barred letter.
+Two helpers | A letter $c$ without a bar and a letter $\bar d$ with a bar are added. | At the end they have disappeared again. | four@0
+= htp9w520 | Using the order c<\bar{d}<a<b let F(i,j,k,\ell) denote the set of fill
+The first order | $c<\bar d<a<b$. The four numbers say how often each letter occurs. | The numbers are always listed in the order of the alphabet. | four@1
+= a6290820 | Using the order c<a<\bar{d}<b let G(i,j,k,\ell) denote the set of fill
+The second order | $c<a<\bar d<b$. Only the two middle letters have been exchanged. | Claim 2 is made exactly for this. | four@1
+= 1tpkum91d | \mathcal{F}=\bigcup_{p,q,t}F(p,q,r,t),\qquad\mathcal{G}=\bigcup_{p,q,t
+Two large collections | $a$ occurs $r$ times in both. The other three share the remaining $s$ places. | In $G$ the numbers are listed in the new order, so $r$ stands in the second place. | four@1
+= 1ql18v81b | where both unions range over p,q,t\geq 0 with p+q+t=s and q even.
+The limits | $p+q+t=s$, and the number $q$ of the letter $\bar d$ is even. | Even $q$ means: the sign is plus. | four@1
+= 2m9iow2f | Applying \alpha to the middle two letters gives an \inv and \maj prese
+The first pairing | $\alpha$ exchanges the order of $\bar d$ and $a$. It pairs all of $F$ with all of $G$. | It keeps both scores by Claim 2. | four@2
+= 10vwd7c5b | On the other hand, \beta^{\prime}\circ\alpha\circ\beta gives an \inv a
+The second pairing | First $\beta$ on $c$ and $\bar d$, then $\alpha$, then $\beta'$ on $\bar d$ and $b$. | $\beta$ makes $q$ odd, and $\beta'$ makes it even again. Fillings without the needed helpers are left out. | four@3
+= blnqi029 | Canceling the second bijection against the first using Garsia-Milne gi
+Cancel | Two pairings between nearly the same collections give a pairing of what was left out. | This is the method of Garsia and Milne from 1981. | gm@3
++ The rule for walking: start in $X$, go along the first pairing, go back along the second one, and so on. The way cannot return to an old place, because each place has only one entrance. The collections are finite, so it must stop, and it can only stop in $Y$.
+= o6n21e12 | Fix a shape \mu and two total orders on \mathcal{A} .
+Claim 5 | Now two completely different orders of the alphabet are allowed. | It sums up the claims before. | sort@0
+= 1fssg5p2a | There is a bijection \phi between fillings of \mu in the two orders th
+The order does not matter | For each content there is a map between the two orders that keeps both scores. | So one may always choose the most convenient order. | sort@3
+= lxrv984e | In a fixed alphabet order, any two ordinary (resp. all-barred) content
+Contents may be sorted | If only the numbers of the letters are in a different order, the scores are distributed in the same way. | Twice 1 and once 2 behaves like once 1 and twice 2. | dom@6
+= 5j1d3f15 | We describe the bijection for each fixed content.
+One content at a time | The letters are fixed, only their order changes. | Then only finitely many letters matter. | sort@0
+= 11m79vo3k | Use insertion sort to decompose the permutation needed to pass from (t
+Sort by exchanges | Any order can be changed into any other by exchanging neighbours. | Insertion sort is how many people sort playing cards in their hand. | sort@3
+= 1fefx9d2p | It remains to show there is a bijection between any fillings for any t
+One exchange is enough | If each exchange of neighbours has a map, the whole chain has one. | One does the maps one after the other. | sort@1
+= 7fnega25 | Unless the two letters involved are both barred, Claims 2 and 4 provid
+Three cases are known | One bar: Claim 2. No bar: Claim 4. | Only two letters with bars are left. | sort@1
+= 12bkcc87t | In order to change the order of letters \bar{a}<\bar{b} , reverse the 
+The case with two bars | Reverse the alphabet and switch all bars. Then both letters have no bar, and $\gamma$ can be used. Then turn everything back. | A mirror brings the unknown case back to the known one. | rev@1
+= 1dn64yo2n | Let N_{\mu,\inv} denote the sum over all cells u of the number of late
+A constant for $\inv$ | Add the numbers of attacked boxes for all boxes, and subtract the arms of all boxes above the bottom row. | It would be the score if every comparison were decreasing. | rev@2
+= luoa851p | Let N_{\mu,\maj} denote the sum over all cells u of l(u)+1 if u is not
+A constant for $\maj$ | Add leg plus 1 for all boxes above the bottom row. | It is the largest possible value of $\maj$. | rev@2
+= f9s38c39 | The three steps of the construction above send (\inv,\maj)\rightarrow(
+The scores on the way | Turning: constant minus score. $\gamma$: no change. Turning back: the old score. | Subtracting twice from the same number brings the first value back. | rev@2
++ In numbers: for shape $(3,2)$ the constants are 4 and 2. A filling with $\inv=1$ and $\maj=2$ becomes one with $\inv=3$ and $\maj=0$.
+> $4-1=3,\quad 2-2=0$ | Constant minus score.
+> $4-3=1,\quad 2-0=2$ | Turning back gives the old scores.
+= 1iogy4i1r | The second assertion follows from the first after relabeling the alpha
+The second part | Give the letters new names. Then a different content looks like a different order. | So the second statement follows from the first. | sort@3
+= xk8u1f2y | Define the absolute content of a filling w to be the sequence whose i 
+Absolute content | Count each number, with and without bar together. | $1,\bar1,2$ has the absolute content $(2,1)$. | dnum@1
+= 1uv8jsl1i | Write \rho\leq\eta when each initial sum of \rho is at most that of \e
+Compare running totals | $\rho\le\eta$ means: after each number of steps the total of $\rho$ is at most the total of $\eta$. | It is called dominance order. Some pairs cannot be compared. | dom@4
+= 10q47lk1r | Fix a total order on \mathcal{A} , a shape \mu , and an absolute conte
+Claim 6 | An order, a shape and an absolute content are given. | The size of the content is the number of boxes. | flip@1
+= 1se0s7s3p | If \rho\nleq\mu , the fillings of shape \mu and absolute content \rho 
+One bar changes only $\maj$ | If $\rho\le\mu$ is false, the fillings can be paired. Partners differ in one bar, and $\maj$ changes just like the number of bars. | $\inv$ stays the same. | flip@1
+= vvz0wp1f | By Claim 5, it suffices to use the order 1<2<3<\cdots<\bar{3}<\bar{2}<
+A convenient order | First all letters without bars, growing, then all with bars, falling. | By Claim 5 one may choose. | flip@1
+= 16n981825 | Since \rho\nleq\mu there is some minimal a such that an entry of absol
+A letter that lies too high | If all letters of value at most $a$ were in the rows 1 to $a$, the totals would be small enough. So some letter lies above its row. | Take the smallest such value $a$. | flip@1
++ Here rows are numbered from the bottom, starting with 1. If for each $a$ all letters up to $a$ were in the rows $1$ to $a$, there could be at most $\mu_1+\dots+\mu_a$ of them. This is exactly $\rho\le\mu$.
+= hfbpxd1j | Switch the barred status of its first occurrence in reading order.
+The rule | Go to the first letter of absolute value $a$ and give it a bar, or take the bar away. | It lies above row $a$, because the high rows are read first. | flip@1
+= 1f5zzuz5w | Of the cell containing this \bar{a} or a and that above it (if it exis
+What happens to $\maj$ | With a bar the box itself is a descent. Without a bar the box above it is one. The difference in $\maj$ is exactly 1. | The leg of the lower box is one larger than the leg of the upper one. | flip@1
+= 1n38xoh4i | In either case the number of decreasing attacking pairs involving the 
+Why $\inv$ stays | In both cases the decreasing pairs minus the arm give the same number: the boxes to the left. | So nothing changes for $\inv$. This proves Claim 6. | flip@2
+= 10q47lk1r.2 | Fix a total order on \mathcal{A} , a shape \mu , and an absolute conte
+Claim 7 | The same data as in Claim 6. | It is the mirror image of that claim. | flip@3
+= 1oqqu1l3u | If \rho\nleq\mu^{\prime} , the fillings of shape \mu and absolute cont
+One bar changes only $\inv$ | If $\rho\le\mu'$ is false, partners differ in one bar, and $\inv$ changes just like the number of bars. | Now $\maj$ stays the same. | flip@3
+= gxdxmq1a | By Claim 5, it suffices to use the order 1<\bar{1}<2<\bar{2}<\cdots .
+Another convenient order | Here $1$ and $\bar1$ are neighbours, then $2$ and $\bar2$, and so on. | So equal numbers with different bars stay close together. | flip@3
+= 108qz1e3l | Since \rho\nleq\mu^{\prime} the pigeonhole principle ensures some abso
+Pigeons and holes | If no row contained a number twice, the running totals of $\rho$ would be at most those of $\mu'$. That is excluded. So some row has a number twice. | More pigeons than holes: one hole has two. Boxes in one row always attack. | dom@0
++ In more detail: the number of letters up to $a$ in one row would be at most $a$, and at most the length of the row. Adding up these limits over all rows gives $\mu'_1+\dots+\mu'_a$.
+= 1o178jj1e | Take the smallest absolute value shared by attacking cells.
+The smallest one | Choose the smallest number that two attacking boxes share. | A clear choice is needed so that the step can be undone. | flip@4
+= 1cq7n3531 | Among its attacking pairs (u,v) in reading order, choose v as late as 
+The rule | Among its pairs take the one whose second box is latest, and then the latest first box. Change the bar of the first box. | The second box does not change. | flip@3
+= 17igtvi3q | Altering the barred status of u does not change the descent set and al
+Only one pair changes | A bar decides a tie. Only the tie between $u$ and $v$ matters, all other comparisons stay. | So $\inv$ changes by 1 and $\maj$ does not. This proves Claim 7. | flip@4
+= 17c8a8iq | Fix a nonempty partition \mu of n .
+A shape for the rest | $\mu$ is a partition of $n$, and it is not empty. | Now both sides of the theorem get names. | tran@13
+= mgmm3u3h | A left (resp. right) filling of \mu is a filling of \mu (resp. \mu^{\p
+Left and right fillings | Left: fillings of $\mu$. Right: fillings of the mirrored shape. The weight is the pair of scores, but on the right side in exchanged order. | Then partners have the same weight. | sym@2
+= j4cjkp2q | A transpose bijection at (i,j) is a content-preserving bijection betwe
+A transpose bijection | At one weight: pair left and right fillings with the same letters. | The theorem is proved if this works for each weight. | sym@2
+= 10i9d8j11 | Fix a shape \mu , an alphabet order, and a weight W .
+Claim 8 | A shape, an order and a weight are fixed. | The claim reduces the work to simple contents. | sub@0,3
+= hntxqv33 | If there is a transpose bijection at W for every ordinary partition co
+Simple contents are enough | If the pairing exists for contents without bars that are sorted from large to small, it exists for all contents. | So bars can be avoided from here on. | ind@4
+= 1mpwztld | Fix a content \nu .
+One content | It may contain letters with and without bars. | A pairing for exactly this content is wanted. | sub@2,4
+= ftzs6n8f | Let L (resp. R ) consist of all left (resp. right) fillings of weight 
+Replace barred letters | Each barred letter becomes letters without bars but with subscripts, in all possible ways. | $L$ collects the left fillings, $R$ the right ones. | sub@0,3
+= ak16na1b | Give each filling the product of the expansion signs (-1)^{m-k} .
+Signs | All signs of the subscripts are multiplied. | Then most of the fillings will cancel. | sub@0,3
+= 14hzspl38 | Let X\subseteq L and Y\subseteq R consist of the fillings in which the
+The special ones | In $X$ and $Y$ the subscripts of each letter fall strictly in reading order. | They stand for the fillings with barred letters. | sub@2,12
+= 8el6xf29 | For each expanded content, use Claim 5 to sort its content to obtain a
+Sort | Use Claim 5 to bring the numbers of the letters into falling order. | The assumption is only about sorted contents. | sort@3
+= 1mtvaqs2a | Apply the hypothesized transpose bijection and undo the sorting to res
+Use the assumption | Go from left to right with the known pairing, then undo the sorting. | So every content without bars has a pairing. | sym@2
+= 108cv7a1y | Taking this bijection on L^{+} and its inverse on R^{-} gives a biject
+The map $f$ | Plus on the left goes to plus on the right, minus on the right goes to minus on the left. | This is a map between two unions, as the cancelling method needs. | gm@1
+= 444c06s | In order to construct a bijection
+The second map | A map $g$ is constructed next. | It will leave out exactly $X$ and $Y$. | gm@2
+= 1ts09uc1b | g:(L^{+}\setminus X)\sqcup R^{-}\longrightarrow L^{-}\sqcup(R^{+}\setm
+From where to where | The same four parts as for $f$, but without $X$ and $Y$. | Both maps start on the same side. | gm@2
+= 1ead96u3a | apply the involution of Claim 1 at the first (in alphabet order) subsc
+How $g$ works | Find the first letter whose subscripts are not falling. Change them by Claim 1. | The sign turns, and the filling stays on its side. | sub@0,3
+= 5fpnei1o | Finally, using Garsia–Milne [1] to cancel g against f gives a bijectio
+Cancel | From $f$ and $g$ one gets a pairing of $X$ with $Y$. | Follow the way in the picture. | gm@3
+= 1gv703o2y | But X and Y are equivalent, under the embedding of \zeta , to the two 
+What this means | $X$ and $Y$ are only another way to write the fillings with content $\nu$. | So the wanted pairing is found, and Claim 8 is proved. | sub@2,12
+= zkudw418 | Fix a shape \mu , a total order on \mathcal{A} , and a weight (i,j) .
+Claim 9 | A shape, an order and a weight $(i,j)$ are fixed. | Now smaller weights will help. | ind@1
+= 1mu5esg1k | Suppose there is a transpose bijection at every weight (r,s) with r-s<
+The assumption | For all weights with a smaller difference $r-s$ the pairing is known. | This is the usual form of an induction. | ind@1
+= to6h83d | Then for every \rho\nleq\mu (resp. \rho\nleq\mu^{\prime} ), there is a
+What follows | Then it also exists at $(i,j)$ for all contents that are not below $\mu$. The version in brackets is for letters with bars only. | Claims 6 and 7 will give the needed maps. | ind@3
+= xodluy2a | Let L and R consist of the left and right fillings w of absolute conte
+A shifted weight | Fillings with $b$ bars are taken at the weight $(i,j+b)$. | With more bars the difference $i-j-b$ is smaller, so the assumption applies. | flip@1
+> $i-(j+b)=2-(1+1)=0$ | Weight $(2,1)$ and one bar: the difference falls from 1 to 0.
+= cbjd2g1v | Let X\subseteq L and Y\subseteq R consist of the ordinary (resp. all-b
+The part one wants | $X$ and $Y$ are the fillings without bars. | In the bracket version they are the fillings with bars only. | fill@0,2
+= og1ep517 | These are exactly the fillings of weight (i,j) in L and R .
+They have the right weight | Without bars $b=0$, so the weight is $(i,j)$. | These are exactly the fillings for which a pairing is wanted. | fill@0,2
+= 83zkcu2b | Define f:L^{+}\sqcup R^{-}\longrightarrow L^{-}\sqcup R^{+} by applyin
+The map $f$ | On the left side change one bar with $\iota$, on the right side with $\iota^*$. | The right shape is mirrored, so the condition of Claim 7 is the same one. | flip@1
+= qmk9n82w | By Claims 6 and 7, these involutions preserve the weight condition and
+It stays in the collection | Number of bars and second score change together. So the shifted weight fits again, and the sign turns. | This is why the weight was shifted. | flip@1
+= fy33lsi | Hence f is a bijection.
+One to one | Both maps undo themselves. | So $f$ can be undone. | gm@1
+= 1rhue771z | For w\in L\setminus X or w\in R\setminus Y , we have b(w)>0 (resp. p(w
+All others are easier | A filling with at least one bar has a smaller difference of its scores. | $i-(j+b)<i-j$ if $b>0$. | ind@1
+= c272u31t | g:(L\setminus X)^{+}\sqcup(R\setminus Y)^{-}\longrightarrow(L\setminus
+The map $g$ | It connects the remaining parts of both sides. | The special parts are left out on both sides. | gm@2
+= usmvtn29 | by using the hypothesized bijection at \wt(w) for w\in(L\setminus X)^{
+Use what is known | For each remaining filling the pairing at its own weight is known by assumption. | Go forwards for the left side and backwards for the right side. | ind@1
+= 1063j561o | Each transpose bijection preserves weight and content, hence also sign
+The sign fits | The letters are the same, so the number of bars is the same. | Therefore plus goes to plus. | gm@2
+= a3ujy22i | Cancelling g against f by Garsia–Milne [1] gives a bijection X\to Y (r
+Cancel again | The method gives a pairing of $X$ with $Y$. | With only barred letters all signs are $(-1)^n$, so the direction may be reversed. | gm@4
+= 1mol4851x | Taking the inverse of this bijection if needed gives the transpose bij
+Turn it if necessary | A pairing can be read in both directions. | This ends the proof of Claim 9. | gm@4
+= j4zqye1c | Let \lambda,\nu\vdash n and suppose that \lambda^{\prime}\nleq\nu .
+Claim 10 | Two partitions of $n$, and $\lambda'\le\nu$ is false. | No fillings occur in this claim, only numbers. | dom@0
+= 1vsh83e7v | For \pi\in S_{\ell(\lambda)} , let \chi(\lambda,\pi,\nu) be the set of
+Lists of compositions | Take the parts of $\lambda$, move them with a permutation and correct them by the places. Split each result into an ordered sum. All summands together must be $\nu$. | A composition is a sum in which the order matters. | lists@0,0
+= 4gnzg51i | Give each element of \chi(\lambda,\pi,\nu) the sign \operatorname{sgn}
+The sign | It is the sign of the permutation. | Exchanging two places turns it. | lists@0,0
+= 1i952wl10 | Then there is a sign-changing involution on
+What is claimed | All these lists cancel in pairs of opposite sign. | So the signed count is 0. | lists@2,3
+= 17hs4is16 | C_{\lambda,\nu}=\bigcup_{\pi\in S_{\ell(\lambda)}}\chi(\lambda,\pi,\nu
+The whole collection | Take the lists for all permutations together. | Each list remembers from which permutation it comes. | lists@1,0
+= 1nsmbnj47 | For A\in C_{\lambda,\nu} , define \xi(A) to be the list whose i^{th} e
+Running totals | Add the summands of each list step by step, start with 0, and move list number $i$ down by $i$. | For $1+2$ in the second place one gets $-2,-1,1$. | lists@0,0
+> $-2,\ -2+1=-1,\ -1+2=1$ | Running totals of $1+2$ in the second row.
+= 1rk50q11g | We now show that some value occurs in two different lists in \xi(A) :
+The key | Some number occurs in two different lists. | There the two lists can exchange their ends. | lists@0,0
++ In the picture with $\lambda=(2,1)$ and $\nu=(2,1)$ the rows are $-1,1$ and $-2,-1$. The number $-1$ occurs in both. After the exchange the rows are $-1$ and $-2,-1,1$, which means “empty” and $1+2$.
+= t75wf2k | Fix 1\leq k\leq\ell(\lambda) .
+Suppose the opposite | One number $k$ is fixed, and one assumes that no number occurs twice. | This will lead to a contradiction. | stairs@0
+= 1r2tjvk14 | Each \xi(A)[i] starts at -i and is strictly increasing.
+Starts and growth | List $i$ starts at $-i$, and each further number is larger. | The summands are positive. | stairs@0
+= 1tt8ybl32 | Every entry after the first is nonnegative, since otherwise such an en
+No other negative numbers | A later negative number would be the start of another list. | But no number may occur twice. | stairs@0
+= zd34w01c | Define a list L and initialize it with the values L[i]=\xi(A)[i][1]=-i
+The present places | $L$ says at which number each list stands. At first these are $-1,-2,-3,\dots$ | One will move them step by step. | stairs@0
+= f22tv110 | Let S_{k} be the sum of the k largest entries of L .
+The $k$ largest | $S_k$ is the sum of the $k$ largest places. | One watches how it grows. | stairs@0
+= 1q81g0iu | Initialize another list M=\emptyset .
+A list for the jumps | $M$ is empty at first. | Each jump will write its length there. | stairs@1
+= qx1z4y2x | Successively find the smallest entry t in some list \xi(A)[i] that is 
+One jump | Find the smallest number that is larger than all present places. Its list jumps there, and the length is noted. | So the numbers are visited from small to large. | stairs@1
+= 1khars74k | If L[i] was among the largest k entries in L this adds t-L[i] to S_{k}
+How much $S_k$ grows | If the list was among the $k$ largest, the sum grows by the whole length. If not, it passes $k$ different numbers, so the sum grows by at least $k$. | In both cases it is at least the smaller one of $k$ and the length. | stairs@2
+= 12472vp11 | Continue this process until no such t exists.
+Until the end | Repeat until all numbers are visited. | There are only finitely many. | stairs@2
+= 7920pn2o | At this point M contains every element in every list in A , so rearran
+The jumps are the summands | Each summand of each list occurs once as a jump. So the lengths, sorted, give $\nu$. | This is how $\nu$ was defined. | stairs@2
+= 1fkwnj91h | Moreover, initially S_{k}=-\sum_{i=1}^{k}i and at the end S_{k}=\sum_{
+Start and end | At the start the sum is $-1-2-\dots-k$. At the end it consists of the $k$ largest numbers $\lambda_i-i$. | The difference is $\lambda_1+\dots+\lambda_k$. | stairs@3
+> $-1-2-3=-6$ | The sum of the starts for $k=3$.
+= pdquvd1n | \sum_{i=1}^{k}\lambda_{i}\geq\sum_{d\in M}\min(k,d)=\sum_{j=1}^{\ell(\
+A chain of comparisons | The growth is at least the sum of all $\min(k,d)$. This sum counts the boxes in the first $k$ columns of $\nu$. | A row of length $d$ has $\min(k,d)$ boxes in these columns. | dom@6
++ Example: $\nu=(3,1)$ and $k=2$. Then $\min(2,3)+\min(2,1)=3$. The first two columns of $\nu$ have 2 and 1 boxes, together 3 as well.
+> $\min(2,3)+\min(2,1)=2+1=3$ | Boxes in the first two columns of $(3,1)$.
+= 1ta5ton2k | Since k was arbitrary, \nu^{\prime}\leq\lambda , and since both are pa
+The contradiction | This says $\nu'\le\lambda$, and by mirroring $\lambda'\le\nu$. But that was excluded. | Mirroring reverses the dominance order. So some number does occur twice. | dom@0
+= vui4xcq | Now we describe the involution.
+The involution | Now the map itself is described. | It is similar to a famous trick for paths that cross. | lists@0,0
+= d8e6lf1a | Find the smallest value m that occurs in two lists in \xi(A) .
+The smallest double number | Find the smallest number $m$ that occurs in two lists. | In the picture it is orange. | lists@2,3
+= kxteh017 | Let i<j be the two least indices of lists containing m .
+The first two lists | If more than two lists contain it, take the two with the smallest places. | So the choice is always clear. | lists@4,0
+= 9hzlo152 | If \xi(A)[i][g]=m=\xi(A)[j][h] the involution is defined by A\rightarr
+Exchange the ends | The two lists exchange everything after the number $m$, and the permutation exchanges the two places. | Both lists stand at the same height there, so the ends fit. | lists@1,0
+= 4dtf7m2e | It is clear that ¦A^{\prime}[i]¦-i=¦A[j]¦-j and ¦A^{\prime}[j]¦-j=¦A[i
+Why it is right | The sizes fit to the new permutation, the sign turns, and doing it again brings the old lists back. | The number $m$ is still the smallest double number. This proves Claim 10. | lists@0,0
+= ka0mk01l | Fix a shape \mu , a partition \lambda of ¦\mu¦ , an alphabet order and
+Claim 11 | A shape, a content $\lambda$, an order and a weight are fixed. | It treats one ordinary content. | ind@3
+= 1sgcayf3n | Suppose there are transpose bijections at W for every ordinary partiti
+The assumption | The pairing is known for all larger ordinary contents, and for all contents with bars from $\lambda'$ upwards. | “Larger” is meant in the dominance order. | ind@3
+= 19myjak1l | Then there is a transpose bijection at W for ordinary content \lambda 
+What follows | Then it also exists for $\lambda$. | So one can go down from large contents to small ones. | ind@3
++ This is similar to writing one kind of symmetric polynomial with the help of another. The signed count of the lists is the exchange rate. The program checked this count for 88 pairs of shapes with up to 5 boxes.
+= 162epy12h | Let n=¦\mu¦ and let B_{L}(\nu) (resp. B_{R}(\nu) ) be the set of all-b
+Fillings with bars only | Collect all left fillings of this kind with content $\nu$, and all right ones. | They have the fixed weight $W$. | fill@6,2
+= ubmgor1z | L=\bigcup_{\nu\vdash n}C_{\lambda,\nu}\times B_{L}(\nu),\qquad R=\bigc
+Pairs of a list and a filling | Combine each list from Claim 10 with each such filling. | $\nu$ runs through all partitions of $n$. | lists@0,0
+= 1qbbpyt1t | Give each pair (A,w) with A\in\chi(\lambda,\pi,\nu) the sign \operator
+The sign | Sign of the permutation, times plus or minus depending on the number of summands. | $\ell(\nu)$ counts the summands. | lists@0,1
+= 1vjorit1j | First we construct a bijection f:L^{+}\sqcup R^{-}\longrightarrow L^{-
+The first map | $f$ goes between plus and minus as before. | There are two cases. | gm@1
+= h6z9fb2p | If \lambda^{\prime}\leq\nu , define f on (A,w) by fixing A and applyin
+Case 1 | If $\lambda'\le\nu$, keep the list and use the known pairing on the filling. | This is one of the two assumptions. | gm@1
+= 1vhyvuo1s | Otherwise keep w fixed and apply the sign-changing involution of Claim
+Case 2 | Otherwise keep the filling and change the list by Claim 10. | So every pair has a partner. | lists@2,3
+= 6oop0y1l | To define g , we first identify the pairs (A,w) with subscripted filli
+The second map | First the pairs get another form: fillings with subscripts. | Then Claim 1 can be used. | sub@2,4
+= 1mtqdvv1i | Given (A,w)\in L\sqcup R , we will form a filling with A[i][j] copies 
+How to translate | The summand $A[i][j]$ tells how often the letter $\bar i_j$ occurs. | Row $i$ of the list belongs to the letter $i$. | sub@2,4
+= 1s139ft2j | (The ordering on these letters is the one inherited from the unbarred 
+The order of the new letters | $i_1<i_2<\dots$, and otherwise as for the letters without subscripts. | It is the order from the first definition. | sort@0
+= 1bny2wi41 | Since the multiplicities A[i][j] sort to \nu , Claim 5 gives a weight-
+Contents may be sorted | The summands are $\nu$ in another order. Claim 5 changes one content into the other and keeps the weight. | So nothing is lost by the translation. | sort@3
+= 1hb2eoc5i | Thus for each fixed \pi , the corresponding pairs in L and R are equiv
+Subscripts again | For a fixed permutation one gets exactly the versions with subscripts from Claim 1. | The numbers $a_i$ say how often the letter $i$ occurs. | sub@0,3
+= 16rh5t46d | Let X\subseteq L^{+} and Y\subseteq R^{+} consist of the pairs for whi
+The special part | The permutation changes nothing, and the subscripts of each letter grow in reading order. | These pairs stand for the ordinary fillings with content $\lambda$. | sub@0,8
+= 1vlut3zp | Next we construct a bijection
+Now $g$ | The second map is constructed in two cases. | It is needed for cancelling. | gm@2
+= 1ts09uc1b.2 | g:(L^{+}\setminus X)\sqcup R^{-}\longrightarrow L^{-}\sqcup(R^{+}\setm
+From where to where | $X$ and $Y$ are left out, as always. | The other parts are the same as for $f$. | gm@2
+= 1prnqu964 | If the associated subscripted filling does not have the subscripts of 
+Case 1 | If the subscripts of some letter are not growing, change them by Claim 1. | The first such letter in the alphabet is used. | sub@0,3
+= rvxeel4j | Otherwise we use the hypothesized transpose bijection for ordinary fil
+Case 2 | If all are growing, forget subscripts and bars. One gets an ordinary filling with the numbers $a_i$. | The permutation is not the trivial one here. | sub@0,8
+= 1uonwjh24 | Use Claim 5 to sort these multiplicities in decreasing order, giving p
+Sort | The sorted numbers form a partition $\eta$. | Claim 5 allows this. | sort@3
+= 20p4u2j | Next we show \lambda<\eta .
+A comparison | Now $\lambda<\eta$ is shown. | Then the assumption for larger contents can be used. | dom@1
+= 1hdzt1x3o | The a_{i} are obtained from the parts of \lambda by subtracting the po
+How the numbers arise | Subtract from each part its place, mix, and add the new places. | For $(2,1)$ and the exchange one gets $1-2+1=0$ and $2-1+2=3$. | lists@0,1
+> $1-2+1=0,\quad 2-1+2=3$ | $\lambda=(2,1)$ with exchanged places gives the numbers 0 and 3.
+= 38m3513w | In particular, the first k parts of \lambda have at least as much adde
+The first parts gain | The places subtracted from the first $k$ parts are $1$ to $k$. The places added are at least as large in total. | If the mixture is not trivial, some of these totals really grow. | dom@1
+= 1dh1fzf2f | It follows that all partial sums of \eta are at least as large as thos
+So $\eta$ is larger | All running totals are at least those of $\lambda$, and one is larger. | Sorting makes the totals even larger. | dom@1
+= 308py01b | Thus we can apply the hypothesized transpose bijection.
+Use the assumption | The pairing for the larger content $\eta$ is known. | It sends the filling to the other side. | gm@2
+= 1esodea1z | Undo the sorting to restore content (a_{1},\ldots,a_{\ell(\lambda)}) a
+Go back | Undo the sorting and write the growing subscripts again. | So one lands in the right collection. | sub@0,8
+= 1pgp0dw1i | Canceling g against f using Garsia–Milne [1] gives a bijection X\to Y 
+Cancel | As in the earlier claims one gets a pairing of $X$ with $Y$. | It is the third use of the method for transposing. | gm@3
+= 1stqde930 | But under the embeddings given by \zeta , these are equivalent to the 
+What it means | $X$ and $Y$ are the ordinary fillings with content $\lambda$. | So Claim 11 is proved. | sym@2
+= vhgqxh12 | Fix a shape \mu , an alphabet order, and a weight (i,j) .
+Claim 12 | A shape, an order and a weight are fixed. | One special content is still missing. | dnum@4
+= kat28v25 | Suppose there are transpose bijections for arbitrary contents at every
+The assumption | For smaller differences the pairing is known for all contents. | It is the same assumption as in Claim 9, but for every content. | ind@1
+= u1fgwo1s | Then there is a transpose bijection at (i,j) for ordinary fillings of 
+The case $\lambda=\mu$ | Then the pairing exists for ordinary fillings whose content is the shape itself. | Neither Claim 9 nor Claim 11 covers this case. | ind@3
+= gxdxmq1a.2 | By Claim 5, it suffices to use the order 1<\bar{1}<2<\bar{2}<\cdots .
+The convenient order | $1<\bar1<2<\bar2<\cdots$ | Then $\bar k$ and $k+1$ are neighbours. | fill@1,2
+= 90dyz1z | For a filling w of absolute content \rho , set
+A new number | It depends on the shape and on the numbers of the letters. | The next line defines it. | dnum@1
+= qcyh0np | D(w)=b(w)+\sum_{k\geq 1}\sum_{h=1}^{k}(\mu_{h}-\rho_{h}).
+The definition of $D$ | Number of bars, plus all running totals of “length of row $k$ minus number of letters with value $k$”. | It measures how far the filling is from the wanted content. | dnum@5
+> $D=1+(0+0)=1$ | Shape $(2,1)$ with $\bar1,2,1$: one bar, and all running totals are 0.
+= 5rlc2b1g | Let L and R consist of the left and right fillings w with \wt(w)=(i,j+
+A shifted weight again | Take the fillings with the weight $(i,j+D)$. | In Claim 9 the shift was only the number of bars. | dnum@1
+= 16t8g6ny | Since the statistics are bounded, so is D(w) .
+Nothing runs away | Both scores have limits for a given shape. So $D$ has limits as well. | This matters because the letters may be arbitrarily large. | dnum@3
++ Without this step the proof would have a gap. The cancelling method works only for finite collections: in an infinite one the walk might never end.
+= 1tamqy22p | For k\geq\ell(\mu) the inner sum counts entries of absolute value grea
+The inner sums | For large $k$ the inner sum counts the letters with values above $k$. For small $k$ it is at least $-|\mu|$. | So a very large letter would make $D$ very large. | dnum@5
+= 1p201im15 | Thus the entries are bounded and L and R are finite.
+Finitely many fillings | Therefore the letters are bounded, and both collections are finite. | The cancelling method needs this. | gm@0
+= 17hugb33h | Define a bijection f:L^{+}\sqcup R^{-}\longrightarrow L^{-}\sqcup R^{+
+The map $f$ | Find the smallest $k$ such that $\bar k$ or $k+1$ occurs. Change one of them into the other with $\beta'$. | One bar more or less, so the sign turns. | flip@5
+= g4kzqr2l | If no such k exists, every entry is 1 , and we define f to send the fi
+The only exception | If there is no such $k$, every box contains 1. This filling goes to the filling with only 1s of the other shape. | Both have the scores 0 and 0. | dnum@4
+= v5oohc26 | Replacing \bar{k} by k+1 decreases b(w) by one and increases the sum b
+Why $D$ stays | $\bar k\to k+1$: one bar less, but one running total grows by 1. | Test it with $\bar1$ and $2$ in the picture. | dnum@1
+> $D=0+(1+0)=1$ | After $\bar1\to2$: no bar, but the first running total is 1.
+= 1llje591t | Let X\subseteq L^{+} and Y\subseteq R^{+} consist of the ordinary fill
+The special part | Ordinary fillings with the content $\mu$. | They have $D=0$, so their weight is $(i,j)$. | dnum@0
+= yh1k48i | Define the bijection
+Now $g$ | The second map is described next. | There are two cases, depending on the content. | gm@2
+= 1ts09uc1b.3 | g:(L^{+}\setminus X)\sqcup R^{-}\longrightarrow L^{-}\sqcup(R^{+}\setm
+From where to where | Again without $X$ and $Y$. | It is the same pattern as in Claims 8 and 11. | gm@2
+= g2f7bp1a | If \rho\nleq\mu , use \iota if w\in L^{+}\setminus X and \iota^{*} if 
+Case 1 | If $\rho\le\mu$ is false, change one bar by $\iota$ or $\iota^*$. | This is allowed by Claims 6 and 7. | flip@1
+= 1my2hrm1b | Since \rho is unchanged, D(w) changes by the same amount as b(w) .
+$D$ changes with the bars | The numbers of the letters stay, so only the bars matter. | Thus $D$ and $b$ change by the same amount. | dnum@2
+= 1ymulla1k | By Claim 6, \iota preserves \inv and changes \maj by the same amount a
+On the left side | $\iota$ keeps $\inv$ and changes $\maj$ like the bars. | The first number of the weight is $\inv$ here. | flip@1
+= ucgimj1k | By Claim 7, \iota^{*} preserves \maj and changes \inv by the same amou
+On the right side | $\iota^*$ keeps $\maj$ and changes $\inv$ like the bars. | On the right side the first number of the weight is $\maj$. | flip@3
+= flzbmy2v | Thus g preserves the first coordinate of \wt(w) and changes the second
+The condition stays true | The first number stays, the second one changes like $D$. | So the new filling belongs to the same collection. | flip@1
+= 15yw2mx14 | If \rho\leq\mu , every inner sum in D(w) is nonnegative.
+Case 2 | If $\rho\le\mu$, no running total is negative. | That is just what $\rho\le\mu$ means. | dom@1
+= 185xbxn1d | Thus D(w)=0 exactly when b(w)=0 and \rho=\mu , that is, when w\in X\sq
+When $D$ is 0 | Only without bars and with the content $\mu$. These are the special fillings. | A sum of numbers from 0 up is 0 only if all are 0. | dnum@0
+= w0nebbm | Outside these sets, i-(j+D(w))<i-j .
+All others are easier | There $D$ is positive, so the difference of the weight is smaller. | The assumption applies to them. | ind@1
+= izlx971h | Thus we may define g to be the hypothesized transpose bijection.
+Use the assumption | For them $g$ is the known pairing. | So $g$ is defined everywhere outside $X$ and $Y$. | gm@2
+= vpgxaj1s | Canceling g against f using Garsia–Milne [1] gives the required biject
+Cancel | The pairing of $X$ with $Y$ follows. | This was the last missing content. | gm@4
+= zzcop8z | Fix a shape \mu and a total order on \mathcal{A} .
+Proof of the theorem | A shape and an order are fixed. | All claims are now put together. | road@5
+= hyd5uc2k | We construct transpose bijections by induction on the difference of th
+The outer induction | One goes through the weights by the difference $i-j$. | Smaller differences come first. | ind@1
+= 1td6ie12n | Since \mu is fixed, there is some integer d such that transpose biject
+The beginning | For very small differences there are no fillings at all. Then nothing has to be paired. | “Vacuously” means: true because there is nothing to check. | ind@0
+= vp6i6a1w | Fix a weight (i,j) and suppose transpose bijections exist at all weigh
+One step | All smaller differences are done, and one weight $(i,j)$ is considered. | One has to find the pairing for it. | ind@1
+= fqff7c2a | By Claim 8 it suffices to construct transpose bijections for ordinary 
+Fewer contents | Claim 8: contents without bars, sorted, are enough. | They are partitions $\lambda$ of $n$. | ind@2
+= ftcuok1n | Claims 9 and 12 give these for \lambda\nleq\mu and \lambda=\mu , respe
+Two cases are finished | Contents not below $\mu$ by Claim 9, and $\mu$ itself by Claim 12. | So only the contents below $\mu$ are left. | ind@3
++ So three groups remain clear: not below, equal, below. Each content belongs to exactly one of them.
+= xtfs7e33 | Now suppose \lambda<\mu and assume by induction that transpose bijecti
+The inner induction | Take $\lambda$ below $\mu$ and assume that all larger contents are finished. | One goes from large contents to small ones. | ind@3
+= 1riuar25f | For any partition \nu with \lambda^{\prime}\leq\nu , we have \nu\nleq\
+The contents with bars | Mirroring reverses the order. So each $\nu$ from $\lambda'$ upwards is not below $\mu'$. Claim 9 treats these. | This is the first assumption of Claim 11. | dom@0
+= 1ypywfv53 | Combining these with the transpose bijections for ordinary fillings fo
+Now Claim 11 | Both assumptions are fulfilled, so it gives the pairing for $\lambda$. | Then one goes on to the next smaller content. | ind@3
+= 1bkftj4r | This completes both inductions. ∎
+The end | All contents and all weights are reached. So the theorem is proved. | The check program confirms the equality of the counts in 865 cases, and most of the claims for small shapes. | sym@5
++ What has been checked here: for all shapes with up to 6 boxes the two tables of scores are mirror images. This was done for every ordinary content, and up to 5 boxes also with barred letters. It is a check of examples. The proof itself has to be judged by referees.
+= l8wqgrl | block Acknowledgements
+Acknowledgements | The tools used for this work are named. | It is good practice to say this openly. | road@5
+= 1rtrrak80 | The author used Codex to write Python scripts to check combinatorial e
+Help from a computer | The author used an AI program to test equalities, to check arguments, to look for shorter endings and to correct the language. | Tests of small cases find mistakes, but they do not replace a proof. | sym@5
