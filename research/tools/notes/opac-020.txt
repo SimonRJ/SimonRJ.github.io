@@ -1,0 +1,785 @@
+@s \lambda | A partition: whole numbers from large to small, drawn as rows of boxes. It names the space or function one starts with.
+@s \mu | A second partition. It often names the building block that is counted.
+@s \nu | A partition that runs through a sum, or the third shape in a product.
+@s \lambda^{T} | The transpose of $\lambda$: its parts are the column lengths of $\lambda$.
+@s \nu^{T} | The transpose of $\nu$: its columns have the lengths $\nu_1,\nu_2,\nu_3$.
+@s \lambda_{1} | The first and longest row of $\lambda$. It is also the number of columns.
+@s \ell(\mu) | The number of rows of $\mu$.
+@s |\mu| | The size of $\mu$: the number of its boxes.
+@s |\lambda| | The size of $\lambda$: the number of its boxes.
+@s \mathbb{S}^{\lambda} | The Schur functor of $\lambda$: a rule that builds a new vector space from any given one.
+@s \text{Vect}_{\mathbb{C}} | All vector spaces over the complex numbers, together with their linear maps.
+@s GL_{n}(\mathbb{C}) | All invertible $n\times n$ matrices with complex numbers.
+@s \mathfrak{S}_{n} | The symmetric group: all $n!$ ways to reorder $n$ things.
+@s p^{\lambda}_{\mu,\nu} | The plethysm coefficient: how often the $\lambda$ part occurs when $\mu$ is applied after $\nu$.
+@s s_{\lambda} | The Schur function of the shape $\lambda$.
+@s s_{\mu} | The Schur function of the shape $\mu$.
+@s h_{r} | The complete homogeneous function: the sum of all products of $r$ variables, repeats allowed.
+@s e_{r} | The elementary function: the sum of all products of $r$ different variables.
+@s h_{\lambda} | The product $h_{\lambda_1}h_{\lambda_2}\cdots$
+@s e_{\lambda} | The product $e_{\lambda_1}e_{\lambda_2}\cdots$
+@s r_{\lambda}^{\mu} | The restriction coefficient: how often the block $V_\mu$ occurs in $\mathbb S^\lambda\mathbb C^n$.
+@s r^{\mu}_{\lambda} | The restriction coefficient: how often the block $V_\mu$ occurs in $\mathbb S^\lambda\mathbb C^n$.
+@s V_{\mu} | The Specht module: the building block of the symmetric group that belongs to $\mu$.
+@s \mathscr{F} | The Frobenius transform: the adjoint of plethysm by $H$.
+@s \Lambda | The ring of symmetric functions in endlessly many variables, with integer coefficients.
+@s \overline{\Lambda} | The same, but endless sums of growing degree are allowed.
+@s \omega | The map that exchanges every $e$ with the $h$ of the same index.
+@s c^{\lambda}_{\mu,\nu} | The Littlewood–Richardson coefficient: how often $s_\lambda$ occurs in the product $s_\mu s_\nu$.
+@s s_{\lambda/\mu} | The skew Schur function: it belongs to the boxes of $\lambda$ that are not in $\mu$.
+@s \nabla | Multiplication, written as a map: it sends $f\otimes g$ to $fg$.
+@s \Delta | Comultiplication: it cuts each shape in two parts in all possible ways.
+@s \Delta | The list $(1,2,\dots,r+1)$. Only here; elsewhere this letter is the comultiplication. | @362
+@s \Delta | Comultiplication: it cuts each shape in two parts in all possible ways. | @399
+@s \epsilon | The counit: it keeps only the constant term.
+@s \eta | The unit: it reads an integer as a constant function.
+@s \otimes | Tensor product: a pair of functions, kept apart.
+@s \circ | Do the right map first, then the left one.
+@s \bullet | An empty place, where any function may be put in.
+@s \bullet[g] | Plethysm by $g$: a function $f$ becomes $f[g]$.
+@s g^{\perp} | A mark for the adjoint of plethysm by $g$.
+@s H^{\perp} | A mark for the adjoint of plethysm by $H$.
+@s h_{r}^{\perp} | A mark for the adjoint of plethysm by $h_r$.
+@s \mathrm{Par} | The set of all partitions.
+@s \mathbb{N} | The whole numbers $0,1,2,\dots$
+@s \WC(\ell,r) | All lists of $\ell$ whole numbers from 0 up with sum $r$.
+@s \B(\ell,r) | All lists of $\ell$ entries 0 or 1 with sum $r$.
+@s M(j) | How often the vector $j$ is used.
+@s \pi^{rc} | The permutation read backwards, with small and large numbers exchanged.
+@s \det | The determinant of a square table: a sum of signed products.
+@s \lambda^{(1)} | The first shape of the chain. In the last section it is the content of $T^{(1)}$.
+@s \lambda^{(2)} | The second shape of the chain.
+@s \lambda^{(3)} | The third shape of the chain.
+@s T^{(1)} | The first Littlewood–Richardson tableau.
+@s T^{(2)} | The second Littlewood–Richardson tableau.
+@l H | The endless sum $1+h_1+h_2+\cdots$
+@l r | The number of boxes in one row, the index of $h_r$. In the main formula it is the number of boxes in a vertical strip.
+@l n | The size of the matrices, or the number of things that are reordered.
+@l D | The span of all Schur functions with at most three columns.
+@l S | The antipode: exchange $e$ and $h$, and change the sign in odd degree.
+@l E | The generating function of the $e_n$.
+@l V | Any vector space.
+@l M | A choice: it tells for each vector how often it is used.
+@l M | A monomial. | @192
+@l M | A choice: it tells for each vector how often it is used. | @273
+@l f | Any symmetric function.
+@l g | Any symmetric function, or the thing that is put in.
+@l t | A variable.
+@l \ell | The number of parts, or of variables.
+@l k | The number of factors or parts.
+@l p | The power sum $p_k=x_1^k+x_2^k+\cdots$
+@l j | One of the vectors, or a counting letter.
+@l i | A counting letter for places.
+@l \pi | A permutation of $1,\dots,r+1$.
+= 10yvmzi1l | Let r\geq 0 , and let \lambda and \mu be partitions such that \lambda_
+The setting | A whole number $r$ and two shapes. The shape $\lambda$ may have at most $r+1$ columns. | The first row $\lambda_1$ is as long as there are columns. | conj@13
+= ohj9yq2d | We present a combinatorial interpretation of the plethysm coefficient 
+The first result | A rule with boxes for the number that tells how often $s_\lambda$ occurs in $s_\mu[s_r]$. | “Combinatorial” means: one gets the number by counting objects. | box@2,8
++ Think of a recipe book. The number $\langle s_\lambda,s_\mu[s_r]\rangle$ says how often dish $\lambda$ appears on a menu. The new rule tells it from the shapes alone, without cooking the whole menu.
+= potpuj25 | As a consequence, we solve the restriction problem for partitions with
+The second result | From this rule follows a full answer for shapes with at most three columns. | The restriction problem is about 90 years old and still open in general. | road@5
+= 1v8rxy65k | That is, for all partitions \lambda with \lambda_{1}\leq 3 , we find a
+What is answered | Take a space for all matrices and look only at the reorderings of $n$ things. How often does each building block occur? | The paper counts this with tableaux. | rest@3,3
++ In physics and chemistry such splittings tell which vibrations of a molecule are possible. There, too, a small symmetry group acts on a space that came from a bigger one.
+= rrb8kti | block 1. Introduction
+1. Introduction | The problem, its history and the main results. | The proofs follow in Section 3. | road@0
+= 1fxt23j4s | For all partitions \lambda , let \mathbb{S}^{\lambda}\colon\text{Vect}
+Machines for spaces | For each shape there is a machine that turns a vector space into another one. | The machine also handles linear maps. This is why it is called a functor. | fill@3,3
+= 1izt2ae32 | Recall that for all positive integers n , we have that \mathbb{S}^{\la
+Matrices act on the new space | Put in $\mathbb C^n$. Every invertible matrix then also moves the new space, and by polynomial formulas. | For $\lambda=(2)$ and $n=2$ the entries are products such as $a^2$ and $ab$. | fill@1,2
+> $(x,y)\to(ax+by,\ cx+dy)$ | a matrix acts on two variables
+> $x^2\to(ax+by)^2=a^2x^2+2ab\,xy+b^2y^2$ | the new space for $\lambda=(2)$ has the basis $x^2,xy,y^2$
+= 1swpu3t2n | If \lambda has at most n parts, then \mathbb{S}^{\lambda}\mathbb{C}^{n
+When it is one block | If $\lambda$ has at most $n$ rows, the space cannot be split. Otherwise it is only 0. | The basis consists of fillings with growing columns. A column longer than $n$ has no filling. | fill@5,2
+> $\lambda=(2,1),\ n=3:\ 8\text{ fillings}$ | the space has dimension 8
+> $\lambda=(1,1,1),\ n=2:\ 0\text{ fillings}$ | a column of 3 cannot grow with only the numbers 1 and 2
+= fnd39u1t | All irreducible polynomial GL_{n}(\mathbb{C}) -modules arise in this w
+No others exist | Every polynomial building block of this group belongs to one shape. | So shapes are a complete list of names. | fill@3,3
+= 1u1e51l1z | The composition of two Schur functors decomposes into a direct sum of 
+Two machines in a row | Apply one machine, then another. The result is a sum of single machines. | The question is always: which ones, and how often? | pleth@0
+= qxddye3v | That is, there exist nonnegative integers p^{\lambda}_{\mu,\nu}\geq 0 
+The numbers | For each three shapes there is a number from 0 up that tells how often. | “Natural” means: the same splitting works for all spaces $V$ at once. | pleth@3
+= fbwt4j1r | \mathbb{S}^{\mu}(\mathbb{S}^{\nu}V)=\bigoplus_{\lambda}(\mathbb{S}^{\l
+The splitting | First $\nu$, then $\mu$. The part $\lambda$ occurs $p^\lambda_{\mu,\nu}$ times. | It is like a factorization, but with a plus sign between the parts. | pleth@3
+> $s_2[h_2]=s_4+s_{2,2}$ | $\mu=(2)$, $\nu=(2)$: two parts, each once
+> $n=2:\ \text{dimension }6=5+1$ | $\mathbb S^{(2)}$ of a space of dimension 3 has dimension 6, and the two parts have 5 and 1
+= 1gflvos26 | In what follows, we will use the notation \langle s_{\lambda},s_{\mu}[
+A different notation | The same number is now written as a pairing of symmetric functions. | Then one can calculate with functions in place of spaces. | hall@1
+= 1kj335o54 | Here, s_{\lambda} , s_{\mu} , and s_{\nu} denote Schur symmetric funct
+Three words | Schur functions stand for shapes, the pairing reads off coefficients, and $f[g]$ means: put $g$ into $f$. | Littlewood invented this way of putting in 1936. | plug@1
+= jtioxo1s | The numbers \langle s_{\lambda},s_{\mu}[s_{\nu}]\rangle are called ple
+Their name | These numbers are called plethysm coefficients. | The word comes from Greek and means something like “increase”. | pleth@3
+= 1elf0165b | Plethysm coefficients have several known representation-theoretic inte
+A famous open problem | One knows what the numbers mean for spaces. Nobody knows in general what one could count to get them. | A formula with minus signs exists, but it does not explain why the result is never negative. | pleth@5
+= 1dioa042x | An important special case is that \nu has only one row, so that s_{\nu
+A simpler case | Let $\nu$ be a single row. Then $s_\nu$ is the function $h_r$. | All products of $r$ variables are added. | poly@1,1
+= op1qap2t | Even in this case, no combinatorial interpretation of \langle s_{\lamb
+Even this is open | Also for a single row nobody has a general rule. | So the paper asks for less than the full problem, but still for something new. | pleth@7
+= 15qborb2j | In this article, we present such a combinatorial interpretation in the
+What is new here | A rule exists if $\lambda$ has at most $r+1$ columns. | Wide shapes stay open. | pleth@4
+= 1mrdvtk1h | Let r\geq 0 , and let \lambda and \mu be partitions with \lambda_{1}\l
+Theorem 1.1 | Here are the conditions again: $\lambda$ has at most $r+1$ columns. | The size of $\lambda$ must be $r|\mu|$, or the number is 0. | box@2,8
+= 9odk45m | If r is even, \ell(\mu)\leq r+1 , and
+Case (a) | For even $r$ the shape $\mu$ may have at most $r+1$ rows. | There is one column of the rectangle for each possible row. | box@2,8
+= 14wvmwkf | \lambda^{T}_{i}=¦\mu¦-\mu_{r+2-i}
+The columns of $\lambda$ | Take a rectangle with $r+1$ columns of height $|\mu|$. Remove the rows of $\mu$ as columns, in reverse order. What is left is $\lambda$. | Then the longest row is removed at the right side, so the rest is again a shape. | box@2,8
+> $r=2,\ \mu=(3,1):\ |\mu|=4$ | three columns of height 4
+> $\lambda^T=(4-0,\ 4-1,\ 4-3)=(4,3,1)$ | remove the rows of $\mu$, the shortest first
+> $\lambda=(3,2,2,1)$ | read the columns $4,3,1$ as rows
++ Check the size: $\lambda$ has $8=2\cdot4$ boxes, that is $r|\mu|$. This is always so, since the rectangle has $(r+1)|\mu|$ boxes and $|\mu|$ of them are removed.
+= zgdcnq16 | for 1\leq i\leq r+1 , then \langle s_{\lambda},s_{\mu}[h_{r}]\rangle=1
+The number is 1 | For this one $\lambda$ the coefficient is exactly 1. | So each $\mu$ has only one narrow partner. | pleth@3
+= 18v71c6j | If r is odd, \mu_{1}\leq r+1 , and
+Case (b) | For odd $r$ rows and columns of $\mu$ change roles. Now $\mu$ may have at most $r+1$ columns. | The reason is a minus sign in the proof: it turns $h$ into $e$. | box@3,5
+= 1q5utdsg | \lambda^{T}_{i}=¦\mu¦-\mu_{r+2-i}^{T}
+The columns of $\lambda$ again | The same rectangle, but now the columns of $\mu$ are removed. | Compare $r=2$ and $r=3$ in the picture. | box@3,5
+> $r=3,\ \mu=(2,1),\ \mu^T=(2,1)$ | four columns of height 3
+> $\lambda^T=(3,3,3-1,3-2)=(3,3,2,1)$ | remove the columns of $\mu$
+> $\lambda=(4,3,2)$ | $9=3\cdot3$ boxes
+= zgdcnq16.2 | for 1\leq i\leq r+1 , then \langle s_{\lambda},s_{\mu}[h_{r}]\rangle=1
+Again exactly 1 | The coefficient is 1 for this shape. | Nothing between, such as 2 or 3, can happen. | pleth@6
+= 1ug9228y | Otherwise, \langle s_{\lambda},s_{\mu}[h_{r}]\rangle=0 .
+Case (c) | For all other pairs the coefficient is 0. | So one never has to count more than one object. | pleth@0
+= kerjem2x | An easy consequence is that if \lambda has at most three columns, then
+Three columns are enough for everything | If $\lambda$ has at most three columns, one can find the coefficient for each $r$. | For $r\ge2$ the theorem applies directly. $r=0$ and $r=1$ are easy. | half@5,4,3,0
+= 1qw0urn15 | Let \lambda and \mu be partitions with \lambda_{1}\leq 3 .
+Corollary 1.2 | Two shapes, and $\lambda$ has at most three columns. | The corollary lists five formulas: for $r=0,1,2,3$ and for all larger $r$. | half@5,4,3,0
+= e64rat | For all r\geq 4 , we have the following.
+Large $r$ | From $r=4$ on only the empty shape is left. | With four or more columns to fill, three columns are not enough. | box@4,1
+> $\langle s_\lambda,s_\mu[h_0]\rangle:\ \lambda=\emptyset,\ \mu\text{ one row}$ | first formula
+> $\langle s_\lambda,s_\mu[h_1]\rangle:\ \lambda=\mu$ | second formula
+> $\langle s_\lambda,s_\mu[h_2]\rangle:\ \lambda^T=(\mu_1+\mu_2,\mu_1+\mu_3,\mu_2+\mu_3)$ | third formula, $\mu$ has at most three rows
+> $\langle s_\lambda,s_\mu[h_3]\rangle:\ \lambda^T=(k,k,k),\ \mu\text{ a column of }k$ | fourth formula
+> $\langle s_\lambda,s_\mu[h_r]\rangle:\ \lambda=\mu=\emptyset$ | fifth formula, for $r\ge4$
+= zeid6v2e | Corollary 1.2 allows us to solve a special case of the important restr
+On to the restriction problem | With the corollary one can solve a special case of an old problem. | The problem is explained next. | road@0
+= 1nlw7rvl | Let \lambda be a partition.
+One shape | Take any shape $\lambda$. | It chooses the space that will be split. | conj@13
+= 1kn30dm55 | Because \mathfrak{S}_{n} is a subgroup of GL_{n}(\mathbb{C}) via permu
+The small group inside the big one | Each reordering of $n$ things is a matrix with zeros and ones. So the big group contains the small one. | Fewer matrices leave more parts unmoved. Therefore the space splits further. | perm@4
++ It is like a mobile above a baby’s bed. If you may turn it in every way, it looks like one object. If you may only exchange two of its strings, you notice that some parts always stay the same.
+= rrhkzk1m | In this way, we obtain, for each partition \mu with ¦\mu¦=n , a positi
+Count the blocks | For each shape $\mu$ with $n$ boxes one gets a number. | The paper says “positive”, but the number can also be 0. For $\lambda=(1)$ the block of $\mu=(1,1,1)$ does not occur. | rest@0,3
+> $\lambda=(1),\ n=3:\ \mathbb C^3$ | the group exchanges the three coordinates
+> $3=1+2$ | the line of equal coordinates and the plane with sum 0
+> $r^{(3)}=1,\ r^{(2,1)}=1,\ r^{(1,1,1)}=0$ | the last number is 0, so “positive” should be “not negative”
+= 1get8cn1p | r_{\lambda}^{\mu}=\dim\operatorname{Hom}_{\mathfrak{S}_{n}}(V_{\mu},\m
+The definition | Count the independent maps from the block $V_\mu$ into the space that respect all reorderings. | Each copy of the block gives one such map. | rest@3,3
+= 1hsaqqj1i | where V_{\mu} is the Specht module corresponding to the partition \mu 
+The building blocks | $V_\mu$ is the block of the symmetric group for the shape $\mu$. | Its dimension is the number of standard tableaux of $\mu$. | rest@3,4
+= v161hk1k | The coefficients r_{\lambda}^{\mu} are called restriction coefficients
+Their name | The numbers are called restriction coefficients. | “Restriction” means: look only at the small group. | rest@6,4
+= 2f663yq | In 1935, Littlewood proved that
+Littlewood 1935 | He found a formula for them already 90 years ago. | It uses plethysm, which he defined more generally one year later. | hist@0
+= 1ry7hbjw | r_{\lambda}^{\mu}=\langle s_{\lambda},s_{\mu}[H]\rangle,
+Littlewood’s formula | The restriction coefficient is a pairing: put $H$ into $s_\mu$ and read off the coefficient of $s_\lambda$. | So all plethysms with $h_0,h_1,h_2,\dots$ work together. | road@1
+> $\lambda=(1),\ \mu=(2,1)$ | which $h_r$ can give $s_1$?
+> $s_{2,1}[1+h_1+\cdots]=s_2[1]\,s_1[h_1]+\cdots$ | in degree 1: two boxes meet the 1, and one box meets $h_1$
+> $r=1$ | so the block of $(2,1)$ occurs once in $\mathbb C^3$
+= 1s1ethw20 | where H=1+h_{1}+h_{2}+\cdots denotes the sum of all complete homogeneo
+The function $H$ | It adds all $h_r$, starting with 1. | The sum never ends, but for a given degree only finitely many terms matter. | lim@5
+= vzo4081m | However, there remains no known combinatorial formula for r_{\lambda}^
+No rule with objects | Nobody knows in general what one could count. | Computers can find the numbers, but this gives no reason. | rest@6,4
+= jyib4222 | The problem of finding such a combinatorial formula is known as the re
+The restriction problem | To find such a rule is the famous task. | It is Problem 20 of the list to which this page belongs. | hist@0
+= 1y0pspe2k | The restriction problem continues to be a popular research topic and h
+Still of interest | Many people work on it, with very different methods. | Some of the results are listed now. | hist@2
+= 1o2l3rg1m | Here is a small and far from comprehensive sampling of recent results.
+Only a small choice | The list is not complete. | The author says so honestly. | hist@2
+= ggjohs4i | In 2021, Orellana and Zabrocki introduced the irreducible character ba
+2021: a new basis | Orellana and Zabrocki found functions that fit exactly to the small group, and a method to compute the numbers. | An algorithm gives numbers, but no objects to count. | hist@2
+= 95391g4u | In 2024, the author introduced an abelian group homomorphism \mathscr{
+2024: the Frobenius transform | The same author studied a map that contains all restriction coefficients, and proved when some of them are 0. | This map returns in Section 3. | hist@3
+= 10b0w334f | In 2024, Narayanan, Paul, Prasad, and Srivastava found a combinatorial
+2024: one column | Here $\mu$ is a single column, and $\lambda$ a hook or a shape with at most two columns. | The present paper allows every $\mu$. | hist@4
+= jg7hre2f | Using Corollary 1.2, we may solve the restriction problem in the case 
+What is solved here | All $\lambda$ with at most three columns, and all $\mu$. | It is a small step in width, but a big one in generality. | hist@5
+= 1ycqpi91e | In this case, we present the following formula for r_{\lambda}^{\mu} .
+A formula comes | The next theorem gives the number as a pairing. | It has only plus signs. | parts4@5
+= 17gw710l | (Recall that H=1+h_{1}+h_{2}+\cdots .)
+A reminder | $H$ is the sum of 1 and all $h_r$. | It will be the first factor in the formula. | lim@5
+= 5s8uyxn | Let \lambda , \mu be partitions.
+Theorem 1.3 | Two shapes are given. | $\lambda$ names the space, $\mu$ the block. | rest@4,3
+= f4dtwgh | If \lambda_{1}\leq 3 , then
+The condition | $\lambda$ has at most three columns. | The number of rows may be as large as one likes. | conj@13
+= 15db3u42e | r_{\lambda}^{\mu}=\left\langle H\sum_{r,\nu}e_{r}s_{(\nu_{1}+\nu_{2}-\
+The main formula | Multiply four things: $H$, $e_r$, a Schur function with three parts, and a skew Schur function. Then read off the coefficient of $s_\mu$. | Each factor comes from one of the four parts of $\lambda$. | parts4@5
+> $\lambda=(1):\ \nu=\emptyset,\ r=0$ | the only possible term
+> $s_1[H^\perp]=H\,s_1$ | the sum has just this one term
+> $h_2s_1=s_3+s_{2,1}$ | the part of degree 3: the blocks $(3)$ and $(2,1)$, each once
+= tfinh22z | where the sum is over all integers k and all partitions \nu such that 
+The range of the sum | All shapes $\nu$ whose transpose fits into $\lambda$, and all $r$ for which the third number is whole and not negative. | The text says “all integers $k$”. It must be $r$, as in the repetition of the formula in Section 3. | half@5,4,3,0
++ The strange numbers come from a small puzzle: three unknown numbers have the sums $\nu_1-r$, $\nu_2-r$ and $\nu_3-r$ in pairs. Move the sliders in the picture to see when the puzzle has a good solution.
+= x3ba1s1y | Because of the Littlewood–Richardson rule, which allows us to expand t
+One more tool | The Littlewood–Richardson rule turns products into sums of Schur functions. | It needs only counting. | lr@0,1
+= xc013d1b | He_{r}s_{(\nu_{1}+\nu_{2}-\nu_{3}-r)/2,(\nu_{1}-\nu_{2}+\nu_{3}-r)/2,(
+The product to expand | These are the four factors without the pairing. | Each of them can be expanded with plus signs. | parts4@5
+= 19vmpq92k | as a nonnegative linear combination of Schur functions, the formula pr
+Why this counts something | All coefficients are found by counting and none is negative. So the whole formula counts something. | This is what the word “combinatorial” promises. | tup@4,9,5
++ Why do mathematicians want objects to count? A number that counts something can never be negative, and one can see why it is large or small. A formula with plus and minus hides this.
+= fxmfaj35 | We will explicitly describe a combinatorial interpretation of r_{\lamb
+Even more explicit | Section 4 names the objects that are counted. | They are tuples of shapes and tableaux. | tup@4,9,5
+= sjttlsj | block 2. Preliminaries
+2. Preliminaries | Known facts, collected for the proofs. | Nothing in it is new. | road@1
+= 1ubby7t3k | Unless otherwise noted, the material in this section can be found in a
+Where to read more | Three books contain nearly everything in this section. | They are by Fulton, Macdonald and Stanley. | poly@2,3
+= 1p1k20bp | block 2.1. Symmetric functions
+2.1. Symmetric functions | Functions that do not change when variables are exchanged. | Three families of them are used. | poly@2,3
+= xn3syn2w | Let \Lambda denote the ring of symmetric functions with integer coeffi
+The ring $\Lambda$ | Endlessly many variables, integer coefficients, and complete symmetry. | “Ring” means: one can add, subtract and multiply inside it. | poly@0,2
+= 15r47os3c | For a sequence \lambda=(\lambda_{1},\ldots,\lambda_{\ell}) of rational
+Length and size | Length is the number of entries, size is their sum. | Fractions are allowed here on purpose. They will appear when one divides by $r$. | miss@2,2,1,1
+= 18y9ruk5m | Let e_{\lambda}=e_{\lambda_{1}}\cdots e_{\lambda_{\ell}} and h_{\lambd
+Products of $e$ and of $h$ | For a list one multiplies the functions of all entries. If an entry is negative or a fraction, the result is 0. | This convention saves many special cases later. | poly@1,3
+= 8rdyuc3e | If \lambda_{1},\ldots,\lambda_{\ell} are integers and \lambda_{1}\geq\
+Schur functions | They belong to lists that do not grow. Zeros at the end are allowed. | In three variables one adds a product for each filling. | poly@2,3
+= y3ywh53r | When a sequence (\lambda_{1},\ldots,\lambda_{\ell}) appears as a subsc
+Short writing | Brackets in the index are left out. $e_{1,3,2,1}$ means $e_3e_2e_1^2$. | The order of the factors does not matter. | poly@0,3
+> $e_{1,3,2,1}=e_1e_3e_2e_1=e_3e_2e_1^2$ | the order does not matter
+= oqkcn32k | We say that \lambda is a partition if \lambda_{1},\ldots,\lambda_{\ell
+Partitions | Whole numbers above 0, from large to small. | $(3,2)$ is a partition of 5, $(2,3)$ is not. | conj@13
+= 1c6stgt13 | Let \mathrm{Par} denote the set of all partitions.
+A name for all | $\mathrm{Par}$ is the set of all partitions, of every size. | The empty one belongs to it. | conj@6
+= 1a27euf3f | It is well known that (e_{\lambda})_{\lambda\in\mathrm{Par}} , (h_{\la
+Three bases | Each symmetric function is a sum of $e$ products, of $h$ products, or of Schur functions, in exactly one way. | It is like writing the same length in three units, but always with whole numbers. | poly@1,3
+= cs5ngn1l | Let \lambda^{T} denote the transpose (i.e. conjugate) of a partition \
+Transpose | Mirror the shape at its diagonal. Rows become columns. | $(3,2)$ becomes $(2,2,1)$. | conj@13
+= r6zsy72v | Let \langle\bullet,\bullet\rangle\colon\Lambda\times\Lambda\to\mathbb{
+The Hall inner product | It takes two symmetric functions and gives a whole number. | Schur functions are at right angles and have length 1 for it. | hall@0
+= qw9irw2l | Let \omega\colon\Lambda\to\Lambda denote the linear map given by \omeg
+The map $\omega$ | It replaces each $e$ by the $h$ with the same index. | It explains why most statements come in pairs. | poly@0,3
+= 3jx6so2x | It is well known that \omega is a ring homomorphism and an involution 
+Three facts about $\omega$ | It respects products, applied twice it changes nothing, and it transposes Schur functions. | So each formula with $h$ gives one with $e$ for free. | conj@13
+= 1pbcg4mg | For a variable t , let
+A variable $t$ | Two series are now defined: $H(t)=\sum h_nt^n$ and $E(t)=\sum e_nt^n$. | The power of $t$ keeps the terms of different degree apart. | lim@3
+= v9mx6oi | It is clear that E(-t)=(H(t))^{-1} .
+One is the inverse of the other | $E(-t)$ times $H(t)$ is 1. | For one variable: $(1-xt)\cdot(1+xt+x^2t^2+\cdots)=1$. | plug@2
+> $h_0=1,\ h_1=x,\ h_2=x^2,\dots$ | one variable $x$
+> $H(t)=1+xt+x^2t^2+\cdots=\frac1{1-xt}$ | a geometric series
+> $E(t)=1+xt$ | only $e_0$ and $e_1$ are not 0
+> $E(-t)\,H(t)=(1-xt)\cdot\frac1{1-xt}=1$ | so each is the inverse of the other
+= 1hx2ts33c | Let \overline{\Lambda} denote the ring of symmetric formal power serie
+Endless sums | $\overline\Lambda$ allows a sum with a part in every degree. | $H$ needs this bigger ring. | lim@5
+= dry0xuw | Let H=H(1)=1+h_{1}+h_{2}+\cdots\in\overline{\Lambda} .
+$H$ is $H(1)$ | Put $t=1$ into the series. | It is the function from the introduction. | lim@5
+= 1tzxcya3j | In the remainder of this article, we will often silently generalize de
+Limits without words | The rules for finite sums are used for endless sums too. | This works, because each degree has only finitely many terms. | lim@6
+= 1wqf6r44f | For example, even though we have explicitly stated that the Hall inner
+An example of this | Strictly speaking, the pairing is only for finite sums. Still one writes the next expression. | It shows what is meant. | lim@2
+= 1gmmhz3j | \langle 2+3h_{1}-h_{4},H\rangle,
+A pairing with $H$ | A finite function is paired with an endless one. | Only the degrees 0, 1 and 4 matter. | lim@3
+= hwmxejx | which is understood to denote the limit
+What it means | One takes more and more terms of $H$ and looks where the values settle. | “Limit” is the word for this. | lim@4
+= 16i1qkh16 | \lim_{n\to\infty}\langle 2+3h_{1}-h_{4},1+h_{1}+h_{2}+\cdots+h_{n}\ran
+The value 4 | $2+3-1=4$. From $n=4$ on nothing changes. | The pairing of $h_k$ with $h_k$ is 1, and different degrees give 0. | lim@5
+> $\langle2,1\rangle=2$ | degree 0
+> $\langle3h_1,h_1\rangle=3$ | degree 1
+> $\langle-h_4,h_4\rangle=-1$ | degree 4
+> $2+3-1=4$ | all other degrees give 0
+= 1a7zkh413 | block 2.2. Littlewood–Richardson coefficients
+2.2. Littlewood–Richardson coefficients | The numbers in the product of two Schur functions. | They are the best understood ones in this field. | lr@0,1
+= 1cbhyz9t | For all partitions \lambda,\mu,\nu , let
+Three shapes | The definition holds for each choice of three shapes. | If the sizes do not fit, the number is 0. | lr@0,1
+= 6qk11d10 | c^{\lambda}_{\mu,\nu}=\langle s_{\lambda},s_{\mu}s_{\nu}\rangle.
+The definition | Multiply $s_\mu$ by $s_\nu$ and read off the coefficient of $s_\lambda$. | The pairing with $s_\lambda$ does exactly this. | hall@1
+= 1e6mq4g1r | The numbers c^{\lambda}_{\mu,\nu} are known as Littlewood–Richardson c
+Their name | They are named after Littlewood and Richardson, who found the rule in 1934. | A complete proof came only decades later. | lr@0,0
+= xnvruz2o | The well known Littlewood–Richardson rule, which we state below, is a 
+A rule for them | For these numbers one knows what to count. The rule follows. | For plethysm such a rule is still wanted. | lr@0,1
+= q47shgn | Let \lambda/\mu be a skew shape.
+A skew shape | Take a shape and remove a smaller one from its upper left corner. | The grey boxes in the picture are removed. | lr@0,1
+= ityzrw6b | A Littlewood–Richardson tableau of shape \lambda/\mu is a semistandard
+The tableaux of the rule | Rows may repeat numbers, columns grow. Read each row from right to left. At each moment there are at least as many 1s as 2s, and so on. | The last condition is like a race in which 2 never overtakes 1. | lr@4,2
+> $1\,1\,2$ | good: at each moment the 1s lead or are level
+> $1\,2\,2$ | bad: after three numbers there are two 2s but only one 1
+= 13bh4kkp | Let \lambda,\mu,\nu be partitions.
+Theorem 2.2 | Three shapes. The rule for them follows. | It is quoted without proof. | lr@0,1
+= 12jh7nw2b | Then c^{\lambda}_{\mu,\nu} is the number of Littlewood–Richardson tabl
+Count the tableaux | Content $\nu$ means: $\nu_1$ times the number 1, $\nu_2$ times the number 2, and so on. | For $\lambda=(3,2,1)$, $\mu=\nu=(2,1)$ one finds 2. | lr@0,1
+> $s_{2,1}s_{2,1}=s_{4,2}+s_{4,1,1}+s_{3,3}+2s_{3,2,1}+\cdots$ | the shape $(3,2,1)$ occurs twice
+> $\text{words }1\,1\,2\text{ and }1\,2\,1$ | the two tableaux with content $(2,1)$
+= 1xspv1m1d | (In particular, if \mu\not\subseteq\lambda , then c^{\lambda}_{\mu,\nu
+If the shape does not fit | If $\mu$ is not inside $\lambda$, there is nothing to fill, and the number is 0. | Only shapes around $\mu$ occur in a product with $s_\mu$. | lr@0,0
+= kwjwt02g | Littlewood–Richardson coefficients are the structure constants for mul
+What they are for | They tell how to multiply Schur functions. | “Structure constants” are like a multiplication table. | cut@0,2
+= 1qhr94t12 | In other words, for all partitions \mu,\nu , we have
+The product in full | The next line writes the whole product as a sum. | It repeats the definition in another form. | lr@0,1
+= i7odm9x | s_{\mu}s_{\nu}=\sum_{\lambda}c^{\lambda}_{\mu,\nu}s_{\lambda}.
+Product into sum | Each shape $\lambda$ occurs $c^\lambda_{\mu,\nu}$ times. | For $s_1\cdot s_1$ one gets $s_2+s_{1,1}$. | strip@1,1,0,0
+= 74dh841y | Moreover, for all partitions \lambda,\mu , the skew Schur function s_{
+And for skew shapes | The same numbers also describe skew Schur functions. | So one rule serves two purposes. | cut@3,5
+= 1ti262ws | s_{\lambda/\mu}=\sum_{\nu}c^{\lambda}_{\mu,\nu}s_{\nu}.
+Skew into straight | The function of the boxes in $\lambda$ but not in $\mu$ is a sum of normal Schur functions. | In the picture three single boxes give $s_3+2s_{2,1}+s_{1,1,1}$. | cut@3,5
+= 1w650wi3x | Let us define a horizontal strip to be a skew shape \lambda/\mu with n
+Two kinds of strips | Horizontal: no two new boxes in one column. Vertical: no two new boxes in one row. | The boxes of a horizontal strip need not lie side by side. | strip@0,2,0,0
+= twfre21u | One important special case of the Littlewood–Richardson rule is the fo
+A special case | If one factor is a single row or column, the rule becomes very simple. | This is Pieri’s rule. | strip@0,2,1,0
+= 16huxozs | Let \mu be a partition, and let r\geq 0 .
+Pieri’s formula | A shape $\mu$ and a number $r$ of new boxes. | There are two formulas, for $h_r$ and for $e_r$. | strip@0,2,0,0
+= 1nzfsv92d | h_{r}s_{\mu}=\sum_{\begin{subarray}{c}\lambda\\ \text{$\lambda/\mu$ is
+Multiply by $h_r$ | Add all shapes that one gets with a horizontal strip of $r$ boxes. Each occurs once. | For $h_2s_{2,1}$ there are 4. | strip@0,2,0,0
+> $h_2s_{2,1}=s_{4,1}+s_{3,2}+s_{3,1,1}+s_{2,2,1}$ | four horizontal strips with 2 boxes
+= 1pgpcuw2b | e_{r}s_{\mu}=\sum_{\begin{subarray}{c}\lambda\\ \text{$\lambda/\mu$ is
+Multiply by $e_r$ | The same with vertical strips. | It is the first formula after transposing everything. | strip@0,2,1,0
+> $e_2s_{2,1}=s_{3,2}+s_{3,1,1}+s_{2,2,1}+s_{2,1,1,1}$ | four vertical strips with 2 boxes
+= ty4szns | block 2.3. The coalgebra structure
+2.3. The coalgebra structure | Besides multiplying one can also take apart. | It is used at the end of the proof. | cut@3,5
+= pr16jg2g | In 2021, Orellana and Zabrocki used the coalgebra structure of \Lambda
+An idea from 2021 | Orellana and Zabrocki used this way of taking apart for the same problem. | So the tool was already tested. | hist@2
+= 1jwen091n | This coalgebra structure will also be useful in the proof of Theorem 1
+It is needed here | The proof of Theorem 1.3 cuts $\lambda$ into four parts. | Comultiplication is the exact word for cutting. | parts4@0
+= 12aof93h | For an introduction to the material in this subsection, see the 2020 l
+A place to learn it | The lecture notes of Grinberg and Reiner explain it in detail. | They are free to read. | cut@0,2
+= zygizm3b | Let \nabla\colon\Lambda\otimes\Lambda\to\Lambda denote the multiplicat
+Two simple maps | $\nabla$ multiplies the two sides of a pair. $\eta$ reads a number as a constant function. | They give names to things one does anyway. | cut@0,2
+= 8o44us18 | (All tensor products in this article are over \mathbb{Z} .)
+Which tensor product | Pairs are formed over the whole numbers. | So whole numbers may move from one side to the other. | cut@0,2
+= 73hp4p3w | Define the comultiplication \Delta\colon\Lambda\to\Lambda\otimes\Lambd
+Two new maps | $\Delta$ takes apart, $\epsilon$ keeps only a number. The formulas follow. | It is enough to give them for Schur functions. | cut@0,3
+= 1yb4yfj1t | \Delta(s_{\lambda})=\sum_{\mu}s_{\mu}\otimes s_{\lambda/\mu}=\sum_{\mu
+Cutting a shape | Cut $\lambda$ into an inner part $\mu$ and the rest, in all possible ways, and add the pairs. | For $(2,1)$ there are 5 ways. | cut@0,2
+> $\Delta(s_{2,1})=1\otimes s_{2,1}+s_1\otimes(s_2+s_{1,1})$ | the inner part has 0 or 1 box
+> $+\,(s_2+s_{1,1})\otimes s_1+s_{2,1}\otimes1$ | the inner part has 2 or 3 boxes
+= 13hr47t1v | \epsilon(s_{\lambda})=\begin{cases}1&\mbox{if $\lambda=\emptyset$}\\ 0
+Only the empty shape counts | The value is 1 for the empty shape and 0 for all others. | So $\epsilon$ reads the constant term. | cut@0,0
+= tdx0trm | for all partitions \lambda .
+For every shape | Since Schur functions are a basis, both maps are now known everywhere. | Linear maps are fixed by their values on a basis. | poly@2,3
+= c1ha503c | It is well known that with the operations \Delta and \epsilon , the ri
+A Hopf algebra | Multiplying and cutting fit together. | “Commutative” and “cocommutative” mean: the order does not matter, for either of them. | cut@1,3
+= 1tpmvrv28 | The antipode S\colon\Lambda\to\Lambda is given by S(f)=(-1)^{\deg f}\o
+The antipode | Exchange $e$ and $h$, and change the sign if the degree is odd. | It is what a minus sign inside a plethysm does. | plug@3
+= 1n3bo7e5i | Because the Littlewood–Richardson coefficients c^{\lambda}_{\mu,\nu} a
+Cutting mirrors multiplying | Both use the same numbers. So one is the adjoint of the other. | The matrix of one is the transpose of the matrix of the other. | hall@2
+= 1atnvddt | That is, for all f,g,h\in\Lambda , we have
+As a formula | It holds for each three functions. | The next line writes it. | hall@2
+= rp5v1815 | \langle\Delta(f),g\otimes h\rangle=\langle f,gh\rangle,
+Move from one side to the other | Pair the cut $f$ with two factors, or $f$ with their product. The results are equal. | Take $f=s_{2,1}$, $g=s_2$, $h=s_1$: both sides are 1. | hall@2
+> $\langle s_{2,1},s_2s_1\rangle=\langle s_{2,1},s_3+s_{2,1}\rangle=1$ | multiply first
+> $\langle\Delta(s_{2,1}),s_2\otimes s_1\rangle=1$ | cut first: the pair $s_2\otimes s_1$ occurs once
+= 2jft4y4e | where the angle brackets on the left-hand side of the equation denote 
+Pairing of pairs | On the left side pairs of functions are paired. | The next line tells how. | hall@2
+= o4qpr91k | \langle a\otimes b,c\otimes d\rangle=\langle a,c\rangle\langle b,d\ran
+Side by side | Pair the first with the first and the second with the second. Then multiply. | It is the natural rule. | hall@2
+= lcogla36 | We remark that this is one of the defining properties of a positive se
+A deeper reason | There is a theory of such algebras by Zelevinsky, and $\Lambda$ is its main example. | “Positive” means that all structure constants are 0 or more. | cut@3,5
+= 11my3am27 | However, the definition of a positive self-adjoint Hopf algebra is not
+Not needed here | One can follow all proofs without this theory. | It is only a hint for further reading. | cut@0,2
+= 14kg78122 | For all integers k\geq 0 , let \Lambda^{\otimes k} denote the k -fold 
+More than two factors | $\Lambda^{\otimes k}$ contains lists of $k$ functions, kept apart. | Later $k=4$ is used. | parts4@0
+= 1wxtduz1h | \Lambda^{\otimes k}=\underbrace{\Lambda\otimes\cdots\otimes\Lambda}_{k
+$k$ copies | The brace says that there are $k$ copies of $\Lambda$. | For $k=0$ one means the integers. | parts4@0
+= xd071b3i | Define the iterated multiplication \nabla^{(k-1)}\colon\Lambda^{\otime
+Do it several times | Multiply $k$ functions one after the other, or cut a shape $k-1$ times. | The small number in brackets counts the operations, not the parts. | parts4@0
+> $k=3:\ \nabla^{(2)}(f\otimes g\otimes h)=(fg)h$ | two multiplications for three factors
+= e8cj7if | block 2.4. Plethysm
+2.4. Plethysm | How to put one function into another. | It is the main operation of this paper. | plug@1
+= cphbf52n | There are two operations called “plethysm”, both denoted using square 
+Two operations, one sign | Square brackets are used in two ways. | It is always clear from what stands inside. | plug@0
+= fuyujr2l | The first is the plethysm of one symmetric function by another, which 
+First meaning | One symmetric function is put into another. | This is the plethysm of the introduction. | pleth@0
+= 1fm1dmv30 | The second is the plethysm of a symmetric function by an element of a 
+Second meaning | A polynomial with finitely many variables is put into a symmetric function. | The result is again a polynomial. | plug@1
+= 1xl7z012v | For more information, see the 2011 exposition of Loehr and Remmel, whi
+A guide to the calculus | The article of Loehr and Remmel contains all rules with proofs. | The calculus has traps with minus signs. | plug@2
+= 1u6zc8wa | Let \ell\geq 0 .
+Lemma 2.4 | A number $\ell$ of variables is chosen. | It may even be 0. | plug@0
+= 1ai5fi03n | There exists a unique binary operation \bullet[\bullet]\colon\Lambda\t
+One operation only | There is exactly one operation with the three following properties. | So the properties serve as a definition. | plug@0
+= g65ugr2n | For all g\in\mathbb{Z}[t_{1},\cdots,t_{\ell}] , the function \bullet[g
+Rule 1 | For a fixed $g$ sums and products may be treated one by one: $(f_1f_2)[g]=f_1[g]\,f_2[g]$. | So it is enough to know what the $p_k$ do. | plug@0
+= 5owvx2h | For all k>0 , the function p_{k}[\bullet]\colon\mathbb{Z}[t_{1},\cdots
+Rule 2 | For a power sum $p_k$ also the inner polynomial may be split into sums and products. | For $h_2$ this is false, as one sees in the picture. | plug@0
+> $p_2[t_1+t_2]=t_1^2+t_2^2$ | the sum is split
+> $h_2[t_1+t_2]=t_1^2+t_1t_2+t_2^2$ | not only $h_2[t_1]+h_2[t_2]=t_1^2+t_2^2$
+= 1yyb3ioo | For all k and i , we have p_{k}[t_{i}]=t_{i}^{k} .
+Rule 3 | The power sum $p_k$ raises each variable to the power $k$. | $p_2[t_1+t_2]=t_1^2+t_2^2$. | plug@0
+= 1hij89123 | The operation from Lemma 2.4 can be expressed explicitly as a Hall inn
+Plethysm as a pairing | One can compute the result with the Hall inner product. | This will turn plethysm into its adjoint later. | hall@1
+= 1bkwvrk25 | Let M_{1},\ldots,M_{N} be monic monomials in the variables t_{1},\ldot
+Lemma 2.5 | Some monomials with whole numbers in front. | These numbers may be negative. | wc@2,2,0
+= 6caxupl | For all f\in\Lambda , we have
+For every $f$ | The formula holds for each symmetric function. | The next line has it. | plug@1
+= 17md3891e | f\left[\sum_{n}a_{n}M_{n}\right]=\left\langle f,\prod_{n}H(M_{n})^{a_{
+The formula | Each monomial $M$ with coefficient $a$ gives the factor $H(M)^a$. Pair $f$ with the product. | A coefficient $-1$ gives $H(M)^{-1}$. | plug@2
+> $f=h_1,\ \text{put in }t_1-t_2$ | coefficients $1$ and $-1$
+> $H(t_1)H(t_2)^{-1}=(1+h_1t_1+\cdots)(1-h_1t_2+\cdots)$ | the two factors
+> $\langle h_1,\,h_1(t_1-t_2)\rangle=t_1-t_2$ | the part of degree 1 gives the right answer
+= 1szgsmp1f | We now collect a few basic results of the plethystic calculus.
+Three simple rules | The next lemmas are rules for calculating. | Each is used once in the main proof. | plug@4
+= da9l931g | Recall that S\colon\Lambda\to\Lambda is the antipode (Section 2.3).
+The letter $S$ | It is the antipode from Section 2.3. | It appears in the rule for minus signs. | plug@3
+= e5aox211 | Let f,g\in\Lambda and h\in\mathbb{Z}[t_{1},\cdots,t_{\ell}] .
+Lemma 2.6 | Two symmetric functions and one polynomial. | The rule is about putting in twice. | plug@4
+= 5bf63jq | f[g[h]]=(f[g])[h]\in\mathbb{Z}[t_{1},\cdots,t_{\ell}].
+Brackets may be moved | First $h$ into $g$ and then into $f$, or first $g$ into $f$ and then $h$. The result is the same. | This is associativity, as for $2\cdot(3\cdot4)=(2\cdot3)\cdot4$. | plug@4
+> $h_2[t_1+t_2]=t_1^2+t_1t_2+t_2^2$ | the inner step
+> $e_2[\,\cdot\,]=t_1^3t_2+t_1^2t_2^2+t_1t_2^3$ | products of two different monomials
+= 1c2pzv5d | Let f,g\in\Lambda .
+Lemma 2.7 | Two symmetric functions. | The rule is about a minus sign inside. | plug@2
+= cih7805 | f[-g]=S(f)[g].
+Minus inside | A minus in the bracket becomes the antipode outside. | For $h_2$: $h_2[-g]=e_2[g]$. For $h_1$: $h_1[-g]=-g$. | plug@2
+> $S(h_2)=(+1)\,\omega(h_2)=e_2$ | degree 2 is even
+> $S(h_1)=(-1)\,\omega(h_1)=-e_1$ | degree 1 is odd
+= gw4pok1r | Let f\in\Lambda and let M_{1},\ldots,M_{N}\in\mathbb{Z}[t_{1},\ldots,t
+Lemma 2.8 | Now all coefficients are $+1$. | Then no pairing is needed. | plug@1
+= 12j5uxhq | f\left[\sum_{n}M_{n}\right]=f(M_{1},\ldots,M_{N}).
+Just put them in | Use the monomials as the variables of $f$. | $h_2[t_1+t_2]=t_1^2+t_1t_2+t_2^2$. | plug@1
+= 1hsswwzz | block 2.5. The plethystic addition formula
+2.5. The plethystic addition formula | What happens if a sum is put into a Schur function? | The answer uses cut shapes. | cut@0,2
+= rudso013 | We will make heavy use of the following formula.
+It is used often | The main proof puts in $H=1+h_1+h_2+\cdots$, which is a sum. | So a rule for sums is just what one needs. | parts4@0
+= h4499y11 | Let \lambda be a partition and let f,g\in\Lambda .
+Proposition 2.9 | One shape and two functions. | The rule is about $f+g$. | cut@0,2
+= ap094xs | s_{\lambda}[f+g]=\sum_{\mu}s_{\mu}[f]s_{\lambda/\mu}[g].
+Cut and share | Cut $\lambda$ in all ways. The inner part gets $f$, the rest gets $g$. | For single boxes it says $s_1[f+g]=f+g$. | cut@0,2
+> $s_2[f+g]=s_2[f]+f\,g+s_2[g]$ | cut $(2)$ after 2, 1 or 0 boxes
+> $(f+g)^2=f^2+2fg+g^2$ | compare: the square has the middle term twice
+= jjip392l | For our purposes, it will be useful to rephrase Proposition 2.9 in ter
+Say it with maps | The same rule can be written without shapes. | Then it can be turned round later. | cut@0,3
+= 1fnxpw72m | To this end, for all g\in\Lambda , let \bullet[g]\colon\Lambda\to\Lamb
+A map for each $g$ | Plethysm by $g$ sends every $f$ to $f[g]$. It respects sums and products. | The dot shows where $f$ goes. | plug@1
+= 1o2cz9fa | (\bullet[g])(f)=f[g]
+The dot is filled | The map $\bullet[g]$ applied to $f$ is $f[g]$. | It is only a way of writing. | plug@1
+= mqzpljf | for all f\in\Lambda .
+For every function | The definition holds for all $f$. | Nothing is left open. | plug@1
+= 1nil4wi1b | Proposition 2.9 can then be written in the following form.
+Now without shapes | The addition formula in the new language comes next. | It is again the same statement. | cut@0,3
+= h743him | For all f,g\in\Lambda , we have
+Proposition 2.10 | Two functions are given. | They are the two parts of the sum. | cut@1,3
+= u33ob61a | \bullet[f+g]=\nabla\circ(\bullet[f]\otimes\bullet[g])\circ\Delta.
+Cut, treat, multiply | First cut, then put $f$ into one part and $g$ into the other, then multiply. | Read the formula from right to left. | cut@1,3
+= gpmh5xk | It suffices to show that
+Check on Schur functions | One only has to test the formula on a basis. | Linear maps that agree on a basis agree everywhere. | poly@2,3
+= zy5juy1o | (\bullet[f+g])(s_{\lambda})=(\nabla\circ(\bullet[f]\otimes\bullet[g])\
+What to check | Both maps are applied to $s_\lambda$. | The left side is $s_\lambda[f+g]$. | cut@1,3
+= tdx0trm.2 | for all partitions \lambda .
+For all shapes | No shape may be left out. | The next sentence finishes the proof. | conj@13
+= rj3kc11i | After unfolding the definitions, this is exactly Proposition 2.9. ∎
+Nothing new | Write out what the maps do. Then one sees Proposition 2.9 again. | “Unfolding” means: replace each name by its definition. | cut@1,3
+= 1wauicp1w | By applying Proposition 2.10 repeatedly, we obtain the following gener
+More than two | Use the rule again and again. | So one can treat a sum with $k$ parts. | parts4@0
+= aogmoiv | Let k\geq 0 , and let g_{1},\ldots,g_{k}\in\Lambda .
+Proposition 2.11 | Here are $k$ functions. | For $k=2$ it is the last proposition. | parts4@0
+= nrc25t1y | \bullet[g_{1}+\cdots+g_{k}]=\nabla^{(k-1)}\circ(\bullet[g_{1}]\otimes\
+Cut into $k$ parts | Cut $k-1$ times, treat each part with its own function, and multiply all results. | This is the plan for the main proof. | parts4@5
+= otu5olv | block 2.6. The Jacobi–Trudi identities
+2.6. The Jacobi–Trudi identities | Schur functions as determinants. | They turn questions about $s$ into questions about $e$ or $h$. | jt@0,0
+= pqfgnr2e | A key ingredient in the proof of Theorem 1.3 is the well known Jacobi–
+An important ingredient | The two identities are recalled now. | They are more than a hundred years old. | jt@3,0
+= rh47t61t | Let \ell\geq 0 , and let \lambda\in\mathbb{N}^{\ell} with \lambda_{1}\
+Theorem 2.12 | A list that does not grow. Zeros are allowed. | Extra zeros do not change the determinant. | jt@0,0
+= rtzn3yq | s_{\lambda}=\det(h_{\lambda_{i}-i+j})_{i,j=1}^{\ell}
+With $h$ | In row $i$ and column $j$ stands $h$ with the index $\lambda_i-i+j$. The determinant is $s_\lambda$. | For $(2,1)$: $s_{2,1}=h_2h_1-h_3$. | jt@0,0
+> $\det\begin{pmatrix}h_2&h_3\\h_0&h_1\end{pmatrix}=h_2h_1-h_3$ | $\lambda=(2,1)$, and $h_0=1$
+> $h_2h_1=s_3+s_{2,1},\quad h_3=s_3$ | by Pieri’s rule
+> $h_2h_1-h_3=s_{2,1}$ | the difference is the Schur function
+= jbzyfxr | s_{\lambda^{T}}=\det(e_{\lambda_{i}-i+j})_{i,j=1}^{\ell}.
+With $e$ | The same table with $e$ gives the transposed shape. | It is the first identity after applying $\omega$. | jt@1,1
+= 1f3m8cak | block 3. Proof of 1.2 and 1.3
+3. Proof of 1.2 and 1.3 | Here the new results are proved. | There are three steps, one for each subsection. | road@2
+= 10pthqgn | block 3.1. Plethysm adjoints
+3.1. Plethysm adjoints | Plethysm is moved to the other side of the pairing. | On that side the formulas are much simpler. | hall@3
+= e1iq5s39 | For all g\in\overline{\Lambda} , let \bullet[g^{\perp}]\colon\Lambda\t
+The adjoint | For each $g$ there is a map that belongs to the other side of the pairing. | A matrix has its transpose in the same way. | hall@3
+= 13ks90lc | In other words,
+Written out | The next line describes the map with Schur functions. | So one can really compute it. | hall@3
+= aj1eblv | f[g^{\perp}]=\sum_{\mu}\langle f,s_{\mu}[g]\rangle s_{\mu}
+All coefficients at once | Pair $f$ with each $s_\mu[g]$ and use the results as coefficients of $s_\mu$. | One function contains the answers for all $\mu$. | hall@1
++ It is like a price list. Plethysm by $g$ answers “what does $\mu$ contain?”, row by row. The adjoint reads the same table by columns: “in which $\mu$ is $f$ contained?” For our question the columns are much shorter.
+= mqzpljf.2 | for all f\in\Lambda .
+For every $f$ | The map is defined everywhere. | The sum may be endless, so the target is $\overline\Lambda$. | hall@3
+= 1ninq7r1d | The notation \bullet[g^{\perp}] was introduced by Ryba in 2021 [15].
+Whose notation | It comes from a paper by Ryba. | The sign $\perp$ is a hint to “perpendicular” and to adjoint maps. | hall@3
+= 1i65kw420 | Because \bullet[g] is an algebra homomorphism, \bullet[g^{\perp}] is a
+Turned round | Plethysm respects products. So its adjoint respects cutting. | In the adjoint world all arrows point the other way. | hall@2
+= 23r79z21 | Moreover, by taking the adjoint of both sides of Proposition 2.11, we 
+Turn the whole rule round | Take the adjoint of both sides of Proposition 2.11. | The order of the maps is reversed by this. | parts4@0
+= aogmoiv.2 | Let k\geq 0 , and let g_{1},\ldots,g_{k}\in\Lambda .
+Proposition 3.1 | Again $k$ functions. | It is the turned version of Proposition 2.11. | parts4@0
+= 1ndb4n82a | \bullet[(g_{1}+\cdots+g_{k})^{\perp}]=\Delta^{(k-1)}\circ(\bullet[g_{1
+The rule for sums, adjoint version | Meant is: cut, use the adjoint of each $g_i$ on its part, and multiply. | In the text the signs for cutting and multiplying stand in exchanged places. The calculation in Section 3.3 has them in the right order. | parts4@5
++ One can see the slip from the types. The map starts with one function $f$. A single function can be cut, but multiplying needs several functions. So $\Delta^{(k-1)}$ must come first, that is, stand on the right.
+= by26nzx | Of special note is the plethysm adjoint
+A special one | The adjoint for $H$ gets its own name. | It is the map from the introduction. | road@1
+= 15dq2z01a | \mathscr{F}=\bullet[H^{\perp}]\colon\Lambda\to\overline{\Lambda},
+The map $\mathscr F$ | It is the adjoint of putting in $H$. | It may turn a finite function into an endless sum. | hall@3
+= pgkobc1t | which the author has referred to as the Frobenius transform in 2024 [6
+The Frobenius transform | The author gave it this name one year earlier. | Frobenius was a founder of the theory of group characters. | hist@3
+= zbbunt1c | By (6), the Frobenius transform is given on the Schur basis by
+On Schur functions | With Littlewood’s formula one sees what it does. | The next line shows it. | rest@3,3
+= pecgv9t | s_{\lambda}[H^{\perp}]=\sum_{\mu}r^{\mu}_{\lambda}s_{\mu}.
+All restriction coefficients in one function | The coefficient of $s_\mu$ is $r^\mu_\lambda$. | So the whole restriction problem is hidden in this map. | rest@3,4
+> $s_{2,1}[H^\perp]\text{ in degree }3$ | $\lambda=(2,1)$, $n=3$
+> $s_3+3s_{2,1}+s_{1,1,1}$ | the three restriction coefficients
+> $1\cdot1+3\cdot2+1\cdot1=8$ | the dimensions add up to the 8 fillings
+= 1uk4tzs2e | Thus, Theorem 1.3 is equivalent to the statement that for all partitio
+The theorem in a new form | Theorem 1.3 says what $s_\lambda[H^\perp]$ is, if $\lambda$ has at most three columns. | The pairing with $s_\mu$ has disappeared. | parts4@5
+= bafe461t | s_{\lambda}[H^{\perp}]=H\sum_{r,\nu}e_{r}s_{(\nu_{1}+\nu_{2}-\nu_{3}-r
+The formula to prove | It is the main formula, but without reading off a coefficient. | It is called (12) in the paper. | parts4@5
+= w5uh6x2z | where the sum is over all integers r and all partitions \nu such that 
+The range of the sum | The same conditions as in the theorem. Here the letter $r$ is right. | If the third number is not whole, the term does not count. | half@5,4,4,1
+= b339q4z | In what follows, our goal will be to prove (12).
+The goal | All that follows leads to formula (12). | One can keep this one line in mind. | road@5
+= 1bp5xit36 | Let us recall the following formulas for \mathscr{F}\{h_{\lambda}\}=h_
+Known formulas | For products of $h$ and of $e$ the Frobenius transform was already known. | They are the model for the new formulas. | mm@0,1
+= 5onhudy | Let \ell\geq 0 , and let \lambda\in\mathbb{N}^{\ell} .
+Theorem 3.2 | A list of $\ell$ numbers from 0 up. | The order of the entries does not matter for the product. | mm@0,0
+= 1i11qpv10 | h_{\lambda}[H^{\perp}]=\sum_{M}\prod_{j\in\mathbb{N}^{\ell}}h_{M(j)},
+The transform of $h$ | Sum over all choices $M$. Each choice gives a product of $h$ functions. | All vectors $j$ are allowed, not only those with one sum. | mm@0,1
+= jqzlr61q | where the sum is over all functions M\colon\mathbb{N}^{\ell}\to\mathbb
+What a choice is | $M$ tells for each vector how often it is taken. | Only finitely many vectors other than 0 can be taken. | mm@0,1
+= 3gsd2mp | \sum_{j\in\mathbb{N}^{\ell}}M(j)j=\lambda.
+The condition | All vectors taken together must add up to $\lambda$. | It is like paying an amount with coins, but in several currencies at once. | mm@0,1
+> $\lambda=(2,2),\ r=2$ | vectors $(2,0),(1,1),(0,2)$
+> $2\cdot(1,1)=(2,2)$ | first solution
+> $(2,0)+(0,2)=(2,2)$ | second solution
+= 1slzpmg2p | e_{\lambda}[H^{\perp}]=\sum_{M}\prod_{j\in\{0,1\}^{\ell}}\begin{cases}
+The transform of $e$ | Now only vectors with entries 0 and 1. A vector with an odd sum gives $e$, one with an even sum gives $h$. | This change between $h$ and $e$ will explain the two cases of Theorem 1.1. | mm@4,0
+= 1f7qf291l | where the sum is over all functions M\colon\{0,1\}^{\ell}\to\mathbb{N}
+Choices again | For each vector of zeros and ones a number from 0 up. | There are $2^\ell$ such vectors. | wc@3,1,1
+= 1tctz4bk | \sum_{j\in\{0,1\}^{\ell}}M(j)j=\lambda.
+The same condition | The chosen vectors add up to $\lambda$. | The vector 0 may be taken as often as one likes. | mm@3,0
+= 15nzi29e | For r,\ell\geq 0 , let
+Two numbers | $r$ is the sum of a vector, and $\ell$ its length. | Two sets are defined with them. | wc@3,2,0
+= 1645jb115 | \WC(\ell,r)=\{(j_{1},\ldots,j_{\ell})\in\mathbb{N}^{\ell}\,¦\,j_{1}+\c
+Weak compositions | All ways to share $r$ among $\ell$ places. Empty places are allowed. | For $r=2$, $\ell=3$ there are 6. | wc@3,2,0
+> $(2,0,0),(0,2,0),(0,0,2)$ | everything in one place
+> $(1,1,0),(1,0,1),(0,1,1)$ | shared by two places, 6 in all
+= 1oe33vs1i | denote the set of all weak compositions of r into \ell parts, and let
+And a smaller set | The word “weak” means that 0 is allowed. | The next set allows only 0 and 1. | wc@3,2,1
+= qxnfu8z | \B(\ell,r)=\{(j_{1},\ldots,j_{\ell})\in\{0,1\}^{\ell}\,¦\,j_{1}+\cdots
+Vectors of zeros and ones | Choose $r$ of the $\ell$ places and write 1 there. | For $r=2$, $\ell=3$ there are 3. | wc@3,2,1
+> $\frac{3\cdot2}{2}=3$ | choose 2 of 3 places
+= 1kr4ex91f | denote the set of all binary vectors of weight r and length \ell .
+Their names | “Weight” is the number of ones. | Such vectors are also used in computer codes. | wc@4,2,1
+= jrjybe2j | To prove (12), we will use the following new formula for the plethysm 
+A new formula | Now $H$ is replaced by a single $h_r$. | One can treat each $r$ alone and combine the results later. | mm@0,1
+= 1sllhxg2w | We will only use part (b) of Theorem 3.3 in what follows, but we inclu
+Only half of it is needed | Part (b) is used in this paper. Part (a) is a gift for other readers. | Both have nearly the same proof. | mm@4,0
+= by05x1z | Let \ell,r\geq 0 , and let \lambda\in\mathbb{N}^{\ell} .
+Theorem 3.3 | A length, a sum and a list. | The check program for this page confirms both parts in 334 cases. | mm@4,0
+= 1yfd8m3x | h_{\lambda}[h_{r}^{\perp}]=\sum_{M}\prod_{j\in\WC(\ell,r)}h_{M(j)},
+Part (a) | Use only vectors with sum $r$. Each choice gives a product of $h$ functions. | It is Theorem 3.2, but with one fixed sum. | mm@0,1
+> $h_{2,2}[h_2^\perp]=h_2+h_1h_1$ | the two solutions for $\lambda=(2,2)$ give two products
+= 5953ao1m | where the sum is over all functions M\colon\WC(\ell,r)\to\mathbb{N} su
+The choices | One number for each vector with sum $r$. | Here the vector 0 occurs only for $r=0$. | mm@1,0
+= 17dvoxkl | \sum_{j\in\WC(\ell,r)}M(j)j=\lambda.
+They must add up to $\lambda$ | The same condition as before. | It is only possible if $|\lambda|$ is a multiple of $r$. | mm@0,0
+= 19kvled26 | e_{\lambda}[h_{r}^{\perp}]=\sum_{M}\prod_{j\in\B(\ell,r)}\begin{cases}
+Part (b) | Vectors with $r$ ones. For even $r$ one gets $h$, for odd $r$ one gets $e$. | All vectors have the same sum now, so there is no mixture of $h$ and $e$. | mm@4,0
+= 1bnm8lo1l | where the sum is over all functions M\colon\B(\ell,r)\to\mathbb{N} suc
+The choices again | One number for each vector of zeros and ones with sum $r$. | If $r>\ell$ there are no such vectors. | mm@5,0
+= 1n3zgyqk | \sum_{j\in\B(\ell,r)}M(j)j=\lambda.
+And the condition | They add up to $\lambda$. | For $\ell=r+1$ there will be only one solution. | mm@4,0
+= h4xwtq | (a) Let t_{1},\ldots,t_{\ell} be variables.
+Proof of (a) | Variables are used as labels for the parts of $\lambda$. | Later one looks at one single power of them. | plug@1
+= 4rf8rgw | Observe that for all f\in\Lambda , we have
+A chain of equalities | For every $f$ five steps lead from the adjoint to a product. | Each step uses one rule from Section 2.4. | plug@4
+= 111xsba16 | For (13), we used the definition of plethysm adjoints.
+Step 1 | Move the adjoint back to the other side of the pairing. | There it is a normal plethysm. | hall@3
+= 1tnjqyhi | For (14), we used Lemma 2.5.
+Step 2 | A pairing with $H(t_1)\cdots H(t_\ell)$ means: put $t_1+\cdots+t_\ell$ in. | Lemma 2.5 with all coefficients 1. | plug@1
+= 1qvy9in18 | For (15), we used the associativity of plethysm (Lemma 2.6).
+Step 3 | Put the variables into $h_r$ first. | Brackets may be moved. | plug@4
+= 1y1neg19 | For (16), we used the monomial substitution rule (Lemma 2.8).
+Step 4 | $h_r$ of the variables is the sum of all monomials of degree $r$. | There is one monomial for each vector in $\mathcal{WC}(\ell,r)$. | wc@3,2,0
+= 1pidfgmn | For (17), we used Lemma 2.5 again.
+Step 5 | Go back to a pairing, now with one factor $H$ for each monomial. | It is Lemma 2.5, read the other way. | plug@1
+= tqnpz7d | It follows that
+Compare | The chain holds for every $f$. So the two functions paired with $f$ are equal. | If all pairings agree, the functions agree. | hall@1
+= 1w9tbor1e | (H(t_{1})\cdots H(t_{\ell}))[h_{r}^{\perp}]=\prod_{j\in\WC(\ell,r)}H(t
+The result with variables | One line that contains the formula for all $\lambda$ at once. | Each $\lambda$ sits at its own power of the $t$. | wc@2,2,0
+> $\ell=1:\ H(t)[h_r^\perp]=H(t^r)$ | the smallest case: only the vector $(r)$
+> $h_n[h_r^\perp]=h_{n/r}$ | the coefficient of $t^n$, and 0 if $n$ is no multiple of $r$
+= g21q7j2a | Taking the coefficient of t_{1}^{\lambda_{1}}\cdots t_{\ell}^{\lambda_
+Look at one power | Compare the terms with $t_1^{\lambda_1}\cdots t_\ell^{\lambda_\ell}$. On the left stands $h_\lambda$, on the right the sum over all choices. | Two series are equal only if all coefficients are. | mm@0,1
+= 1frgs9qq | (b) Let t_{1},\ldots,t_{\ell} be variables.
+Proof of (b) | The same start with variables. | The difference will be a power $-1$. | plug@2
+= 4rf8rgw.2 | Observe that for all f\in\Lambda , we have
+A chain with six steps | One more step than before, because of the minus sign. | Look for the place where $h_r$ becomes $e_r$. | plug@2
+= u2xz1116 | For (18), we used the definition of plethysm adjoints.
+Step 1 | The adjoint goes to the other side again. | It is the same as in part (a). | hall@3
+= 1r8d2wi | For (19), we used Lemma 2.5.
+Step 2 | Now the factors are $H(t_i)^{-1}$. So minus the sum of the variables is put in. | Coefficient $-1$ in Lemma 2.5. | plug@2
+= 19gs5gf18 | For (20), we used the associativity of plethysm (Lemma 2.6).
+Step 3 | First put the variables into $h_r$. | Brackets are moved as before. | plug@4
+= 18h58lpx | For (21), we used the negation rule (Lemma 2.7).
+Step 4 | The minus sign inside turns $h_r$ into $e_r$, with a sign $(-1)^r$. | This is the heart of the proof. | plug@2
+= 12ultsb19 | For (22), we used the monomial substitution rule (Lemma 2.8).
+Step 5 | $e_r$ of the variables is the sum of all products of $r$ different ones. | Therefore only zeros and ones occur in the vectors. | wc@3,2,1
+= 4azxptn | For (23), we used Lemma 2.5 again.
+Step 6 | Back to a pairing. The sign $(-1)^r$ becomes a power. | For even $r$ one gets $H$, for odd $r$ one gets $1/H$. | plug@3
+= tqnpz7d.2 | It follows that
+Compare again | Both sides are paired with every $f$, and always agree. | So the functions are equal. | hall@1
+= fnhk381h | (H(t_{1})^{-1}\cdots H(t_{\ell})^{-1})[h_{r}^{\perp}]=\prod_{j\in\B(\e
+The result with variables | A product over all vectors with $r$ ones, each to the power $+1$ or $-1$. | It is number (24) in the paper. | wc@4,2,1
+> $\ell=2,\ r=1:\ (H(t_1)^{-1}H(t_2)^{-1})[h_1^\perp]$ | vectors $(1,0)$ and $(0,1)$, power $(-1)^1$
+> $=H(t_1)^{-1}H(t_2)^{-1}$ | right, since plethysm by $h_1$ changes nothing
+= 1ju08f32u | Using the equation E(-t)=(H(t))^{-1} , the left-hand side of (24) simp
+Replace $1/H$ by $E$ | $1/H(t)$ is $E(-t)$. The left side becomes a product of $E$, and the right side has two cases. | Now $e_\lambda$ can be read off on the left. | plug@2
+= 19wzr612v | \begin{cases}\prod_{j\in\B(\ell,r)}H(t_{1}^{j_{1}}\cdots t_{\ell}^{j_{
+Two cases | For even $r$ the factors are $H$, for odd $r$ they are $E$ with a minus sign. | This is where the two cases of Theorem 1.1 begin. | mm@3,0
+= 1ssag6r2h | Taking the coefficient of (-1)^{¦\lambda¦}t_{1}^{\lambda_{1}}\cdots t_
+Look at one power again | Both sides have the same sign $(-1)^{|\lambda|}$, so it cancels. What is left is the claim. | For odd $r$ the total number of vectors is $|\lambda|/r$, and it is even or odd together with $|\lambda|$. | mm@4,0
+= 1f8r03d1e | block 3.2. Specializing to partitions with at most r+1 columns
+3.2. Specializing to partitions with at most $r+1$ columns | Now the condition on the columns is used. | The large sum becomes a single product. | miss@2,2,1,1
+= 1a77xmi1e | In this subsection, we will prove Theorem 1.1 and Corollary 1.2.
+The goal of this part | Theorem 1.1 and its corollary for three columns. | After this only the combination is left. | road@3
+= 14dnwm1c | First, consider the following special case of Theorem 3.3(b).
+A special case first | Take exactly $r+1$ parts. | Then each vector has only one 0. | miss@2,2,1,1
+= 1nrk7vxv | Let r\geq 1 , and let \lambda\in\mathbb{Z}^{r+1} .
+Lemma 3.4 | A list of $r+1$ integers. | They need not be sorted, and some may be negative. | miss@2,2,1,1
+= 1w2oocm2u | e_{\lambda}[h_{r}^{\perp}]=\begin{cases}\prod_{i=1}^{r+1}h_{¦\lambda¦/
+Only one product is left | The factors have the indices $|\lambda|/r-\lambda_i$. For even $r$ they are $h$, for odd $r$ they are $e$. | In the picture you see these numbers at the right side. | miss@2,2,1,1
+> $r=2,\ \lambda=(3,2,1):\ |\lambda|/r=3$ | the total number of vectors
+> $3-3,\ 3-2,\ 3-1=0,1,2$ | how often each vector is used
+> $e_3e_2e_1[h_2^\perp]=h_0h_1h_2=h_1h_2$ | $r$ is even, so $h$ appears
++ An engineer solves the same kind of system for the currents in a network: each equation contains all unknowns but one. Adding all equations gives the total at once, and then each unknown is one subtraction away.
+= 9ck8jl1w | Recall that we use the convention that h_{m}=e_{m}=0 for all m\in\math
+The convention helps | If an index is a fraction or negative, the factor is 0. | Then no solution exists, and the sum is empty as well. | miss@3,3,1,1
+= 16s16w3o | Apply Theorem 3.3(b) with \ell=r+1 .
+Use the last theorem | Put $\ell=r+1$ into part (b). | It is the smallest length with more than one vector. | mm@4,0
+= 9zm0ml2v | Note that \B(r+1,r)=\{j_{1},\ldots,j_{r+1}\} , where j_{i}\in\mathbb{N
+The vectors | $r+1$ places and $r$ ones: exactly one place has a 0. So there are $r+1$ vectors. | One can name each vector by the place of its 0. | wc@3,2,1
+= 1h5uh8mj | \sum_{j\in\B(r+1,r)}M(j)j=\lambda
+The condition | The vectors, taken $M(j)$ times, add up to $\lambda$. | This is now a system of $r+1$ equations. | miss@2,2,1,1
+= ip022b1f | appearing in Theorem 3.3(b) is equivalent to the statement that
+One equation for each place | The next line looks at place $i$. | All vectors have a 1 there, except one. | miss@2,2,1,1
+= 1ix0lygm | (M(j_{1})+\cdots+M(j_{r+1}))-M(j_{i})=\lambda_{i}
+All but one | The total number of vectors, minus the one with 0 at place $i$, gives $\lambda_i$. | So only the total is needed to find each number. | miss@2,2,1,1
+> $M_2+M_3=\lambda_1$ | vector 1 has a 0 at place 1
+> $M_1+M_3=\lambda_2,\quad M_1+M_2=\lambda_3$ | the other two places, for $r=2$
+= scow3p19 | This system of equations only has one solution; namely,
+One solution | The system can be solved in exactly one way. | Add all equations: $r$ times the total is $|\lambda|$. | miss@2,3,2,1
+= 1s213wmh | M(j_{i})=¦\lambda¦/r-\lambda_{i}.
+The solution | The total is $|\lambda|/r$. Subtract $\lambda_i$ to find how often vector $i$ is used. | It is only valid if all these numbers are whole and not negative. | miss@2,3,2,1
+> $2(M_1+M_2+M_3)=\lambda_1+\lambda_2+\lambda_3$ | add the three equations
+> $M_i=\frac{|\lambda|}2-\lambda_i$ | subtract one equation from the total
+= g7j7lmf | The lemma follows. ∎
+The lemma is proved | The one solution gives the one product. | Now Schur functions can be treated. | miss@2,3,2,1
+= 1h7wrby13 | Our strategy will be to compute s_{\lambda}[h_{r}^{\perp}] .
+The plan | Compute $s_\lambda[h_r^\perp]$. Its coefficients are the wanted plethysm coefficients. | One function answers the question for all $\mu$. | hall@3
+= k1t1hs12 | By the second Jacobi–Trudi identity (10), we have
+Write $s_\lambda$ with $e$ | The second Jacobi–Trudi identity gives a determinant of size $r+1$. | The condition $\lambda_1\le r+1$ is needed for this size. | jt@0,1
+= 1vhb6z22t | where \Delta=(1,2,3,\ldots,r+1) is the reverse staircase shape, and we
+Two names | $\Delta$ is the list $1,2,\dots,r+1$ here, and permutations are read as lists of numbers. | Then the index of each product can be written in a short way. | jt@3,1
+= 1u91x33o | Therefore, by Lemma 3.4, we have
+Use the lemma | Each product of $e$ becomes one product of $h$ or of $e$. | From here on the paper writes $\lambda_i$, but it must be $\lambda^T_i$, because the products belong to the columns of $\lambda$. | miss@2,2,1,1
+> $\lambda=(3,1),\ r=2,\ |\lambda|/r=2$ | an example for the slip
+> $\lambda^T=(2,1,1):\ 2-\lambda^T_i=0,1,1$ | gives $\mu=(1,1)$, which is right
+> $\lambda=(3,1,0):\ 2-\lambda_i=-1,1,2$ | taken literally one would get 0, which is wrong
+= 1rqm45x4x | Let us now simultaneously perform the changes of variables i\mapsto r+
+Read everything backwards | Rename the places from right to left and turn each permutation too. The sign of a permutation does not change by this. | After that the sum is again a determinant, with number (25). | jt@3,0
+= 6m6qmz43 | If ¦\lambda¦/r-\lambda_{1}\not\in\mathbb{N} , then the right-hand side
+A bad case | If the last number is negative or a fraction, a whole row of the table is 0. So all coefficients are 0. | Meant is again $\lambda^T_1$, the longest column. | miss@3,3,1,1
+= 1egb6iq3r | It is clear that if ¦\lambda¦/r-\lambda_{1}\not\in\mathbb{N} , then th
+It fits the theorem | In this case neither (a) nor (b) is possible. So the theorem says 0 as well. | Both cases contain the equation for the longest column. | box@2,8
+= m9v46x1n | Hence, we may assume that ¦\lambda¦/r-\lambda_{1}\in\mathbb{N} , which
+The good case | From now on this number is whole and not negative. | Then all others are too, because they are at least as large. | half@5,4,3,0
+= 1kko30a17 | \left(¦\lambda¦/r-\lambda_{r+1},\ldots,¦\lambda¦/r-\lambda_{1}\right)
+The new shape | The missing pieces, sorted from large to small. | They are the purple columns in the picture. As before, $\lambda^T$ is meant. | box@2,8
+= 19nr8gg12 | is a partition with zeroes appended to the end.
+It is a partition | Perhaps with zeros at the end. | So a Schur function belongs to it. | box@2,4
+= 12wjc392i | In this case, we may simplify the right-hand side of (25) using the Ja
+Determinants backwards | Now Jacobi–Trudi is used from the determinant to the Schur function. | With $h$ one gets the shape, with $e$ its transpose. | jt@0,0
+= 2tvpfb41 | s_{\lambda}[h_{r}^{\perp}]=\begin{cases}s_{\left(¦\lambda¦/r-\lambda_{
+One Schur function | The adjoint of plethysm by $h_r$ sends $s_\lambda$ to a single Schur function. | Usually one would expect a long sum. | box@2,8
++ Here all the signs vanish. A determinant with $(r+1)!$ terms goes in, and exactly one Schur function comes out. This only works because for $r+1$ columns each product turns into a single product.
+= 1thnbmnr | We conclude that if r is even, then
+Even $r$ | The coefficient for each $\mu$ can now be read off. | There is only one term to look at. | box@4,3
+= 66xqfp30 | \langle s_{\lambda},s_{\mu}[h_{r}]\rangle=\begin{cases}1&\mbox{if $\mu
+1 or 0 | It is 1 if $\mu$ is the shape of the missing pieces, otherwise 0. | With $\lambda=(3,1)$ and $r=2$ the columns are $2,1,1$. The missing pieces are $1,1,0$, so $\mu=(1,1)$. | pleth@1
+> $\lambda=(3,2,2,1),\ \lambda^T=(4,3,1),\ |\lambda|/2=4$ | the first example, backwards
+> $4-1,\ 4-3,\ 4-4=3,1,0$ | the missing pieces
+> $\mu=(3,1)$ | the shape one started with
+= 1536620j | and that if r is odd, then
+Odd $r$ | The same with the other case. | Only a transpose is added. | box@3,5
+= 1ocn71f31 | \langle s_{\lambda},s_{\mu}[h_{r}]\rangle=\begin{cases}1&\mbox{if $\mu
+1 or 0 again | Now $\mu$ must be the transpose of this shape. | For $r=3$ and $\mu=(1,1)$ one gets $\lambda=(3,3)$. | pleth@7
+= 1dlzrqf16 | This is easily seen to be equivalent to the theorem. ∎
+The theorem is proved | Solve the equation for $\lambda$ instead of $\mu$. Then one has the form of Theorem 1.1. | The check program confirms it for 443 pairs with $r\le5$. | box@2,8
+= iq6an22l | The first two equations follow from the basic properties of plethysm, 
+Proof of the corollary | $r=0$ and $r=1$ are simple rules of plethysm. The others are Theorem 1.1 with at most three columns. | $s_\mu[h_1]$ is $s_\mu$ itself. | half@5,4,3,0
+= iopxdr2d | In what follows, we will primarily use the following form of Corollary
+A handy form | The corollary is written with adjoints. | In this form it will be used in the next subsection. | parts4@1
+= 1asfdwk10 | Let \lambda be a partition with \lambda_{1}\leq 3 .
+Corollary 3.5 | A shape with at most three columns. | The numbers (26) to (30) belong to its five formulas. | half@5,4,3,0
+= e64rat.2 | For all r\geq 4 , we have the following.
+Large $r$ again | For $r\ge4$ only the empty shape gives something, namely 1. | So nearly all $h_r$ can be forgotten. | box@4,0
+= 13l641gq | In (28), we use the convention that
+A convention | In the formula for $h_2$ one must know what happens with bad numbers. | The next line says it. | half@4,3,2,0
+= 15y9jv525 | s_{(\lambda^{T}_{1}+\lambda^{T}_{2}-\lambda^{T}_{3})/2,(\lambda^{T}_{1
+The term is 0 | The three numbers are halves of sums and differences of the columns. | They are the missing pieces $|\lambda|/2-\lambda^T_i$. | half@4,3,2,0
+= e42t9313 | if (-\lambda^{T}_{1}+\lambda^{T}_{2}+\lambda^{T}_{3})/2\not\in\mathbb{
+When it is 0 | If the last number is negative or a fraction. | For the columns $4,3,2$ it is $1/2$. | half@4,3,2,0
+= qzqy1e10 | block 3.3. Performing the comultiplication
+3.3. Performing the comultiplication | Now the four pieces are combined. | This finishes the main theorem. | parts4@0
+= 1f8eesa1d | In this subsection, we will complete the proof of Theorem 1.3.
+The end of the proof | Theorem 1.3 is proved in this part. | All tools are ready. | road@5
+= 1aax9do1d | D=\operatorname{span}\{s_{\lambda}\,¦\,\lambda_{1}\leq 3\}\subseteq\La
+The narrow functions | $D$ contains all sums of Schur functions with at most three columns. | The letter has nothing to do with the determinant. | conj@13
+= 16c8oug45 | Because the Littlewood-Richardson coefficient c^{\lambda}_{\mu,\nu} is
+Cutting stays narrow | Parts of a narrow shape are narrow, too. | So one never leaves $D$ by cutting. | cut@3,5
+= 5f1u1no | \Delta^{(k)}(D)\subseteq D^{\otimes(k+1)}
+Also for many cuts | After $k$ cuts there are $k+1$ parts, all in $D$. | It follows by cutting again and again. | parts4@0
+= b0e61u1d | By (30), we have f[h_{r}^{\perp}]=\eta(\epsilon(f)) for all f\in D and
+Large $r$ gives nearly nothing | For $f$ in $D$ and $r\ge4$ only the constant term survives. | This is formula (30), written with maps. | box@4,0
+= 1eqrdf222 | (Recall that \eta and \epsilon are the unit and counit of \Lambda , re
+A reminder | $\epsilon$ reads the constant term, and $\eta$ makes a function of it again. | They were defined in Section 2.3. | cut@0,0
+= 1ve0oed15 | Therefore, by Proposition 2.11, for all f\in D , we have
+A chain of equalities | Take $1+h_1+\cdots+h_k$ and let $k$ grow. All parts from $h_4$ on do nothing. So four parts are left. | The last step puts them in the order 0, 3, 2, 1. The order does not matter, because the cutting is symmetric. | parts4@0
+> $s_\lambda\to\text{part}_0\cdot\text{part}_3\cdot\text{part}_2\cdot\text{part}_1$ | four parts remain
+> $h_0:\ H\text{ or }0,\quad h_3:\ e_r\text{ or }0$ | the two simple parts stand in front
+= 1ud2d8227 | Let us now apply (32) to the Schur function f=s_{\lambda} , where \lam
+Now a Schur function | Use the rule for $s_\lambda$ with at most three columns. | It is what the theorem asks for. | parts4@0
+= 1nx5whe14 | By the definition of comultiplication (7), we have
+How it is cut | The comultiplication is known for Schur functions. | It is used three times. | cut@3,5
+= 1m8jzqy2z | \Delta^{(3)}(s_{\lambda})=\sum_{\lambda^{(1)},\lambda^{(2)},\lambda^{(
+Four parts | Three shapes inside each other cut $\lambda$ into four parts. | From the inside: $\lambda^{(1)}$, then two rings, then the rest. | parts4@0
+= 1bq3z531f | where the sum is over all partitions \lambda^{(1)},\lambda^{(2)},\lamb
+All possible cuts | One adds over all chains of three shapes. Then four lines simplify the result. | In each line one more part is computed. | parts4@1
+= dwuygzx | where the sum is over all integers r\geq 0 .
+The range of $r$ | $r$ is the length of three equal columns. | It comes from the part that meets $h_3$. | parts4@2
+= hjibdai | For (34), we used 32 and 33.
+The first line | Combine the rule for sums with the cutting. | Each part now has its own adjoint. | parts4@0
+= 1qpen31d | For (35), we used 26.
+The part for $h_0$ | By (26) the first shape must be empty, and it gives the factor $H$. | So one sum disappears. | parts4@1
+= y6f6ldd | For (36), we used 29.
+The part for $h_3$ | By (29) the second shape has three equal columns of length $r$, and it gives $e_r$. | Now another sum has become a sum over the number $r$. | parts4@2
+= 19elsvkd | For (37), we used 27.
+The part for $h_1$ | By (27) this part does not change. | Only the part for $h_2$ is left. | parts4@4
+= 2qsx6t1k | Finally, we reindex the sum in 37 by taking \nu=(\lambda^{(3)})^{T} , 
+The last part | Call the columns of the third shape $\nu$. Without the three columns of length $r$ they are $\nu_i-r$. Then formula (28) gives the three halves. | $(\nu_1-r)+(\nu_2-r)-(\nu_3-r)=\nu_1+\nu_2-\nu_3-r$. | half@5,4,4,1
+> $\nu=(5,4,4),\ r=1:\ (4,3,3)$ | columns after removing one row of three boxes
+> $\frac{4+3-3}2,\ \frac{4-3+3}2,\ \frac{-4+3+3}2=2,2,1$ | the three halves
+> $2+2=4,\ 2+1=3,\ 2+1=3$ | check: the sums in pairs are the columns
+= 1rbyn8yp | proving (12) and thus Theorem 1.3.
+Everything is proved | This is formula (12), and so Theorem 1.3. | The check program confirms the theorem for 690 pairs of shapes. | parts4@5
+= mnkzgh10 | block 4. The combinatorial interpretation
+4. The combinatorial interpretation | The formula becomes a list of objects to count. | This is the answer to the restriction problem for three columns. | tup@4,9,5
+= 1k1qffk3b | We may now derive a combinatorial interpretation of the restriction co
+What comes | For $\lambda$ with at most three columns one can say what $r^\mu_\lambda$ counts. | One only has to expand the products. | tup@4,9,5
+= m6cz7e12 | Let \lambda,\mu be partitions with \lambda_{1}\leq 3 .
+Corollary 4.1 | Two shapes; $\lambda$ has at most three columns. | $\mu$ may have any shape. | tup@4,9,0
+= 12ubjyr1t | Then, r_{\lambda}^{\mu} is the number of tuples (r,\nu,\lambda^{(1)},\
+The number counts tuples | Each tuple has seven entries: a number, four shapes and two tableaux. | They describe a way from $\lambda$ to $\mu$ in several steps. | tup@4,9,5
+> $r=1,\ \nu=(2,2,1)$ | $\nu^T=(3,2)$ is removed from $\lambda=(3,2,1)$, one box is left
+> $\lambda^{(1)}=(1)\to\lambda^{(2)}=(2)$ | the content of $T^{(2)}$ is $(1)$
+> $(2)\to\lambda^{(3)}=(2,1)\to\mu=(3,2)$ | a vertical strip with 1 box, then a horizontal strip with 2 boxes
+= gb7r47g | r\geq 0 is an integer;
+Entry 1: a number | $r$ is 0 or larger. | It will be the size of a vertical strip. | tup@4,9,0
+= 7ayagg10 | \nu,\lambda^{(1)},\lambda^{(2)},\lambda^{(3)} are partitions;
+Entries 2 to 5: shapes | $\nu$ is a part of $\lambda$, seen by columns. The other three grow step by step. | They form a chain that ends just before $\mu$. | tup@4,9,0
+= 1dwg3o7w | (-\nu_{1}+\nu_{2}+\nu_{3}-r)/2 is a nonnegative integer;
+A condition | This number must be whole and not negative. | It is the smallest part of the content of $T^{(2)}$. | half@2,2,1,1
+= 1uqzb9j1t | T^{(1)} is a Littlewood–Richardson tableau of shape \lambda/\nu^{T} an
+Entry 6: the first tableau | It fills what is left of $\lambda$ after removing $\nu^T$. Its content is the first shape of the chain. | This expands the skew Schur function. | tup@4,9,1
+= 1enolmq2o | T^{(2)} is a Littlewood–Richardson tableau of shape \lambda^{(2)}/\lam
+Entry 7: the second tableau | It fills the step from $\lambda^{(1)}$ to $\lambda^{(2)}$. Its content consists of the three halves. | This expands the product of two Schur functions. | tup@4,9,2
+= 1u9ku1s14 | \lambda^{(3)}/\lambda^{(2)} is a vertical strip with r boxes;
+A vertical strip | $r$ new boxes, no two of them in one row. | It is the factor $e_r$ by Pieri’s rule. | tup@4,9,3
+= 1tf8cxqr | \mu/\lambda^{(3)} is a horizontal strip.
+A horizontal strip | The last boxes on the way to $\mu$, no two in one column. | It is the factor $H$: any number of boxes is allowed. | tup@4,9,4
+= a8at9v6z | This is the result of starting with Theorem 1.3, expanding each skew S
+Why this is right | Expand the four factors one after the other. Each expansion is known to count something. | For $\lambda=(3,2,1)$ and $\mu=(3,2)$ there are 13 tuples, and the coefficient is 13. | tup@4,9,5
++ With this the circle closes. The question was about spaces with many dimensions. The answer is a list of small pictures that one can draw on squared paper.
