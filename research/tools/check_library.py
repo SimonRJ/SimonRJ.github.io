@@ -169,7 +169,7 @@ def static_checks(problems, projects, six):
     check(pub.keys() == set(main), "Publication records and problem IDs differ")
     check(projects.keys() <= problems.keys(), "Orphan Lean project")
     paths = {"/problems/" + pid.lower() + ".html": pid for pid in [*six, *problems]}
-    statuses = {"Solved": "solved", "Disproved": "disproved", "Open": "open",
+    statuses = {"Solved": "solved", "Solved, with a gap in the proof": "solved", "Disproved": "disproved", "Open": "open",
                 "Open · partial": "partial", "Announced": "pending", "Proof proposed": "pending"}
     for row in register:
         pid = row["Problem"]

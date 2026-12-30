@@ -31,6 +31,7 @@ OUT = ROOT / "assets" / "problems.js"
 
 STATUS = {
     "Solved": ("solved", "Solved"),
+    "Solved, with a gap in the proof": ("solved", "Solved, with a gap in the proof"),
     "Disproved": ("disproved", "Disproved"),
     "Open": ("open", "Open"),
     "Open · partial": ("partial", "Partial"),

@@ -215,7 +215,7 @@ def main():
         return out
 
     counts = Counter(r["Mathematical status"] for r in rows)
-    order = ["Solved", "Disproved", "Announced", "Proof proposed", "Open · partial", "Open"]
+    order = ["Solved", "Solved, with a gap in the proof", "Disproved", "Announced", "Proof proposed", "Open · partial", "Open"]
     summary = " · ".join(f"{counts[k]} {k.lower().replace(' · partial', ' with partial results')}" for k in order if counts[k])
     with_files = [r["Problem"] for r in rows if (folder_of(r["Problem"]) / "project").is_dir()]
 
