@@ -1260,7 +1260,7 @@ window.PROBLEMS = [
 "solved_by": "Bringmann, Man and Rolen",
 "solved_year": 2022,
 "checked": true,
-"note": "First recorded in the OPAC post"
+"note": "First recorded in the OPAC post. One step of the 2022 proof has a gap"
 },
 "slots": [
 {
