@@ -21,7 +21,7 @@ function bound(n,v,pos,lA,cap){
   if(s===0&&cap!==undefined)p3*=cap/(lA[0]*(lA[0]-1));
   total+=Math.min(p1,p2,p3);
  }
- return total;
+ return total+1e-12; // so that exactly 1 never counts as less (it is exactly 1 for n=5, v=16, m=39)
 }
 const possible=(n,m)=>{const L=[];for(let v=2*n+1;v<=400;v++)if(schon(n,v)<=m&&rnd(n,v)<=m)L.push(v);return L};
 const plain=(n,m,v)=>{const r=Math.ceil(m*n*(n-1)/(v*(v-1))-1e-9);return bound(n,v,[],[m],m*(m-1)-r*(r-1))};
@@ -35,6 +35,9 @@ const ck=row(n=>{let m=2;const ok1=m=>{let best=9;for(let i=0;i<=500;i++){const 
 console.log('Cherkashin-Kozik ',ck.join());ok(ck.join()==='27,57,119,248,516','Table 1, row 2');
 const dg=row(n=>{let m=gr[n-5]-1;while(possible(n,m).every(v=>plain(n,m,v)<1))m++;return m});
 console.log('discrete greedy  ',dg.join());ok(dg.join()==='30,62,126,259,533','Table 1, row 3');
+// n=5: where the sum in (8) beats (5). v=25 needs (12): 30 edges, degrees at least 6 with sum 150, so all are 6 and gamma<=25*6*5=750.
+{const g=range=>range.filter(v=>plain(5,Math.max(schon(5,v),rnd(5,v)),v)<1),r=[];for(let v=11;v<=40;v++)r.push(v);const six=bound(5,25,[],[30],750);
+ ok(g(r).join()==='17,19,20,21,22,23,24'&&plain(5,30,25)>1&&six<1,'n=5: gain at '+g(r).join()+', and at 25 with gamma<=750: '+six.toFixed(4))}
 // one locked vertex
 const one=(n,m,v)=>{let w=0;for(let l=Math.ceil((v-1)/(n-1));l<=Math.floor(m*n/v);l++)w=Math.max(w,bound(n,v,[Math.ceil(v/2)],[m-l,l]));return w};
 const o1=row(n=>{let m=dg[n-5]-1;while(possible(n,m).every(v=>plain(n,m,v)<1||one(n,m,v)<1))m++;return m});
@@ -60,10 +63,10 @@ function open(n,m,v){
 }
 const opens=(n,m)=>possible(n,m).filter(v=>plain(n,m,v)>=1).flatMap(v=>open(n,m,v));
 for(const [n,m] of [[5,30],[6,63],[7,127],[8,262],[9,537]])ok(!opens(n,m).length,`m(${n}) >= ${m+1}: every hypergraph with ${m} edges has a good second vertex`);
-// three locked vertices, n=5, m=31: the three smallest degrees a<=b<=c, every pair in at least one edge (so vertex 1 has 4a-(v-1) repeats to give away), all orders and three places in the middle
+// three locked vertices, n=5, m=31: the three smallest degrees a<=b<=c, every pair in at least one edge (so a vertex of degree a has 4a-(v-1) repeats to give away), all orders and three places in the middle
 {const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];let worst=0,cases=0;const badc=[];
  for(const v of possible(5,31).filter(v=>plain(5,31,v)>=1)){const c=Math.ceil(v/2);
-  for(let a=Math.ceil((v-1)/4);a*v<=155;a++)for(let b=a;a+b*(v-1)<=155;b++)for(let d=b;a+b+d*(v-2)<=155;d++)for(let x=1;x<=a;x++)for(let y=1;y<=a&&x+y-2<=4*a-(v-1);y++)for(let z=1;z<=b;z++)for(let w=0;w<=Math.min(x,y,z);w++){
+  for(let a=Math.ceil((v-1)/4);a*v<=155;a++)for(let b=a;a+b*(v-1)<=155;b++)for(let d=b;a+b+d*(v-2)<=155;d++)for(let x=1;x<=a;x++)for(let y=1;y<=a&&x+y-2<=4*a-(v-1);y++)for(let z=1;z<=b&&x+z-2<=4*b-(v-1)&&y+z-2<=4*d-(v-1);z++)for(let w=0;w<=Math.min(x,y,z);w++){
    const L=[0,a-x-y+w,b-x-z+w,x-w,d-y-z+w,y-w,z-w,w];if(L.some(q=>q<0))continue;L[0]=31-L.reduce((p,q)=>p+q,0);if(L[0]<0)continue;
    cases++;let best=9;for(const p of perms){const M=Array(8).fill(0);for(let A=0;A<8;A++){let D=0;for(let i=0;i<3;i++)if(A>>i&1)D|=1<<p[i];M[D]+=L[A]}for(const s of [c-1,c-2,c])best=Math.min(best,bound(5,v,[s,s+1,s+2],M))}
    worst=Math.max(worst,best);if(best>=1)badc.push([v,a,b,d,x,y,z,w].join('/'))}}
@@ -71,6 +74,9 @@ for(const [n,m] of [[5,30],[6,63],[7,127],[8,262],[9,537]])ok(!opens(n,m).length
 // the worked case n=6, m=63
 ok(6*63===378&&39*9===351,'n=6: 378 and 351');console.log('     room above degree 9 for v=39..42:',[39,40,41,42].map(v=>378-9*v).join(),' excess pairs:',[39,40,41,42].map(v=>45-(v-1)).join());
 ok([39,40,41,42].every(v=>{const c=Math.ceil(v/2);return Math.min(bound(6,v,[c,c+1],[46,8,8,1]),bound(6,v,[c-1,c],[46,8,8,1]))<1}),'n=6: L1=L2=9, L12=1 works for v=39..42');
+// The paper says every degree is at least 9. Degree 8 needs a word: v=39 falls with one locked vertex. For v=40 and 41 vertex 1 has 40 meetings, so at
+// least 38 partners are met once, and one of these has degree at most 10 (else 38*11=418 > 378-8). That pair works.
+ok(bound(6,39,[20],[55,8])<1&&38*11>370&&[40,41].every(v=>[8,9,10].every(b=>Math.min(...[[0,1],[-1,0]].map(([i,j])=>bound(6,v,[Math.ceil(v/2)+i,Math.ceil(v/2)+j],[56-b,7,b-1,1])))<1)),'n=6: smallest degree 8 is excluded too');
 // Section 4, exact
 const fact=n=>{let z=1n;for(let i=2n;i<=BigInt(n);i++)z*=i;return z},cat=n=>B(2*n,n)/BigInt(n+1);
 let good=true;for(let n=2;n<=60;n++){const h=B(2*n+1,n);if(2n*h!==cat(n+1)*BigInt(n+2))good=false;if((cat(n)%2n===1n)!==(((n+1)&n)===0))good=false}ok(good,'half Catalan number, odd exactly for n=2^k-1 (n<=60)');

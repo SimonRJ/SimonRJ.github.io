@@ -1,0 +1,17 @@
+// OPAC-023: for systems with d states (the representations of SL2), the still directions of every group of swaps are counted from the weights of the
+// states alone; the marks on walks must give the same numbers. Also the symplectic word and the numbers of walks.
+module.exports = ({film, ok, S, sum}) => {
+const P = film('opac-023-problem'), T = (n, c) => ok.ok(c, 'opac-023 ' + n), span = n => [...Array(n).keys()];
+// weights of the states of k copies that every swap leaves alone: choose k of d states, order does not matter
+const sym = (d, k) => { const o = {}; const go = (from, left, w) => { if (!left) { o[w] = (o[w] || 0) + 1; return; } for (let i = from; i < d; i++) go(i, left - 1, w + d - 1 - 2 * i); }; go(0, k, 0); return o; }, times = (a, b) => { const o = {}; for (const x in a) for (const y in b) { const k = +x + +y; o[k] = (o[k] || 0) + a[x] * b[y]; } return o; };
+const still = (d, blocks, end) => { const w = blocks.reduce((a, k) => times(a, sym(d, k)), {0: 1}); return (w[end] || 0) - (w[end + 2] || 0); }, comps = n => n ? span(n).flatMap(k => comps(n - k - 1).map(r => [k + 1, ...r])) : [[]], cuts = c => c.slice(0, -1).reduce((a, x) => [...a, (a.at(-1) || 0) + x], []);
+const fits = (d, n, end, list, rule) => comps(n).every(c => still(d, c, end) === list.filter(w => rule(w).every(m => cuts(c).includes(m))).length);
+for (const n of [2, 3, 4, 5, 6]) for (const end of span(n + 1)) T('peaks ' + n + ' ' + end, fits(2, n, end, P.walks(2, n, end), P.peaks)); for (const n of [2, 3, 4, 5]) for (const end of span(2 * n + 1)) T('three states ' + n + ' ' + end, fits(3, n, end, P.walks(3, n, end), P.three));
+T('two walks', S(P.TWO.map(P.peaks).sort()) === '[[1,3],[2]]' && P.FIVE.length === 5 && S(P.free) === '[3,3,1,2]' && S(P.ALLOW) === '[[1],[2],[1,2],[1,3]]'); T('swap 1,2 with 3,4', still(2, [2, 2], 0) === 1 && still(2, [2, 1, 1], 0) === 1 && still(2, [1, 2, 1], 0) === 1 && still(2, [3, 1], 0) === 0);
+T('16 states', sum(P.walks(2, 4).map(w => w.at(-1) + 1)) === 16 && S(P.walks(2, 4).map(w => w.at(-1) + 1).sort()) === '[1,1,3,3,3,5]' && S(P.L2[4]) === '{"0":2,"2":3,"4":1}'); T('three states', P.TRI.length === 3 && S(P.TRI.map(P.three).map(String).sort()) === '["","1,3","2"]');
+// four states: the sets that are needed, found by taking away
+const need = (d, n, end) => { const all = comps(n).map(c => [cuts(c), still(d, c, end)]), ex = {}; all.sort((a, b) => a[0].length - b[0].length).forEach(([D, v]) => { ex[D.join()] = v - sum(all.filter(([E]) => E.length < D.length && E.every(x => D.includes(x))).map(([E]) => ex[E.join()])); }); return Object.entries(ex).filter(e => e[1]).map(([k, v]) => k + 'x' + v).sort(); };
+T('four states', S(need(4, 4, 0)) === S(P.NEED.map(d => d.join() + 'x1').sort()) && S(P.FOUR.map(w => w[2]).sort()) === '[0,2,4,6]' && P.FOUR.every(w => w[1] === 3 && w[3] === 3)); T('still or flips', [6, 4, 2, 0].every(h => still(4, [2], h) === P.STILL[h] && still(4, [1, 1], h) === 1)); T('green with green', P.NEED.filter(d => !d.includes(1)).length === 2);
+T('walks', P.GROW.every(([d, L]) => L.every((v, i) => v === sum(span((d - 1) * (i + 1) + 1).map(e => still(d, Array(i + 1).fill(1), e)))) && S(L.slice(0, 1)) === '[1]') && [2, 3, 4, 5].every(d => sum(P.walks(d, 5).map(w => w.at(-1) + 1)) === d ** 5));
+T('symplectic word', S(P.SHAPES) === '[[],[1],[1,1],[1],[2],[1]]' && S(P.symp(P.WORD)) === '[1,2,4]' && P.SHAPES.every(p => p.length < 3 && (p[1] || 0) <= (p[0] || 0))); T('grid', P.GRID.flat().sort().join('') === '12345' && [1, 1, 2, 1, 2].every((r, i) => P.GRID[r - 1].includes(i + 1)));
+};

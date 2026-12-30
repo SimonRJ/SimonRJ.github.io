@@ -15,9 +15,9 @@ Stanley’s list · Face numbers
 
 ## Status
 
-The bound holds through dimension four. A December 2026 preprint by De Loera and co-authors proves it in dimension five. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.
+The bound holds through dimension four. Two proofs from 2026 cover dimension five: a proposed proof that Kenta Kitamura posted on GitHub in October and a preprint by De Loera and co-authors from December. Neither has been refereed. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.
 
-Sources: [doi:10.37236/13956](https://doi.org/10.37236/13956) · [mathworld.wolfram.com](https://mathworld.wolfram.com/Kalais3dConjecture.html) · [arXiv 2612.32282](https://arxiv.org/abs/2612.32282) · [arXiv 2612.40105](https://arxiv.org/abs/2612.40105) · [arXiv 2612.45590](https://arxiv.org/abs/2612.45590)
+Sources: [doi:10.37236/13956](https://doi.org/10.37236/13956) · [mathworld.wolfram.com](https://mathworld.wolfram.com/Kalais3dConjecture.html) · [arXiv 2612.32282](https://arxiv.org/abs/2612.32282) · [github.com/KitaKen1/kalai-three-pow-five](https://github.com/KitaKen1/kalai-three-pow-five) · [arXiv 2612.40105](https://arxiv.org/abs/2612.40105) · [arXiv 2612.45590](https://arxiv.org/abs/2612.45590)
 
 ## Work in this folder
 

@@ -1299,7 +1299,7 @@ window.PROBLEMS = [
 "statement": "Theorem. For $n\\ge39$ and $0\\le m\\le n-3$, $$N(m,n)\\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton's conjecture holds: for all $n\\ge0$, $$\\frac{\\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\\qquad\\text{and}\\qquad\\frac{\\operatorname{Mrank}_{7n+5}(z)}{1+z+\\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.",
 "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
 "checked": true,
-"caveat": "The source cited here is an arXiv preprint."
+"caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case, so the step needs a repair. The check found no counterexample to the theorem."
 }
 }
 },
@@ -2038,7 +2038,7 @@ window.PROBLEMS = [
 "posed_year": 2003,
 "solved_by": "Xiong",
 "solved_year": 2026,
-"checked": false,
+"checked": true,
 "note": ""
 },
 "slots": [
@@ -2693,7 +2693,16 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-014-problem.mp4",
-"poster": "problems/videos/opac-014-problem.jpg"
+"poster": "problems/videos/opac-014-problem.jpg",
+"long": {
+"id": "opac-014-problem",
+"src": "/assets/long/opac-014-problem.js?v=93b785421a53",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -2756,7 +2765,16 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-015-problem.mp4",
-"poster": "problems/videos/opac-015-problem.jpg"
+"poster": "problems/videos/opac-015-problem.jpg",
+"long": {
+"id": "opac-015-problem",
+"src": "/assets/long/opac-015-problem.js?v=6b2b946db36c",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -3271,8 +3289,8 @@ window.PROBLEMS = [
 "posed_year": 2019,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "An older question; the OPAC post traces it to Aitken and Littlewood"
+"checked": true,
+"note": "Stated as a problem in the OPAC post. The question is older: the post cites work by Aitken (1937) and Littlewood (1958)"
 },
 "slots": [
 {
@@ -3743,7 +3761,16 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-023-problem.mp4",
-"poster": "problems/videos/opac-023-problem.jpg"
+"poster": "problems/videos/opac-023-problem.jpg",
+"long": {
+"id": "opac-023-problem",
+"src": "/assets/long/opac-023-problem.js?v=4a083303c17f",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -3810,13 +3837,25 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Interpret $K_{\\lambda,G}$ as the size of a (natural) subset of $\\operatorname{SYT}(\\lambda)$, for every permutation group $G\\le\\mathfrak S_n$. (For a Young subgroup $\\mathfrak S_\\nu$ one may take standardizations of SSYT of content $\\nu$; for the cyclic group $\\mathbb Z_n$ one may take the $T$ with $\\operatorname{maj}(T)\\equiv 0 \\pmod n$.)",
 "source": "OPAC post, 15 Dec 2019 (OPAC-024)",
-"checked": true
+"checked": true,
+"known": [
+"Three more families. The OPAC post also covers $\\mathbb Z_{n-1}$ acting on $[n]$ and the alternating subgroup of a Young subgroup, and it shows how to combine tableaux for $G$ and $H$ into tableaux for $G\\times H$."
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-024-problem.mp4",
-"poster": "problems/videos/opac-024-problem.jpg"
+"poster": "problems/videos/opac-024-problem.jpg",
+"long": {
+"id": "opac-024-problem",
+"src": "/assets/long/opac-024-problem.js?v=6bc5d2a481c2",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -3883,13 +3922,25 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Give a Schensted-like proof of $(*)$: a bijection between the orbits $\\Delta_\\mu$ and pairs $(P,Q)$ of tableaux of a common shape $\\lambda$, with $P$ semistandard of content $\\mu$ and $Q$ ranging over a set of $K_{\\lambda,G}$ standard tableaux of shape $\\lambda$ (as RSK does when $G$ is a Young subgroup). Already for $G=\\mathbb Z_n$, with $Q$ the SYT of major index divisible by $n$, this is open.",
 "source": "OPAC post, 15 Dec 2019 (OPAC-025)",
-"checked": true
+"checked": true,
+"known": [
+"Alternating subgroups of Young subgroups. The OPAC post says that a small change to the standardisation step of RSK gives the bijection in this case."
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-025-problem.mp4",
-"poster": "problems/videos/opac-025-problem.jpg"
+"poster": "problems/videos/opac-025-problem.jpg",
+"long": {
+"id": "opac-025-problem",
+"src": "/assets/long/opac-025-problem.js?v=64342a81df30",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -3966,7 +4017,16 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-026-problem.mp4",
-"poster": "problems/videos/opac-026-problem.jpg"
+"poster": "problems/videos/opac-026-problem.jpg",
+"long": {
+"id": "opac-026-problem",
+"src": "/assets/long/opac-026-problem.js?v=a1089cf92e13",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -4029,7 +4089,16 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-027-problem.mp4",
-"poster": "problems/videos/opac-027-problem.jpg"
+"poster": "problems/videos/opac-027-problem.jpg",
+"long": {
+"id": "opac-027-problem",
+"src": "/assets/long/opac-027-problem.js?v=c80ba9c7cd83",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -4102,7 +4171,16 @@ window.PROBLEMS = [
 "videos": {
 "problem": {
 "src": "problems/videos/opac-028-problem.mp4",
-"poster": "problems/videos/opac-028-problem.jpg"
+"poster": "problems/videos/opac-028-problem.jpg",
+"long": {
+"id": "opac-028-problem",
+"src": "/assets/long/opac-028-problem.js?v=78fb78f9cd1f",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -4124,18 +4202,19 @@ window.PROBLEMS = [
 "topic": "Symmetric functions",
 "status": "open",
 "label": "Open",
-"explain": "A December 2026 preprint exchanges area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.",
-"reviewed": "2026-12-16",
+"explain": "Two preprints from late 2026, by Hawkes and by Baek, Hwang, La and Yang, exchange area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
 "leanSupplement": "",
 "publication": {
 "label": "Partial results",
-"note": "The cited preprint concerns Dyck paths. The labelled problem remains open.",
-"url": "https://arxiv.org/abs/2612.06069"
+"note": "Two preprints from late 2026 concern Dyck paths without labels. The first is linked here. The labelled problem remains open.",
+"url": "https://arxiv.org/abs/2611.40274"
 },
 "sources": [
+"https://arxiv.org/abs/2611.40274",
 "https://arxiv.org/abs/2612.06069",
 "https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/"
 ],
@@ -4146,18 +4225,23 @@ window.PROBLEMS = [
 "posed_year": 2020,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "First recorded in the OPAC post"
+"checked": true,
+"note": "Stated for word parking functions in the OPAC post. The Dyck path case is older; it is an open problem in Haglund’s 2008 book"
 },
 "slots": [
 {
 "title": "Swap dinv and area: the shuffle theorem’s symmetry",
-"meta": "The cited preprint concerns Dyck paths. The labelled problem remains open.",
-"href": "https://arxiv.org/abs/2612.06069",
+"meta": "Hawkes’s preprint concerns Dyck paths without labels. The labelled problem remains open.",
+"href": "https://arxiv.org/abs/2611.40274",
 "state": "available",
 "badge": "Partial result",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Second bijection on Dyck paths (Baek, Hwang, La and Yang)",
+"href": "https://arxiv.org/abs/2612.06069"
+}
+],
+"kind": "paper"
 }
 ],
 "statement": {
@@ -4168,15 +4252,28 @@ window.PROBLEMS = [
 "$Z^\\sigma=\\prod_i z_i^{m_i(\\sigma)}$, where $m_i(\\sigma)$ is the number of labels equal to $i$.",
 "Shuffle theorem (Carlsson–Mellit): $\\operatorname{Frob}_{q,t}(R_n;Z)=\\sum_{\\sigma\\in\\mathcal{WP}_n}q^{\\operatorname{area}(\\sigma)}t^{\\operatorname{dinv}(\\sigma)}Z^\\sigma$, where $R_n$ is the diagonal coinvariant ring; the left side is symmetric in $q,t$."
 ],
-"statement": "Problem. Find a bijection $\\Phi:\\mathcal{WP}_n\\to\\mathcal{WP}_n$ with $$\\operatorname{area}(\\Phi(\\sigma))=\\operatorname{dinv}(\\sigma),\\qquad \\operatorname{dinv}(\\Phi(\\sigma))=\\operatorname{area}(\\sigma)$$ (and $Z^{\\Phi(\\sigma)}=Z^\\sigma$, so that it explains the $q,t$-symmetry of the right-hand side monomial by monomial). Even the case of ordinary parking functions, which gives the symmetry of $C_n(q,t)$ for labels $1,\\dots,n$, is open.",
+"statement": "Problem. Find a bijection $\\Phi:\\mathcal{WP}_n\\to\\mathcal{WP}_n$ with $$\\operatorname{area}(\\Phi(\\sigma))=\\operatorname{dinv}(\\sigma),\\qquad \\operatorname{dinv}(\\Phi(\\sigma))=\\operatorname{area}(\\sigma)$$ (and $Z^{\\Phi(\\sigma)}=Z^\\sigma$, so that it explains the $q,t$-symmetry of the right-hand side monomial by monomial). The case of ordinary parking functions, with labels $1,\\dots,n$, would already explain the symmetry of the Hilbert series of $R_n$. We know of no such bijection either.",
 "source": "OPAC post, 12 Jan 2020 (OPAC-029)",
-"checked": true
+"checked": true,
+"known": [
+"Dyck paths without labels. On 30 November 2026 Graham Hawkes posted a preprint (arXiv 2611.40274) with an involution on Dyck paths that exchanges area and dinv for every $n$. On 3 December Baek, Hwang, La and Yang posted a second bijection (arXiv 2612.06069), found with the Garsia–Milne involution principle. Either one explains the symmetry $C_n(q,t)=C_n(t,q)$ of the $q,t$-Catalan polynomial. Neither preprint has been refereed, and this site has not checked the proofs.",
+"Labels are still missing. These bijections act on bare paths. They do not say how to move the labels, so they do not give the map $\\Phi$ on word parking functions."
+]
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-029-problem.mp4",
-"poster": "problems/videos/opac-029-problem.jpg"
+"poster": "problems/videos/opac-029-problem.jpg",
+"long": {
+"id": "opac-029-problem",
+"src": "/assets/long/opac-029-problem.js?v=2ba4198af553",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -4535,11 +4632,11 @@ window.PROBLEMS = [
 "original": "https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/",
 "history": {
 "posed_by": "Gleb Nenashev",
-"posed_year": 2018,
+"posed_year": 2016,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": ""
+"checked": true,
+"note": "The conjecture for central algebras is in version 2 of arXiv:1509.08736 (March 2016). The question for internal algebras is in the 2020 OPAC post"
 },
 "slots": [
 {
@@ -4574,7 +4671,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-032-problem.jpg",
 "long": {
 "id": "opac-032-problem",
-"src": "/assets/long/opac-032-problem.js?v=b9d7b44b590c",
+"src": "/assets/long/opac-032-problem.js?v=aa00df988323",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4589,7 +4686,7 @@ window.PROBLEMS = [
 "bibtex": "@article{Nenashev2019classification,\n  author = {Nenashev, Gleb},\n  title = {Classification of External Zonotopal Algebras},\n  journal = {Electronic Journal of Combinatorics},\n  volume = {26},\n  number = {1},\n  pages = {Paper P1.32},\n  year = {2019},\n  doi = {10.37236/8299},\n  eprint = {1803.09966},\n  archivePrefix = {arXiv}\n}",
 "url": "https://doi.org/10.37236/8299",
 "checked": true,
-"note": "arXiv version 2018; the conjecture for the central case is in this paper. The full problem as numbered is stated in the OPAC post 'Isomorphisms of zonotopal algebras' (Gleb Nenashev, 8 March 2020)."
+"note": "The conjecture for the central case is in this paper and, earlier, in arXiv:1509.08736v2 (8 March 2016). The full problem as numbered is stated in the OPAC post 'Isomorphisms of zonotopal algebras' (Gleb Nenashev, 8 March 2020)."
 },
 "solutions": []
 }
@@ -5044,8 +5141,8 @@ window.PROBLEMS = [
 "topic": "Matrices & orders",
 "status": "pending",
 "label": "Announced",
-"explain": "Paul Zinn-Justin announced a rank-matrix criterion for selecting the half-turn symmetric matrices in the completion. In February 2025 he reported that his proof was unpublished.",
-"reviewed": "2026-12-16",
+"explain": "Paul Zinn-Justin announced a new description of the completion in a talk in April 2024. In February 2025 a comment by Zinn-Justin on the OPAC post said that a condition on rank matrices selects the right half-turn symmetric matrices. The comment does not state the condition and says that the work is unpublished.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -5107,17 +5204,26 @@ window.PROBLEMS = [
 "solution": {
 "formal": {
 "definitions": [],
-"statement": "Paul Zinn-Justin announced a description of $\\widehat{B_n}$ in terms of alternating sign matrices. In a subsequent comment on the OPAC post he described a condition on rank matrices selecting the required half-turn symmetric alternating sign matrices.",
+"statement": "Paul Zinn-Justin announced a description of $\\widehat{B_n}$ in terms of alternating sign matrices. A later comment by Zinn-Justin on the OPAC post says that a condition on rank matrices selects the required half-turn symmetric alternating sign matrices, and that the test suggested in the post is “pretty much” what the proof gives. The comment does not state the condition.",
 "source": "IPAM talk abstract (April 2024) and Zinn-Justin’s comment on OPAC-036 (23 February 2025)",
 "checked": true,
-"caveat": "These sources document the announcement. They do not give the proof."
+"caveat": "These sources document the announcement. They give neither the exact condition nor the proof."
 }
 }
 },
 "videos": {
 "problem": {
 "src": "problems/videos/opac-036-problem.mp4",
-"poster": "problems/videos/opac-036-problem.jpg"
+"poster": "problems/videos/opac-036-problem.jpg",
+"long": {
+"id": "opac-036-problem",
+"src": "/assets/long/opac-036-problem.js?v=f48316a272a1",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -5134,7 +5240,7 @@ window.PROBLEMS = [
 "bibtex": "@misc{ZinnJustin2024macneille,\n  author = {Zinn-Justin, Paul},\n  title = {The {M}ac{N}eille completion of the type {B} {B}ruhat poset},\n  howpublished = {Talk, IPAM Workshop II: Integrability and Algebraic Combinatorics, UCLA},\n  year = {2024},\n  note = {Workshop held 15--19 April 2024},\n  url = {https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598}\n}",
 "url": "https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598",
 "checked": true,
-"note": "Zinn-Justin discussed the criterion in a comment on the OPAC post on 23 February 2025."
+"note": "In a comment on the OPAC post on 23 February 2025, Zinn-Justin wrote that such a condition exists, but did not state it there."
 }
 ]
 }
@@ -5624,7 +5730,7 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "open",
 "label": "Open",
-"explain": "The bound holds through dimension four. A December 2026 preprint by De Loera and co-authors proves it in dimension five. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.",
+"explain": "The bound holds through dimension four. Two proofs from 2026 cover dimension five: a proposed proof that Kenta Kitamura posted on GitHub in October and a preprint by De Loera and co-authors from December. Neither has been refereed. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
@@ -5639,6 +5745,7 @@ window.PROBLEMS = [
 "https://doi.org/10.37236/13956",
 "https://mathworld.wolfram.com/Kalais3dConjecture.html",
 "https://arxiv.org/abs/2612.32282",
+"https://github.com/KitaKen1/kalai-three-pow-five",
 "https://arxiv.org/abs/2612.40105",
 "https://arxiv.org/abs/2612.45590"
 ],
@@ -5663,6 +5770,10 @@ window.PROBLEMS = [
 {
 "title": "Proof in dimension five (preprint)",
 "href": "https://arxiv.org/abs/2612.32282"
+},
+{
+"title": "Earlier proposed proof in dimension five (Kitamura, GitHub)",
+"href": "https://github.com/KitaKen1/kalai-three-pow-five"
 }
 ],
 "kind": "paper"
@@ -5678,7 +5789,8 @@ window.PROBLEMS = [
 "source": "Stanley survey, Problem 3",
 "checked": true,
 "known": [
-"Dimension five. A December 2026 preprint by De Loera, Fang, Guo, Lu, Morales, Yao and Zheng proves that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces, with equality exactly for Hanner polytopes. The authors used AI agents to formalise the proof in Lean. It has not been refereed, and this site has not rerun the Lean proof.",
+"Dimension five, long proof. On 11 October 2026 Kenta Kitamura posted a long proposed proof on GitHub that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces. It was written with the help of AI tools, and its Lean version passed the author’s own public checks. The author says that no full independent check of the mathematics has been completed. It has not been refereed, and this site has not rerun the Lean proof.",
+"Dimension five, short proof. A December 2026 preprint by De Loera, Fang, Guo, Lu, Morales, Yao and Zheng proves that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces, with equality exactly for Hanner polytopes. The authors used AI agents to formalise the proof in Lean. It has not been refereed, and this site has not rerun the Lean proof.",
 "Every dimension, with a smaller base. A December 2026 preprint by Bondarenko and Poliakova gives at least $(3\\sqrt3\\,\\pi)^{d/4}$ nonempty faces. This is more than $2.01^d$, still far below $3^d$.",
 "Mirror symmetry. Chambers and Portnoy proved the bound for polytopes symmetric under reflection in every coordinate hyperplane. A December 2026 preprint by Sanyal extends this to a class of lattices and proves Stanley’s more general form of the conjecture there."
 ]
@@ -5690,7 +5802,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-03-problem.jpg",
 "long": {
 "id": "stanley-03-problem",
-"src": "/assets/long/stanley-03-problem.js?v=afdf4228f8df",
+"src": "/assets/long/stanley-03-problem.js?v=a6ccf836b85a",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6744,8 +6856,8 @@ window.PROBLEMS = [
 "posed_year": 1999,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "First stated in Stanley’s 1999 survey"
+"checked": true,
+"note": "Stated in Stanley’s survey, version of 24 September 1999"
 },
 "slots": [],
 "statement": {
@@ -6815,8 +6927,8 @@ window.PROBLEMS = [
 "posed_year": 1988,
 "solved_by": "Mark Haiman",
 "solved_year": 2000,
-"checked": false,
-"note": ""
+"checked": true,
+"note": "The conjecture is on page 163 of Macdonald’s paper"
 },
 "slots": [
 {
@@ -7199,8 +7311,8 @@ window.PROBLEMS = [
 "posed_year": 1999,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "First stated in Stanley’s 1999 survey"
+"checked": true,
+"note": "Stated in Stanley’s survey, version of 24 September 1999"
 },
 "slots": [
 {
@@ -7287,8 +7399,8 @@ window.PROBLEMS = [
 "posed_year": 1992,
 "solved_by": "Qiyue Tang",
 "solved_year": 2026,
-"checked": false,
-"note": ""
+"checked": true,
+"note": "Conjecture 2.1 in Stembridge’s paper"
 },
 "slots": [
 {
@@ -8429,7 +8541,7 @@ window.PROBLEMS = [
 "solved_by": "Adiprasito, Huh and Katz; Divoux, Lowen and Wang",
 "solved_year": 2026,
 "checked": false,
-"note": "The first two parts were settled in 2015"
+"note": "Read asked about graphs in 1968 and Rota about flats in 1970. The first two parts were settled in 2015. The first papers by Welsh and Mason have not been checked directly"
 },
 "slots": [
 {
@@ -9592,7 +9704,7 @@ window.PROBLEMS = [
 "statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors rule out maximisers with zero entries. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
 "source": "Dai et al. (2026), introduction and main theorem",
 "checked": true,
-"caveat": "The external Lean proof takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
+"caveat": "A check for this library could not confirm one step of the preprint by Dai and co-authors. For $n\\ge5$ it needs a best matrix with exactly two zeros, and the lemma it cites does not give this if every best matrix has more zeros. For $n=5$ and $n=6$ that paper has no second proof. The external Lean proof covers every size and takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
 }
 }
 },

@@ -321,7 +321,10 @@ def check_math(problems):
       if (problem.slots.some(s => s.guide)) {
         const guide = JSON.parse(require('fs').readFileSync('problems/guides/'+id.toLowerCase()+'.json','utf8'));
         render(guide);
-        global.window = {};
+        // Pictures for the sentence notes use the toolbox of written.js, which needs a page. Only the guide's own scenes are drawn here.
+        const any = new Proxy(function () {}, {get: (o, k) => k === Symbol.toPrimitive ? () => '' : any, apply: () => any, construct: () => any});
+        global.W = global.document = any;
+        global.window = {W};
         require('./assets/papers/'+id.toLowerCase()+'-viz.js');
         const scenes = window.paperScenes;
         const used = new Set(guide.sections.flatMap(s=>s.parts.map(p=>p.viz)).filter(v=>v && v!=='example'));
