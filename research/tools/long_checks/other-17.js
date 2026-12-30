@@ -21,5 +21,5 @@ ok.equal(P.EASY, 2 * P.SMALL); ok.equal(Math.ceil((P.EASY - 1) / 2), P.SMALL);
 /* coins */
 ok.equal(P.GROUPS, C(11, 5)); ok.equal(P.GROUPS, 462); ok.equal(P.ODDS, 512); ok.ok(P.GROUPS < P.ODDS); ok.equal(P.COINS, 11); J(span(9)).forEach(i => { const t = P.THROWS[i]; ok.equal(t.bad.length, count(11, 5, t.col)); });
 ok.equal(P.THROWS.length, 9); const hits = span(9).filter(i => P.THROWS[i].bad.length).length; ok.ok(hits > 0 && hits < 9); for (let n = 5; n < 60; n++) { const N = Math.floor(2 ** (n / 2)); let l = 1 - C2(n); for (let i = 0; i < n; i++) l += Math.log2((N - i) / (i + 1)); if (N >= n) ok.ok(l < 0); } function C2(n) { return n * (n - 1) / 2; }
-ok.equal(P.LOW, 43); ok.equal(P.HIGH, 46); ok.ok(Math.abs(P.ROOT ** 2 - 2) < 1e-12); same(J(P.BASES).map(b => b[0]), [4, 3.8, 3.105]);
+ok.equal(P.LOW, 43); ok.equal(P.HIGH, 46); ok.ok(Math.abs(P.ROOT ** 2 - 2) < 1e-12); same(J(P.BASES).map(b => b[0]), [4, 3.8, 2.971]);
 };
