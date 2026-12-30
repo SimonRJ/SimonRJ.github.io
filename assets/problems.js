@@ -1299,7 +1299,7 @@ window.PROBLEMS = [
 "statement": "Theorem. For $n\\ge39$ and $0\\le m\\le n-3$, $$N(m,n)\\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton's conjecture holds: for all $n\\ge0$, $$\\frac{\\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\\qquad\\text{and}\\qquad\\frac{\\operatorname{Mrank}_{7n+5}(z)}{1+z+\\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.",
 "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
 "checked": true,
-"caveat": "The source cited here is an arXiv preprint."
+"caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case, so the step needs a repair. The check found no counterexample to the theorem."
 }
 }
 },
@@ -9592,7 +9592,7 @@ window.PROBLEMS = [
 "statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors rule out maximisers with zero entries. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
 "source": "Dai et al. (2026), introduction and main theorem",
 "checked": true,
-"caveat": "The external Lean proof takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
+"caveat": "A check for this library could not confirm one step of the preprint by Dai and co-authors. For $n\\ge5$ it needs a best matrix with exactly two zeros, and the lemma it cites does not give this if every best matrix has more zeros. For $n=5$ and $n=6$ that paper has no second proof. The external Lean proof covers every size and takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
 }
 }
 },
