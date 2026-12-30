@@ -8909,7 +8909,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-01-problem.jpg",
 "long": {
 "id": "other-01-problem",
-"src": "/assets/long/other-01-problem.js?v=140d5996c2e4",
+"src": "/assets/long/other-01-problem.js?v=9ba72f0a14b1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8922,7 +8922,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-01-solution.jpg",
 "long": {
 "id": "other-01-solution",
-"src": "/assets/long/other-01-solution.js?v=0a289f61e90c",
+"src": "/assets/long/other-01-solution.js?v=76a2fa54dc86",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9047,7 +9047,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-problem.jpg",
 "long": {
 "id": "other-02-problem",
-"src": "/assets/long/other-02-problem.js?v=c509d01e9885",
+"src": "/assets/long/other-02-problem.js?v=60add476b74c",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9302,7 +9302,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-03-problem.jpg",
 "long": {
 "id": "other-03-problem",
-"src": "/assets/long/other-03-problem.js?v=7cc59edf69ef",
+"src": "/assets/long/other-03-problem.js?v=4811f2d6ad9c",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9315,7 +9315,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-03-partial.jpg",
 "long": {
 "id": "other-03-partial",
-"src": "/assets/long/other-03-partial.js?v=049e56060d9c",
+"src": "/assets/long/other-03-partial.js?v=1c87314d0502",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9479,7 +9479,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-04-problem.jpg",
 "long": {
 "id": "other-04-problem",
-"src": "/assets/long/other-04-problem.js?v=e8c9ad80d77f",
+"src": "/assets/long/other-04-problem.js?v=1be8b8433f5f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9492,7 +9492,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-04-partial.jpg",
 "long": {
 "id": "other-04-partial",
-"src": "/assets/long/other-04-partial.js?v=52f1417969bf",
+"src": "/assets/long/other-04-partial.js?v=17c0baf36c0e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
