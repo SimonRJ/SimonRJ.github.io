@@ -80,7 +80,7 @@ The [axiom audit](audit.txt) shows that every result depends only on `propext`, 
 
 OPAC-001 asks for a *natural*, *explicit* rule, and Lean has no way to define "natural". `nonempty_rankCycle_iff` makes the gap precise. Once the rank classes are known to be equal, a rank cycle always exists, for example by sorting each class and matching the k-th member to the k-th. A Lean proof of that construction would be correct but would not answer the question.
 
-Dyson's equidistribution theorem itself (`DysonRank5`, `DysonRank7`) is stated but **not** formalised here.
+This earlier work proves Dyson's equidistribution theorem in full for mod 5 (`OPAC001.DysonMap.dysonRank5`). For mod 7 it states the theorem (`DysonRank7`) and proves it for n = 5, 12, 19 and 26 (`dysonRank7_upTo`), but **not** for every n.
 
 ## Research log
 
