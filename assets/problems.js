@@ -5699,7 +5699,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-03-problem.jpg",
 "long": {
 "id": "stanley-03-problem",
-"src": "/assets/long/stanley-03-problem.js?v=afdf4228f8df",
+"src": "/assets/long/stanley-03-problem.js?v=9dbf3aba98ff",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
