@@ -9262,7 +9262,7 @@ window.PROBLEMS = [
 "kind": "lean"
 },
 {
-"title": "Rows of the character table that are almost all negative",
+"title": "Almost every entry can be negative: the extreme rows of the character table",
 "meta": "Simon Watts · paper with the Lean source · not peer reviewed",
 "href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf",
 "state": "available",
@@ -9470,8 +9470,8 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "S. Watts, Rows of the character table that are almost all negative, preprint with Lean 4 source, GitHub (30 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
-"bibtex": "@misc{Watts2026negative,\n  author = {Watts, Simon},\n  title = {Rows of the character table that are almost all negative},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-03},\n  note = {30 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-03}\n}",
+"text": "S. Watts, Almost every entry can be negative: the extreme rows of the character table, preprint with Lean 4 source, GitHub (30 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
+"bibtex": "@misc{Watts2026negative,\n  author = {Watts, Simon},\n  title = {Almost every entry can be negative: the extreme rows of the character table},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-03},\n  note = {30 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-03}\n}",
 "url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
 "pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-03/paper.pdf",
 "checked": true,
