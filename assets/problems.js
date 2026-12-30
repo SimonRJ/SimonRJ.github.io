@@ -8674,8 +8674,8 @@ window.PROBLEMS = [
 "topic": "Real zeros & total positivity",
 "status": "solved",
 "label": "Solved",
-"explain": "All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.",
-"reviewed": "2026-12-16",
+"explain": "All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that log-concavity can fail, and Divoux, Lowen and Wang then showed that even unimodality can fail.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -8687,17 +8687,19 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/1511.02888",
-"https://arxiv.org/abs/2607.22515"
+"https://arxiv.org/abs/2607.02208",
+"https://arxiv.org/abs/2607.22515",
+"https://arxiv.org/abs/2407.18974"
 ],
 "page": "/problems/stanley-25.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=26",
 "history": {
 "posed_by": "Read, Rota, Welsh and Mason",
 "posed_year": 1968,
-"solved_by": "Adiprasito, Huh and Katz; Divoux, Lowen and Wang",
+"solved_by": "Adiprasito, Huh and Katz; Larson; Divoux, Lowen and Wang",
 "solved_year": 2026,
-"checked": false,
-"note": "Read asked about graphs in 1968 and Rota about flats in 1970. The first two parts were settled in 2015. The first papers by Welsh and Mason have not been checked directly"
+"checked": true,
+"note": "Read asked about graphs in 1968. Welsh raised the question about independent sets at a conference in Oxford in 1969, printed in 1971. Rota asked about flats in 1970. In 1972 Mason proposed the stronger, log-concave forms. The dates for Welsh and Mason come from a 2024 survey of Welsh’s work by Farr, Mayhew and Oxley and from the reference lists of the solution papers. The first two parts were settled in 2015, and the third in 2026"
 },
 "slots": [
 {
@@ -8746,10 +8748,10 @@ window.PROBLEMS = [
 "solution": {
 "formal": {
 "definitions": [],
-"statement": "Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota's 1970 unimodality conjecture.",
+"statement": "Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota's 1970 unimodality conjecture. Three weeks earlier, Larson had shown that these numbers need not be log-concave, even for a graph.",
 "source": "arXiv:1511.02888 (Ann. of Math. 188 (2018)), abstract; arXiv:2607.22515, abstract",
 "checked": true,
-"caveat": "The flats counterexample (c) is an unrefereed 2026 preprint."
+"caveat": "Both preprints on flats (c), by Larson and by Divoux, Lowen and Wang, are from July 2026 and not refereed."
 }
 }
 },
