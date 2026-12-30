@@ -15,15 +15,16 @@ class Long extends Pen {
   end() { for (const [k, n] of this.notes) if (!this.used.has(k)) n.el.style.display = 'none'; }
   // Make a note once and measure it: half its width and height are in n.size.
   note(words, o = {}) {
-    const {w = 250, size = 18.5, tone = '', align = 'center'} = o, key = words + '|' + size + tone + w;
+    const {w = 250, size = 18.5, tone = '', align = 'center'} = o, key = words + '|' + size + tone + w + (o.over ? 'o' : '');
     let n = this.notes.get(key);
-    if (!n) { const el = node('div', {class: 'fn ' + tone}, this.layer); el.innerHTML = rich(words); el.style.cssText = `max-width:${w / W * 100}cqw;font-size:${size / W * 100}cqw;text-align:${align}`; this.notes.set(key, n = {el, size: null}); }
+    if (!n) { const el = node('div', {class: 'fn ' + tone + (o.over ? ' over' : '')}, this.layer); el.innerHTML = rich(words); el.style.cssText = `max-width:${w / W * 100}cqw;font-size:${size / W * 100}cqw;text-align:${align}`; this.notes.set(key, n = {el, size: null}); }
     this.used.add(key); if (n.el.style.display) n.el.style.display = ''; n.size ??= [n.el.offsetWidth / this.unit / 2, n.el.offsetHeight / this.unit / 2]; return n;
   }
-  // A note centred on (x, y), shown with strength k. o: w widest, size, tone ('' box, 'bare' no box, 'gold', 'blue', 'red', 'big'), to: [x, y] an arrow to there, bend, align
+  // A note centred on (x, y), shown with strength k. o: w widest, size, tone ('' box, 'bare' no box, 'gold', 'blue', 'red', 'big'), to: [x, y] an arrow to there, bend, align, over: true if it is meant to lie on top of the picture
   say(k, x, y, words, o = {}) {
     if (this.log) { if (k > .5) this.log(words); return; }
     if (k <= 0) return;
+    if (this.cam) { const cam = this.cam; [x, y] = cam([x, y]); if (o.to) o = {...o, to: cam(o.to)}; this.cam = null; this.c.save(); this.c.setTransform(this.fine, 0, 0, this.fine, 0, 0); this.say(k, x, y, words, o); this.c.restore(); this.cam = cam; return; }
     const {to, bend = 0, ink = C.rust} = o, n = this.note(words, o), st = n.el.style;
     st.left = x / W * 100 + '%'; st.top = y / H * 100 + '%'; st.opacity = Math.min(1, k * this.c.globalAlpha);
     if (to) { const [a, b] = n.size, dx = to[0] - x, dy = to[1] - y, f = Math.min((a + 3) / Math.max(1e-6, Math.abs(dx)), (b + 3) / Math.max(1e-6, Math.abs(dy))); if (f < 1) this.fade(k, () => this.hop([x + dx * f, y + dy * f], to, bend, Math.max(.05, ease(k)), ink, 2.6)); }
@@ -36,6 +37,10 @@ class Long extends Pen {
     all.forEach((v, i) => { const here = all.slice(0, i).filter(u => u.end === undefined || u.end > v.from); let room = bottom - top - v.h - sum(here.map(u => u.h + gap)); for (const u of here) { if (room >= 0) break; u.end = v.from - .45; room += u.h + gap; } });
     let y = top; for (const v of all) { const k = on(s, v.from, v.end); if (k <= 0) continue; this.say(k, x, y + v.h / 2, v.words, v.full); y += (v.h + gap) * (v.end === undefined ? 1 : 1 - go(s, v.end, v.end + .4)); }
   }
+  // A camera: everything drawn in f is seen zoom times as big, with the point (x, y) in the middle. Notes in f stay readable and keep pointing at the right place.
+  view(zoom, x, y, f) { const c = this.c, was = this.cam, near = p => [(p[0] - x) * zoom + W / 2, (p[1] - y) * zoom + H / 2]; c.save(); c.translate(W / 2, H / 2); c.scale(zoom, zoom); c.translate(-x, -y); this.cam = was ? p => was(near(p)) : near; f(); c.restore(); this.cam = was; }
+  // A spotlight: all but the frame [x, y, w, h] turns pale.
+  dim(k, [x, y, w, h], much = .78) { this.fade(k * much, () => { this.box(0, 0, W, y, '#fff', null, 0); this.box(0, y + h, W, H - y - h, '#fff', null, 0); this.box(0, y, x, h, '#fff', null, 0); this.box(x + w, y, W - x - w, h, '#fff', null, 0); }); }
   // Attention: a soft pulsing frame, or ring, around something.
   glow(k, x, y, w, h, s = 0, colour = C.rust, r = 8) { const p = 2 + 2 * Math.sin(s * 4) ** 2; this.fade(k, () => { this.fade(.25, () => this.box(x - p - 2, y - p - 2, w + 2 * p + 4, h + 2 * p + 4, null, colour, r + 4, 5)); this.box(x - p, y - p, w + 2 * p, h + 2 * p, null, colour, r, 2.6); }); }
   halo(k, x, y, r, s = 0, colour = C.rust) { const p = 1.5 + 2 * Math.sin(s * 4) ** 2; this.fade(k, () => { this.fade(.25, () => this.disc(x, y, r + p + 3, null, colour, 5)); this.disc(x, y, r + p, null, colour, 2.6); }); }

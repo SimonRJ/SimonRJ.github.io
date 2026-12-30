@@ -1,18 +1,29 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Layout check</title><base href="../"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/theme.css"><link rel=stylesheet href="assets/katex/katex.min.css"><link rel=stylesheet href="assets/long/kit.css"><script src="assets/katex/katex.min.js"></script><script src="assets/films/kit.js"></script><script src="assets/long/kit.js"></script></head><body style="margin:0;background:#fff;overflow:hidden"><script>
 // Runs the same look as research/tools/check_long.py (its LOOK is pasted here unchanged), then draws contact sheets.
 const LOOK = v => { const f = F.film; f.seek(v); const box = document.querySelector('.long-stage').getBoundingClientRect(), u = box.width / 640, out = [];
- const ns = [...document.querySelectorAll('.fn')].filter(e => e.style.display !== 'none' && +e.style.opacity > .6).map(e => { const r = e.getBoundingClientRect(), b = e.classList.contains('bare') || e.classList.contains('big') ? 2 : 0; return {t: e.textContent.slice(0, 34), l: r.left - box.left + b, r: r.right - box.left - b, a: r.top - box.top + b, b: r.bottom - box.top - b}; });
+ const ns = [...document.querySelectorAll('.fn')].filter(e => e.style.display !== 'none' && +e.style.opacity > .6).map(e => { const r = e.getBoundingClientRect(), b = e.classList.contains('bare') || e.classList.contains('big') ? 2 : 0; return {over: e.classList.contains('over'), t: e.textContent.slice(0, 34), l: r.left - box.left + b, r: r.right - box.left - b, a: r.top - box.top + b, b: r.bottom - box.top - b}; });
+ for (const e of document.querySelectorAll('.fn')) if (e.style.display !== 'none' && +e.style.opacity > .6) { const b = e.getBoundingClientRect(); for (const k of e.querySelectorAll('.katex-html .base')) { const r = k.getBoundingClientRect(); if (r.right > b.right - 1 || r.left < b.left + 1 && !e.classList.contains('bare')) { out.push('formula cut off: ' + e.textContent.slice(0, 34)); break; } } }
  for (const n of ns) if (n.l < 1 || n.a < 1 || n.r > box.width - 1 || n.b > box.height - 1) out.push('outside: ' + n.t + ' ' + [n.l, n.a, n.r, n.b].map(q => Math.round(q / u)));
  ns.forEach((n, i) => ns.slice(i + 1).forEach(m => { const w = Math.min(n.r, m.r) - Math.max(n.l, m.l), h = Math.min(n.b, m.b) - Math.max(n.a, m.a); if (w > 1 && h > 1) out.push('overlap: ' + n.t + ' / ' + m.t); }));
  const c = f.pen.canvas, z = c.width / box.width, x = c.getContext('2d');
- for (const n of ns) { const w = Math.floor((n.r - n.l - 4) * z), h = Math.floor((n.b - n.a - 4) * z); if (w < 2 || h < 2) continue; const d = x.getImageData(Math.floor((n.l + 2) * z), Math.floor((n.a + 2) * z), w, h).data; let k = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 90) k++; if (k > d.length / 16 * .012) out.push('covers a drawing: ' + n.t); }
+ for (const n of ns) { if (n.over) continue; const w = Math.floor((n.r - n.l - 4) * z), h = Math.floor((n.b - n.a - 4) * z); if (w < 2 || h < 2) continue; const d = x.getImageData(Math.floor((n.l + 2) * z), Math.floor((n.a + 2) * z), w, h).data; let k = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 90) k++; if (k > d.length / 16 * .012) out.push('covers a drawing: ' + n.t); }
  if (document.querySelector('.katex-error')) out.push('bad mathematics: ' + document.querySelector('.katex-error').textContent); return out; };
-const q = new URLSearchParams(location.search), films = q.get('film').split(','), errors = [];
+const REVIEW = async ([id, step]) => {
+ const f = longFilms.LONG[id], h = document.getElementById('x'), F = longFilms.play(h, f), pen = F.pen, starts = F.starts, out = [];
+ await document.fonts.ready; pen.fit(); const c = document.createElement('canvas'); c.width = 160; c.height = 108; const x = c.getContext('2d', {willReadFrequently: true});
+ let hits = 0; const proto = Object.getPrototypeOf(pen); for (const n of ['glow', 'halo', 'span']) { const was = proto[n]; pen[n] = function (k, ...r) { if (k > .5) hits++; return was.call(this, k, ...r); }; }
+ const say = proto.say; pen.say = function (k, X, Y, w, o = {}) { if (k > .5 && o.to) hits++; return say.call(this, k, X, Y, w, o); };
+ const snap = v => { F.seek(v); x.clearRect(0, 0, 160, 108); x.drawImage(pen.canvas, 0, 0, 160, 108); return x.getImageData(0, 0, 160, 108).data; };
+ for (let i = 0; i < f.scenes.length; i++) { const T = f.scenes[i][0]; let last = null, moved = 0, n = 0, point = 0, ink = 0, side = 0, looks = 0;
+  for (let s = .6; s < T - .1; s += step) { hits = 0; const d = snap(starts[i] + s); if (hits) point++; let on = 0, diff = 0; for (let j = 3; j < d.length; j += 4) { if (d[j] > 60) on++; if (last && Math.abs(d[j] - last[j]) + Math.abs(d[j - 1] - last[j - 1]) + Math.abs(d[j - 2] - last[j - 2]) + Math.abs(d[j - 3] - last[j - 3]) > 60) diff++; } if (last) { n++; if (diff > 14) moved++; } last = d; ink = Math.max(ink, on / 17280);
+   const b = [...h.querySelectorAll('.fn')].filter(e => e.style.display !== 'none' && +e.style.opacity > .6 && !e.classList.contains('big')).map(e => [parseFloat(e.style.left), parseFloat(e.style.top)]); if (b.length > 1) { looks++; const L = b.filter(p => p[0] > 74 || p[0] < 26), same = L.filter(p => Math.abs(p[0] - L[0][0]) < 2).length; if (same > 1 && same >= b.length * .7) side++; } }
+  out.push({t: T, move: moved / Math.max(1, n), point: point > 0, ink, side: looks > 0 && side / looks > .5}); }
+ return out; };
+const q = new URLSearchParams(location.search), film = q.get('film'), errors = [];
 addEventListener('error', e => errors.push(e.message || 'load error ' + (e.target.src || e.target.href)), true); const ce = console.error; console.error = (...a) => { errors.push(a.join(' ')); ce(...a); };
 const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 (async () => {
-  const all = []; for (const film of films) {
-  errors.length = 0; await add('assets/long/' + film + '.js');
+  await add('assets/long/' + film + '.js');
   const f = longFilms.LONG[film], out = document.createElement('pre'); out.id = 'report';
   const make = w => { const d = document.createElement('div'); d.style.cssText = 'width:' + w + 'px'; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; };
   if (q.has('sheet')) {
@@ -33,7 +44,8 @@ const add = src => new Promise((ok, no) => { const s = document.createElement('s
   if (!(270 <= total && total <= 345)) { seen.set('length', 0); lines.push(film + ' lasts ' + total + ' seconds, not about five minutes'); }
   const text = await (await fetch('assets/long/' + film + '.js')).arrayBuffer(), sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', text))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
   lines.push(film + ' ' + Math.floor(total / 60) + ':' + String(Math.floor(total % 60)).padStart(2, '0') + ' ' + starts.length + ' scenes ' + (seen.size || errors.length ? 'PROBLEMS' : 'ok') + ' sha ' + sha);
-  d.remove(); out.textContent = lines.join('\n'); all.push(...lines); }
-  const out = document.createElement('pre'); out.id = 'report'; out.textContent = all.join('\n'); document.body.append(out); document.title = 'check done';
+  d.remove(); { const h = make(640); h.id = 'x'; const sc = await REVIEW([film, .5]); h.remove(); const n = sc.length, T = sc.reduce((a, q) => a + q.t, 0), move = sc.reduce((a, q) => a + q.move * q.t, 0) / T, point = sc.filter(q => q.point).length / n, bare = sc.filter(q => q.ink < .012).length, side = sc.filter(q => q.side).length;
+  lines.push('REVIEW ' + (move < .35 || point < .37 || bare > 1 || side > n / 4 ? 'FAILS' : 'PASSES') + ' move ' + Math.round(move * 100) + '% point ' + Math.round(point * 100) + '% bare ' + bare + ' side ' + side + '/' + n); lines.push(sc.map((q, i) => (i + 1) + ':' + Math.round(q.move * 100) + (q.point ? '' : ' NOPOINT') + (q.ink < .012 ? ' BARE' : '') + (q.side ? ' SIDE' : '')).join(' | ')); }
+  out.textContent = lines.join('\n'); document.body.append(out); document.title = 'check done';
 })().catch(e => { const p = document.createElement('pre'); p.textContent = 'FAILED ' + (e.stack || e); document.body.append(p); });
 </script></body></html>
