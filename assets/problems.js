@@ -3928,7 +3928,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-025-problem.jpg",
 "long": {
 "id": "opac-025-problem",
-"src": "/assets/long/opac-025-problem.js?v=154a8a89bd6f",
+"src": "/assets/long/opac-025-problem.js?v=62b1c470402b",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
