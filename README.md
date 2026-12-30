@@ -1,8 +1,9 @@
 # lean-proofs
 
-Every Lean 4 proof from Simon Watts's problem programme
+Lean 4 proofs from Simon Watts's problem programme
 ([simonrj.github.io](https://simonrj.github.io/)), with one folder for every
-problem on the site, including those with no Lean work yet.
+problem on the site, including those with no Lean work yet. The full proof of
+OPAC-001 is kept in its own repository, linked in the table below.
 
 Each folder is a complete Lean project with its own `lean-toolchain`,
 `lakefile` and `lake-manifest.json`, so it builds with exactly the Lean and
@@ -29,7 +30,7 @@ has passed verification.
 
 | Folder | Problem | What the Lean proves | Lean root | Lean |
 | --- | --- | --- | --- | --- |
-| [opac-001](opac-001) | Ranks and cranks: the missing bijections | **Partial results.** The problem is open. Dyson's mod 5 rank conjecture is proved in full (`OPAC001.DysonMap.dysonRank5`), plus explicit rank cycles for many sizes | `opac-001` | 4.19.0 |
+| [opac-001](opac-001) | Ranks and cranks: the missing bijections | **Solved, with the full proof in [SimonRJ/opac-001](https://github.com/SimonRJ/opac-001/tree/main/solution/construction/anc/signed).** Simon Watts's December 2026 preprint (not refereed) solves the problem. Its Lean 4.37.1 proof covers every size, mod 5 and mod 7 (`OPAC5` and `OPAC7` in `DirectMain.lean`). Li, Lin and Zang solved it [independently](https://arxiv.org/abs/2612.39290). This folder holds the earlier partial results: Dyson's mod 5 rank conjecture in full (`OPAC001.DysonMap.dysonRank5`), plus explicit rank cycles for many sizes | `opac-001` | 4.19.0 |
 | [opac-005](opac-005) | The 5-core crank and the BG-rank | **Full proof** (`Opac005.opac005_fixed_bg_rank`, `Opac005.opac005_unrestricted`) | `opac-005` | 4.37.1 |
 | [opac-006](opac-006) | Sorting by chip-firing, three at a time | **Full proof** (`ChipFiring.opac006`) | `opac-006` | 4.37.0 |
 | [opac-007](opac-007) | Four-chip firing and n ≡ 0 (mod 4) | **Full proof** (`ChipFiring.opac007`) | `opac-007` | 4.37.0 |
