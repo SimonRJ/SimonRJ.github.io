@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stanley-16 · What do Kazhdan–Lusztig coefficients count? · Representations &amp; symmetric functions</title>
-<meta name="description" content="Open · Representations &amp; symmetric functions. Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order…">
+<meta name="description" content="Partial · Representations &amp; symmetric functions. Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order…">
 <link rel="canonical" href="https://simonrj.github.io/problems/stanley-16.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="Stanley-16 · What do Kazhdan–Lusztig coefficients count? · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-16.html">
-<meta property="og:description" content="Open · Representations &amp; symmetric functions. Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order…">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-16 · What do Kazhdan–Lusztig coefficients count? · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-16.html", "description": "Open · Representations & symmetric functions. Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Partial · Representations &amp; symmetric functions. Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-16 · What do Kazhdan–Lusztig coefficients count? · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-16.html", "description": "Partial · Representations & symmetric functions. Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-16.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stanley-16 · What do Kazhdan–Lusztig coefficients count? · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=909814516fcf" defer></script>
+<script src="/assets/problems.js?v=28424d818772" defer></script>
 <script src="/assets/welcome.js?v=ccaaf1a95bc0" defer></script>
 <script src="/assets/workspace.js?v=f69d09e679b7" defer></script>
 </head>
@@ -42,7 +42,7 @@
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
 <h1>Stanley-16 · What do Kazhdan–Lusztig coefficients count?</h1>
-<p>Open · Lean 4 — No project listed · Partial results</p>
+<p>Partial · Lean 4 — No project listed · Partial results</p>
 <p>Posed by · Richard Stanley (1999)</p>
 <p>Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order structure of the interval. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.</p>
 <p>Catalogue review · 2026-12-30</p>
@@ -51,6 +51,9 @@
 <p>For Weyl groups $P_{u,v}(q)$ is the Poincaré polynomial of local intersection cohomology of a Schubert variety, so its coefficients are nonnegative (Kazhdan–Lusztig).</p>
 <p>Problem. Give a combinatorial interpretation of the coefficients of $P_{u,v}(q)$ when $W$ is a finite or affine Weyl group, especially $W=S_n$, thereby combinatorially reproving that they are nonnegative.</p>
 <p>The interval decides. Lusztig and Dyer conjectured that $P_{u,v}(q)$ depends only on the partially ordered set $[u,v]$. Barkley, Gaetz and Lam’s 2026 preprint proves this for the coefficient of $q$ in every Coxeter group. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports a proof for the whole polynomial. Neither preprint is refereed. The result does not itself say what the coefficients count.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>A counting rule for the number in front of q, for permutations and the other finite simply laced Weyl groups. (Patimo, 2021)</li></ul>
+<h3>Still open</h3><ul><li>The numbers in front of the higher powers of q.</li><li>The other finite Weyl groups, and the affine ones.</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://math.mit.edu/~rstan/papers/problems.pdf">R. P. Stanley, Positivity problems and conjectures in algebraic combinatorics, in Mathematics: Frontiers and Perspectives (V. Arnold, M. Atiyah, P. Lax and B. Mazur, eds.), Amer. Math. Soc., Providence, RI, 2000, pp. 295–319.</a></p>
 <p><a href="https://arxiv.org/abs/1811.08184">What do Kazhdan–Lusztig coefficients count?</a> · The paper gives a rule for the coefficient of q in finite simply laced Weyl groups.</p>

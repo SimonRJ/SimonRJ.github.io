@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 30 December 2026) |
 | Early work | 1938; positive form 1979-1999 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-10.html) · [Film](https://simonrj.github.io/problems/videos/stanley-10-problem.mp4) |

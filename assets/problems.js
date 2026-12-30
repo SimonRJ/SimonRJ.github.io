@@ -2349,10 +2349,10 @@ window.PROBLEMS = [
 "num": "011",
 "title": "Counting matrices over F_q with forced zeros",
 "topic": "Matrices & orders",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question for all ranks and all 321-avoiding permutations remains open.",
-"reviewed": "2026-12-17",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2403,6 +2403,24 @@ window.PROBLEMS = [
 "statement": "Conjecture (Lewis–Morales). If $w\\in\\mathfrak S_n$ is 321-avoiding, then for every $r$ the reduced count $M_r(I_w;q)$ is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\\le14$.)",
 "source": "OPAC post, 30 Sep 2019, OPAC-011 (Lewis–Morales Conj. 6.9)",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"The lower ranks for those orders.",
+""
+],
+[
+"Every other order in which no three numbers go down. All orders of up to 14 numbers pass the test, but a test is not a proof.",
+""
+]
+],
+"solved": [
+[
+"The highest rank, for 2 1, 2 1 4 3, 2 1 4 3 6 5 and so on, where neighbours swap in pairs. That is OPAC-012.",
+"Anderson’s project, 2026, with a Lean proof"
+]
+]
 }
 },
 "videos": {
@@ -2794,10 +2812,10 @@ window.PROBLEMS = [
 "num": "016",
 "title": "Unimodal hooks in higher Lie characters",
 "topic": "Permutations & tableaux",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "The counts rise and then fall for permutations with a single cycle. Whether this holds for every cycle type remains a conjecture. The statement here is the strengthened post-2021 form, not the original 2019 OPAC formulation.",
-"reviewed": "2026-12-16",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2842,6 +2860,20 @@ window.PROBLEMS = [
 "source": "Adin and Roichman, OPAC-016 (6 October 2019), and Adin, Hegedüs and Roichman, arXiv:1909.04460, Conjecture 8.1",
 "checked": true,
 "caveat": "The authors prove the single-cycle case and report checks for $n\\le15$ and rectangles $(r^s)$ with $r\\le40$ and $s\\le5$."
+},
+"partial": {
+"open": [
+[
+"Families with two or more cycles. The authors conjecture that the counts always rise and then fall.",
+""
+]
+],
+"solved": [
+[
+"Families of permutations with a single cycle, of any length: the counts rise and then fall.",
+"Adin, Hegedüs and Roichman, Proposition 5.2"
+]
+]
 }
 },
 "videos": {
@@ -3960,8 +3992,8 @@ window.PROBLEMS = [
 "num": "026",
 "title": "Stanley’s Jack positivity conjecture",
 "topic": "Symmetric functions",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is 1. Stanley’s conjecture for all triples of partitions remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -4011,6 +4043,24 @@ window.PROBLEMS = [
 "checked": true,
 "known": [
 "Triples with Littlewood–Richardson coefficient $1$. Stanley also conjectured (1989, Conj. 8.5) that $\\langle J_\\mu J_\\nu,J_\\lambda\\rangle_\\alpha$ is then a product of hook factors. Such a product has nonnegative coefficients. In December 2026 Nikita Safonkin announced a formula proving the more general Macdonald version. The note also mentions a Lean proof reported independently by Ryan Mickler. Neither has been refereed, and this site has not checked them."
+]
+},
+"partial": {
+"open": [
+[
+"No minus sign for every choice of three shapes.",
+""
+],
+[
+"A formula announced in December 2026 covers all triples whose Littlewood–Richardson coefficient is 1. It still needs checking.",
+"Safonkin"
+]
+],
+"solved": [
+[
+"No minus sign for some special families of shapes, such as unions with a rectangle.",
+"Alexandersson and Mickler, 2023 preprint"
+]
 ]
 }
 },
@@ -4527,6 +4577,10 @@ window.PROBLEMS = [
 [
 "In that case we also know how shuffles move the pieces around.",
 "Murai, Rhoades and Wilson, 2025"
+],
+[
+"One set of x’s with two sets of θ’s: the number of pieces, sorted by degree.",
+"Ercan, October 2026 preprint"
 ]
 ]
 }
@@ -5728,8 +5782,8 @@ window.PROBLEMS = [
 "num": "03",
 "title": "Kalai’s 3ᵈ conjecture",
 "topic": "Face numbers",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "The bound holds through dimension four. Two proofs from 2026 cover dimension five: a proposed proof that Kenta Kitamura posted on GitHub in October and a preprint by De Loera and co-authors from December. Neither has been refereed. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -5793,6 +5847,28 @@ window.PROBLEMS = [
 "Dimension five, short proof. A December 2026 preprint by De Loera, Fang, Guo, Lu, Morales, Yao and Zheng proves that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces, with equality exactly for Hanner polytopes. The authors used AI agents to formalise the proof in Lean. It has not been refereed, and this site has not rerun the Lean proof.",
 "Every dimension, with a smaller base. A December 2026 preprint by Bondarenko and Poliakova gives at least $(3\\sqrt3\\,\\pi)^{d/4}$ nonempty faces. This is more than $2.01^d$, still far below $3^d$.",
 "Mirror symmetry. Chambers and Portnoy proved the bound for polytopes symmetric under reflection in every coordinate hyperplane. A December 2026 preprint by Sanyal extends this to a class of lattices and proves Stanley’s more general form of the conjecture there."
+]
+},
+"partial": {
+"open": [
+[
+"All other centrally symmetric shapes from dimension six on.",
+""
+]
+],
+"solved": [
+[
+"Every dimension up to four.",
+"Dimension four: Sanyal, Werner and Ziegler, 2009"
+],
+[
+"Any dimension, if the shape has a mirror in every coordinate direction.",
+"Chambers and Portnoy"
+],
+[
+"Dimension five, in two proofs that no referee has checked yet.",
+"Kitamura; De Loera and co-authors, both 2026"
+]
 ]
 }
 },
@@ -6390,8 +6466,8 @@ window.PROBLEMS = [
 "num": "08",
 "title": "Cubical h-vectors",
 "topic": "Face numbers",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Athanasiadis proved that the next-to-last entry is nonnegative. A December 2026 preprint by Caius Folkerts proves one further step of the growth condition, h₁ ≤ h₂, for cubical polytopes of dimension at least four. Nonnegativity of every entry and the stronger growth condition for Gorenstein* complexes remain open in general.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -6443,6 +6519,28 @@ window.PROBLEMS = [
 "The step $h_1(L)\\le h_2(L)$. A December 2026 preprint by Caius Folkerts proves it for boundaries of cubical $d$-polytopes with $d\\ge4$, and more generally for closed connected cubical homology $(d-1)$-manifolds. In terms of faces it says $2f_1\\ge(d+1)f_0-2^d$. This also proves Jockusch’s Cubical Lower Bound Conjecture from 1993. The preprint has not been refereed.",
 "Dimension seven. Together with earlier results of Blind and Blind and of Klee, it gives the whole chain $h_0\\le h_1\\le h_2\\le h_3$ for cubical $7$-polytopes."
 ]
+},
+"partial": {
+"open": [
+[
+"Question (a): the entries in between.",
+""
+],
+[
+"Question (b): the later steps up to the middle.",
+""
+]
+],
+"solved": [
+[
+"Question (a): the entry just before the last one is never negative.",
+"Athanasiadis, 2011"
+],
+[
+"Question (b): the step from h₁ to h₂, for cubical polytopes of dimension four or more.",
+"Folkerts, December 2026 preprint"
+]
+]
 }
 },
 "videos": {
@@ -6477,8 +6575,8 @@ window.PROBLEMS = [
 "num": "09",
 "title": "Plethysm coefficients and Foulkes’ conjecture",
 "topic": "Representations & symmetric functions",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the full Foulkes inequality remain open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -6534,6 +6632,28 @@ window.PROBLEMS = [
 "known": [
 "Very unequal sizes. A 2026 preprint by Suvrit Sra on Hexagon reports that $s_n[s_m]-s_m[s_n]$ is $s$-positive whenever $n\\ge(m-1)^2$. It states the earlier bound as $m(m-1)$. The page says that the paper was developed with extensive use of AI assistants and that its author has not yet checked the main text line by line."
 ]
+},
+"partial": {
+"open": [
+[
+"A counting rule for shapes with three or more rows.",
+""
+],
+[
+"Foulkes’ guess for all pairs of numbers.",
+""
+]
+],
+"solved": [
+[
+"A counting rule for output shapes with at most two rows.",
+"Pak, Panova and Swanson, 2025 preprint"
+],
+[
+"Foulkes’ guess when the smaller number is at most 5.",
+"Thrall 1942; Dent and Siemons 2000; McKay 2008; Cheung, Ikenmeyer and Mkrtchyan 2015"
+]
+]
 }
 },
 "videos": {
@@ -6568,8 +6688,8 @@ window.PROBLEMS = [
 "num": "10",
 "title": "Kronecker coefficients",
 "topic": "Representations & symmetric functions",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -6649,6 +6769,24 @@ window.PROBLEMS = [
 "A December 2026 preprint by Guo, Kang and Xiong writes every Kronecker coefficient as a number of coloured tableaux. Which tableaux count is decided by working down through all higher levels and crossing some out at each step. This is a combinatorial description, but one tableau cannot simply be checked on its own."
 ],
 "sourceURL": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
+},
+"partial": {
+"open": [
+[
+"A direct rule for every triple, with objects that are easy to recognise.",
+""
+]
+],
+"solved": [
+[
+"A counting rule for all triples in which one shape has at most two rows.",
+"Lauda and Panova, December 2026 preprint"
+],
+[
+"One rule that is right for almost all triples when the shapes are large.",
+"Pak and Slonim, December 2026 preprint"
+]
+]
 }
 },
 "videos": {
@@ -7286,8 +7424,8 @@ window.PROBLEMS = [
 "num": "16",
 "title": "What do Kazhdan–Lusztig coefficients count?",
 "topic": "Representations & symmetric functions",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order structure of the interval. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -7336,6 +7474,24 @@ window.PROBLEMS = [
 "checked": true,
 "known": [
 "The interval decides. Lusztig and Dyer conjectured that $P_{u,v}(q)$ depends only on the partially ordered set $[u,v]$. Barkley, Gaetz and Lam’s 2026 preprint proves this for the coefficient of $q$ in every Coxeter group. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports a proof for the whole polynomial. Neither preprint is refereed. The result does not itself say what the coefficients count."
+]
+},
+"partial": {
+"open": [
+[
+"The numbers in front of the higher powers of q.",
+""
+],
+[
+"The other finite Weyl groups, and the affine ones.",
+""
+]
+],
+"solved": [
+[
+"A counting rule for the number in front of q, for permutations and the other finite simply laced Weyl groups.",
+"Patimo, 2021"
+]
 ]
 }
 },
@@ -12288,8 +12444,8 @@ window.PROBLEMS = [
 "num": "18",
 "title": "Van der Waerden numbers",
 "topic": "Arithmetic progressions & Ramsey theory",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -12388,6 +12544,28 @@ window.PROBLEMS = [
 ],
 "source": "Van der Waerden (1927), Rabung (1979), Kouril and Paul (2008), and Campos, Fox and Schildkraut (2026)",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"Two colours and seven terms. The answer is at least 3,704.",
+""
+],
+[
+"A rule for any number of colours and terms.",
+""
+]
+],
+"solved": [
+[
+"Two colours and three, four, five or six terms: 9, 35, 178 and 1,132.",
+"1,132: Kouril and Paul, 2008"
+],
+[
+"Three colours and three terms: 27.",
+""
+]
+]
 }
 },
 "videos": {

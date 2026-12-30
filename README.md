@@ -68,7 +68,7 @@ The Lean page opens upstream sources directly for OPAC-012, Other-05, Other-09, 
 
 ## Reading the status labels
 
-The [register](problems/register.csv) records the mathematical assessment, evidence links and review date alongside the separate Lean 4 project status. The older guide assessment remains in its own column. Mathematical judgments cover the question as phrased on each problem. Solved counts include disproofs and full solutions reported in the cited literature, including manuscripts and preprints. An open problem can have partial results. A proposed proof or an announced result is shown separately if the evidence for a resolution is inconclusive.
+The [register](problems/register.csv) records the mathematical assessment, evidence links and review date alongside the separate Lean 4 project status. The older guide assessment remains in its own column. Mathematical judgments cover the question as phrased on each problem. Solved counts include disproofs and full solutions reported in the cited literature, including manuscripts and preprints. **Open · partial** (shown as partly solved) means that a whole family of the cases a question asks about, or some of the exact values it asks for, has been proved since the question was posed. Bounds, computer tests and cases that the question already lists as known do not count, so a problem marked open can still have partial results in its publication record. Each partly solved problem needs an entry in [partial-results.json](problems/partial-results.json), and its overview film ends with what is left. A proposed proof or an announced result is shown separately if the evidence for a resolution is inconclusive.
 
 ## Maintenance
 
