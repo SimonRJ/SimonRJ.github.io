@@ -1,6 +1,14 @@
 # OPAC-001 · Ranks and cranks: the missing bijections
 
-**Status: open.** This repository does **not** solve OPAC-001. It contains:
+**Status: solved in a preprint (not refereed). The full proof is not in this folder.** It is in [SimonRJ/opac-001](https://github.com/SimonRJ/opac-001), with Simon Watts's December 2026 paper ([PDF](https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf)). For every n = 5k + 4 and every n = 7k + 5, the paper constructs an explicit permutation of the partitions of n that raises Dyson's rank by one modulo 5 or 7, with every orbit of length exactly 5 or 7. Lean 4.37.1 checks this for every k in [DirectMain.lean](https://github.com/SimonRJ/opac-001/blob/main/solution/construction/anc/signed/DirectMain.lean) (`OPAC5`, `OPAC7`).
+
+Mohan Li, Hongshu Lin and Wenston J. T. Zang solved the same problem independently in [arXiv:2612.39290](https://arxiv.org/abs/2612.39290). A single geometric move that works on every diagram, without a signed walk or counting, remains open.
+
+---
+
+# Earlier work in this folder
+
+This folder holds the partial results from **before** that paper, and the rest of this page describes the state at that time. Where it says that OPAC-001 is open, that no natural bijection is known, or that something is still missing, it refers to that time. This earlier work does not solve OPAC-001 by itself. It contains:
 
 - **a complete Lean proof of Dyson's mod 5 rank conjecture** (`OPAC001.DysonMap.dysonRank5 : DysonRank5`, standard axioms only), from Dyson's map, Garvan's Hecke–Rogers double sums and explicit lattice involutions. It is not a natural bijection, so it does not answer OPAC-001; mod 7 is not proved;
 
