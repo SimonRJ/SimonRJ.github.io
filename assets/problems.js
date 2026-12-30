@@ -6549,7 +6549,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-08-problem.jpg",
 "long": {
 "id": "stanley-08-problem",
-"src": "/assets/long/stanley-08-problem.js?v=d659eb93e585",
+"src": "/assets/long/stanley-08-problem.js?v=0cd3ca3c4e4e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6662,7 +6662,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-09-problem.jpg",
 "long": {
 "id": "stanley-09-problem",
-"src": "/assets/long/stanley-09-problem.js?v=eb4c5fa3ddd1",
+"src": "/assets/long/stanley-09-problem.js?v=fbd72ff07cd1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6795,7 +6795,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-10-problem.jpg",
 "long": {
 "id": "stanley-10-problem",
-"src": "/assets/long/stanley-10-problem.js?v=23ce638b47b4",
+"src": "/assets/long/stanley-10-problem.js?v=d433b3ce4143",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6916,7 +6916,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-11-problem.jpg",
 "long": {
 "id": "stanley-11-problem",
-"src": "/assets/long/stanley-11-problem.js?v=e1adc30b0f3f",
+"src": "/assets/long/stanley-11-problem.js?v=1c0185bcc447",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6929,7 +6929,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-11-solution.jpg",
 "long": {
 "id": "stanley-11-solution",
-"src": "/assets/long/stanley-11-solution.js?v=0a5799ee7891",
+"src": "/assets/long/stanley-11-solution.js?v=b88f7788bde9",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7016,7 +7016,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-12-problem.jpg",
 "long": {
 "id": "stanley-12-problem",
-"src": "/assets/long/stanley-12-problem.js?v=bb6a2f73285c",
+"src": "/assets/long/stanley-12-problem.js?v=c8eaf3a5538a",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
