@@ -4089,7 +4089,15 @@ window.PROBLEMS = [
 ],
 "solved": [
 [
-"No minus sign for some special families of shapes, such as unions with a rectangle.",
+"No minus sign if one factor is a shape with a single row.",
+"Stanley, 1989"
+],
+[
+"No minus sign if the two shapes fill a rectangle.",
+"Cai and Jing, 2013"
+],
+[
+"No minus sign for the union of any shape with a rectangle, with an explicit choice of one number for each box.",
 "Alexandersson and Mickler, 2023 preprint"
 ]
 ]
@@ -4101,7 +4109,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-026-problem.jpg",
 "long": {
 "id": "opac-026-problem",
-"src": "/assets/long/opac-026-problem.js?v=a1089cf92e13",
+"src": "/assets/long/opac-026-problem.js?v=62ceab96a29d",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "opac-026-partial",
+"src": "/assets/long/opac-026-partial.js?v=91f3f9cb765b",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
