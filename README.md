@@ -42,7 +42,7 @@ has passed verification.
 | [opac-035](opac-035) | Are Banff quivers in class P? | **Full proof** (`opac035_banff_subset_classP`); uses the code in `opac-034` | `opac-035` | 4.37.0 |
 | [opac-038](opac-038) | Which row of the character table is most negative? | **Full disproof** (`OPAC038.disproof`), with paper, slides and film. One further theorem, `Limit.full_consequences`, is conditional, as its README says | `opac-038/lean` | 4.19.0 |
 | [other-01](other-01) | How far apart can two Miura-ori folds be? | **Full proof** (`Miura.diam_flipGraph`) | `other-01/lean` | 4.19.0 |
-| [other-02](other-02) | How many Miura-ori patterns allow exactly 8 flips? | **Conditional.** The main theorem is proved from two named premises (`GuptaInputs`, `TransferTables`) that are stated but not proved | `other-02/lean` | 4.19.0 |
+| [other-02](other-02) | How many Miura-ori patterns allow exactly 8 flips? | **Full proof** (`Miura8.degree_eight`). The paper’s two lists of inputs, quoted results and tables of counts, are proved as well | `other-02/lean` | 4.19.0 |
 | [stanley-05](stanley-05) | Decomposing k-fold acyclic complexes | **Full disproof** (`disproof`) | `stanley-05/project` | 4.19.0 |
 | [stanley-06](stanley-06) | Are Cohen–Macaulay complexes partitionable? | **Full disproof** (`Stanley06.stanley06`) | `stanley-06` | 4.37.0 |
 | [stanley-20](stanley-20) | The Neggers–Stanley conjecture | **Full disproof** (`disproof`) | `stanley-20/project` | 4.19.0 |

@@ -1,3 +1,21 @@
+Miura8.degree_eight : ∀ (a b : ℕ),
+  a + b = 8 →
+    1 ≤ a →
+      a ≤ b →
+        (∃ P, P.totalDegree ≤ 5 ∧ ∀ (m n : ℕ), 7 ≤ m → 7 ≤ n → ↑(Miura8.R a b m n) = (MvPolynomial.eval ![↑m, ↑n]) P) ∧
+          (∀ (m : ℕ),
+              2 ≤ m → m ≤ 6 → ∃ p, p.natDegree ≤ 5 ∧ ∀ (n : ℕ), 7 ≤ n → ↑(Miura8.R a b m n) = Polynomial.eval (↑n) p) ∧
+            ∀ (n : ℕ),
+              2 ≤ n → n ≤ 6 → ∃ p, p.natDegree ≤ 5 ∧ ∀ (m : ℕ), 7 ≤ m → ↑(Miura8.R a b m n) = Polynomial.eval (↑m) p
+'Miura8.degree_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Miura8.aggregate_eight : (∀ (m n : ℕ), 7 ≤ m → 7 ≤ n → ↑(Miura8.E8 m n) = Miura8.p8hat ↑m ↑n) ∧
+  (∀ (m n : ℕ), 7 ≤ m → 7 ≤ n → ↑(Miura8.A8 m n) = Miura8.ev6 Miura8.a8c ↑m ↑n) ∧
+    (∀ (i j : ℕ), 5 < i + j → Miura8.a8c i j = 0) ∧
+      Miura8.a8c 5 0 = 2 / 15 ∧
+        ∃ P, P.totalDegree ≤ 5 ∧ ∀ (m n : ℕ), 7 ≤ m → 7 ≤ n → ↑(Miura8.A8 m n) = (MvPolynomial.eval ![↑m, ↑n]) P
+'Miura8.aggregate_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Miura8.E8_formula : ∀ (m n : ℕ), 7 ≤ m → 7 ≤ n → ↑(Miura8.E8 m n) = Miura8.p8hat ↑m ↑n
+'Miura8.E8_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 structure Miura8.GuptaInputs : Prop
 number of parameters: 0
 fields:
@@ -29,6 +47,8 @@ constructor:
       ∀ (a b n : ℕ),
         a + b = 8 → 1 ≤ a → a ≤ b → 2 ≤ n → ∃ e, ∀ (m : ℕ), 7 ≤ m → ↑(Miura8.Nsplit m n a b) = Miura8.ev6u e ↑m) :
     Miura8.GuptaInputs
+Miura8.guptaInputs : Miura8.GuptaInputs
+'Miura8.guptaInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
 structure Miura8.TransferTables : Prop
 number of parameters: 0
 fields:
@@ -39,6 +59,13 @@ constructor:
     (table1_eq : ∀ (m n : ℕ), 7 ≤ m → m ≤ 12 → 7 ≤ n → n ≤ 13 → Miura8.E8 m n = Miura8.table1 m n)
     (table2_eq : ∀ (m n : ℕ), 2 ≤ m → m ≤ 6 → 7 ≤ n → n ≤ 13 → Miura8.A8 m n = Miura8.table2 m n) :
     Miura8.TransferTables
+Miura8.transferTables : Miura8.TransferTables
+'Miura8.transferTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+Miura8.Ecount_growth : ∀ (d : ℕ),
+  2 ≤ d → ∃ C, ∀ (m n : ℕ), 2 ≤ m → 1 ≤ n → ↑(Miura8.Ecount m n d) ≤ C * (↑m + ↑n) ^ (d - 2)
+'Miura8.Ecount_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Miura8.DP.v9_8 : Miura8.total 8 9 (Miura8.dd 8) = 2079684
+'Miura8.DP.v9_8' depends on axioms: [propext, Classical.choice, Quot.sound]
 Miura8.degree_eight_remainder_bound : Miura8.GuptaInputs →
   Miura8.TransferTables →
     ∀ (a b : ℕ),
