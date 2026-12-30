@@ -118,7 +118,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-01-problem",
-"src": "/assets/long/ss-01-problem.js?v=241678a08aa4",
+"src": "/assets/long/ss-01-problem.js?v=935f5cfdfa17",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -261,7 +261,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-02-problem",
-"src": "/assets/long/ss-02-problem.js?v=0acb56884e88",
+"src": "/assets/long/ss-02-problem.js?v=05eee56cd8e2",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -409,7 +409,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-03-problem",
-"src": "/assets/long/ss-03-problem.js?v=3b1dc3d90ccf",
+"src": "/assets/long/ss-03-problem.js?v=abf4a3365666",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -572,7 +572,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-04-problem",
-"src": "/assets/long/ss-04-problem.js?v=be33d54f87bb",
+"src": "/assets/long/ss-04-problem.js?v=c2ee69519b1f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -730,7 +730,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-05-problem",
-"src": "/assets/long/ss-05-problem.js?v=2f6d41eea438",
+"src": "/assets/long/ss-05-problem.js?v=766cc7af83e1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -876,7 +876,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-06-problem",
-"src": "/assets/long/ss-06-problem.js?v=1633ed1c355f",
+"src": "/assets/long/ss-06-problem.js?v=7aa53b57f090",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11811,7 +11811,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-14-problem.jpg",
 "long": {
 "id": "other-14-problem",
-"src": "/assets/long/other-14-problem.js?v=6f3e06a89741",
+"src": "/assets/long/other-14-problem.js?v=9e0c6fae32f3",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11862,7 +11862,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-14-partial.jpg",
 "long": {
 "id": "other-14-partial",
-"src": "/assets/long/other-14-partial.js?v=5a6be5dc037e",
+"src": "/assets/long/other-14-partial.js?v=73dd834d3b4c",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12034,7 +12034,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-15-problem.jpg",
 "long": {
 "id": "other-15-problem",
-"src": "/assets/long/other-15-problem.js?v=46be0233ccc6",
+"src": "/assets/long/other-15-problem.js?v=20ae03d1cd50",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12206,7 +12206,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-16-problem.jpg",
 "long": {
 "id": "other-16-problem",
-"src": "/assets/long/other-16-problem.js?v=85cdfa257d90",
+"src": "/assets/long/other-16-problem.js?v=8cf2c444139a",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12382,7 +12382,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-17-problem.jpg",
 "long": {
 "id": "other-17-problem",
-"src": "/assets/long/other-17-problem.js?v=6c0a6d519b7c",
+"src": "/assets/long/other-17-problem.js?v=f2cebb5c4c5d",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12576,7 +12576,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-18-problem.jpg",
 "long": {
 "id": "other-18-problem",
-"src": "/assets/long/other-18-problem.js?v=f27bc2de7d50",
+"src": "/assets/long/other-18-problem.js?v=7808e42c6ab5",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12748,7 +12748,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-19-problem.jpg",
 "long": {
 "id": "other-19-problem",
-"src": "/assets/long/other-19-problem.js?v=aeb53e5ceae8",
+"src": "/assets/long/other-19-problem.js?v=da0114951df6",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
