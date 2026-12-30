@@ -77,6 +77,8 @@ def main():
                     raise SystemExit("Missing poster for " + name)
                 found[kind] = {"src": "problems/videos/" + src.name,
                                "poster": "problems/videos/" + poster.name}
+            elif kind not in found and long_films.entry(name):   # drawn live only: there has never been a video
+                found[kind] = {}
             if kind in found:
                 found[kind] = {k: v for k, v in found[kind].items() if k not in ('captions', 'long')}
                 if long_films.entry(name):   # a long film, drawn live, takes the video's place
