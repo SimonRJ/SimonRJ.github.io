@@ -1,5 +1,7 @@
 # Other-02 in Lean 4: the degree-eight case of Gupta's degree bound
 
+> **Note (30 December 2026).** This is the earlier, conditional version. The theorem has since been fully proved in Lean 4 with no premises: `GuptaInputs` and `TransferTables` are now proved. The complete proof is in [SimonRJ/lean-proofs, folder `other-02`](https://github.com/SimonRJ/lean-proofs/tree/main/other-02). The files here are unchanged.
+
 This repository is a Lean 4 check of the logical argument of
 
 > Simon Watts, *The degree-eight case of the Miura-ori flip-graph degree bound*, Zenodo preprint (2026), [doi:10.5281/zenodo.22073084](https://doi.org/10.5281/zenodo.22073084).
