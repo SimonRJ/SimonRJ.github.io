@@ -2351,7 +2351,7 @@ window.PROBLEMS = [
 "topic": "Matrices & orders",
 "status": "partial",
 "label": "Partial",
-"explain": "The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question for all ranks and all 321-avoiding permutations remains open.",
+"explain": "The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. Haglund’s theorem gives nonnegativity at every rank when the forced zeros form a staircase. The conjecture of Lewis and Morales, for full rank and all 321-avoiding permutations, remains open. The wider wording on the OPAC list, for every rank, fails at rank 1 for some permutations of ten numbers.",
 "reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
@@ -2400,22 +2400,31 @@ window.PROBLEMS = [
 "The inversion diagram of $w\\in\\mathfrak S_n$ is $I_w=\\{(i,w_j):\\ i<j,\\ w_j<w_i\\}\\subseteq[n]\\times[n]$.",
 "$w$ is 321-avoiding if there are no $i<j<k$ with $w_i>w_j>w_k$. For every $w$, $M_r(I_w;q)$ is a polynomial in $q$ with integer coefficients, but in general some coefficients can be negative."
 ],
-"statement": "Conjecture (Lewis–Morales). If $w\\in\\mathfrak S_n$ is 321-avoiding, then for every $r$ the reduced count $M_r(I_w;q)$ is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\\le14$.)",
-"source": "OPAC post, 30 Sep 2019, OPAC-011 (Lewis–Morales Conj. 6.9)",
-"checked": true
+"statement": "Conjecture (Lewis–Morales). If $w\\in\\mathfrak S_n$ is 321-avoiding, then the reduced count $M_n(I_w;q)$ of invertible matrices is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\\le14$.)",
+"source": "Lewis and Morales, arXiv:1707.08192, Conjecture 6.9. OPAC post, 30 Sep 2019, OPAC-011",
+"checked": true,
+"known": [
+"Staircases. If the zeros $I_w$ form a Ferrers board after rows and columns are permuted, then $M_r(I_w;q)$ has nonnegative coefficients for every $r$ (Haglund, 1998). Among the 321-avoiding $w$ these are the ones that also avoid $2143$.",
+"Pairs. For $w=2\\,1\\,4\\,3\\cdots(2k)(2k-1)$ the full-rank count $M_{2k}(I_w;q)$ has nonnegative coefficients. This is OPAC-012, proved in 2026.",
+"Every rank is too much. The OPAC post asks for nonnegative coefficients of $M_r(I_w;q)$ for every $r$. That fails for $r=1$. For $w=2\\,1\\,4\\,3\\,6\\,5\\,8\\,7\\,10\\,9$ one finds $$M_1(I_w;q)=\\frac{(2q-1)^5q^{10}-2q^{10}+1}{(q-1)^2}=32q^{13}-16q^{12}+16q^{11}+\\cdots$$ This short calculation was made for this site in December 2026. It has not been refereed. The conjecture in the paper, for $r=n$, is not affected."
+]
 },
 "partial": {
 "open": [
 [
-"The lower ranks for those orders.",
+"The highest rank for every other order in which no three numbers go down. All orders of up to 14 numbers pass the test, but a test is not a proof.",
 ""
 ],
 [
-"Every other order in which no three numbers go down. All orders of up to 14 numbers pass the test, but a test is not a proof.",
+"Which orders stay free of minus signs at the lower ranks. At rank 1, nine orders of ten numbers do not.",
 ""
 ]
 ],
 "solved": [
+[
+"Every rank, when the forced zeros form a staircase after rows and columns are swapped. These are the orders that also hide no 2 1 4 3.",
+"Haglund, 1998"
+],
 [
 "The highest rank, for 2 1, 2 1 4 3, 2 1 4 3 6 5 and so on, where neighbours swap in pairs. That is OPAC-012.",
 "Anderson’s project, 2026, with a Lean proof"
@@ -2429,7 +2438,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-011-problem.jpg",
 "long": {
 "id": "opac-011-problem",
-"src": "/assets/long/opac-011-problem.js?v=1d9d7701281a",
+"src": "/assets/long/opac-011-problem.js?v=d06d748332f8",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "opac-011-partial",
+"src": "/assets/long/opac-011-partial.js?v=61d8b893d179",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
