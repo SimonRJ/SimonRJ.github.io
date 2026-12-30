@@ -6,7 +6,7 @@ OPAC · Partitions & q-series
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved, with a gap in the proof (reviewed 30 December 2026) |
 | Year posed (earliest) | 2019-05-04 |
 | Year solved/disproved | 2022-09-25 (preprint) |
 | Lean 4 in this project | Planned |
@@ -16,7 +16,7 @@ OPAC · Partitions & q-series
 
 ## Status
 
-Bringmann, Man and Rolen proved nonnegativity of both modified rank quotients for all n.
+Bringmann, Man and Rolen published a proof in 2022 that both modified rank quotients are nonnegative for all n. A check for this library found a gap in one step, the case of small ranks and large n: a constant is printed about ten times too large. With the corrected value that step no longer closes. No counterexample is known, and the authors have not confirmed the gap.
 
 Sources: [arXiv 2209.12239](https://arxiv.org/abs/2209.12239)
 
