@@ -6,7 +6,7 @@ OPAC · Matrices & orders
 
 | | |
 | --- | --- |
-| Mathematical status | Announced (reviewed 16 December 2026) |
+| Mathematical status | Announced (reviewed 30 December 2026) |
 | Year posed (earliest) | 2022-08-02 |
 | Year solved/disproved | announced 2023-2024 (preprint) |
 | Lean 4 in this project | Planned |
@@ -16,7 +16,7 @@ OPAC · Matrices & orders
 
 ## Status
 
-Paul Zinn-Justin announced a rank-matrix criterion for selecting the half-turn symmetric matrices in the completion. In February 2025 he reported that his proof was unpublished.
+Paul Zinn-Justin announced a new description of the completion in a talk in April 2024. In February 2025 a comment by Zinn-Justin on the OPAC post said that a condition on rank matrices selects the right half-turn symmetric matrices. The comment does not state the condition and says that the work is unpublished.
 
 Sources: [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2022/08/02/the-dedekind-macneille-completion-of-type-b-bruhat-order/) · [ipam.ucla.edu](https://www.ipam.ucla.edu/abstract/?pcode=GSIWS2&tid=19598)
 
