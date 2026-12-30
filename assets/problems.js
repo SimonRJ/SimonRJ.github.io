@@ -5893,6 +5893,10 @@ window.PROBLEMS = [
 "Dimension four: Sanyal, Werner and Ziegler, 2009"
 ],
 [
+"Any dimension, if all sides are simplices, as in a shape made only of triangles, or the other way round.",
+"Stanley, 1987"
+],
+[
 "Any dimension, if the shape has a mirror in every coordinate direction.",
 "Chambers and Portnoy"
 ],
@@ -5909,7 +5913,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-03-problem.jpg",
 "long": {
 "id": "stanley-03-problem",
-"src": "/assets/long/stanley-03-problem.js?v=a6ccf836b85a",
+"src": "/assets/long/stanley-03-problem.js?v=a6c66a9ba5e1",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-03-partial",
+"src": "/assets/long/stanley-03-partial.js?v=3f6d6615831e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
