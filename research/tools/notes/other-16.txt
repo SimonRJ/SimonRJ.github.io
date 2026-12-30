@@ -1,0 +1,338 @@
+@s D(n) | The $n$-th Dedekind number: how many monotone Boolean functions there are on $n$ elements.
+@s R(n) | The number of classes of such functions. Functions that differ only by a renaming of the elements are in one class.
+@s D_{n} | The set of all monotone Boolean functions on $n$ elements.
+@s R_{n} | The set of the classes. In the sums it also means one chosen member from each class.
+@s A | The base set $\{1,\dots,n\}$.
+@s n | The number of elements of the base set.
+@s \cal{P}(A) | All subsets of $A$.
+@s \alpha | A monotone function, the lower one of a pair.
+@s \beta | A monotone function, the upper one of a pair.
+@s \gamma | One of the $n!$ renamed copies of $\beta$.
+@s \delta | Some member of the class of $\beta$.
+@s \chi | One of the two functions one looks for between $\alpha$ and $\beta$.
+@s \upsilon | The other of the two functions one looks for.
+@s \bot | The function that is false for every set.
+@s \top | The function that is true for every set.
+@s C_{\alpha,\beta} | The connector number: how many independent pieces lie between $\alpha$ and $\beta$.
+@s D_{\alpha} | How many different functions are in the class of $\alpha$.
+@s D_{\beta} | How many different functions are in the class of $\beta$.
+@s Permut_{\beta} | The list of all $n!$ renamed copies of $\beta$, with repetitions.
+@s \overline{\alpha} | The dual of $\alpha$: true for a set exactly when $\alpha$ is false for the complement.
+@s \overline{\beta} | The dual of $\beta$.
+@l X | A subset of $A$.
+@l Y | A subset of $A$.
+@l Z | A subset of $A$.
+@l True | The answer “yes” of the function.
+@l False | The answer “no” of the function.
+@l and | Both statements hold.
+= ux724j1p | This preprint makes the claim of having computed the 9^{th} Dedekind N
+The claim | A Dedekind number counts certain yes-or-no rules on the subsets of a set. The ninth one was unknown since 1991, when the eighth was found. The authors say that they now have it. | The word “claim” is careful: when this was written, the result was not yet confirmed. | grow
++ What is this about? Imagine a lock that opens for some groups of people. If a group is small enough, each part of it is small enough too. How many different rules of this kind are there for nine people? The answer is a number with 42 digits. Nobody can list so many rules, but one can count them in a clever way.
++ This text explains the paper sentence by sentence. It follows the third version on arXiv. The authors published an extended article in 2024. For this page the formulas were tested again on small cases, and $D(2)$ to $D(7)$ came out right. $D(9)$ itself was not computed again.
+~ rules
+= ze7cdk3x | This was done by building an efficient FPGA Accelerator for the core o
+A chip built for one task | An FPGA is a chip whose wiring can be chosen by the user. The authors wired it so that it does one small counting step extremely fast. Then they used many such chips at the same time. | The same step is needed more than $10^{18}$ times, so a special chip pays off. | cores
+= 141069cj | The resulting value is
+The answer follows | The next line shows the number itself. It has 42 digits. | Everything else in the paper explains how it was found and why one may trust it. | grow@9
+= 18p0uyd16 | 286386577668298411128469151667598498812366
+The ninth Dedekind number | In words: about 286 thousand billion billion billion billion. It is the exact number of monotone Boolean functions on nine elements. | A second team found the same number with another method at the same time, see the note at the end. | grow@9
+> $D(9)\approx2.86\cdot10^{41}$ | 42 digits
+> $\frac{D(9)}{10^9\cdot3.15\cdot10^7}\approx9\cdot10^{24}$ | years needed to count to it with a billion steps a second
+= trpbxjw | This value can be verified in two steps.
+Two steps | A reader can check the result in two steps. The next sentence names them. | A calculation of several months cannot be repeated by everybody. So smaller checks are important. | cpu
+= 1yv9axv3m | We have made the data file containing the 490M results available, each
+Check the parts, then the sum | The file has one intermediate result for each of 490 million classes. One can compute any of them again on a normal processor. Then one adds up the whole file and compares the total. | An error must sit in one of the parts, so a random sample is a real test. | cpu@4
+= rrb8kti | block 1 Introduction
+What is counted | The introduction defines monotone functions, their order, and one number for each pair, the connector number. | These are all the objects in the main formula. | rules
+= ag6ny92j | Let us consider the finite set A=\{1,\dots,n\} , which we will call th
+The base set and its subsets | $A$ has $n$ elements. $\cal P(A)$ is the collection of all its subsets, and there are $2^n$ of them. For $n=3$ these are the 8 boxes in the picture. | The functions of this paper take a subset as input and answer “true” or “false”. | rules
+= eucnjt1q | Dedekind numbers count the number of monotone Boolean functions on \ca
+Monotone functions | Here a function is monotone if the answer “true” for a set also holds for all smaller sets inside it. Many books use the opposite direction; the number of functions is the same. | Think of a group of people that fits in a lift: then each smaller group fits as well. | rules@3,12
+= 9ympw31k | This number is denoted by D(n) and it is called the n^{th} Dedekind nu
+The name $D(n)$ | $D(n)$ is the number of these functions for a base set with $n$ elements. For $n=2$ there are 6. | The two constant functions, always false and always true, are counted too. | lattice
+> $n=1:\ \{\,\},\ \{\emptyset\},\ \{\{1\}\}$ | $D(1)=3$
+> $n=2:\ \{\,\},\ \{\emptyset\},\ \{\{1\}\},\ \{\{2\}\},\ \{\{1\},\{2\}\},\ \{\{1,2\}\}$ | $D(2)=6$
+= k5b7v825 | The set of permutations of the elements of base set A generates an equ
+Rename the elements | A permutation gives the elements new names. A monotone function stays monotone after this. Two functions are equivalent if a renaming turns one into the other. | Equivalent functions behave alike, so one of them is enough for most calculations. | orbit
+= 1v13gto2q | The equivalence classes of this relation are denoted by R_{n} and the 
+Count the classes | For $n=3$ the 20 functions fall into 10 classes. So $R(3)=10$. | $R(n)$ is much smaller than $D(n)$, and this saves nearly all the work later. | class
+> $1+1+3+3+3+1+3+3+1+1=20$ | the sizes of the ten classes for $n=3$
+~ copies
+= 1hl1wv11a | Richard Dedekind first defined the numbers D(n) in 1897 [1].
+Dedekind, 1897 | Richard Dedekind was led to these numbers by questions about common divisors. He found the values up to $n=4$. | More than 125 years lie between the question and $D(9)$. | grow@4
+= 17ywbur34 | Over the previous century, Dedekind numbers have been a challenge for 
+A test for computers | Each new value needed the best machines and the best ideas of its time. | The list of results in Table 1 is also a small history of computing. | grow@8
+= 8vbf1u2y | Computing the numbers proved exceptionally hard, and so far only formu
+Why no easy formula is known | The size of $D(n)$ is itself about $2$ to the power of a number that grows like $2^n$. All known exact formulas need a number of steps of this double exponential kind. | So one step from $n$ to $n+1$ makes the task enormously harder. | double
+> $n=9:\ \binom94=126$ | sets with four elements, none contains another
+> $D(9)\ge2^{126}\approx8.5\cdot10^{37}$ | every selection of them is an antichain
+= d0vsrj1b | Until recently, the largest known Dedekind number was D(8) .
+The old record | $D(8)$ was found by Wiedemann in 1991. For 32 years it was the last known value. | It is also needed here: it serves as a check for the new calculation. | grow@8
+= 1w0n5ov12 | In this paper, we report on a first result for D(9) .
+A first result | The authors call it a first result because at this moment the calculation had been done only once. | They separate the result from its confirmation, which is good scientific practice. | grow@9
+= 5qv0fx1t | Table 1 shows the known numbers, including the first result of our com
+Look at Table 1 | The table lists all known values with the person and the year. | It shows how fast the numbers grow: 1, 2, 3, 4, 7, 13, 23 and then 42 digits. | grow
+= 71reed14 | As we explain below, a verification run is needed.
+Why run it again? | During a calculation of months a single wrong bit is possible. A second run shows whether both results agree. | Sections 5 and 6 discuss the possible errors in detail. | twice
+= 1m7t86k1h | We expect to have verified our result in about three months time.
+Three more months | The second run takes as long as the first one. | In the end the confirmation came earlier, from a second team. | time
+= evwmit37 | Table 2 shows the known numbers R(n) of equivalence classes of monoton
+The number of classes | $R(n)$ counts functions up to renaming. The table lists the values up to $n=8$. | The entry $R(7)=490{,}013{,}148$ is the number of values of $\alpha$ in this calculation. | ratio
+= 1trdxisy | Note that the last result dates from 2021.
+The last value | $R(8)$ was found by Pawelski in 2021. In May 2023 Pawelski also published $R(9)$, after $D(9)$ was known. | Knowing $D(n)$ is a first step towards $R(n)$, but more calculations are needed. | ratio@8
+= r43exx18 | Table 1: Known Dedekind Numbers [2] and our first result.
+Table 1 | From $D(4)=168$ on each value is a big step. We computed the values up to $D(7)$ again with the formulas of this paper and found the same numbers. | The last line is the new result. | grow
+= 1127zlex | Table 2: Known Equivalence Class Counts
+Table 2 | $D(7)$ has about 2.4 million million functions, but only 490 million classes. We counted the classes again up to $R(6)=16{,}353$. | The list for $n=7$ is short enough to be stored in a computer. This makes the method possible. | ratio
+> $\frac{D(7)}{R(7)}=\frac{2414682040998}{490013148}\approx4928$ | close to $7!=5040$
+~ class
+= 1axcqff3e | Note that a monotone Boolean function is completely defined by the set
+The maximal true sets are enough | Take all sets with the answer “true” and keep only those that are not inside a bigger true set. From these one gets all others back: every subset of a maximal set is true. | A long list of answers becomes a short list of sets. | rules
+= 18mal1c1u | For any monotone Boolean function, no two of its maximal sets include 
+None contains another | If one maximal set were inside another, it would not be maximal. So these sets never contain each other. | This property has its own name, see the next sentence. | rules@3,14
+= qn95zmw | This set of sets is called an anti-chain.
+Antichains | A family of sets in which no set contains another one is called an antichain. For example $\{1,2\}$ and $\{3\}$ form one; $\{1,2\}$ and $\{1\}$ do not. | So $D(n)$ is also the number of antichains, and this is the usual way to state the problem. | rules@4,90
+= 83dg955v | Since a monotone Boolean function is completely determined by its asso
+Two views of one object | Each function gives one antichain and each antichain gives one function. So the two counts are equal, and one may change the view at any time. | The order is easier to see with functions, the connector number with antichains. | rules
+= aydsde28 | We will represent monotone Boolean functions or anti-chains by letters
+Greek letters | $\alpha,\beta,\chi,\upsilon$ and so on stand for functions or for their antichains. Capital letters stand for sets. | This makes the formulas easier to read. | rules
+= j3opxp2e | If we say that X\in\alpha , we mean that X is a maximal set among the 
+The notation $X\in\alpha$ | Read as an antichain, $\alpha$ is a collection of sets. $X\in\alpha$ says that $X$ is one of the maximal true sets. | The next formula writes this exactly. | rules
+= m0cg431l | \forall Y\subseteq X:\alpha(Y)=True\ and\ \forall Z\supsetneq X:\alpha
+Maximal and true, as a formula | Left: every $Y$ inside $X$ is true. Right: every $Z$ that is truly larger than $X$ is false. Both together say that $X$ is a maximal true set. | “$\forall$” means “for all”. The sign $\supsetneq$ means “contains and is not equal”. | rules
+= 237kne2o | If we say that \alpha=\{X,Y,Z\} , we mean that the sets X,Y,Z\subseteq
+Write a function by its peaks | $\alpha=\{X,Y,Z\}$ gives only the maximal sets. All their subsets are true as well, although they are not listed. | For $n=2$ the function $\{\{1\},\{2\}\}$ is true for $\emptyset$, $\{1\}$ and $\{2\}$. | lattice@4
+= bduw6y2b | For the set D_{n} of monotone Boolean functions on the base set a natu
+Compare two functions | Some functions are “smaller” than others. The next formula says when. It is a partial order: some pairs cannot be compared. | For example $\{\{1\}\}$ and $\{\{2\}\}$ are not comparable. | pairs@2
+= 1nj0jgk2a | \forall\alpha,\beta\in D_{n}:\alpha\leq\beta\Leftrightarrow\forall X\s
+The order | $\alpha\le\beta$ means: whenever $\alpha$ is true, $\beta$ is true too. So the true sets of $\alpha$ are among those of $\beta$. | The number of pairs $\alpha\le\beta$ in $D_n$ is exactly $D(n+1)$. The picture shows this. | pairs
++ Why do pairs count one more variable? Take a function on $n+1$ elements. For the sets without the last element it gives one function $\beta$ on $n$ elements. For the sets with this element it gives another one, $\alpha$. Since smaller sets are at least as easily true, $\alpha\le\beta$. Every such pair comes from exactly one function.
+> $n=2:\ 6+5+3+3+2+1=20=D(3)$ | how many $\beta$ lie above each $\alpha$
+= szhkwj1a | This partial ordering defines a complete lattice on D_{n} .
+A complete lattice | For any two functions there is a smallest one above both and a largest one below both. This also works for more than two. | These two are the join and the meet, defined below. | join
+= 1gy1lcr1r | We denote by \bot and \top the smallest, respectively the largest, ele
+The bottom and the top | $\bot$ is false for every set, $\top$ is true for every set. As antichains: $\bot$ is the empty list $\{\,\}$ and $\top$ is $\{A\}$, because the whole set is the only maximal one. | They are the ends of the order. The formula uses “from $\bot$ to $\alpha$” and “from $\beta$ to $\top$”. | lattice@5
+= rbzgzep | Intervals in D_{n} are denoted by
+Intervals | An interval has a lower and an upper end, like the numbers from 3 to 7. Here the ends are functions. | The sizes of intervals are two of the three factors in the main formula. | between
+= 1polpj1h | \forall\alpha,\beta\in D_{n}:[\alpha,\beta]=\chi\in D_{n}:\alpha\leq\c
+All functions in between | $[\alpha,\beta]$ is the set of all $\chi$ with $\alpha\le\chi\le\beta$. The vertical bars in $\lvert[\alpha,\beta]\rvert$ mean the number of its members. | If $\alpha$ is not below $\beta$, the interval is empty. | between
+> $n=2:\ [\{\emptyset\},\{\{1\},\{2\}\}]$ | from “only the empty set” to “both single sets”
+> $\{\emptyset\},\ \{\{1\}\},\ \{\{2\}\},\ \{\{1\},\{2\}\}$ | four members
+= 4yffdi2q | For \alpha,\beta\in D_{n} , the join \alpha\vee\beta and the meet \alp
+Join and meet | $\alpha\vee\beta$ is true if at least one of the two is true (“or”). $\alpha\wedge\beta$ is true if both are true (“and”). Both results are monotone again. | With “or” and “and” one can combine functions without leaving $D_n$. | join
+~ join@7,10,1
+= trj4tq2e | Finally, in the formulas below, a number defined for each pair \alpha\
+One more number for each pair | For every pair $\alpha\le\beta$ the formula needs a further number. | Finding this number is the real work of the whole calculation. | nine
+= 1quhofp1r | We refer to this number as the connector number C_{\alpha,\beta} of \a
+The connector number | It is written $C_{\alpha,\beta}$. It is a small whole number, often 0, 1, 2 or 3. | It enters the formula as an exponent: $2^{C_{\alpha,\beta}}$. | connect
+= 1rig61k22 | It counts the number of connected components of the anti-chain \beta w
+Count the pieces | Draw the maximal sets of $\beta$ as points and join some of them by lines. $C_{\alpha,\beta}$ is the number of connected pieces of this picture. | A question about functions has become a question about a graph. | graph
+= v4hdhh4p | Two such sets X,Y\in\beta are connected if \alpha(X\cap Y)=False or if
+When are two sets connected? | $X$ and $Y$ are joined if their common part $X\cap Y$ is not yet true for $\alpha$. They also belong together if a chain of such joined sets leads from one to the other. | The paper leaves out one point: sets of $\beta$ that are already true for $\alpha$ must not be counted. | graph
++ An example: let $\alpha=\beta$. Then $\chi=\upsilon=\alpha$ is the only solution, so $C$ must be 0. All maximal sets of $\beta$ are true for $\alpha$ here, and they must be left out. If one counted them, the result would be wrong. For $n\le3$ this would happen for 77 of the 197 pairs.
+~ connect
+= htggm910 | It turns out that the number of solutions of
+Two unknown functions | One looks for pairs $\chi,\upsilon$ with $\chi\vee\upsilon=\beta$ and $\chi\wedge\upsilon=\alpha$. Together they give $\beta$, and what they share is $\alpha$. | The number of such pairs is what the formula needs. | solve
+= 1nk6pca11 | for \chi,\upsilon\in D_{n} is given by 2^{C_{\alpha,\beta}} .
+There are $2^C$ solutions | Every piece must go as a whole to $\chi$ or to $\upsilon$. This is one free choice of two for each piece. So $C$ pieces give $2\cdot2\cdots2=2^C$ solutions. | We tested this with all 197 pairs for $n\le3$. | solve
+> $\alpha=\{\emptyset\},\ \beta=\{\{1\},\{2\},\{3\}\}$ | three sets, any two share only $\emptyset$
+> $C=3,\quad2^3=8$ | each of the three goes to $\chi$ or to $\upsilon$
+~ connect
+= 120j7ptn | This is called the PCoeff [5, 6].
+P-coefficient | The number $2^{C_{\alpha,\beta}}$ is called a P-coefficient. The older papers by the second author, De Causmaecker, introduced it. | The word appears in the rest of the paper, because these are the numbers that the chips produce. | nine
+= 9vkv5oi | block 2 Method, Theory
+From one formula to a shorter one | Section 2 starts with a known formula. Then it uses renaming and duality to remove most of its terms. | Without these savings the task would be out of reach. | work
+= 102qf8i10 | The original PCoeff Formula as taken from [5].
+The starting formula | The next formula computes $D(n+2)$ from the functions on only $n$ elements. | So for $D(9)$ one needs only the functions on 7 elements. | nine
+= 16wklm19 | D(n+2)={{\sum}}_{\alpha,\beta\in D_{n}}{¦[\bot,\alpha]¦2^{C_{\alpha,\b
+Formula (9) | Split a function on $n+2$ elements by the two extra elements. This gives four functions on $n$ elements: with neither, with one, with the other, with both. The two middle ones are $\chi$ and $\upsilon$. Their meet is $\alpha$, their join is $\beta$. The function “with both” lies below $\alpha$, and the function “with neither” lies above $\beta$. | So the number of choices is below times middle times above, added over all pairs. | nine
+> $\alpha=\{\emptyset\},\ \beta=\{\{1\},\{2\}\}:\ 2\cdot2^2\cdot2=16$ | one term for $D(4)$
+> $\text{sum of all 20 terms}=168=D(4)$ | one term for each pair with $\alpha\le\beta$
+~ slices
+= aeqrdb4g | In the master thesis of the first author of the current paper, Lennart
+A shorter formula | Lennart Van Hirtum changed the formula in a master thesis. It now uses one function from each class. | The number of values of $\alpha$ falls from 2.4 million million to 490 million. | ten
+= 19w97bf55 | D(n+2)={{\sum}}_{\alpha\in R_{n}}{¦[\bot,\alpha]¦D_{\alpha}{{\sum}}_{\
+Formula (10) | The outer sum takes one $\alpha$ from each class and multiplies by the class size $D_\alpha$. The middle sum takes classes of $\beta$ of which some member lies above $\alpha$. The inner sum goes through all renamed copies $\gamma$ of $\beta$ that lie above $\alpha$. | The factors before the inner sum are equal for all copies, so they are used only once. | ten
+> $n=3:\ \alpha=\{\{1,2\}\}:\ 6\cdot3\cdot34=612$ | below, class size, inner sum
+> $316+854+1782+1815+612+837+891+378+76+20=7581$ | all ten classes give $D(5)$
++ We used this formula to compute $D(7)$ again. Only 210 values of $\alpha$ are needed, one for each class of $D_5$. The result is $2414682040998$, as in Table 1. On a normal computer this takes less than a second.
+= 1kv665z2b | The Permut_{\beta} term is the collection of all n! equivalents of \be
+All renamed copies | For $n=7$ there are $7!=5040$ ways to rename the elements. $Permut_\beta$ lists the result of each one. | A chip can produce these copies by itself, so they need not be sent. | copies
+= 19ftejv2b | D_{\beta} is the number of different equivalents, and hence, Permut_{\
+Some copies are equal | If a function has a symmetry, two renamings give the same function. Then the list has repetitions. “iff” means “if and only if”. | For $\{\{1,2\}\}$ and $n=3$ there are 6 renamings but only 3 results. | copies
+~ orbit
+= 1d9am6k1d | These duplicates are divided out by the \frac{D_{\beta}}{n!} factor.
+Repair the repetitions | Each different copy appears $n!/D_\beta$ times. Multiplying by $D_\beta/n!$ makes each count once. | It is easier to correct the sum at the end than to look for repetitions on the way. | copies
+> $\frac{D_\beta}{n!}=\frac36,\quad\frac36\cdot(\text{each result twice})$ | each result counts once
+= 1p9uv0cw | For D(9), this means iterating through D_{7} .
+For $D(9)$ one uses $D_7$ | Since $9=7+2$, the sums run over functions on 7 elements. | These are 490 million classes with up to 5040 members each. | work
+= rpe0fh1p | That would require iterating over an estimated 4.59*10^{16}\alpha,\bet
+The number of class pairs | About $4.59\cdot10^{16}$ pairs of a class $\alpha$ and a class $\beta$ have at least one fitting copy. | These are the pairs that would be sent to the chips, before the next saving. | sieve
+= 107v1nr21 | The total number of P-Coëfficients ( C_{\alpha,\gamma} ) that needed t
+The number of P-coefficients | For every pair one counts the copies that lie above $\alpha$. The paper writes $1.148\cdot10^{19}$. The true size is $1.1148\cdot10^{19}$; one digit 1 is missing. | One gets it from $D(8)/5040\approx1.114\cdot10^{19}$, and twice the number two sentences later is $1.1148\cdot10^{19}$. | work@2
+> $\frac{D(8)}{5040}=\frac{5.613\cdot10^{22}}{5040}\approx1.114\cdot10^{19}$ | if every class had 5040 members
+> $2\cdot5.574\cdot10^{18}=1.1148\cdot10^{19}$ | from the halved number
+= 1u1qxmq5j | However we were able to improve on this further using the process of ’
+Half of the work | The dual turns every pair around: from $(\alpha,\beta)$ one gets $(\overline\beta,\overline\alpha)$. Both pairs give the same product. So one computes only one of the two and doubles it. | This saving is small next to the first one, but it still saves months. | dual
+= 13zo874f | As per Equation 11.
+See Equation 11 | The equality of the two products is written in the next formula. | The page after this shows why each factor has a partner. | dual
+= 1ne1fx71r | This allowed us to halve the total amount of work to 5.574*10^{18} P-C
+The final amount of work | $5.574\cdot10^{18}$ small graph problems are left. | If each person on Earth solved one in every second, it would still take more than 20 years. | work@3
+> $\frac{5.574\cdot10^{18}}{8\cdot10^9}\approx7\cdot10^8\ \text{seconds}\approx22\ \text{years}$ | eight billion people, one each second
+= urh2yv25 | 11 1 We made sure not to deduplicate pairs that were their own dual, i
+Pairs that are their own dual | If $\beta=\overline\alpha$, the dual pair is the pair itself. It must not be doubled. | For $n=4$ this happens for 81 of 7581 pairs. | dual@7
+= 1u1boo32c | ¦[\bot,\alpha]¦2^{C_{\alpha,\beta}}¦[\beta,\top]¦=¦[\overline{\alpha},
+Formula (11) | The functions below $\alpha$ correspond to the functions above $\overline\alpha$. In the same way those above $\beta$ correspond to those below $\overline\beta$. The middle factor stays the same. | We tested all pairs for $n\le4$. The equation holds in each case. | dual
++ Why does this hold? The dual reverses the order: if $\alpha\le\beta$, then $\overline\beta\le\overline\alpha$. So “below” becomes “above”, and the numbers in the first and the last factor change places. Join and meet change places too. Hence the solutions $\chi,\upsilon$ for one pair turn into solutions for the other pair, and their number is equal.
+= 3h4usyy | block 3 Computing P-Coëfficients on FPGA
+From formula to circuit | Section 3 explains why this problem fits a special chip so well. | The question is how to count the pieces of a small graph very fast. | wave
+= o0150g1v | Computing P-Coëfficients is uniquely well-suited for hardware implemen
+Well suited for a circuit | Hardware is good at many simple steps at the same time. | The next sentences explain what is simple here. | wave
+= 1sx9z993d | Computing these terms requires solving the problem of counting the num
+A standard task | The points and lines of the small graph are given. One must find out how many separate pieces it has. | This is a well-known task from the first course on graphs. | flood
+= mt405x26 | An example of such a graph with its distinct connected components colo
+See the example | In Figure 1 each piece has its own colour. | The colours show at once how many pieces there are. | flood@7
+= dg4yd96q | Looking at the connection count problem structure it is easy to see wh
+Why normal processors are slow here | Such a search asks “is this point connected?” again and again, and the next step depends on the answer. This is called branching. A processor loses time at each branch. SIMD units do the same step on many numbers, but here each number needs another step. | So a faster normal processor would not help much. | flood
+= 2tt08q3c | However, since counting connected components is almost purely plain bo
+Easy for wires | The points are bits. “Is a neighbour marked?” is an “or” of a few bits. A circuit can do this for all points in the same moment. | One clock step does the work of many instructions. | wave
+~ flood
+= 1yi5py91a | A simple schematic implementation is shown in Figure 2.
+Figure 2 | The figure shows the parts of the circuit and how they are connected. | It is only a sketch, not the full plan. | wave@2
+= 1g7kbt520 | A detailed explanation of how it works is provided in the first author
+The details are elsewhere | The master thesis of the first author describes each part of the circuit. | The paper itself is short and gives only the idea. | wave@3
+= 1jz3tpo2e | In this thesis, some optimizations are derived that bring the average 
+About four rounds | With some tricks a circuit needs on average 4.061 rounds for each P-coefficient. | This number decides the speed, see Section 4. | speed
+= 17jgurk28 | Figure 1: Connected components of an example graph. In this case there
+Figure 1 | An example graph with three connected pieces. With $C=3$ the P-coefficient would be $2^3=8$. | Our picture shows another graph with three pieces and finds them step by step. | flood
+= iazio5s | Figure 2: The CountConnected Core
+Figure 2 | A CountConnected core takes one pair $\alpha,\gamma$ and gives the number of pieces. | Hundreds of these cores sit side by side on one chip. | wave
+= lh80koq | block 4 Computation on Noctua 2
+The machine | Section 4 tells how the work was spread over the supercomputer. | Here the numbers of chips, jobs and hours appear. | jobs
+= 1npzxp735 | We implemented this hardware accelerator on the Intel Stratix 10 GX 28
+The hardware | Noctua 2 is a supercomputer in Paderborn, Germany. Some of its machines have FPGA cards of the type Stratix 10. | The project could use hardware that was already there. | cores
+= 17skjkk2e | We were able to fit 300 of these CountConnected Cores on a single fiel
+300 copies on one chip | “Die” is the word for the piece of silicon. 300 cores fit on it, and each works on its own pair. | The more cores, the more results in each second. | cores
+= 1tm768kz | These CountConnected Cores run at 450MHz.
+The clock | 450 MHz means 450 million steps a second. This is slower than a normal processor. | The speed comes from the number of cores, not from the clock. | speed
+= ph1o2y1z | This gives us a throughput of about 33 Billion CountConnected operatio
+33 billion results a second | $300\cdot450$ million steps are 135 billion steps. Divided by 4.061 steps for each result this gives about 33 billion. | It is the speed of a single chip. | speed
+> $300\cdot450{,}000{,}000=1.35\cdot10^{11}$ | steps a second on one chip
+> $\frac{1.35\cdot10^{11}}{4.061}\approx3.32\cdot10^{10}$ | results a second
+~ cores@9
+= 1g9wavm3b | At this rate, a single FPGA processes about 5.2 \alpha values per seco
+The time | $5.574\cdot10^{18}$ results at 33 billion a second take about 47,000 hours. With the 490 million values of $\alpha$ this means about 2.9 values a second. The paper writes 5.2, which does not fit its own 47,000 hours. | Three months are about 2,190 hours, so on average 21 or 22 chips had to work all the time. | time
+> $\frac{5.574\cdot10^{18}}{3.32\cdot10^{10}}\approx1.68\cdot10^8\ \text{seconds}$ | on one chip
+> $\frac{1.68\cdot10^8}{3600}\approx46{,}600\ \text{hours}$ | the paper says 47,000
+> $\frac{490{,}013{,}148}{47{,}000\cdot3600}\approx2.9$ | values of $\alpha$ a second
+= jsybov1p | The computation is split across the system along the lines of Equation
+How the work is split | The three sums of formula (10) become three levels: jobs, buffers and permutations. | Every level is done by the part of the machine that suits it best. | jobs
+= 1y3apxl1b | \alpha values (also named tops) are divided on the job level.
+Tops | The values of $\alpha$ are called tops. Each job gets its own list of tops. | Different tops do not need each other, so the jobs can run in any order. | jobs
+= szszoty | There are 490M tops to be processed for D(9).
+490 million tops | There is one top for each class in $R_7$, and $R(7)=490{,}013{,}148$. | This is also the number of entries in the final file. | ratio
+= 1piyf3d14 | We split these into 15000 jobs of 30000 tops each.
+The jobs | 490 million divided by 30,000 is about 16,300. The paper gives the round number 15,000. | Small jobs are practical: if something fails, only one job must be repeated. | jobs
+> $\frac{490{,}013{,}148}{30{,}000}\approx16{,}334$ | jobs of 30,000 tops
+= 1s1hrjj3u | The \beta values per top (also named bottoms) are placed in large buff
+Bottoms | For each top there is a list of classes $\beta$, called bottoms, with 46 million entries on average. The computer sends it to the chip through PCIe, the usual fast connection for such cards. | $4.59\cdot10^{16}$ pairs, halved and divided by 490 million, give about the same: 47 million. | sieve
+> $\frac{4.59\cdot10^{16}}{2\cdot490{,}013{,}148}\approx4.7\cdot10^7$ | bottoms for one top
+= 1vajqnx3t | The FPGA then computes all 5040 permutations ( \gamma ) of each bottom
+The inner sum on the chip | The chip makes all 5040 copies $\gamma$ of a bottom, leaves out those that are not above the top, and adds the P-coefficients of the others. The result goes into an output list. | So one number is sent, 5040 cases are treated, and one number comes back. | sieve
+> $\frac{5.574\cdot10^{18}}{2.295\cdot10^{16}\cdot5040}\approx0.048$ | about one copy in 21 lies above the top
+= fwpn2a2h | The artifact of this computation is a dataset with an intermediary res
+The file of results | For each top one number is kept. It is the contribution of this $\alpha$ before the last addition. | This makes the result open to checks by others. | cpu
+= 1lgdvh14k | Each of these can be checked separately22 2 It takes about 10-200s to 
+Check one entry | One entry takes 10 to 200 seconds on a machine with 128 processor cores. The sum of all entries is the 42-digit number. | A sample can be checked, but the whole file would need at least 155 years on such a machine. | cpu
+> $490{,}013{,}148\cdot10\ \text{s}\approx155\ \text{years}$ | the shortest possible time for all
+= 1m4crxks | Figure 3: The FPGA Accelerator Die
+Figure 3 | A picture of the chip with the places of its parts. | It shows how full the chip is. | cores@9
+= 1xdyxbqh | block 5 Correctness
+Can we trust it? | Section 5 lists the checks that were made. | None of them alone is a proof, but together they are strong. | digit
+= wabidg19 | As much of the code as possible is written generically.
+One program for all sizes | The program has the number of variables as a setting. | A program that works for small sizes is more likely to be right for the large one. | valid
+= v06q0818 | This means the same system is used for computing D(3) - D(8).
+The same system for small $n$ | With other settings the program computes $D(3)$ to $D(8)$. | These values are known, so any mistake in the method would show. | grow@8
+= 4xfa1gw | All of these yield the correct results.
+All correct | The program gives the known values. | We did the same with our own short program: formula (9) gives $D(2)$ to $D(6)$, and the version with classes gives $D(7)$. | nine
+= ppjv543u | Of course, the FPGA kernel is written specifically for D(9) computatio
+The chip needs its own test | The circuit exists only for $n=7$ and cannot be tested with small sizes. So a sample of its results was computed again on a normal processor. | The two ways have little in common, so they would hardly make the same mistake. | cpu@2
+= vrvfyh1c | In effect, both methods verified each other’s correctness.
+Each checks the other | If circuit and program agree, both are probably right. | A mistake in only one of them would give different numbers. | twice@2
+= 1nrm5qr1q | However, we do have several checks to increase our confidence in the r
+More checks | The next paragraphs describe further tests of the final number. | They use facts that were known before the calculation. | digit
+= q6qw7a1w | The most direct is the D(9)\equiv 6\ mod\ 210 check provided by Pawels
+The remainder modulo 210 | Pawelski and Szepietowski proved, without knowing $D(9)$, that it leaves the remainder 6 when divided by 210. | A wrong result would have only a small chance to have this remainder, unless the error has a special form. | modulus
+~ digit
+= 1sot9hno | Our result passes this check.
+The test is passed | $286386577668298411128469151667598498812366=210\cdot q+6$ with a whole number $q$. We checked this. | A changed digit would be noticed. | digit
+= mf7cz35 | Sadly, due to the structure of our computation, nearly all terms are d
+The weak point of this test | Nearly every class has 5040 members, and $5040=24\cdot210$. So nearly every term of the sum is a multiple of 210, even if its inner part is wrong. | Such an error does not change the remainder and stays hidden. | hidden
+> $5040=24\cdot210$ | seven factorial
+~ sizes
+= 6as5l03w | One thing that this check does give us is that no integer overflow has
+What the test does show | If a number is too long for its place in memory, a power of 2 such as $2^{128}$ is lost. No power of 2 is divisible by 210, so a single loss of this kind would change the remainder. | $D(9)$ needs 138 binary digits: too long for 128 bits, short enough for 192. | width
+> $2^{128}\bmod210=46$ | not 0
+> $2^{137}<D(9)<2^{138}$ | 138 binary digits
+= 1aivc6v1a | Our computation was plagued by one issue in particular.
+One real problem | There was one error that appeared again and again. | The authors tell openly what went wrong and how they found it. | page
+= iqw2ga4r | Namely that there is a bug in the vendor library for communication ove
+Lost pages | The software that moves data from the card to the computer had a bug. Sometimes a block of 4 kilobytes, a “page”, was not copied. | The old content of the memory stayed there and looked like a result. | page@1
+= 86b3n21h | This results in large blocks of incorrect bottoms for some tops.
+Wrong bottoms | Then many results of one top are wrong at once. | One bad block spoils the whole sum of this top. | page@1
+= 1q29hdd11 | We encountered this issue in about 2300 tops.
+2300 cases | Of 490 million tops about 2300 were affected. That is about one in 213,000. | It is rare, but one single case would already make the final number wrong. | page@2
+> $\frac{490{,}013{,}148}{2300}\approx213{,}000$ | one in so many
+= 13rzud72t | We were able to mitigate this issue by incuding extra data from the FP
+Send a control number | With each result the chip also sends how many copies $\gamma$ were above the top. | This number costs little and can be checked. | page
+= 1ej2ng71w | By checking these values, we could determine if a bottom buffer had be
+Find the damaged lists | If the control numbers of a list are not what they should be, the list is damaged and is computed again. | So the bug could not be removed, but its effects could. | page@3
+= cwk9hk2v | Additionally, adding all of these counts yields the value for D(8), wh
+They add up to $D(8)$ | Each count says how many functions lie above $\alpha$. Added over all functions $\alpha$ this is the number of pairs $\alpha\le\gamma$ in $D_7$, and this is $D(8)$. | $D(8)$ is known since 1991. So no term is missing and none is counted twice. | valid
+> $n=3:\ 20+19+3\cdot14+\dots=168=D(4)$ | the same sum in a small case
+= 1unqojx2i | Finally, there is an estimation formula, which gives us an estimation 
+An estimate | There is a formula that gives only an approximate value. The result should be near it. | This finds only very large mistakes. | estimate
+= 1tjdpkn20 | The Korshunov estimation formula estimates D(9) = 1.15*10^{41} which i
+Korshunov's estimate | The estimate is $1.15\cdot10^{41}$, the result is $2.86\cdot10^{41}$. The quotient is about 2.5. | For a number with 42 digits this is the right size. | estimate
+> $\frac{2.864\cdot10^{41}}{1.153\cdot10^{41}}\approx2.48$ | result divided by estimate
+= 339kks4i | 33 3 This isn’t too unusual though, as the results for odd values are 
+Is a factor of 2 normal? | For odd $n$ the estimate is less exact. It is too large by 2.3 for $D(3)$, by 2.0 for $D(5)$ and by 11 % for $D(7)$. For $D(9)$ it is too small. | So the difference is no sign of an error. | estimate@3
+= 1qkgc1t12 | block 6 Remaining potential source of errors
+What could still be wrong | Section 6 looks at an error that no test of the program can exclude: a fault in the hardware. | The authors ask how likely this is. | flips
+= mf9s1o4k | The one way our result could still be wrong is due to a Single Event U
+A flipped bit | A particle from space or from the material can change a single bit in a chip. This is a Single Event Upset. The program is right, but one number is not. | The control number finds lost pages, but not every single wrong bit. | risk
+= fn273119 | It is hard to characterise the odds of these SEU events.
+Hard to say how often | The rate depends on the chip, the place and the use. | So the next numbers are only an example. | flips
+= hzrh502a | Expected number of occurrences for the FPGA’s we used are not availabl
+No data for this chip | The authors found no published rate for their type of FPGA. | They say so openly and look for a similar number. | flips
+= 1qiun2i2j | But example values shown on Intel’s website pin the error rate at arou
+An example rate | 5000 events in a billion hours means one event in 200,000 hours, or about 23 years for one chip. | For a single chip this is rare. For many chips and months it matters. | risk
+= 40dy172q | In that case, given our 47000 FPGA hours, we expect to see 0.235 error
+The chance of a hit | $5000$ per billion hours times $47{,}000$ hours gives $0.235$ expected errors. The chance of at least one is $1-e^{-0.235}\approx21\%$. | The Poisson formula describes rare events that do not influence each other. | flips
+> $\frac{5000}{10^9}\cdot47{,}000=0.235$ | expected number of events
+> $1-e^{-0.235}=0.209$ | the chance of at least one
+~ risk@5
+= cl74y71q | Of course, this is just an example and the real odds might be higher t
+Only an example | The real rate may be higher, or lower. | So the first run alone was not enough for the authors. | flips@100
+= 4czaykg | block 7 Conclusion
+The end of the first version | Section 7 says what is sure and what is left. | The answer to the last question came a few weeks later. | twice
+= 1slwk3l2o | In conclusion, our method for computing D(9) works, our implementation
+What is sure | The formula is proved, the program was tested, and the known checks are passed. “Theoretically” means: if the machine made no mistake. | The authors separate the method from the hardware. | valid
+= mniejd1u | All that remains is: Have any bit errors occurred during this first co
+The open question | Only one doubt is left: a random fault in the machine. | It can be answered by a second calculation. | risk@5
+= 1o782m32l | In any case, we’re starting up a second run now, and as it progresses 
+The second run | Every part that agrees with the first run makes the result more certain. | One does not have to wait for the end to learn something. | twice@2
+= e9p4ny2k | Each subresult is computed a second time, and any values that differ a
+Two out of three | If two values differ, a third calculation decides. The value that appears twice is taken. | It is very unlikely that the same random fault happens twice in the same place. | twice@3
+= gm9w5n3r | If we find no errors, then we could have been sure that 9th Dedekind N
+The date | The first run ended on 8 March 2023. If the second run finds no error, this is the day on which $D(9)$ was found. | The authors wanted to fix the date before the confirmation. | time
+= 1pq4ntc4u | This value was registered in the corresponding github commit: https://
+A public time stamp | A commit is a saved version in a public archive of program text. The long code identifies it. The programs are at the second address. | So everybody can see when the number was written down, and can read the programs. | grow@9
+= 5prgaya | block 8 Note
+A second team | The last section was added shortly before publication. | It turns the claim into a confirmed result. | grow@9
+= hz3les3r | On April 4th a preprint claiming D(9) was published, right before the 
+Another preprint | In early April 2023 Christian Jäkel published the same number. That work used multiplication of large matrices instead of FPGA chips. | It is an independent way, with another method and other machines. | grow@9
+= 1bi30rnq | This paper confirms our result.
+The same number | Both results agree in all 42 digits. | A random fault would never give the same wrong number twice. | twice@2
+= 7gx0pp16 | This shows our tentative result is in fact correct.
+Confirmed | So the first run was free of errors, and $D(9)$ is known. The next number, $D(10)$, is still unknown. | The problem page of this library lists what is known about $D(10)$. | double@9
