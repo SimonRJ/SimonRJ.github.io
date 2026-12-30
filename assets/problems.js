@@ -6870,6 +6870,10 @@ window.PROBLEMS = [
 "Lauda and Panova, December 2026 preprint"
 ],
 [
+"A counting rule for all triples in which one shape is a hook.",
+"Blasiak, 2017"
+],
+[
 "One rule that is right for almost all triples when the shapes are large.",
 "Pak and Slonim, December 2026 preprint"
 ]
@@ -6883,6 +6887,17 @@ window.PROBLEMS = [
 "long": {
 "id": "stanley-10-problem",
 "src": "/assets/long/stanley-10-problem.js?v=d433b3ce4143",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-10-partial",
+"src": "/assets/long/stanley-10-partial.js?v=46af792ec147",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
