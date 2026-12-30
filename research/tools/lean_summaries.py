@@ -168,13 +168,15 @@ add('other-01', theorem='diam_flipGraph', also=['diam_flipGraph_eq_Dmn', 'slowes
     proved=['The exact diameter for every rectangle.', 'Any pattern can be reached from any other.', 'Gupta’s slowest-chain conjecture.'],
     outside=['The proof starts from the height-function graph. The match with real crease patterns is outside the formalisation.'])
 
-add('other-02', hypothesis=True, theorem='degree_eight_remainder_bound', file='Other02/Main.lean', label='Theorem 1.1, from stated inputs',
-    setup=[r'For a split $a+b=8$ with $1\le a\le b$, let $R_{(a,b)}(m,n)$ be the part of the count left over after the single-side terms are taken away.'],
-    maths=r'If Gupta’s results and the two tables are correct, there is a polynomial $P$ of total degree at most $5$ with $$R_{(a,b)}(m,n)=P(m,n)\qquad\text{for all }m,n\ge7,$$ and along each thin strip with $2\le m\le6$ or $2\le n\le6$ it is a polynomial of degree at most $5$ in the other side.',
-    proved=['Everything that follows from the two inputs, for every split of eight.', 'The six-row uniqueness lemma and the growth lemma need no inputs.'],
-    assumed=['<code>GuptaInputs</code>: results quoted from Gupta’s paper, and Theorem 3.1 of this paper.',
-             '<code>TransferTables</code>: the values in Tables 1 and 2, which a separate program computed.'],
-    outside=['The paper supplies the arguments for both inputs separately.'])
+add('other-02', theorem='degree_eight', also=['aggregate_eight', 'E8_formula', 'guptaInputs', 'transferTables'], file='Other02/Final.lean', label='Theorem 1.1 of the paper',
+    setup=[r'Each fold pattern of the $m\times n$ Miura-ori matches a grid of heights. Each peak and each dip gives one possible flip.',
+           r'For a split $a+b=8$ with $1\le a\le b$, count the grids with $a$ dips and $b$ peaks. Let $R_{(a,b)}(m,n)$ be the part of the count left over after the single-side terms are taken away.'],
+    maths=r'There is a polynomial $P$ of total degree at most $5$ with $$R_{(a,b)}(m,n)=P(m,n)\qquad\text{for all }m,n\ge7,$$ and along each thin strip with $2\le m\le6$ or $2\le n\le6$ it is a polynomial of degree at most $5$ in the other side.',
+    proved=['The bound for every split of eight.',
+            r'The exact formula for the number of patterns with 8 flips, for all $m,n\ge7$.',
+            'The results that the paper quotes from Gupta, for eight flips, and Theorem 3.1 of the paper.',
+            'Every number in Tables 1 and 2, counted by a program that is proved correct and run by Lean’s kernel.'],
+    outside=['The proof starts from the height functions. The match with real crease patterns is outside the formalisation.'])
 
 add('other-04', project='opac-038', hypothesis=True, theorem='full_consequences', file='Proof/AllParameters.lean', label='What Proposition 2 would give',
     plain='If Watts’s Proposition 2 is true, some rows of the character table come at least as close as you like to being 1 − 1/e, about 63.2%, negative. Lean proves the “if”. Proposition 2 itself is still open.',

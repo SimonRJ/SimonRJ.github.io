@@ -1,17 +1,34 @@
 import Other02
 
 /-! Statements and axiom reports for the main results. Run `lake env lean CheckAll.lean`.
-The theorems take the explicit premises `GuptaInputs` and `TransferTables`; read their fields. -/
+The main theorems have no premises. -/
 
-#print Miura8.GuptaInputs
-#print Miura8.TransferTables
 -- Theorem 1.1 (degree-eight remainder bound), with Mathlib polynomials
+#check @Miura8.degree_eight
+#print axioms Miura8.degree_eight
+-- Propositions 6.1 and 7.1
+#check @Miura8.aggregate_eight
+#print axioms Miura8.aggregate_eight
+#check @Miura8.E8_formula
+#print axioms Miura8.E8_formula
+-- The results that the paper quotes or computes, now proved
+#print Miura8.GuptaInputs
+#check @Miura8.guptaInputs
+#print axioms Miura8.guptaInputs
+#print Miura8.TransferTables
+#check @Miura8.transferTables
+#print axioms Miura8.transferTables
+-- Growth of the count for every number of extrema
+#check @Miura8.Ecount_growth
+#print axioms Miura8.Ecount_growth
+-- One of the kernel computations: the 10 by 10 grid
+#check @Miura8.DP.v9_8
+#print axioms Miura8.DP.v9_8
+-- The paper's own argument, from its two lists of inputs
 #check @Miura8.degree_eight_remainder_bound
 #print axioms Miura8.degree_eight_remainder_bound
--- Theorem 1.1 in coefficient form
 #check @Miura8.remainder_bound
 #print axioms Miura8.remainder_bound
--- Propositions 6.1 and 7.1
 #check @Miura8.aggregate_degree_five
 #print axioms Miura8.aggregate_degree_five
 #check @Miura8.E8_eq_p8hat

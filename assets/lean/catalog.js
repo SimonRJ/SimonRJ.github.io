@@ -1168,52 +1168,87 @@ window.LEAN_CATALOG = [
 "repo": "SimonRJ/lean-proofs",
 "folder": "other-02",
 "root": "other-02/lean",
-"headline": "Other02/Main.lean",
+"headline": "Other02/Final.lean",
 "check": "CheckAll.lean",
-"status": "conditional",
+"status": "full",
 "slug": "other-02",
 "title": "How many Miura-ori patterns allow exactly 8 flips?",
 "problemStatus": "Solved",
 "repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/other-02",
-"browse": "https://github.com/SimonRJ/lean-proofs/tree/44ffc97babacf77b3827ab1995ebd2e1e41756ee/other-02/lean",
+"browse": "https://github.com/SimonRJ/lean-proofs/tree/21111b76e0bdea6a86f7ff6a81c2b8e998c055cf/other-02/lean",
 "base": "src/other-02/",
-"commit": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
+"commit": "21111b76e0bdea6a86f7ff6a81c2b8e998c055cf",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 49,
-"defs": 31
+"theorems": 419,
+"defs": 160
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
 "usesMathlib": true,
 "mains": [
 {
+"name": "Miura8.degree_eight",
+"file": "Other02/Final.lean",
+"line": 155
+},
+{
+"name": "Miura8.aggregate_eight",
+"file": "Other02/Final.lean",
+"line": 165
+},
+{
+"name": "Miura8.E8_formula",
+"file": "Other02/Final.lean",
+"line": 52
+},
+{
+"name": "Miura8.guptaInputs",
+"file": "Other02/Final.lean",
+"line": 88
+},
+{
+"name": "Miura8.transferTables",
+"file": "Other02/Final.lean",
+"line": 104
+},
+{
+"name": "Miura8.Ecount_growth",
+"file": "Other02/Inputs.lean",
+"line": 232
+},
+{
+"name": "Miura8.DP.v9_8",
+"file": "Other02/Tables10.lean",
+"line": 26
+},
+{
 "name": "Miura8.degree_eight_remainder_bound",
 "file": "Other02/Main.lean",
-"line": 463
+"line": 466
 },
 {
 "name": "Miura8.remainder_bound",
 "file": "Other02/Main.lean",
-"line": 370
+"line": 372
 },
 {
 "name": "Miura8.aggregate_degree_five",
 "file": "Other02/Main.lean",
-"line": 487
+"line": 490
 },
 {
 "name": "Miura8.E8_eq_p8hat",
 "file": "Other02/Main.lean",
-"line": 216
+"line": 218
 },
 {
 "name": "Miura8.six_row_unique",
 "file": "Other02/Main.lean",
-"line": 183
+"line": 185
 },
 {
 "name": "Miura8.bivariate_low_degree",
@@ -1236,10 +1271,10 @@ window.LEAN_CATALOG = [
 "line": 226
 }
 ],
-"zip": "zips/other-02-f73d9e9.zip",
-"zipBytes": 20148,
-"fileCount": 5,
-"lineCount": 989,
+"zip": "zips/other-02-21111b7.zip",
+"zipBytes": 71525,
+"fileCount": 19,
+"lineCount": 5107,
 "flagged": []
 },
 {

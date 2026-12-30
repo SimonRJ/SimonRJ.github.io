@@ -8958,11 +8958,11 @@ window.PROBLEMS = [
 "topic": "Origami & flip graphs",
 "status": "solved",
 "label": "Solved",
-"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses.",
+"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. The result is also verified in full in Lean 4 in this project, in Gupta’s height-function model.",
 "reviewed": "2026-12-19",
-"lean": false,
-"leanStatus": "conditional",
-"leanLabel": "Conditional",
+"lean": true,
+"leanStatus": "full",
+"leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
@@ -8985,8 +8985,8 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Theorem 1.1 in Lean 4, from stated inputs",
-"meta": "5 Lean files · Conditional",
+"title": "Theorem 1.1 in Lean 4",
+"meta": "19 Lean files · Complete",
 "href": "lean/#other-02",
 "state": "available",
 "also": [
@@ -9060,7 +9060,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-solution.jpg",
 "long": {
 "id": "other-02-solution",
-"src": "/assets/long/other-02-solution.js?v=7794c59f57dd",
+"src": "/assets/long/other-02-solution.js?v=80be0db8c1eb",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",

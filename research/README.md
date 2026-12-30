@@ -86,7 +86,7 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | Problem | Question | Subject | Status | Lean 4 | Work |
 | --- | --- | --- | --- | --- | --- |
 | [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-01) |
-| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published conditional Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
+| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
 | [Other-03](other/other-03/) | How negative, or how zero, can a row of the character table be? | Characters of Sₙ | Open · partial | Planned | [Exact counts for n ≤ 44](other/other-03/) |
 | [Other-04](other/other-04/) | Do Watts’ block rows reach 1 − 1/e negative? | Characters of Sₙ | Open · partial | Conditional Lean formalisation of the consequences | [Checks](other/other-04/) |
 | [Other-05](other/other-05/) | The 1/3–2/3 conjecture | Partially ordered sets | Proof proposed | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-05-problem.mp4) · [Explained paper](https://simonrj.github.io/read/other-05.html) |

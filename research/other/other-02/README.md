@@ -9,7 +9,7 @@ Other problems · Origami & flip graphs
 | Mathematical status | Solved (reviewed 19 December 2026) |
 | Year posed (earliest) | 2026-07 |
 | Year solved/disproved | 2026-08 (preprint) |
-| Lean 4 in this project | Published conditional Lean formalisation |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-02.html) · [Film](https://simonrj.github.io/problems/videos/other-02-problem.mp4) |
 | Original question | [arXiv 2607.05567](https://arxiv.org/abs/2607.05567) |
 | Preprint | [doi:10.5281/zenodo.22073084](https://doi.org/10.5281/zenodo.22073084) |
@@ -17,16 +17,16 @@ Other problems · Origami & flip graphs
 
 ## Status
 
-Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses.
+Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. The result is also verified in full in Lean 4 in this project, in Gupta’s height-function model.
 
 Sources: [doi:10.5281/zenodo.22073084](https://doi.org/10.5281/zenodo.22073084) · [arXiv 2607.05567](https://arxiv.org/abs/2607.05567)
 
 ## Work in this folder
 
-Conditional Lean 4 verification of Watts’s paper on the degree-eight case of Gupta’s degree bound. The paper’s argument (Lemmas 5.1 and 7.2, Propositions 6.1 and 7.1, Theorem 1.1) is proved from two named premises: Gupta’s quoted results with the paper’s Theorem 3.1 (GuptaInputs), and the computed Tables 1 and 2 (TransferTables). Those premises are stated but not proved.
+Lean 4 verification of Watts’s paper on the degree-eight case of Gupta’s degree bound. Theorem 1.1 and Propositions 6.1 and 7.1 are proved with no premises. The results the paper quotes from Gupta, its Theorem 3.1 and its Tables 1 and 2 are proved too, by a row-by-row argument and a counting program that Lean’s kernel runs. The theorems are about height functions. The step from folded paper to height functions is Gupta’s model and is not formalised.
 
-- **Contents:** Lean 4 project (3 modules, about 950 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums
-- **Source:** Written with AI assistance, 20 December 2026
+- **Contents:** Lean 4 project (17 modules, about 5,000 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums
+- **Source:** Written with AI assistance, 20 to 30 December 2026
 - **Lean repository:** [github.com/SimonRJ/lean-proofs/tree/main/other-02](https://github.com/SimonRJ/lean-proofs/tree/main/other-02)
 - **Website materials:** [https://simonrj.github.io/#other-02](https://simonrj.github.io/#other-02)
-- **Automatic check:** Clean `lake build` and axiom check run 20 December 2026: no `sorry` or `admit`, and the main theorems depend only on propext, Classical.choice and Quot.sound.
+- **Automatic check:** Clean `lake build` and axiom check run 30 December 2026: no `sorry`, `admit` or `native_decide`, and the main theorems depend only on propext, Classical.choice and Quot.sound.

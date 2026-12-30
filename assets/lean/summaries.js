@@ -444,28 +444,47 @@ window.LEAN_SUMMARIES = {
 "code": "theorem diam_flipGraph (hm : 2 ≤ m) (hn : 2 ≤ n) :\n    ((flipGraph m n).diam : ℚ) =\n      ((min m n : ℕ) : ℚ) / 12 *\n        (3 * ((max m n : ℕ) : ℚ) ^ 2 + ((min m n : ℕ) : ℚ) ^ 2 - 4 +\n          3 * (if Odd (m + n) then 1 else 0))"
 },
 "other-02": {
-"hypothesis": true,
-"theorem": "degree_eight_remainder_bound",
-"file": "Other02/Main.lean",
-"label": "Theorem 1.1, from stated inputs",
+"theorem": "degree_eight",
+"also": [
+{
+"name": "aggregate_eight",
+"file": "Other02/Final.lean",
+"line": 165
+},
+{
+"name": "E8_formula",
+"file": "Other02/Final.lean",
+"line": 52
+},
+{
+"name": "guptaInputs",
+"file": "Other02/Final.lean",
+"line": 88
+},
+{
+"name": "transferTables",
+"file": "Other02/Final.lean",
+"line": 104
+}
+],
+"file": "Other02/Final.lean",
+"label": "Theorem 1.1 of the paper",
 "setup": [
-"For a split $a+b=8$ with $1\\le a\\le b$, let $R_{(a,b)}(m,n)$ be the part of the count left over after the single-side terms are taken away."
+"Each fold pattern of the $m\\times n$ Miura-ori matches a grid of heights. Each peak and each dip gives one possible flip.",
+"For a split $a+b=8$ with $1\\le a\\le b$, count the grids with $a$ dips and $b$ peaks. Let $R_{(a,b)}(m,n)$ be the part of the count left over after the single-side terms are taken away."
 ],
-"maths": "If Gupta’s results and the two tables are correct, there is a polynomial $P$ of total degree at most $5$ with $$R_{(a,b)}(m,n)=P(m,n)\\qquad\\text{for all }m,n\\ge7,$$ and along each thin strip with $2\\le m\\le6$ or $2\\le n\\le6$ it is a polynomial of degree at most $5$ in the other side.",
+"maths": "There is a polynomial $P$ of total degree at most $5$ with $$R_{(a,b)}(m,n)=P(m,n)\\qquad\\text{for all }m,n\\ge7,$$ and along each thin strip with $2\\le m\\le6$ or $2\\le n\\le6$ it is a polynomial of degree at most $5$ in the other side.",
 "proved": [
-"Everything that follows from the two inputs, for every split of eight.",
-"The six-row uniqueness lemma and the growth lemma need no inputs."
-],
-"assumed": [
-"<code>GuptaInputs</code>: results quoted from Gupta’s paper, and Theorem 3.1 of this paper.",
-"<code>TransferTables</code>: the values in Tables 1 and 2, which a separate program computed."
+"The bound for every split of eight.",
+"The exact formula for the number of patterns with 8 flips, for all $m,n\\ge7$.",
+"The results that the paper quotes from Gupta, for eight flips, and Theorem 3.1 of the paper.",
+"Every number in Tables 1 and 2, counted by a program that is proved correct and run by Lean’s kernel."
 ],
 "outside": [
-"The paper supplies the arguments for both inputs separately."
+"The proof starts from the height functions. The match with real crease patterns is outside the formalisation."
 ],
-"line": 463,
-"code": "theorem degree_eight_remainder_bound (H : GuptaInputs) (T : TransferTables) (a b : ℕ)\n    (hab : a + b = 8) (ha : 1 ≤ a) (hle : a ≤ b) :\n    (∃ P : MvPolynomial (Fin 2) ℚ, P.totalDegree ≤ 5 ∧\n      ∀ m n : ℕ, 7 ≤ m → 7 ≤ n → (R a b m n : ℚ) = MvPolynomial.eval ![(m : ℚ), n] P) ∧\n    (∀ m, 2 ≤ m → m ≤ 6 → ∃ p : Polynomial ℚ, p.natDegree ≤ 5 ∧\n      ∀ n : ℕ, 7 ≤ n → (R a b m n : ℚ) = p.eval (n : ℚ)) ∧\n    (∀ n, 2 ≤ n → n ≤ 6 → ∃ p : Polynomial ℚ, p.natDegree ≤ 5 ∧\n      ∀ m : ℕ, 7 ≤ m → (R a b m n : ℚ) = p.eval (m : ℚ))",
-"also": []
+"line": 155,
+"code": "theorem degree_eight (a b : ℕ) (hab : a + b = 8) (ha : 1 ≤ a) (hle : a ≤ b) :\n    (∃ P : MvPolynomial (Fin 2) ℚ, P.totalDegree ≤ 5 ∧\n      ∀ m n : ℕ, 7 ≤ m → 7 ≤ n → (R a b m n : ℚ) = MvPolynomial.eval ![(m : ℚ), n] P) ∧\n    (∀ m, 2 ≤ m → m ≤ 6 → ∃ p : Polynomial ℚ, p.natDegree ≤ 5 ∧\n      ∀ n : ℕ, 7 ≤ n → (R a b m n : ℚ) = p.eval (n : ℚ)) ∧\n    (∀ n, 2 ≤ n → n ≤ 6 → ∃ p : Polynomial ℚ, p.natDegree ≤ 5 ∧\n      ∀ m : ℕ, 7 ≤ m → (R a b m n : ℚ) = p.eval (m : ℚ))"
 },
 "other-04": {
 "project": "opac-038",

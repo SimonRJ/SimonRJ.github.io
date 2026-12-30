@@ -13,7 +13,8 @@ We formalise the logical certificate of the paper (Section 8):
 * Lemma 5.1 (six-row uniqueness) and Lemma 7.2 (growth bounds degree) are proved here.
 * Proposition 6.1 (`E₈ = p̂₈` on `m, n ≥ 7`), Proposition 7.1 (the aggregate remainder has total
   degree exactly `5`) and Theorem 1.1 (every split remainder has total degree `≤ 5` on the high
-  quadrant and on every boundary strip) are derived from explicit, named inputs:
+  quadrant and on every boundary strip) are derived from two named lists of inputs.
+  Both lists are proved in `Other02.Final`, where the theorems are stated without premises:
   - `GuptaInputs`: the results of Gupta [3] that the paper quotes (Theorem 8.9, Corollary 3.7 via
     Lemma 4.1, Lemmas 6.2–6.3) and the paper's own Theorem 3.1, whose proof refines Gupta's
     Lemmas 8.1–8.8;
@@ -135,7 +136,7 @@ lemma a8c_low (i j : ℕ) (h : 5 < i + j) : a8c i j = 0 := by
 
 /-- The results of Gupta [3] quoted by the paper, together with the paper's Theorem 3.1
 (split-refined polynomiality), whose proof is a refinement of Gupta's Lemmas 8.1–8.8.
-None of these is proved in this repository. -/
+All of them are proved in this repository by a different route: see `Miura8.guptaInputs`. -/
 structure GuptaInputs : Prop where
   /-- [3, Theorem 8.9]: on `m, n ≥ 7`, `E₈` agrees with a symmetric polynomial of degree at most
   `6` in each variable. -/
@@ -158,7 +159,8 @@ structure GuptaInputs : Prop where
   N_col : ∀ a b n : ℕ, a + b = 8 → 1 ≤ a → a ≤ b → 2 ≤ n → ∃ e : ℕ → ℚ,
     ∀ m : ℕ, 7 ≤ m → (Nsplit m n a b : ℚ) = ev6u e m
 
-/-- The exact transfer-matrix values of Tables 1 and 2 (computed by the paper's verifier). -/
+/-- The exact transfer-matrix values of Tables 1 and 2 (computed by the paper's verifier).
+Proved in this repository: see `Miura8.transferTables`. -/
 structure TransferTables : Prop where
   table1_eq : ∀ m n : ℕ, 7 ≤ m → m ≤ 12 → 7 ≤ n → n ≤ 13 → E8 m n = table1 m n
   table2_eq : ∀ m n : ℕ, 2 ≤ m → m ≤ 6 → 7 ≤ n → n ≤ 13 → A8 m n = table2 m n
@@ -454,7 +456,8 @@ lemma poly_of_coeffs (e : ℕ → ℚ) (he : e 6 = 0) :
 
 /-- **Theorem 1.1 (the degree-eight instance of Gupta's Conjecture 7.2).** Assume Gupta's quoted
 results and the paper's Theorem 3.1 (`GuptaInputs`) and the exact transfer counts of Tables 1 and 2
-(`TransferTables`).  Then for every split `(a, b)` with `a + b = 8`, `1 ≤ a ≤ b`, the remainder
+(`TransferTables`).  Both assumptions are proved in `Other02.Final`; `Miura8.degree_eight` is the same
+statement without them.  Then for every split `(a, b)` with `a + b = 8`, `1 ≤ a ≤ b`, the remainder
 `R_{(a,b)}` is piecewise polynomial on `m, n ≥ 2` with every piece of total degree at most `5`:
 it agrees with one polynomial of total degree `≤ 5` on `m, n ≥ 7`, with a polynomial of degree
 `≤ 5` in `n` on each boundary row `m ∈ {2,…,6}`, `n ≥ 7`, and with a polynomial of degree `≤ 5`

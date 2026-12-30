@@ -393,15 +393,21 @@
   };
 
   T['other-02'] = {
-    lead: 'Assuming Gupta’s results and two computed tables, the degree-eight remainders have polynomial descriptions of total degree at most five.',
-    start: 'degree_eight_remainder_bound',
+    lead: 'For exactly eight flips, every leftover count is a polynomial of total degree at most five once both sides are at least 7.',
+    start: 'degree_eight',
     notes: {
-      GuptaInputs: { title: 'Hypotheses, not proofs', text: 'A <code>structure</code> listing facts from Gupta’s paper and the paper’s Theorem 3.1. Lean does <b>not</b> prove these here. Every theorem that takes <code>H : GuptaInputs</code> is true only if these facts are.' },
-      TransferTables: { title: 'The computed tables, assumed', text: 'Tables 1 and 2, computed by a separate program, are taken as given. Lean checks what follows from them, not the tables themselves.' },
-      degree_eight_remainder_bound: { title: 'Theorem 1.1, from stated inputs', parts: [
-        { at: 'theorem degree_eight_remainder_bound', text: 'Notice <code>(H : GuptaInputs) (T : TransferTables)</code>: the theorem needs both hypotheses. Then for every split a + b = 8 with 1 ≤ a ≤ b…' },
-        { at: '(∃ P : MvPolynomial', text: '…on m, n ≥ 7 the remainder R agrees with one polynomial P of total degree at most 5…' },
+      GuptaInputs: { title: 'The list of quoted results', text: 'A <code>structure</code> listing the facts that the paper takes from Gupta, and the paper’s Theorem 3.1. The project first used it as an assumption. <code>guptaInputs</code> in Final.lean now proves every item.' },
+      TransferTables: { title: 'The two tables', text: 'The numbers in Tables 1 and 2 of the paper. <code>transferTables</code> in Final.lean proves that every one is right.' },
+      guptaInputs: { title: 'Every quoted result, proved', text: 'Each line names one item of the list and gives its proof. Nothing is assumed.' },
+      transferTables: { title: 'Both tables, proved', text: 'Table 1 comes from the exact formula. Table 2 comes from counts that Lean’s kernel worked out itself with a program proved correct in Tree.lean.' },
+      degree_eight: { title: 'Theorem 1.1, the main result', parts: [
+        { at: 'theorem degree_eight', text: 'Take any split a + b = 8 with 1 ≤ a ≤ b. Those are the only conditions.' },
+        { at: '(∃ P : MvPolynomial', text: 'On m, n ≥ 7 the remainder R agrees with one polynomial P of total degree at most 5…' },
         { at: '(∀ m, 2 ≤ m', text: '…and on each boundary row and column it agrees with a polynomial of degree at most 5.' },
+        { at: 'degree_eight_remainder_bound', text: 'The proof feeds <code>guptaInputs</code> and <code>transferTables</code>, both proved above, into the paper’s own argument.' }
+      ] },
+      degree_eight_remainder_bound: { title: 'The paper’s argument, from its inputs', parts: [
+        { at: 'theorem degree_eight_remainder_bound', text: 'This earlier version takes <code>(H : GuptaInputs) (T : TransferTables)</code>. Final.lean proves both and removes them.' },
         { at: 'obtain', text: 'The proof takes the coefficient form, <code>remainder_bound</code>, and turns lists of coefficients into actual polynomials.' }
       ] }
     }
