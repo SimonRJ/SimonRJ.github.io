@@ -82,10 +82,10 @@
   }
   // The key to the dots. The other two lists have a switch and a key in this place (list.css keeps the same height).
   function statusKey() {
-    const row = k => el('li', {}, [el('span', { class: 'dot s-' + k }), NARROW.status.names[k]]);
+    const row = ([k, name]) => el('li', {}, [el('span', { class: 'dot s-' + k }), name]);   // the words and colours of the overview page
     return el('div', { class: 'list-tools list-tools-key' }, [
       el('p', { text: 'What the dots mean' }),
-      el('ul', { class: 'list-key', 'aria-label': 'What the dots mean' }, ['solved', 'disproved', 'partial', 'pending', 'open'].map(row))
+      el('ul', { class: 'list-key', 'aria-label': 'What the dots mean' }, [['solved', 'Solved or disproved'], ['partial', 'Partly solved'], ['open', 'Still open'], ['pending', 'Proof not yet confirmed']].map(row))
     ]);
   }
   function renderTree(current) {
