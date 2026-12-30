@@ -1237,9 +1237,9 @@ window.PROBLEMS = [
 "title": "Stanton’s modified rank is positive",
 "topic": "Partitions & q-series",
 "status": "solved",
-"label": "Solved",
-"explain": "Bringmann, Man and Rolen proved nonnegativity of both modified rank quotients for all n.",
-"reviewed": "2026-12-16",
+"label": "Solved, with a gap in the proof",
+"explain": "Bringmann, Man and Rolen published a proof in 2022 that both modified rank quotients are nonnegative for all n. A check for this library found a gap in one step, the case of small ranks and large n: a constant is printed about ten times too large. With the corrected value that step no longer closes. No counterexample is known, and the authors have not confirmed the gap.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -1309,7 +1309,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-002-problem.jpg",
 "long": {
 "id": "opac-002-problem",
-"src": "/assets/long/opac-002-problem.js?v=7c26a9ad4ef7",
+"src": "/assets/long/opac-002-problem.js?v=bd5e7b056f2e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -1322,7 +1322,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-002-solution.jpg",
 "long": {
 "id": "opac-002-solution",
-"src": "/assets/long/opac-002-solution.js?v=cb1353849b19",
+"src": "/assets/long/opac-002-solution.js?v=1c3a2124549a",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",

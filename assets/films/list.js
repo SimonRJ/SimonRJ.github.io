@@ -1,7 +1,7 @@
 // Written by research/tools/stamp_films.py. All the films, in the order of the register, then Simon’s Six.
 films.LIST = [
  {"id": "opac-001", "source": "OPAC-001", "name": "Ranks on a clock", "kind": "Solved or disproved", "file": "/assets/films/opac-001.js?v=87c6e00d238f"},
- {"id": "opac-002", "source": "OPAC-002", "name": "Runs of five in a hill", "kind": "Solved or disproved", "file": "/assets/films/opac-002.js?v=94773c5d0bad"},
+ {"id": "opac-002", "source": "OPAC-002", "name": "Runs of five in a hill", "kind": "Solved or disproved", "file": "/assets/films/opac-002.js?v=f98bd8ac548c"},
  {"id": "opac-003", "source": "OPAC-003", "name": "Runs with every second step", "kind": "Solved or disproved", "file": "/assets/films/opac-003.js?v=d96cdb4d3dca"},
  {"id": "opac-004", "source": "OPAC-004", "name": "The numbers 5, 7 and 11", "kind": "Solved or disproved", "file": "/assets/films/opac-004.js?v=021a38c0b496"},
  {"id": "opac-005", "source": "OPAC-005", "name": "Chessboard teams", "kind": "Solved or disproved", "file": "/assets/films/opac-005.js?v=9cc4b2500886"},
