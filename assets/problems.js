@@ -6621,6 +6621,17 @@ window.PROBLEMS = [
 "/assets/long/kit.js?v=e011449eb9d8"
 ]
 }
+},
+"partial": {
+"long": {
+"id": "stanley-08-partial",
+"src": "/assets/long/stanley-08-partial.js?v=98a2b7e11fe5",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
