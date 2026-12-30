@@ -4020,7 +4020,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-026-problem.jpg",
 "long": {
 "id": "opac-026-problem",
-"src": "/assets/long/opac-026-problem.js?v=bfc4b2c65c2f",
+"src": "/assets/long/opac-026-problem.js?v=a1089cf92e13",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4092,7 +4092,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-027-problem.jpg",
 "long": {
 "id": "opac-027-problem",
-"src": "/assets/long/opac-027-problem.js?v=a5e47432e5f5",
+"src": "/assets/long/opac-027-problem.js?v=c80ba9c7cd83",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4174,7 +4174,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-028-problem.jpg",
 "long": {
 "id": "opac-028-problem",
-"src": "/assets/long/opac-028-problem.js?v=b5c514454585",
+"src": "/assets/long/opac-028-problem.js?v=78fb78f9cd1f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4202,18 +4202,19 @@ window.PROBLEMS = [
 "topic": "Symmetric functions",
 "status": "open",
 "label": "Open",
-"explain": "A December 2026 preprint exchanges area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.",
-"reviewed": "2026-12-16",
+"explain": "Two preprints from late 2026, by Hawkes and by Baek, Hwang, La and Yang, exchange area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
 "leanSupplement": "",
 "publication": {
 "label": "Partial results",
-"note": "The cited preprint concerns Dyck paths. The labelled problem remains open.",
-"url": "https://arxiv.org/abs/2612.06069"
+"note": "Two preprints from late 2026 concern Dyck paths without labels. The first is linked here. The labelled problem remains open.",
+"url": "https://arxiv.org/abs/2611.40274"
 },
 "sources": [
+"https://arxiv.org/abs/2611.40274",
 "https://arxiv.org/abs/2612.06069",
 "https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/"
 ],
@@ -4230,12 +4231,17 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Swap dinv and area: the shuffle theorem’s symmetry",
-"meta": "The cited preprint concerns Dyck paths. The labelled problem remains open.",
-"href": "https://arxiv.org/abs/2612.06069",
+"meta": "Hawkes’s preprint concerns Dyck paths without labels. The labelled problem remains open.",
+"href": "https://arxiv.org/abs/2611.40274",
 "state": "available",
 "badge": "Partial result",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Second bijection on Dyck paths (Baek, Hwang, La and Yang)",
+"href": "https://arxiv.org/abs/2612.06069"
+}
+],
+"kind": "paper"
 }
 ],
 "statement": {
@@ -4246,9 +4252,13 @@ window.PROBLEMS = [
 "$Z^\\sigma=\\prod_i z_i^{m_i(\\sigma)}$, where $m_i(\\sigma)$ is the number of labels equal to $i$.",
 "Shuffle theorem (Carlsson–Mellit): $\\operatorname{Frob}_{q,t}(R_n;Z)=\\sum_{\\sigma\\in\\mathcal{WP}_n}q^{\\operatorname{area}(\\sigma)}t^{\\operatorname{dinv}(\\sigma)}Z^\\sigma$, where $R_n$ is the diagonal coinvariant ring; the left side is symmetric in $q,t$."
 ],
-"statement": "Problem. Find a bijection $\\Phi:\\mathcal{WP}_n\\to\\mathcal{WP}_n$ with $$\\operatorname{area}(\\Phi(\\sigma))=\\operatorname{dinv}(\\sigma),\\qquad \\operatorname{dinv}(\\Phi(\\sigma))=\\operatorname{area}(\\sigma)$$ (and $Z^{\\Phi(\\sigma)}=Z^\\sigma$, so that it explains the $q,t$-symmetry of the right-hand side monomial by monomial). Even the case of ordinary parking functions, which gives the symmetry of $C_n(q,t)$ for labels $1,\\dots,n$, is open.",
+"statement": "Problem. Find a bijection $\\Phi:\\mathcal{WP}_n\\to\\mathcal{WP}_n$ with $$\\operatorname{area}(\\Phi(\\sigma))=\\operatorname{dinv}(\\sigma),\\qquad \\operatorname{dinv}(\\Phi(\\sigma))=\\operatorname{area}(\\sigma)$$ (and $Z^{\\Phi(\\sigma)}=Z^\\sigma$, so that it explains the $q,t$-symmetry of the right-hand side monomial by monomial). The case of ordinary parking functions, with labels $1,\\dots,n$, would already explain the symmetry of the Hilbert series of $R_n$. We know of no such bijection either.",
 "source": "OPAC post, 12 Jan 2020 (OPAC-029)",
-"checked": true
+"checked": true,
+"known": [
+"Dyck paths without labels. On 30 November 2026 Graham Hawkes posted a preprint (arXiv 2611.40274) with an involution on Dyck paths that exchanges area and dinv for every $n$. On 3 December Baek, Hwang, La and Yang posted a second bijection (arXiv 2612.06069), found with the Garsia–Milne involution principle. Either one explains the symmetry $C_n(q,t)=C_n(t,q)$ of the $q,t$-Catalan polynomial. Neither preprint has been refereed, and this site has not checked the proofs.",
+"Labels are still missing. These bijections act on bare paths. They do not say how to move the labels, so they do not give the map $\\Phi$ on word parking functions."
+]
 }
 },
 "videos": {
@@ -4257,7 +4267,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-029-problem.jpg",
 "long": {
 "id": "opac-029-problem",
-"src": "/assets/long/opac-029-problem.js?v=a8e46f774c79",
+"src": "/assets/long/opac-029-problem.js?v=2ba4198af553",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4661,7 +4671,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-032-problem.jpg",
 "long": {
 "id": "opac-032-problem",
-"src": "/assets/long/opac-032-problem.js?v=b9d7b44b590c",
+"src": "/assets/long/opac-032-problem.js?v=aa00df988323",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5207,7 +5217,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-036-problem.jpg",
 "long": {
 "id": "opac-036-problem",
-"src": "/assets/long/opac-036-problem.js?v=70bf7bb03e89",
+"src": "/assets/long/opac-036-problem.js?v=f48316a272a1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
