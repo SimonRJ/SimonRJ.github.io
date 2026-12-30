@@ -40,7 +40,8 @@ The page fetches the text from arXiv, so the workspace must be able to reach `ar
 - [x] other-08
 - [x] other-09
 - [x] other-11
-- [ ] other-12, other-15, other-16
+- [x] other-12
+- [ ] other-15, other-16
 
 If arXiv is blocked, do not look for a way round it. Do the first group and tell Simon to allow `arxiv.org`.
 
