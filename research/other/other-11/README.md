@@ -6,7 +6,7 @@ Other problems · Discrete geometry
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 20 December 2026) |
+| Mathematical status | Open · partial (reviewed 30 December 2026) |
 | Early work | 1917 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-11.html) · [Film](https://simonrj.github.io/problems/videos/other-11-problem.mp4) |
@@ -18,7 +18,7 @@ Other problems · Discrete geometry
 
 ## Status
 
-Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains unknown.
+Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 80 and for 82, 84, 86, 88 and 90. The maximum for arbitrary n remains unknown.
 
 Formal Conjectures proves the general column bound. Setting k = 3 gives 2n. Whether every grid attains it is open.
 

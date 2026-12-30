@@ -177,7 +177,7 @@ def _(f):
 def _(f):
     flat = lambda a, b, c: (b[0]-a[0])*(c[1]-a[1]) == (c[0]-a[0])*(b[1]-a[1])
     for n, p in ((5, f['five']), (8, f['eight'])): assert len({tuple(q) for q in p}) == 2*n and all(0 <= x < n and 0 <= y < n for x, y in p) and not any(flat(*t) for t in combinations(p, 3))
-    assert flat(*f['bad']) and f['done'] == [n for n in range(2, 81) if n not in (75, 77, 79)]
+    assert flat(*f['bad']) and f['done'] == [n for n in range(2, 91) if n not in (81, 83, 85, 87, 89)]
 
 @check('other-12')
 def _(f):

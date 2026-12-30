@@ -165,11 +165,11 @@ def draw_o11(t):
         text(1440, 560, f'{k} of {n} pairs checked', 50, GOLD, smooth(t,8.6)); text(1440, 660, 'no third point on any line', 50, GREEN, smooth(t,13.6))
     if scene(t,16,28):
         text(960, 75, 'Grid sizes where 2 per row is known to work', 56, WHITE)
-        for n in range(2,90):
-            i = n-2; x = 215+(i%16)*99; y = 180+(i//16)*92; ok = n <= 74 or n in (76,78,80)
-            c = GREEN if ok else ORANGE if n < 80 else DIM
+        for n in range(2,91):
+            i = n-2; x = 215+(i%16)*99; y = 180+(i//16)*92; ok = n <= 80 or n in (82,84,86,88,90)
+            c = GREEN if ok else ORANGE
             a = smooth(t,16.6+.05*i,.3); rect(x, y, 84, 74, c, 3, a, fade(c,.25 if ok else .05), r=10); text(x, y, n, 40, WHITE if ok else GRAY, a, 'math')
-        text(960, 790, 'Every size to 74, then 76, 78 and 80', 54, GREEN, smooth(t,21.6))
+        text(960, 790, 'Every size to 80, then 82, 84, 86, 88 and 90', 54, GREEN, smooth(t,21.6))
         text(960, 860, 'found by computer, one grid at a time', 42, GRAY, smooth(t,22.6))
     if scene(t,28,42):
         text(960, 80, 'Very large grids: points for each row', 58, WHITE)
@@ -180,9 +180,9 @@ def draw_o11(t):
         text(X(.75), 250, 'always possible', 50, GREEN, smooth(t,29.6)); text(X(1.75), 250, 'nobody knows', 50, GOLD, smooth(t,33.6))
         text(X(2)+20, 640, 'impossible to pass', 44, RED, smooth(t,31.4), maxw=420)
         text(960, 780, 'Do large grids really allow 2 per row? Some doubt it.', 52, WHITE, smooth(t,36))
-    board(t, [('Twice the side length works for every grid from 2 to 74, and for 76, 78 and 80.','Flammenkamp’s database, December 2026'),
+    board(t, [('Twice the side length works for every grid from 2 to 80, and for 82, 84, 86, 88 and 90.','Flammenkamp’s database, December 2026'),
               ('In very large grids you can place about 1.505 points for each row.','Prellberg, December 2026 preprint')],
-             [('Does every grid allow two points in each row? 75, 77 and 79 are the first gaps.',''),
+             [('Does every grid allow two points in each row? 81, 83 and 85 are the first gaps.',''),
               ('If it fails at some size, how many points fit in large grids?','')])
 scripts['other-11'] = ('The no-three-in-line problem',[
     (0,'Place points on a grid with no three in a straight line.\nTwo per row is the limit. Here a 10 by 10 grid reaches it.'),
@@ -190,8 +190,8 @@ scripts['other-11'] = ('The no-three-in-line problem',[
     (16,'Computers have found such patterns for many sizes.\nEach green number is a solved grid.'),
     (28,'What about huge grids? A computer-assisted preprint shows\nthat about one and a half points per row always fit.'),
     (33.5,'Two per row is the ceiling.\nThe truth for large grids lies somewhere in the gold part.'),
-    (42,'Solved: every grid up to 74, a few beyond that,\nand a guaranteed amount for very large grids.'),
-    (51,'Still open: whether two per row works for every size.\nThe first size without a known answer is 75.'),
+    (42,'Solved: every grid up to 80, a few beyond that,\nand a guaranteed amount for very large grids.'),
+    (51,'Still open: whether two per row works for every size.\nThe first size without a known answer is 81.'),
 ], draw_o11)
 
 

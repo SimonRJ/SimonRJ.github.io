@@ -6,7 +6,7 @@ OPAC · Geometry & algebra
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 16 December 2026) |
+| Mathematical status | Open (reviewed 30 December 2026) |
 | Year posed (earliest) | 2020-03-08; external 2018 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-032.html) · [Film](https://simonrj.github.io/problems/videos/opac-032-problem.mp4) |
@@ -15,9 +15,9 @@ OPAC · Geometry & algebra
 
 ## Status
 
-Nenashev classified the external algebras. The corresponding classifications for central and internal algebras remain open.
+Nenashev classified the external algebras. An unrefereed September 2026 preprint claims a proof of the conjecture for central algebras. The classification of internal algebras remains open.
 
-Sources: [arXiv 1803.09966](https://arxiv.org/abs/1803.09966) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/)
+Sources: [arXiv 1803.09966](https://arxiv.org/abs/1803.09966) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/) · [zenodo.org](https://zenodo.org/records/22542288)
 
 ## Work in this folder
 

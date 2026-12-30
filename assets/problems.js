@@ -4515,8 +4515,8 @@ window.PROBLEMS = [
 "topic": "Geometry & algebra",
 "status": "open",
 "label": "Open",
-"explain": "Nenashev classified the external algebras. The corresponding classifications for central and internal algebras remain open.",
-"reviewed": "2026-12-16",
+"explain": "Nenashev classified the external algebras. An unrefereed September 2026 preprint claims a proof of the conjecture for central algebras. The classification of internal algebras remains open.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4528,7 +4528,8 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/1803.09966",
-"https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/"
+"https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/",
+"https://zenodo.org/records/22542288"
 ],
 "page": "/problems/opac-032.html",
 "original": "https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/",
@@ -4561,7 +4562,10 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Classify the central ($k=0$) and internal ($k=-1$) zonotopal algebras $\\mathcal C^{(k)}_G$ up to isomorphism (graded or non-graded). Conjecture (Nenashev): for connected $G_1,G_2$, $\\mathcal C^{(0)}_{G_1}\\cong\\mathcal C^{(0)}_{G_2}$ if and only if their bridge-free matroids (the graphic matroids with all bridges removed) are isomorphic.",
 "source": "OPAC post, 8 Mar 2020 (OPAC-032)",
-"checked": true
+"checked": true,
+"known": [
+"A claimed proof of the central case. A preprint posted on Zenodo in September 2026 under the name Carptopus claims Nenashev’s conjecture for connected graphs without loops, where multiple edges are allowed. Its author says that external review is still pending, and this site has not checked the proof. It makes no claim about internal algebras."
+]
 }
 },
 "videos": {
@@ -6363,8 +6367,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "open",
 "label": "Open",
-"explain": "Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. A general rule and the full Foulkes inequality remain open.",
-"reviewed": "2026-12-16",
+"explain": "Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the full Foulkes inequality remain open.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -6376,7 +6380,8 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/2511.02312",
-"https://arxiv.org/abs/1509.03944"
+"https://arxiv.org/abs/1509.03944",
+"https://hexagonmath.org/2610.00724v1"
 ],
 "page": "/problems/stanley-09.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=12",
@@ -6413,7 +6418,10 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Find a combinatorial interpretation of the plethysm coefficients $\\langle s_m[s_n],s_\\lambda\\rangle$, $\\lambda\\vdash mn$, thereby proving combinatorially that they are nonnegative. Conjecture (Foulkes). If $n\\ge m$, then $s_n[s_m]-s_m[s_n]$ is $s$-positive; that is, $\\langle s_n[s_m],s_\\lambda\\rangle\\ge\\langle s_m[s_n],s_\\lambda\\rangle$ for all $\\lambda\\vdash mn$.",
 "source": "Stanley survey, Problem 9 and the Foulkes conjecture",
-"checked": true
+"checked": true,
+"known": [
+"Very unequal sizes. A 2026 preprint by Suvrit Sra on Hexagon reports that $s_n[s_m]-s_m[s_n]$ is $s$-positive whenever $n\\ge(m-1)^2$. It states the earlier bound as $m(m-1)$. The page says that the paper was developed with extensive use of AI assistants and that its author has not yet checked the main text line by line."
+]
 }
 },
 "videos": {
@@ -10691,8 +10699,8 @@ window.PROBLEMS = [
 "topic": "Discrete geometry",
 "status": "partial",
 "label": "Partial",
-"explain": "Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 74 and for 76, 78 and 80. The maximum for arbitrary n remains unknown.",
-"reviewed": "2026-12-20",
+"explain": "Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 80 and for 82, 84, 86, 88 and 90. The maximum for arbitrary n remains unknown.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -10779,7 +10787,7 @@ window.PROBLEMS = [
 "statement": "Determine $D(n)$ for arbitrary $n\\ge2$. Can one always choose $2n$ points? If equality eventually fails, how large is $D(n)$ compared with $n$?",
 "known": [
 "Each row holds at most two chosen points, so $D(n)\\le2n$. Equality forces exactly two in every row and every column. For $n=3$, leaving out the main diagonal gives six valid points.",
-"Prellberg’s February 2026 preprint gives constructions for $2\\le n\\le60$. By 14 December, Flammenkamp’s database included examples through $74$ and for $76,78,80$. Harrison Green found the configuration for $n=80$.",
+"Prellberg’s February 2026 preprint gives constructions for $2\\le n\\le60$. By 29 December, Flammenkamp’s database included examples for every size through $80$ and for $82,84,86,88,90$. The last gaps below $80$ closed within a week. Samridh found the first examples for $n=75$ and $77$, and Harrison Green the first for $n=79$. This site checked the listed examples for $71\\le n\\le80$ and for the five larger sizes with exact arithmetic. The first size without a known example is $n=81$.",
 "A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows."
 ],
 "source": "Dudeney, puzzle 317, and Prellberg, Constraint Satisfaction Programming for the No-three-in-line Problem, §1",
@@ -10789,7 +10797,7 @@ window.PROBLEMS = [
 "partial": {
 "open": [
 [
-"Does every grid allow two points in each row? 75, 77 and 79 are the first gaps.",
+"Does every grid allow two points in each row? 81, 83 and 85 are the first gaps.",
 ""
 ],
 [
@@ -10799,7 +10807,7 @@ window.PROBLEMS = [
 ],
 "solved": [
 [
-"Twice the side length works for every grid from 2 to 74, and for 76, 78 and 80.",
+"Twice the side length works for every grid from 2 to 80, and for 82, 84, 86, 88 and 90.",
 "Flammenkamp’s database, December 2026"
 ],
 [
@@ -10896,11 +10904,11 @@ window.PROBLEMS = [
 ],
 [
 42,
-"Solved: every grid up to 74, a few beyond that, and a guaranteed amount for very large grids."
+"Solved: every grid up to 80, a few beyond that, and a guaranteed amount for very large grids."
 ],
 [
 51,
-"Still open: whether two per row works for every size. The first size without a known answer is 75."
+"Still open: whether two per row works for every size. The first size without a known answer is 81."
 ]
 ]
 }
