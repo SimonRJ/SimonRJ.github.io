@@ -2038,7 +2038,7 @@ window.PROBLEMS = [
 "posed_year": 2003,
 "solved_by": "Xiong",
 "solved_year": 2026,
-"checked": false,
+"checked": true,
 "note": ""
 },
 "slots": [
@@ -3289,8 +3289,8 @@ window.PROBLEMS = [
 "posed_year": 2019,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "An older question; the OPAC post traces it to Aitken and Littlewood"
+"checked": true,
+"note": "Stated as a problem in the OPAC post. The question is older: the post cites work by Aitken (1937) and Littlewood (1958)"
 },
 "slots": [
 {
@@ -3837,7 +3837,10 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Interpret $K_{\\lambda,G}$ as the size of a (natural) subset of $\\operatorname{SYT}(\\lambda)$, for every permutation group $G\\le\\mathfrak S_n$. (For a Young subgroup $\\mathfrak S_\\nu$ one may take standardizations of SSYT of content $\\nu$; for the cyclic group $\\mathbb Z_n$ one may take the $T$ with $\\operatorname{maj}(T)\\equiv 0 \\pmod n$.)",
 "source": "OPAC post, 15 Dec 2019 (OPAC-024)",
-"checked": true
+"checked": true,
+"known": [
+"Three more families. The OPAC post also covers $\\mathbb Z_{n-1}$ acting on $[n]$ and the alternating subgroup of a Young subgroup, and it shows how to combine tableaux for $G$ and $H$ into tableaux for $G\\times H$."
+]
 }
 },
 "videos": {
@@ -3846,7 +3849,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-024-problem.jpg",
 "long": {
 "id": "opac-024-problem",
-"src": "/assets/long/opac-024-problem.js?v=992457e8f0c7",
+"src": "/assets/long/opac-024-problem.js?v=6bc5d2a481c2",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3919,7 +3922,10 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Give a Schensted-like proof of $(*)$: a bijection between the orbits $\\Delta_\\mu$ and pairs $(P,Q)$ of tableaux of a common shape $\\lambda$, with $P$ semistandard of content $\\mu$ and $Q$ ranging over a set of $K_{\\lambda,G}$ standard tableaux of shape $\\lambda$ (as RSK does when $G$ is a Young subgroup). Already for $G=\\mathbb Z_n$, with $Q$ the SYT of major index divisible by $n$, this is open.",
 "source": "OPAC post, 15 Dec 2019 (OPAC-025)",
-"checked": true
+"checked": true,
+"known": [
+"Alternating subgroups of Young subgroups. The OPAC post says that a small change to the standardisation step of RSK gives the bijection in this case."
+]
 }
 },
 "videos": {
@@ -3928,7 +3934,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-025-problem.jpg",
 "long": {
 "id": "opac-025-problem",
-"src": "/assets/long/opac-025-problem.js?v=62b1c470402b",
+"src": "/assets/long/opac-025-problem.js?v=64342a81df30",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4218,8 +4224,8 @@ window.PROBLEMS = [
 "posed_year": 2020,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "First recorded in the OPAC post"
+"checked": true,
+"note": "Stated for word parking functions in the OPAC post. The Dyck path case is older; it is an open problem in Haglund’s 2008 book"
 },
 "slots": [
 {
@@ -4616,11 +4622,11 @@ window.PROBLEMS = [
 "original": "https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/",
 "history": {
 "posed_by": "Gleb Nenashev",
-"posed_year": 2018,
+"posed_year": 2016,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": ""
+"checked": true,
+"note": "The conjecture for central algebras is in version 2 of arXiv:1509.08736 (March 2016). The question for internal algebras is in the 2020 OPAC post"
 },
 "slots": [
 {
@@ -4670,7 +4676,7 @@ window.PROBLEMS = [
 "bibtex": "@article{Nenashev2019classification,\n  author = {Nenashev, Gleb},\n  title = {Classification of External Zonotopal Algebras},\n  journal = {Electronic Journal of Combinatorics},\n  volume = {26},\n  number = {1},\n  pages = {Paper P1.32},\n  year = {2019},\n  doi = {10.37236/8299},\n  eprint = {1803.09966},\n  archivePrefix = {arXiv}\n}",
 "url": "https://doi.org/10.37236/8299",
 "checked": true,
-"note": "arXiv version 2018; the conjecture for the central case is in this paper. The full problem as numbered is stated in the OPAC post 'Isomorphisms of zonotopal algebras' (Gleb Nenashev, 8 March 2020)."
+"note": "The conjecture for the central case is in this paper and, earlier, in arXiv:1509.08736v2 (8 March 2016). The full problem as numbered is stated in the OPAC post 'Isomorphisms of zonotopal algebras' (Gleb Nenashev, 8 March 2020)."
 },
 "solutions": []
 }
