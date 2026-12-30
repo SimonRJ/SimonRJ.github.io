@@ -1,0 +1,34 @@
+Hopkins.Standard.negative : ∀ (ε : ℝ),
+  0 < ε →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∃ V x x_1,
+        ∃ (_ : Module.Finite ℂ V),
+          ∃ ρ,
+            IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+              (1 - ε) * ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n)))) <
+                ↑(Nat.card
+                    { C //
+                      ∀ (g : Equiv.Perm (Fin n)),
+                        ConjClasses.mk g = C →
+                          ((LinearMap.trace ℂ V) (ρ g)).im = 0 ∧ ((LinearMap.trace ℂ V) (ρ g)).re < 0 })
+'Hopkins.Standard.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hopkins.Standard.vanishing : ∀ (ε : ℝ),
+  0 < ε →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∃ V x x_1,
+        ∃ (_ : Module.Finite ℂ V),
+          ∃ ρ,
+            IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+              (1 - ε) * ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n)))) <
+                ↑(Nat.card { C // ∀ (g : Equiv.Perm (Fin n)), ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 })
+'Hopkins.Standard.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hopkins.trace_limit : Filter.Tendsto Hopkins.traceMaximum Filter.atTop (nhds 1)
+'Hopkins.trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hopkins.trace_supremum : IsLUB Hopkins.degreeMaxima 1 ∧ sSup Hopkins.degreeMaxima = 1 ∧ 1 ∉ Hopkins.degreeMaxima
+'Hopkins.trace_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hopkins.trace_exceeds : ∀ᶠ (n : ℕ) in Filter.atTop, 1 - 1 / Real.exp 1 < Hopkins.traceMaximum n
+'Hopkins.trace_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hopkins.pattern_estimate : Hopkins.PatternEstimate
+'Hopkins.pattern_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hopkins.Zeros.maximum_limit : Filter.Tendsto Hopkins.Zeros.maximum Filter.atTop (nhds 1)
+'Hopkins.Zeros.maximum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

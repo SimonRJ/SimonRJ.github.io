@@ -1,0 +1,23 @@
+Contour.AllRatios.proposition_two : OPAC038.Limit.PropositionTwo
+'Contour.AllRatios.proposition_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC038.Limit.comparison_every_ratio : ∀ {γ : ℝ},
+  0 < γ → γ < 1 → ∀ {e : ℕ → List ℕ}, OPAC038.Limit.SectionTwo γ e → OPAC038.Limit.UniformComparison e
+'OPAC038.Limit.comparison_every_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC038.Limit.negative_limit : ∀ {γ : ℝ},
+  0 < γ →
+    γ < 1 →
+      ∀ {e : ℕ → List ℕ},
+        OPAC038.Limit.SectionTwo γ e →
+          Filter.Tendsto (fun n => OPAC038.Limit.rawShare n (e n)) Filter.atTop (nhds (1 - Real.exp (-γ)))
+'OPAC038.Limit.negative_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC038.Limit.zero_limit : ∀ {γ : ℝ},
+  0 < γ →
+    γ < 1 →
+      ∀ {e : ℕ → List ℕ},
+        OPAC038.Limit.SectionTwo γ e →
+          Filter.Tendsto (fun n => ↑(OPAC038.Limit.vanishing n (e n)) / ↑(Nat.card (OPAC038.SignCharacter.Classes n)))
+            Filter.atTop (nhds 0)
+'OPAC038.Limit.zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC038.Limit.maximum_bound : 1 - Real.exp (-1) ≤ Filter.liminf OPAC038.Limit.rawMax Filter.atTop ∧
+  1 - Real.exp (-1) ≤ Filter.liminf OPAC038.Limit.nonzeroMax Filter.atTop
+'OPAC038.Limit.maximum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\lt}{<}\newcommand{\gt}{>}
+\newcommand{\leanname}[1]{\hfill{\footnotesize\normalfont Lean: \texttt{#1}}\par\noindent\ignorespaces}
+\newenvironment{stated}[2]{\par\medskip\noindent\textbf{#1 (#2).}}{\par\medskip}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Almost every entry can be negative: the extreme rows of the character table}}
+\title{Almost every entry can be negative: the extreme rows of the character table}
+\author{Simon Watts}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sam Hopkins asked how large the share of negative entries in a row of the character table of $\mathfrak S_n$ can be, and how large the share of zeros. We show that both maxima tend to 1. For zeros this was known from rows named by 4-cores, and we give a short proof with one near-square row. For negative entries we add eight short parts to a row made of blocks. The sign of an entry is then decided by two pairs of saddle points of a random analytic function. We choose the eight parts so that this sign is negative with probability close to 1. Every step is checked by the Lean 4 kernel without open assumptions. This paper has not been refereed.
+\end{abstract}
+
+\section*{What is proved here}
+Section 2 is a complete proof for zeros. For negative entries we prove the algebra, the choice of the eight parts and the final limit. The long estimates in Sections 5, 6 and 8 are given by their main steps. The complete argument is the Lean 4 project that accompanies this paper. The result has not been refereed. The construction with eight short parts and the study of the random function come from an earlier manuscript, which adapts a draft called Hopkins-Limit-Review-v6.
+
+\section*{Notation}
+\begin{description}\setlength{\itemsep}{0pt}
+\item[$p(n)$] The number of partitions of $n$. The character table has $p(n)$ rows and $p(n)$ columns.
+\item[$\chi^\lambda(\mu)$] The entry in row $\lambda$ and column $\mu$.
+\item[$M_-(n)$] The largest share of negative entries in one row of the table for $n$.
+\item[$M_0(n)$] The largest share of zeros in one row.
+\item[$f_k$] How many parts of the column $\mu$ are equal to $k$.
+\item[$X_k$] Independent random numbers with mean 1 that follow the exponential law.
+\item[$h$] The random function $h(w)=\sum_k(X_k-1)w^k/k$ on the disk $|w|\lt1$.
+\item[$q$] The ratio: how long the short parts are, measured by the number of long parts.
+\item[$L$] A whole number that sets the small steps between the short parts.
+\item[$\gamma$] The ratio $1-1/j$ of the block rows from Other-04.
+\item[$\theta$] The angle of a saddle point.
+\end{description}
+
+
+\section{The question}
+On 16 December 2026 Sam Hopkins asked on MathOverflow how negative one row of the \emph{character table} of $\mathfrak S_n$ can be for large $n$. Let $M_-(n)$ be the largest share of negative entries in a row, and $M_0(n)$ the largest share of zeros.
+
+On 15 December 2026 a preprint gave the first rows that stay above one half for all large $n$. They are about $56.0\%$ negative. It also had a plan for $63.2\%$. The true answer is much larger.
+
+
+\begin{stated}{Theorem 1}{Negative entries}\leanname{trace\_limit}
+\[\lim_{n\to\infty}M_-(n)=1.\]
+\end{stated}
+
+\begin{stated}{Theorem 2}{Zeros}\leanname{maximum\_limit}
+\[\lim_{n\to\infty}M_0(n)=1.\]
+\end{stated}
+So the lower and the upper limit that Hopkins asked for are both equal to 1, for negative entries and for zeros.
+
+
+
+\section{Zeros}
+That zeros can fill almost a whole row was known before. A row named by a 4-core is zero on every column with a part divisible by 4, and almost every column has such a part. Here is another short proof, and it is the one that Lean has checked.
+
+Let $s=\lfloor\sqrt n\rfloor$ and $b=n-s^2$. Take the row $\lambda=(s+b,s,s,\dots,s)$ with $s$ parts. It is a square with an arm.
+
+
+\begin{proof}[Proof of Theorem 2]
+By the Murnaghan–Nakayama rule, $\chi^\lambda(\mu)=0$ if $\mu$ has a part longer than every rim strip of $\lambda$. The longest rim strip runs from the end of the arm to the bottom left corner. It has $(s+b)+(s-1)$ boxes. Since $b\leq2s$, this is less than $4s\leq4\sqrt n$.
+
+It remains to see that almost every column has a part longer than $4\sqrt n$. Fix $m$. The columns that avoid all of the $m$ sizes just above $4\sqrt n$ have a share that tends to
+
+\[\bigl(1-e^{-4\alpha}\bigr)^m,\qquad\alpha=\frac\pi{\sqrt6}.\]
+Indeed the partitions that do use the size $k$ match all partitions of $n-k$, by removing one part $k$. Their share is $p(n-k)/p(n)$, which tends to $e^{-4\alpha}$ for $k\approx4\sqrt n$. Repeating this for each size gives the power. Now let $m$ grow: the limit is 0.
+
+\end{proof}
+
+
+\section{Eight short lines}
+The row has two pieces. The first piece is the \emph{core}: the block row of Other-04 for a ratio $\gamma=1-\frac1j$, without its last box. It has $r$ long parts. The second piece is the \emph{tail} of eight short parts. With $t_1=\lfloor(q+\frac1j)r_*\rfloor$ and $t_2=\lfloor q\,r_*\rfloor$ they are
+
+\[t_1+L-1,\;t_1,\qquad t_2+L-3,\;t_2,\;t_2,\;t_2,\;t_2,\;t_2.\]
+Here $r_*=\sqrt{\gamma\sqrt n/\alpha}$ is the ideal number of long parts, and $q$, $L$, $j$ are whole numbers. We choose them once and for all, before $n$ grows. The core gets the remaining boxes.
+
+Like in Other-04 an entry is a constant term. Now there are $r$ core variables $z_i$ and eight tail variables $w_1,\dots,w_8$. If we first fix the core variables near their common centre and scale them to 1, the power sums are
+
+\[\sum_iz_i^k+\sum_vw_v^k\approx r\Bigl(1+\frac{w_1^k+\dots+w_8^k}r\Bigr).\]
+
+
+\section{A random function appears}
+Taking the product over all $k$ gives $e^{r(H(w_1)+\dots+H(w_8))}$ up to small errors, with
+
+\[H(w)=\sum_{k\geq1}\Bigl(\frac{f_k}{r^2}-\frac1k\Bigr)w^k.\]
+
+\begin{stated}{Lemma 3}{Random columns}\leanname{model\_law}
+For a random column and every fixed $m$ the numbers $kf_k/s$ for $k=1,\dots,m$ approach independent random numbers $X_1,\dots,X_m$ with $P(X_k\geq x)=e^{-x}$. Here $s=\sqrt n/\alpha$.
+
+\end{stated}
+
+\begin{proof}[Proof]
+Partitions with at least $a_k$ parts of each size $k\leq m$ match all partitions of $n-\sum_kka_k$, by removing these parts. Put $a_k=\lceil x_ks/k\rceil$. Then $p(n-\sum ka_k)/p(n)$ tends to $e^{-x_1-\dots-x_m}$, because $p(n-xs)/p(n)\to e^{-x}$. This is the product of the single probabilities.
+
+\end{proof}
+Since $r^2\approx\gamma s$, the function $H$ approaches $h_\gamma(w)=\sum_k\bigl(\frac{X_k}\gamma-1\bigr)\frac{w^k}k$. For $\gamma$ close to 1 this is close to
+
+\[h(w)=\sum_{k\geq1}(X_k-1)\frac{w^k}k,\qquad|w|\lt1.\]
+
+
+\section{Two passes, not one}
+Each tail variable also carries the factor $w^{-t}$ with $t\approx qr$. So on its loop the integrand has size $e^{r\,u(w)}$ with
+
+\[u(w)=\operatorname{Re}h(w)-q\log|w|.\]
+The best loop goes over a pass of this landscape, where $wh'(w)=q$. Such a point is called a \emph{saddle point}.
+
+Because of this mirror there are two cases. Either the loop rests on one real point, or on two mirror points $\rho e^{i\theta}$ and $\rho e^{-i\theta}$. The sign trick needs the second case.
+
+
+\begin{stated}{Proposition 4}{The passes are not real}\leanname{model\_selection}
+With probability 1 the best loop for all large $q$ rests on exactly two mirror points that are not real.
+
+\end{stated}
+
+\begin{proof}[Proof (main steps)]
+For large $q$ the term $-q\log|w|$ is huge unless $|w|$ is close to 1. So the loop moves towards the unit circle, and its height tends to the maximum of $\operatorname{Re}h$ on this circle. If the resting point were real for infinitely many $q$, this maximum would be reached at $1$ or $-1$. But near these two points the function has independent random changes on every scale. With probability 1 some of them go up, so the maximum is somewhere else.
+
+One must also show that the loop can really rest on these points and does not get stuck at the edge. A path that reaches the edge would need $h$ to be almost constant along it. The random function $h$ is too rough for that.
+
+\end{proof}
+
+
+\section{Four and four}
+Consider the six variables of the second group. Each of them may sit at the upper point or at the lower point. Variables at the same point disturb each other. The factors $(1-w_a/w_b)(1-w_b/w_a)$ are tiny there. If $k$ of them are at the upper point and $6-k$ at the lower point, the contribution has the size
+
+\[r^{-\frac{k^2+(6-k)^2}2}.\]
+In the even split all absolute values are positive, and the phases of mirror points cancel. The only sign that is left comes from the small steps $L-1$ and $L-3$.
+
+
+\begin{stated}{Proposition 5}{The sign of an entry}\leanname{margin\_at\_sign}
+Let the first group rest at the angles $\pm\theta_1$ and the second group at $\pm\theta_2$. For all large $n$ in the sequence the entry $\chi^\lambda(\mu)$ has the sign of
+
+\[U_{L-1}(\cos\theta_1)\cdot C_{L-3}(\cos\theta_2),\]
+where $\sum_dU_d(x)t^d=\frac1{1-2xt+t^2}$ and $\sum_dC_d(x)t^d=\frac1{(1-2xt+t^2)^3}$.
+
+\end{stated}
+
+\begin{stated}{Remark}{Where the polynomials come from}
+For a group of $a$ variables with one longer part, longer by $g$, the average is the sum of all products of degree $g$ in the numbers $w_1^{-1},\dots,w_a^{-1}$. Its generating function is $\prod_i(1-t/w_i)^{-1}$. For $a/2$ variables at each of the angles $\pm\theta$ the factors pair up:
+
+\[\bigl((1-te^{i\theta})(1-te^{-i\theta})\bigr)^{-a/2}=(1-2t\cos\theta+t^2)^{-a/2}.\]
+For $a=2$ this gives $U$ and for $a=6$ it gives $C$.
+
+\end{stated}
+
+
+\section{Choosing L}
+We want the product to be negative. If $j$ is large, the two groups have almost the same ratio, so $\theta_1\approx\theta_2$.
+
+
+\begin{stated}{Lemma 6}{Opposite signs}\leanname{offset\_density}
+Let $\theta/\pi$ be irrational. Then $U_{L-1}(\cos\theta)\,C_{L-3}(\cos\theta)\lt0$ for all $L$ except a set of density zero.
+
+\end{stated}
+
+\begin{proof}[Proof]
+Differentiate the generating function of $U$ twice. This gives $C_{L-3}=\frac18U_{L-1}''$. Write $\sigma=\sin\theta$ and $x=\cos\theta$. From $U_{L-1}(\cos\theta)=\sin(L\theta)/\sigma$ we get
+
+\[\sigma^5\,U_{L-1}''(x)=-(L^2\sigma^2-1-2x^2)\sin(L\theta)-3Lx\sigma\cos(L\theta).\]
+For large $L$ the first term wins, unless $|\sin(L\theta)|$ is smaller than a constant divided by $L$. Since $\theta/\pi$ is irrational, the angles $L\theta$ are spread evenly, and the exceptions become rarer and rarer.
+
+\end{proof}
+Now we choose. For every column the angle is random, and with probability 1 it is an irrational multiple of $\pi$. Averaging over many $L$ shows that one fixed $L$ works for almost all columns at the same time.
+
+
+
+\section{The core must stay calm}
+So far the core variables were placed exactly at their centre. In truth they move, and some of them can be far away. A misplaced core variable also changes the tail: each one can enlarge the tail integral by a constant factor, about $e^{36}$ in the formal proof.
+
+
+\begin{stated}{Proposition 7}{One price for each pattern}\leanname{pattern\_estimate}
+Let $M$ be the central mass of the core and $m$ the size of its smallest block. For every set $J$ of misplaced variables, that is not empty, the core integral over this pattern is at most $2Me^{-m|J|}$. This stays true if small power sums are replaced by a smooth majorant that never vanishes.
+
+\end{stated}
+
+\begin{proof}[Proof (main steps)]
+On the contour of Other-04 every misplaced variable pays the size of its block. The payment is made by the losses of the power sums. For small $k$ the proof uses these losses only through their quadratic form, and this form is the same for the majorant. So the replacement is free.
+
+\end{proof}
+Adding over all patterns gives at most $M\bigl((1+e^{36-m})^r-1\bigr)$, up to a constant. This tends to 0. So the entry has the sign predicted by the calm core.
+
+
+
+\section{The limit}
+
+\begin{proof}[Proof of Theorem 1]
+Let $0\lt\varepsilon\lt1$.
+
+\begin{enumerate}
+\item Choose $q$ such that the best loop has two mirror points with probability more than $1-\frac\varepsilon4$. Proposition 4 allows this.
+\item Choose $L$ such that the two signs disagree at this angle with probability more than $1-\frac\varepsilon2$. This uses Lemma 6 and the average over $L$.
+\item Choose $j$ such that the same is true with probability more than $1-\frac{3\varepsilon}4$ for $\gamma=1-\frac1j$ and for the two ratios $q+\frac1j$ and $q$. Small changes of the function move the passes only a little.
+\item Now let $n\to\infty$. By Lemma 3 the columns behave like the random functions, and by Propositions 5 and 7 the entry is negative whenever the two signs disagree.
+\end{enumerate}
+So for all large $n$ this one row is negative on more than $1-\varepsilon$ of the columns. Hence $M_-(n)\gt1-\varepsilon$. Since $\varepsilon$ was arbitrary and $M_-(n)\lt1$, the limit is 1.
+
+\end{proof}
+
+
+\section{The formal proof}
+The Lean 4 project proves:
+
+\begin{itemize}
+\item \texttt{Hopkins.\allowbreak trace\_limit}: the largest share of conjugacy classes with negative trace, over all irreducible complex representations of $\mathfrak S_n$, tends to 1.
+\item \texttt{Hopkins.\allowbreak trace\_supremum}: 1 is the least upper bound of these shares for $n\geq1$, and it is never reached.
+\item \texttt{Hopkins.\allowbreak Zeros.\allowbreak maximum\_limit}: the largest share of classes with trace zero tends to 1.
+\end{itemize}
+Lean checks every step. It cannot check that these sentences express Hopkins' question. So please compare: every class counts once, and an entry that is zero does not count as negative. The short file \texttt{Hopkins/Standard.\allowbreak lean} states both limits again with nothing but the notions of Mathlib, the mathematical library of Lean, so there is little to compare.
+
+
+\end{document}

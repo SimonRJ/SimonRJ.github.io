@@ -1,0 +1,18 @@
+name = "other03Verification"
+version = "1.0.0"
+defaultTargets = ["Hopkins"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+# The block rows and their estimates come from the sibling folder other-04, which itself uses opac-038.
+[[require]]
+name = "other04Verification"
+path = "../other-04"
+
+[[lean_lib]]
+name = "Hopkins"
+roots = ["Hopkins", "ZAvoid", "ZLimit", "ZSupport", "ZTrace"]
+globs = ["Hopkins.+", "ZAvoid", "ZLimit", "ZSupport", "ZTrace"]

@@ -41,9 +41,11 @@ has passed verification.
 | [opac-032](opac-032) | When are two zonotopal algebras the same? | **No Lean yet.** Research notes, data and a Lean plan | (none) | none |
 | [opac-034](opac-034) | Do sources and sinks suffice for Banff? | **Full proof** (`Banff.banff_eq_banff'`) | `opac-034` | 4.37.0 |
 | [opac-035](opac-035) | Are Banff quivers in class P? | **Full proof** (`opac035_banff_subset_classP`); uses the code in `opac-034` | `opac-035` | 4.37.0 |
-| [opac-038](opac-038) | Which row of the character table is most negative? | **Full disproof** (`OPAC038.disproof`), with paper, slides and film. One further theorem, `Limit.full_consequences`, is conditional, as its README says | `opac-038/lean` | 4.19.0 |
+| [opac-038](opac-038) | Which row of the character table is most negative? | **Full disproof** (`OPAC038.disproof`), with paper, slides and film. One further theorem, `Limit.full_consequences`, is conditional there, and [other-04](other-04) proves its condition | `opac-038/lean` | 4.19.0 |
 | [other-01](other-01) | How far apart can two Miura-ori folds be? | **Full proof** (`Miura.diam_flipGraph`) | `other-01/lean` | 4.19.0 |
 | [other-02](other-02) | How many Miura-ori patterns allow exactly 8 flips? | **Full proof** (`Miura8.degree_eight`). The paper’s two lists of inputs, quoted results and tables of counts, are proved as well | `other-02/lean` | 4.19.0 |
+| [other-03](other-03) | How negative, or how zero, can a row of the character table be? | **Full proof** that both shares tend to 1 (`Hopkins.trace_limit`, `Hopkins.Zeros.maximum_limit`); uses the code in `other-04` | `other-03` | 4.19.0 |
+| [other-04](other-04) | Do Watts’ block rows reach 1 − 1/e negative? | **Full proof** of Proposition 2 of the OPAC-038 preprint for every ratio below 1 (`Contour.AllRatios.proposition_two`); uses the code in `opac-038` | `other-04` | 4.19.0 |
 | [stanley-05](stanley-05) | Decomposing k-fold acyclic complexes | **Full disproof** (`disproof`) | `stanley-05/project` | 4.19.0 |
 | [stanley-06](stanley-06) | Are Cohen–Macaulay complexes partitionable? | **Full disproof** (`Stanley06.stanley06`) | `stanley-06` | 4.37.0 |
 | [stanley-20](stanley-20) | The Neggers–Stanley conjecture | **Full disproof** (`disproof`) | `stanley-20/project` | 4.19.0 |
@@ -52,7 +54,7 @@ has passed verification.
 
 Every other problem on the site also has a folder, so future work has a
 place to go: opac-002 to opac-037 (the ones not listed above), stanley-01 to
-stanley-25 (likewise) and other-03. Each has a README with the problem, its
+stanley-25 (likewise). Each has a README with the problem, its
 status on the site and what to add when Lean work starts.
 
 Every main theorem above depends only on Lean's three standard axioms:
