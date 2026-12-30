@@ -27,7 +27,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
 <script src="/assets/lean/catalog.js?v=e35b601b6ffc" defer></script>
-<script src="/assets/problems.js?v=0d7d4d8493ee" defer></script>
+<script src="/assets/problems.js?v=b3527db0fd1e" defer></script>
 <script src="/assets/welcome.js?v=4863a3f714a9" defer></script>
 <script src="/assets/workspace.js?v=9ced2311d260" defer></script>
 </head>
@@ -54,7 +54,7 @@
 <h2>Result</h2>
 <p>$N(m,n)$ denotes the number of partitions of $n$ with rank $m$, so that $\operatorname{rank}_n(z)=\sum_m N(m,n)z^m$.</p>
 <p>Theorem. For $n\ge39$ and $0\le m\le n-3$, $$N(m,n)\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton&#x27;s conjecture holds: for all $n\ge0$, $$\frac{\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\qquad\text{and}\qquad\frac{\operatorname{Mrank}_{7n+5}(z)}{1+z+\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.</p>
-<p>The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\sqrt3/16$ should be $\sqrt3/(16\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case, so the step needs a repair. The check found no counterexample to the theorem.</p>
+<p>The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\sqrt3/16$ should be $\sqrt3/(16\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case. This library then wrote its own repair of the step, with a new error bound checked by interval arithmetic (research/opac/opac-002/project in the library&#x27;s repository). The repair is not the authors&#x27; and has not been refereed. The check found no counterexample to the theorem.</p>
 <h2>References and resources</h2>
 <p><a href="https://realopacblog.wordpress.com/2019/09/02/rankcrank/">D. Stanton, The rank and cranks, Open Problems in Algebraic Combinatorics (blog), 2 September 2019. https://realopacblog.wordpress.com/2019/09/02/rankcrank/</a></p>
 <p><a href="https://arxiv.org/abs/2209.12239">K. Bringmann, S. H. Man and L. Rolen, Unimodality of ranks and a proof of Stanton&#x27;s conjecture, preprint (2022). arXiv:2209.12239.</a></p>
