@@ -7593,6 +7593,14 @@ window.PROBLEMS = [
 [
 "A counting rule for the number in front of q, for permutations and the other finite simply laced Weyl groups.",
 "Patimo, 2021"
+],
+[
+"A counting rule for all the numbers, if the larger permutation avoids 321 and four patterns of length 8.",
+"Billey and Warrington, 2001"
+],
+[
+"Exactly which permutations have only the polynomial 1 below them: those that avoid 3412 and 4231.",
+"Lakshmibai and Sandhya, 1990"
 ]
 ]
 }
@@ -7604,6 +7612,17 @@ window.PROBLEMS = [
 "long": {
 "id": "stanley-16-problem",
 "src": "/assets/long/stanley-16-problem.js?v=9179602d0b05",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-16-partial",
+"src": "/assets/long/stanley-16-partial.js?v=21db9e145274",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
