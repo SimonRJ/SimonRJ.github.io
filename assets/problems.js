@@ -1237,9 +1237,9 @@ window.PROBLEMS = [
 "title": "Stanton’s modified rank is positive",
 "topic": "Partitions & q-series",
 "status": "solved",
-"label": "Solved, with a gap in the proof",
-"explain": "Bringmann, Man and Rolen published a proof in 2022 that both modified rank quotients are nonnegative for all n. A check for this library found a gap in one step, the case of small ranks and large n: a constant is printed about ten times too large. With the corrected value that step no longer closes. No counterexample is known, and the authors have not confirmed the gap.",
-"reviewed": "2026-12-30",
+"label": "Solved",
+"explain": "Bringmann, Man and Rolen published a proof in 2022 that both modified rank quotients are nonnegative for all n. A check for this library found a gap in one step, the case of small ranks and large n: a constant is printed about ten times too large, and with the corrected value that step no longer closes. This library then wrote its own repair of that step, with a new error bound checked by interval arithmetic, and reran the paper's finite check up to n = 925275. The repair is ours, not the authors', and has not been refereed. The authors have not confirmed the gap.",
+"reviewed": "2026-12-31",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -1250,7 +1250,8 @@ window.PROBLEMS = [
 "url": "https://arxiv.org/abs/2209.12239"
 },
 "sources": [
-"https://arxiv.org/abs/2209.12239"
+"https://arxiv.org/abs/2209.12239",
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac/opac-002/project"
 ],
 "page": "/problems/opac-002.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
@@ -1260,7 +1261,7 @@ window.PROBLEMS = [
 "solved_by": "Bringmann, Man and Rolen",
 "solved_year": 2022,
 "checked": true,
-"note": "First recorded in the OPAC post. One step of the 2022 proof has a gap"
+"note": "First recorded in the OPAC post. One step of the 2022 proof has a gap; this library repaired it in December 2026 (not refereed)"
 },
 "slots": [
 {

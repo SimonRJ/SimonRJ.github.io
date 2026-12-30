@@ -6,7 +6,7 @@ OPAC · Partitions & q-series
 
 | | |
 | --- | --- |
-| Mathematical status | Solved, with a gap in the proof (reviewed 30 December 2026) |
+| Mathematical status | Solved (reviewed 31 December 2026) |
 | Year posed (earliest) | 2019-05-04 |
 | Year solved/disproved | 2022-09-25 (preprint) |
 | Lean 4 in this project | Planned |
@@ -16,10 +16,15 @@ OPAC · Partitions & q-series
 
 ## Status
 
-Bringmann, Man and Rolen published a proof in 2022 that both modified rank quotients are nonnegative for all n. A check for this library found a gap in one step, the case of small ranks and large n: a constant is printed about ten times too large. With the corrected value that step no longer closes. No counterexample is known, and the authors have not confirmed the gap.
+Bringmann, Man and Rolen published a proof in 2022 that both modified rank quotients are nonnegative for all n. A check for this library found a gap in one step, the case of small ranks and large n: a constant is printed about ten times too large, and with the corrected value that step no longer closes. This library then wrote its own repair of that step, with a new error bound checked by interval arithmetic, and reran the paper's finite check up to n = 925275. The repair is ours, not the authors', and has not been refereed. The authors have not confirmed the gap.
 
-Sources: [arXiv 2209.12239](https://arxiv.org/abs/2209.12239)
+Sources: [arXiv 2209.12239](https://arxiv.org/abs/2209.12239) · [github.com/SimonRJ/simonrj.github.io](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac/opac-002/project)
 
 ## Work in this folder
 
-No project files yet. When work starts, put it in a `project/` folder here (see [the folder layout](../../README.md#folder-layout)).
+A repair of the small-rank step of the 2022 proof by Bringmann, Man and Rolen (arXiv:2209.12239v1, Section 4), whose main constant is printed about ten times too large. A new error bound, checked by interval arithmetic, proves N(m,n) ≥ N(m+1,n) for all n ≥ 925276 and 0 ≤ m < 2√n, which is every m for which the paper uses its Theorem 4.1 (Theorem 5.1 takes over from 2√n). With the paper's Theorem 5.1 and its finite check, which was rerun here, the main theorem follows. This is the library's own work, not the authors', and it has not been refereed.
+
+- **Start here:** [project/README.md](project/README.md)
+- **Contents:** Write-up (README), Python checks with ball arithmetic (python-flint), a C program for the finite check, and run logs
+- **Source:** Written with Claude for this library, 30 December 2026
+- **Automatic check:** verify_small_m.py passes on all 129 intervals of u = (m+1/2)β, with errors at most 12% of the main term; the finite check covers 1,251,880,217 pairs (n ≤ 925275) and finds no negative difference.
