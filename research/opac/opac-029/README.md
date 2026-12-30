@@ -6,7 +6,7 @@ OPAC · Symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 16 December 2026) |
+| Mathematical status | Open (reviewed 30 December 2026) |
 | Year posed (earliest) | 2020-01-12; antecedents 2005-2019 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-029.html) · [Film](https://simonrj.github.io/problems/videos/opac-029-problem.mp4) |
@@ -15,9 +15,9 @@ OPAC · Symmetric functions
 
 ## Status
 
-A December 2026 preprint exchanges area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.
+Two preprints from late 2026, by Hawkes and by Baek, Hwang, La and Yang, exchange area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.
 
-Sources: [arXiv 2612.06069](https://arxiv.org/abs/2612.06069) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/)
+Sources: [arXiv 2611.40274](https://arxiv.org/abs/2611.40274) · [arXiv 2612.06069](https://arxiv.org/abs/2612.06069) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/01/12/two-qt-symmetry-problems-in-symmetric-function-theory/)
 
 ## Work in this folder
 
