@@ -4,7 +4,7 @@
 
 The register holds 82 of the site’s 88 problems, in 82 listings. The other six are [Simon’s Six](../simons-six/). The register includes 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 19 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
-**Mathematical status:** 32 solved · 5 disproved · 1 announced · 2 proof proposed · 24 open with partial results · 18 open (from [`problems/register.csv`](../problems/register.csv)).
+**Mathematical status:** 34 solved · 5 disproved · 1 announced · 2 proof proposed · 22 open with partial results · 18 open (from [`problems/register.csv`](../problems/register.csv)).
 
 **Folders with project files:** [OPAC-002](opac/opac-002/), [OPAC-005](opac/opac-005/), [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/), [Stanley-24](stanley/stanley-24/).
 
@@ -87,8 +87,8 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | --- | --- | --- | --- | --- | --- |
 | [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-01) |
 | [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
-| [Other-03](other/other-03/) | How negative, or how zero, can a row of the character table be? | Characters of Sₙ | Open · partial | Planned | [Exact counts for n ≤ 44](other/other-03/) |
-| [Other-04](other/other-04/) | Do Watts’ block rows reach 1 − 1/e negative? | Characters of Sₙ | Open · partial | Conditional Lean formalisation of the consequences | [Checks](other/other-04/) |
+| [Other-03](other/other-03/) | How negative, or how zero, can a row of the character table be? | Characters of Sₙ | Solved | Published Lean formalisation | [Exact counts for n ≤ 44](other/other-03/) |
+| [Other-04](other/other-04/) | Do Watts’ block rows reach 1 − 1/e negative? | Characters of Sₙ | Solved | Published Lean formalisation | [Checks](other/other-04/) |
 | [Other-05](other/other-05/) | The 1/3–2/3 conjecture | Partially ordered sets | Proof proposed | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-05-problem.mp4) · [Explained paper](https://simonrj.github.io/read/other-05.html) |
 | [Other-06](other/other-06/) | The Dittert conjecture | Matrices and permanents | Solved | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-06-problem.mp4) · [Explained paper](https://simonrj.github.io/read/other-06.html) |
 | [Other-07](other/other-07/) | Problems in Latin squares | Latin squares and transversals | Open · partial | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-07-problem.mp4) |

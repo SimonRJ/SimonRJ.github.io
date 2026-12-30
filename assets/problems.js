@@ -9216,20 +9216,21 @@ window.PROBLEMS = [
 "num": "03",
 "title": "How negative, or how zero, can a row of the character table be?",
 "topic": "Characters of Sₙ",
-"status": "partial",
-"label": "Partial",
-"explain": "The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in a row tends to 100%. The negative half is open: Simon Watts’s OPAC-038 preprint gives rows that are about 56% negative for every large n, no upper bound below 100% is known, for every n up to 44 the sign row has the most negative entries, and at n = 112 a hook row is already 50.05% negative (exact computations for this site).",
-"reviewed": "2026-12-20",
-"lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
+"status": "solved",
+"label": "Solved",
+"explain": "The largest share of negative entries in a row tends to 100%, and so does the largest share of zeros. The limit for zeros was known before from rows named by 4-cores. Rows made of the blocks of Other-04 and eight more short parts are negative on more than any fixed share below 100% of the conjugacy classes, for every large n. No row reaches 100%, because the class of the identity is always positive. The proof is checked in Lean 4 in this project. It has not been peer reviewed.",
+"reviewed": "2026-12-30",
+"lean": true,
+"leanStatus": "full",
+"leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
-"label": "Partial results",
-"note": "The linked preprint gives a lower bound for the proportion of negative entries.",
-"url": "https://doi.org/10.5281/zenodo.25224583"
+"label": "Preprint",
+"note": "Watts, 30 December 2026, published with the Lean source. Not peer reviewed.",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03"
 },
 "sources": [
+"https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
 "https://mathoverflow.net/questions/420865",
 "https://doi.org/10.5281/zenodo.25224583",
 "https://doi.org/10.4153/S0008439522000443",
@@ -9241,18 +9242,35 @@ window.PROBLEMS = [
 "history": {
 "posed_by": "Sam Hopkins",
 "posed_year": 2026,
-"solved_by": null,
-"solved_year": null,
+"solved_by": "Simon Watts",
+"solved_year": 2026,
 "checked": true,
-"note": "Asked in a comment on MathOverflow question 420865 on 16 December 2026, after Watts’s OPAC-038 preprint showed that a row can be about 56% negative. The zero half follows from known results on t-cores."
+"note": "Asked in a comment on MathOverflow question 420865 on 16 December 2026, after Watts’s OPAC-038 preprint showed that a row can be about 56% negative. Answered on 30 December 2026, checked in Lean 4 and not peer reviewed"
 },
 "slots": [
 {
-"title": "Best known lower bound: about 56% negative",
-"meta": "Simon Watts · OPAC-038 Zenodo preprint · Theorem A",
-"href": "https://doi.org/10.5281/zenodo.25224583",
+"title": "Both limits in Lean 4",
+"meta": "250 Lean files · Complete · Uses Other-04",
+"href": "lean/#other-03",
 "state": "available",
 "also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03"
+}
+],
+"kind": "lean"
+},
+{
+"title": "Rows of the character table that are almost all negative",
+"meta": "Simon Watts · paper with the Lean source · not peer reviewed",
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf",
+"state": "available",
+"also": [
+{
+"title": "Earlier bound: about 56% negative (Watts, Zenodo preprint)",
+"href": "https://doi.org/10.5281/zenodo.25224583"
+},
 {
 "title": "Hook rows that beat the sign row from n = 112 (Watts, Zenodo preprint)",
 "href": "https://doi.org/10.5281/zenodo.23100887"
@@ -9271,6 +9289,15 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Almost every entry can be negative",
+"meta": "How negative, and how zero, a row of the character table can be · Our own full explanation with 13 pictures and activities",
+"href": "read/other-03.html",
+"state": "available",
+"badge": "Interactive",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -9282,7 +9309,7 @@ window.PROBLEMS = [
 ],
 "statement": "Question (Hopkins, 2026). Asymptotically, what is the largest fraction of a row of the character table of $\\mathfrak S_n$ that can be negative? That is, what are $\\liminf_{n\\to\\infty}M_-(n)$ and $\\limsup_{n\\to\\infty}M_-(n)$, and can they be close to $1$? Similarly, how large can the fraction of zero entries be: what is the asymptotic behaviour of $M_0(n)$?",
 "known": [
-"Negative entries (open). Watts’s OPAC-038 preprint (2026, Theorem A, checked in Lean 4) gives rows with $N_-(\\lambda_n)/p(n)\\to1-e^{-16\\pi/(25\\sqrt6)}\\approx0.5599$, so $\\liminf_{n\\to\\infty}M_-(n)\\ge0.5599$. The same preprint shows that $1-1/e\\approx0.632$ would follow from its Proposition 2, which is not yet proved. No upper bound below $1$ is known to us.",
+"Negative entries, before this solution. Watts’s OPAC-038 preprint (2026, Theorem A, checked in Lean 4) gives rows with $N_-(\\lambda_n)/p(n)\\to1-e^{-16\\pi/(25\\sqrt6)}\\approx0.5599$, so $\\liminf_{n\\to\\infty}M_-(n)\\ge0.5599$. The same preprint shows that $1-1/e\\approx0.632$ would follow from its Proposition 2, which was open at that time (see Other-04).",
 "More than half negative already at $n=112$. Watts’s October 2026 preprint (record 23100887) found hook rows $(n-a,1^a)$ with $a/n\\approx0.65$ beating the sign row at fifteen values of $n$, the first being $n=112$, and none among hooks for $n\\le111$. This site recomputed the row $(39,1^{73})$ of $\\mathfrak S_{112}$ exactly: it is negative on $380{,}871{,}566$ of the $761{,}002{,}156$ classes, which is $50.05\\%$, while the sign row has $380{,}498{,}578$. So $M_-(112)\\gt\\tfrac12$. The preprint’s sampling up to $n=601$ suggests that hook rows stay very close to one half, so they do not explain the $56\\%$ rows.",
 "Other preprints by Watts (2026, not peer reviewed) report that self-conjugate rows never beat the sign row (record 22112094), that rows close to the sign row never beat it for large $n$ (record 22704516), and that in Miller’s version, which counts negatives only among the nonzero entries, the row $(2,1^{n-2})$ beats the sign row for every large $n$ (record 22123664). That last row has the exact formula $\\chi(\\mu)=\\operatorname{sgn}(\\mu)\\,(m_1(\\mu)-1)$, and this site checked that it beats the sign row in Miller’s version for every $n$ from $27$ to $5000$ and not for $n=26$.",
 "Zero entries (answered by known results). If $\\lambda$ is a $t$-core (no hook length divisible by $t$), then $\\chi^\\lambda(\\mu)=0$ whenever $\\mu$ has a part divisible by $t$, a standard consequence of the Murnaghan–Nakayama rule (McSpirit and Ono 2023, Lemma 2.1; Barman and Mahatab 2025, Lemma 3.2; checked here for a $4$-core of every $n\\le44$). Every $n$ has a $4$-core (the $t$-core partition conjecture for $t\\ge4$; Granville and Ono 1996, with earlier work), and the share of partitions of $n$ with no part divisible by $4$ tends to $0$. Hence $M_0(n)\\to1$. For triangular $n$ the staircase $(k,k-1,\\dots,1)$ is a $2$-core and vanishes on every class with an even part. We did not find this short argument written down as an answer to Hopkins’s comment."
@@ -9395,27 +9422,16 @@ window.PROBLEMS = [
 "checked": true,
 "caveat": "The precise formulation with $M_-$ and $M_0$ is this site’s; Hopkins wrote: “asymptotically, what is the maximum fraction of a row of the character table that can be negative? … Similarly, we could ask about the zero fraction in place of positive/negative.”"
 },
-"partial": {
-"open": [
-[
-"The true limit for negatives. It is at least 56% and nobody has a cap below 100%.",
-""
+"solution": {
+"formal": {
+"definitions": [
+"Let $\\lambda_n$ be the block row of Other-04 for a ratio $\\gamma$, without its last part. Under it stand eight more parts: $t_1+L-1$, $t_1$, then $t_2+L-3$ and five times $t_2$. Here $t_1$ and $t_2$ are about $q\\sqrt n/\\alpha$ and slightly less, for fixed integers $q$ and $L$."
 ],
-[
-"Can block rows reach 63.2%? That is Other-04.",
-""
-]
-],
-"solved": [
-[
-"Zeros: some row is almost all zeros. Its share goes to 100% as the tables grow.",
-"From known results on cores"
-],
-[
-"Negatives: some row is about 56% negative in every large table.",
-"Watts, 2026 preprint, checked in Lean"
-]
-]
+"statement": "Theorem. $$\\lim_{n\\to\\infty}M_-(n)=1\\qquad\\text{and}\\qquad\\lim_{n\\to\\infty}M_0(n)=1.$$ So $\\liminf M_-(n)=\\limsup M_-(n)=1$. For every $\\varepsilon\\gt0$ and every large $n$ some row of the character table of $\\mathfrak S_n$ is negative on more than $(1-\\varepsilon)\\,p(n)$ conjugacy classes. The value $1$ is never reached, because every row is positive on the class of the identity.",
+"source": "SimonRJ/lean-proofs, folder other-03: theorems Hopkins.trace_limit, Hopkins.trace_supremum and Hopkins.Zeros.maximum_limit",
+"checked": true,
+"caveat": "Not peer reviewed. The proof is checked in Lean 4. The formal maximum runs over genuine irreducible complex representations, and each conjugacy class counts once. The proof gives no explicit $n$ from which a given share is reached."
+}
 }
 },
 "videos": {
@@ -9424,7 +9440,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-03-problem.jpg",
 "long": {
 "id": "other-03-problem",
-"src": "/assets/long/other-03-problem.js?v=4811f2d6ad9c",
+"src": "/assets/long/other-03-problem.js?v=00b4dbe3dd22",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9432,48 +9448,16 @@ window.PROBLEMS = [
 ]
 }
 },
-"partial": {
-"src": "problems/videos/other-03-partial.mp4",
-"poster": "problems/videos/other-03-partial.jpg",
+"solution": {
 "long": {
-"id": "other-03-partial",
-"src": "/assets/long/other-03-partial.js?v=1c87314d0502",
+"id": "other-03-solution",
+"src": "/assets/long/other-03-solution.js?v=16d205600899",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
 "/assets/long/kit.js?v=e011449eb9d8"
 ]
-},
-"captions": [
-[
-0,
-"Every shape gives a row in a table of whole numbers. Put a number in each box and look for multiples of 4."
-],
-[
-9.5,
-"If there are none, a known rule gives zero in every column whose loops include a multiple of 4."
-],
-[
-20,
-"In big tables, almost every column has such a loop, and every size has such a shape. So a row can be nearly all zeros."
-],
-[
-31,
-"Negatives are harder. Simon Watts found rows that are about 56% negative, however large the table gets."
-],
-[
-36.5,
-"Could a row be 70% negative, or 99%? Nobody knows."
-],
-[
-42,
-"Solved: the zeros. The best share goes to 100%. For negatives, 56% is certain in large tables."
-],
-[
-51,
-"Still open: how far above 56% the negatives can go."
-]
-]
+}
 }
 },
 "cite": {
@@ -9484,7 +9468,16 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Comment by Sam Hopkins dated 16 December 2026, under the answer of the same day that cites Zenodo record 25224583."
 },
-"solutions": []
+"solutions": [
+{
+"text": "S. Watts, Rows of the character table that are almost all negative, preprint with Lean 4 source, GitHub (30 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
+"bibtex": "@misc{Watts2026negative,\n  author = {Watts, Simon},\n  title = {Rows of the character table that are almost all negative},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-03},\n  note = {30 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-03}\n}",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
+"pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-03/paper.pdf",
+"checked": true,
+"note": "Paper and Lean source in the same folder. No DOI. Not peer reviewed."
+}
+]
 }
 },
 {
@@ -9493,20 +9486,21 @@ window.PROBLEMS = [
 "num": "04",
 "title": "Do Watts’ block rows reach 1 − 1/e negative?",
 "topic": "Characters of Sₙ",
-"status": "partial",
-"label": "Partial",
-"explain": "For every fixed γ between 0 and 1, the required integral comparison for the prescribed block rows remains open. A proof would imply a lower bound of 1 − 1/e (about 63.2%) for the limit inferior of the maximum negative fraction. A related construction at a fixed parameter gives a limit of about 56.0%.",
-"reviewed": "2026-12-20",
-"lean": false,
-"leanStatus": "conditional",
-"leanLabel": "Conditional",
+"status": "solved",
+"label": "Solved",
+"explain": "For every fixed γ between 0 and 1 the comparison of the two constant terms holds for the block rows of Section 2, outside a vanishing share of the columns. So the share of negative entries of these rows tends to 1 − e^(−γ), and every share below 1 − 1/e (about 63.2%) is reached for all large n. The proof is checked in Lean 4 in this project. It has not been peer reviewed.",
+"reviewed": "2026-12-30",
+"lean": true,
+"leanStatus": "full",
+"leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
-"label": "Partial results",
-"note": "The preprint treats a related family. The full parameter range remains open.",
-"url": "https://doi.org/10.5281/zenodo.25224583"
+"label": "Preprint",
+"note": "Watts, 30 December 2026, published with the Lean source. Not peer reviewed.",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04"
 },
 "sources": [
+"https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
 "https://doi.org/10.5281/zenodo.25224583",
 "https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllParameters.lean"
 ],
@@ -9515,32 +9509,35 @@ window.PROBLEMS = [
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
-"solved_by": null,
-"solved_year": null,
+"solved_by": "Simon Watts",
+"solved_year": 2026,
 "checked": true,
-"note": "Stated as Proposition 2 of Watts’ OPAC-038 preprint (Zenodo, 15 December 2026). Lean 4 checks a related family of rows that gives 56% and checks that the statement would give 1 − 1/e, but not the statement itself."
+"note": "Stated as Proposition 2 of Watts’ OPAC-038 preprint (Zenodo, 15 December 2026), which proved it for a related family at one ratio. Proved for every ratio on 30 December 2026, checked in Lean 4 and not peer reviewed"
 },
 "slots": [
 {
-"title": "What follows from it, in Lean 4",
-"meta": "PropositionTwo as a hypothesis · the conjecture itself is not proved",
+"title": "Proposition 2 in Lean 4",
+"meta": "439 Lean files · Complete · Uses OPAC-038",
 "href": "lean/#other-04",
 "state": "available",
 "also": [
 {
-"title": "The formal statement PropositionTwo",
-"href": "https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllComparison.lean",
-"leanPage": true
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04"
 }
 ],
 "kind": "lean"
 },
 {
-"title": "Where it comes from: Proposition 2",
-"meta": "Simon Watts · OPAC-038 Zenodo preprint · 35 pages",
-"href": "https://doi.org/10.5281/zenodo.25224583",
+"title": "Block rows at every fixed ratio: a proof of Proposition 2",
+"meta": "Simon Watts · paper with the Lean source · not peer reviewed",
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-04/paper.pdf",
 "state": "available",
 "also": [
+{
+"title": "Where it comes from: Proposition 2 (Watts, Zenodo preprint)",
+"href": "https://doi.org/10.5281/zenodo.25224583"
+},
 {
 "title": "Proposition 2, explained sentence by sentence",
 "href": "read/opac-038.html#prop2"
@@ -9551,6 +9548,15 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Block rows at every fixed ratio",
+"meta": "Why a row of the character table can be 63.2% negative · Our own full explanation with 15 pictures and activities",
+"href": "read/other-04.html",
+"state": "available",
+"badge": "Interactive",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -9565,34 +9571,23 @@ window.PROBLEMS = [
 "known": [
 "What it would give. Since $\\mathbb P(f_1\\ge j)=p(n-j)/p(n)$ and $p(n-\\lceil xs\\rceil)/p(n)\\to e^{-x}$, the conjecture gives $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$ and a vanishing share of zeros (the paper’s Theorem 1). Letting $\\gamma\\to1$, some row of $\\mathfrak S_n$ would be negative on at least $1-1/e\\approx63.21\\%$ of the classes for every large $n$, and the same holds when zero entries are left out. This would improve the best known lower bound in Other-03 from $56.0\\%$. Lean 4 proves this implication (theorem full_consequences, with PropositionTwo as a hypothesis), and also that for the $1-1/e$ bound alone it is enough to prove the comparison for some families with $\\gamma\\to1$ (maxima_of_approach).",
 "What is proved. Theorem A of the same preprint, checked in Lean 4, proves the comparison $A\\gt0$, $B/(A\\sqrt n)=16/25+o(1)$ off $o(p(n))$ columns for a related fitted family of rows with $r^2/\\sqrt n\\to16/25$, that is $\\gamma=16\\alpha/25\\approx0.8208$, which gives $1-e^{-16\\pi/(25\\sqrt6)}\\approx55.99\\%$. The paper says it does not identify those integer rows with the rows of Section 2, so this is a close cousin, not a case of the conjecture. Lean also proves the typical-column bounds of Lemma 3 for every $\\gamma$ (lemma_three) and that the rows of Section 2 exist, are unique and satisfy $r^2/\\sqrt n\\to\\gamma/\\alpha$.",
-"Status of the argument. Sections 2 to 12 of the preprint give a written argument for every $0\\lt\\gamma\\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. The argument has not been checked in Lean or by referees. The Lean estimate behind Theorem A cannot simply be reused above $\\gamma=129\\alpha/200\\approx0.827$ (formal example at $\\gamma=9/10$), which the paper notes is no counterexample.",
+"Status of the argument in the preprint. Sections 2 to 12 of the preprint give a written argument for every $0\\lt\\gamma\\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. The argument has not been checked in Lean or by referees. The Lean estimate behind Theorem A cannot simply be reused above $\\gamma=129\\alpha/200\\approx0.827$ (formal example at $\\gamma=9/10$), which the paper notes is no counterexample.",
 "Checked for this site. The identity $\\mathcal D\\,\\chi^\\lambda(\\mu)=f_1A-B$ was checked against the Murnaghan–Nakayama rule for every row $(H_0^{N_0},\\ldots,H_L^{N_L},1)$ and every column with $f_1\\ge1$ for $n\\le12$ ($1{,}815$ cases, all equal). For $\\lambda=(n-1,1)$ it reads $\\chi=f_1-1$. Small rows do not yet show the pattern ($A$ is often zero or negative), as expected for an asymptotic statement with no explicit threshold for $n$."
 ],
 "source": "Simon Watts, A disproof of OPAC-038 by blocks of equal parts, Zenodo preprint (15 December 2026), Proposition 2 with equations (1)–(3), Section 2 and Lemma 3",
 "checked": true,
-"caveat": "The paper states this as Proposition 2 and gives a written argument for it; this site lists it as a conjecture because the paper says the improvement to 1 − 1/e depends on it and that it remains open in the full parameter range. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the paper. Preprint, not peer reviewed."
+"caveat": "The preprint states this as Proposition 2 and gives a written argument for it, but says that it remains open in the full parameter range. So this site listed it as a conjecture until 30 December 2026. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the preprint."
 },
-"partial": {
-"open": [
-[
-"The comparison itself, for these block rows, at every dial setting between 0 and 1.",
-""
+"solution": {
+"formal": {
+"definitions": [
+"The rows $\\lambda_n$, the constant terms $A$ and $B$ and the number $r$ of long parts are those of the question."
 ],
-[
-"So nobody yet knows whether 63.2% is reached.",
-""
-]
-],
-"solved": [
-[
-"Rows that are about 56.0% negative, from a closely related family at one dial setting.",
-"Watts, 2026 preprint, checked in Lean"
-],
-[
-"If the comparison holds as the dial nears 1, then 63.2% follows.",
-"Also checked in Lean"
-]
-]
+"statement": "Theorem. Fix $0\\lt\\gamma\\lt1$. There are $\\varepsilon_n\\to0$ and a set of $(1-o(1))\\,p(n)$ columns such that for each of them a real number $\\mathcal M_f\\gt0$ satisfies $$|A-\\mathcal M_f|\\le\\varepsilon_n\\mathcal M_f,\\qquad|B-r^2A|\\le\\varepsilon_n\\sqrt n\\,\\mathcal M_f.$$ Hence $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$, the share of zeros tends to $0$, and $\\liminf_n M_-(n)\\ge1-1/e$.",
+"source": "SimonRJ/lean-proofs, folder other-04: theorems Contour.AllRatios.proposition_two and OPAC038.Limit.negative_limit",
+"checked": true,
+"caveat": "Not peer reviewed. The proof is checked in Lean 4, for the exact rounding rules of Section 2. The columns left out are those of Lemma 3 and two more sets, whose shares also tend to $0$."
+}
 }
 },
 "videos": {
@@ -9601,7 +9596,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-04-problem.jpg",
 "long": {
 "id": "other-04-problem",
-"src": "/assets/long/other-04-problem.js?v=1be8b8433f5f",
+"src": "/assets/long/other-04-problem.js?v=c2dbb33d2529",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9609,48 +9604,16 @@ window.PROBLEMS = [
 ]
 }
 },
-"partial": {
-"src": "problems/videos/other-04-partial.mp4",
-"poster": "problems/videos/other-04-partial.jpg",
+"solution": {
 "long": {
-"id": "other-04-partial",
-"src": "/assets/long/other-04-partial.js?v=17c0baf36c0e",
+"id": "other-04-solution",
+"src": "/assets/long/other-04-solution.js?v=44aede86108d",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
 "/assets/long/kit.js?v=e011449eb9d8"
 ]
-},
-"captions": [
-[
-0,
-"Simon Watts builds rows with a dial, γ. Turn it up and more of the row should become negative."
-],
-[
-8.5,
-"For a closely related family, the dial setting 0.82 is proved. Those rows are about 56% negative."
-],
-[
-15,
-"Turn the dial towards 1, and the share should climb to 1 − 1/e, which is about 63.2%."
-],
-[
-24,
-"The argument is a chain. Lean has checked that the rows exist, that typical columns behave, and what follows at the end."
-],
-[
-29.5,
-"One link is missing. It compares two large numbers, A and B, that together decide the sign of each entry."
-],
-[
-42,
-"Solved: 56% with related rows, and a checked proof that the missing link would give 63.2%."
-],
-[
-51,
-"Still open: the missing link itself. Without it, 63.2% is only a prediction."
-]
-]
+}
 }
 },
 "cite": {
@@ -9661,7 +9624,16 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Zenodo record read: version 1.0.0, published 15 December 2026, CC BY 4.0. Proposition 2 read in paper/main.tex of the release (SimonRJ/lean-proofs, folder opac-038)."
 },
-"solutions": []
+"solutions": [
+{
+"text": "S. Watts, Block rows at every fixed ratio: a proof of Proposition 2, preprint with Lean 4 source, GitHub (30 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
+"bibtex": "@misc{Watts2026ratio,\n  author = {Watts, Simon},\n  title = {Block rows at every fixed ratio: a proof of Proposition 2},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-04},\n  note = {30 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-04}\n}",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
+"pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-04/paper.pdf",
+"checked": true,
+"note": "Paper and Lean source in the same folder. No DOI. Not peer reviewed."
+}
+]
 }
 },
 {

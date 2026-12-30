@@ -78,7 +78,7 @@ return {name: 'Minus signs and zeros in a character table: the problem', poster:
   }],
   /* 14 */ [19, 'Why it is hard', (g, s) => {
     table(g, () => go(s, .5, 1.1), v => v < 0 ? [C.gold, C.brown] : v ? [C.paper, C.line] : [C.sky, C.blue], 84); if (s > 1.4) sweep(g, s, T.flatMap((r, i) => r.flatMap((v, j) => (s < 8 ? v < 0 : !v) ? [[86 + j * 57, 114 + i * 49, 53, 45]] : [])), .6, 99, s < 8 ? C.rust : C.blue);
-    g.say(on(s, .2), 320, 34, 'The problem in one picture', {w: 500, tone: 'big', size: 23}); g.say(on(s, 1.8), 512, 103, 'A shape has a row of numbers, one for each type of shuffle.', {w: 236, size: 17.5}); g.say(on(s, 5), 497, 201, 'How large can the share of **minus signs** get?', {w: 236, size: 19.5, tone: 'gold', to: [376, 190], bend: 6}); g.say(on(s, 8), 494, 290, 'How large can the share of **zeros** get?', {w: 236, size: 19.5, tone: 'blue', to: [376, 290], bend: -6}); g.say(on(s, 11.5), 512, 375, 'One half is answered and the other is open. **The next film shows both.**', {w: 236, size: 17.5, tone: 'green'});
+    g.say(on(s, .2), 320, 34, 'The problem in one picture', {w: 500, tone: 'big', size: 23}); g.say(on(s, 1.8), 512, 103, 'A shape has a row of numbers, one for each type of shuffle.', {w: 236, size: 17.5}); g.say(on(s, 5), 497, 201, 'How large can the share of **minus signs** get?', {w: 236, size: 19.5, tone: 'gold', to: [376, 190], bend: 6}); g.say(on(s, 8), 494, 290, 'How large can the share of **zeros** get?', {w: 236, size: 19.5, tone: 'blue', to: [376, 290], bend: -6}); g.say(on(s, 11.5), 512, 375, 'Both questions now have an answer. **The next film shows it.**', {w: 236, size: 17.5, tone: 'green'});
   }]
 ]};
 });

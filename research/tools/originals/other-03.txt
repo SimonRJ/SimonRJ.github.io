@@ -1,0 +1,230 @@
+@title Almost every entry can be negative
+@tile How negative, and how zero, a row of the character table can be
+@kicker Other Problem 3 · Full solution · Characters of symmetric groups
+@lede The character table of the symmetric group has one row that is half negative: the sign row. Could another row be 60% negative? Or 99%? The answer is yes to both. For large $n$ there are rows that are negative almost everywhere. This page shows how eight short lines at the bottom of a diagram steer the sign of nearly every entry.
+@by Simon Watts
+@paper Simon Watts, “Almost every entry can be negative: the extreme rows of the character table”, 30 December 2026 (not refereed; the main theorems are checked in Lean 4)
+@source https://github.com/SimonRJ/lean-proofs/tree/main/other-03
+@pdf https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf
+@own yes
+@abstract Sam Hopkins asked how large the share of negative entries in a row of the character table of $\mathfrak S_n$ can be, and how large the share of zeros. We show that both maxima tend to 1. For zeros this was known from rows named by 4-cores, and we give a short proof with one near-square row. For negative entries we add eight short parts to a row made of blocks. The sign of an entry is then decided by two pairs of saddle points of a random analytic function. We choose the eight parts so that this sign is negative with probability close to 1. Every step is checked by the Lean 4 kernel without open assumptions.
+@scope **What this page proves.** Section 2 is a complete proof for zeros. For negative entries we prove the algebra, the choice of the eight parts and the final limit. The long estimates in Sections 5, 6 and 8 are given by their main steps. The complete argument is the Lean 4 project linked above. The result has not been refereed. The construction with eight short parts and the study of the random function come from an earlier manuscript, which adapts a draft called Hopkins-Limit-Review-v6.
+@video other-03-problem
+@sym p(n) | The number of partitions of $n$. The character table has $p(n)$ rows and $p(n)$ columns.
+@sym \chi^\lambda(\mu) | The entry in row $\lambda$ and column $\mu$.
+@sym M_-(n) | The largest share of negative entries in one row of the table for $n$.
+@sym M_0(n) | The largest share of zeros in one row.
+@sym f_k | How many parts of the column $\mu$ are equal to $k$.
+@sym X_k | Independent random numbers with mean 1 that follow the exponential law.
+@sym h | The random function $h(w)=\sum_k(X_k-1)w^k/k$ on the disk $|w|\lt1$.
+@sym q | The ratio: how long the short parts are, measured by the number of long parts.
+@sym L | A whole number that sets the small steps between the short parts.
+@sym \gamma | The ratio $1-1/j$ of the block rows from Other-04.
+@sym \theta | The angle of a saddle point.
+
+# 1. The question | What was asked
+? A square of whole numbers | Rows and columns are both named by the partitions of $n$. Each column counts once.
+On 16 December 2026 Sam Hopkins asked on MathOverflow how negative one row of the **character table** of $\mathfrak S_n$ can be for large $n$. Let $M_-(n)$ be the largest share of negative entries in a row, and $M_0(n)$ the largest share of zeros.
+? Two contests in one table | For each $n$ we look at all rows and keep the best share. So $M_-(n)$ and $M_0(n)$ are two numbers between 0 and 1 for each $n$. | The question is where these numbers go when $n$ grows.
+!table | Look for the row with the most negative entries, or the most zeros.
+? Small tables mislead | For all $n\leq44$ the sign row has the most negative entries. Its share is always below one half.
+On 15 December 2026 a preprint gave the first rows that stay above one half for all large $n$. They are about $56.0\%$ negative. It also had a plan for $63.2\%$. The true answer is much larger.
+? A record that fell quickly | The bound $63.2\%$ is the subject of Other-04. | A better row for large $n$ raises the lower limit. It never gives an upper limit by itself.
+:: Theorem 1 (Negative entries) | paper: Lean theorem trace_limit | status: outline
+? The whole range | The share can come as close to $100\%$ as we like. But it never reaches $100\%$, because the column $(1,\dots,1)$ holds the dimension of the character, which is positive.
+$$\lim_{n\to\infty}M_-(n)=1.$$
+::
+:: Theorem 2 (Zeros) | paper: Lean theorem maximum_limit | status: full
+? The same limit for a different reason | Zeros come from a missing shape. Negative entries need a delicate balance.
+$$\lim_{n\to\infty}M_0(n)=1.$$
+::
+So the lower and the upper limit that Hopkins asked for are both equal to 1, for negative entries and for zeros.
+? One answer for both limits | The numbers $M_-(n)$ do not swing back and forth in the long run. They settle down at 1.
+!history | The best known share of negative entries over time.
+? Four numbers in one month | Half, then $56.0\%$, then $63.2\%$, then everything. The last two steps were made with the same tool.
+
+# 2. Zeros | A row that is nearly all zeros
+? Warm-up | This proof fits on half a page.
+That zeros can fill almost a whole row was known before. A row named by a 4-core is zero on every column with a part divisible by 4, and almost every column has such a part. Here is another short proof, and it is the one that Lean has checked.
+? One shape for each $n$ | The number of boxes that do not fit into the square goes into the arm.
+Let $s=\lfloor\sqrt n\rfloor$ and $b=n-s^2$. Take the row $\lambda=(s+b,s,s,\dots,s)$ with $s$ parts. It is a square with an arm.
+? One shape for each $n$ | The boxes that do not fit into the square go into the arm. | For $n=30$ the square has side 5 and the arm has 5 boxes.
+!box | A long strip does not fit into a nearly square shape.
+? Try it | Choose a strip and see whether it can be taken off the rim.
+:: Proof of Theorem 2 | status: full
+? A strip along the edge | The Murnaghan–Nakayama rule removes the parts of $\mu$ one after another as strips from the rim of the shape.
+By the Murnaghan–Nakayama rule, $\chi^\lambda(\mu)=0$ if $\mu$ has a part longer than every rim strip of $\lambda$. The longest rim strip runs from the end of the arm to the bottom left corner. It has $(s+b)+(s-1)$ boxes. Since $b\leq2s$, this is less than $4s\leq4\sqrt n$.
+? Only size matters | We may remove the long part first, because the order of the parts does not change the value.
+It remains to see that almost every column has a part longer than $4\sqrt n$. Fix $m$. The columns that avoid all of the $m$ sizes just above $4\sqrt n$ have a share that tends to
+? Turn it around | We count the columns that have no long part and show that they are rare. | A column with one long part already gives a zero.
+$$\bigl(1-e^{-4\alpha}\bigr)^m,\qquad\alpha=\frac\pi{\sqrt6}.$$
+? One factor for each size | A given size near $4\sqrt n$ is used by a fixed share $e^{-4\alpha}\approx0.6\%$ of all partitions. | For many sizes the misses multiply, so avoiding all of them becomes rare.
+Indeed the partitions that do use the size $k$ match all partitions of $n-k$, by removing one part $k$. Their share is $p(n-k)/p(n)$, which tends to $e^{-4\alpha}$ for $k\approx4\sqrt n$. Repeating this for each size gives the power. Now let $m$ grow: the limit is 0.
+? Remove one part | Taking away one part $k$ is reversible. So we can count partitions with a part $k$ by counting smaller partitions.
+::
+!avoid | How often does a random partition have a very long part?
+? Long parts are common | A typical partition has many parts longer than $4\sqrt n$, because its longest part is of the order of $\sqrt n\log n$.
+
+# 3. Eight short lines | The rows for the negative entries
+? A big ship and a small rudder | The long parts carry almost all boxes. The short ones decide the direction.
+The row has two pieces. The first piece is the **core**: the block row of Other-04 for a ratio $\gamma=1-\frac1j$, without its last box. It has $r$ long parts. The second piece is the **tail** of eight short parts. With $t_1=\lfloor(q+\frac1j)r_*\rfloor$ and $t_2=\lfloor q\,r_*\rfloor$ they are
+? Core and tail | The core has about $n^{1/4}$ long parts. The tail always has eight. | The core gives the entry its size. The tail adds a wave that decides the sign.
+$$t_1+L-1,\;t_1,\qquad t_2+L-3,\;t_2,\;t_2,\;t_2,\;t_2,\;t_2.$$
+? Two and six | The first two have nearly the ratio $q$ but slightly more. The other six have the ratio $q$. | The steps $L-1$ and $L-3$ look tiny next to $t_1$ and $t_2$. They change the sign all the same.
+Here $r_*=\sqrt{\gamma\sqrt n/\alpha}$ is the ideal number of long parts, and $q$, $L$, $j$ are whole numbers. We choose them once and for all, before $n$ grows. The core gets the remaining boxes.
+? Three dials | $q$ decides where the tail variables sit. $L$ decides the sign. $j$ says how close the ratio $\gamma$ is to 1.
+!shape | The shape of the row: a core of blocks and eight short lines.
+? Not to scale | The long parts are far longer than the short ones, and there are far more of them.
+? A rare case of a small tail | The eight parts use only a share of about $n^{-3/4}$ of all boxes.
+Like in Other-04 an entry is a constant term. Now there are $r$ core variables $z_i$ and eight tail variables $w_1,\dots,w_8$. If we first fix the core variables near their common centre and scale them to 1, the power sums are
+? Two kinds of variables | The core variables stay close together. The eight tail variables move on larger loops inside the unit circle.
+$$\sum_iz_i^k+\sum_vw_v^k\approx r\Bigl(1+\frac{w_1^k+\dots+w_8^k}r\Bigr).$$
+~ $r\Bigl(1+\frac{w_1^k+\dots+w_8^k}r\Bigr)$ | A small change | The core gives almost exactly $r$. Each tail variable adds a small term. Raised to the power $f_k$, this small term becomes an exponential.
+
+# 4. A random function appears | Columns become random functions
+? The column speaks | All information about the column that matters for the sign is packed into one function $h$.
+Taking the product over all $k$ gives $e^{r(H(w_1)+\dots+H(w_8))}$ up to small errors, with
+? Small times many | One factor changes only a little, by $1+\frac{w^k}r$. It is raised to the power $f_k$, which is of size $r^2$. So the exponent has size $r$.
+$$H(w)=\sum_{k\geq1}\Bigl(\frac{f_k}{r^2}-\frac1k\Bigr)w^k.$$
+? Two parts of the sum | The first comes from the power sums. The second comes from the factors $1-w/z_i$, whose product is $(1-w)^r=e^{-r\sum w^k/k}$.
+:: Lemma 3 (Random columns) | paper: Lean theorem model_law | status: full
+? Exponential waiting times | $X_k$ is the size of a random number that is above $x$ with probability $e^{-x}$.
+For a random column and every fixed $m$ the numbers $kf_k/s$ for $k=1,\dots,m$ approach independent random numbers $X_1,\dots,X_m$ with $P(X_k\geq x)=e^{-x}$. Here $s=\sqrt n/\alpha$.
+? In plain words | The numbers of ones, twos, threes and so on behave like independent waiting times, once each is measured in its own unit.
+::
+:: Proof | status: full
+? Remove parts and count again | The same trick as for the zeros.
+Partitions with at least $a_k$ parts of each size $k\leq m$ match all partitions of $n-\sum_kka_k$, by removing these parts. Put $a_k=\lceil x_ks/k\rceil$. Then $p(n-\sum ka_k)/p(n)$ tends to $e^{-x_1-\dots-x_m}$, because $p(n-xs)/p(n)\to e^{-x}$. This is the product of the single probabilities.
+? Many conditions at once | The conditions for different sizes $k$ do not disturb each other, because we simply remove all the required parts together.
+::
+Since $r^2\approx\gamma s$, the function $H$ approaches $h_\gamma(w)=\sum_k\bigl(\frac{X_k}\gamma-1\bigr)\frac{w^k}k$. For $\gamma$ close to 1 this is close to
+? Only the ratio is left | The degree $n$ has disappeared. What remains is a random function that is the same for every large $n$.
+$$h(w)=\sum_{k\geq1}(X_k-1)\frac{w^k}k,\qquad|w|\lt1.$$
+!function | Draw a random column and see its function.
+? A landscape | Colours show the real part of $h(w)-q\log w$. Click for a new column.
+? Every column has its own landscape | A picture of $h$ for one column looks different from the next. But one feature appears almost always: the lowest pass is off the real line.
+
+# 5. Two passes, not one | Saddle points come in pairs
+? Climb as little as possible | Each tail variable runs around a loop. The integral is governed by the highest point of the loop. So we choose the loop whose highest point is as low as possible.
+Each tail variable also carries the factor $w^{-t}$ with $t\approx qr$. So on its loop the integrand has size $e^{r\,u(w)}$ with
+? Two forces on a loop | The term $-q\log|w|$ pushes the loop outwards. The function $h$ makes hills and valleys.
+$$u(w)=\operatorname{Re}h(w)-q\log|w|.$$
+The best loop goes over a pass of this landscape, where $wh'(w)=q$. Such a point is called a **saddle point**.
+? A mountain pass | At a pass the ground falls in two directions and rises in the other two. The loop crosses where it falls away on both sides.
+!passes | Lower a loop until it rests on the passes.
+? A mirror | $h$ has real coefficients. So the landscape is symmetric under reflection in the real line.
+Because of this mirror there are two cases. Either the loop rests on one real point, or on two mirror points $\rho e^{i\theta}$ and $\rho e^{-i\theta}$. The sign trick needs the second case.
+? Why the second case matters | At one real point there is no angle that we could use. At two mirror points there is an angle $\theta$, and with it a wave.
+:: Proposition 4 (The passes are not real) | paper: Lean theorem model_selection | status: outline
+? Rough coast | Near the circle $|w|=1$ the function $h$ is very rough, like a random walk. Its highest point is almost never at $1$ or $-1$.
+With probability 1 the best loop for all large $q$ rests on exactly two mirror points that are not real.
+? What is random | The landscape comes from the random numbers $X_k$. The statement holds for almost every landscape, as soon as $q$ is large enough for it.
+::
+:: Proof | status: outline
+? Let the ratio grow | A large $q$ pushes the loop towards the edge of the disk.
+For large $q$ the term $-q\log|w|$ is huge unless $|w|$ is close to 1. So the loop moves towards the unit circle, and its height tends to the maximum of $\operatorname{Re}h$ on this circle. If the resting point were real for infinitely many $q$, this maximum would be reached at $1$ or $-1$. But near these two points the function has independent random changes on every scale. With probability 1 some of them go up, so the maximum is somewhere else.
+? A tail event | Whether infinitely many of these changes go up does not depend on any finite number of the $X_k$. By Kolmogorov's rule its probability is 0 or 1, and it is not 0.
+One must also show that the loop can really rest on these points and does not get stuck at the edge. A path that reaches the edge would need $h$ to be almost constant along it. The random function $h$ is too rough for that.
+? The second half | The first half says where the maximum on the edge is. This half says that the lowest loop really touches the landscape inside the disk.
+::
+
+# 6. Four and four | Why the sign can be steered
+? A vote between two passes | Each of the eight variables sits at one of the two mirror points.
+Consider the six variables of the second group. Each of them may sit at the upper point or at the lower point. Variables at the same point disturb each other. The factors $(1-w_a/w_b)(1-w_b/w_a)$ are tiny there. If $k$ of them are at the upper point and $6-k$ at the lower point, the contribution has the size
+? Who sits where | Six variables, two seats. There are seven ways to share them: $k=0,1,\dots,6$.
+$$r^{-\frac{k^2+(6-k)^2}2}.$$
+~ $r^{-\frac{k^2+(6-k)^2}2}$ | Crowding costs | $k$ variables at one point give $k$ widths $r^{-1/2}$ and $\binom k2$ squared distances $r^{-1}$. Together $r^{-k/2-k(k-1)/2}=r^{-k^2/2}$. | The sum of the two squares is smallest when both groups have the same size.
+!balance | Move variables between the two mirror points.
+? Fair shares win | The even split $3+3$ beats all others by at least the factor $r$. For the first group it is $1+1$.
+In the even split all absolute values are positive, and the phases of mirror points cancel. The only sign that is left comes from the small steps $L-1$ and $L-3$.
+? What decides the sign | Without the steps $L-1$ and $L-3$ the contribution would be positive. The steps multiply it by a wave in the angle.
+:: Proposition 5 (The sign of an entry) | paper: Lean theorem margin_at_sign | status: outline
+? Two polynomials decide | $U$ and $C$ are explicit polynomials in the cosine of an angle.
+Let the first group rest at the angles $\pm\theta_1$ and the second group at $\pm\theta_2$. For all large $n$ in the sequence the entry $\chi^\lambda(\mu)$ has the sign of
+? A simple recipe | Compute two angles from the column. Put them into two polynomials. Multiply. The sign of the product is the sign of the entry.
+$$U_{L-1}(\cos\theta_1)\cdot C_{L-3}(\cos\theta_2),$$
+where $\sum_dU_d(x)t^d=\frac1{1-2xt+t^2}$ and $\sum_dC_d(x)t^d=\frac1{(1-2xt+t^2)^3}$.
+? Known polynomials | $U_d$ are the Chebyshev polynomials of the second kind. $C_d$ are Gegenbauer polynomials. | For example $U_2(x)=4x^2-1$.
+::
+:: Remark (Where the polynomials come from) | status: full
+? The average over orders | Variables of one group can be exchanged. The average over their orders is a Schur polynomial.
+For a group of $a$ variables with one longer part, longer by $g$, the average is the sum of all products of degree $g$ in the numbers $w_1^{-1},\dots,w_a^{-1}$. Its generating function is $\prod_i(1-t/w_i)^{-1}$. For $a/2$ variables at each of the angles $\pm\theta$ the factors pair up:
+? All products of one degree | For two variables $a,b$ and $g=2$ the sum is $a^2+ab+b^2$. | Dividing the alternating sums for the two rows gives exactly this sum.
+$$\bigl((1-te^{i\theta})(1-te^{-i\theta})\bigr)^{-a/2}=(1-2t\cos\theta+t^2)^{-a/2}.$$
+For $a=2$ this gives $U$ and for $a=6$ it gives $C$.
+? Two groups, two powers | The group of two gives the power $-1$. The group of six gives the power $-3$.
+::
+
+# 7. Choosing L | Two signs that disagree
+? A product of twins | The two polynomials almost always have opposite signs.
+We want the product to be negative. If $j$ is large, the two groups have almost the same ratio, so $\theta_1\approx\theta_2$.
+? Why two groups | One group alone would give a wave that is positive as often as negative. Two waves with nearly the same angle can be tuned against each other.
+:: Lemma 6 (Opposite signs) | paper: Lean theorem offset_density | status: full
+? For almost every step L | The fraction of good $L$ tends to 1.
+Let $\theta/\pi$ be irrational. Then $U_{L-1}(\cos\theta)\,C_{L-3}(\cos\theta)\lt0$ for all $L$ except a set of density zero.
+? Density zero | Among the first $N$ values of $L$ the share of exceptions tends to 0 as $N$ grows.
+::
+:: Proof | status: full
+? A second derivative | The curvature of a wave is opposite to its height.
+Differentiate the generating function of $U$ twice. This gives $C_{L-3}=\frac18U_{L-1}''$. Write $\sigma=\sin\theta$ and $x=\cos\theta$. From $U_{L-1}(\cos\theta)=\sin(L\theta)/\sigma$ we get
+? From one to the other | Two derivatives in $x$ give a factor $8t^2$ and raise the power from $-1$ to $-3$. The factor $t^2$ shifts the degree by two.
+$$\sigma^5\,U_{L-1}''(x)=-(L^2\sigma^2-1-2x^2)\sin(L\theta)-3Lx\sigma\cos(L\theta).$$
+? Look at the biggest term | It has the factor $-L^2$ and the same $\sin(L\theta)$ that appears in $U$. So the signs are opposite.
+For large $L$ the first term wins, unless $|\sin(L\theta)|$ is smaller than a constant divided by $L$. Since $\theta/\pi$ is irrational, the angles $L\theta$ are spread evenly, and the exceptions become rarer and rarer.
+? Rare exceptions | A bad $L$ needs an angle $L\theta$ very close to a multiple of $\pi$. The window for this shrinks like $1/L$.
+::
+!waves | The two polynomials for one angle. Red means that the product is negative.
+? Almost all red | Only near the zeros of the wave do both signs agree.
+!choose | One L for many random angles.
+? Slide L | Every dot is a column with its own angle. Look for a value of $L$ that suits almost all of them.
+Now we choose. For every column the angle is random, and with probability 1 it is an irrational multiple of $\pi$. Averaging over many $L$ shows that one fixed $L$ works for almost all columns at the same time.
+~ one fixed $L$ | Average, then choose | If each column likes $99\%$ of all $L$, then some $L$ is liked by at least $99\%$ of the columns. | The row must be the same for all columns. This is why we need one common $L$.
+
+# 8. The core must stay calm | The estimate that was missing
+? An open point until today | The plan above was known. It needed one estimate for the long parts, in a stronger form than for Other-04.
+So far the core variables were placed exactly at their centre. In truth they move, and some of them can be far away. A misplaced core variable also changes the tail: each one can enlarge the tail integral by a constant factor, about $e^{36}$ in the formal proof.
+? The core is not a point | A small change of the core variables is harmless. A large one could spoil the sign, so it must be rare enough.
+:: Proposition 7 (One price for each pattern) | paper: Lean theorem pattern_estimate | status: outline
+? Pattern by pattern | It is not enough to bound the total. Every set of misplaced variables needs its own bound.
+Let $M$ be the central mass of the core and $m$ the size of its smallest block. For every set $J$ of misplaced variables, that is not empty, the core integral over this pattern is at most $2Me^{-m|J|}$. This stays true if small power sums are replaced by a smooth majorant that never vanishes.
+~ a smooth majorant | No division by zero | The tail calculation divides by the power sums $S_k$. For a bad pattern such a sum can be zero. The majorant $C^be^{b(x^2-C^2)/2C^2}$ is at least $x^b$ and stays positive.
+::
+:: Proof | status: outline
+? The contour of Other-04 again | The proof there pays for each misplaced variable separately. So it already contains the bound for each pattern.
+On the contour of Other-04 every misplaced variable pays the size of its block. The payment is made by the losses of the power sums. For small $k$ the proof uses these losses only through their quadratic form, and this form is the same for the majorant. So the replacement is free.
+? Nothing is lost | The large power sums are not changed at all. Only the small ones are replaced, and there the payment looks the same.
+::
+!price | What the patterns add up to, with the tail included.
+? The price wins | The smallest block has at least $\sqrt[4]n/(4T^6)$ variables, where $T=\frac12\log n$. So $e^{36-m}$ is tiny, and even after summing over all $2^r$ patterns little is left.
+Adding over all patterns gives at most $M\bigl((1+e^{36-m})^r-1\bigr)$, up to a constant. This tends to 0. So the entry has the sign predicted by the calm core.
+? A product again | Each core variable is either in its place or misplaced. So the sum over all patterns is a product with one factor for each variable.
+
+# 9. The limit | Put the choices in the right order
+? First things first | Each choice depends only on the earlier ones. The degree $n$ comes last.
+:: Proof of Theorem 1 | status: full
+? A chain of small losses | Each step loses at most a quarter of $\varepsilon$.
+Let $0\lt\varepsilon\lt1$.
+? The goal | We look for one row for each large $n$ that is negative on more than $1-\varepsilon$ of the columns.
+1. Choose $q$ such that the best loop has two mirror points with probability more than $1-\frac\varepsilon4$. Proposition 4 allows this.
+2. Choose $L$ such that the two signs disagree at this angle with probability more than $1-\frac\varepsilon2$. This uses Lemma 6 and the average over $L$.
+3. Choose $j$ such that the same is true with probability more than $1-\frac{3\varepsilon}4$ for $\gamma=1-\frac1j$ and for the two ratios $q+\frac1j$ and $q$. Small changes of the function move the passes only a little.
+4. Now let $n\to\infty$. By Lemma 3 the columns behave like the random functions, and by Propositions 5 and 7 the entry is negative whenever the two signs disagree.
+? The row is fixed first | For each large $n$ we get one row. It does not depend on the column.
+So for all large $n$ this one row is negative on more than $1-\varepsilon$ of the columns. Hence $M_-(n)\gt1-\varepsilon$. Since $\varepsilon$ was arbitrary and $M_-(n)\lt1$, the limit is 1.
+? Done | We were free to choose $\varepsilon$ as small as we like. So the shares come as close to 1 as we like.
+::
+!chain | Follow the choices from $\varepsilon$ to the row.
+? What it does not say | The proof gives no useful size for $n$. The first $n$ at which some row beats, say, $60\%$ is unknown.
+
+# 10. The formal proof | What Lean has checked
+? Three sentences to compare | The formal statements count conjugacy classes, and they use genuine irreducible representations over the complex numbers.
+The Lean 4 project proves:
+? Open the files | Each name leads to a theorem in the Lean project. The Lean page of this library shows them with comments.
+- `Hopkins.trace_limit`: the largest share of conjugacy classes with negative trace, over all irreducible complex representations of $\mathfrak S_n$, tends to 1.
+- `Hopkins.trace_supremum`: 1 is the least upper bound of these shares for $n\geq1$, and it is never reached.
+- `Hopkins.Zeros.maximum_limit`: the largest share of classes with trace zero tends to 1.
+? No hidden assumption | The proofs use only Lean's three standard axioms: propositional extensionality, quotients and choice.
+Lean checks every step. It cannot check that these sentences express Hopkins' question. So please compare: every class counts once, and an entry that is zero does not count as negative. The short file `Hopkins/Standard.lean` states both limits again with nothing but the notions of Mathlib, the mathematical library of Lean, so there is little to compare.
+? Your part of the check | The proof is long, but the statements are short. Reading them is the part that a person must do.
+!proofmap | How the parts of the proof depend on each other.
+? What is still open | How fast do the shares approach 1? Which row is the most negative one for a given $n$? The page has no answer to these questions.

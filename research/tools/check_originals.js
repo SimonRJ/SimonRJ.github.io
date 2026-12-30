@@ -18,7 +18,7 @@ const all=(n,out=[])=>{for(const c of n.children||[])if(c&&c.tag){out.push(c);al
 for(const [slug,list] of Object.entries(input)){
  for(const t of list)try{katex.renderToString(t,{throwOnError:true,strict:'ignore'})}catch(e){fail(slug+': '+e.message.slice(0,160))}
  const doc={createElement:node,createElementNS:(_,t)=>node(t),createTextNode:s=>s,querySelector:()=>({textContent:JSON.stringify({id:slug})}),querySelectorAll:()=>[],getElementById:()=>node('x'),addEventListener(){}};
- const ctx={document:doc,console,Math,Option:function(t,v){const o=node('option');o.textContent=t;o.value=v;return o},setTimeout(){},setInterval(){},clearInterval(){},clearTimeout(){},matchMedia:()=>({matches:false})};
+ const ctx={document:doc,console,Math,Option:function(t,v){const o=node('option');o.textContent=t;o.value=v;return o},setTimeout(){},queueMicrotask(){},setInterval(){},clearInterval(){},clearTimeout(){},matchMedia:()=>({matches:false})};
  ctx.window=ctx;vm.createContext(ctx);
  try{
   for(const f of ['written',slug+'-viz'])vm.runInContext(fs.readFileSync(path.join(ROOT,'assets/papers',f+'.js'),'utf8'),ctx,{filename:f});

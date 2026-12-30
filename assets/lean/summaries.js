@@ -265,8 +265,8 @@ window.LEAN_SUMMARIES = {
 "The same bounds hold when zero entries are left out of the count."
 ],
 "outside": [
-"Theorem A uses a fixed length constant of 4/5. The extension to the full parameter range needs Proposition 2, which is not proved. See Other-04.",
-"The project does not find which row is the most negative."
+"Theorem A uses a fixed length constant of 4/5. The extension to every ratio, Proposition 2, is proved in the separate project Other-04.",
+"The project does not find which row is the most negative. Other-03 shows that the largest share tends to 100%."
 ],
 "line": 11,
 "code": "theorem eventual_raw_and_miller :\n    ∀ᶠ n : ℕ in atTop,\n    ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V) (_ : Module.Finite ℂ V)\n      (ρ : Representation ℂ (Perm (Fin n)) V),\n    IsSimpleModule (MonoidAlgebra ℂ (Perm (Fin n))) ρ.asModule ∧\n    (∀ g, (LinearMap.trace ℂ V (ρ g)).im = 0) ∧\n    let N := Nat.card {C : ConjClasses (Perm (Fin n)) //\n      (LinearMap.trace ℂ V (ρ (Classical.choose (ConjClasses.mk_surjective C)))).re < 0}\n    let D := Nat.card {C : ConjClasses (Perm (Fin n)) //\n      LinearMap.trace ℂ V (ρ (Classical.choose (ConjClasses.mk_surjective C))) ≠ 0}\n    let S := Nat.card {C : ConjClasses (Perm (Fin n)) //\n      (Perm.sign (Classical.choose (ConjClasses.mk_surjective C)) : ℤ) < 0}\n    let P := Nat.card (ConjClasses (Perm (Fin n)))\n    0 < D ∧ S < N ∧ (559 : ℝ)/1000 ≤ (N : ℝ)/P ∧ (559 : ℝ)/1000 ≤ (N : ℝ)/D ∧\n      (S : ℝ)/P + 59/1000 < (N : ℝ)/P ∧ (S : ℝ)/P + 59/1000 < (N : ℝ)/D"
@@ -486,27 +486,86 @@ window.LEAN_SUMMARIES = {
 "line": 155,
 "code": "theorem degree_eight (a b : ℕ) (hab : a + b = 8) (ha : 1 ≤ a) (hle : a ≤ b) :\n    (∃ P : MvPolynomial (Fin 2) ℚ, P.totalDegree ≤ 5 ∧\n      ∀ m n : ℕ, 7 ≤ m → 7 ≤ n → (R a b m n : ℚ) = MvPolynomial.eval ![(m : ℚ), n] P) ∧\n    (∀ m, 2 ≤ m → m ≤ 6 → ∃ p : Polynomial ℚ, p.natDegree ≤ 5 ∧\n      ∀ n : ℕ, 7 ≤ n → (R a b m n : ℚ) = p.eval (n : ℚ)) ∧\n    (∀ n, 2 ≤ n → n ≤ 6 → ∃ p : Polynomial ℚ, p.natDegree ≤ 5 ∧\n      ∀ m : ℕ, 7 ≤ m → (R a b m n : ℚ) = p.eval (m : ℚ))"
 },
-"other-04": {
-"project": "opac-038",
-"hypothesis": true,
-"theorem": "full_consequences",
-"file": "Proof/AllParameters.lean",
-"label": "What Proposition 2 would give",
-"plain": "If Watts’s Proposition 2 is true, some rows of the character table come at least as close as you like to being 1 − 1/e, about 63.2%, negative. Lean proves the “if”. Proposition 2 itself is still open.",
+"other-03": {
+"theorem": "trace_limit",
+"also": [
+{
+"name": "trace_supremum",
+"file": "Hopkins/ContourPattern.lean",
+"line": 544
+},
+{
+"name": "maximum_limit",
+"file": "ZTrace.lean",
+"line": 80
+},
+{
+"name": "pattern_estimate",
+"file": "Hopkins/ContourPattern.lean",
+"line": 486
+}
+],
+"file": "Hopkins/ContourPattern.lean",
+"label": "The limit of the largest share",
 "setup": [
-"Let $N(\\chi)$ count the negative entries in the row $\\chi$ of the character table of $S_n$, which has $p(n)$ columns. Section 2 of the preprint builds a row $\\lambda_n$ for each $0<\\gamma<1$ and each large $n$."
+"Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and divide by the number of all classes. Let $M_-(n)$ be the largest such share, and $M_0(n)$ the largest share of classes with trace zero."
 ],
-"maths": "If Proposition 2 holds, then $$\\liminf_{n\\to\\infty}\\ \\max_\\chi\\frac{N(\\chi)}{p(n)}\\ \\ge\\ 1-\\frac1e,$$ and for every $0<\\gamma<1$, $$\\frac{N(\\lambda_n)}{p(n)}\\longrightarrow1-e^{-\\gamma}.$$",
+"maths": "$$\\lim_{n\\to\\infty}M_-(n)=1\\qquad\\text{and}\\qquad\\lim_{n\\to\\infty}M_0(n)=1.$$ The value $1$ is the least upper bound of the shares $M_-(n)$ with $n\\ge1$, and it is never reached.",
 "proved": [
-"Both limits follow from Proposition 2.",
-"Under the same assumption the fraction of zeros in $\\lambda_n$ tends to $0$."
+"Some row of the character table is negative on more than any fixed share below 100% of the classes, for every large n.",
+"Some row is zero on more than any fixed share below 100% of the classes, for every large n.",
+"No row is negative everywhere, because every trace is positive at the identity.",
+"The estimate for the long parts of the rows, with a separate bound for each set of misplaced variables."
 ],
-"assumed": [
-"<code>PropositionTwo</code> is a hypothesis of the theorem. Nothing in the project proves it."
+"outside": [
+"The proof gives no number n from which a share such as 60% is reached.",
+"It does not say which row is the most negative one for a given n."
 ],
-"line": 28,
-"code": "theorem full_consequences (h : PropositionTwo) :\n    (1-exp (-1) ≤ liminf rawMax atTop ∧ 1-exp (-1) ≤ liminf nonzeroMax atTop) ∧\n    ∀ γ : ℝ, 0 < γ → γ < 1 → ∀ e, SectionTwo γ e →\n      Tendsto (fun n => ((e n).length:ℝ) / (n:ℝ)^((1:ℝ)/4)) atTop (𝓝 (√(γ / alpha))) ∧\n      Tendsto (fun n => (vanishing n (e n):ℝ) / Nat.card (Classes n)) atTop (𝓝 0) ∧\n      Tendsto (fun n => rawShare n (e n)) atTop (𝓝 (1-exp (-γ))) ∧\n      Tendsto (fun n => nonzeroShare n (e n)) atTop (𝓝 (1-exp (-γ)))",
-"also": []
+"line": 538,
+"code": "theorem trace_limit : Tendsto traceMaximum atTop (nhds 1)\n\ntheorem trace_supremum :\n    IsLUB degreeMaxima 1 ∧ sSup degreeMaxima = 1 ∧ 1 ∉ degreeMaxima"
+},
+"other-04": {
+"theorem": "comparison_every_ratio",
+"also": [
+{
+"name": "negative_limit",
+"file": "Contour/Consequences.lean",
+"line": 18
+},
+{
+"name": "zero_limit",
+"file": "Contour/Consequences.lean",
+"line": 24
+},
+{
+"name": "maximum_bound",
+"file": "Contour/Consequences.lean",
+"line": 30
+},
+{
+"name": "proposition_two",
+"file": "Contour/AllRatios.lean",
+"line": 281
+}
+],
+"file": "Contour/Consequences.lean",
+"label": "Proposition 2 of the OPAC-038 preprint",
+"setup": [
+"Let $N(\\chi)$ count the negative entries in the row $\\chi$ of the character table of $S_n$, which has $p(n)$ columns. Section 2 of the preprint builds a row $\\lambda_n$ for each $0<\\gamma<1$ and each large $n$.",
+"To each column belong two whole numbers $A$ and $B$, the constant terms. The number $r$ counts the parts of $\\lambda_n$ without the last one."
+],
+"maths": "For every fixed $0<\\gamma<1$, outside a vanishing share of the columns, there is $X>0$ with $$|A-X|\\le\\varepsilon_nX,\\qquad|B-r^2A|\\le\\varepsilon_n\\sqrt n\\,X,\\qquad\\varepsilon_n\\to0.$$ Hence $$\\frac{N(\\lambda_n)}{p(n)}\\longrightarrow1-e^{-\\gamma},\\qquad\\liminf_{n\\to\\infty}\\ \\max_\\chi\\frac{N(\\chi)}{p(n)}\\ \\ge\\ 1-\\frac1e.$$",
+"proved": [
+"The comparison holds for the exact rows of Section 2, with their rounding rules.",
+"The fraction of negative entries in $\\lambda_n$ tends to $1-e^{-\\gamma}$, and the fraction of zeros tends to $0$.",
+"Rows that are as close as you like to being 1 − 1/e, about 63.2%, negative exist for every large n."
+],
+"outside": [
+"The proof gives no number n from which the rows beat the sign row.",
+"The columns that are left out are those of Lemma 3 of the preprint and two more sets, whose shares also tend to 0."
+],
+"line": 13,
+"code": "theorem comparison_every_ratio {γ : ℝ} (hg : 0 < γ) (hu : γ < 1) {e : ℕ → List ℕ}\n    (spec : SectionTwo γ e) : UniformComparison e\n\ntheorem negative_limit {γ : ℝ} (hg : 0 < γ) (hu : γ < 1) {e : ℕ → List ℕ}\n    (spec : SectionTwo γ e) :\n    Tendsto (fun n => rawShare n (e n)) atTop (𝓝 (1-exp (-γ)))\n\ntheorem maximum_bound :\n    1-exp (-1) ≤ liminf rawMax atTop ∧ 1-exp (-1) ≤ liminf nonzeroMax atTop"
 },
 "other-05": {
 "hypothesis": true,

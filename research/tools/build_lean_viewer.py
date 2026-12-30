@@ -209,11 +209,12 @@ def main(clones):
                     z.write(os.path.join(SITE, 'research', 'stanley', slug, 'project', 'LICENSE'), slug + '/LICENSE')
                 # A project that imports a sibling folder (opac-021 -> ../opac-022)
                 # gets that folder in the same zip, so it builds after unzipping.
-                dep = next((d for d in cfg['projects'] if d['id'] == p.get('dependsOn')), None)
-                if dep and p.get('folder') and dep.get('folder'):
+                # The sibling keeps its place in the repository, and its own sibling comes along.
+                dep = p
+                while (dep := next((d for d in cfg['projects'] if d['id'] == dep.get('dependsOn')), None)) and p.get('folder') and dep.get('folder'):
                     droot = os.path.join(clones, dep['clone'], dep.get('root', ''))
                     for rel, src in project_files(droot, os.path.join(clones, dep['clone'], dep['folder'])):
-                        z.write(src, dep['id'].lower() + '/' + rel)
+                        z.write(src, dep['root'] + '/' + rel)
             e['zip'] = 'zips/' + zname
             e['zipBytes'] = os.path.getsize(zpath)
         out.append(e)

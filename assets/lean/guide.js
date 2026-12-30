@@ -302,6 +302,29 @@
     }
   };
 
+  T['other-03'] = {
+    lead: 'The largest share of negative entries in a row of the character table tends to 100%, and so does the largest share of zeros.',
+    start: 'trace_limit',
+    notes: {
+      trace_limit: { title: 'The limit for negative entries', text: '<code>traceMaximum n</code> is the largest share of conjugacy classes with a negative trace, over all irreducible complex representations of the symmetric group. It tends to 1. There is no hypothesis.' },
+      trace_supremum: { title: 'Never quite 100%', text: 'The number 1 is the least upper bound of these shares for n ≥ 1, and none of them is equal to 1. The trace at the identity is always positive.' },
+      pattern_estimate: { title: 'The estimate for the long parts', text: 'For every set of misplaced variables the core integral has its own bound. This is the input that was missing before. The proof takes it from the contour of Other-04.' },
+      maximum_limit: { title: 'The limit for zeros', text: 'A nearly square row vanishes on every class with a long cycle, and almost every class has one. So the largest share of zeros tends to 1.' }
+    }
+  };
+
+  T['other-04'] = {
+    lead: 'For every ratio between 0 and 1 the block rows behave as Proposition 2 of the OPAC-038 preprint says. Their share of negative entries tends to 1 − e^(−γ).',
+    start: 'comparison_every_ratio',
+    notes: {
+      comparison_every_ratio: { title: 'Proposition 2 for each ratio', text: 'Take any 0 < γ < 1 and any rows built by the rules of Section 2 (<code>SectionTwo γ e</code>). The two constant terms then compare as claimed, with one error rate for all columns outside a vanishing share.' },
+      negative_limit: { title: 'The share of negative entries', text: '<code>rawShare n (e n)</code> is the share of negative entries of the row, and zero entries do not count as negative. It tends to 1 − e^(−γ).' },
+      zero_limit: { title: 'Almost no zeros', text: 'The share of zero entries of the same row tends to 0.' },
+      maximum_bound: { title: 'The bound 1 − 1/e', text: 'Let γ approach 1. The largest share of negative entries in a row has lower limit at least 1 − 1/e, about 63.2%.' },
+      proposition_two: { title: 'The statement of the preprint', text: '<code>PropositionTwo</code> also says that admissible rows exist for every ratio. The theorem has no hypothesis. The estimates before it use a class <code>Setup</code> for the constants, and this proof supplies it.' }
+    }
+  };
+
   T['stanley-05'] = {
     lead: 'A counterexample: a complex Ω₃ that is 2-fold acyclic over every ring but cannot be cut into rank-two Boolean intervals.',
     start: 'disproof',

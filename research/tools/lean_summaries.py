@@ -120,8 +120,8 @@ add('opac-038', theorem='eventual_raw_and_miller', also=['every_degree_limits', 
     proved=['Some row beats the sign row in every sufficiently large degree, so the answer to OPAC-038 is no.',
             r'In that family the number of parts divided by $n^{1/4}$ tends to $4/5$, and the fraction of zeros tends to $0$.',
             'The same bounds hold when zero entries are left out of the count.'],
-    outside=['Theorem A uses a fixed length constant of 4/5. The extension to the full parameter range needs Proposition 2, which is not proved. See Other-04.',
-             'The project does not find which row is the most negative.'])
+    outside=['Theorem A uses a fixed length constant of 4/5. The extension to every ratio, Proposition 2, is proved in the separate project Other-04.',
+             'The project does not find which row is the most negative. Other-03 shows that the largest share tends to 100%.'])
 
 add('stanley-05', theorem='disproof', file='Stanley05/Main.lean', label='Stanley’s question with k = 2',
     setup=[r'A simplicial complex is 2-fold acyclic if the complex and the link of every vertex have no homology. A rank-two interval $[F,G]$ holds the four faces between $F$ and $G$ when $G$ has two more vertices than $F$.'],
@@ -178,12 +178,25 @@ add('other-02', theorem='degree_eight', also=['aggregate_eight', 'E8_formula', '
             'Every number in Tables 1 and 2, counted by a program that is proved correct and run by Lean’s kernel.'],
     outside=['The proof starts from the height functions. The match with real crease patterns is outside the formalisation.'])
 
-add('other-04', project='opac-038', hypothesis=True, theorem='full_consequences', file='Proof/AllParameters.lean', label='What Proposition 2 would give',
-    plain='If Watts’s Proposition 2 is true, some rows of the character table come at least as close as you like to being 1 − 1/e, about 63.2%, negative. Lean proves the “if”. Proposition 2 itself is still open.',
-    setup=[r'Let $N(\chi)$ count the negative entries in the row $\chi$ of the character table of $S_n$, which has $p(n)$ columns. Section 2 of the preprint builds a row $\lambda_n$ for each $0<\gamma<1$ and each large $n$.'],
-    maths=r'If Proposition 2 holds, then $$\liminf_{n\to\infty}\ \max_\chi\frac{N(\chi)}{p(n)}\ \ge\ 1-\frac1e,$$ and for every $0<\gamma<1$, $$\frac{N(\lambda_n)}{p(n)}\longrightarrow1-e^{-\gamma}.$$',
-    proved=['Both limits follow from Proposition 2.', r'Under the same assumption the fraction of zeros in $\lambda_n$ tends to $0$.'],
-    assumed=['<code>PropositionTwo</code> is a hypothesis of the theorem. Nothing in the project proves it.'])
+add('other-03', theorem='trace_limit', also=['trace_supremum', 'maximum_limit', 'pattern_estimate'], quote=['trace_limit', 'trace_supremum'], file='Hopkins/ContourPattern.lean', label='The limit of the largest share',
+    setup=[r'Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and divide by the number of all classes. Let $M_-(n)$ be the largest such share, and $M_0(n)$ the largest share of classes with trace zero.'],
+    maths=r'$$\lim_{n\to\infty}M_-(n)=1\qquad\text{and}\qquad\lim_{n\to\infty}M_0(n)=1.$$ The value $1$ is the least upper bound of the shares $M_-(n)$ with $n\ge1$, and it is never reached.',
+    proved=['Some row of the character table is negative on more than any fixed share below 100% of the classes, for every large n.',
+            'Some row is zero on more than any fixed share below 100% of the classes, for every large n.',
+            'No row is negative everywhere, because every trace is positive at the identity.',
+            'The estimate for the long parts of the rows, with a separate bound for each set of misplaced variables.'],
+    outside=['The proof gives no number n from which a share such as 60% is reached.',
+             'It does not say which row is the most negative one for a given n.'])
+
+add('other-04', theorem='comparison_every_ratio', also=['negative_limit', 'zero_limit', 'maximum_bound', 'proposition_two'], quote=['comparison_every_ratio', 'negative_limit', 'maximum_bound'], file='Contour/Consequences.lean', label='Proposition 2 of the OPAC-038 preprint',
+    setup=[r'Let $N(\chi)$ count the negative entries in the row $\chi$ of the character table of $S_n$, which has $p(n)$ columns. Section 2 of the preprint builds a row $\lambda_n$ for each $0<\gamma<1$ and each large $n$.',
+           r'To each column belong two whole numbers $A$ and $B$, the constant terms. The number $r$ counts the parts of $\lambda_n$ without the last one.'],
+    maths=r'For every fixed $0<\gamma<1$, outside a vanishing share of the columns, there is $X>0$ with $$|A-X|\le\varepsilon_nX,\qquad|B-r^2A|\le\varepsilon_n\sqrt n\,X,\qquad\varepsilon_n\to0.$$ Hence $$\frac{N(\lambda_n)}{p(n)}\longrightarrow1-e^{-\gamma},\qquad\liminf_{n\to\infty}\ \max_\chi\frac{N(\chi)}{p(n)}\ \ge\ 1-\frac1e.$$',
+    proved=['The comparison holds for the exact rows of Section 2, with their rounding rules.',
+            r'The fraction of negative entries in $\lambda_n$ tends to $1-e^{-\gamma}$, and the fraction of zeros tends to $0$.',
+            'Rows that are as close as you like to being 1 − 1/e, about 63.2%, negative exist for every large n.'],
+    outside=['The proof gives no number n from which the rows beat the sign row.',
+             'The columns that are left out are those of Lemma 3 of the preprint and two more sets, whose shares also tend to 0.'])
 
 add('other-05', hypothesis=True, theorem='conjecture', file='native/NativeTheorem.lean', label='The balanced-pair conclusion',
     setup=[r'Take a finite partially ordered set that is not already a single chain, and look at every ordering that respects it. Let $p(x,y)$ be the fraction of these orderings with $x$ before $y$.'],

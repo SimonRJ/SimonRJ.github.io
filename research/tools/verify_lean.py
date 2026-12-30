@@ -88,7 +88,7 @@ def validate(data, cat):
                     slug + ' theorem changed: ' + target['name'])
             deps = {x.strip() for x in (m[2] or '').split(',') if x.strip()}
             require(deps <= ALLOWED, slug + ' extra axiom')
-        if slug in ('stanley-22', 'opac-038'):
+        if slug in ('stanley-22', 'opac-038', 'other-03', 'other-04'):
             require(q['replay'].endswith('PASS. All listed safe declarations replayed. No project axiom or sorryAx.'),
                     slug + ' replay evidence changed')
 
@@ -106,7 +106,10 @@ def snapshot(run, jobs, cat):
         passed = {s['name'] for s in job['steps'] if s['conclusion'] == 'success'}
         required = {'Build and check the axiom report'} if slug == 'opac-016' else {'Build', 'Check the axiom report'}
         require(required <= passed, slug + ' missing check step')
-        folders = [slug] + ([p['dependsOn'].lower()] if p.get('dependsOn') else [])
+        folders, dep = [slug], p
+        while dep.get('dependsOn'):
+            folders.append(dep['dependsOn'].lower())
+            dep = cat[folders[-1]]
         for folder in folders:
             require(trees(p['commit'])[folder] == trees(sha)[folder], 'Different project directory: ' + folder)
         q = {'job': job['id'], 'completed': job['completed_at'], 'viewer': p['commit'], 'root': p['root'],
@@ -114,7 +117,7 @@ def snapshot(run, jobs, cat):
         if p.get('dependsOn'):
             q['dependsOn'] = p['dependsOn']
         q.update(extract(api(f"actions/jobs/{job['id']}/logs", True), p))
-        if slug in ('stanley-22', 'opac-038'):
+        if slug in ('stanley-22', 'opac-038', 'other-03', 'other-04'):
             import base64
             payload = api(f"contents/{p['root']}/kernel-replay.txt?ref={sha}")
             q['replay'] = base64.b64decode(payload['content']).decode('utf-8').strip()

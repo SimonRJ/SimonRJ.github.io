@@ -501,7 +501,7 @@
     const urls=new Set([p.cite.original.url,...p.sources]);
     if (pub.url) urls.add(pub.url);
     for(const c of p.cite.solutions)urls.add(c.url);
-    const heading={'OPAC-038':'Theorem A holds at a fixed length constant. The proposed 1 − 1/e extension is a separate open question.','Other-04':'Lean checks the consequences assuming Proposition 2. This is part of the OPAC-038 project.'};
+    const heading={'OPAC-038':'Theorem A holds at a fixed length constant. The extension to 1 − 1/e and the limit 100% are proved separately, in Other-04 and Other-03.','Other-04':'The Lean project proves Proposition 2 and its consequences with no open assumption. It reuses the OPAC-038 project.','Other-03':'The Lean project reuses the block rows of Other-04.'};
     if(p.relatedFilm)list.append(el('p',{class:'scope-note'},['Same question, another film · ',link(p.relatedFilm.href+'#video',{},[p.relatedFilm.id+' · '+p.relatedFilm.text])]));
     if(p.leanSupplement)list.append(el('p',{class:'scope-note'},[link(p.leanSupplement,{},['External Lean evidence']), ' · ',p.publication.leanScope||'The library has not run its own build and axiom checks on these files.']));
     if(heading[p.id])list.append(el('p',{class:'scope-note',text:heading[p.id]}));

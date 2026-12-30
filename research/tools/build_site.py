@@ -120,7 +120,7 @@ def main():
                 "title": "Explained paper coming", "meta": "A click-along reading of the solution paper, with every step explained",
                 "href": "", "state": "planned"}))
         project = projects.get(pid)
-        shared = pid == 'Other-04'
+        shared = False
         coverage = "conditional" if shared else project["status"] if project else "external" if linked else "none"
         lean = next((s for s in slots if s["kind"] == "lean"), None)
         if project and project.get("archiveOnly") and not lean:
