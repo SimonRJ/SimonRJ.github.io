@@ -1,0 +1,387 @@
+@s Q(N;q,a) | The number of squares among the first $N$ terms of the progression $a,a+q,\dots$
+@s Q(N) | The most squares that any progression of length $N$ can contain.
+@s \operatorname{rad}(n) | The product of the different primes that divide $n$.
+@s C_{\varepsilon} | A constant that depends only on $\varepsilon$.
+@s \varepsilon | A small fixed positive number.
+@s S | The common sum $x_i^2+y_i^2$ of the five pairs.
+@s z_{i} | The Gaussian integer $x_i+\mathrm iy_i$.
+@s d_{i} | The distance between the indices of the two squares of pair $i$.
+@s D_{ij} | The minor $a_ib_j-b_ia_j$, an area.
+@s E_{ij} | The sum $a_ib_j+b_ia_j$.
+@s g_{ij} | A greatest common factor of $z_i$ and $z_j$ among Gaussian integers.
+@s K^{\prime}_{ij} | The norm of the common factor $g_{ij}$.
+@s K_{ij} | $S$ divided by $K'_{ij}$.
+@s J^{-}_{ij} | $D_{ij}$ divided by $q(K'_{ij})^2$, a whole number.
+@s J^{+}_{ij} | $E_{ij}$ divided by $qK_{ij}^2$, a whole number.
+@s X_{\nu} | The product of two $K'$ that belong to the pairing $\nu$.
+@s A_{\nu} | The product of two $J^-$ that belong to the pairing $\nu$.
+@s P_{\nu} | The product of the prime powers whose labels make a 2 + 2 split matched by $\nu$.
+@s c_{\nu} | The coefficient of $P_\nu^4$ in the quartic equation.
+@s t_{\nu} | A positive fraction whose top and bottom divide $D_0$.
+@s \alpha_{i} | How often the Gaussian prime $\pi$ divides $z_i$.
+@s \beta_{i} | The label of $z_i$ at the prime $p$: 0 or 1.
+@s \pi | A Gaussian prime above the prime $p$.
+@s \omega(q) | The number of different primes that divide $q$.
+@s \mathbb{Z}[\mathrm{i}] | The Gaussian integers $x+\mathrm iy$ with whole $x,y$.
+@s v_{p} | How often the prime $p$ divides a number.
+@s v_{\pi} | How often the Gaussian prime $\pi$ divides a number.
+@s \ll | At most a constant times.
+@s \ll_{\varepsilon} | At most a constant times; the constant may depend on $\varepsilon$.
+@s \ll_{\eta} | At most a constant times; the constant may depend on $\eta$.
+@l N | The length of the progression.
+@l a | The first term of the progression.
+@l a | With an index: the real part of $z_i^2$. | @70
+@l a | The first term of the progression. | @160
+@l q | The common difference.
+@l x | The square root of the larger square of a pair.
+@l y | The square root of the smaller square of a pair.
+@l n | The index of a term.
+@l n | A positive whole number. | @11
+@l n | The index of a term. | @45
+@l p | A prime number.
+@l U | The first summand in $U+V=W$.
+@l V | The second summand.
+@l W | The sum.
+@l O | At most a constant times.
+@l b | A number whose square divides both $a$ and $q$.
+@l b | With an index: the imaginary part of $z_i^2$. | @70
+@l g | The squarefree part of $\gcd(a,q)$.
+@l g | With an index: a Gaussian gcd. | @70
+@l A | The first term after the common factor is removed.
+@l A | With an index: a product of two $J^-$. | @99
+@l Q | The difference after the common factor is removed.
+@l k | A new counter of indices.
+@l k | A power, in the work of Croot, Mao and Yip. | @30
+@l k | A new counter of indices. | @45
+@l m | The number of positive squares.
+@l t | The index sum of a pair.
+@l t | With an index: a positive fraction. | @126
+@l i | The imaginary unit, or a number from 1 to 5.
+@l j | A second number from 1 to 5.
+@l u | $z_i$ divided by the common factor.
+@l v | $z_j$ divided by the common factor.
+@l e | How often $p$ divides $S$.
+@l ν | A pairing of four points into two pairs.
+@l H | The gcd of the three $X_\nu$.
+@l D | With index 0: the product of four $d_i$.
+@l M | The largest of the three $P_\nu$.
+@l T | The total weight of the cuts with groups of sizes 2 and 3.
+@l B | A fixed power that depends on $\varepsilon$.
+@l η | A small positive number.
+@l K | A Gaussian norm.
+@l J | A quotient of a minor.
+@l X | A product of two $K'$.
+@l P | A product of prime powers.
+@l c | A coefficient.
+@l C | A constant.
+@l l | An index of a pair.
+@l log | The natural logarithm.
+@l max | The largest value.
+@l min | The smallest value.
+@l gcd | The greatest common divisor.
+@l mod | The remainder after division.
+@l ∥ | Divides exactly: $p^e$ divides, $p^{e+1}$ does not.
+@l ∣ | Divides.
+@l ∤ | Does not divide.
+@l ∎ | The end of a proof.
+@l 𝟏 | Is 1 when the condition holds, otherwise 0.
+@l ℤ | The whole numbers.
+@l ≡ | Has the same remainder.
+@l rad | The product of the different primes of a number.
+@l d | The distance between the indices of a pair.
+@l z | A point of the circle, written as $x+\mathrm iy$.
+@l ω | The number of different primes.
+= 1b4e3294t | Assuming the classical abc conjecture, we prove that every arithmetic 
+The result | If the abc conjecture is true, a progression of $N$ numbers contains at most a constant times $\sqrt N$ squares. | The constant does not depend on the start or the step. | howmany
++ What is this about? In the list $1,25,49,73,\dots$ (always add 24) some numbers are squares. How many squares can a list like this contain? The answer is about the square root of its length, if a famous rule called abc is true.
++ This is a preprint from 2026. The proof was written by an AI system and checked in Lean, as the paper says. For this page every step was tested on 191 real examples, and no mistake was found. The paper assumes the abc conjecture. In December 2026 OpenAI published a proof of abc as a preprint, with a Lean file, and Alexey Kravatskiy combined both files. The problem page of the library has the sources. For this page they were not checked again.
+= 1g9vask5p | From four representations of the same integer as a sum of two squares,
+The key equation | Take four ways to write one number as a sum of two squares. They lead to an equation with three fourth powers whose coefficients are at most a power of $N$. | Equations of the type “sum of two terms equals a third” are what abc speaks about. | pluck
+= 1u6xx5q4q | When a primitive progression contains more than 5\sqrt{N} positive squ
+The step is bounded | If there are more than $5\sqrt N$ squares, the step $q$ is at most a power of $N$. | This uses five ways to write the same sum. | cut
+= 1qskovh2v | Finally, considering the square roots of the initial term modulo the c
+The end | All square roots of the terms leave the start $a$ as remainder when they are squared modulo $q$. There are few such roots, and they lie in a short interval. | This gives the bound with $\sqrt N$. | roots
+= rrb8kti | block 1. Introduction
+Introduction | It states the conjecture, the theorem and earlier results. | It also outlines the proof. | history@3
+= 58erjg2j | For integers N\geq 1 , a , and q\neq 0 , let Q(N;q,a) be the number of
+What is counted | $Q(N;q,a)$ counts the squares among $N$ terms. $Q(N)$ is the largest such count. | The step must not be 0. | progression@11
+= brv81i12 | Rudin’s conjecture asserts that Q(N)\ll\sqrt{N} [9, 4].
+Rudin's conjecture | $Q(N)$ is at most a constant times $\sqrt N$. | Walter Rudin asked this. | howmany@0,400
+= m3sei019 | This order is sharp, as the progression 1,2,\ldots,N shows.
+Cannot be better | The progression $1,2,\dots,N$ already contains $\lfloor\sqrt N\rfloor$ squares. | So no bound smaller than about $\sqrt N$ can be true. | howmany@0,900
+= 1eg41g1d | For a positive integer n , put \operatorname{rad}(n)=\prod_{p\mid n}p 
+The radical | It multiplies each prime of $n$ once. | $\operatorname{rad}(16250)=2\cdot5\cdot13=130$. | rad@3
+> $16250=2\cdot5^4\cdot13,\quad\operatorname{rad}(16250)=130$ | each prime once
+= kb9tr2r | We use the usual abc inequality in the following form: for a fixed \va
+The abc inequality | The next line states abc for one fixed $\varepsilon$ with one constant $C_\varepsilon$. | abc was open when this paper was written. The library's page for this problem tells what happened in December 2026. | abc
+= 1yjcm2418 | W\leq C_{\varepsilon}\,\operatorname{rad}(UVW)^{1+\varepsilon}
+The inequality | $W$ is at most a constant times $\operatorname{rad}(UVW)^{1+\varepsilon}$. | Sums of numbers with few primes cannot be too large. | abc@7
+= 588xgo13 | for all coprime positive integers U,V,W with U+V=W .
+For which numbers | $U$, $V$ and $W$ are positive, have no common prime, and $U+V=W$. For example $1+8=9$: here the radical is $6$, less than $9$. | Without “no common prime” one could multiply everything by a power of 2 and break the inequality. | abc@1
+= 1tau5iv1n | If (1) holds for a single fixed 0<\varepsilon<1/3 , then Q(N)\ll_{\var
+The theorem | One fixed $\varepsilon$ below $\frac13$ is enough. | The proof needs $\varepsilon<\frac13$ at one place. | expo
+= svgm071r | In particular, no N^{\varepsilon} loss occurs in the exponent of the c
+No loss | The exponent in the result is exactly $\frac12$. No extra small $\varepsilon$ is left over. | The $\varepsilon$ of abc influences only the constant in front. | history@2
+= 3nt8ep2p | The theorem does not settle the stronger conjecture, studied by Gonzál
+Not the stronger guess | Another conjecture says that $1,25,49,\dots$ is always best from $N=6$ on. | This paper does not prove it. | howmany@1,100
+= 4c8sgm1c | The argument at \varepsilon=1/4 has been verified in Lean 4 [7].
+Lean | The argument with $\varepsilon=\frac14$ was checked by the proof program Lean. | This was not repeated for this page. | expo@25
+= gerucc1a | The formal theorem takes abc as an explicit hypothesis.
+abc is assumed | In the Lean file abc stands as an assumption of the theorem. | So this file proves “if abc, then Rudin”. It does not prove abc. | abc@3
+= 1hclvu31 | Bombieri, Granville and Pintz [1] obtained the unconditional bound Q(N
+Known without abc | Without abc the best bounds are $N^{2/3}$ and then $N^{3/5}$, up to small factors. | They are weaker than $\sqrt N$. | history@1
+= ocwe3a2n | Bourgain and Demeter [3] obtained the square-root bound when the commo
+Special steps | Bourgain and Demeter reached $\sqrt N$ if the step has only a bounded number of divisors. | Steps with many divisors, like 24 or 120, allow more square roots and are harder. | omega
+= 7nl0242l | For polynomially bounded differences, Novaković [8, Theorem 1.4] obtai
+Steps that are not too big | Novaković got $N^{1/2+\eta}$ when the step is at most a power of $N$. | $\eta$ can be any small number. | history@2
+= 1b0q1xq2b | Theorem 1 assumes (1) but imposes no restriction on the common differe
+What is new | Here every step is allowed and there is no extra logarithm. The price is the assumption abc. | The older results had to give up one of these points. | history@3
+= 1mqiskcr | Relation to earlier approaches.
+Earlier ideas | This paragraph compares the proof with older work. | The circle and the congruence were known. The bound from abc between them is new. | circle
+= 9ttebd2j | Cilleruelo and Granville [4, Section 5, Theorem 12] reduce the problem
+Circles | Cilleruelo and Granville turned the problem into sums of two squares. | Two squares of the progression add to a point on a circle. | circle
+= 1hsrw1a3z | They use Gaussian divisibility and a conjecture on lattice points on c
+Their plan | They bounded the step with a conjecture on points on circles. Then a congruence bounds the squares. | This paper keeps the second step. | window
+= 1klys2l4d | In a separate argument [4, Section 9], they use a strengthening of abc
+Another route | With a stronger form of abc they got a much weaker bound. | Exponential in a power of $N$. | abc@6
+= 4fkhyw37 | Croot, Mao and Yip [5, Theorem 2.5 and Remark 2.6] obtained almost sha
+Higher powers | Croot, Mao and Yip had almost sharp conditional bounds for fourth and higher powers. Squares and cubes were left out. | So squares needed another idea. | rad@5
+= ljsmma2h | Our main step is to derive a polynomial bound on the common difference
+The main step | abc has to show that the step $q$ is at most a power of $N$. This happens on the circle with five points. | After that, old methods finish the proof. | expo@25
+= 1nq2h6g2q | We apply the Plücker relation to each set of four out of five represen
+Four of five | The Plücker relation is used for each choice of four out of five representations. | There are 5 such choices. | pluck
+= 1atq43j2b | Gaussian factorization and rounding of valuations give an equation wit
+Three fourth powers | Gaussian factors and rounding give an equation with three fourth powers. | This is the form abc can handle. | powers@4
+= 17k704221 | Their bases are pairwise coprime and their coefficients are bounded po
+The bases | The three bases have no common primes, and the coefficients are at most a power of $N$. | abc needs coprime terms. Small coefficients change the radical only a little. | split22
+= lo9jbb45 | Up to polynomial factors in N , the largest base contributes its fourt
+Fourth against third power | The largest term is about $M^4$, the radical at most about $M^3$. | Up to powers of $N$. | powers@8
+= 1hdcuwk13 | The abc inequality therefore bounds each base.
+So abc bounds the bases | If $M$ were huge, $M^4$ would be much larger than the radical, which is about $M^3$. abc forbids this. | So $M$ is at most a power of $N$. | powers@6
+= 1auwdbc3i | Each partition of the five representations into parts of sizes two and
+Cuts | A split of five points into 2 and 3 becomes a 2 + 2 split on four of them. | Leave out one of the three. | drop@2
+= yaqp4n3z | The bounds for the bases, together with estimates for the norms of the
+The radius | The bounds give a power bound for $S$ and so for $q$. | $S$ is the squared radius of the circle. | circle@0
+= 1ouciei1g | The quadratic congruence then gives the square-root estimate.
+The end | Once $q$ is at most a power of $N$, the count of square roots modulo $q$ gives $\sqrt N$. | This is Section 6. | window
+= q5fyomy | block 2. Five representations on a circle
+Five points on a circle | This section finds five pairs of squares with the same sum. | It also simplifies the progression. | circle
+= 1ablug914 | Reverse the progression if necessary to make q>0 .
+Positive step | If $q$ is negative, read the progression backwards. Then the step is positive. | The numbers are the same, so the number of squares is the same. | howmany@1,200
+= 1f1s4i8s | We may assume it contains a square.
+At least one square | If there is no square at all, the bound holds without any work. | So one may assume that some term is a square. | progression@0
+= 1k566p51j | Write \gcd(a,q)=b^{2}g with g squarefree and put a=b^{2}gA , q=b^{2}gQ
+Split off the common factor | Write $\gcd(a,q)=b^2g$ with $g$ squarefree. Then $a=b^2gA$ and $q=b^2gQ$. | $A$ and $Q$ are coprime. | norm@0
+= uhz2d6z | If a+qn=x^{2} , then bg divides x and g divides A+Qn .
+What a square needs | Then $bg$ divides $x$, and $g$ divides $A+Qn$. | In the example $b=2$, $g=2$. | norm@1
+= 7i638yz | Existence of such an index implies \gcd(g,Q)=1 .
+No common prime | A prime dividing both $g$ and $Q$ would divide $A+Qn$ and so also $A$. But $A$ and $Q$ have no common prime. | So $g$ and $Q$ are coprime. | norm@1
+= 1uuoxu51f | The admissible indices thus lie in one residue class modulo g .
+One class of indices | Squares can only occur for indices in one class modulo $g$. | In the example: odd $n$. | norm@1
+= 12xhwyw1m | Let n_{0} be the smallest index in this class in the original progress
+The first one | $n_0$ is the smallest index in the class. In the example it is 1, and the class is $1,3,5,\dots$ | From there one goes on in steps of $g$. | norm@2
+= 1ndb3dg1k | Dividing the terms with indices n=n_{0}+gk by (bg)^{2} gives the progr
+Divide | Take the indices $n_0+gk$ and divide by $(bg)^2$. | This gives a new progression. | norm@2
+= 16s3voyb | \frac{A+Qn_{0}}{g}+Qk.
+The new progression | It starts with $\frac{A+Qn_0}g$ and has the step $Q$. In the example this is $\frac{3+1}2=2$ and step 1. | It looks simpler, but it has the same squares up to a fixed factor. | norm@2
+= 1ppxp2f1f | It has length at most N and contains the same number of squares.
+Same squares | Dividing a square by the square $(bg)^2$ gives a square again, and the other way round. | So nothing is lost and nothing is added. | norm@3
+= dgwvgm13 | Its initial term is coprime to Q because A+Qn_{0} is.
+Coprime start | $A+Qn_0$ and $Q$ have no common prime, because $A$ and $Q$ have none. | Dividing by $g$ does not change this. | norm@3
+= 1nqovxjq | We may therefore assume \gcd(a,q)=1 .
+So assume it | From now on the start and the step have no common prime. | Any other progression was just replaced by such a one. | norm@3
+= z8jup91i | The term zero contributes at most one square and is ignored below.
+Zero | The number 0 is a square too, but it occurs at most once. | One square more or less does not matter for the bound, so only positive squares are counted. | progression@1
+= falzgl11 | Suppose there are m>5\sqrt{N} positive squares.
+Many squares | Suppose there are more than $5\sqrt N$ positive squares. Otherwise the theorem already holds. | From this one learns that the step $q$ cannot be too large. | howmany@1,500
+= lkv9w52b | The \binom{m}{2} unordered pairs of distinct positive square terms hav
+Index sums | Two indices below $N$ have a sum below $2N-1$. | There are many more pairs than sums. | sums
+= 3yhkg71o | Since \binom{m}{2}\geq m^{2}/3>4(2N-1) , some index sum t occurs for a
+Five pairs | So some sum $t$ occurs for at least five pairs. | Pigeonhole: more than four pairs per sum on average. | sums@700
+> $\binom{m}2\ge\frac{m^2}3>\frac{25N}3>8N-4$ | for $m>5\sqrt N$ and $m\ge3$
+= 22dhow12 | Write the corresponding representations as
+Write them | Each of the five pairs consists of two squares $x_i^2$ and $y_i^2$. The next line describes them. | The larger square is called $x_i^2$. | circle
+= 1y5p7a29 | \begin{gathered}S=x_{i}^{2}+y_{i}^{2}=2a+qt,\quad x_{i}>y_{i}>0,\\ d_{
+One circle | Each pair gives $x_i^2+y_i^2=S=2a+qt$. The difference of indices is $d_i$. | In the example $S=16250$. | circle@0
+> $127^2+11^2=125^2+25^2=115^2+55^2=113^2+59^2=95^2+85^2=16250$ | the progression $1,25,49,\dots$ with $t=677$
+= km6lvlw | The d_{i} are distinct and d_{i}\equiv t\pmod{2} .
+Different d | Two pairs with the same sum and the same difference would be the same pair. So the five $d_i$ differ. | Sum and difference of two whole numbers are both even or both odd. | circle@4
+= og2eer1i | Order z_{i}=x_{i}+\mathrm{i}y_{i} by increasing argument, so that d_{i
+Order them | Sort the points by angle. Then $d$ falls. | A larger angle means $x$ and $y$ are closer. | circle@4
+= j5cd2c13 | block 3. Gaussian factorizations of the minors
+Gaussian factors of the minors | This section uses whole numbers of the form $x+\mathrm iy$. They can be split into primes, like ordinary numbers. | The common factors of two points will divide the minors. | gcdz
+= 2oovxz1d | Put a_{i}=qd_{i} and b_{i}=2x_{i}y_{i} , so that z_{i}^{2}=a_{i}+\math
+Squares | Square the number $z_i$. Its real part is $a_i=qd_i$, its imaginary part $b_i=2x_iy_i$. | All squares lie on a circle with radius $S$. | angles@8
+= 1o6txi8r | D_{ij}=a_{i}b_{j}-b_{i}a_{j},\qquad E_{ij}=a_{i}b_{j}+b_{i}a_{j}.
+Two numbers per pair | $D_{ij}$ is the area of the parallelogram spanned by two squared points. $E_{ij}$ is the same with one point reflected. | Both will turn out to have large known factors. | minor
+= 1xsijxrf | Both are positive.
+Positive | The squared points have angles between 0 and 90 degrees and are sorted by angle. So both areas are positive. | Later one divides by them and takes logarithms. | minor@2
+= 100et9l18 | Let g_{ij} be a Gaussian gcd of z_{i},z_{j} , and put u=z_{i}/g_{ij} ,
+Common factor | $g_{ij}$ is a Gaussian gcd. $u$ and $v$ are what remains. | Gaussian integers have unique factorization. | gcdz
+= 1unia4bu | They are coprime and have equal norm.
+Coprime, same norm | After dividing by the common factor, $u$ and $v$ have none left. Both have the norm $\frac S{K'}$. | Both $z_i$ and $z_j$ have the same norm $S$. | gcdz@1
+= 1fcmle31h | Since u\mid v\bar{v} and \gcd(u,v)=1 in \mathbb{Z}[\mathrm{i}] , we ha
+u divides the conjugate | $u$ divides $v\bar v$ and is coprime to $v$. So it divides $\bar v$. | As with whole numbers. | gcdz@2
+= 1gmty491e | Equality of norms then shows that v is a unit multiple of \bar{u} .
+A mirror image | Equal norms show: $v$ is a unit times $\bar u$. | Units are $1,-1,\mathrm i,-\mathrm i$. | gcdz@3
+= 3w97ib13 | K^{\prime}_{ij}=¦g_{ij}¦^{2},\qquad K_{ij}=¦u¦^{2},\qquad K_{ij}K^{\pr
+Two norms | $K'=|g|^2$, $K=|u|^2$, and $KK'=S$. | In the first pair $K'=50$ and $K=325$. | gcdz
+= zaa37o1v | The product \bar{z}_{i}z_{j}=K^{\prime}_{ij}\bar{u}v is divisible by K
+One product | In $\bar z_iz_j$ the common factor appears once as $\bar g$ and once as $g$. Together they give $K'$. | So $K'$ divides this product. | gcdz@4
+= ajep161n | Also z_{i}z_{j}=g_{ij}^{2}uv is divisible by K_{ij} , since uv is a un
+The other product | In $z_iz_j$ the factor $uv$ is, up to a unit, $u\bar u=K$. | So $K$ divides this product. | gcdz@5
+= 1yizmt21s | Squaring and taking imaginary parts gives (K^{\prime}_{ij})^{2}\mid D_
+Squares of norms divide | So $(K')^2$ divides $D$, and $K^2$ divides $E$. | Squaring and taking imaginary parts. | gcdz@6
+= xfk1rd14 | J^{-}_{ij}=\frac{D_{ij}}{q(K^{\prime}_{ij})^{2}},\qquad J^{+}_{ij}=\fr
+Whole quotients | One divides $D$ by $q(K')^2$ and $E$ by $qK^2$. Both quotients are whole numbers. | The reason follows in the next sentences. | gcdz@7
+= 2ya0tk17 | Indeed, q divides both minors and \gcd(q,S)=\gcd(q,2a)=\gcd(q,2) .
+Why q divides | $q$ divides both minors and is almost coprime to $S$. | $\gcd(q,S)$ is 1 or 2. | gcdz@8
+= 14t4e2o1g | If q is even then x_{i},y_{i} are all odd, so v_{2}(S)=1 , v_{2}(K^{\p
+Even q | Then all $x_i,y_i$ are odd, and 2 divides $S$ once. | It divides $K'$ once, $K$ not. | gcdz@9
+= hww6qg22 | Now D_{ij}=2q(d_{i}x_{j}y_{j}-d_{j}x_{i}y_{i}) and the expression in p
+One more factor 2 | $D_{ij}$ is $2q$ times an even number. | Because $d_i$ and $d_j$ have the same parity. | gcdz@9
+= vr4afv1f | This supplies the additional factor of four required for J^{-}_{ij} .
+Enough | $D$ contains $q$ and another factor 4. So $q(K')^2$ divides $D$ also for even $q$. | The odd part of $K'$ has no common prime with $q$. | gcdz@9
+= eg2u0qw | The identity D_{ij}E_{ij}=q^{2}S^{2}(d_{i}^{2}-d_{j}^{2}) gives
+A product | Multiply $D$ and $E$. The mixed terms cancel, and only the difference $d_i^2-d_j^2$ is left. | It is the rule $(s-t)(s+t)=s^2-t^2$, used with $a_i^2+b_i^2=S^2$. | gcdz@0
+= fwh18pv | J^{-}_{ij}J^{+}_{ij}=d_{i}^{2}-d_{j}^{2},\qquad 1\leq J^{\pm}_{ij}\leq
+J- times J+ | $J^-J^+=d_i^2-d_j^2$, and both are at most $N^2$. | In the first pair $969\cdot56=54264$. | gcdz@0
+> $969\cdot56=54264=667^2-625^2$ | the pair 1 and 2 of the example
+= 1c70l79k | Also D_{ij}\leq a_{i}b_{j}\leq qNS .
+A size bound | $D$ is at most $a_ib_j$. Here $a_i$ is below $qN$ and $b_j$ at most $S$. | So the area cannot be larger than $qNS$. | minor@1
+= qbm2f0b | By (3) we obtain
+With (3) | $J^-$ is a positive whole number, so it is at least 1. That means $q(K')^2\le D$. | Together with the size bound this gives the next line. | gcdz@1
+= 8j7089v | (K^{\prime}_{ij})^{2}\leq NS,\qquad K_{ij}\geq\sqrt{S/N}.
+Bounds for K | $K'$ is at most $\sqrt{NS}$. Because $KK'=S$, the other factor $K$ is at least $\sqrt{S/N}$. | So two points on the circle never share too large a factor. | gcdz@1
+= 1we4o0g19 | block 4. A quartic equation from four representations
+A quartic equation | This section turns four of the points into one equation with fourth powers. | This is the form in which abc can be used. | pluck
+= 1k4pt3y1l | Choose any four of the five indices and relabel them in angular order.
+Choose four | Take any four of the five and number them by angle. | There are five choices. | pluck@1
+= 7msgzn1f | The Plücker relation for the minors of the vectors (a_{i},b_{i}) reads
+Plücker | The minors of four vectors satisfy a relation. | It is an identity for $2\times2$ determinants. | pluck
+= 1wwdp1li | D_{12}D_{34}+D_{14}D_{23}=D_{13}D_{24}.
+The relation | Three products of areas: the first two add up exactly to the third. | It holds for any four vectors in the plane. The picture shows it with the numbers of the example. | pluck@2
+= eyp0w518 | Number the three pairings in the order of these terms.
+Three pairings | Four points can be paired in three ways. | They are numbered as the terms above. | split22
+= 1a7opcr1i | For a pairing \nu=(ij,kl) define X_{\nu}=K^{\prime}_{ij}K^{\prime}_{kl
+X and A | $X_\nu$ and $A_\nu$ collect the two $K'$ and the two $J^-$ of a pairing. | Then $D_{ij}D_{kl}=q^2X_\nu^2A_\nu$. | pluck@3
+= pg88urz | After cancelling q^{2} the relation becomes
+Cancel | Each $D$ contains one factor $q$. So each product contains $q^2$, and it cancels. | This is important, because $q$ may still be huge. | pluck@3
+= 6u24n5w | A_{1}X_{1}^{2}+A_{2}X_{2}^{2}=A_{3}X_{3}^{2},\qquad 1\leq A_{\nu}\leq 
+First equation | The areas are replaced by $A_\nu X_\nu^2$. The coefficients $A_\nu$ are at most $N^2\cdot N^2=N^4$. | These are squares so far. Fourth powers come from the primes. | pluck@4
+= 23bd02a | For each odd prime p that splits in \mathbb{Z}[\mathrm{i}] and satisfi
+A split prime | For a prime $p\equiv1\pmod4$ with $p^e\|S$ choose a Gaussian prime $\pi$ above it. | $5=(2+\mathrm i)(2-\mathrm i)$. | labels
+= 1ts4dcbz | Let \alpha_{i}=v_{\pi}(z_{i}) , so that v_{\bar{\pi}}(z_{i})=e-\alpha_
+Alpha | $\alpha_i$ counts $\pi$ in $z_i$. Then $\bar\pi$ divides $z_i$ exactly $e-\alpha_i$ times. | Because $z_i\bar z_i=S$. | labels@0
+= t2shos2b | Choose \beta_{i}\in\{0,1\} with e\beta_{i} nearest to \alpha_{i} , cho
+Round | $\beta_i$ is 0 or 1, so that $e\beta_i$ is nearest to $\alpha_i$. | Ties are decided once and kept. | round
+= 49mcpr1i | ¦\alpha_{i}-e\beta_{i}¦\leq\tfrac{1}{2}v_{p}(d_{i}),\qquad v_{p}(K^{\p
+Two facts | The rounding error is at most half of $v_p(d_i)$. And $v_p(K'_{ij})=e-|\alpha_i-\alpha_j|$. | The picture shows both for $p=5$. | labels@0
+= 1vdwq6w2f | For the first inequality, p^{\min(\alpha_{i},e-\alpha_{i})} divides bo
+First fact | $p^{\min(\alpha,e-\alpha)}$ divides $x$ and $y$, so its square divides $qd$. | $p$ does not divide $q$. | round@4,1
+= qf0s9w1m | For the second, take the smaller valuation at each of \pi,\bar{\pi} in
+Second fact | The gcd takes the smaller count at $\pi$ and at $\bar\pi$. | $\min(\alpha_i,\alpha_j)+\min(e-\alpha_i,e-\alpha_j)$. | labels@1
+= i7gze32z | At the prime p , the rounded valuation of X_{\nu} obtained by replacin
+Rounded valuation | With $e\beta$ in place of $\alpha$, $X_\nu$ gets $e$ for each pair with equal labels. | Two pairs, so $0$, $e$ or $2e$. | split22@0
+= 1ymm2viy | The error is at most \tfrac{1}{2}\sum_{i}v_{p}(d_{i}) by (7).
+The error | Each of the four points adds at most $\frac12v_p(d_i)$ to the error. | So the error is controlled by the small numbers $d_i$ and not by $S$. | round@4,2
+= ybvzaf3k | For a 2+2 split of the labels, the rounded valuations of the three X_{
+2 + 2 split | Then the values are $2e,0,0$. The $2e$ goes to the pairing of equal labels. | Compare the picture. | split22@0
+= i12cik19 | In all other cases the three rounded valuations agree.
+Other cases | For labels like 0, 0, 0, 1 or 0, 0, 0, 0 the three pairings get the same value. | Then the prime divides all three terms equally and can be cancelled. | split22@3
+= bwola521 | Let P_{\nu} be the product of the p^{e} whose labels form a 2+2 split 
+P | $P_\nu$ collects the $p^e$ of 2 + 2 splits matched by $\nu$. | It is a product of prime powers. | split22@1
+= e9w6tz11 | The three integers P_{\nu} are pairwise coprime.
+Coprime | Each prime belongs to only one of the three pairings. So no prime divides two of the $P_\nu$. | abc needs terms without common primes. | split22@2
+= 1jg0a433o | At inert primes and at 2 the actual valuations of all three X_{\nu} ag
+Other primes | At inert primes and at 2 all three $X$ have the same valuation. | Such a prime divides every point equally. | labels@1
+= 1wkdobku | Let H=\gcd(X_{1},X_{2},X_{3}) and D_{0}=\prod_{i}d_{i}\leq N^{4} .
+H and D0 | $H$ is the gcd of the $X$. $D_0$ is the product of the four $d$. | $D_0\le N^4$. | split22@0
+= 1hzu6h033 | Subtracting the minimum valuation from each of the three valuations ch
+Subtract the minimum | This adds at most another half sum to the error. | Then $H$ is divided out. | round@4,3
+= 1ar6g0gf | \frac{X_{\nu}}{H}=P_{\nu}^{2}t_{\nu}
+X over H | After dividing by the common factor $H$, the square of $P_\nu$ remains, times a small correction $t_\nu$. | $X$ is squared in the equation. So $P_\nu$ will appear to the fourth power. | split22@1
+= umylce1v | where t_{\nu}>0 is rational and its reduced numerator and denominator 
+t | $t_\nu$ is positive, and top and bottom divide $D_0$. | The errors are bounded by $v_p(D_0)$. | round@6,3
+= b0wj1jr | Divide (6) by H^{2} and multiply by D_{0}^{2} .
+Scale | Divide equation (6) by $H^2$ and multiply it by $D_0^2$. | The first step removes the common part, the second one removes the fractions. | powers@2
+= cj217i12 | Since D_{0}t_{\nu} is an integer at most D_{0}^{2} , we obtain
+Whole and small | $D_0t_\nu$ is whole and at most $D_0^2$. | So the next equation has whole coefficients. | powers@3
+= t983zv1n | c_{1}P_{1}^{4}+c_{2}P_{2}^{4}=c_{3}P_{3}^{4},\qquad c_{\nu}=A_{\nu}(D_
+Fourth powers | $c_1P_1^4+c_2P_2^4=c_3P_3^4$, with $c\le N^{20}$. | The program for this page found it true in all 955 tested cases. | powers@4
+= 1wyced5c | Put M=\max_{\nu}P_{\nu} .
+M | $M$ is the largest of the three numbers $P_1$, $P_2$, $P_3$. | If $M$ is bounded, all three are. | powers@5
+= 3j8v821v | The gcd of the three terms in (8) divides c_{1}c_{2}c_{3} , since a pr
+Common factor of the terms | A prime divides at most one of the $P_\nu$. So a common prime of all three terms must come from the coefficients. | The common factor divides $c_1c_2c_3$, which is at most $N^{60}$. | powers@6
+= lcttjm24 | After division by the gcd the terms are pairwise coprime, since the fi
+Pairwise coprime | After division, two terms that add to the third have no common prime. | A common prime would divide all three. | abc@0
+= q73kee1u | The largest term is at least M^{4}/N^{60} , and the radical of the pro
+Sizes | The largest term is at least $\frac{M^4}{N^{60}}$, the radical at most $N^{60}M^3$. | $c_1c_2c_3\le N^{60}$. | powers@7
+= 18d1ykn17 | M^{1-3\varepsilon}\leq C_{\varepsilon}N^{120+60\varepsilon}.
+abc gives the bound | Put both sizes into abc and collect the powers of $M$ on the left: $4-3(1+\varepsilon)=1-3\varepsilon$. | This is positive only for $\varepsilon<\frac13$. That is where the condition of the theorem comes from. | expo@25
+> $\varepsilon=\tfrac14:\quad M^{1/4}\le C\,N^{135},\ M\le C^4N^{540}$ | a fixed power of $N$
+= gfsbx61a | In particular, for each of the five possible quadruples,
+For each quadruple | The bound holds for all five choices of four points. | Each choice gives its own equation. | pluck@4
+= z9uxzbn | \log P_{\nu}\ll_{\varepsilon}\log(2N).
+Logarithms | $\log P_\nu$ is at most a constant times $\log 2N$. | A power of $N$ has a logarithm of this size. | expo@10
+= 15nbehli | block 5. Weighted cuts
+Weighted cuts | This section returns to all five points and adds up what was learned from each choice of four. | The aim is a bound for $S$. | cut
+= n4i8t1l | Restore all five indices.
+All five | Now all five points are used again. | Each choice of four told something about some of the primes of $S$. | cut@2
+= tz53e81t | For each odd split prime p with p^{e}\¦S , the labels \beta_{i} define
+A cut | The labels of a split prime split the five points. Its weight is $e\log p$. | Each prime with its weight. | cut
+= utu9sl2f | For a pair i,j , the total weight of the cuts separating i and j diffe
+Separation and K | The weight of the cuts separating $i$ and $j$ is close to $\log K_{ij}$. | The difference is at most $(\log d_i+\log d_j)/2$. | labels@0
+= e7fmbcz | Inert primes and 2 do not contribute to K_{ij} .
+Others | Primes with remainder 3 modulo 4, and the prime 2, divide all points equally. So they do not divide $K_{ij}$. | Only the split primes can separate points. | labels@1
+= m4o5fv2j | Summing over the ten pairs and using (5) shows that the sum of the ten
+Sum over ten pairs | The ten separation weights add to at least $5\log S-15\log N$. | Each $\log K\ge\frac12(\log S-\log N)$. | cut
+= 1bxmun31k | Let T be the total weight of the cuts with parts of sizes two and thre
+T | $T$ adds up the weights of all primes that split the five points into groups of 2 and 3. | These are the primes about which abc says something. | cut@0
+= m1molq1j | Such a cut separates six pairs; any other cut separates at most four.
+Six or four | Such a cut separates six pairs. Others separate at most four. | $2\cdot3=6$ and $1\cdot4=4$. | cut@1
+= 4032fv | Since the total weight is at most \log S ,
+Total weight | All cuts together weigh at most $\log S$. | The weights are the logarithm of part of $S$. | cut@2
+= 1plqsgml | 5\log S-15\log N\leq 4\log S+2T.
+The inequality | Compare both estimates of the ten separation weights. It follows that $\log S\le15\log N+2T$. | So it is enough to bound $T$. | cut@3
+> $5\log S-15\log N\le\log S\cdot4+2T\ \Rightarrow\ \log S\le15\log N+2T$ | subtract $4\log S$
+= 1x46wb42b | Every cut with parts of sizes two and three restricts to a 2+2 cut on 
+From five to four | A 2–3 cut becomes a 2 + 2 cut on some quadruple. | Leave out a point of the group of three. | drop@2
+= 1f1hbof2b | Thus T is at most the sum of the logarithms in (9) over all five quadr
+T is small | $T$ is at most the sum of all $\log P$. | There are 15 such terms. | drop@2
+= 1pxl3te14 | It follows from (10) that \log S\ll_{\varepsilon}\log(2N) .
+S is small | $T$ is at most a constant times $\log2N$, so the same holds for $\log S$. | In other words: the squared radius $S$ is at most a power of $N$. | expo@25
+= 1xll5wk1l | Since qd_{i}<S , there is a fixed B=B(\varepsilon) such that q\ll_{\va
+q is small | $qd_i<S$, so $q$ is at most a power $N^B$. | This is the bound on the step. | circle@1
+= rqv720s | block 6. The quadratic congruence
+The quadratic congruence | This section counts how many square roots can lie in the interval. | It uses that $q$ is not too large. | roots
+= 13tba8o3y | The positive square roots of the square terms lie in an interval of le
+A short window | The square roots lie in an interval of length $\sqrt{qN}$. | Two squares differ by less than $qN$. | window
+= 12alq6ao | They satisfy x^{2}\equiv a\pmod{q} .
+A congruence | Every term of the progression leaves the same remainder as $a$ modulo $q$. So $x^2\equiv a$ for every root $x$. | This allows only a few remainders for $x$. | roots
+= bcmssv2t | Because \gcd(a,q)=1 , there are at most two solutions modulo each odd 
+Few roots | At most two roots modulo each odd prime power, at most four modulo the power of 2. | Because $a$ is coprime to $q$. | roots@24,1
+= 1fhyw3014 | The Chinese remainder theorem therefore gives
+Combine | A root modulo $q$ is the same as one root for each prime power in $q$. So the numbers of roots are multiplied. | This is the Chinese remainder theorem. | roots@15,4
+= c141c3q | m\ll 2^{\omega(q)}\left(1+\sqrt{N/q}\right),
+The count | $m$ is at most a constant times $2^{\omega(q)}\left(1+\sqrt{N/q}\right)$. | Roots per block times number of blocks. | window
+= hv7rdt1c | where \omega(q) is the number of distinct prime divisors of q .
+Omega | $\omega(q)$ counts the different primes that divide $q$. For $24=2^3\cdot3$ it is 2. | Each of these primes at most doubles the number of roots, apart from a small extra factor for 2. | roots@24,1
+= 134eosg16 | If q\leq N , the bound 2^{\omega(q)}\ll\sqrt{q} gives m\ll\sqrt{N} .
+Small q | If $q\le N$, then $2^{\omega(q)}\ll\sqrt q$ gives $m\ll\sqrt N$. | $\sqrt q\cdot\sqrt{N/q}=\sqrt N$. | omega
+= 87b3fq1g | If N<q\ll_{\varepsilon}N^{B} , fix 0<\eta<1/(2B) and apply 2^{\omega(q
+Large q | If $q$ is between $N$ and $N^B$, use $2^{\omega(q)}\ll q^\eta$ with small $\eta$. | Then $q^\eta\le N^{1/2}$. | omega@2
+= qyc7t027 | Both divisor estimates follow by separating the finitely many primes w
+Why these hold | Only finitely many primes are smaller than $2^{1/\eta}$. | All other primes are worth more than a factor 2. | omega@1
+= 1xf1n1k1c | This proves m\ll_{\varepsilon}\sqrt{N} also in the second range.
+Done | For small $\eta$ the number $q^\eta$ is below $\sqrt N$. So $m$ is at most a constant times $\sqrt N$ also for large $q$. | The constant depends only on $\varepsilon$. | howmany@2,1000
+= 4pwdex21 | Together with the case m\leq 5\sqrt{N} and the initial normalization, 
+The theorem | With $m\le5\sqrt N$ and the first step, Theorem 1 follows. | Every case is covered. | howmany@1,2000
+= i72sn8k | block Acknowledgments
+Thanks | Here the author says who did which part of the work. | It is unusual, because an AI system did much of it. | history@3
+= 13hsum2l | The author posed the problem and asked whether the Riemann hypothesis 
+The question | The author asked whether the Riemann hypothesis could prove the conjecture. | It is another famous open conjecture. | history@3
+= fasgqy4h | OpenAI’s Dot, using GPT-6.2 Astra with Ultra reasoning effort, propose
+An AI system | OpenAI's system Dot suggested starting from abc and worked out the proof. | The author asked the question and published the result. No referee report is known to this page. | abc@7
+= ojj6u01m | At the author’s request, Dot also formalized the same argument in Lean
+Lean | The same system also wrote the proof in the language Lean. | Lean checks each step of a proof without gaps. | expo@25
