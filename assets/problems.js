@@ -6840,8 +6840,8 @@ window.PROBLEMS = [
 "posed_year": 1999,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "First stated in Stanley’s 1999 survey"
+"checked": true,
+"note": "Stated in Stanley’s survey, version of 24 September 1999"
 },
 "slots": [],
 "statement": {
@@ -6911,8 +6911,8 @@ window.PROBLEMS = [
 "posed_year": 1988,
 "solved_by": "Mark Haiman",
 "solved_year": 2000,
-"checked": false,
-"note": ""
+"checked": true,
+"note": "The conjecture is on page 163 of Macdonald’s paper"
 },
 "slots": [
 {
@@ -7295,8 +7295,8 @@ window.PROBLEMS = [
 "posed_year": 1999,
 "solved_by": null,
 "solved_year": null,
-"checked": false,
-"note": "First stated in Stanley’s 1999 survey"
+"checked": true,
+"note": "Stated in Stanley’s survey, version of 24 September 1999"
 },
 "slots": [
 {
@@ -7383,8 +7383,8 @@ window.PROBLEMS = [
 "posed_year": 1992,
 "solved_by": "Qiyue Tang",
 "solved_year": 2026,
-"checked": false,
-"note": ""
+"checked": true,
+"note": "Conjecture 2.1 in Stembridge’s paper"
 },
 "slots": [
 {
@@ -8525,7 +8525,7 @@ window.PROBLEMS = [
 "solved_by": "Adiprasito, Huh and Katz; Divoux, Lowen and Wang",
 "solved_year": 2026,
 "checked": false,
-"note": "The first two parts were settled in 2015"
+"note": "Read asked about graphs in 1968 and Rota about flats in 1970. The first two parts were settled in 2015. The first papers by Welsh and Mason have not been checked directly"
 },
 "slots": [
 {
