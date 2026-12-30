@@ -1419,7 +1419,10 @@
    ],
    "statement": "Conjecture (Stanley 1989, Conj. 8.3). For all partitions $\\lambda,\\mu,\\nu$ with $|\\lambda|=|\\mu|+|\\nu|$, the rescaled structure constant $$\\widetilde c^{\\,\\lambda}_{\\mu\\nu}(\\alpha):=H'_\\lambda H_\\mu H_\\nu\\,c^\\lambda_{\\mu\\nu}(\\alpha)=\\langle J_\\mu J_\\nu,J_\\lambda\\rangle_\\alpha$$ is a polynomial in $\\alpha$ with nonnegative integer coefficients. (Polynomiality and integrality are known; nonnegativity is open.)",
    "source": "OPAC post, 29 Dec 2019 (OPAC-026)",
-   "checked": true
+   "checked": true,
+   "known": [
+    "Triples with Littlewood–Richardson coefficient $1$. Stanley also conjectured (1989, Conj. 8.5) that $\\langle J_\\mu J_\\nu,J_\\lambda\\rangle_\\alpha$ is then a product of hook factors. Such a product has nonnegative coefficients. In December 2026 Nikita Safonkin announced a formula proving the more general Macdonald version. The note also mentions a Lean proof reported independently by Ryan Mickler. Neither has been refereed, and this site has not checked them."
+   ]
   },
   "illustrated": {
    "steps": [
@@ -1638,6 +1641,7 @@
     "One set of each kind, $(k,\\ell)=(1,1)$ and $W=\\mathfrak S_n$. Rhoades and Wilson (2024) computed the bigraded Hilbert series. The total dimension is the number of ordered set partitions of $\\{1,\\ldots,n\\}$.",
     "Murai, Rhoades and Wilson (arXiv preprint, 2025, revised August 2026) proved that $C^{\\mathfrak S_n}_{1,1}$ is, without its grading, the sign-twisted permutation module on ordered set partitions. They also determined the bigraded $\\mathfrak S_n$-module structure, which settles the Fields Conjectures.",
     "An October 2026 preprint (arXiv 2610.38875) gives the bigraded Frobenius series for the wreath products $\\mathbb Z_r\\wr\\mathfrak S_n$, again with one set of each kind.",
+    "One commuting and two anticommuting sets, $(k,\\ell)=(1,2)$ and $W=\\mathfrak S_n$. A preprint by Eren Ercan (October 2026, revised December) computes the trigraded Hilbert series. The total dimension is $2^{n-1}n!$.",
     "Zabrocki’s conjecture for $(k,\\ell)=(2,1)$ is still open in general. So are most cases with more sets of variables or other groups."
    ]
   },
@@ -2202,7 +2206,12 @@
    ],
    "statement": "Problem 3 (Kalai's $3^d$ conjecture). Let $(f_0,f_1,\\dots,f_{d-1})$ be the $f$-vector of a centrally symmetric $d$-polytope. Is it true that $$1+f_0+f_1+\\cdots+f_{d-1}\\ \\ge\\ 3^d\\,?$$",
    "source": "Stanley survey, Problem 3",
-   "checked": true
+   "checked": true,
+   "known": [
+    "Dimension five. A December 2026 preprint by De Loera, Fang, Guo, Lu, Morales, Yao and Zheng proves that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces, with equality exactly for Hanner polytopes. The authors used AI agents to formalise the proof in Lean. It has not been refereed, and this site has not rerun the Lean proof.",
+    "Every dimension, with a smaller base. A December 2026 preprint by Bondarenko and Poliakova gives at least $(3\\sqrt3\\,\\pi)^{d/4}$ nonempty faces. This is more than $2.01^d$, still far below $3^d$.",
+    "Mirror symmetry. Chambers and Portnoy proved the bound for polytopes symmetric under reflection in every coordinate hyperplane. A December 2026 preprint by Sanyal extends this to a class of lattices and proves Stanley’s more general form of the conjecture there."
+   ]
   },
   "illustrated": {
    "steps": [
@@ -2226,7 +2235,7 @@
    "question": "Does every centrally symmetric convex shape in d dimensions have at least 3^d nonempty faces, counting the whole shape once?",
    "svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"Inter, sans-serif\" text-anchor=\"middle\"><text data-step=\"2\" x=\"240\" y=\"24\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">Count every face, plus the whole shape once</text><polygon data-step=\"1\" points=\"40,60 120,60 120,140 40,140\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text data-step=\"1\" x=\"80\" y=\"170\" font-size=\"14\" fill=\"#111216\">square</text><text data-step=\"2\" x=\"80\" y=\"192\" font-size=\"14\" fill=\"#111216\">4 + 4 + 1 = 9</text><text data-step=\"2\" x=\"80\" y=\"214\" font-size=\"14\" fill=\"#16a34a\" font-weight=\"600\">3² = 9</text><polygon data-step=\"3\" points=\"264.0,100.0 242.0,138.1 198.0,138.1 176.0,100.0 198.0,61.9 242.0,61.9\" fill=\"#e0e7ff\" stroke=\"#2f3bff\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text data-step=\"3\" x=\"220\" y=\"170\" font-size=\"14\" fill=\"#111216\">hexagon</text><text data-step=\"3\" x=\"220\" y=\"192\" font-size=\"14\" fill=\"#111216\">6 + 6 + 1 = 13</text><text data-step=\"3\" x=\"220\" y=\"214\" font-size=\"14\" fill=\"#16a34a\" font-weight=\"600\">13 ≥ 9</text><polygon data-step=\"1\" points=\"330,80 390,80 390,140 330,140\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"330,80 355,60 415,60 390,80\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polygon data-step=\"1\" points=\"390,80 415,60 415,120 390,140\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line data-step=\"1\" x1=\"355\" y1=\"60\" x2=\"355\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"1\" x1=\"355\" y1=\"120\" x2=\"330\" y2=\"140\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><line data-step=\"1\" x1=\"355\" y1=\"120\" x2=\"415\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"4 4\"/><text data-step=\"1\" x=\"372\" y=\"170\" font-size=\"14\" fill=\"#111216\">cube</text><text data-step=\"3\" x=\"372\" y=\"192\" font-size=\"14\" fill=\"#111216\">8 + 12 + 6 + 1 = 27</text><text data-step=\"3\" x=\"372\" y=\"214\" font-size=\"14\" fill=\"#16a34a\" font-weight=\"600\">3³ = 27</text><text data-step=\"1\" x=\"240\" y=\"246\" font-size=\"13\" fill=\"#5f6670\">Each shape matches itself when flipped through its centre</text></g></svg>",
    "svg_alt": "A square, a hexagon and a cube with their total face counts 9, 13 and 27, compared with 3² = 9 and 3³ = 27.",
-   "takeaway": "It is a simple-looking lower bound that has resisted proof beyond dimension four, showing how little we know about symmetric polytopes."
+   "takeaway": "It is a simple-looking lower bound that has resisted proof beyond dimension five, showing how little we know about symmetric polytopes."
   }
  },
  "Stanley-04": {
@@ -2482,7 +2491,11 @@
    ],
    "statement": "Problem. Let $L$ be a pure cubical complex of rank $d$. (a) If $L$ is Cohen–Macaulay, is $h_i(L)\\ge0$ for all $i$? (b) If $L$ is moreover Gorenstein*, is $h_0(L)\\le h_1(L)\\le\\cdots\\le h_{\\lfloor d/2\\rfloor}(L)$?",
    "source": "Stanley survey, Problem 8",
-   "checked": true
+   "checked": true,
+   "known": [
+    "The step $h_1(L)\\le h_2(L)$. A December 2026 preprint by Caius Folkerts proves it for boundaries of cubical $d$-polytopes with $d\\ge4$, and more generally for closed connected cubical homology $(d-1)$-manifolds. In terms of faces it says $2f_1\\ge(d+1)f_0-2^d$. This also proves Jockusch’s Cubical Lower Bound Conjecture from 1993. The preprint has not been refereed.",
+    "Dimension seven. Together with earlier results of Blind and Blind and of Klee, it gives the whole chain $h_0\\le h_1\\le h_2\\le h_3$ for cubical $7$-polytopes."
+   ]
   },
   "illustrated": {
    "steps": [
@@ -2558,7 +2571,8 @@
    "known": [
     "For $n\\ge 3$, $g_{\\lambda,(n-1,1),\\lambda}$ is the number of removable corners of $\\lambda$ minus one. For $(3,2,1)$ there are three such corners, so the coefficient is $2$. See Bessenrodt and van Willigenburg, Lemma 4.1.",
     "Lauda and Panova treat a partition with at most two rows. Pak and Slonim give a single counting function that agrees with the coefficient on a fraction $1-O(1/n)$ of all triples of partitions of $n$.",
-    "Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time."
+    "Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time.",
+    "A December 2026 preprint by Guo, Kang and Xiong writes every Kronecker coefficient as a number of coloured tableaux. Which tableaux count is decided by working down through all higher levels and crossing some out at each step. This is a combinatorial description, but one tableau cannot simply be checked on its own."
    ],
    "sourceURL": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
   },
@@ -2907,7 +2921,10 @@
    ],
    "statement": "Problem. Give a combinatorial interpretation of the coefficients of $P_{u,v}(q)$ when $W$ is a finite or affine Weyl group, especially $W=S_n$, thereby combinatorially reproving that they are nonnegative.",
    "source": "Stanley survey, Problem 16",
-   "checked": true
+   "checked": true,
+   "known": [
+    "The interval decides. Lusztig and Dyer conjectured that $P_{u,v}(q)$ depends only on the partially ordered set $[u,v]$. Barkley, Gaetz and Lam’s 2026 preprint proves this for the coefficient of $q$ in every Coxeter group. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports a proof for the whole polynomial. Neither preprint is refereed. The result does not itself say what the coefficients count."
+   ]
   },
   "illustrated": {
    "steps": [
@@ -2943,7 +2960,11 @@
    ],
    "statement": "Question (Stembridge). If $A$ is a totally nonnegative $n\\times n$ real matrix and $\\lambda\\vdash n$, is $\\operatorname{Imm}_\\lambda(A)\\ge0$?",
    "source": "Stanley survey, Problem 17",
-   "checked": true
+   "checked": true,
+   "known": [
+    "Special shapes. Four other 2026 preprints treat particular partitions. McNulty, and separately Dong, Wu and Gao, handle hooks. Ganesh and Nguyen handle two-row partitions. Pylyavskyy handles partitions with at most four columns.",
+    "A stronger statement. The results of Ganesh and Nguyen and of Pylyavskyy concern Stembridge’s stronger conjecture on products of interval sums. Pylyavskyy notes that Tang’s preprint does not address that stronger form."
+   ]
   },
   "illustrated": {
    "steps": [
@@ -3889,7 +3910,8 @@
     "Half would be sharp. In the family $\\{\\varnothing,\\{1\\},\\{2\\},\\{1,2\\}\\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.",
     "Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\\sqrt{5})/2\\approx0.382$ fraction of the family.",
     "A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990>0.4042$. This remains below $1/2$.",
-    "Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof."
+    "Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof.",
+    "Short chains. An August 2026 preprint by Chenxiao Tian proves the conjecture for every union-closed family that contains the empty set and has no chain of more than five members, each strictly inside the next. It has not been refereed."
    ],
    "source": "Frankl’s conjecture as recorded by Bruhn and Schaudt, pp. 1–2",
    "checked": true
@@ -3938,7 +3960,7 @@
    "known": [
     "A red pentagon with blue diagonals avoids both colours of triangle. On six vertices, pick one vertex. At least three of its five incident edges share a colour, say red. A red edge among the three neighbours completes a red triangle. Otherwise those neighbours form a blue triangle. Hence $R(3,3)=6$.",
     "Exoo gave a colouring on $42$ vertices avoiding both colours of five-clique. Angeltveit and McKay proved the upper bound by combining linear programming with computer searches. Thus $43\\le R(5,5)\\le46$.",
-    "A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026, Chen, Fan and Wang reported an upper bound of $3.4451^n$. A later preprint by Mack Grenfell reports $R(n,n)\\le 3.1049885226^n$ for all sufficiently large $n$. The exponential growth rate remains unknown."
+    "A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026 several preprints lowered the upper bound in quick succession, among them work by Mack Grenfell. The lowest we have found is in the revised preprint of Chen, Fan and Wang (version 2, 23 December). It reports a computer-assisted proof that $R(n,n)\\lt2.9710892^n$ for all sufficiently large $n$. It has not been refereed. The exponential growth rate remains unknown."
    ],
    "source": "Ramsey (1930) for existence, Exoo (1989) and Angeltveit and McKay (2026) for the finite bounds, and Theorem 1 of each cited December 2026 preprint for the asymptotic estimates",
    "checked": true
@@ -3954,7 +3976,8 @@
    "known": [
     "The colouring $\\mathrm{RRBBRRBB}$ of $1$ to $8$ has no monochromatic three-term progression. Every two-colouring of $1$ to $9$ has one, so $W(2,3)=9$.",
     "Kouril and Paul proved $W(2,6)=1132$. For seven terms, Rabung’s construction colours $3703$ integers without a monochromatic progression of length seven, giving $W(2,7)\\ge3704$.",
-    "For increasing $k$, a 2026 preprint by Campos, Fox and Schildkraut gives $W(2,k)\\ge(1-o(1))k2^{k-1}$."
+    "For increasing $k$, a 2026 preprint by Campos, Fox and Schildkraut gives $W(2,k)\\ge(1-o(1))k2^{k-1}$.",
+    "Three colours behave differently. A 2026 preprint by Fox and Hunter shows that $W(3,k)$ grows faster than any exponential in $k$. For large $k$ it gives a three-colouring of the first $2^{k(\\log^*k)/4}$ integers without a $k$-term progression in one colour."
    ],
    "source": "Van der Waerden (1927), Rabung (1979), Kouril and Paul (2008), and Campos, Fox and Schildkraut (2026)",
    "checked": true

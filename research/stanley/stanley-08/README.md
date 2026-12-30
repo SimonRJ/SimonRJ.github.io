@@ -6,7 +6,7 @@ Stanley’s list · Face numbers
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 16 December 2026) |
+| Mathematical status | Open (reviewed 30 December 2026) |
 | Year posed (earliest) | 1994/1996 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-08.html) · [Film](https://simonrj.github.io/problems/videos/stanley-08-problem.mp4) |
@@ -15,9 +15,9 @@ Stanley’s list · Face numbers
 
 ## Status
 
-Athanasiadis proved that the next-to-last entry is nonnegative. Nonnegativity of every entry and the stronger growth condition for Gorenstein* complexes remain open in general.
+Athanasiadis proved that the next-to-last entry is nonnegative. A December 2026 preprint by Caius Folkerts proves one further step of the growth condition, h₁ ≤ h₂, for cubical polytopes of dimension at least four. Nonnegativity of every entry and the stronger growth condition for Gorenstein* complexes remain open in general.
 
-Sources: [arXiv 1105.3148](https://arxiv.org/abs/1105.3148)
+Sources: [arXiv 1105.3148](https://arxiv.org/abs/1105.3148) · [arXiv 2612.40165](https://arxiv.org/abs/2612.40165)
 
 ## Work in this folder
 

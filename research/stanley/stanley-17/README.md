@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Proof proposed (reviewed 16 December 2026) |
+| Mathematical status | Proof proposed (reviewed 30 December 2026) |
 | Year posed (earliest) | 1992 |
 | Year solved/disproved | 2026-11-08/09 proposed (preprint) |
 | Lean 4 in this project | Planned |
@@ -16,9 +16,9 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-Qiyue Tang’s November 2026 preprint proposes a proof in all sizes. Dong and Wu use Tang’s result as Lemma 2.4 in their December preprint without giving a separate proof.
+Qiyue Tang’s November 2026 preprint proposes a proof in all sizes. Dong and Wu use Tang’s result as Lemma 2.4 in their December preprint without giving a separate proof. Separate preprints treat hook partitions, partitions with two rows and partitions with at most four columns.
 
-Sources: [hexagonmath.org](https://hexagonmath.org/2611.00219v3) · [arXiv 2612.21372](https://arxiv.org/pdf/2612.21372#page=6)
+Sources: [hexagonmath.org](https://hexagonmath.org/2611.00219v3) · [arXiv 2612.21372](https://arxiv.org/pdf/2612.21372#page=6) · [arXiv 2610.39021](https://arxiv.org/abs/2610.39021) · [arXiv 2609.36665](https://arxiv.org/abs/2609.36665) · [arXiv 2612.02797](https://arxiv.org/abs/2612.02797) · [arXiv 2611.29860](https://arxiv.org/abs/2611.29860)
 
 ## Work in this folder
 

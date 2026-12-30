@@ -6,7 +6,7 @@ Other problems · Graph theory & Ramsey theory
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 20 December 2026) |
+| Mathematical status | Open (reviewed 30 December 2026) |
 | Founding theorem | 1930 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-17.html) · [Film](https://simonrj.github.io/problems/videos/other-17-problem.mp4) |

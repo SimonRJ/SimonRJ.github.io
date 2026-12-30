@@ -6,7 +6,7 @@ OPAC · Symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 16 December 2026) |
+| Mathematical status | Open (reviewed 30 December 2026) |
 | Year posed (earliest) | 1989 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-026.html) · [Film](https://simonrj.github.io/problems/videos/opac-026-problem.mp4) |
@@ -15,9 +15,9 @@ OPAC · Symmetric functions
 
 ## Status
 
-Hook formulas prove positivity for special families, including rectangular unions. Stanley’s conjecture for all triples of partitions remains open.
+Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is 1. Stanley’s conjecture for all triples of partitions remains open.
 
-Sources: [arXiv 2309.13870](https://arxiv.org/abs/2309.13870) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/)
+Sources: [arXiv 2309.13870](https://arxiv.org/abs/2309.13870) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/) · [arXiv 2612.37640](https://arxiv.org/abs/2612.37640)
 
 ## Work in this folder
 

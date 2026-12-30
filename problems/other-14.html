@@ -27,7 +27,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
 <script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=ca38cc09f160" defer></script>
+<script src="/assets/problems.js?v=428800916ca5" defer></script>
 <script src="/assets/welcome.js?v=ccaaf1a95bc0" defer></script>
 <script src="/assets/workspace.js?v=f69d09e679b7" defer></script>
 </head>
@@ -45,7 +45,7 @@
 <p>Partial · Lean 4 — <a href="/lean/#other-14">External files</a> · Partial results</p>
 <p>Posed by · Péter Frankl (1979)</p>
 <p>In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half for families of at most 78 sets, with a Lean proof. The general case remains open.</p>
-<p>Catalogue review · 2026-12-24</p>
+<p>Catalogue review · 2026-12-30</p>
 <h2 id="question">Question</h2>
 <p>Take a finite family $\mathcal{F}$ of distinct finite sets. At least one member must be nonempty. The family is union-closed if $A\cup B\in\mathcal{F}$ whenever $A,B\in\mathcal{F}$.</p>
 <p>For an element $x$ in the union of the family, let $d(x)$ count how many members contain $x$.</p>
@@ -54,6 +54,7 @@
 <p>Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\sqrt{5})/2\approx0.382$ fraction of the family.</p>
 <p>A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990&gt;0.4042$. This remains below $1/2$.</p>
 <p>Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof.</p>
+<p>Short chains. An August 2026 preprint by Chenxiao Tian proves the conjecture for every union-closed family that contains the empty set and has no chain of more than five members, each strictly inside the next. It has not been refereed.</p>
 <h2>Partial solution</h2>
 <h3>Solved so far</h3><ul><li>Some element is always in at least 38.2% of the sets. Newer preprints reach just over 40.4%. (Alweiss, Huang and Sellke 2024; Shao and Zhou)</li><li>The full 50% for families with at most 78 sets. (December 2026 preprint, checked in Lean)</li></ul>
 <h3>Still open</h3><ul><li>The full half for every family. About ten points of percentage are missing.</li><li>The first method cannot pass 38.2% alone, so new ideas are needed.</li></ul>

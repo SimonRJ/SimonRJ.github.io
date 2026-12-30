@@ -3911,8 +3911,8 @@ window.PROBLEMS = [
 "topic": "Symmetric functions",
 "status": "open",
 "label": "Open",
-"explain": "Hook formulas prove positivity for special families, including rectangular unions. Stanley’s conjecture for all triples of partitions remains open.",
-"reviewed": "2026-12-16",
+"explain": "Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is 1. Stanley’s conjecture for all triples of partitions remains open.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -3924,7 +3924,8 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/2309.13870",
-"https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/"
+"https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
+"https://arxiv.org/abs/2612.37640"
 ],
 "page": "/problems/opac-026.html",
 "original": "https://realopacblog.wordpress.com/2019/12/29/on-the-multiplication-table-of-jack-polynomials/",
@@ -3956,7 +3957,10 @@ window.PROBLEMS = [
 ],
 "statement": "Conjecture (Stanley 1989, Conj. 8.3). For all partitions $\\lambda,\\mu,\\nu$ with $|\\lambda|=|\\mu|+|\\nu|$, the rescaled structure constant $$\\widetilde c^{\\,\\lambda}_{\\mu\\nu}(\\alpha):=H'_\\lambda H_\\mu H_\\nu\\,c^\\lambda_{\\mu\\nu}(\\alpha)=\\langle J_\\mu J_\\nu,J_\\lambda\\rangle_\\alpha$$ is a polynomial in $\\alpha$ with nonnegative integer coefficients. (Polynomiality and integrality are known; nonnegativity is open.)",
 "source": "OPAC post, 29 Dec 2019 (OPAC-026)",
-"checked": true
+"checked": true,
+"known": [
+"Triples with Littlewood–Richardson coefficient $1$. Stanley also conjectured (1989, Conj. 8.5) that $\\langle J_\\mu J_\\nu,J_\\lambda\\rangle_\\alpha$ is then a product of hook factors. Such a product has nonnegative coefficients. In December 2026 Nikita Safonkin announced a formula proving the more general Macdonald version. The note also mentions a Lean proof reported independently by Ryan Mickler. Neither has been refereed, and this site has not checked them."
+]
 }
 },
 "videos": {
@@ -4332,8 +4336,8 @@ window.PROBLEMS = [
 "topic": "Geometry & algebra",
 "status": "partial",
 "label": "Partial",
-"explain": "With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in every degree. The full structure for general groups and more sets of variables remains open.",
-"reviewed": "2026-12-24",
+"explain": "With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in every degree. An October 2026 preprint by Eren Ercan gives the Hilbert series for one commuting and two anticommuting sets. The full structure for general groups and more sets of variables remains open.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4347,7 +4351,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2301.09763",
 "https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/",
 "https://arxiv.org/abs/2505.24027",
-"https://arxiv.org/abs/2610.38875"
+"https://arxiv.org/abs/2610.38875",
+"https://arxiv.org/abs/2611.00629"
 ],
 "page": "/problems/opac-031.html",
 "original": "https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/",
@@ -4402,6 +4407,7 @@ window.PROBLEMS = [
 "One set of each kind, $(k,\\ell)=(1,1)$ and $W=\\mathfrak S_n$. Rhoades and Wilson (2024) computed the bigraded Hilbert series. The total dimension is the number of ordered set partitions of $\\{1,\\ldots,n\\}$.",
 "Murai, Rhoades and Wilson (arXiv preprint, 2025, revised August 2026) proved that $C^{\\mathfrak S_n}_{1,1}$ is, without its grading, the sign-twisted permutation module on ordered set partitions. They also determined the bigraded $\\mathfrak S_n$-module structure, which settles the Fields Conjectures.",
 "An October 2026 preprint (arXiv 2610.38875) gives the bigraded Frobenius series for the wreath products $\\mathbb Z_r\\wr\\mathfrak S_n$, again with one set of each kind.",
+"One commuting and two anticommuting sets, $(k,\\ell)=(1,2)$ and $W=\\mathfrak S_n$. A preprint by Eren Ercan (October 2026, revised December) computes the trigraded Hilbert series. The total dimension is $2^{n-1}n!$.",
 "Zabrocki’s conjecture for $(k,\\ell)=(2,1)$ is still open in general. So are most cases with more sets of variables or other groups."
 ]
 },
@@ -5614,8 +5620,8 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "open",
 "label": "Open",
-"explain": "The bound holds through dimension four. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane.",
-"reviewed": "2026-12-16",
+"explain": "The bound holds through dimension four. A December 2026 preprint by De Loera and co-authors proves it in dimension five. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -5627,7 +5633,10 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://doi.org/10.37236/13956",
-"https://mathworld.wolfram.com/Kalais3dConjecture.html"
+"https://mathworld.wolfram.com/Kalais3dConjecture.html",
+"https://arxiv.org/abs/2612.32282",
+"https://arxiv.org/abs/2612.40105",
+"https://arxiv.org/abs/2612.45590"
 ],
 "page": "/problems/stanley-03.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=5",
@@ -5646,8 +5655,13 @@ window.PROBLEMS = [
 "href": "https://doi.org/10.37236/13956",
 "state": "available",
 "badge": "Partial result",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Proof in dimension five (preprint)",
+"href": "https://arxiv.org/abs/2612.32282"
+}
+],
+"kind": "paper"
 }
 ],
 "statement": {
@@ -5658,7 +5672,12 @@ window.PROBLEMS = [
 ],
 "statement": "Problem 3 (Kalai's $3^d$ conjecture). Let $(f_0,f_1,\\dots,f_{d-1})$ be the $f$-vector of a centrally symmetric $d$-polytope. Is it true that $$1+f_0+f_1+\\cdots+f_{d-1}\\ \\ge\\ 3^d\\,?$$",
 "source": "Stanley survey, Problem 3",
-"checked": true
+"checked": true,
+"known": [
+"Dimension five. A December 2026 preprint by De Loera, Fang, Guo, Lu, Morales, Yao and Zheng proves that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces, with equality exactly for Hanner polytopes. The authors used AI agents to formalise the proof in Lean. It has not been refereed, and this site has not rerun the Lean proof.",
+"Every dimension, with a smaller base. A December 2026 preprint by Bondarenko and Poliakova gives at least $(3\\sqrt3\\,\\pi)^{d/4}$ nonempty faces. This is more than $2.01^d$, still far below $3^d$.",
+"Mirror symmetry. Chambers and Portnoy proved the bound for polytopes symmetric under reflection in every coordinate hyperplane. A December 2026 preprint by Sanyal extends this to a class of lattices and proves Stanley’s more general form of the conjecture there."
+]
 }
 },
 "videos": {
@@ -6257,8 +6276,8 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "open",
 "label": "Open",
-"explain": "Athanasiadis proved that the next-to-last entry is nonnegative. Nonnegativity of every entry and the stronger growth condition for Gorenstein* complexes remain open in general.",
-"reviewed": "2026-12-16",
+"explain": "Athanasiadis proved that the next-to-last entry is nonnegative. A December 2026 preprint by Caius Folkerts proves one further step of the growth condition, h₁ ≤ h₂, for cubical polytopes of dimension at least four. Nonnegativity of every entry and the stronger growth condition for Gorenstein* complexes remain open in general.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -6269,7 +6288,8 @@ window.PROBLEMS = [
 "url": "https://arxiv.org/abs/1105.3148"
 },
 "sources": [
-"https://arxiv.org/abs/1105.3148"
+"https://arxiv.org/abs/1105.3148",
+"https://arxiv.org/abs/2612.40165"
 ],
 "page": "/problems/stanley-08.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=10",
@@ -6302,7 +6322,11 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Let $L$ be a pure cubical complex of rank $d$. (a) If $L$ is Cohen–Macaulay, is $h_i(L)\\ge0$ for all $i$? (b) If $L$ is moreover Gorenstein*, is $h_0(L)\\le h_1(L)\\le\\cdots\\le h_{\\lfloor d/2\\rfloor}(L)$?",
 "source": "Stanley survey, Problem 8",
-"checked": true
+"checked": true,
+"known": [
+"The step $h_1(L)\\le h_2(L)$. A December 2026 preprint by Caius Folkerts proves it for boundaries of cubical $d$-polytopes with $d\\ge4$, and more generally for closed connected cubical homology $(d-1)$-manifolds. In terms of faces it says $2f_1\\ge(d+1)f_0-2^d$. This also proves Jockusch’s Cubical Lower Bound Conjecture from 1993. The preprint has not been refereed.",
+"Dimension seven. Together with earlier results of Blind and Blind and of Klee, it gives the whole chain $h_0\\le h_1\\le h_2\\le h_3$ for cubical $7$-polytopes."
+]
 }
 },
 "videos": {
@@ -6427,7 +6451,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.",
-"reviewed": "2026-12-20",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -6443,7 +6467,8 @@ window.PROBLEMS = [
 "https://hexagonmath.org/2612.02507v1",
 "https://arxiv.org/pdf/1105.3170#page=10",
 "https://arxiv.org/abs/2507.14026",
-"https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
+"https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
+"https://arxiv.org/abs/2612.26919"
 ],
 "page": "/problems/stanley-10.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
@@ -6500,7 +6525,8 @@ window.PROBLEMS = [
 "known": [
 "For $n\\ge 3$, $g_{\\lambda,(n-1,1),\\lambda}$ is the number of removable corners of $\\lambda$ minus one. For $(3,2,1)$ there are three such corners, so the coefficient is $2$. See Bessenrodt and van Willigenburg, Lemma 4.1.",
 "Lauda and Panova treat a partition with at most two rows. Pak and Slonim give a single counting function that agrees with the coefficient on a fraction $1-O(1/n)$ of all triples of partitions of $n$.",
-"Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time."
+"Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time.",
+"A December 2026 preprint by Guo, Kang and Xiong writes every Kronecker coefficient as a number of coloured tableaux. Which tableaux count is decided by working down through all higher levels and crossing some out at each step. This is a combinatorial description, but one tableau cannot simply be checked on its own."
 ],
 "sourceURL": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
 }
@@ -7142,8 +7168,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "open",
 "label": "Open",
-"explain": "Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.",
-"reviewed": "2026-12-16",
+"explain": "Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order structure of the interval. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -7154,7 +7180,9 @@ window.PROBLEMS = [
 "url": "https://arxiv.org/abs/1811.08184"
 },
 "sources": [
-"https://arxiv.org/abs/1811.08184"
+"https://arxiv.org/abs/1811.08184",
+"https://arxiv.org/abs/2612.10756",
+"https://arxiv.org/abs/2601.07793"
 ],
 "page": "/problems/stanley-16.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
@@ -7185,7 +7213,10 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Give a combinatorial interpretation of the coefficients of $P_{u,v}(q)$ when $W$ is a finite or affine Weyl group, especially $W=S_n$, thereby combinatorially reproving that they are nonnegative.",
 "source": "Stanley survey, Problem 16",
-"checked": true
+"checked": true,
+"known": [
+"The interval decides. Lusztig and Dyer conjectured that $P_{u,v}(q)$ depends only on the partially ordered set $[u,v]$. Barkley, Gaetz and Lam’s 2026 preprint proves this for the coefficient of $q$ in every Coxeter group. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports a proof for the whole polynomial. Neither preprint is refereed. The result does not itself say what the coefficients count."
+]
 }
 },
 "videos": {
@@ -7222,8 +7253,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "pending",
 "label": "Proposed",
-"explain": "Qiyue Tang’s November 2026 preprint proposes a proof in all sizes. Dong and Wu use Tang’s result as Lemma 2.4 in their December preprint without giving a separate proof.",
-"reviewed": "2026-12-16",
+"explain": "Qiyue Tang’s November 2026 preprint proposes a proof in all sizes. Dong and Wu use Tang’s result as Lemma 2.4 in their December preprint without giving a separate proof. Separate preprints treat hook partitions, partitions with two rows and partitions with at most four columns.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -7235,7 +7266,11 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://hexagonmath.org/2611.00219v3",
-"https://arxiv.org/pdf/2612.21372#page=6"
+"https://arxiv.org/pdf/2612.21372#page=6",
+"https://arxiv.org/abs/2610.39021",
+"https://arxiv.org/abs/2609.36665",
+"https://arxiv.org/abs/2612.02797",
+"https://arxiv.org/abs/2611.29860"
 ],
 "page": "/problems/stanley-17.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=19",
@@ -7280,7 +7315,11 @@ window.PROBLEMS = [
 ],
 "statement": "Question (Stembridge). If $A$ is a totally nonnegative $n\\times n$ real matrix and $\\lambda\\vdash n$, is $\\operatorname{Imm}_\\lambda(A)\\ge0$?",
 "source": "Stanley survey, Problem 17",
-"checked": true
+"checked": true,
+"known": [
+"Special shapes. Four other 2026 preprints treat particular partitions. McNulty, and separately Dong, Wu and Gao, handle hooks. Ganesh and Nguyen handle two-row partitions. Pylyavskyy handles partitions with at most four columns.",
+"A stronger statement. The results of Ganesh and Nguyen and of Pylyavskyy concern Stembridge’s stronger conjecture on products of interval sums. Pylyavskyy notes that Tang’s preprint does not address that stronger form."
+]
 },
 "solution": {
 "formal": {
@@ -11368,7 +11407,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half for families of at most 78 sets, with a Lean proof. The general case remains open.",
-"reviewed": "2026-12-24",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -11385,7 +11424,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2609.08291",
 "https://aixiv.online/abs/2612.04396",
 "https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29",
-"https://doi.org/10.5281/zenodo.25165886"
+"https://doi.org/10.5281/zenodo.25165886",
+"https://arxiv.org/abs/2608.25147"
 ],
 "page": "/problems/other-14.html",
 "original": "https://arxiv.org/pdf/1309.3297#page=2",
@@ -11458,7 +11498,8 @@ window.PROBLEMS = [
 "Half would be sharp. In the family $\\{\\varnothing,\\{1\\},\\{2\\},\\{1,2\\}\\}$, each element occurs twice. More generally, in a power set, toggling one element pairs every set containing it with one omitting it.",
 "Gilmer introduced an entropy argument for a universal constant bound. Alweiss, Huang and Sellke proved that some element occurs in at least a $(3-\\sqrt{5})/2\\approx0.382$ fraction of the family.",
 "A December 2026 preprint by Shao and Zhou reports a computer-assisted bound of $2807169/6944990>0.4042$. This remains below $1/2$.",
-"Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof."
+"Small families. A December 2026 preprint by Kaibo Wang reports the full conjecture for every family of at most 78 sets, with no limit on the number of elements. Its author reports a complete Lean 4 proof, made with substantial AI assistance. It has not been refereed, and this site has not rerun the proof.",
+"Short chains. An August 2026 preprint by Chenxiao Tian proves the conjecture for every union-closed family that contains the empty set and has no chain of more than five members, each strictly inside the next. It has not been refereed."
 ],
 "source": "Frankl’s conjecture as recorded by Bruhn and Schaudt, pp. 1–2",
 "checked": true
@@ -11954,7 +11995,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal numbers also remains open.",
-"reviewed": "2026-12-20",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -12051,7 +12092,7 @@ window.PROBLEMS = [
 "known": [
 "A red pentagon with blue diagonals avoids both colours of triangle. On six vertices, pick one vertex. At least three of its five incident edges share a colour, say red. A red edge among the three neighbours completes a red triangle. Otherwise those neighbours form a blue triangle. Hence $R(3,3)=6$.",
 "Exoo gave a colouring on $42$ vertices avoiding both colours of five-clique. Angeltveit and McKay proved the upper bound by combining linear programming with computer searches. Thus $43\\le R(5,5)\\le46$.",
-"A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026, Chen, Fan and Wang reported an upper bound of $3.4451^n$. A later preprint by Mack Grenfell reports $R(n,n)\\le 3.1049885226^n$ for all sufficiently large $n$. The exponential growth rate remains unknown."
+"A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026 several preprints lowered the upper bound in quick succession, among them work by Mack Grenfell. The lowest we have found is in the revised preprint of Chen, Fan and Wang (version 2, 23 December). It reports a computer-assisted proof that $R(n,n)\\lt2.9710892^n$ for all sufficiently large $n$. It has not been refereed. The exponential growth rate remains unknown."
 ],
 "source": "Ramsey (1930) for existence, Exoo (1989) and Angeltveit and McKay (2026) for the finite bounds, and Theorem 1 of each cited December 2026 preprint for the asymptotic estimates",
 "checked": true
@@ -12130,7 +12171,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.",
-"reviewed": "2026-12-20",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -12146,7 +12187,8 @@ window.PROBLEMS = [
 "https://doi.org/10.4153/CMB-1979-012-1",
 "https://leapsinbounds.org/constants/van-der-waerden-2-7/",
 "https://arxiv.org/abs/2608.20824",
-"https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41"
+"https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41",
+"https://arxiv.org/abs/2606.02541"
 ],
 "page": "/problems/other-18.html",
 "original": "https://cir.nii.ac.jp/crid/1573387449045250304?lang=en",
@@ -12221,7 +12263,8 @@ window.PROBLEMS = [
 "known": [
 "The colouring $\\mathrm{RRBBRRBB}$ of $1$ to $8$ has no monochromatic three-term progression. Every two-colouring of $1$ to $9$ has one, so $W(2,3)=9$.",
 "Kouril and Paul proved $W(2,6)=1132$. For seven terms, Rabung’s construction colours $3703$ integers without a monochromatic progression of length seven, giving $W(2,7)\\ge3704$.",
-"For increasing $k$, a 2026 preprint by Campos, Fox and Schildkraut gives $W(2,k)\\ge(1-o(1))k2^{k-1}$."
+"For increasing $k$, a 2026 preprint by Campos, Fox and Schildkraut gives $W(2,k)\\ge(1-o(1))k2^{k-1}$.",
+"Three colours behave differently. A 2026 preprint by Fox and Hunter shows that $W(3,k)$ grows faster than any exponential in $k$. For large $k$ it gives a three-colouring of the first $2^{k(\\log^*k)/4}$ integers without a $k$-term progression in one colour."
 ],
 "source": "Van der Waerden (1927), Rabung (1979), Kouril and Paul (2008), and Campos, Fox and Schildkraut (2026)",
 "checked": true

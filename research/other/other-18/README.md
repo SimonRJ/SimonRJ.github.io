@@ -6,7 +6,7 @@ Other problems · Arithmetic progressions & Ramsey theory
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 20 December 2026) |
+| Mathematical status | Open (reviewed 30 December 2026) |
 | Founding theorem | 1927 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-18.html) · [Film](https://simonrj.github.io/problems/videos/other-18-problem.mp4) |
@@ -21,7 +21,7 @@ OpenAI proves a lower bound for sufficiently long progressions. This is separate
 
 In 1927 van der Waerden proved the existence theorem associated with Baudet’s conjecture. Determining the least thresholds is a family of quantitative questions.
 
-Sources: [doi:10.1080/10586458.2008.10129025](https://doi.org/10.1080/10586458.2008.10129025) · [doi:10.4153/CMB-1979-012-1](https://doi.org/10.4153/CMB-1979-012-1) · [leapsinbounds.org](https://leapsinbounds.org/constants/van-der-waerden-2-7/) · [arXiv 2608.20824](https://arxiv.org/abs/2608.20824) · [github.com/openai/math](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41)
+Sources: [doi:10.1080/10586458.2008.10129025](https://doi.org/10.1080/10586458.2008.10129025) · [doi:10.4153/CMB-1979-012-1](https://doi.org/10.4153/CMB-1979-012-1) · [leapsinbounds.org](https://leapsinbounds.org/constants/van-der-waerden-2-7/) · [arXiv 2608.20824](https://arxiv.org/abs/2608.20824) · [github.com/openai/math](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12-L41) · [arXiv 2606.02541](https://arxiv.org/abs/2606.02541)
 
 ## Work in this folder
 

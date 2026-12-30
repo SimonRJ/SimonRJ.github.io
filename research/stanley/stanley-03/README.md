@@ -6,7 +6,7 @@ Stanley’s list · Face numbers
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 16 December 2026) |
+| Mathematical status | Open (reviewed 30 December 2026) |
 | Year posed (earliest) | 1989 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-03.html) · [Film](https://simonrj.github.io/problems/videos/stanley-03-problem.mp4) |
@@ -15,9 +15,9 @@ Stanley’s list · Face numbers
 
 ## Status
 
-The bound holds through dimension four. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane.
+The bound holds through dimension four. A December 2026 preprint by De Loera and co-authors proves it in dimension five. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.
 
-Sources: [doi:10.37236/13956](https://doi.org/10.37236/13956) · [mathworld.wolfram.com](https://mathworld.wolfram.com/Kalais3dConjecture.html)
+Sources: [doi:10.37236/13956](https://doi.org/10.37236/13956) · [mathworld.wolfram.com](https://mathworld.wolfram.com/Kalais3dConjecture.html) · [arXiv 2612.32282](https://arxiv.org/abs/2612.32282) · [arXiv 2612.40105](https://arxiv.org/abs/2612.40105) · [arXiv 2612.45590](https://arxiv.org/abs/2612.45590)
 
 ## Work in this folder
 
