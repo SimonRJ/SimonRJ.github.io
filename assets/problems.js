@@ -9284,7 +9284,7 @@ window.PROBLEMS = [
 "href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-03"
 },
 {
-"title": "Related article · DOI S0002-9947-96-01481-X",
+"title": "4-cores exist for every n (Granville and Ono)",
 "href": "https://doi.org/10.1090/S0002-9947-96-01481-X"
 }
 ],
@@ -9569,9 +9569,9 @@ window.PROBLEMS = [
 ],
 "statement": "Conjecture (Watts 2026, Proposition 2 of the OPAC-038 preprint). Fix $0\\lt\\gamma\\lt1$ and let $\\lambda_n$ be the rows of Section 2. Uniformly on the columns of Lemma 3 there is a positive real number $\\mathcal M_f$ such that $$A=(1+o(1))\\,\\mathcal M_f,\\qquad B-r^2A=o(\\sqrt n)\\,\\mathcal M_f .$$ In words: on almost every column $A\\gt0$ and $B/A=r^2+o(\\sqrt n)$, so the entry $\\chi^{\\lambda_n}(\\mu)$ is negative when $\\mu$ has clearly fewer than $r^2\\approx\\gamma s$ ones and positive when it has clearly more.",
 "known": [
-"What it would give. Since $\\mathbb P(f_1\\ge j)=p(n-j)/p(n)$ and $p(n-\\lceil xs\\rceil)/p(n)\\to e^{-x}$, the conjecture gives $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$ and a vanishing share of zeros (the paper’s Theorem 1). Letting $\\gamma\\to1$, some row of $\\mathfrak S_n$ would be negative on at least $1-1/e\\approx63.21\\%$ of the classes for every large $n$, and the same holds when zero entries are left out. This would improve the best known lower bound in Other-03 from $56.0\\%$. Lean 4 proves this implication (theorem full_consequences, with PropositionTwo as a hypothesis), and also that for the $1-1/e$ bound alone it is enough to prove the comparison for some families with $\\gamma\\to1$ (maxima_of_approach).",
-"What is proved. Theorem A of the same preprint, checked in Lean 4, proves the comparison $A\\gt0$, $B/(A\\sqrt n)=16/25+o(1)$ off $o(p(n))$ columns for a related fitted family of rows with $r^2/\\sqrt n\\to16/25$, that is $\\gamma=16\\alpha/25\\approx0.8208$, which gives $1-e^{-16\\pi/(25\\sqrt6)}\\approx55.99\\%$. The paper says it does not identify those integer rows with the rows of Section 2, so this is a close cousin, not a case of the conjecture. Lean also proves the typical-column bounds of Lemma 3 for every $\\gamma$ (lemma_three) and that the rows of Section 2 exist, are unique and satisfy $r^2/\\sqrt n\\to\\gamma/\\alpha$.",
-"Status of the argument in the preprint. Sections 2 to 12 of the preprint give a written argument for every $0\\lt\\gamma\\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. The argument has not been checked in Lean or by referees. The Lean estimate behind Theorem A cannot simply be reused above $\\gamma=129\\alpha/200\\approx0.827$ (formal example at $\\gamma=9/10$), which the paper notes is no counterexample.",
+"What it gives. Since $\\mathbb P(f_1\\ge j)=p(n-j)/p(n)$ and $p(n-\\lceil xs\\rceil)/p(n)\\to e^{-x}$, the comparison gives $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$ and a vanishing share of zeros (the paper’s Theorem 1). Letting $\\gamma\\to1$, the best row of $\\mathfrak S_n$ is negative on at least $1-1/e-o(1)$ of the classes, about $63.21\\%$, and the same holds when zero entries are left out. When this question was asked, the best known lower bound in Other-03 was $56.0\\%$. The Lean 4 code of that preprint already proved this implication (theorem full_consequences, with PropositionTwo as a hypothesis), and also that for the $1-1/e$ bound alone it is enough to prove the comparison for some families with $\\gamma\\to1$ (maxima_of_approach).",
+"What was proved before the solution. Theorem A of the same preprint, checked in Lean 4, proves the comparison $A\\gt0$, $B/(A\\sqrt n)=16/25+o(1)$ off $o(p(n))$ columns for a related fitted family of rows with $r^2/\\sqrt n\\to16/25$, that is $\\gamma=16\\alpha/25\\approx0.8208$, which gives $1-e^{-16\\pi/(25\\sqrt6)}\\approx55.99\\%$. The paper says it does not identify those integer rows with the rows of Section 2, so this is a close cousin, not a case of the conjecture. The same Lean code also proves the typical-column bounds of Lemma 3 for every $\\gamma$ (lemma_three) and that the rows of Section 2 exist, are unique and satisfy $r^2/\\sqrt n\\to\\gamma/\\alpha$.",
+"Status of the argument in the preprint, before the solution. Sections 2 to 12 of the preprint of 15 December 2026 give a written argument for every $0\\lt\\gamma\\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. That argument had not been checked in Lean or by referees. The Lean estimate behind Theorem A could not simply be reused above $\\gamma=129\\alpha/200\\approx0.827$ (formal example at $\\gamma=9/10$), which the paper notes is no counterexample. The later solution uses another estimate, and Lean has checked it for every $0\\lt\\gamma\\lt1$.",
 "Checked for this site. The identity $\\mathcal D\\,\\chi^\\lambda(\\mu)=f_1A-B$ was checked against the Murnaghan–Nakayama rule for every row $(H_0^{N_0},\\ldots,H_L^{N_L},1)$ and every column with $f_1\\ge1$ for $n\\le12$ ($1{,}815$ cases, all equal). For $\\lambda=(n-1,1)$ it reads $\\chi=f_1-1$. Small rows do not yet show the pattern ($A$ is often zero or negative), as expected for an asymptotic statement with no explicit threshold for $n$."
 ],
 "source": "Simon Watts, A disproof of OPAC-038 by blocks of equal parts, Zenodo preprint (15 December 2026), Proposition 2 with equations (1)–(3), Section 2 and Lemma 3",
@@ -13053,7 +13053,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "other-20-problem",
-"src": "/assets/long/other-20-problem.js?v=bec9224ba133",
+"src": "/assets/long/other-20-problem.js?v=0dc57ef832d4",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -13064,7 +13064,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "other-20-partial",
-"src": "/assets/long/other-20-partial.js?v=30e55f7f0bed",
+"src": "/assets/long/other-20-partial.js?v=6f6bf22fc32e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
