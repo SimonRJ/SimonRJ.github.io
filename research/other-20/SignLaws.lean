@@ -6,3 +6,4 @@ import SignLaws.Full
 import SignLaws.Interior
 import SignLaws.WreathZero
 import SignLaws.ColumnLimits
+import SignLaws.ShapeCumulants

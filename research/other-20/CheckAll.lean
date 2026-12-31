@@ -16,6 +16,10 @@ import SignLaws
 #print axioms SignLaws.every_row_share
 #check @SignLaws.every_alternating_share
 #print axioms SignLaws.every_alternating_share
+#check @SignLaws.shape_cumulants
+#print axioms SignLaws.shape_cumulants
+#check @SignLaws.Shape.generating
+#print axioms SignLaws.Shape.generating
 #check @SignLaws.Interior.inside
 #print axioms SignLaws.Interior.inside
 #check @SignLaws.wreath_zeros
