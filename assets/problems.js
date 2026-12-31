@@ -9226,7 +9226,7 @@ window.PROBLEMS = [
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
-"note": "Watts, 30 December 2026, published with the Lean source. Not peer reviewed.",
+"note": "Watts, 31 December 2026, published with the Lean source. Not peer reviewed.",
 "url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03"
 },
 "sources": [
@@ -9262,7 +9262,7 @@ window.PROBLEMS = [
 "kind": "lean"
 },
 {
-"title": "Almost every entry can be negative: the extreme rows of the character table",
+"title": "Rows of the character table of the symmetric group with almost all entries negative",
 "meta": "Simon Watts · paper with the Lean source · not peer reviewed",
 "href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf",
 "state": "available",
@@ -9292,7 +9292,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Almost every entry can be negative",
-"meta": "How negative, and how zero, a row of the character table can be · Our own full explanation with 13 pictures and activities",
+"meta": "How negative, and how zero, a row of the character table can be · The full paper with a note for every sentence and formula, and 13 pictures and activities",
 "href": "read/other-03.html",
 "state": "available",
 "badge": "Interactive",
@@ -9470,8 +9470,8 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "S. Watts, Almost every entry can be negative: the extreme rows of the character table, preprint with Lean 4 source, GitHub (30 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
-"bibtex": "@misc{Watts2026negative,\n  author = {Watts, Simon},\n  title = {Almost every entry can be negative: the extreme rows of the character table},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-03},\n  note = {30 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-03}\n}",
+"text": "S. Watts, Rows of the character table of the symmetric group with almost all entries negative, preprint with Lean 4 source, GitHub (31 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
+"bibtex": "@misc{Watts2026negative,\n  author = {Watts, Simon},\n  title = {Rows of the character table of the symmetric group with almost all entries negative},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-03},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-03}\n}",
 "url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
 "pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-03/paper.pdf",
 "checked": true,
@@ -9496,7 +9496,7 @@ window.PROBLEMS = [
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
-"note": "Watts, 30 December 2026, published with the Lean source. Not peer reviewed.",
+"note": "Watts, 31 December 2026, published with the Lean source. Not peer reviewed.",
 "url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04"
 },
 "sources": [
@@ -9529,7 +9529,7 @@ window.PROBLEMS = [
 "kind": "lean"
 },
 {
-"title": "Block rows at every fixed ratio: a proof of Proposition 2",
+"title": "Block partitions and negative character values of the symmetric group",
 "meta": "Simon Watts · paper with the Lean source · not peer reviewed",
 "href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-04/paper.pdf",
 "state": "available",
@@ -9551,7 +9551,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Block rows at every fixed ratio",
-"meta": "Why a row of the character table can be 63.2% negative · Our own full explanation with 15 pictures and activities",
+"meta": "Why a row of the character table can be 63.2% negative · The full paper with a note for every sentence and formula, and 15 pictures and activities",
 "href": "read/other-04.html",
 "state": "available",
 "badge": "Interactive",
@@ -9626,8 +9626,8 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "S. Watts, Block rows at every fixed ratio: a proof of Proposition 2, preprint with Lean 4 source, GitHub (30 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
-"bibtex": "@misc{Watts2026ratio,\n  author = {Watts, Simon},\n  title = {Block rows at every fixed ratio: a proof of Proposition 2},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-04},\n  note = {30 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-04}\n}",
+"text": "S. Watts, Block partitions and negative character values of the symmetric group, preprint with Lean 4 source, GitHub (31 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
+"bibtex": "@misc{Watts2026ratio,\n  author = {Watts, Simon},\n  title = {Block partitions and negative character values of the symmetric group},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-04},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-04}\n}",
 "url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
 "pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-04/paper.pdf",
 "checked": true,

@@ -6,8 +6,11 @@ assets/papers/<slug>-viz.js. Run  python3 research/tools/original_readers.py [sl
 @key value          page details: title, tile, kicker, lede, by, paper, source, pdf, scope, video,
                     skip (shared activities that this reader does not need),
                     own (yes when the paper is by the author of this library)
+                    full (yes when the page holds the whole text of the paper)
 @sym TeX | meaning  one line of the symbol list
 # Heading | note    a section. The short text after the bar goes in the contents strip
+## Heading          a subsection
+[[1]] text          an entry of the list of references
 :: Theorem 1 (Name) | paper: Theorem 3.1 | status: full
                     a statement or proof, closed by a line holding only ::
 $$ ... $$           a formula on its own lines
@@ -31,7 +34,7 @@ STATUS = {'full': 'Proved in full below', 'outline': 'Main steps only', 'quoted'
 CREDIT = re.compile(r"’s? |, \d{4}| and [A-Z]|^(Berlekamp|McNulty|Bencs|Jacobi|Volume)$|[Tt]heorem|formula|rule for|binomial")
 SHORT = {'quoted': 'quoted without proof', 'outline': 'proof sketched', 'later': 'proved in a later section', 'open': 'open'}
 PLAIN = re.compile(r'^(A formula|The formula|The product|The middle|Splitting|Cutting|Main theorem|Garvan’s equal|Haglund’s sum|Kostant’s sums|Brylawski|McMullen’s|Pieri rule for)')
-KINDS = 'Theorem|Lemma|Proposition|Corollary|Definition|Example|Remark|Conjecture|Question|Proof|Algorithm|Fact|Claim'
+KINDS = 'Construction|Theorem|Lemma|Proposition|Corollary|Definition|Example|Remark|Conjecture|Question|Proof|Algorithm|Fact|Claim'
 MATH = re.compile(r'(?<!\\)\$((?:[^$\\]|\\.)+)\$')
 
 
@@ -185,6 +188,16 @@ class Reader:
                 self.road.append([key, re.sub(r'^\d+\.\s*', '', row[0]), row[1] if len(row) > 1 else ''])
                 if self.road[1:]: out.append('</section>')
                 out.append(f'<section class="osec"><h2 class="r" data-r="{key}" id="sec{len(self.road)}">{inline(row[0])}</h2>')
+            elif l.startswith('## '):
+                row = cells(l[3:]); self.i += 1
+                whole, _ = self.peek()
+                if not whole: self.bad('a subsection needs a note')
+                key = self.new('h'); self.note(key, 'Section', whole)
+                out.append(f'<h3 class="r" data-r="{key}">{inline(row[0])}</h3>')
+            elif l.startswith('[['):
+                n, t = re.match(r'\[\[(\d+)\]\] (.*)', l).groups(); self.i += 1
+                self.tex += MATH.findall(t)
+                out.append(f'<p class="references" id="ref{n}">[{n}] {inline(t)}</p>')
             elif l.startswith(':: '):
                 row = cells(l[3:]); self.i += 1
                 k = re.match(KINDS, row[0])
@@ -200,8 +213,8 @@ class Reader:
                 if 'paper' in info: more.append('In the paper: '+esc(info['paper'])+'.')
                 if st and not (st == 'full' and k[0] in ('Proof', 'Example', 'Remark')): more.append(STATUS[st]+'.')
                 if more: self.notes[key]['note'] = ' '.join(more)
-                name, mark, said = row[0], [], ''
-                m = re.match(r'(.*?) \((.*)\)$', name)
+                name, mark, said = row[0].split(' = ')[-1], [], ''   # Proof = the words that the paper prints
+                m = re.match(r'(.*?) \((.*)\)$', name) if ' = ' not in row[0] else None
                 if m:
                     name = m[1]
                     if k[0] == 'Proof' or CREDIT.search(m[2]) and not PLAIN.search(m[2]): mark.append(inline(m[2]))
@@ -276,7 +289,7 @@ class Reader:
                     out.append(f'<div class="otable"><table>{body}</table></div>')
             else:
                 body = [l]; self.i += 1
-                while self.i < len(self.lines) and self.lines[self.i].strip() and not re.match(r'([?~!#%@|] |::|\$\$|- |\d+\. |!)', self.lines[self.i]):
+                while self.i < len(self.lines) and self.lines[self.i].strip() and not re.match(r'(\[\[|##? |[?~!#%@|] |::|\$\$|- |\d+\. |!)', self.lines[self.i]):
                     body.append(self.lines[self.i].rstrip()); self.i += 1
                 whole, parts = self.peek()
                 if not whole and not parts: self.bad('a paragraph needs a note')
@@ -290,7 +303,7 @@ class Reader:
         pid = slug.upper() if not slug.startswith(('stanley', 'other')) else slug.capitalize()
         front = dict(kind='Front page', head='How to use this page', say=inline(m['lede'], False)+' Tap any sentence, formula or box for a plain explanation.', why=inline(m['scope'], False))
         notes = {'front': front, 'title': dict(kind='Title', head=inline(m['title'], False), say=inline(m['lede'], False)),
-                 'authors': dict(kind='Credit', head='Whose work is this?', say=inline(m['paper'], False)+('. Simon Watts also runs this library, so this page explains his own work.' if m.get('own') else '. The results belong to the authors. The words, pictures and order of explanation on this page are ours.'))}
+                 'authors': dict(kind='Credit', head='Whose work is this?', say=inline(m['paper'], False)+('. Simon Watts also runs this library, so this page explains the author’s own work.' if m.get('own') else '. The results belong to the authors. The words, pictures and order of explanation on this page are ours.'))}
         notes.update(self.notes)
         # A symbol points at the first region that shows it.
         gloss = []
@@ -350,9 +363,9 @@ class Reader:
 
 <div class="reader">
  <article class="sheet" id="paper" tabindex="-1">
-  <p class="copynote">{('A guide to '+inline(m['paper'], False)+'. The author of the paper also runs this library.') if m.get('own') else ('An independent explanation written by this library. It explains the results of '+inline(m['paper'], False)+'. It does not reproduce the paper, whose authors have not reviewed or endorsed this page.')} The notes beside the text say which result of the paper is meant. Compare them with <a href="{src}" {link}>the original ↗</a>.</p>
+  <p class="copynote">{('The full text of '+inline(m['paper'], False)+'. The author of the paper also runs this library. Line breaks and page breaks differ from the PDF, and the drawings of the paper are replaced by pictures that you can play with. The explanations are not part of the paper.') if m.get('full') else ('A guide to '+inline(m['paper'], False)+'. The author of the paper also runs this library.') if m.get('own') else ('An independent explanation written by this library. It explains the results of '+inline(m['paper'], False)+'. It does not reproduce the paper, whose authors have not reviewed or endorsed this page.')} {'Compare it with' if m.get('full') else 'The notes beside the text say which result of the paper is meant. Compare them with'} <a href="{src}" {link}>the original ↗</a>.</p>
   <p id="loading" role="status">Preparing the explanation…</p>
-  <div id="transcript"><h1 class="title">{esc(formal)}</h1><p class="author">{esc(m['by'])}</p><p class="date">An independent exposition by the OPAC and Stanley Problems library</p><section class="abstract"><h2 class="unnumbered" id="abstract">Abstract</h2><p>{inline(m['abstract'])}</p></section><div class="tp-foot"><div>{inline(m['scope'])}</div></div>{body}<section class="osec"><h2 class="unnumbered">Reference</h2><p>[1] {inline(m['paper'])}. <a {link} href="{src}">Original paper</a>.</p></section></div>
+  <div id="transcript"><h1 class="title">{esc(formal)}</h1><p class="author">{esc(m['by'])}</p><p class="date">{esc(m['date']) if m.get('full') else 'An independent exposition by the OPAC and Stanley Problems library'}</p><section class="abstract"><h2 class="unnumbered" id="abstract">Abstract</h2><p>{inline(m['abstract'])}</p></section><div class="tp-foot"><div>{inline(m['scope'])}</div></div>{body}{'' if m.get('full') else f'<section class="osec"><h2 class="unnumbered">Reference</h2><p>[1] {inline(m["paper"])}. <a {link} href="{src}">Original paper</a>.</p></section>'}</div>
  </article>
  <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside>
 </div>
@@ -365,13 +378,13 @@ class Reader:
 
 def register(slug, m, pictures):
     """Keep the rights page and the problem tile in step with the reader."""
-    pid = slug.upper()
+    pid, kind = slug.upper(), 'Full text by the author, with our notes' if m.get('full') else 'Our own explanation'
     page = ROOT/'rights/index.html'; t = page.read_text(encoding='utf-8')
-    t, n = re.subn(r'(<article><a href="/read/%s\.html">[^<]*</a><div>)(?:Independent[^·]*|Our own explanation) ·' % slug, r'\1Our own explanation ·', t)
+    t, n = re.subn(r'(<article><a href="/read/%s\.html">[^<]*</a><div>)(?:Independent[^·]*|Our own explanation|Full text by[^·]*) ·' % slug, r'\1'+kind+' ·', t)
     if n != 1: raise SystemExit(slug+': no guide entry on the rights page')
     page.write_text(t, encoding='utf-8')
     title = re.sub(r'[$*]', '', m['title'])
-    meta = f"{m['tile']} · Our own full explanation with {pictures} pictures and activities"
+    meta = f"{m['tile']} · "+(f'The full paper with a note for every sentence and formula, and {pictures} pictures and activities' if m.get('full') else f'Our own full explanation with {pictures} pictures and activities')
     old = []
     def update(tiles):
         for tile in tiles:

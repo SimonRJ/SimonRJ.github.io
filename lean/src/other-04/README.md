@@ -31,6 +31,12 @@ The files in `Contour/` adapt the contour proof of OPAC-038. `Contour/Setup.lean
 assumption of the result: `Contour/AllRatios.lean` constructs the instances and no `Setup` occurs in the final theorems.
 The columns that are left out are those of Lemma 3 of the preprint and two more sets, whose shares also tend to 0.
 
+## The paper
+
+*Block partitions and negative character values of the symmetric group*, Simon Watts, 31 December 2026 ([PDF](paper.pdf), [TeX source](paper.tex); complete proofs, 26 pages). The TeX source is one
+file with the references inside. It compiles with pdfLaTeX and needs no other file. The last section says which statements are checked
+in Lean and which are not.
+
 ## Check it yourself
 
 Lean 4.19.0 and Mathlib 4.19.0. Keep the folder next to `opac-038`, as in this repository.
@@ -46,4 +52,4 @@ The last command sends every definition and proof between Mathlib and the final 
 Its result is saved in `kernel-replay.txt`, and the axiom report in `axioms.txt`. The final theorems depend only on
 `propext`, `Classical.choice` and `Quot.sound`.
 
-**Status.** Checked by Lean on 30 December 2026. Not peer reviewed.
+**Status.** Checked by Lean on 30 December 2026. Paper of 31 December 2026. Not peer reviewed.

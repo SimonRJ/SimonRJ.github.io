@@ -31,6 +31,12 @@ The long parts of the rows come from [other-04](../other-04), which uses [opac-0
 eight short parts and the study of the random function come from an earlier manuscript, which adapts a draft called
 Hopkins-Limit-Review-v6.
 
+## The paper
+
+*Rows of the character table of the symmetric group with almost all entries negative*, Simon Watts, 31 December 2026 ([PDF](paper.pdf), [TeX source](paper.tex); complete proofs, 17 pages). The TeX source is one
+file with the references inside. It compiles with pdfLaTeX and needs no other file. The last section says which statements are checked
+in Lean and which are not.
+
 ## Check it yourself
 
 Lean 4.19.0 and Mathlib 4.19.0. Keep the folder next to `other-04` and `opac-038`, as in this repository.
@@ -46,4 +52,4 @@ The last command sends every definition and proof between Mathlib and the final 
 Its result is saved in `kernel-replay.txt`, and the axiom report in `axioms.txt`. The final theorems depend only on
 `propext`, `Classical.choice` and `Quot.sound`.
 
-**Status.** Checked by Lean on 30 December 2026. Not peer reviewed.
+**Status.** Checked by Lean on 30 December 2026. Paper of 31 December 2026. Not peer reviewed.
