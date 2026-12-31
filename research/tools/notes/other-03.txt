@@ -1189,7 +1189,7 @@ Add both bounds | The function is the polynomial plus the error. | So we know a 
 = 1bnu8ysz | |H(z)|\ll_CN^{-1}(4e)^J+N^{-7/16}\Bigl(\frac27\Bigr)^J=o(N^{-11/20}),
 The function is small everywhere | So the function would be almost constant on the whole small disc, not only on the path. | Without the path we only know that $H$ is at most a constant times $N^{-7/16}$. Now it is much smaller. | orders@40
 = 1eu69291q | because  1-\frac1{10}\log(4e)>\frac{11}{20}  and  \frac7{16}+\frac1{10
-Two comparisons | The number of points was chosen such that both terms are small enough. | $1-0.239=0.761$ and $0.4375+0.125=0.5628$. Both are larger than $0.55$. | orders@40
+Two comparisons | The number of points was chosen such that both terms are small enough. | $1-0.239=0.761$ and $0.4375+0.1253=0.5628$. Both are larger than $0.55$. | orders@40
 > $\log(4e)=1.386+1=2.386$ | Natural logarithms.
 > $\log\tfrac72\approx1.253$ | The gain for each point.
 = 13a668h1a | Choose an angle  \theta  of the mesh with  |\theta-\arg z_*|\le1/(64N)
@@ -1607,9 +1607,9 @@ A long part gives a zero | A strip that is longer than every hook cannot be remo
 = ksudvpe | Let  m\ge1  be fixed.
 A fixed number m | We look at $m$ sizes just above $4\sqrt n$. | Later $m$ grows. First it is fixed, so that the limit formula can be used. | ie@200
 = 1thsyfw4l | If  \mu  is uniformly distributed on the partitions of  n , then the p
-The chance that some of them occur | Remove these parts. The formula for $p(n)$ gives the limit. | $e^{-4\alpha}\approx0.0059$. | ie@1
+The chance that some of them occur | Remove these parts. The formula for $p(n)$ gives the limit. | $e^{-4\alpha}\approx0.00592$. | ie@1
 > $\frac{p(n-k)}{p(n)}\approx e^{-\alpha k/\sqrt n},\quad k\approx4\sqrt n$ | The formula for one part. The result is $e^{-4\alpha}$.
-> $e^{-4\cdot1.2825}=e^{-5.13}\approx0.0059$ | About 6 columns in a thousand contain a given one of these sizes.
+> $e^{-4\cdot1.2825}=e^{-5.13}\approx0.00592$ | About 6 columns in a thousand contain a given one of these sizes.
 = uae9mu2a | By inclusion and exclusion the probability that none of the numbers  a
 Inclusion and exclusion | We compute the chance that none of the $m$ sizes occurs. |  | ie@200
 > $1-(a_1+a_2)+a_{12}$ | Two sizes: columns with both were subtracted twice, so they are added once.
@@ -1617,7 +1617,7 @@ Inclusion and exclusion | We compute the chance that none of the $m$ sizes occur
 The binomial formula | The sum is a power. | For $m=1000$ it is about $0.0027$. Each of the $m$ sizes is missing with the chance $1-e^{-4\alpha}$, as if they were independent. | ie@200
 = 19soesw29 | Therefore  \limsup_{n\to\infty}(1-M_0(n))\le(1-e^{-4\alpha})^m  for ev
 Let m grow | The share of entries that are not zero is below every such power. So it tends to 0. |  | ie@400
-> $m=777:\quad(1-0.0059)^{777}\approx0.99\%$ | With this many sizes fewer than 1% of the columns can escape.
+> $m=777:\quad(1-0.00592)^{777}\approx0.99\%$ | With this many sizes fewer than 1% of the columns can escape.
 = 1wj202ms | block 10. The formal verification
 What the computer has checked | This section says which statements were checked and how. | It also says honestly where the formal proof differs from the paper. | plan@lean:0
 = 1imphcg1k | Theorems 1.1 and 1.2 have been verified in Lean 4.19.0 with Mathlib 4.

@@ -9551,7 +9551,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Block rows at every fixed ratio",
-"meta": "Why a row of the character table can be 63.2% negative · The full paper with a note for every sentence and formula, and 15 pictures and activities",
+"meta": "Why a row of the character table can be 63.2% negative · The full paper with a note for every sentence and formula, and 53 pictures and activities",
 "href": "read/other-04.html",
 "state": "available",
 "badge": "Interactive",
