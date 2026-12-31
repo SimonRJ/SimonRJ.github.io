@@ -27,7 +27,7 @@ MATH = re.compile(r'(\$\$[\s\S]+?\$\$|\$(?:[^$\\]|\\.)+\$)')
 def cells(line):
     hold = []
     def keep(m): hold.append(m[0]); return '\x01%d\x01' % (len(hold)-1)
-    return [re.sub('\x01(\\d+)\x01', lambda m: hold[int(m[1])], p).strip() for p in re.split(r'\s\|\s', MATH.sub(keep, line)+' ')]
+    return [re.sub('\x01(\\d+)\x01', lambda m: hold[int(m[1])], p).strip() for p in re.split(r'\s\|(?=\s)', MATH.sub(keep, line)+' ')]
 
 
 def safe(s):

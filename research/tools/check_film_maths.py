@@ -120,6 +120,15 @@ def _(f):
     for n in range(4, 31): assert any(all(h % 4 for h in hooks(l)) for l in parts(n))      # a shape with no strip of 4 for every size
     for n, v in f['with4']: assert abs(v-(1-ways(n, lambda k: k % 4)/ways(n))) < 1e-12
     assert abs(f['limit']-(1-math.exp(-16*math.pi/(25*math.sqrt(6))))) < 1e-12 and int(f['limit']*1e4) == 5599
+    def sign_of(L, a):        # the entry's sign is that of h_(L-1) at the pair of mirror points times h_(L-3) at three points above and three below
+        w = [complex(math.cos(a), math.sin(a)), complex(math.cos(a), -math.sin(a))]
+        def h(d, pts):
+            c = [1]+[0]*d
+            for z in pts:
+                for i in range(1, d+1): c[i] += z*c[i-1]
+            return c[d].real
+        return h(L-1, w)*h(L-3, w*3)
+    for L, v in f['waves']: assert abs(v-sum(sign_of(L, (i+.5)*math.pi/300) < 0 for i in range(300))/300) < 1e-9
 
 @check('other-04')
 def _(f):
