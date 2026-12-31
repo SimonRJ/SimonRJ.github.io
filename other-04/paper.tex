@@ -1,228 +1,1172 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,margin=27mm]{geometry}
-\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
-\usepackage[hidelinks]{hyperref}
-\newcommand{\lt}{<}\newcommand{\gt}{>}
-\newcommand{\leanname}[1]{\hfill{\footnotesize\normalfont Lean: \texttt{#1}}\par\noindent\ignorespaces}
-\newenvironment{stated}[2]{\par\medskip\noindent\textbf{#1 (#2).}}{\par\medskip}
-\setlength{\emergencystretch}{3em}
-\hypersetup{pdftitle={Block rows at every fixed ratio: a proof of Proposition 2}}
-\title{Block rows at every fixed ratio: a proof of Proposition 2}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Block partitions and negative character values of the symmetric group},
+ pdfauthor={Simon Watts},
+ pdfkeywords={symmetric group, irreducible characters, random partitions, constant terms, saddle point method, Lean}}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sn}{\mathfrak{S}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\maj}{\mathrm{maj}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Block partitions and negative character values]{Block partitions and negative character values\\ of the symmetric group}
 \author{Simon Watts}
-\date{30 December 2026}
+\thanks{ORCID: 0009-0008-1527-2953.}
+\date{31 December 2026}
+\subjclass[2020]{Primary 20C30; Secondary 05E10, 05A17, 60C05}
+\keywords{symmetric group, irreducible characters, random partitions, constant terms, saddle point method, formal verification}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-Proposition 2 of the OPAC-038 preprint compares two constant terms attached to a row built from blocks of equal parts. It was proved there for a related family at one ratio. We prove it for every fixed ratio $0\lt\gamma\lt1$ and for the exact integer rows of Section 2 of that preprint. As a consequence, for every large $n$ some row of the character table of $\mathfrak S_n$ is negative on almost $63.2\%$ of all conjugacy classes. Every step is checked by the Lean 4 kernel without open assumptions. This paper has not been refereed.
+We count, for a fixed irreducible character of the symmetric group $\Sn_n$, the conjugacy classes on which it is negative, each class with weight one. For every $\gamma\in(0,1)$ we construct partitions $\lambda_n$ of $n$, made of blocks of equal parts and one part equal to $1$, such that the proportion of negative values of $\chi^{\lambda_n}$ tends to $1-e^{-\gamma}$ and the proportion of zeros tends to $0$. Consequently, for every $\varepsilon>0$ and all large $n$, some row of the character table of $\Sn_n$ is negative on more than $1-1/e-\varepsilon$ of the classes, whereas the sign character is negative on about one half of them. The proof compares two constant terms attached to the Frobenius formula. We put the variables on nested circles, remove the first variation of the logarithm of the integrand by a complex change of variables, and show that every configuration away from the centre is exponentially small. This proves Proposition~2 of an earlier preprint of the author, where the comparison was verified at a single value of $\gamma$. The theorem and its consequences have been verified in the Lean~4 proof assistant.
 \end{abstract}
 
-\section*{What is proved here}
-Sections 2, 3 and 8 are complete proofs. Sections 4 to 7 give the main steps of a long estimate, with the inequalities that decide it. The complete argument, with every error term, is the Lean 4 project that accompanies this paper. The result has not been refereed. The earlier manuscript for this problem adapts parts of a draft called Hopkins-Limit-Review-v6. The proof here takes a different route through the main estimate.
+\maketitle
 
-\section*{Notation}
-\begin{description}\setlength{\itemsep}{0pt}
-\item[$n$] The degree. The table for $n$ has $p(n)$ rows and $p(n)$ columns.
-\item[$p(n)$] The number of partitions of $n$: the ways to write $n$ as a sum of positive whole numbers.
-\item[$\chi^\lambda(\mu)$] The entry of the table in row $\lambda$ and column $\mu$.
-\item[$f_k$] How many parts of the column $\mu$ are equal to $k$. So $f_1$ counts the ones.
-\item[$\alpha$] The number $\pi/\sqrt6\approx1.2825$.
-\item[$s$] The natural size $\sqrt n/\alpha$ of a typical column.
-\item[$\gamma$] The ratio, or dial setting: a fixed number between 0 and 1.
-\item[$r$] The number of rows of boxes in $\lambda$, without the last single box.
-\item[$N_l$] The number of equal parts in block $l$.
-\item[$H_l$] The common size of the parts in block $l$.
-\item[$d_l$] The depth of block $l$: its circle has radius $e^{-d_l}$.
-\item[$A$] The first constant term.
-\item[$B$] The second constant term, with the extra factor $S_1S_{-1}$.
-\item[$S_k$] The power sum $z_1^k+\dots+z_r^k$.
-\end{description}
+\section{Introduction}
 
+\subsection{The question and the main result}
+Let $\chi^\lambda$ be the irreducible character of the symmetric group $\Sn_n$ indexed by the partition $\lambda$ of $n$, and write $\chi^\lambda(\mu)$ for its value on the class of cycle type $\mu$. The character table of $\Sn_n$ is the square array of the integers $\chi^\lambda(\mu)$. It has $p(n)$ rows and $p(n)$ columns, where $p(n)$ is the number of partitions of $n$. For $\lambda\vdash n$ put
+\[
+ N_-(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)<0\},\qquad
+ N_0(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)=0\}.
+\]
+Every class counts once, whatever its size. The sign character is negative on exactly $\tfrac12(p(n)-q(n))$ classes, where $q(n)$ is the number of partitions of $n$ into distinct odd parts, and $q(n)/p(n)\to0$. Hopkins \cite{HopkinsMO,HopkinsOPAC} asked in 2022 whether the sign character maximises $N_-$ for all large $n$.
 
-\section{The question}
-The \emph{character table} of the symmetric group $\mathfrak S_n$ is a square of whole numbers. A row $\lambda$ and a column $\mu$ are partitions of $n$. The entry is written $\chi^\lambda(\mu)$. We count how many entries of a row are negative, and every column counts once, whatever its size.
+The preprint \cite{WattsBlocks} answered this question in the negative. For all large $n$ it gives partitions of $n$ whose characters are negative on a proportion of the classes that tends to $1-\exp(-16\pi/(25\sqrt6))=0.5599\ldots$, with a proof verified in Lean. It also describes a family of partitions with a parameter $\gamma\in(0,1)$ and shows that a comparison of two constant terms, stated there as Proposition~2, would raise the proportion to $1-e^{-\gamma}$. In this paper we prove that comparison for every $\gamma\in(0,1)$.
 
-It was natural to ask whether the sign row always wins. The OPAC-038 preprint answered no: for every large $n$ there is a row that is about $56.0\%$ negative. The same preprint described a whole family of rows, one for each \emph{ratio} $\gamma$ between 0 and 1. It proved that these rows would do even better if one comparison of two numbers held. That comparison is its Proposition 2.
+\begin{theorem}\label{thm:main}
+Let $0<\gamma<1$, and let $\lambda_n\vdash n$ be the partitions of Construction~\ref{con:rows}, which are defined for all large $n$. Then
+\[
+ \lim_{n\to\infty}\frac{N_-(\lambda_n)}{p(n)}=1-e^{-\gamma},\qquad
+ \lim_{n\to\infty}\frac{N_0(\lambda_n)}{p(n)}=0 .
+\]
+The number of parts of $\lambda_n$ is asymptotic to $(\gamma\sqrt6/\pi)^{1/2}\,n^{1/4}$.
+\end{theorem}
 
+\begin{corollary}\label{cor:max}
+We have
+\[
+ \liminf_{n\to\infty}\max_{\lambda\vdash n}\frac{N_-(\lambda)}{p(n)}\ \ge\ 1-\frac1e=0.6321\ldots .
+\]
+The same bound holds for the maximum of $N_-(\lambda)/(p(n)-N_0(\lambda))$.
+\end{corollary}
 
-\begin{stated}{Theorem 1}{Proposition 2, now proved}\leanname{proposition\_two}
-Fix $0\lt\gamma\lt1$ and let $\lambda_n$ be the block rows of Section 2 below. There are exceptional columns, a vanishing share of all $p(n)$, such that for every other column $\mu$ there is a number $\mathcal M_\mu\gt0$ with
-
-\[A=(1+o(1))\,\mathcal M_\mu,\qquad B-r^2A=o(\sqrt n)\,\mathcal M_\mu.\]
-\end{stated}
-
-\begin{stated}{Theorem 2}{The share of negative entries}\leanname{negative\_limit}
-For the same rows, as $n\to\infty$,
-
-\[\frac{\#\{\mu:\chi^{\lambda_n}(\mu)\lt0\}}{p(n)}\longrightarrow1-e^{-\gamma}.\]
-Hence for every $\varepsilon\gt0$ and every large $n$ some row is negative on more than $1-\frac1e-\varepsilon$ of the columns.
-
-\end{stated}
-
-
-\section{The rows}
-The row $\lambda_n$ is a list of blocks. Block $l$ consists of $N_l$ parts, all equal to $H_l$. At the end stands a single box:
-
-\[\lambda_n=\bigl(\underbrace{H_0,\dots,H_0}_{N_0},\underbrace{H_1,\dots,H_1}_{N_1},\dots,\underbrace{H_L,\dots,H_L}_{N_L},1\bigr).\]
-Everything is fixed by simple rules. Put $M=\sqrt n$, $T=\log M$ and $v=T^{-1/3}$.
-
-\begin{itemize}
-\item $N_0$ is the largest power of two that is at most $\sqrt M/T^5$.
-\item $N_1$ is an odd number close to $vN_0$.
-\item Every later block has $\lceil v(N_0+\dots+N_{l-1})\rceil$ parts.
-\item We stop as soon as the number $r$ of parts reaches $\sqrt{\gamma s}$, where $s=\sqrt n/\alpha$.
-\end{itemize}
-The part sizes are the whole numbers next to
-
-\[\frac1{d_l}\Bigl(s\,\frac{\log(1+N_l/R_l)}{N_l}-R_l\Bigr),\qquad R_l=N_0+\dots+N_{l-1},\qquad d_l=M^{-\frac23+\frac{l}{3(L+1)}}.\]
-At the end $H_1$ is raised by less than $N_0$ so that all parts add up to $n$. This is possible because $N_0$ is a power of two and $N_1$ is odd.
-
-
-
-\section{Two constant terms}
-Use $r$ variables $z_1,\dots,z_r$, one for each part of $\lambda$ except the last. Write $b_1=f_1-1$ and $b_k=f_k$ for $k\geq2$. Variables of the same block are treated alike. Put
-
-\[F=\prod_i z_i^{-h_i}\;\prod_{k}S_k^{b_k}\prod_{\text{earlier}\lt\text{later block}}\Bigl(1-\frac{z_j}{z_i}\Bigr)\prod_{\text{same block}}\Bigl(1-\frac{z_j}{z_i}\Bigr)\Bigl(1-\frac{z_i}{z_j}\Bigr).\]
-Let $A$ be the constant term of $F$, that is the coefficient of $z_1^0\cdots z_r^0$. Let $B$ be the constant term of $S_1S_{-1}F$.
-
-
-\begin{stated}{Lemma 3}{One entry from two numbers}\leanname{identity, paired}
-If the column has $f_1\geq1$ ones, then
-
-\[N_0!\,N_1!\cdots N_L!\;\chi^{\lambda}(\mu)=f_1A-B.\]
-\end{stated}
-
-\begin{proof}[Proof]
-Frobenius' formula writes $\chi^\lambda(\mu)$ as the constant term of
-
-\[w^{-1}\prod_iz_i^{-h_i}\prod_k(S_k+w^k)^{f_k}\prod_{i\lt j}\Bigl(1-\frac{z_j}{z_i}\Bigr)\prod_i\Bigl(1-\frac w{z_i}\Bigr).\]
-The coefficient of $w$ comes from two places. A factor $(S_1+w)^{f_1}$ gives $f_1S_1^{f_1-1}$. The last product gives $-(1/z_1+\dots+1/z_r)=-S_{-1}$. Together they give
-
-\[\bigl(f_1-S_1S_{-1}\bigr)S_1^{f_1-1}\prod_{k\geq2}S_k^{f_k}.\]
-Within one block the rest of the expression does not change when variables are exchanged. So we may average over the $N_l!$ orders of each block. This average turns $\prod_{i\lt j}(1-z_j/z_i)$ into the same product times its mirror image, divided by $N_l!$. The result is the formula.
-
+\begin{proof}
+For fixed $\gamma$ the first lower limit is at least $1-e^{-\gamma}$ by Theorem~\ref{thm:main}. Now let $\gamma$ increase to $1$. For the second statement note that $N_-(\lambda)/(p(n)-N_0(\lambda))\ge N_-(\lambda)/p(n)$. The denominator is positive because $\chi^\lambda(1^n)>0$.
 \end{proof}
 
+The second quotient in Corollary~\ref{cor:max} counts the negative entries among the nonzero ones. The problem of maximising it is attributed to A.~Miller in \cite{HopkinsOPAC}. The exact constant $1-1/e$ belongs to the present family of partitions. In the companion paper \cite{WattsRows} eight further parts are added to the partitions constructed here, and the resulting rows are negative on a proportion of the classes that tends to $1$. The estimates proved in Sections~\ref{sec:columns}--\ref{sec:sum} are used there. For this reason we state the exterior estimate, Theorem~\ref{thm:patterns}, in a form that is slightly stronger than what Theorem~\ref{thm:main} requires.
 
-\section{A typical column}
-Choose a column at random, with all $p(n)$ partitions equally likely. Then the number $f_k$ of parts $k$ is about $s/k$ times a random number with mean 1. These random numbers are nearly independent and follow the exponential law, as long as $k$ is much smaller than $\sqrt n$.
+The distribution of zeros and the divisibility of character values have been studied extensively. See \cite{Miller14,Miller19,PS,McSpiritOno}. Much less seems to be known about signs.
 
+\subsection{The comparison of two constant terms}
+Fix $\gamma\in(0,1)$ and let
+\[
+ \lambda=\lambda_n=(H_0^{N_0},H_1^{N_1},\dots,H_L^{N_L},1),\qquad r=N_0+\dots+N_L,
+\]
+be the partition of Construction~\ref{con:rows}. Divide the indices $1,\dots,r$ into consecutive blocks $I_0,\dots,I_L$ with $|I_l|=N_l$, let $l(i)$ be the block of $i$, and put $h_i=H_{l(i)}$. For a partition $\mu$ of $n$ let $f_k$ be the number of its parts equal to $k$. When $f_1\ge1$ put $b_1=f_1-1$ and $b_k=f_k$ for $k\ge2$. For variables $z_1,\dots,z_r$ let $S_k=\sum_i z_i^k$ for $k\in\Z$, and define
+\begin{equation}\label{eq:F}
+ F=\prod_{i=1}^r z_i^{-h_i}\prod_{k\ge1}S_k^{b_k}
+   \prod_{l(i)<l(j)}\Bigl(1-\frac{z_j}{z_i}\Bigr)
+   \prod_{\substack{i<j\\ l(i)=l(j)}}\Bigl(1-\frac{z_j}{z_i}\Bigr)\Bigl(1-\frac{z_i}{z_j}\Bigr).
+\end{equation}
+Write $\CT G$ for the constant term of a Laurent polynomial $G$ and put
+\begin{equation}\label{eq:AB}
+ A=\CT F,\qquad B=\CT(QF),\qquad Q=S_1S_{-1}.
+\end{equation}
+Lemma~\ref{lem:frobenius} below gives the identity $N_0!\cdots N_L!\;\chi^\lambda(\mu)=f_1A-B$. The sign of $\chi^\lambda(\mu)$ is therefore decided by the comparison of $f_1$ with $B/A$ as soon as $A>0$.
 
-\begin{stated}{Lemma 4}{Good columns}\leanname{lemma\_three}
-Outside a vanishing share of the columns, $f_1\geq1$, no part is much longer than $\sqrt n\log n$, and the following hold up to a factor that tends to 1.
+\begin{theorem}\label{thm:compare}
+Let $0<\gamma<1$. There are sets $\mathcal G_n$ of partitions of $n$ with $|\mathcal G_n|=(1-o(1))p(n)$, and positive real numbers $\cM_\mu$ for $\mu\in\mathcal G_n$, such that, uniformly for $\mu\in\mathcal G_n$,
+\begin{equation}\label{eq:compare}
+ A=(1+o(1))\cM_\mu,\qquad B-r^2A=o(\sqrt n)\,\cM_\mu .
+\end{equation}
+More precisely,
+\begin{equation}\label{eq:refined}
+ \frac BA=r^2+(1+o(1))\,N_L\,(r-N_L)\,d_L^{\,2},
+\end{equation}
+where $d_L=n^{-1/6-1/(6(L+1))}$ is the number defined in \eqref{eq:depths}.
+\end{theorem}
 
-\begin{enumerate}
-\item For every $j$ up to $K=M^{17/20}$ the sum $\sum_{k\leq j}kb_k$ is $js$, with a small error.
-\item The large parts satisfy $\sum_{k\gt K}k^2b_k\asymp M^3$.
-\item For all angles $u$ and all $t$ between $\frac12M^{-2/3}$ and $2M^{-1/3}$
+The correction term in \eqref{eq:refined} is of order $n^{1/6+o(1)}$, so that \eqref{eq:refined} contains the second estimate of \eqref{eq:compare}. The set $\mathcal G_n$ is described in Lemma~\ref{lem:columns}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from \eqref{eq:compare}]
+Put $\alpha=\pi/\sqrt6$ and $s=\sqrt n/\alpha$. By \eqref{eq:counts} below, $r^2/s\to\gamma$. This gives the number of parts, which is $r+1$. The numbers $A$ and $B$ are real, and by \eqref{eq:compare} we have $A>0$ and $B/(sA)=\gamma+o(1)$ uniformly on $\mathcal G_n$ for large $n$. Let $0<\varepsilon<\min(\gamma,1-\gamma)$. For large $n$ and $\mu\in\mathcal G_n$, the identity $N_0!\cdots N_L!\,\chi^{\lambda_n}(\mu)=f_1A-B$ shows that $\chi^{\lambda_n}(\mu)<0$ if $f_1<(\gamma-\varepsilon)s$ and $\chi^{\lambda_n}(\mu)>0$ if $f_1>(\gamma+\varepsilon)s$.
+
+Choose $\mu$ uniformly among the partitions of $n$. Deleting $j$ parts equal to $1$ is a bijection from the partitions of $n$ with $f_1\ge j$ to the partitions of $n-j$. Hence
+\begin{equation}\label{eq:ones}
+ \Prb(f_1\ge j)=\frac{p(n-j)}{p(n)} ,
+\end{equation}
+and the Hardy--Ramanujan formula $p(n)\sim e^{2\alpha\sqrt n}/(4\sqrt3\,n)$ gives $\Prb(f_1\ge xs)\to e^{-x}$ for every fixed $x\ge0$. Therefore
+\[
+ 1-e^{-(\gamma-\varepsilon)}\le\liminf_{n\to\infty}\frac{N_-(\lambda_n)}{p(n)}
+ \le\limsup_{n\to\infty}\frac{N_-(\lambda_n)}{p(n)}\le1-e^{-(\gamma+\varepsilon)},
+\]
+and the proportion of zeros has upper limit at most $e^{-(\gamma-\varepsilon)}-e^{-(\gamma+\varepsilon)}$. Let $\varepsilon\to0$.
+\end{proof}
+
+\subsection{Outline of the proof}
+The constant term $A$ is an average of $F$ over a product of circles, and we are free to choose the radii. We put the variables of the block $I_l$ on the circle of radius $e^{-d_l}$, where $d_0=0$ and $d_1<\dots<d_L$ are widely separated powers of $n$ between $n^{-1/3}$ and $n^{-1/6}$. All power sums are large when the variables have a common argument. Near such a point, $\log F$ is close to a quadratic form in the angles, and the factors between equal parts turn the integral into a product of partition functions of Gaussian unitary ensembles restricted to a box. There are three difficulties.
+
+\emph{The linear terms.} The number of variables grows with $n$. A small linear term in the exponent is therefore multiplied by a large factor. We remove it by a holomorphic change of variables $x\mapsto x+u_l(x)$ in each block. The functions $u_l$ solve an exact fixed point equation, which says that the first variation of the logarithm of the integrand, including the Jacobian, vanishes at the mean distribution of the ensemble (Section~\ref{sec:transport}).
+
+\emph{Uniformity in the exterior.} Away from the centre some variables are displaced. The factors $1-z_j/z_i$ between different blocks may increase, whereas the power sums decrease. Lemma~\ref{lem:pair} shows that the loss exceeds the gain for each pair of variables by a fixed proportion. This is the point where $\gamma<1$ is needed. The gain has the coefficient $\frac12$, the loss has the coefficient $s/(2r^2)\sim1/(2\gamma)$.
+
+\emph{Bookkeeping.} The number of variables is not bounded, so that a loss of a constant factor for each \emph{retained} variable would be fatal. We compare a configuration with a reference configuration in which each displaced variable is moved back to the centre. All errors are charged to the displaced variables alone (Sections~\ref{sec:exterior}--\ref{sec:sum}).
+
+The construction of the partitions and the overall plan are those of \cite{WattsBlocks}. The formal proof given there depends on the inequality $200\,r^2\le129\sqrt n$, which restricts it to $\gamma\le129\pi/(200\sqrt6)=0.827\ldots$. The argument below has no such restriction. The estimate for patterns of displaced variables with a majorant in place of the low power sums (Theorem~\ref{thm:patterns}) and the expansion \eqref{eq:refined} are new.
+
+\subsection{Formal verification}
+Theorem~\ref{thm:main}, Corollary~\ref{cor:max} and the comparison \eqref{eq:compare} have been verified in Lean~4 \cite{Lean4} with the library Mathlib \cite{Mathlib}. Section~\ref{sec:lean} describes the formal statements and what they do not cover. In particular, the expansion \eqref{eq:refined} has been proved only on paper. The proof in this paper is complete and does not refer to the formal one.
+
+\subsection{Conventions}\label{ssec:conventions}
+Throughout, $0<\gamma<1$ is fixed and $n$ is large. We put
+\begin{equation}\label{eq:params}
+ \alpha=\frac{\pi}{\sqrt6},\quad M=\sqrt n,\quad s=\frac M\alpha,\quad T=\log M,\quad v=T^{-1/3},\quad K=\lfloor M^{17/20}\rfloor .
+\end{equation}
+The letter $\Lambda\ge1$ denotes the radius of a box. It is chosen in Section~\ref{sec:exterior}, large in terms of $\gamma$, and is then kept fixed while $n\to\infty$. Implied constants may depend on $\gamma$. A subscript, as in $O_\Lambda$ and $o_\Lambda$, indicates a further dependence. The letters $c,C>0$ denote constants that depend only on $\gamma$ and may change from line to line. We write $X\ll Y$ for $X=O(Y)$, and $X\asymp Y$ for $X\ll Y\ll X$.
+
+A quantity is called \emph{negligible} if it is $O_{A,\Lambda}(T^{-A})$ for every $A>0$, uniformly in all other variables. We write $\cE$ for a negligible quantity, which may be different at each occurrence. The product of a negligible quantity and a fixed power of $T$ is negligible.
+
+Angles are elements of $\T=\R/2\pi\Z$, and $|u|_{\T}$ is the distance of $u$ from $0$ in $\T$. We use the functions
+\begin{equation}\label{eq:UV}
+ D(u)=|1-e^{\ii u}|,\qquad U_a(u)=\min\Bigl(1,\frac{D(u)^2}{a^2}\Bigr),\qquad V_a(u)=\log\Bigl(1+\frac{D(u)^2}{a^2}\Bigr).
+\end{equation}
+
+\section{The partitions and the Frobenius formula}\label{sec:rows}
+
+\begin{construction}\label{con:rows}
+Let $N_0$ be the largest power of $2$ with $N_0\le\sqrt M/T^5$. For $l\ge1$ put $R_l=N_0+\dots+N_{l-1}$. Let $N_1$ be the odd positive integer nearest to $vR_1$, the smaller one in the case of a tie, and let $N_l=\lceil vR_l\rceil$ for $l\ge2$. Let $L$ be the first index with
+\[
+ r:=N_0+N_1+\dots+N_L\ge\sqrt{\gamma s}.
+\]
+Put $p_l=N_l/R_l$ for $1\le l\le L$. Define the depths
+\begin{equation}\label{eq:depths}
+ d_0=0,\qquad d_l=M^{-\frac23+\frac{l}{3(L+1)}}\qquad(1\le l\le L)
+\end{equation}
+and, for $1\le l\le L$, let $H_l$ be the integer nearest to
+\begin{equation}\label{eq:heights}
+ \frac1{d_l}\Bigl(\frac{s\log(1+p_l)}{N_l}-R_l\Bigr),
+\end{equation}
+the larger one in the case of a tie. Finally, replace $H_1$ by $H_1+j$, where $0\le j<N_0$ is the unique integer for which
+\[
+ H_0=\frac1{N_0}\Bigl(n-1-\sum_{l=1}^LN_lH_l\Bigr)
+\]
+is an integer. It exists because $N_1$ is odd and $N_0$ is a power of $2$. The partition is $\lambda_n=(H_0^{N_0},H_1^{N_1},\dots,H_L^{N_L},1)$.
+\end{construction}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=-1cm,line width=.5pt]
+ \draw[fill=black!7] (0,0) rectangle (9.6,1.1);
+ \draw[fill=black!12] (0,1.1) rectangle (5.6,1.7);
+ \draw[fill=black!17] (0,1.7) rectangle (3.4,2.4);
+ \draw (0,2.4)--(0,2.9); \draw[dotted,line width=.8pt] (0.7,2.48)--(0.7,2.86);
+ \draw[fill=black!22] (0,2.9) rectangle (1.5,3.8);
+ \draw[fill=black!45] (0,3.8) rectangle (0.16,3.96);
+ \node[right,font=\small] at (9.7,.55) {$H_0^{N_0}$};
+ \node[right,font=\small] at (5.7,1.4) {$H_1^{N_1}$};
+ \node[right,font=\small] at (3.5,2.05) {$H_2^{N_2}$};
+ \node[right,font=\small] at (1.6,3.35) {$H_L^{N_L}$};
+ \node[right,font=\small] at (.25,4.12) {one part equal to $1$};
+\end{tikzpicture}
+\caption{The shape of $\lambda_n$, not to scale. A block $H_l^{N_l}$ consists of $N_l$ parts equal to $H_l$. The first block has $N_0\approx n^{1/4}/(\log\sqrt n)^5$ parts, each later block has about $v$ times as many parts as all earlier blocks together, and there are $r\sim\sqrt{\gamma s}$ parts greater than $1$.}
+\label{fig:shape}
+\end{figure}
+
+\begin{lemma}\label{lem:sizes}
+For large $n$ the list $\lambda_n$ is a partition of $n$ with $H_0>H_1>\dots>H_L>1$, and
+\begin{align}
+ &p_l=(1+o(1))v,\qquad \frac{r^2}{s}=\gamma+o(1),\qquad L=O(v^{-1}\log T),\qquad Lv^2=o(1),\label{eq:counts}\\
+ &N_{\min}:=\min_{0\le l\le L}N_l\gg\frac{\sqrt M}{T^6},\qquad \frac r{N_0}=O(T^5),\qquad \sum_{l=1}^LN_l^2=O(vM).\label{eq:counts2}
+\end{align}
+Moreover $R_l^2<\gamma s$ for $1\le l\le L$. The number $\delta:=M^{-1/(3(L+1))}$ is negligible, $d_{l-1}\le\delta d_l$ for $1\le l\le L$, and
+\begin{equation}\label{eq:heightsize}
+ H_l\asymp\frac{M}{R_ld_l}\quad(1\le l\le L),\qquad \sum_{l=1}^LN_lH_l\ll M^{5/3},\qquad H_0\sim\frac{M^2}{N_0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $vN_0\to\infty$, rounding changes $vR_l$ by a factor $1+o(1)$ uniformly in $l$, which gives the first relation. For large $n$ the partial sums satisfy $R_{l+1}\ge(1+v/2)R_l$. As $\sqrt{\gamma s}/N_0=O(T^5)$, the construction stops with $L=O(v^{-1}\log T)$. By definition $R_l<\sqrt{\gamma s}$ for $l\le L$, so that $r=R_L+N_L\le(1+O(v))\sqrt{\gamma s}$ and $r^2/s\to\gamma$. The smallest block is $I_1$ for large $n$, and $N_1\gg vN_0\gg\sqrt M/T^{6}$. The last relation in \eqref{eq:counts2} follows from $N_l=O(vr)$ for $l\ge1$.
+
+We have $\log(1/\delta)=T/(3(L+1))\gg T^{2/3}/\log T$, so that $\delta$ is negligible. The inequality $d_{l-1}\le\delta d_l$ is an equality for $l\ge2$ and trivial for $l=1$. Next, the number in parentheses in \eqref{eq:heights} equals $R_l^{-1}(s\log(1+p_l)/p_l-R_l^2)$. By $R_l^2<\gamma s$ and $p_l\to0$ it lies between $(1-\gamma-o(1))s/R_l$ and $s/R_l$. Rounding changes $H_l$ by at most $\tfrac12$, and the correction of $H_1$ is less than $N_0\le\sqrt M$. Both are of smaller order than $M/(R_ld_l)$, which proves the first relation in \eqref{eq:heightsize}. Hence $N_lH_l\ll p_lM/d_l$, and the sum over $l$ is $O(vM/d_1)=O(M^{5/3})$. The formula for $H_0$ follows from $n=M^2$. Finally, $H_l/H_{l+1}\gg\delta^{-1}$ for $l\ge1$, $H_0/H_1\gg M^{1/3}$ and $H_L\gg M^{5/6}$ because $R_L\ll\sqrt M$ and $d_L\le M^{-1/3}$. Thus the parts decrease strictly and exceed $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:frobenius}
+If $f_1\ge1$, then $\cD\,\chi^\lambda(\mu)=f_1A-B$ with $\cD=\prod_{l=0}^LN_l!$.
+\end{lemma}
+
+\begin{proof}
+Let $x_1,\dots,x_{r+1}$ be variables. The Frobenius formula \cite[Theorem~5.15.1]{Etingof}, after division of the Vandermonde product by its leading monomial, says that $\chi^\lambda(\mu)$ is the constant term of
+\[
+ \prod_{i=1}^{r+1}x_i^{-\lambda_i}\prod_{i<j}\Bigl(1-\frac{x_j}{x_i}\Bigr)\prod_{k\ge1}\Bigl(\sum_{i=1}^{r+1}x_i^k\Bigr)^{f_k}.
+\]
+Write $x_i=z_i$ for $i\le r$ and $x_{r+1}=w$. Since $\lambda_{r+1}=1$, we need the coefficient of $w$ in
+\[
+ \prod_{i=1}^r\Bigl(1-\frac w{z_i}\Bigr)\prod_{k\ge1}(S_k+w^k)^{f_k}.
+\]
+The second product contributes $f_1S_1^{f_1-1}\prod_{k\ge2}S_k^{f_k}$ and the first contributes $-S_{-1}\prod_kS_k^{f_k}$. Their sum is $(f_1-Q)\prod_kS_k^{b_k}$. Consequently $\chi^\lambda(\mu)=\CT\bigl((f_1-Q)G\bigr)$, where $G$ is obtained from $F$ by omitting the factors $1-z_i/z_j$ with $i<j$ and $l(i)=l(j)$.
+
+The constant term does not change if we permute variables, and apart from the product $V(z)=\prod_{i<j}(1-z_j/z_i)$ over a block, all factors of $(f_1-Q)G$ are symmetric in the variables of that block. For $m$ variables we have $V(z)=\det(z_i^{m-j})/\prod_iz_i^{m-i}$, and therefore
+\[
+ \sum_{\pi\in\Sn_m}V(z_{\pi(1)},\dots,z_{\pi(m)})=\det(z_i^{m-j})\det(z_i^{-(m-j)})=V(z)V(z^{-1}).
+\]
+Averaging over the permutations of each block replaces $G$ by $F/\cD$.
+\end{proof}
+
+Both $F$ and $Q$ are homogeneous of degree $0$. For $F$ this is the \emph{degree identity}
+\begin{equation}\label{eq:degree}
+ \sum_{k\ge1}kb_k=n-1=\sum_{l=0}^LN_lH_l .
+\end{equation}
+
+\section{Typical columns}\label{sec:columns}
+
+\begin{lemma}\label{lem:columns}
+There are constants $C,c>0$ and sets $\mathcal G_n$ of $(1-o(1))p(n)$ partitions of $n$ such that the following statements hold uniformly for $\mu\in\mathcal G_n$. We have $f_1\ge1$, $b_k=0$ for $k>CMT$, $kb_k\le CMT$ for all $k$, and
+\begin{align}
+ \Bigl|\sum_{k\le j}(kb_k-s)\Bigr|&\le C\bigl(MT\sqrt j+j^2\bigr)&&(1\le j\le K),\label{eq:prefix}\\
+ \sum_{k>K}k^2b_k&\asymp M^3,\qquad\sum_{k>K}k^4b_k\ll M^5,\label{eq:moments}\\
+ \sum_{k>K}b_k(1-\cos ku)&\ge cM\,U_{1/M}(u)&&(u\in\R).\label{eq:highfloor}
+\end{align}
+For $\tfrac12M^{-2/3}\le t\le2M^{-1/3}$ and all real $u$,
+\begin{equation}\label{eq:logfloor}
+ \sum_{k\le K}b_ke^{-kt}(1-\cos ku)\ge(1-o(1))\,\frac s2\log\Bigl(1+\frac{D(u)^2}{4\sinh^2(t/2)}\Bigr).
+\end{equation}
+For $1\le l\le L$, $a=d_l$ and $\tfrac a2\le t\le2a$, the part of the sum in \eqref{eq:logfloor} with $1/a\le k\le2/a$ is at least $cM\,U_a(u)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Independent multiplicities.} As in Fristedt's work \cite{Fristedt}, let $f_1,f_2,\dots$ be independent with $\Prb(f_k\ge m)=e^{-km/s}$ for integers $m\ge0$. Conditionally on $\sum_kkf_k=n$ the corresponding partition is uniform. The condition has probability
+\[
+ p(n)e^{-n/s}\prod_{k\ge1}(1-e^{-k/s})\gg M^{-2}.
+\]
+Indeed $-\log\prod_k(1-e^{-k/s})=\sum_{j\ge1}\frac1{j(e^{j/s}-1)}\le\alpha^2s=\alpha M$, while $n/s=\alpha M$ and $p(n)\sim e^{2\alpha M}/(4\sqrt3M^2)$. It therefore suffices to show that each of the stated bounds on the multiplicities $f_k$, $k\ge2$, and the bound \eqref{eq:prefix} fail with probability $o(M^{-2})$ for the independent variables. The condition $f_1\ge1$ is added at the end. It fails with probability $1-p(n-1)/p(n)=o(1)$ by \eqref{eq:ones}. The passage from $f_1$ to $b_1=f_1-1$ changes the sums in \eqref{eq:prefix} by $1$ and does not affect the other statements.
+
+Put $Y_k=kf_k/s$. Then $\Prb(Y_k>x)\le e^{-x}$ for $x\ge0$, hence $\E Y_k^m\le m!$, and $\E Y_k=(k/s)/(e^{k/s}-1)=1+O(k/s)$ for $k\le s$. Expansion of the exponential function gives $\E e^{z(Y_k-\E Y_k)}\le e^{Cz^2}$ for $|z|\le\frac14$. For real weights $c_k$, finitely many of them nonzero, the exponential Markov inequality yields
+\begin{equation}\label{eq:bernstein}
+ \Prb\Bigl(\Bigl|\sum_kc_k(Y_k-\E Y_k)\Bigr|>x\Bigr)\le2\exp\Bigl(-c\min\Bigl(\frac{x^2}{\sum_kc_k^2},\frac x{\max_k|c_k|}\Bigr)\Bigr)\qquad(x>0).
+\end{equation}
+
+\emph{Support and moments.} Let $J=\lceil CMT\rceil$. If $C$ is large, then $f_k=0$ for all $k>J$ and $Y_k\le CT$ for all $k\le J$ outside an event of probability $o(M^{-2})$, by the union bound. For \eqref{eq:prefix} we use \eqref{eq:bernstein} with $c_k=1$ for $k\le j$ and $x=C'T\sqrt j$. Both terms in the minimum are $\gg C'T$, and a large $C'$ makes the total failure probability $o(M^{-2})$. After multiplication by $s$ the deviation is $O(MT\sqrt j)$, and the means contribute $s\sum_{k\le j}O(k/s)=O(j^2)$. For the upper bounds in \eqref{eq:moments} take $m\in\{2,4\}$, $c_k=k^{m-1}$ for $K<k\le J$ and $x=M^m$. The exponent in \eqref{eq:bernstein} is $\gg M/T^{2m-1}$, and $\sum_kk^{m-1}\E Y_k=O(M^m)$. Since $k^mf_k=sk^{m-1}Y_k$, the bounds follow.
+
+\emph{Deviations of the angular sums.} By symmetry and periodicity let $0\le u\le\pi$. For $q>0$ put $W_q(u)=\min(1,u^2/q^2)$. Consider the weights
+\begin{equation}\label{eq:weights}
+ c_k=\frac{e^{-kt}(1-\cos ku)}{k\,W_t(u)}\qquad(T^4\le k\le K),
+\end{equation}
+defined by continuity at $u=0$. They are $O(1/k)$ uniformly. For $u\ge t$ this is clear, and for $u<t$ it follows from $1-\cos ku\le k^2u^2/2$ and $(kt)^2e^{-kt}\le1$. Hence $\sum c_k^2$ and $\max c_k$ are $O(T^{-4})$, and the deviation in \eqref{eq:bernstein} exceeds $x=T^{-1/2}$ with probability at most $2e^{-cT^3}$. The same bound holds for the weights restricted to a band $1/a\le k\le2/a$ with $a=d_l$, where $W_t$ is replaced by $W_a$. It also holds for the weights $(1-\cos ku)/(kW_{1/s}(u))$ on the band $s\le k\le2s$.
+
+These estimates hold simultaneously for all $u$ and $t$ up to an additional error $o(T^{-1/2})$. To see this, use a mesh of spacing at most $M^{-12}$ in $u$ and $t$. For $u\le q$ we have
+\[
+ \frac{1-\cos ku}{W_q(u)}=(kq)^2\int_0^1(1-y)\cos(kuy)\dd y .
+\]
+Hence on each of the ranges $u\le q$ and $u\ge q$ the weights have first derivatives $O(M^4)$, and the two expressions agree at $u=q$. Since $\max_kY_k\le CT$, interpolation from the mesh costs $o(T^{-1/2})$. The mesh has polynomially many points, and $e^{-cT^3}$ is smaller than every power of $M$.
+
+\emph{Means of the band sums.} For $m\to\infty$ we have, uniformly in $0\le u\le\pi$,
+\begin{equation}\label{eq:band}
+ \sum_{m\le k\le2m}(1-\cos ku)\gg m\min(1,m^2u^2).
+\end{equation}
+For $mu\le1$ this follows from $1-\cos x\gg x^2$ on $[0,2]$. For $1\le mu\le10$ the sum divided by $m$ converges uniformly to $\int_1^2(1-\cos(ymu))\dd y$, which is bounded below. For $mu>10$ the sum of $\cos ku$ is at most $1+\pi/u\le1+\pi m/10$ in absolute value. On both kinds of bands $\E Y_k$ and $e^{-kt}$ are bounded below. Together with the bound for the deviations this proves \eqref{eq:highfloor} and the last assertion of the lemma. We divide \eqref{eq:highfloor} by $u^2$ and let $u\to0$ to obtain the lower bound for $\sum_{k>K}k^2b_k$.
+
+\emph{The logarithm.} For $t>0$ we have
+\begin{equation}\label{eq:logsum}
+ \sum_{k\ge1}\frac{e^{-kt}(1-\cos ku)}k=\log\Bigl|\frac{1-e^{-t+\ii u}}{1-e^{-t}}\Bigr|=\frac12\log\Bigl(1+\frac{D(u)^2}{4\sinh^2(t/2)}\Bigr).
+\end{equation}
+Denote the right side by $\ell(t,u)$. In the range of $t$ considered, $\ell(t,u)\gg W_t(u)$. The means in \eqref{eq:logfloor} are $\E Y_k=1+O(K/s)$. It remains to see that the terms with $k>K$ and $k<T^4$ contribute $o(\ell(t,u))$ to \eqref{eq:logsum}. For $k>K$ the terms are $O(W_t(u)e^{-kt/2}/k)$, and $Kt\gg M^{17/20-2/3}$. For $k<T^4$ the sum is $O(T^8u^2)$. If $u\le M^{-1/6}$, then this is $o(W_t(u))$ since $t\ll M^{-1/3}$. If $u>M^{-1/6}$, then the sum is $O(\log T)$ and $\ell(t,u)\gg T$. The deviations are $o(W_t(u))$. Multiplication by $s$ gives \eqref{eq:logfloor}.
+\end{proof}
+
+From now on we fix a partition $\mu\in\mathcal G_n$. All estimates are uniform in $\mu$. Put
+\begin{equation}\label{eq:Dk}
+ D_k=\sum_{l=0}^LN_le^{-kd_l}.
+\end{equation}
+By Lemma~\ref{lem:columns}, in particular by the bounds $kb_k\le CMT$ and $b_k=0$ for $k>CMT$, we have
+\begin{equation}\label{eq:crude}
+ \sum_kb_k\ll MT^2,\qquad\sum_{k\le K}kb_k\ll MK,\qquad\sum_{k>K}k^3b_k\ll M^4 ,
+\end{equation}
+where the last bound uses the Cauchy--Schwarz inequality.
+
+\begin{lemma}\label{lem:decay}
+Let $\xi>0$, $j\in\{1,2\}$, $h\in\{0,1,2\}$ and $1\le l\le L$. Then
+\begin{equation}\label{eq:decay}
+ \sum_{k\le K}\frac{k^jb_ke^{-\xi kd_l}}{D_k^h}\ll_\xi\frac M{R_l^h\,d_l^{\,j}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $a=d_l$. The blocks before $I_l$ have depth at most $d_{l-1}\le\delta a$. Hence $D_k\ge R_le^{-\delta ka}$, and for large $n$ the factor $D_k^{-h}$ costs at most half of the exponential decay. This reduces the claim to $h=0$ with $\xi/2$ in place of $\xi$. For $j=2$ we use $ka\,e^{-\xi ka/4}\ll_\xi1$, which reduces it to $j=1$. For $j=1$, summation by parts and \eqref{eq:prefix} give the bound
+\[
+ \frac sa+a\sum_{j\ge1}\bigl(MT\sqrt j+j^2\bigr)e^{-cja}\ll\frac Ma\Bigl(1+T\sqrt a+\frac1{Ma}\Bigr)
+\]
+up to a constant depending on $\xi$, and the last factor is $O(1)$.
+\end{proof}
+
+The next lemma contains the only use of the hypothesis $\gamma<1$ in the exterior estimates.
+
+\begin{lemma}\label{lem:pair}
+Let $1\le l\le L$ and $a=d_l$. Suppose that $t,h=(1+o(1))a$ and that positive numbers $C_k$ satisfy $C_k\le(1+o(1))r$ for $k\le K$ and $C_k\le2R_l$ for $1/a\le k\le2/a$. Then, with a constant $c>0$ depending only on $\gamma$, uniformly in $u$,
+\begin{equation}\label{eq:pair}
+ \sum_{k\le K}\frac{b_ke^{-kt}(1-\cos ku)}{C_k^2}\ge\frac12\log\Bigl(1+\frac{D(u)^2}{4\sinh^2(h/2)}\Bigr)+c\Bigl(V_a(u)+\frac M{R_l^2}U_a(u)\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\zeta=(1+\gamma)/2$. We use the proportion $\zeta$ of the left side with the global bound for $C_k$. By \eqref{eq:logfloor} and $s/r^2\to1/\gamma$ it is at least
+\[
+ \Bigl(\frac\zeta\gamma-o(1)\Bigr)\frac12\log\Bigl(1+\frac{D(u)^2}{4\sinh^2(t/2)}\Bigr).
+\]
+For $z\ge0$ and $b>0$ the quotient $\log(1+bz)/\log(1+z)$ lies between $\min(1,b)$ and $\max(1,b)$, because the logarithm is concave. Hence $t$ may be replaced by $h$ at the cost of a factor $1+o(1)$, and both logarithms are $(1+o(1))V_a(u)$. As $\zeta/\gamma>1$, a positive multiple of $V_a(u)$ is left over. The remaining proportion $1-\zeta$ on the band $1/a\le k\le2/a$ is at least $(1-\zeta)cMU_a(u)/(4R_l^2)$ by the last statement of Lemma~\ref{lem:columns}.
+\end{proof}
+
+\section{Gaussian ensembles on a box}\label{sec:ensemble}
+
+In this section $N$ is the size of one of the blocks and $0\le p\le N$. The Gaussian parameter is always the full size $N$, also when $p<N$. For $x\in[-3\Lambda,3\Lambda]^p$ let
+\begin{equation}\label{eq:weight}
+ w_p(x)=e^{-\frac N2\sum_ix_i^2}\prod_{1\le i<j\le p}(x_i-x_j)^2,\qquad Z_p=\int_{[-3\Lambda,3\Lambda]^p}w_p(x)\dd x,\qquad Z_0=1,
+\end{equation}
+and let $\Prb_p$ be the probability measure with density $w_p/Z_p$, with expectation $\E_p$. Let $\chi_\Lambda(x)=\max(-\Lambda,\min(\Lambda,x))$ be the clipping function. Let $\nu$ be the mean empirical distribution of $\chi_\Lambda(x_1),\dots,\chi_\Lambda(x_N)$ under $\Prb_N$. It is a symmetric probability measure on $[-\Lambda,\Lambda]$. For a list $z=(z_1,\dots,z_N)$ in $[-\Lambda,\Lambda]$ put
+\begin{equation}\label{eq:Y}
+ Y(z)=\sum_{j\ge1}\frac1{(2\Lambda)^j}\Bigl|\sum_{i=1}^Nz_i^j-N\int t^j\dd\nu(t)\Bigr| .
+\end{equation}
+If a list $z$ has only $p<N$ entries, then $Y(z)$ is defined by adding $N-p$ zeros.
+
+\begin{lemma}\label{lem:concentration}
+Let $m=N-p$, and for $x\in[-3\Lambda,3\Lambda]^p$ let $\chi_\Lambda(x)$ be the clipped list. There is a random variable $\widehat Y_p\ge0$ on $[-3\Lambda,3\Lambda]^p$ with
+\[
+ Y(\chi_\Lambda(x))\le\widehat Y_p(x)+m,\qquad\E_p\,e^{\widehat Y_p^2/144}\le3 .
+\]
+\end{lemma}
+
+\begin{proof}
+For a real Lipschitz function $g$ put $S_g=\sum_ig(x_i)$. We first show that
+\begin{equation}\label{eq:mgf}
+ \E_p\,e^{t(S_g-\E_pS_g)}\le e^{9\Lambda^2\operatorname{Lip}(g)^2t^2/2}\qquad(t\in\R).
+\end{equation}
+Compare \cite[Section~4]{BreuerDuits}. Tilt $\Prb_p$ by $e^{tS_g}$. Let $P_0,P_1,\dots$ be the orthonormal polynomials of the measure $\mathrm d\sigma=e^{-Nx^2/2+tg(x)}\dd x$ on $[-3\Lambda,3\Lambda]$, and put $K_p(x,y)=\sum_{j<p}P_j(x)P_j(y)$. The tilted law is the determinantal law $\det(P_{i-1}(x_j))^2\prod_j\mathrm d\sigma(x_j)/p!$, with one- and two-point densities $K_p(x,x)$ and $K_p(x,x)K_p(y,y)-K_p(x,y)^2$. Since $\int K_p(x,y)^2\dd\sigma(y)=K_p(x,x)$, the variance of $S_g$ under the tilted law is
+\[
+ \frac12\iint(g(x)-g(y))^2K_p(x,y)^2\dd\sigma(x)\dd\sigma(y)\le\operatorname{Lip}(g)^2\operatorname{Var}(S_{\mathrm{id}}).
+\]
+For $g=\mathrm{id}$ the variance is the sum over $j<p$ of the squared distance of $xP_j$ from the span of $P_0,\dots,P_{p-1}$. Only $j=p-1$ contributes, and the variance is at most $\|xP_{p-1}\|^2\le9\Lambda^2$. The second derivative in $t$ of $\log\E_pe^{tS_g}$ is the tilted variance of $S_g$. Two integrations prove \eqref{eq:mgf}.
+
+Apply \eqref{eq:mgf} to $g_j=(\chi_\Lambda/\Lambda)^j$, which has Lipschitz constant at most $j/\Lambda$, and put $X_j=S_{g_j}-\E_pS_{g_j}$. Then $\Prb_p(|X_j|\ge u)\le2e^{-u^2/(18j^2)}$, and integration gives $\E_pe^{X_j^2/(36j^2)}\le3$. Let $\widehat Y_p=\sum_{j\ge1}2^{-j}|X_j|$. The numbers $j2^{-j-1}$ add up to $1$, so $\widehat Y_p^2/144\le\sum_jj2^{-j-1}X_j^2/(36j^2)$ by convexity, and a second application of convexity gives $\E_pe^{\widehat Y_p^2/144}\le3$.
+
+It remains to compare the centres. The added zeros contribute nothing to the $j$-th term of $Y$. For $t=0$ the polynomials $P_j$ do not depend on $p$. Hence
+\[
+ \E_NS_{g_j}-\E_pS_{g_j}=\sum_{p\le i<N}\int g_jP_i^2\dd\sigma,
+\]
+which is at most $m$ in absolute value. Since $\E_NS_{g_j}=N\Lambda^{-j}\int t^j\dd\nu$, the claim follows from $\sum_j2^{-j}=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:deletion}
+We have $Z_{N-m}\le e^{3Nm}Z_N$ for $0\le m\le N$. If $\Lambda$ is larger than an absolute constant, then
+\[
+ \Prb_N\bigl(\max_i|x_i|\ge\Lambda/64\bigr)\le e^{-c_\Lambda N}
+\]
+with some $c_\Lambda>0$ for all large $N$.
+\end{lemma}
+
+\begin{proof}
+For real $x$ we have $\frac12\int_{-1}^1\log|t-x|\dd t\ge\frac12\int_{-1}^1\log|t|\dd t=-1$. Integrate the last coordinate of $w_p$ over $[-1,1]$ and apply Jensen's inequality to the uniform law on $[-1,1]$. This gives $Z_p\ge2e^{-N/2-2(p-1)}Z_{p-1}\ge e^{-3N}Z_{p-1}$ and proves the first claim. If a coordinate has absolute value at least $\Lambda/64$, we estimate its distances to the others by $6\Lambda$. The union bound shows that the probability is at most
+\[
+ N(6\Lambda)^{2N-1}e^{-N\Lambda^2/8192}\,\frac{Z_{N-1}}{Z_N}\le N(6\Lambda)^{2N-1}e^{-N\Lambda^2/8192+3N}. \qedhere
+\]
+\end{proof}
+
+In the first block the sum of the coordinates will be prescribed. For $p\ge1$ and $g\in\R$ let $\Sigma_g=\{x\in[-\Lambda,\Lambda]^p:\sum_ix_i=g\}$, with the measure $\mathrm d\sigma_g=\mathrm dx_1\cdots\mathrm dx_{p-1}$ obtained by eliminating one coordinate.
+
+\begin{lemma}\label{lem:slices}
+Let $0\le a\le1/288$ and $m=N-p$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:free} $\displaystyle\int_{[-\Lambda,\Lambda]^p}e^{aY(x)^2}w_p(x)\dd x\le3e^{2am^2}Z_p$.
+\item\label{it:slice} If $p\ge0.9N$ and $|g|\le\Lambda m$, then
+\[
+ e^{g^2/2}\int_{\Sigma_g}e^{aY(x)^2}w_p(x)\dd\sigma_g(x)\le C\exp\bigl(2a(3m+2/\Lambda)^2\bigr)Z_p
+\]
+with an absolute constant $C$.
+\item\label{it:lower} If $\Lambda$ is large and $p=N$, then the integral of $w_N$ over $\{x\in\Sigma_0:\max_i|x_i|\le\Lambda/32\}$ is at least $\frac12(2\pi)^{-1/2}Z_N$ for large $N$.
 \end{enumerate}
-\[\sum_{k\leq K}b_ke^{-kt}(1-\cos ku)\geq\frac s2\log\Bigl(1+\frac{|1-e^{iu}|^2}{4\sinh^2(t/2)}\Bigr).\]
-\end{stated}
+\end{lemma}
 
-\begin{proof}[Proof (main steps)]
-Let the counts be independent with $P(f_k\geq m)=e^{-km/s}$. Given that their weights add to $n$, the partition is uniform. This condition has probability at least $M^{-2}$ up to a constant. Each test is an average of many independent terms, so it fails with a much smaller probability. It is enough to test about $M^{20}$ pairs of $u$ and $t$, because the sums change slowly in between.
+\begin{proof}
+On $[-\Lambda,\Lambda]^p$ clipping has no effect. Hence $Y^2\le2\widehat Y_p^2+2m^2$ by Lemma~\ref{lem:concentration}, and \ref{it:free} follows after enlarging the domain.
 
+For \ref{it:slice} let $x\in\Sigma_g$, $q\in[-1,1]$ and $y_i=x_i+(q-g)/p$. Then $y\in[-3\Lambda,3\Lambda]^p$ and $\sum_iy_i=q$. The map $(x_1,\dots,x_{p-1},q)\mapsto y$ has a Jacobian of absolute value $1$, as one sees by adding all rows to the last one. Since $\sum_iy_i^2=\sum_ix_i^2+(q^2-g^2)/p$,
+\begin{equation}\label{eq:translate}
+ w_p(x)=w_p(y)\exp\Bigl(\frac{N(q^2-g^2)}{2p}\Bigr).
+\end{equation}
+Therefore $e^{g^2/2}w_p(x)\le e^{5/9}w_p(y)$. The clipping function is $1$-Lipschitz, so the $j$-th term of $Y$ changes by at most $j2^{-j}|q-g|/\Lambda$ when $x$ is replaced by $\chi_\Lambda(y)$. Hence $Y(x)\le\widehat Y_p(y)+m+2(|g|+1)/\Lambda\le\widehat Y_p(y)+3m+2/\Lambda$. Average over $q\in[-1,1]$ and use Lemma~\ref{lem:concentration}.
+
+For \ref{it:lower} start with $y\in[-\Lambda/64,\Lambda/64]^N$, and put $q=\sum_iy_i$ and $x_i=y_i-q/N$. Then $x\in\Sigma_0$, $\max_i|x_i|\le\Lambda/32$ and $w_N(y)=w_N(x)e^{-q^2/2}$. Integration over $q\in\R$ gives the factor $(2\pi)^{1/2}$, and the mass of the domain of $y$ is at least $\frac12Z_N$ by Lemma~\ref{lem:deletion}.
 \end{proof}
 
+\section{The local expansion of the logarithm}\label{sec:local}
 
-\section{The contour}
-The constant term of $F$ equals the average of $F$ over all angles, for any choice of radii. We put the variables of block $l$ on the circle of radius $e^{-d_l}$. The first block stays on the unit circle, because $d_0=0$.
+From now on let $\Lambda$ be fixed, large enough for Lemmas~\ref{lem:deletion} and~\ref{lem:slices}. We choose a width $\tau_l$ for the angles in each block. Write $N=N_0$ and $\rho=N/\sqrt M\asymp T^{-5}$, and put
+\begin{equation}\label{eq:tau0}
+ \tau_0=N\Bigl(\sum_{k>K}k^2b_k\Bigr)^{-1/2}\asymp\frac\rho M .
+\end{equation}
+For $1\le l\le L$ let
+\begin{equation}\label{eq:widths}
+ \beta_l(t)=\frac{p_le^{-t}}{1+p_le^{-t}},\qquad J_l=\int_0^\infty t\beta_l(t)\dd t,\qquad\sigma_l^2=\frac{N_l^2}{sJ_l-R_lN_l},\qquad\tau_l=d_l\sigma_l .
+\end{equation}
+We have $\int_0^\infty\beta_l(t)\dd t=\log(1+p_l)$, and both $J_l$ and $\log(1+p_l)$ lie between $p_l/(1+p_l)$ and $p_l$. Since $R_l^2<\gamma s$, it follows that $sJ_l-R_lN_l\asymp Mp_l$, and therefore
+\begin{equation}\label{eq:sigmas}
+ \sigma_l^2\asymp\frac{R_lN_l}M,\qquad\sigma_l^2\ll v,\qquad\sigma_l\gg T^{-6},\qquad\frac{\tau_g}{\tau_l}=\cE\quad(0\le g<l\le L).
+\end{equation}
 
-When all variables point in the same direction, all power sums are as large as possible. So the main part of the integral comes from points where all angles nearly agree. There the logarithm of $F$ is almost a quadratic function, and the factors between equal variables push them apart.
+\subsection{The functional}
+For probability measures $\eta=(\eta_0,\dots,\eta_L)$ on a disc $\{|z|\le\mathsf B\}$ in $\C$ write $\eta_l(h)=\int h\dd\eta_l$, and write $\eta_l(y^j)$ for the moments. Define
+\begin{equation}\label{eq:functional}
+\begin{aligned}
+ \cF(\eta)={}&\sum_kb_k\log\Bigl(1+\sum_l\frac{N_le^{-kd_l}}{D_k}\eta_l\bigl(e^{\ii k\tau_ly}-1\bigr)\Bigr)-\ii\sum_lN_lH_l\tau_l\,\eta_l(y)\\
+ &+\sum_{g<l}N_gN_l\iint\log\frac{1-e^{-(d_l-d_g)+\ii(\tau_ly-\tau_gx)}}{1-e^{-(d_l-d_g)}}\dd\eta_g(x)\dd\eta_l(y)\\
+ &+\sum_lN_l^2\iint\log\frac{\sin(\tau_l(x-y)/2)}{\tau_l(x-y)/2}\dd\eta_l(x)\dd\eta_l(y).
+\end{aligned}
+\end{equation}
+The quotient in the last line is $1$ for $x=y$, and all logarithms are the branches near $1$. The proof of Lemma~\ref{lem:local} shows that their arguments are close to $1$ for large $n$. If $\eta_l$ is the empirical measure of a list $(y_{lj})_j$, then $\cF(\eta)$ is the logarithm of $F$ at the points $z_{lj}=\exp(-d_l+\ii\tau_ly_{lj})$, except that the factors within the blocks are normalised by $\tau_l(x-y)$ and that the value of $F$ for equal angles is divided out. The exact identity is \eqref{eq:product} below.
 
+We differentiate $\cF$ in directions of total mass zero. The derivative in block $l$ in the direction $\delta_z-\delta_0$, divided by $N_l^2$, is called the \emph{first kernel} of $\cF$ in block $l$. The second derivative in blocks $l$ and $j$ in the directions $\delta_z-\delta_0$ and $\delta_w-\delta_0$, divided by $N_lN_j$, is called the \emph{second kernel}. The \emph{size} of a kernel is its supremum over the disc or the bidisc, uniformly over all probability measures $\eta$. For fixed $n$ the sum over $k$ is finite, and $\cF$ extends to a neighbourhood in the space of signed measures of mass one, so that these derivatives exist. If a kernel is bounded on a slightly larger disc, then Cauchy's estimate bounds its derivatives in $z$ and $w$.
 
-\begin{stated}{Lemma 5}{The central part}\leanname{sharp\_central}
-There is an explicit $X\gt0$ such that the integral of $F$ over the central region is $(1+o(1))X$, and the integral of $|F|$ is also $(1+o(1))X$.
+\begin{lemma}\label{lem:local}
+Let $\mathsf B>0$ be fixed. Up to a remainder both of whose kernels are negligible, $\cF(\eta)=\sum_lN_l^2\cF_l(\eta_l)$, where
+\begin{align}
+ \cF_0(\eta)&=-\tfrac12\eta(y^2)+\tfrac12\eta(y)^2+E_0(\eta),\label{eq:F0}\\
+ \cF_l(\eta)&=-\tfrac12\eta(y^2)+a_l\,\eta(y^3)+E_l(\eta)\qquad(1\le l\le L).\label{eq:Fl}
+\end{align}
+Here $a_l$ is purely imaginary with $a_l=O(\sigma_l)$. The kernels of $E_0$ are $O_{\mathsf B}(\rho)$ and those of $E_l$ are $O_{\mathsf B}(v)$ for $l\ge1$. If $\eta$ is a symmetric probability measure on $[-\mathsf B,\mathsf B]$, then the first kernel of $E_l$ at $\eta$ is $O_{\mathsf B}(\sigma_l^2+v\sigma_l)$ for $l\ge1$.
+\end{lemma}
 
-\end{stated}
+\begin{proof}
+All implied constants depend on $\mathsf B$.
 
-\begin{proof}[Proof (main steps)]
-The blocks have a growing number of variables. A linear term in the exponent, even a tiny one, would be added up many times. So we bend the path: in block $l$ the variable at position $x$ is moved by a small complex amount $u_l(x)$. The displacements $u_l$ are chosen as the solution of a fixed-point equation. The equation says that the linear terms vanish exactly.
+\emph{High frequencies and the first block.} Let $k>K$. The blocks $l\ge1$ contribute $O((r/N)e^{-kd_1/2})$ to the argument of the $k$-th logarithm, and the same bound holds for its first derivatives. Since $Kd_1\gg M^{17/20-2/3}$, their total effect is negligible. The top block contributes
+\[
+ \log\eta_0(e^{\ii k\tau_0y})=\ii k\tau_0\eta_0(y)-\tfrac12(k\tau_0)^2\bigl(\eta_0(y^2)-\eta_0(y)^2\bigr)+O((k\tau_0)^3),
+\]
+and the error has kernels of the same size. Here $k\tau_0\ll T\rho=o(1)$ whenever $b_k>0$. We sum with the weights $b_k$ and divide by $N^2$. By \eqref{eq:tau0} the quadratic term is that of \eqref{eq:F0}. The cubic error is $O(\tau_0^3M^4/N^2)=O(\rho)$ by \eqref{eq:crude}. By the degree identity \eqref{eq:degree}, the linear terms and the height term $-\ii N H_0\tau_0\eta_0(y)$ add up to
+\[
+ \ii\tau_0\Bigl(\sum_{l\ge1}N_lH_l-\sum_{k\le K}kb_k\Bigr)\eta_0(y),
+\]
+which is $O(\tau_0(M^{5/3}+MK))$ and negligible after division by $N^2$. For $k\le K$ the first block contributes $O(K\tau_0)$ to the argument of the logarithm. By the bound for $\sum_{k\le K}kb_k$ this is negligible in the same sense.
 
-What is left in the exponent are products of small averages. Each block contributes an error of size $v^2$, and the number of blocks is about $v^{-1}\log T$. So the total error tends to zero.
+\emph{Separation of the later blocks.} Let $k\le K$, put $t_l=kd_l$ and $\omega_l=N_le^{-t_l}/D_k$, and let $V_l=\omega_l\eta_l(e^{\ii k\tau_ly}-1)$. Since $D_k\ge R_le^{-\delta t_l}$, we have $\omega_l\le p_le^{-(1-\delta)t_l}$, and since $k\tau_l=\sigma_lt_l$, both $V_l$ and its derivatives are $O(p_l\sigma_lt_le^{-t_l/2})$. The sum of these bounds over $l$ is $O(Lv^{3/2})=o(1)$. For $1\le g<l$ we have $t_g\le\delta t_l$. The product of two such bounds with different indices is therefore $O(\delta)$. It follows that
+\[
+ \log\Bigl(1+\sum_{l\ge1}V_l\Bigr)=\sum_{l\ge1}\log(1+V_l)
+\]
+up to an error with negligible kernels. The weights satisfy
+\begin{equation}\label{eq:omega}
+ |\omega_l-\beta_l(t_l)|\le\omega_l\Bigl(\delta t_l+\sum_{j>l}\frac{N_j}{R_l}e^{-t_j}\Bigr),
+\end{equation}
+by comparison of $D_k$ with $R_l+N_le^{-t_l}$. As $t_l\le\delta t_j$ for $j>l$, replacing $\omega_l$ by $\beta_l(t_l)$ in $\log(1+V_l)$ costs a negligible amount. All these errors remain negligible after summation over $k$ and division by the block sizes, because $\sum_kb_k/N_{\min}^2$ is bounded by a power of $T$. We are left with
+\[
+ \sum_{k\le K}b_k\,g_l(kd_l),\qquad g_l(t)=\log\bigl(1+\beta_l(t)\eta_l(e^{\ii\sigma_lty}-1)\bigr).
+\]
 
+\emph{From sums to integrals.} The function $h(t)=g_l(t)/t$ satisfies $|h(t)|+|h'(t)|\ll e^{-t/4}$ for $t\ge0$, and so do its derivatives in $\eta_l$. With $a=d_l$,
+\begin{equation}\label{eq:sumint}
+ \sum_{k\le K}b_kg_l(ka)=a\sum_{k\le K}kb_kh(ka)=s\int_0^\infty g_l(t)\frac{\mathrm dt}t+O\Bigl(MT\sqrt a+\frac1a+sa+se^{-Ka/4}\Bigr),
+\end{equation}
+by summation by parts with \eqref{eq:prefix} and comparison with the integral. The error divided by $N_l^2$ is negligible.
+
+\emph{Factors between blocks.} For $g<l$ the logarithm in the second line of \eqref{eq:functional} equals $\log(1-\ii\sigma_ly)+O(d_l+d_g/d_l+\tau_g/d_l)$, by Taylor expansion of the exponential function at $0$. The error is negligible, and the main term does not depend on $x$. The third line of \eqref{eq:functional} is $O(\tau_l^2)$ after division by $N_l^2$. In \eqref{eq:heights}, rounding and the correction of $H_1$ change $\sigma_ld_lH_l/N_l$ by $O(\tau_l(1+N)/N_l)=\cE$.
+
+\emph{Taylor coefficients.} Up to negligible errors, the terms of $\cF/N_l^2$ that involve $\eta_l$ are therefore
+\begin{equation}\label{eq:later}
+ \frac s{N_l^2}\int_0^\infty g_l(t)\frac{\mathrm dt}t+\frac{R_l}{N_l}\eta_l\bigl(\log(1-\ii\sigma_ly)\bigr)-\ii\sigma_l\Bigl(\frac{s\log(1+p_l)}{N_l^2}-\frac{R_l}{N_l}\Bigr)\eta_l(y).
+\end{equation}
+Consider first the part of $g_l$ that is linear in $\eta_l$, namely $\beta_l(t)\eta_l(e^{\ii\sigma_lty}-1)$. The coefficient of $\eta_l(y)$ in \eqref{eq:later} vanishes since $\int\beta_l=\log(1+p_l)$. The coefficient of $\eta_l(y^2)$ is $-\sigma_l^2(sJ_l-R_lN_l)/(2N_l^2)=-\frac12$. The coefficient of $\eta_l(y^3)$ is
+\[
+ a_l=\frac{\ii\sigma_l^3}{6N_l^2}\Bigl(2R_lN_l-s\int_0^\infty t^2\beta_l(t)\dd t\Bigr).
+\]
+It is purely imaginary. Since $\sigma_l^2\asymp R_lN_l/M$ and $p_l=N_l/R_l$, we have $(sp_l+R_lN_l)\sigma_l^2/N_l^2=O(1)$, and hence $a_l=O(\sigma_l)$. The terms of order four and higher are $O(\sigma_l^2)$ by the same relation.
+
+Finally, let $W=\beta_l(t)\eta_l(e^{\ii\sigma_lty}-1)$. The part of $g_l$ that is not linear in $\eta_l$ is $\log(1+W)-W$. Both $W$ and its first derivative are $O(p_l\sigma_lte^{-t/2})$. Hence this part contributes $O(sp_l^2\sigma_l^2/N_l^2)=O(p_l)=O(v)$ to both kernels. At a symmetric real measure, $\eta_l(e^{\ii\sigma_lty}-1)=\eta_l(\cos(\sigma_lty)-1)=O(\sigma_l^2t^2)$, and the contribution to the first kernel is $O(v\sigma_l)$. Since $\sigma_l^2\ll v$, this proves all assertions.
 \end{proof}
 
+We also need the first derivative of the radial part of $\log|F|$. For $1\le l\le L$ let
+\begin{equation}\label{eq:Hstar}
+ H_l^*=\sum_{k\le K}\frac{kb_ke^{-kd_l}}{D_k}-\sum_{g<l}\frac{N_g}{e^{d_l-d_g}-1}+\sum_{j>l}\frac{N_j}{e^{d_j-d_l}-1}.
+\end{equation}
 
-\section{Everything else is small}
-Outside the central region some variables are far from their places. We call them \emph{exceptional}. For every set $J$ of exceptional variables we compare $|F|$ with the central density, after putting the exceptional variables back.
+\begin{lemma}\label{lem:radial}
+For $1\le l\le L$ we have $H_l^*-H_l=\cE\,M/(R_ld_l)$. In particular $\tau_l(H_l^*-H_l)/N_l$ is negligible.
+\end{lemma}
 
-Moving one variable changes two things. The factors between blocks may grow. This is a gain for $|F|$. The power sums shrink. This is a loss. The proof must show that the loss is larger.
-
-
-\begin{stated}{Lemma 6}{Loss beats gain}\leanname{paid\_pair}
-Let a variable on the circle of depth $t$ differ by the angle $u$ from an earlier variable. For good columns and large $n$ the exponent saved by the power sums $S_k$ with $k\leq K$ is at least
-
-\[\frac{1+\eta}2\log\Bigl(1+\frac{|1-e^{iu}|^2}{4\sinh^2(t/2)}\Bigr)\]
-with a fixed $\eta\gt0$ that depends only on $\gamma$.
-
-\end{stated}
-
-\begin{proof}[Proof]
-The power sum $S_k$ is at most $(1+o(1))r$ on the central list. If two variables differ by the angle $u$, the factor $|S_k|^{b_k}$ loses at least $b_ke^{-kt}(1-\cos ku)/|S_k|^2$ in the exponent. By test 3 the sum over $k\leq K$ is at least
-
-\[\frac{1-o(1)}{r^2}\cdot\frac s2\log\Bigl(1+\frac{|1-e^{iu}|^2}{4\sinh^2(t/2)}\Bigr).\]
-Now $r^2=(\gamma+o(1))s$ and $\gamma\lt1$. So the factor in front is $\frac1{2\gamma}-o(1)$. This is at least $\frac{1+\eta}2$ for $\eta=\frac{1-\gamma}2$ and large $n$.
-
-\end{proof}
-The factor $1-z_j/z_i$ between the two blocks can grow by at most the same logarithm with the coefficient $\frac12$. So every pair keeps a surplus. The surplus of all pairs pays for one misplaced variable a total of $7N_l$, where $N_l$ is the size of its block.
-
-
-\begin{stated}{Lemma 7}{The sum over all patterns}\leanname{fitted\_total}
-If a set $J$ of exceptional variables contributes at most $X\prod_{j\in J}e^{-N(j)}$, where $N(j)$ is the size of the block of $j$, then all sets together contribute at most $2X/n$ for large $n$.
-
-\end{stated}
-
-\begin{proof}[Proof]
-Adding over all sets that are not empty gives
-
-\[X\Bigl(\prod_{j=1}^r\bigl(1+e^{-N(j)}\bigr)-1\Bigr)\leq X\bigl(e^{r e^{-m}}-1\bigr),\qquad m=\min_lN_l.\]
-The smallest block has more than $\sqrt M/T^6$ variables, which is far more than $3\log n$. So $re^{-m}\leq n^{-1}$, and $e^x-1\leq2x$ for $0\leq x\leq1$.
-
+\begin{proof}
+Put $a=d_l$ and $\omega(y)=e^{-y}/(1+p_le^{-y})$. As in \eqref{eq:omega}, for $y=ka$,
+\[
+ \Bigl|\frac{e^{-y}}{D_k}-\frac{\omega(y)}{R_l}\Bigr|\ll\frac{e^{-y/2}}{R_l}\Bigl(\delta y+\frac r{R_l}e^{-y/\delta}\Bigr).
+\]
+By Lemma~\ref{lem:decay} the sum of the right side with the weights $kb_k$ is $\cE\,M/(aR_l)$. By the argument for \eqref{eq:sumint},
+\[
+ \sum_{k\le K}kb_k\,\omega(ka)=\frac sa\int_0^\infty\omega(y)\dd y+\cE\,\frac Ma=\frac{s\log(1+p_l)}{a\,p_l}+\cE\,\frac Ma .
+\]
+The second sum in \eqref{eq:Hstar} is $(R_l/a)(1+O(a+\delta))$ and the third is $O(r\delta/a)$. As $N_l=p_lR_l$ and $R_l^2\ll M$, comparison with \eqref{eq:heights} gives the first claim. The second one follows since $\tau_lM/(R_lN_ld_l)=\sigma_lM/(R_lN_l)\asymp\sigma_l^{-1}\ll T^6$.
 \end{proof}
 
+\section{The complex change of variables}\label{sec:transport}
 
-\section{The second constant term}
-On the central region all variables are close to one common number $c$. Then $S_1\approx rc$ and $S_{-1}\approx r/c$, so $S_1S_{-1}\approx r^2$. More exactly, the difference is at most a small multiple of $r^2$, and $r^2\approx\gamma s$ is of the order of $\sqrt n$.
+\subsection{The product formula}
+For each $l$ let $\nu_l$ be the measure $\nu$ of Section~\ref{sec:ensemble} for the block size $N_l$. We consider holomorphic maps $\Theta_l(x)=x+u_l(x)$, one for each block, and write $\Theta_\#\mu$ for the family of image measures of $\mu=(\mu_0,\dots,\mu_L)$. Put
+\begin{equation}\label{eq:divided}
+ \Delta_yu(x)=\frac{u(x)-u(y)}{x-y},\qquad J_l^\Theta(x,y)=\log\bigl(1+\Delta_yu_l(x)\bigr),
+\end{equation}
+where $\Delta_xu(x)=u'(x)$, and
+\begin{equation}\label{eq:R}
+ \cR(\mu)=\cF(\Theta_\#\mu)+\sum_lN_l^2\Bigl(\tfrac12\mu_l(x^2)+\iint J_l^\Theta(x,y)\dd\mu_l(x)\dd\mu_l(y)\Bigr).
+\end{equation}
+Let $(x_{lj})_{1\le j\le N_l}$ be real lists with empirical measures $\mu_l$, let $\phi\in\R$, and put $z_{lj}=\exp(-d_l+\ii(\phi+\tau_l\Theta_l(x_{lj})))$. Then
+\begin{equation}\label{eq:product}
+ F(z)\prod_{l,j}\Theta_l'(x_{lj})=C_{\mathrm{al}}\,e^{\cR(\mu)}\prod_{l=0}^L\Bigl(\tau_l^{N_l(N_l-1)}e^{-\frac{N_l}2\sum_jx_{lj}^2}\prod_{i<j}(x_{li}-x_{lj})^2\Bigr),
+\end{equation}
+where $C_{\mathrm{al}}=\prod_le^{N_lH_ld_l}\prod_kD_k^{b_k}\prod_{g<l}(1-e^{-(d_l-d_g)})^{N_gN_l}$ is the value of the corresponding factors at equal angles. The angle $\phi$ cancels because $F$ is homogeneous of degree $0$. For two variables in the same block,
+\[
+ \Bigl(1-\frac{z_{lj}}{z_{li}}\Bigr)\Bigl(1-\frac{z_{li}}{z_{lj}}\Bigr)=4\sin^2\Bigl(\frac{\tau_l}2\bigl(\Theta_l(x_{li})-\Theta_l(x_{lj})\bigr)\Bigr),
+\]
+and $\Theta_l(x)-\Theta_l(y)=(x-y)e^{J_l^\Theta(x,y)}$. The diagonal terms $J_l^\Theta(x,x)=\log\Theta_l'(x)$ of the double integral in \eqref{eq:R} account for the derivatives on the left side of \eqref{eq:product}. The formula remains valid when some of the $x_{lj}$ coincide.
 
-Outside the centre $|S_1S_{-1}|\leq4r^2$, and the total weight there is at most $2X/n$. Together this proves $B-r^2A=o(\sqrt n)X$. With Lemma 5 this finishes Theorem 1.
+\subsection{The fixed point equation}
+Let $b=16\Lambda$ and let $\mathcal X$ be the space of families $u=(u_0,\dots,u_L)$ of continuous functions on $\{|x|\le b\}$ that are holomorphic in the interior, with the norm $\|u\|=\max_l\|u_l\|_\infty$. It is a Banach space. For a function $h$ in this space put $\mathsf Hh(x)=(h(x)-h(0))/x$. By the maximum principle
+\begin{equation}\label{eq:Hnorm}
+ \|\mathsf Hh\|\le\frac2b\|h\|,\qquad\|\Delta_yu\|\le\frac2{b-\Lambda}\|u\|\quad(-\Lambda\le y\le\Lambda).
+\end{equation}
+We apply Lemma~\ref{lem:local} with $\mathsf B=10b$. From the first kernel of $\cF$ in block $l$, as a function of $z$, we remove the term $-\frac12z^2$, and in block $0$ also the term $\eta_0(y)z$. Let $G_l(\eta;z)$ be the rest. It is the exact first kernel after these subtractions and includes the interaction between different blocks. By Lemma~\ref{lem:local}, $G_0=O_\Lambda(\rho)$ and $G_l=O_\Lambda(\sigma_l+v)$ for $l\ge1$. If all $\eta_l$ are symmetric and real, then $G_l=O_\Lambda(\sigma_l)$ for $l\ge1$, up to a negligible error. The first variation of $\cR$ at $\mu=\nu$ in block $l$, divided by $N_l^2$, is
+\begin{equation}\label{eq:variation}
+ -xu_l(x)-\tfrac12u_l(x)^2+\mathbf 1_{l=0}\nu_0(\Theta_0)\,\Theta_0(x)+G_l(\Theta_\#\nu;\Theta_l(x))+2\int J_l^\Theta(x,y)\dd\nu_l(y)
+\end{equation}
+up to an additive constant. We solve, in the subspace $\nu_0(u_0)=0$ of $\mathcal X$, the equation
+\begin{equation}\label{eq:fixed}
+ u_l=\Pi_l\mathsf H\Bigl[-\tfrac12u_l^2+G_l(\Theta_\#\nu;\,\cdot+u_l)+2\int J_l^\Theta(\cdot,y)\dd\nu_l(y)\Bigr]\qquad(0\le l\le L),
+\end{equation}
+where $\Pi_l=1$ for $l\ge1$ and $\Pi_0h=h-\nu_0(h)$. In this subspace $\nu_0(\Theta_0)=0$ since $\nu_0$ is symmetric.
 
+\begin{proposition}\label{prop:transport}
+For large $n$ equation \eqref{eq:fixed} has a solution $u$ with
+\begin{equation}\label{eq:usize}
+ \|u_0\|\ll_\Lambda\rho,\qquad\|u_l\|\ll_\Lambda\sigma_l\quad(1\le l\le L).
+\end{equation}
+It satisfies $\Theta_l(-\bar x)=-\overline{\Theta_l(x)}$ for all $l$, and $\cR(\nu)$ is real. The first variation of $\cR$ at $\nu$ is constant in the blocks $l\ge1$ and equal to $\beta x$ plus a constant in block $0$, with $\beta=O_\Lambda(\rho)$. For $l\ge1$, on the disc $|x|\le4\Lambda$ and on the corresponding bidisc,
+\begin{equation}\label{eq:uexpansion}
+ u_l(x)=a_l(x^2+2)+O_\Lambda(\sigma_l^2+v\sigma_l),\qquad J_l^\Theta(x,y)=a_l(x+y)+O_\Lambda(v).
+\end{equation}
+\end{proposition}
 
+\begin{proof}
+\emph{Contraction.} Consider the ball $\|u\|\le\varepsilon$ with a small constant $\varepsilon=\varepsilon(\Lambda)$. The linear part of $u\mapsto2\int J_l^\Theta(\cdot,y)\dd\nu_l(y)$ is $2\int\Delta_yu_l\dd\nu_l(y)$. By \eqref{eq:Hnorm} its contribution to the right side of \eqref{eq:fixed} has norm at most $16/(b(b-\Lambda))<\frac18$, also after application of $\Pi_0$. The remaining part of the logarithm and the term $-\frac12u_l^2$ have Lipschitz constant $O_\Lambda(\varepsilon)$. Now consider $G_l(\Theta_\#\nu;x+u_l(x))$. If $u_l$ changes to $\tilde u_l$ in the second argument, the difference is bounded by the derivative of the first kernel in $z$. If the measures change, we integrate the second kernel along the segment between the two families of image measures. For a kernel $k_{lj}(z,w)$ of size $\kappa_{lj}$, the change in block $j$ is
+\[
+ \frac{N_j}{N_l}\int\bigl(k_{lj}(z,\Theta_j(y))-k_{lj}(z,\widetilde\Theta_j(y))\bigr)\dd\nu_j(y)\ll_\Lambda\frac{N_j}{N_l}\kappa_{lj}\|u_j-\tilde u_j\| .
+\]
+For $j\ne l$ the second kernels are negligible and $N_j/N_l$ is bounded by a power of $T$. For $j=l$ they are $O_\Lambda(\rho)$ if $l=0$ and $O_\Lambda(v)$ if $l\ge1$. Hence the right side of \eqref{eq:fixed} has Lipschitz constant at most $\frac18+O_\Lambda(\varepsilon)+o_\Lambda(1)$ on the ball. Its value at $u=0$ is $o_\Lambda(1)$. If $\varepsilon$ is small and $n$ large, it maps the ball into itself and is a contraction. The subspace $\nu_0(u_0)=0$ is preserved by definition of $\Pi_0$. Let $u$ be the fixed point.
 
-\section{Counting the negative entries}
+\emph{Sizes.} The same estimates in a single block give
+\[
+ \|u_l\|\le\tfrac12\|u_l\|+C_\Lambda\bigl\|G_l((\mathrm{id})_\#\nu;\cdot)\bigr\|+\cE .
+\]
+At the symmetric real measures $\nu$ the kernel $G_l$ is $O_\Lambda(\rho)$ for $l=0$ and $O_\Lambda(\sigma_l)$ for $l\ge1$. As $\sigma_l\gg T^{-6}$ and $\rho\asymp T^{-5}$, the negligible term is absorbed. This proves \eqref{eq:usize}.
 
-\begin{proof}[Proof of Theorem 2]
-By Lemma 3 and Theorem 1 the entry $\chi^{\lambda_n}(\mu)$ has the same sign as
+\emph{Symmetry.} Let $\tilde u_l(x)=-\overline{u_l(-\bar x)}$. The measures $\nu_l$ are symmetric, and $\overline{\cF(\eta)}=\cF(\tilde\eta)$, where $\tilde\eta_l$ is the image of $\eta_l$ under $z\mapsto-\bar z$. Hence $\tilde u$ solves \eqref{eq:fixed} as well, and $\tilde u=u$ by uniqueness. The same symmetry shows that $\cR(\nu)$ is real.
 
-\[f_1-\frac BA=f_1-\gamma s+o(s)\]
-for all columns that are not exceptional. So it is negative if $f_1$ is clearly below $\gamma s$, and positive if it is clearly above.
+\emph{First variation.} Equation \eqref{eq:fixed} says that $xu_l(x)$ equals the bracket minus its value at $0$, up to the term $x\,\nu_0(\mathsf H[\cdots])$ in block $0$. By \eqref{eq:variation} the first variation is constant for $l\ge1$ and affine for $l=0$ with slope $\beta=\nu_0(\mathsf H[\cdots])=O_\Lambda(\rho)$.
 
-Removing $j$ ones is a perfect matching between the partitions of $n$ with at least $j$ ones and all partitions of $n-j$. Hence the share of columns with $f_1\geq j$ is $p(n-j)/p(n)$. For $j=\lceil xs\rceil$ this tends to $e^{-x}$.
-
-So the share of negative entries tends to the share of columns with $f_1\lt\gamma s$, which is $1-e^{-\gamma}$. Columns with $f_1$ close to $\gamma s$, exceptional columns and columns without ones have a share that tends to 0. This proves the first formula. For the last sentence choose $\gamma$ so close to 1 that $1-e^{-\gamma}\gt1-\frac1e-\frac\varepsilon2$.
-
+\emph{Expansion.} Let $l\ge1$ and let $\mathcal Lu=2\mathsf H\int\Delta_yu\dd\nu_l(y)$, an operator of norm less than $\frac18$. By Lemma~\ref{lem:local} the kernel $G_l(\Theta_\#\nu;z)$ equals $a_lz^3+O_\Lambda(\sigma_l^2+v\sigma_l)$, because the image measure $\Theta_\#\nu$ differs from a symmetric one by a displacement $O_\Lambda(\sigma_l)$ and the second kernel of $E_l$ is $O_\Lambda(v)$. The terms $u_l^2$, the quadratic part of the logarithm and the change from $(x+u_l)^3$ to $x^3$ are $O_\Lambda(\sigma_l^2)$. Thus $(1-\mathcal L)u_l=a_lx^2+O_\Lambda(\sigma_l^2+v\sigma_l)$. Since $\Delta_yx^2=x+y$ and $\nu_l$ has mean $0$, we have $\mathcal L(x^2)=2$ and $\mathcal L(1)=0$. Hence $(1-\mathcal L)(x^2+2)=x^2$, which gives the first formula in \eqref{eq:uexpansion}. Taking divided differences, with Cauchy's estimate for the error on the smaller disc, and using $\sigma_l^2\ll v$ gives the second.
 \end{proof}
 
+Since $\Theta_0(0)$ is purely imaginary, the number $c_0=\tau_0u_0(0)$ is purely imaginary, too. We replace $u_l$ by $u_l-c_0/\tau_l$ for all $l$. This multiplies all points $z_{lj}$ by the same positive number $e^{-\ii c_0}$, and by homogeneity neither $F$ nor any function of the ratios of the $z_{lj}$ changes. Therefore $\cR$, $\cR(\nu)$ and $\beta$ do not change. For $l\ge1$ the correction $c_0/\tau_l$ is negligible, and \eqref{eq:usize} and \eqref{eq:uexpansion} remain true. After this normalisation
+\begin{equation}\label{eq:centred}
+ \Theta_0(0)=0 .
+\end{equation}
 
-\section{What was new}
-Theorem A of the preprint used the same plan with the fixed bound $200r^2\leq129\,M$. This holds for ratios up to about $0.827$ and fails beyond. Four things had to change.
+\subsection{Fluctuations}
+Let $\mu=(\mu_l)$ be empirical measures of real lists in $[-\Lambda,\Lambda]$ of length $N_l$. Put $A_l=N_l(\mu_l-\nu_l)$, let $Y_l$ be the statistic \eqref{eq:Y} of the $l$-th list and let $g_0=\sum_jx_{0j}=\int x\dd A_0$. Define
+\begin{equation}\label{eq:Xi}
+ \Xi_l(\mu_l)=\cR(\nu_0,\dots,\mu_l,\dots,\nu_L)-\cR(\nu)-\mathbf 1_{l=0}\bigl(N\beta g_0+\tfrac12g_0^2\bigr).
+\end{equation}
 
-\begin{enumerate}
-\item \emph{A sliding margin.} The surplus $1-\gamma$ shrinks when the dial approaches 1. All later constants are now chosen after $\gamma$, in units of $\kappa=(1-\gamma)/200$. The box around the centre grows like $1/\kappa$.
-\item \emph{The exact square root.} The old rows used whole-number scales. The rows of Section 2 use $\sqrt n$ itself, so the proof now works with the real number $\sqrt n$.
-\item \emph{The exact rows.} The proof shows that the fitted rows and the rows of Section 2 are the same lists of whole numbers. The rules leave no choice.
-\item \emph{Every degree.} Suppose the claim failed for infinitely many $n$. Then one can choose a single system of scales that visits infinitely many of the bad degrees, and the uniform estimate contradicts this.
-\end{enumerate}
+\begin{lemma}\label{lem:fluct}
+We have
+\begin{equation}\label{eq:fluct}
+ \cR(\mu)=\cR(\nu)+N\beta g_0+\tfrac12g_0^2+\sum_{l=0}^L\Xi_l(\mu_l)+E(\mu),
+\end{equation}
+where $\Xi_0=O_\Lambda(\rho Y_0^2)$, $\Xi_l=O_\Lambda(vY_l^2)$ for $l\ge1$, and $|E(\mu)|\le\epsilon_n\sum_lY_l^2$ with a negligible number $\epsilon_n$. For $l\ge1$ the reflection $x\mapsto-x$ of the $l$-th list replaces $\Xi_l$ by its complex conjugate.
+\end{lemma}
 
+\begin{proof}
+Let $k(x,y)=\sum c_{ij}x^iy^j$ be holomorphic and bounded by $\kappa$ on the bidisc of radius $4\Lambda$. Then $|c_{ij}|\le\kappa(4\Lambda)^{-i-j}$. Since $A_l$ and $A_j$ have total mass $0$, terms with $i=0$ or $j=0$ do not contribute, and
+\[
+ \Bigl|\iint k\dd A_l\dd A_{j}\Bigr|\le\kappa\,Y_lY_j .
+\]
+In Taylor's formula along the segment from $\nu_l$ to $\mu_l$ the linear term is $0$ for $l\ge1$ and $N\beta g_0$ for $l=0$ by Proposition~\ref{prop:transport}. The second kernel of $\cR$ in block $l$ is the second kernel of $\cF$ at the points $\Theta_l(x),\Theta_l(y)$ plus $2J_l^\Theta(x,y)$. For $l\ge1$ it equals $2a_l(x+y)+O_\Lambda(v)$ by Lemma~\ref{lem:local} and \eqref{eq:uexpansion}, and $a_l(x+y)$ integrates to $0$. For $l=0$ it equals $\Theta_0(x)\Theta_0(y)+O_\Lambda(\rho)=xy+O_\Lambda(\rho)$, and $xy$ gives $\frac12g_0^2$. This proves the bounds for $\Xi_l$. If we change the blocks one after the other, the difference between the total change and the sum of the individual changes is a sum of double integrals of second kernels with two different block indices. These are negligible, and $2Y_lY_j\le Y_l^2+Y_j^2$. The reflection of the list in block $l$, together with complex conjugation, is the symmetry of Proposition~\ref{prop:transport}, because the other measures $\nu_j$ are symmetric.
+\end{proof}
 
-\section{The formal proof}
-The Lean 4 project proves Theorem 1 as the statement below, for the exact rows of Section 2.
+\section{The contour}\label{sec:contour}
 
-\begin{itemize}
-\item \texttt{OPAC038.\allowbreak Limit.\allowbreak PropositionTwo} says: for all real $\gamma$ with $0\lt\gamma\lt1$ there are rows that follow the rules of Section 2, and the comparison holds uniformly outside a vanishing share of columns.
-\item \texttt{Contour.\allowbreak AllRatios.\allowbreak proposition\_two} proves it. It has no hypotheses.
-\item \texttt{OPAC038.\allowbreak Limit.\allowbreak full\_consequences} then gives Theorem 2 and the bound $1-1/e$.
-\end{itemize}
-Lean checks that the proof is correct. It cannot check that the formal statement says what a reader has in mind. So we list what to compare: every conjugacy class counts once, zero entries do not count as negative, and the rows are rounded exactly as in Section 2.
+Let $\theta_i\in\T$ be real angles. We use the points
+\begin{equation}\label{eq:nodes}
+ z_i=\exp\bigl(-d_{l(i)}+\ii(\theta_i+\Delta_i)\bigr)\qquad(1\le i\le r)
+\end{equation}
+with complex displacements $\Delta_i$ of the following kind. The displacements in $I_0$ depend on the angles in $I_0$ only. For $i\in I_l$ with $l\ge1$, $\Delta_i$ depends on $\theta_i$ and on the angles in $I_0$. Let $\cJ$ be the determinant of the derivative of $(\theta_i)_{i\in I_0}\mapsto(\theta_i+\Delta_i)_{i\in I_0}$ multiplied by $\prod_{i\notin I_0}(1+\partial_i\Delta_i)$.
 
+\begin{lemma}\label{lem:iterate}
+Suppose that $\Delta_i$, $i\in I_0$, are periodic, continuous and piecewise smooth, with finitely many pieces and bounded first derivatives. Suppose further that for $i\notin I_0$, $\Delta_i$ is a periodic smooth function of $\theta_i$ which depends measurably on the angles in $I_0$, with uniform bounds. Then, for every Laurent polynomial $G$,
+\[
+ \CT G=\int_{\T^r}G(z)\,\cJ\,\frac{\mathrm d^r\theta}{(2\pi)^r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix the angles in $I_0$. For $i\notin I_0$ and an integer $m\ne0$, the function $z_i^m(1+\partial_i\Delta_i)$ is the derivative of the periodic function $z_i^m/(\ii m)$ of $\theta_i$. Its integral vanishes, and for $m=0$ the integral is $2\pi$. The integration over these variables therefore extracts the constant term in them, for every choice of the angles in $I_0$. For the variables in $I_0$ use the homotopy $\theta+t\Delta$, $0\le t\le1$. The form $G\,\prod_{i\in I_0}\mathrm dz_i/(\ii z_i)$ is closed on $(\C^*)^{N_0}$. By Stokes' theorem on each smooth piece times $[0,1]$, where common faces cancel by continuity and opposite faces by periodicity, the integral for $t=1$ equals the integral for $t=0$.
+\end{proof}
+
+No continuity in the angles of $I_0$ is required of the displacements in the later blocks.
+
+\subsection{The centre of the first block}
+Recall that $N=N_0$ and put $w=\Lambda\tau_0$. For $\theta=(\theta_i)_{i\in I_0}$ let $\rad(\theta)$ be the least radius of an arc of $\T$ that contains at least $0.9N$ of the angles $\theta_i$. If all angles move by at most $\varepsilon$, then $\rad(\theta)$ changes by at most $\varepsilon$. Let $\psi$ be the odd function on $\T$ with $\psi(x)=\min(x,w,\pi-x)$ for $0\le x\le\pi$.
+
+\begin{lemma}\label{lem:centre}
+Suppose that $\rad(\theta)<w/8$. Let $c$ be the centre of an arc of radius $w/8$ that contains at least $0.9N$ of the angles. Then the equation
+\begin{equation}\label{eq:centre}
+ \sum_{i\in I_0}\psi(\theta_i-\phi)=0
+\end{equation}
+has exactly one solution $\phi=\phi(\theta)$ with $|\phi-c|_\T\le w/2$. It satisfies $|\phi-c|_\T<w/3$ and does not depend on the choice of $c$. The function $\phi$ is equivariant under rotations and Lipschitz continuous, and wherever it is differentiable
+\begin{equation}\label{eq:phider}
+ \sum_{i\in I_0}\partial_i\phi=1,\qquad\sum_{i\in I_0}|\partial_i\phi|\le\frac54 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\phi$ move over $[c-\frac w2,c+\frac w2]$. For the selected angles $|\theta_i-\phi|\le\frac58w$ lies in the range where $\psi$ is the identity. The other terms have slope at most $1$ in absolute value. Hence the sum in \eqref{eq:centre} decreases with slope at most $-0.9N+0.1N=-0.8N$. At $\phi=c\mp\frac w3$ the selected angles contribute at least $0.9N(\frac13-\frac18)w>0.1Nw$ in absolute value, with the signs $\pm$, and the other terms contribute at most $0.1Nw$. This gives existence and uniqueness. Two admissible arcs share at least $0.8N$ angles, so their centres have distance at most $w/4$. On the segment between the two solutions the angles selected by the first arc stay in the linear range because $\frac18+\frac14+\frac13<1$. The sum in \eqref{eq:centre} is therefore strictly monotone there, and the two solutions agree. Implicit differentiation gives $\partial_i\phi=\psi'(\theta_i-\phi)/\sum_j\psi'(\theta_j-\phi)$, where the denominator is at least $0.8N$. This implies \eqref{eq:phider}.
+\end{proof}
+
+Choose a smooth even function on $\R$ with values in $[0,1]$ that equals $1$ on $[-\Lambda,\Lambda]$ and vanishes outside $(-2\Lambda,2\Lambda)$. Let $\tilde u_l$ be the product of this function and the function $u_l$ of Section~\ref{sec:transport}, normalised by \eqref{eq:centred} and extended by $0$. For $i\in I_0$ define
+\begin{equation}\label{eq:topdisp}
+ \Delta_i=\tau_0\,\chi(\theta)\,\tilde u_0\Bigl(\frac{\theta_i-\phi(\theta)}{\tau_0}\Bigr),\qquad\chi(\theta)=\max\Bigl(0,\min\Bigl(1,2-\frac{16\rad(\theta)}w\Bigr)\Bigr),
+\end{equation}
+and $\Delta_i=0$ if $\rad(\theta)\ge w/8$. This function is continuous and piecewise smooth. For fixed $n$ the number of pieces is finite. Indeed, after fixing the cyclic order of the angles, $2\rad(\theta)$ is the least length of an arc that contains a prescribed number of consecutive angles, and \eqref{eq:centre} is affine on each piece. By \eqref{eq:usize}, \eqref{eq:phider} and the Lipschitz constant $16/w$ of $\chi$, the matrix $(\partial_j\Delta_i)$ has absolute row sums $O_\Lambda(\rho)$.
+
+\subsection{The centre for the later blocks and the exceptional labels}
+If $\rad(\theta)<w/16$, we speak of the \emph{narrow case}. Then $\chi=1$. We keep $\phi=\phi(\theta)$ and call a label $i\in I_0$ \emph{retained} if $|\theta_i-\phi|_\T\le\Lambda\tau_0$. By Lemma~\ref{lem:centre} at least $0.9N$ labels in $I_0$ are retained. If $\rad(\theta)\ge w/16$, we speak of the \emph{wide case}. Then every label in $I_0$ is called exceptional, and we let $\phi$ be the angle $\theta_j$, $j\in I_0$, that minimises
+\begin{equation}\label{eq:widecentre}
+ \sum_{i\in I_0}\bar d\Bigl(\frac{|\theta_i-\theta_j|_\T}{\tau_0}\Bigr)^2,\qquad\bar d(x)=\min(|x|,\rho^{-1}),
+\end{equation}
+where ties are broken by the least index. In the wide case $\phi$ is used only for the later blocks and in the comparison of Section~\ref{sec:exterior}. It need not agree with the solution of \eqref{eq:centre}, which still occurs in \eqref{eq:topdisp} if $w/16\le\rad(\theta)<w/8$.
+
+For all labels put
+\begin{equation}\label{eq:source}
+ x_i=\frac{\theta_i-\phi}{\tau_{l(i)}}
+\end{equation}
+with the representative of $\theta_i-\phi$ in $(-\pi,\pi]$. For $i\in I_l$ with $l\ge1$ let $\Delta_i=\tau_l\tilde u_l(x_i)$, and call $i$ retained if $|x_i|\le\Lambda$. A label that is not retained is called \emph{exceptional}. Let $m_l$ be the number of exceptional labels in $I_l$. Lemma~\ref{lem:iterate} applies to the displacements defined in this way.
+
+\subsection{Jacobians}
+In the narrow case the functions $\Delta_i$ with $i\in I_0$ depend on $\theta$ through $\theta_i$ and $\phi$. With $u_i'=\tilde u_0'(x_i)$ the determinant for the first block is that of $\operatorname{diag}(1+u_i')-(u_i'\partial_j\phi)_{i,j}$. By the determinant formula for a perturbation of rank one and \eqref{eq:phider} it equals
+\begin{equation}\label{eq:jac}
+ B_{\mathrm{jac}}\prod_{i\in I_0}(1+u_i'),\qquad B_{\mathrm{jac}}=\sum_{i\in I_0}\frac{\partial_i\phi}{1+u_i'}=1+O_\Lambda(\rho).
+\end{equation}
+In the wide case it is at most $\exp(O_\Lambda(\rho N))$ in absolute value, by the bound for the row sums. The later blocks contribute the factors $1+\tilde u_l'(x_i)$.
+
+In the narrow case we also need the real volume. Put $\psi_*(x)=\psi(\tau_0x)/\tau_0$. By \eqref{eq:centre} the sum of the retained coordinates is
+\begin{equation}\label{eq:trace}
+ g=\sum_{\substack{i\in I_0\\\text{retained}}}x_i=-\sum_{\substack{i\in I_0\\\text{exceptional}}}\psi_*(x_i),\qquad|g|\le\Lambda m_0 .
+\end{equation}
+Fix one retained label $h\in I_0$ and use $\phi$ and $(x_i)_{i\in I_0\setminus\{h\}}$ as coordinates. The angles are $\theta_i=\phi+\tau_0x_i$ with $x_h=-\sum_{i\ne h}\psi_*(x_i)$. Adding $\psi_*'(x_i)$ times the row of $i$ to the row of $h$ shows that the Jacobian has absolute value
+\begin{equation}\label{eq:volume}
+ \tau_0^{N-1}\Bigl|\sum_{i\in I_0}\psi_*'(x_i)\Bigr|\le N\tau_0^{N-1}.
+\end{equation}
+The map is injective on its domain by the uniqueness in Lemma~\ref{lem:centre}. If $m_0=0$, then the Jacobian is $N\tau_0^{N-1}$ and $g=0$. The coordinates then range over the product of a circle and a subset $\Omega_0$ of the slice $\Sigma_0$ of Section~\ref{sec:ensemble} for $p=N$, and
+\begin{equation}\label{eq:Omega0}
+ \{x\in\Sigma_0:\max_i|x_i|\le\Lambda/32\}\subset\Omega_0\subset\Sigma_0 .
+\end{equation}
+For the first inclusion note that such angles lie in an arc of radius $w/32$ about $\phi$, and that $\phi$ solves \eqref{eq:centre}.
+
+\section{The central integral}\label{sec:central}
+
+Let $\Omega$ be the set of all $\theta$ for which every label is retained. In the coordinates above it is the product of a circle, $\Omega_0$ and the boxes $[-\Lambda,\Lambda]^{N_l}$ for $l\ge1$. Let $Z_0^\circ=\int_{\Omega_0}w_N\dd\sigma_0$, and for $l\ge1$ let $Z_l^\circ$ be the integral of the weight $w_{N_l}$ over $[-\Lambda,\Lambda]^{N_l}$ with Gaussian parameter $N_l$. Let $\E$ be the expectation for the product of the corresponding probability measures. By Lemmas~\ref{lem:deletion} and~\ref{lem:slices}, $Z_l^\circ$ is comparable to the integral $Z_{N_l}$ of Section~\ref{sec:ensemble}, and
+\begin{equation}\label{eq:expmoment}
+ \E\,e^{aY_l^2}\le C\qquad(0\le l\le L)
+\end{equation}
+with absolute constants $a,C>0$. For $l\ge1$ the law of the $l$-th list is invariant under $x\mapsto-x$. Hence $\E\Xi_l$ is real by Lemma~\ref{lem:fluct}. Define the positive number
+\begin{equation}\label{eq:mass}
+ \cM=\cM_\mu=C_{\mathrm{al}}\exp\Bigl(\cR(\nu)+\sum_{l=1}^L\E\Xi_l\Bigr)\frac{2\pi N}{\tau_0}\prod_{l=0}^L\frac{\tau_l^{N_l^2}Z_l^\circ}{(2\pi)^{N_l}} .
+\end{equation}
+Let $\mathrm d\omega=(2\pi)^{-r}\mathrm d^r\theta$.
+
+\begin{proposition}\label{prop:central}
+We have $\displaystyle\int_\Omega F\cJ\dd\omega=(1+o(1))\cM$ and $\displaystyle\int_\Omega|F\cJ|\dd\omega=(1+o(1))\cM$.
+\end{proposition}
+
+\begin{proof}
+On $\Omega$ the cutoff functions equal $1$ and $g_0=0$. By \eqref{eq:product}, \eqref{eq:jac}, \eqref{eq:volume} and Lemma~\ref{lem:fluct}, the two integrals divided by $\cM$ are $\E e^X$ and $\E|e^X|$ with
+\[
+ X=\sum_{l=1}^L(\Xi_l-\E\Xi_l)+\Xi_0+E(\mu)+\log B_{\mathrm{jac}} .
+\]
+The powers of $\tau_l$ are $N_l(N_l-1)$ from \eqref{eq:product} and $N_l$ from the change of coordinates, except that the rotation replaces one factor $\tau_0$ by $2\pi N$. Let $X_l=\Xi_l-\E\Xi_l$. The variables $X_1,\dots,X_L$ are independent and centred, and $|X_l|\le C_\Lambda v(1+Y_l^2)$. Hence
+\[
+ \E\Bigl|\sum_{l\ge1}X_l\Bigr|^2=\sum_{l\ge1}\E|X_l|^2=O_\Lambda(Lv^2)=o(1).
+\]
+For exponential moments let $W_l$ be one of the four real variables $\pm\operatorname{Re}X_l\pm\operatorname{Im}X_l$ and let $t>0$ be fixed. From $|e^x-1-x|\le\frac12x^2e^{|x|}$ and \eqref{eq:expmoment} we get $\E e^{tW_l}\le1+O_{\Lambda,t}(v^2)$. Multiplication over $l$ and summation over the four choices of signs yield $\E\exp(t|\sum X_l|)\le4\exp(O_{\Lambda,t}(Lv^2))=O_{\Lambda,t}(1)$. The remaining part of $X$ is at most $C_\Lambda\rho(1+Y_0^2)+\epsilon_n\sum_lY_l^2$ in absolute value. The sum of the coefficients of the $Y_l^2$ is $o(1)$. By convexity of the exponential function and \eqref{eq:expmoment}, this part tends to $0$ in $L^2$ and has bounded exponential moments. The Cauchy--Schwarz inequality gives $\E|X|^2=o(1)$ and $\E e^{2|X|}=O_\Lambda(1)$, so that
+\[
+ \E|e^X-1|\le\E|X|e^{|X|}\le\bigl(\E|X|^2\bigr)^{1/2}\bigl(\E e^{2|X|}\bigr)^{1/2}=o(1). \qedhere
+\]
+\end{proof}
+
+\section{Patterns of exceptional labels}\label{sec:exterior}
+
+\subsection{The reference configuration}
+For a point $\theta$ of the domain of integration we define a second list $z^\circ$. If $i$ is retained, let $z_i^\circ=z_i$. If $i\in I_l$ is exceptional, let
+\begin{equation}\label{eq:reference}
+ z_i^\circ=\exp\bigl(-d_l+\ii(\phi+\tau_l\Theta_l(0))\bigr).
+\end{equation}
+By Proposition~\ref{prop:transport}, $\Theta_l(0)$ is purely imaginary, so that this point has argument $\phi$. For $l=0$ it has modulus $1$ by \eqref{eq:centred}. Let $S_k^\circ=\sum_i(z_i^\circ)^k$. Let $F^\circ$ be given by the formula \eqref{eq:F} for $F$ with $z^\circ$ in place of $z$, with one change. For each pair $i<j$ in the same block $I_l$ with at least one exceptional member, the two factors are replaced by the constant $\tau_l^2$. Let $\cJ^\circ$ be the product of the derivatives $1+\tilde u_l'(x_i)$ over the retained labels of all blocks. Put
+\begin{equation}\label{eq:U}
+ \cU_*=\sum_{l=1}^LN_lm_l,\qquad\cU=N_0m_0+\cU_* .
+\end{equation}
+By \eqref{eq:counts2}, $\cU_*\le\sum_{l\ge1}N_l^2=O(vM)$.
+
+\subsection{A majorant without zeros}
+For $k\le K$ let $C_k=|S_k^\circ|$. We shall see in Section~\ref{sec:low} that $C_k\ge N/2$. Define
+\begin{equation}\label{eq:Theta}
+ \vartheta_k=\frac{|S_k|^2-C_k^2}{2C_k^2}\qquad(k\le K),
+\end{equation}
+and let $F^\maj$ be the product of the absolute values of the factors of $F$, except that for $k\le K$ the factor $|S_k|^{b_k}$ is replaced by $C_k^{b_k}e^{b_k\vartheta_k}$. The inequality $x\le e^{(x^2-1)/2}$ for $x=|S_k|/C_k$ shows that $|F|\le F^\maj$. More generally, we may remove some of the low power sums.
+
+\begin{lemma}\label{lem:remove}
+Let $0\le j_k\le b_k$ be integers for $k\le K$, and let $F_{(j)}$ be obtained from $F$ by replacing $S_k^{b_k}$ by $S_k^{b_k-j_k}$ for $k\le K$. Then
+\begin{equation}\label{eq:remove}
+ |F_{(j)}|\le F^\maj\prod_{k\le K}\Bigl(\frac{e^{1/2}}{C_k}\Bigr)^{j_k}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x\ge0$ and $0\le j\le b$ we have $x^{b-j}\le e^{(b-j)(x^2-1)/2}\le e^{b(x^2-1)/2+j/2}$, where $0^0=1$. Apply this with $x=|S_k|/C_k$, $b=b_k$ and $j=j_k$.
+\end{proof}
+
+A \emph{pattern} consists of a set $J\subset\{1,\dots,r\}$ and the word narrow or wide. For a pattern $\mathsf p$ let $\Omega_{\mathsf p}$ be the set of all $\theta$ in the narrow or wide case, respectively, whose set of exceptional labels is $J$. The numbers $m_l$ and $\cU$ depend only on $J$. The set $\Omega$ corresponds to the narrow pattern with $J=\emptyset$, and the wide patterns have $J\supset I_0$.
+
+\begin{theorem}\label{thm:patterns}
+If $\Lambda$ is sufficiently large in terms of $\gamma$, then for all sufficiently large $n$, uniformly for $\mu\in\mathcal G_n$ and for all patterns $\mathsf p$ with $J\ne\emptyset$,
+\begin{equation}\label{eq:patterns}
+ \int_{\Omega_{\mathsf p}}|F\cJ|\dd\omega\le\int_{\Omega_{\mathsf p}}F^\maj|\cJ|\dd\omega\le e^{-\cU}\cM .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:exterior}
+ \int_{\Omega^c}|F\cJ|\dd\omega\le2\Bigl(\prod_{l=0}^L\bigl(1+e^{-N_l}\bigr)^{N_l}-1\Bigr)\cM\le2\bigl(\exp(re^{-N_{\min}})-1\bigr)\cM .
+\end{equation}
+\end{theorem}
+
+The second statement follows from the first by summation over all $J\ne\emptyset$ and both cases, since $\cU=\sum_{j\in J}N_{l(j)}$. The first statement rests on the following pointwise estimate.
+
+\begin{proposition}\label{prop:pointwise}
+There is a constant $c>0$ depending only on $\gamma$ with the following property. If $\Lambda$ is sufficiently large in terms of $\gamma$, then for all sufficiently large $n$ and at all points with $\cU>0$
+\begin{equation}\label{eq:pointwise}
+ F^\maj\le e^{-c\Lambda^2\cU}|F^\circ| .
+\end{equation}
+\end{proposition}
+
+The proof occupies Sections~\ref{sec:high} and~\ref{sec:low}. If $F^\maj=0$, there is nothing to prove. Otherwise $F^\circ\ne0$. Indeed, the high power sums $S_k^\circ$ with $b_k>0$ are nonzero by \eqref{eq:highref} below, the low ones by $C_k\ge N/2$, the factors between different blocks because the moduli of the points in different blocks are different, and the factors between two retained variables of a block also occur in $F^\maj$. We may therefore estimate the logarithm of $F^\maj/|F^\circ|$.
+
+We write
+\begin{equation}\label{eq:coordinates}
+ z_i=\exp\bigl(-d_{l(i)}+\varsigma_i+\ii(\phi+\varphi_i)\bigr),\qquad\varsigma_i=-\operatorname{Im}\Delta_i,\quad\varphi_i=\theta_i-\phi+\operatorname{Re}\Delta_i ,
+\end{equation}
+and use $\varsigma_i^\circ$, $\varphi_i^\circ$ for the reference list. For an exceptional label $\varphi_i^\circ=0$. By \eqref{eq:usize},
+\begin{equation}\label{eq:shifts}
+ |\operatorname{Im}\Delta_i|+|\operatorname{Re}\Delta_i|\ll_\Lambda\begin{cases}\tau_0\rho,&i\in I_0,\\\tau_l\sigma_l=d_l\sigma_l^2,&i\in I_l,\ l\ge1,\end{cases}
+\end{equation}
+and the same bounds hold for $\varsigma_i^\circ$. A label $i\in I_0$ is called \emph{far} if $|\varphi_i|_\T>M^{-9/10}$. A label $i\in I_l$ with $l\ge1$ is called \emph{severe} if $D(\varphi_i)\ge d_l$. Far and severe labels are exceptional for large $n$. Let $b_{\mathrm{far}}$ and $b_{\mathrm{sev}}$ be their numbers.
+
+\section{High powers and the first block}\label{sec:high}
+
+In this section we compare the factors $|S_k|^{b_k}$ with $k>K$, the factors inside the block $I_0$ and the monomials $z_i^{-H_0}$, $i\in I_0$. Let $L_{\mathrm{top}}$ be the logarithm of the quotient of their product for $F^\maj$ by their product for $F^\circ$. All sums over pairs in this section are over $i<j$ in $I_0$, and $\sum'$ denotes the sum over those pairs that contain an exceptional label.
+
+For $k>K$ put $u_k=k\tau_0$ and
+\begin{equation}\label{eq:Phi}
+ \Phi(x)=\sum_{k>K}b_k(1-\cos(u_kx)).
+\end{equation}
+By \eqref{eq:tau0}, \eqref{eq:moments} and \eqref{eq:highfloor}, for $|\tau_0x|\le\pi$,
+\begin{equation}\label{eq:Phibounds}
+ \Phi(x)\gg N^2\bar d(x)^2,\qquad\Phi(x)=\tfrac12N^2x^2+O(N^2\rho^2x^4),\qquad\sum_{k>K}b_ku_k|\sin(u_kx)|\le\sqrt{2N^2\Phi(x)} .
+\end{equation}
+The last inequality follows from the Cauchy--Schwarz inequality, $\sum_{k>K}b_ku_k^2=N^2$ and $\sin^2y\le2(1-\cos y)$. If $\Lambda\le|x|\le\pi/\tau_0$, then $\Phi(x)\ge\frac14N^2\Lambda^2$ for large $n$. For $|x|\le c/\rho$ this follows from the expansion, and for larger $|x|$ from the first bound.
+
+\subsection{The power sums}
+Let $\bar\varsigma=N^{-1}\sum_{i\in I_0}\varsigma_i$, and define $\Gamma_k=|e^{-k\bar\varsigma}S_k/N|^2$. Define $\bar\varsigma^\circ$ and $\Gamma_k^\circ$ in the same way for the reference list. Let $x_{ij}=(\theta_i-\theta_j)/\tau_0$, with the representative of $\theta_i-\theta_j$ of least absolute value, and let $x_{ij}^\circ$ be the corresponding number for the reference list, in which the angles $\theta_i$ of exceptional labels are replaced by $\phi$. Put
+\begin{equation}\label{eq:I}
+ I=\frac1{N^2}\sideset{}{'}\sum_{i<j}\Phi(x_{ij}),\qquad I^\circ=\frac1{N^2}\sideset{}{'}\sum_{i<j}\Phi(x_{ij}^\circ).
+\end{equation}
+
+\begin{lemma}\label{lem:high}
+For $b_k>0$, $k>K$, we have
+\begin{equation}\label{eq:highref}
+ \Gamma_k^\circ=1+O_\Lambda(u_k^2)+O(e^{-M^{1/6}}),\qquad|S_k^\circ|\ge(1-o_\Lambda(1))N,
+\end{equation}
+and
+\begin{equation}\label{eq:high}
+ \sum_{\substack{k>K\\b_k>0}}\frac{b_k}2\log\frac{\Gamma_k}{\Gamma_k^\circ}\le-(I-I^\circ)+O_\Lambda\bigl(\rho(I+Nm_0)+e^{-M^{1/6}}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\log t\le t-1$, the left side of \eqref{eq:high} is at most $\sum b_k(\Gamma_k-\Gamma_k^\circ)/(2\Gamma_k^\circ)$. Fix $k$, write $u=u_k$ and put $\eta_i=k(\varsigma_i-\bar\varsigma)$ and $q_i=e^{\eta_i}$ for $i\in I_0$. The later blocks have depth at least $d_1/2$ after the shift by $\bar\varsigma$. Hence
+\[
+ \Gamma_k=\Bigl(\frac1N\sum_{i\in I_0}q_i\Bigr)^2-\frac2{N^2}\sum_{i<j}q_iq_j\bigl(1-\cos(ux_{ij}+k(\operatorname{Re}\Delta_i-\operatorname{Re}\Delta_j))\bigr)+O\bigl(T^{10}e^{-kd_1/2}\bigr),
+\]
+and the last term is $O(e^{-2M^{1/6}})$ because $Kd_1\gg M^{11/60}$. We use the same formula for the reference list. Uniformly in $k$ we have $u=O(T\rho)$, so that $u^2=O(\rho)$. In both lists $\sum_i\eta_i=0$ and $|\eta_i|\ll_\Lambda u\rho$. Only $m_0$ of the shifts $\varsigma_i$ differ. Hence $\sum_i|\eta_i-\eta_i^\circ|\ll_\Lambda m_0u\rho$. In the reference list $|x_{ij}^\circ|\le2\Lambda$, and \eqref{eq:highref} follows.
+
+\emph{Radial part.} Because $\sum\eta_i=\sum\eta_i^\circ=0$, the difference of the two values of $N^{-1}\sum q_i$ equals the mean of $(e^{\eta_i}-1-\eta_i)-(e^{\eta_i^\circ}-1-\eta_i^\circ)$. By the mean value theorem it is $O_\Lambda(u\rho\cdot m_0u\rho/N)$. After multiplication by $b_k$ and summation over $k$ this gives $O_\Lambda(\rho^2Nm_0)$.
+
+\emph{Pairs of retained labels.} For such pairs only the mean shift changes, and the products $q_iq_j$ change by $O_\Lambda(m_0u\rho/N)$. The deficit $1-\cos$ is the same in both lists and is $O_\Lambda(u^2)$. The total is $O_\Lambda(\sum_kb_ku_k^3\rho m_0/N)=O_\Lambda(\rho Nm_0)$.
+
+\emph{Pairs with an exceptional label.} Here Taylor expansion of the shifted cosine and $q_iq_j/\Gamma_k^\circ=1+O_\Lambda(\rho)$ give, with $x=x_{ij}$,
+\[
+ \frac{q_iq_j}{\Gamma_k^\circ}\bigl(1-\cos(ux+k(\cdots))\bigr)=1-\cos(ux)+O_\Lambda\bigl(\rho(1-\cos ux)+u\rho|\sin ux|+u^2\rho^2\bigr).
+\]
+The same formula holds for the reference list with $x=x_{ij}^\circ$. By \eqref{eq:Phibounds} the sum over $k$ of the errors with the weights $b_k$ is $O_\Lambda(\rho(\Phi(x)+N^2))$ for each pair. There are at most $Nm_0$ such pairs, and $I^\circ\ll_\Lambda Nm_0$. Division by $N^2$ gives \eqref{eq:high}.
+\end{proof}
+
+\begin{lemma}\label{lem:deficit}
+For large $n$ we have, in the narrow and in the wide case respectively,
+\begin{equation}\label{eq:deficit}
+ I-I^\circ\ge cN\sum_{\substack{i\in I_0\\\mathrm{exceptional}}}\bar d(x_i)^2,\qquad I-I^\circ\ge c\sum_{i<j}\bar d(x_{ij})^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the wide case $I^\circ=0$, and the claim follows from the first bound in \eqref{eq:Phibounds}. Consider the narrow case. Pairs of two exceptional labels do not contribute to $I^\circ$. For an exceptional label $i$ and a retained label $j$ the reference value is $\Phi(x_j)$. We claim that
+\begin{equation}\label{eq:outlier}
+ \sum_{j\ \mathrm{retained}}\bigl(\Phi(x_i-x_j)-\Phi(x_j)\bigr)\ge\tfrac1{20}N\Phi(x_i).
+\end{equation}
+For $u=u_k$ we have $\cos(ux_j)-\cos(u(x_i-x_j))=(1-\cos ux_i)\cos ux_j-\sin ux_i\sin ux_j$. The sum of $\cos ux_j$ over the retained labels is at least $0.9N-O_\Lambda(Nu^2)$. By \eqref{eq:trace} the absolute value of the sum of $\sin ux_j$ is at most $u\Lambda m_0+O_\Lambda(Nu^3)$. With \eqref{eq:Phibounds} the left side of \eqref{eq:outlier} is at least
+\[
+ (0.9-o_\Lambda(1))N\Phi(x_i)-(\Lambda m_0+o_\Lambda(N))\sqrt{2N^2\Phi(x_i)} .
+\]
+Now $m_0\le N/10$ and $\Phi(x_i)\ge\frac14N^2\Lambda^2$, so that $\Lambda m_0\sqrt{2N^2\Phi(x_i)}\le\frac{\sqrt8}{10}N\Phi(x_i)$. As $0.9-\sqrt8/10>0.6$, this proves \eqref{eq:outlier}. Summation over the exceptional labels and \eqref{eq:Phibounds} give the claim.
+\end{proof}
+
+\subsection{The total for the first block}
+
+\begin{proposition}\label{prop:top}
+If $\Lambda$ is large in terms of $\gamma$ and $n$ is large, then
+\begin{equation}\label{eq:top}
+ L_{\mathrm{top}}\le-c\Bigl(\Lambda^2Nm_0+\frac MNb_{\mathrm{far}}\Bigr)+o_\Lambda(1)
+\end{equation}
+with a constant $c>0$ depending only on $\gamma$.
+\end{proposition}
+
+\begin{proof}
+\emph{Factors inside $I_0$.} Consider a pair with an exceptional label. The product of its two factors in $F$ is at most $\tau_0^2(1+C|x_{ij}|^2)$ in absolute value, by \eqref{eq:shifts}, and in $F^\circ$ it is $\tau_0^2$. The logarithm of the quotient is at most $C+2\log(1+|x_{ij}|)$.
+
+In the narrow case we charge this to the exceptional label with the larger value $|x_i|$. Each exceptional label is charged at most $N(C+2\log(1+2|x_i|))$. For every $\varepsilon>0$ this is at most $\varepsilon N\bar d(x_i)^2$ if $\Lambda$ and then $n$ are large. For $\Lambda\le|x_i|\le\rho^{-1}$ this is clear, and for $|x_i|>\rho^{-1}$ the logarithm is $O(T)=o(\rho^{-2})$.
+
+In the wide case the logarithm of the quotient is at most $C_\varepsilon+\varepsilon\bar d(x_{ij})^2$ for each pair. Since $\rad(\theta)\ge w/16$, for every $i\in I_0$ there are at least $N/10$ labels $j\in I_0$ with $|x_{ij}|\ge\Lambda/16$. Hence
+\begin{equation}\label{eq:widesum}
+ \sum_{i<j}\bar d(x_{ij})^2\gg N^2\Lambda^2 ,
+\end{equation}
+and the constants $C_\varepsilon$ are absorbed for large $\Lambda$.
+
+With a small $\varepsilon$, Lemmas~\ref{lem:high} and~\ref{lem:deficit} show that the factors $\Gamma_k^{b_k/2}$ and the factors inside $I_0$ together contribute at most minus a constant multiple of the right sides of \eqref{eq:deficit}, plus $o_\Lambda(1)$. The errors $O_\Lambda(\rho(I+Nm_0))$ are absorbed because $I^\circ\ll_\Lambda Nm_0$.
+
+\emph{The mean shifts.} The remaining factors are $e^{k\bar\varsigma b_k}$ for $k>K$ and $|z_i|^{-H_0}$ for $i\in I_0$. The logarithm of their quotient is
+\[
+ \Bigl(\frac1N\sum_{k>K}kb_k-H_0\Bigr)\sum_{i\in I_0}(\varsigma_i-\varsigma_i^\circ).
+\]
+By \eqref{eq:degree} the first factor is $O((MK+M^{5/3})/N)$, and the second is $O_\Lambda(m_0\tau_0\rho)$. The product is $o_\Lambda(1)Nm_0$.
+
+\emph{Far labels.} In the narrow case each exceptional label has $\bar d(x_i)\ge\Lambda$, and a far label has $\bar d(x_i)=\rho^{-1}$ because $\tau_0/\rho\asymp M^{-1}$. As $N\rho^{-2}=M/N$, \eqref{eq:top} follows. In the wide case the choice of $\phi$ in \eqref{eq:widecentre} gives
+\[
+ \sum_{i<j}\bar d(x_{ij})^2=\frac12\sum_{j\in I_0}\sum_{i\in I_0}\bar d(x_{ij})^2\ge\frac N2\sum_{i\in I_0}\bar d(x_i)^2\ge\frac{Nb_{\mathrm{far}}}{2\rho^2}=\frac{Mb_{\mathrm{far}}}{2N}.
+\]
+Together with \eqref{eq:widesum} and $m_0=N$ this proves \eqref{eq:top}.
+\end{proof}
+
+\section{Low powers and the later blocks}\label{sec:low}
+
+Let $L_{\mathrm{low}}$ be the logarithm of the quotient $F^\maj/|F^\circ|$ for the remaining factors. These are the factors for $k\le K$, the factors between different blocks, the factors inside the blocks $I_l$ with $l\ge1$, and the monomials $z_i^{-h_i}$ with $i\notin I_0$. Put
+\begin{equation}\label{eq:lowdefs}
+ r_i=d_{l(i)}-\varsigma_i,\qquad A_k=\sum_{i=1}^re^{-kr_i},\qquad\mathsf h_{ij,k}=e^{-k(r_i+r_j)}\bigl(1-\cos(k(\varphi_i-\varphi_j))\bigr),
+\end{equation}
+with the corresponding notation for the reference list. Since $|S_k|^2=A_k^2-2\sum_{i<j}\mathsf h_{ij,k}$, we have
+\begin{equation}\label{eq:lowsplit}
+ \vartheta_k=\frac{(A_k-A_k^\circ)(A_k+A_k^\circ)}{2C_k^2}-\sum_{i<j}\frac{\mathsf h_{ij,k}-\mathsf h^\circ_{ij,k}}{C_k^2}.
+\end{equation}
+For $i\in I_l$ and $j\in I_g$ with $g<l$ put $a=d_l$, $h=r_i-r_j$, $t=r_i+r_j$ and $u=\varphi_i-\varphi_j$. Then $h,t=(1+o_\Lambda(1))a$ in both lists, and
+\begin{equation}\label{eq:cross}
+ \log\Bigl|1-\frac{z_i}{z_j}\Bigr|=\log(1-e^{-h})+\mathsf b(h,u),\qquad\mathsf b(h,u)=\frac12\log\Bigl(1+\frac{D(u)^2}{4\sinh^2(h/2)}\Bigr).
+\end{equation}
+The first terms in \eqref{eq:lowsplit} and \eqref{eq:cross} are called radial, the second ones angular. Each angular term in \eqref{eq:lowsplit} belongs to one pair of labels and will be used once.
+
+\begin{lemma}\label{lem:lowref}
+For $k\le K$ we have $A_k,A_k^\circ,C_k=(1+O_\Lambda(\sqrt v))D_k$. In particular $C_k\ge N/2$, $C_k\le(1+o(1))r$, and $C_k\le2R_l$ if $1\le l\le L$ and $1/d_l\le k\le2/d_l$.
+\end{lemma}
+
+\begin{proof}
+The relative error from the first block is $O_\Lambda(K\tau_0)$. For $l\ge1$ the reference angles in $I_l$ are $O_\Lambda(\tau_l)$ and the shifts are $O_\Lambda(\tau_l\sigma_l)$. With $D_k\ge R_le^{-kd_{l-1}}$ the relative error from $I_l$ is $O_\Lambda(p_l\sigma_lkd_le^{-kd_l/2})=O_\Lambda(p_l\sigma_l)$. As $\sigma_l\ll\sqrt vR_l/\sqrt M$ and $\sum_{l\ge1}p_lR_l\le r$, the sum over $l$ is $O_\Lambda(\sqrt v)$. The angles do not enter $A_k$. If $1/d_l\le k\le2/d_l$, then $D_k\le R_l+N_l+re^{-1/\delta}=(1+o(1))R_l$.
+\end{proof}
+
+\subsection{Radial terms}
+
+\begin{lemma}\label{lem:radialterms}
+The radial terms in \eqref{eq:lowsplit}, multiplied by $b_k$ and summed over $k\le K$, the radial terms in \eqref{eq:cross} and the monomials $z_i^{-h_i}$ with $i\notin I_0$ together contribute $o_\Lambda(1)\,\cU$ to $L_{\mathrm{low}}$.
+\end{lemma}
+
+\begin{proof}
+Only exceptional labels contribute to differences. Write $\delta\varsigma_i=\varsigma_i-\varsigma_i^\circ$.
+
+\emph{Power sums.} An exceptional label in $I_0$ changes $A_k$ by $O_\Lambda(k\tau_0\rho)$. This contributes $O_\Lambda(\tau_0MK/N)=o_\Lambda(N)$. Let $i\in I_l$ with $l\ge1$ be exceptional and $a=d_l$. Then
+\[
+ e^{-kr_i}-e^{-kr_i^\circ}=k\,\delta\varsigma_i\,e^{-ka}+O_\Lambda\bigl(k^2a^2\sigma_l^4e^{-ka/2}\bigr).
+\]
+By Lemma~\ref{lem:lowref} the factor $(A_k+A_k^\circ)/(2C_k^2)$ equals $(1+O_\Lambda(\sqrt v))/D_k$. Lemma~\ref{lem:decay} now shows that this label contributes
+\[
+ \delta\varsigma_i\sum_{k\le K}\frac{kb_ke^{-ka}}{D_k}+O_\Lambda\Bigl(\frac M{R_l}\bigl(\sigma_l^4+\sqrt v\sigma_l^2\bigr)\Bigr).
+\]
+The error is $o_\Lambda(N_l)$ because $M\sigma_l^2/R_l\asymp N_l$.
+
+\emph{Factors between blocks.} Let $i\in I_l$, $j\in I_g$, $g<l$. We expand $\log(1-e^{-h})$ at $h=d_l-d_g$, where the first derivative is $1/(e^h-1)$ and the second one is $O(a^{-2})$. If $i$ is exceptional, then both lists have shifts $O_\Lambda(a\sigma_l^2)$ in $I_l$ and $O_\Lambda(d_g+\tau_0)=\cE a$ in $I_g$. The change is
+\begin{equation}\label{eq:radialcross}
+ \frac{-\delta\varsigma_i+\delta\varsigma_j}{e^{d_l-d_g}-1}+O_\Lambda(\sigma_l^4)+\cE .
+\end{equation}
+The errors for the $R_l$ labels $j$ in earlier blocks add up to $O_\Lambda(R_l\sigma_l^4)+\cE R_l=o_\Lambda(N_l)$, because $\sigma_l^4R_l\ll N_lR_l^2\sigma_l^2/M$. If only $j$ is exceptional, then the change and the linear term in \eqref{eq:radialcross} are both $\cE$. The linear terms for $j\in I_0$ are $\cE$ and may be omitted. The number of pairs with at least one exceptional label is at most $r\sum_lm_l\le(r/N_{\min})\cU$, and $r/N_{\min}\ll T^6$. Hence all errors $\cE$ per pair add up to $o_\Lambda(1)\,\cU$.
+
+\emph{Collection.} The logarithm of $|z_i|^{-H_l}$ changes by $-H_l\,\delta\varsigma_i$. The linear terms for an exceptional label $i\in I_l$ add up to $(H_l^*-H_l)\,\delta\varsigma_i$ by \eqref{eq:Hstar}. This is $o_\Lambda(N_l)$ by Lemma~\ref{lem:radial}, since $\delta\varsigma_i=O_\Lambda(\tau_l\sigma_l)$.
+\end{proof}
+
+\subsection{Angular terms between different blocks}
+Let $i\in I_l$ and $j\in I_g$ with $g<l$. We say that the pair $(i,j)$ is \emph{selected} if $i$ is exceptional or if $j$ is severe or far. Put
+\begin{equation}\label{eq:P}
+ \cP=\sum_{(i,j)\ \mathrm{selected}}\Bigl(V_{d_l}(\varphi_i-\varphi_j)+\frac M{R_l^2}U_{d_l}(\varphi_i-\varphi_j)\Bigr),
+\end{equation}
+where $l=l(i)$ is the later block.
+
+\begin{lemma}\label{lem:angular}
+The angular terms of all pairs of labels in \eqref{eq:lowsplit}, multiplied by $b_k$ and summed over $k\le K$, and the angular terms in \eqref{eq:cross} together contribute at most
+\[
+ -c\cP+C_\Lambda v\sqrt M\,(b_{\mathrm{sev}}+b_{\mathrm{far}})+o_\Lambda(1)\,\cU
+\]
+to $L_{\mathrm{low}}$, where $c>0$ depends only on $\gamma$.
+\end{lemma}
+
+\begin{proof}
+\emph{Selected pairs.} By Lemma~\ref{lem:lowref} we may apply Lemma~\ref{lem:pair} with $t=r_i+r_j$ and $h=r_i-r_j$. For the actual list the angular term $\mathsf b(h,u)$ minus the sum of $b_k\mathsf h_{ij,k}/C_k^2$ is at most $-c(V_{d_l}(u)+MR_l^{-2}U_{d_l}(u))$. In the reference list $-\mathsf b(h^\circ,u^\circ)\le0$ may be dropped. The reference deficits are at most
+\begin{equation}\label{eq:refdeficit}
+ \sum_{k\le K}\frac{b_k\mathsf h_{ij,k}^\circ}{C_k^2}\ll_\Lambda\frac{M|u^\circ|^2}{R_l^2d_l^2}
+\end{equation}
+by $1-\cos y\le y^2/2$ and Lemma~\ref{lem:decay}. If $i$ is exceptional, then $\varphi_i^\circ=0$ and $|u^\circ|\ll_\Lambda\tau_g$. For fixed $i$ the sum over the $R_l$ labels $j$ is at most $C_\Lambda MR_l^{-1}\max_{g<l}(\tau_g/d_l)^2$. This is negligible in comparison with $N_l$, because $M/(R_lN_l)\asymp\sigma_l^{-2}\ll T^{12}$. If $i$ is retained, then $|u^\circ|\ll_\Lambda\tau_l$, and \eqref{eq:refdeficit} is $O_\Lambda(M\sigma_l^2/R_l^2)=O_\Lambda(v)$. There are at most $r(b_{\mathrm{sev}}+b_{\mathrm{far}})$ such pairs, and $r\ll\sqrt M$.
+
+\emph{Pairs that are not selected.} Such a pair changes only if $j$ is exceptional, and then $j$ is neither severe nor far, and $i$ is retained. Put $\kappa_0=M^{-9/10}$ and $\kappa_g=d_g$ for $g\ge1$. In both lists $|\varphi_j|_\T\ll\kappa_g$, and therefore $h$, $t$ and $u$ change by $O_\Lambda(\kappa_g)$. The derivatives of $\mathsf b(h,u)$ are $O(1/a)$ for $h\asymp a=d_l$, and $|\mathsf h_{ij,k}-\mathsf h_{ij,k}^\circ|\ll_\Lambda k\kappa_ge^{-ka/2}$. By Lemma~\ref{lem:decay} the change is $O_\Lambda((1+M/R_l^2)\kappa_g/a)=\cE$ for each pair. As in the proof of Lemma~\ref{lem:radialterms}, the sum is $o_\Lambda(1)\,\cU$.
+
+\emph{Pairs in the same block.} Only pairs with an exceptional label change. The actual deficits have a favourable sign and are dropped. In $I_l$ with $l\ge1$ the reference deficits are $O_\Lambda(v)$ for each pair by \eqref{eq:refdeficit} with $|u^\circ|\ll_\Lambda\tau_l$, and there are at most $N_lm_l$ pairs. In $I_0$ we use $1-\cos y\le|y|$ and $C_k\ge N/2$. The at most $Nm_0$ pairs contribute $O_\Lambda(m_0\tau_0MK/N)=o_\Lambda(1)Nm_0$.
+\end{proof}
+
+\subsection{Factors inside the later blocks}
+
+\begin{lemma}\label{lem:inside}
+For every $\varepsilon>0$ and all large $n$, the factors inside the blocks $I_1,\dots,I_L$ contribute at most $\varepsilon\cP+C_\varepsilon(1+\log\Lambda)\,\cU_*$ to $L_{\mathrm{low}}$. The constant $C_\varepsilon$ does not depend on $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $i,j\in I_l$, $l\ge1$, be a pair with an exceptional label. The product of the two factors is $4\sinh^2((\varsigma_i-\varsigma_j)/2)+D(\varphi_i-\varphi_j)^2$ in absolute value, and $|\varsigma_i|=o_\Lambda(\tau_l)$. The logarithm of its quotient by $\tau_l^2$ is at most $C+2\log(1+D(\varphi_i-\varphi_j)/\tau_l)$. By the triangle inequality this is at most
+\begin{equation}\label{eq:average}
+ C+\frac2{R_l}\sum_{g:\,l(g)<l}\ \sum_{e\in\{i,j\}}\log\Bigl(1+\frac{D(\varphi_e-\varphi_g)}{\tau_l}\Bigr),
+\end{equation}
+where $g$ runs over the $R_l$ labels of the earlier blocks. If the pair $(e,g)$ is not selected, then $e$ is retained and $g$ is neither severe nor far, and $D(\varphi_e-\varphi_g)\le2\Lambda\tau_l$ for large $n$. The logarithm is then at most $C(1+\log\Lambda)$. For a selected pair we use, for every $\eta>0$,
+\begin{equation}\label{eq:logeta}
+ \log\Bigl(1+\frac{D(u)}{\tau_l}\Bigr)\le C_\eta+V_{d_l}(u)+\frac\eta{\sigma_l^2}U_{d_l}(u).
+\end{equation}
+For $D(u)\le d_l$ this follows from $\log(1+x)\le C_\eta+\eta x^2$ with $x=D(u)/(d_l\sigma_l)$. For $D(u)>d_l$ it follows from $\log(1+D(u)/\tau_l)\le\log(1+D(u)/d_l)+\log(1+1/\sigma_l)$. In the sum of \eqref{eq:average} over all pairs $i,j$ in question, each selected pair $(e,g)$ occurs with a total coefficient of at most $2N_l/R_l$. Now $N_l/R_l\ll v$ and $N_l/(R_l\sigma_l^2)\ll M/R_l^2$. Hence the terms with $V$ and $U$ contribute at most $(Cv+C\eta)\cP$. We choose $\eta$ small in terms of $\varepsilon$. The constants contribute at most $C_\eta(1+\log\Lambda)$ for each pair $i,j$, and there are at most $N_lm_l$ pairs in $I_l$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:pointwise}}
+Lemmas~\ref{lem:radialterms}, \ref{lem:angular} and~\ref{lem:inside}, with a suitable fixed $\varepsilon$, give
+\begin{equation}\label{eq:lowtotal}
+ L_{\mathrm{low}}\le-c_1\cP+C(1+\log\Lambda)\,\cU_*+C_\Lambda v\sqrt M\,(b_{\mathrm{sev}}+b_{\mathrm{far}})+o_\Lambda(1)\,\cU
+\end{equation}
+with constants $c_1,C>0$ that depend only on $\gamma$. We add \eqref{eq:top}.
+
+\emph{Many far labels.} Suppose that $b_{\mathrm{far}}>N/10$. Then the term $(M/N)b_{\mathrm{far}}$ in \eqref{eq:top} is at least $M/10$. Since $\cU_*=O(vM)$ and $b_{\mathrm{sev}}+b_{\mathrm{far}}\le r\ll\sqrt M$, all positive terms with these quantities are $o_\Lambda(M)$, and so is $\Lambda^2\cU_*$. This proves \eqref{eq:pointwise} in this case.
+
+\emph{A lower bound for $\cP$.} Suppose that $b_{\mathrm{far}}\le N/10$. Let $1\le l\le L$, and suppose first that at most $R_l/4$ labels in $I_1\cup\dots\cup I_{l-1}$ are severe. Then at least $R_l/2$ labels $j$ in the earlier blocks are neither severe nor far. For these labels $|\varphi_j|_\T=o_\Lambda(\tau_l)$, because $M^{-9/10}/\tau_l$ and $d_g/\tau_l$ for $1\le g<l$ are negligible. Let $i\in I_l$ be exceptional. Then $|x_i|>\Lambda$, all pairs $(i,j)$ are selected, and $D(\varphi_i-\varphi_j)\ge c\tau_l|x_i|$ for the labels $j$ just described. Hence the pairs with the later label $i$ contribute to $\cP$ at least
+\begin{equation}\label{eq:perlabel}
+ c\,R_l\,\frac M{R_l^2}\min(1,\sigma_l^2x_i^2)\ \gg\ N_l\min(\sigma_l^{-2},x_i^2)\ \gg\ N_l\Lambda^2,
+\end{equation}
+where we used $M/R_l\asymp N_l/\sigma_l^2$ and $\sigma_l=o(1)$. If $i$ is severe, the contribution is also $\gg M/R_l\ge M/r\gg\sqrt M$.
+
+If the assumption on severe labels holds for every $l$, we use half of $\cP$ for each of the two bounds and obtain
+\[
+ \cP\gg\Lambda^2\cU_*+\sqrt M\,b_{\mathrm{sev}} .
+\]
+Otherwise let $l$ be the first index for which it fails. More than $R_l/4$ severe labels in the blocks $I_1,\dots,I_{l-1}$ contribute $\gg M/R_l$ each, and these contributions belong to different pairs. Hence $\cP\gg M$, whereas $\Lambda^2\cU_*$ and $v\sqrt M\,b_{\mathrm{sev}}$ are $o_\Lambda(M)$.
+
+\emph{Conclusion.} In both cases $c_1\cP$ dominates $C(1+\log\Lambda)\,\cU_*+C_\Lambda v\sqrt M\,b_{\mathrm{sev}}$ and leaves a saving of at least $c\Lambda^2\cU_*$, provided that $\Lambda$ is large in terms of $\gamma$ and $n$ is large in terms of $\Lambda$. The term with $b_{\mathrm{far}}$ is absorbed by \eqref{eq:top} because $v\sqrt M=o(M/N)$. Together with the term $-c\Lambda^2Nm_0$ in \eqref{eq:top} and $\cU\ge N_{\min}\to\infty$ this proves \eqref{eq:pointwise}. \qed
+
+\section{Summation over the patterns}\label{sec:sum}
+
+\subsection{Proof of Theorem~\ref{thm:patterns}}
+Fix a pattern with $J\ne\emptyset$ and put $p_l'=N_l-m_l$. For each $l$ let $\mu_l$ be the empirical measure of the list that consists of the $p_l'$ coordinates $x_i$ of the retained labels in $I_l$ and $m_l$ zeros. Let $w_{p_l'}$ be the weight \eqref{eq:weight} with the Gaussian parameter $N_l$. We claim that
+\begin{equation}\label{eq:padded}
+ |F^\circ\cJ^\circ|=C_{\mathrm{al}}\exp\bigl(\operatorname{Re}\cR(\mu)+o_\Lambda(1)\,\cU\bigr)\prod_{l=0}^L\tau_l^{N_l(N_l-1)}\,w_{p_l'}\bigl((x_i)_{i\in I_l\setminus J}\bigr).
+\end{equation}
+This is \eqref{eq:product} for the padded lists, except for the pairs with an exceptional label and the derivatives at the zeros. In \eqref{eq:product} a pair of variables of $I_l$ contributes $\tau_l^2(x_i-x_j)^2$ times the exponential of $2\operatorname{Re}J_l^\Theta(x_i,x_j)$ and of twice the logarithm of the sine quotient. For the pairs with an exceptional label we omit $(x_i-x_j)^2$, as required by the definition of $F^\circ$, and correct the exponent. By \eqref{eq:usize} these corrections and those for the derivatives add up to
+\[
+ O_\Lambda\Bigl((\rho+\tau_0^2)N_0m_0+\sum_{l\ge1}(\sigma_l+\tau_l^2)N_lm_l\Bigr)=o_\Lambda(1)\,\cU .
+\]
+
+By Lemma~\ref{lem:fluct}, with $g_0=g$ in the narrow case and $g_0=0$ in the wide case, and with $|g_0|\le\Lambda m_0$,
+\begin{equation}\label{eq:Rupper}
+ \operatorname{Re}\cR(\mu)\le\cR(\nu)+\tfrac12g_0^2+o_\Lambda(1)\,\cU+\sum_{l=0}^L\epsilon_lY_l^2
+\end{equation}
+with $0\le\epsilon_0=O_\Lambda(\rho)+\cE$ and $0\le\epsilon_l=O_\Lambda(v)+\cE$ for $l\ge1$. For large $n$ all $\epsilon_l$ are at most $1/288$.
+
+\emph{Integration over the retained coordinates.} For $l\ge1$, Lemma~\ref{lem:slices}\ref{it:free} and Lemma~\ref{lem:deletion} give
+\begin{equation}\label{eq:retained}
+ \int e^{\epsilon_lY_l^2}w_{p_l'}\le3e^{2\epsilon_lm_l^2}Z_{p_l'}\le\exp\bigl(3N_lm_l+O_\Lambda(1)+O(\epsilon_lm_l^2)\bigr)Z_l^\circ .
+\end{equation}
+In the narrow case $p_0'\ge0.9N_0$, and we fix the coordinates of the exceptional labels in $I_0$. The retained coordinates then lie in the slice $\Sigma_g$, and Lemma~\ref{lem:slices}\ref{it:slice} gives the same bound for $l=0$ including the factor $e^{g^2/2}$. In the wide case the list of retained coordinates in $I_0$ is empty, and \eqref{eq:retained} holds with $w_0=Z_0=1$.
+
+\emph{Volumes.} We compare with the powers of $\tau_l$ in \eqref{eq:mass}. In the narrow case the volume factor for $I_0$ is at most $N\tau_0^{N-1}$ by \eqref{eq:volume}, the integral over $\phi$ is $2\pi$, and each exceptional coordinate ranges over an interval of length $2\pi/\tau_0$. In the wide case the volume of $\T^{N}$ is at most $(2\pi/\tau_0)^N$ times $2\pi N\tau_0^{N-1}$. In the later blocks each retained coordinate gives a factor $\tau_l$ and each exceptional angle a factor $2\pi$. The total cost is at most $\prod_l(2\pi/\tau_l)^{m_l}=\exp(O(T\sum_lm_l))$. By \eqref{eq:jac} and the bound for the wide case, $|\cJ|\le|\cJ^\circ|\exp(O_\Lambda(1+\sum_lm_l))$. Finally, $|\sum_{l\ge1}\E\Xi_l|=O_\Lambda(Lv)$ in \eqref{eq:mass}.
+
+\emph{Conclusion.} By \eqref{eq:pointwise}, \eqref{eq:padded}, \eqref{eq:Rupper} and \eqref{eq:retained}, the quotient of $\int_{\Omega_{\mathsf p}}F^\maj|\cJ|\dd\omega$ by $\cM$ is at most
+\[
+ \exp\Bigl(-\bigl(c\Lambda^2-3-o_\Lambda(1)\bigr)\cU+O_\Lambda\Bigl(L+1+T\sum_lm_l\Bigr)\Bigr).
+\]
+Here $\sum_l\epsilon_lm_l^2=o_\Lambda(1)\,\cU$ because $m_l\le N_l$. Moreover $\cU\ge N_{\min}\sum_lm_l$, and $L+T=o(N_{\min})$. We fix $\Lambda$ so large that $c\Lambda^2\ge5$. Then the quotient is at most $e^{-\cU}$ for large $n$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:compare}}
+We apply Lemma~\ref{lem:iterate} to $F$ and to $(Q-r^2)F$. By \eqref{eq:exterior} and $re^{-N_{\min}}\le e^{-M^{1/3}}$, the integral of $|F\cJ|$ over $\Omega^c$ is at most $e^{-M^{1/4}}\cM$ for large $n$. With Proposition~\ref{prop:central} we obtain $A=(1+o(1))\cM$.
+
+The moduli $|z_i|$ and their reciprocals are bounded on the whole domain, so that $Q-r^2=O(r^2)$. On $\Omega$ write $z_i=e^{\ii\phi+\zeta_i}$ with $\zeta_i=-d_l+\ii\tau_l\Theta_l(x_i)$ for $i\in I_l$. Then
+\[
+ Q-r^2=\sum_{i,j}\bigl(e^{\zeta_i-\zeta_j}-1\bigr)=2\sum_{i<j}\bigl(\cosh(\zeta_i-\zeta_j)-1\bigr).
+\]
+For $i\in I_L$ we have $\zeta_i=-d_L(1+O_\Lambda(\sigma_L))$, and $\zeta_i=\cE d_L$ for all other $i$. The $N_LR_L$ pairs with exactly one label in $I_L$ contribute $(1+O_\Lambda(\sqrt v))d_L^2$ each. The pairs inside $I_L$ contribute $O_\Lambda(N_L^2vd_L^2)$ in total and the remaining pairs $\cE r^2d_L^2$. Since $N_LR_L\asymp vr^2$ and $N_L\ll vR_L$,
+\begin{equation}\label{eq:Qcentral}
+ Q-r^2=(1+o(1))N_LR_Ld_L^2
+\end{equation}
+uniformly on $\Omega$. We integrate this against $F\cJ$. By both parts of Proposition~\ref{prop:central},
+\[
+ B-r^2A=(1+o(1))N_LR_Ld_L^2\,\cM+O\bigl(r^2e^{-M^{1/4}}\bigr)\cM .
+\]
+As $R_L=r-N_L$, this is \eqref{eq:refined}. The right side is $O(M\cdot M^{-2/3})\cM=o(\sqrt n)\cM$, which gives the second estimate in \eqref{eq:compare}. \qed
+
+\section{The formal verification}\label{sec:lean}
+
+The comparison \eqref{eq:compare}, Theorem~\ref{thm:main} and Corollary~\ref{cor:max} have been verified in Lean~4.19.0 with Mathlib~4.19.0. The source code is available at
+\begin{center}
+ \url{https://github.com/SimonRJ/lean-proofs/tree/main/other-04}
+\end{center}
+and uses the project of \cite{WattsBlocks} in the folder \texttt{opac-038} of the same repository. Table~\ref{tab:lean} lists the final statements.
+
+\begin{table}[ht]
+\centering
+\caption{The formal statements, in the namespace \lean{OPAC038.Limit} unless stated otherwise.}
+\label{tab:lean}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+In this paper & Lean declaration\\
+\midrule
+Construction~\ref{con:rows} & \lean{SectionTwo}\\
+Comparison \eqref{eq:compare}, statement & \lean{PropositionTwo}\\
+Comparison \eqref{eq:compare}, proof & \lean{Contour.AllRatios.proposition\_two}\\
+The same for every admissible sequence of rows & \lean{comparison\_every\_ratio}\\
+Theorem~\ref{thm:main}, negative values & \lean{negative\_limit}\\
+Theorem~\ref{thm:main}, zeros & \lean{zero\_limit}\\
+Theorem~\ref{thm:main}, number of parts & \lean{SectionTwo.length\_limit}\\
+Corollary~\ref{cor:max} & \lean{maximum\_bound}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The formal statement \lean{PropositionTwo} says that for every real $\gamma$ with $0<\gamma<1$ there is a sequence of lists that satisfies the rules of Construction~\ref{con:rows}, including the rounding rules, and for which \eqref{eq:compare} holds uniformly outside a set of partitions of vanishing proportion. The declaration \lean{Contour.AllRatios.proposition\_two} proves it without hypotheses. The character values are defined in the formal project by the Frobenius coefficient formula. A separate theorem of the project, \lean{frobenius\_irreducible}, shows that for every partition of $n\ge1$ these numbers are the traces of an irreducible complex representation of $\Sn_n$. Each conjugacy class is counted once.
+
+All final theorems depend only on the three standard axioms of Lean, \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. In addition, the 18\,198 safe declarations of the 1076 project modules on which the results depend, among them 13\,888 theorems, were checked a second time by the kernel of Lean, independently of the build process. The transcripts are part of the repository.
+
+The formal proof follows the plan of this paper with explicit constants. It differs in some details. For instance, the set of typical partitions is defined by a finite list of tests, which includes the conditions of Lemma~\ref{lem:columns} and two further conditions that hold for a proportion $1-o(1)$ of the partitions. The formal project contains no version of the expansion \eqref{eq:refined}, and it gives no explicit value of $n$ from which on a given bound holds. As always, the verification concerns the formal statements. The reader who wishes to rely on it should compare the declarations of Table~\ref{tab:lean} with the statements in the introduction.
+
+\subsection*{Acknowledgements and use of AI tools}
+The author selected the problem and directed the research. Generative AI tools were used extensively: in the search for the construction and the estimates, in writing the Lean code, and in drafting this text. The question goes back to Sam Hopkins, whose posts and comments made it widely known. An earlier manuscript on this problem used parts of an unpublished draft, \emph{Hopkins-Limit-Review-v6}. The proof given here takes a different route through the main estimate.
+
+\begin{thebibliography}{99}
+
+\bibitem{BreuerDuits}
+J.~Breuer and M.~Duits, \emph{The Nevai condition and a local law of large numbers for orthogonal polynomial ensembles}, Adv. Math. \textbf{265} (2014), 441--484.
+
+\bibitem{Etingof}
+P.~Etingof, O.~Golberg, S.~Hensel, T.~Liu, A.~Schwendner, D.~Vaintrob and E.~Yudovina, \emph{Introduction to representation theory}, Student Mathematical Library, vol.~59, American Mathematical Society, Providence, RI, 2011.
+
+\bibitem{Fristedt}
+B.~Fristedt, \emph{The structure of random partitions of large integers}, Trans. Amer. Math. Soc. \textbf{337} (1993), no.~2, 703--735.
+
+\bibitem{HopkinsMO}
+S.~Hopkins, \emph{Row of the character table of symmetric group with most negative entries}, MathOverflow, question 420865, April 2022. \url{https://mathoverflow.net/questions/420865}
+
+\bibitem{HopkinsOPAC}
+S.~Hopkins, \emph{Maximizing negative entries in symmetric group character tables}, Open Problems in Algebraic Combinatorics, OPAC-038, 2 May 2025. \url{https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/}
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp.~367--381.
+
+\bibitem{McSpiritOno}
+E.~McSpirit and K.~Ono, \emph{Zeros in the character tables of symmetric groups with an $\ell$-core index}, Canad. Math. Bull. \textbf{66} (2023), no.~2, 467--476.
+
+\bibitem{Miller14}
+A.~R.~Miller, \emph{The probability that a character value is zero for the symmetric group}, Math. Z. \textbf{277} (2014), 1011--1015.
+
+\bibitem{Miller19}
+A.~R.~Miller, \emph{On parity and characters of symmetric groups}, J. Combin. Theory Ser. A \textbf{162} (2019), 231--240.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE~28, Lecture Notes in Computer Science, vol.~12699, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{PS}
+S.~Peluse and K.~Soundararajan, \emph{Almost all entries in the character table of the symmetric group are multiples of any given prime}, J. Reine Angew. Math. \textbf{786} (2022), 45--53.
+
+\bibitem{WattsBlocks}
+S.~Watts, \emph{A disproof of OPAC-038 by blocks of equal parts}, preprint, 2026. Zenodo, \href{https://doi.org/10.5281/zenodo.25224583}{doi:10.5281/zenodo.25224583}; Hexagon, \href{https://hexagonmath.org/2612.06810v1}{hexagon:2612.06810v1}.
+
+\bibitem{WattsRows}
+S.~Watts, \emph{Rows of the character table of the symmetric group with almost all entries negative}, preprint, 2026. \url{https://github.com/SimonRJ/lean-proofs/tree/main/other-03}
+
+\end{thebibliography}
 
 \end{document}
