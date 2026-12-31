@@ -1,0 +1,453 @@
+Strip.Examples.seven : ∀ (f : OPAC.Shape → OPAC.Shape),
+  OPAC.Port.Direct.Statement 7 5 f →
+    List.map f [[3, 1, 1], [3, 2], [4, 1], [1, 1, 1, 1, 1], [5], [2, 1, 1, 1], [2, 2, 1]] =
+      [[3, 2], [4, 1], [1, 1, 1, 1, 1], [5], [2, 1, 1, 1], [2, 2, 1], [3, 1, 1]]
+'Strip.Examples.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.agrees : OPAC.Port.Direct.cache OPAC.Port.Direct.entries = OPAC.Port.Audit.at9 0
+'OPAC.Port.Direct.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.trail : OPAC.Port.Direct.residual.run (OPAC.Port.Direct.lastSeed, 0) = ([5, 2, 1, 1], 0)
+'OPAC.Port.Direct.trail' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.signedNine : OPAC.Port.Direct.turn5 1 [7, 2] = [8, 1] ∧
+  OPAC.Port.Direct.turn5 1 [8, 1] = [6, 1, 1, 1] ∧
+    OPAC.Port.Direct.turn5 1 [6, 1, 1, 1] = [3, 2, 2, 1, 1] ∧
+      OPAC.Port.Direct.turn5 1 [3, 2, 2, 1, 1] = [4, 2, 1, 1, 1] ∧ OPAC.Port.Direct.turn5 1 [4, 2, 1, 1, 1] = [7, 2]
+'OPAC.Port.Direct.signedNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.nineRanks : List.map OPAC.rank [[7, 2], [8, 1], [6, 1, 1, 1], [3, 2, 2, 1, 1], [4, 2, 1, 1, 1]] =
+  [5, 6, 2, -2, -1]
+'OPAC.Port.Direct.nineRanks' does not depend on any axioms
+Logged.networks : Logged.allConnected Logged.tab4 = true ∧
+  Logged.allConnected Logged.tab5 = true ∧
+    Logged.allConnected Logged.tab9 = true ∧
+      Logged.allConnected Logged.tab14 = true ∧
+        Logged.allConnected Logged.tab19 = true ∧ Logged.allConnected Logged.tab24 = true
+'Logged.networks' depends on axioms: [propext, Classical.choice]
+Logged.round1 : Logged.validate Logged.tab24.f Logged.win0 Logged.net1 231 = true
+'Logged.round1' does not depend on any axioms
+Logged.round2 : Logged.validate Logged.net1 Logged.win1 Logged.net2 55 = true
+'Logged.round2' does not depend on any axioms
+Logged.round3 : Logged.validate Logged.net2 Logged.win2 Logged.net3 19 = true
+'Logged.round3' does not depend on any axioms
+Logged.round4 : Logged.validate Logged.net3 Logged.win3 Logged.net4 7 = true
+'Logged.round4' does not depend on any axioms
+Logged.round5 : Logged.validate Logged.net4 Logged.win4 Logged.net5 2 = true
+'Logged.round5' does not depend on any axioms
+Logged.round6 : Logged.validate Logged.net5 Logged.win5 Logged.net6 1 = true
+'Logged.round6' does not depend on any axioms
+Logged.finished : ((List.range 1575).all fun j => Logged.at16 Logged.net6 j == 65535) = true
+'Logged.finished' does not depend on any axioms
+Logged.access4_0 : Logged.reports 5 1 Logged.log4_0 1 10000 = true
+'Logged.access4_0' does not depend on any axioms
+Logged.access4_1 : Logged.reports 5 1 Logged.log4_1 1 10000 = true
+'Logged.access4_1' does not depend on any axioms
+Logged.access4_2 : Logged.reports 5 1 Logged.log4_2 1 10000 = true
+'Logged.access4_2' does not depend on any axioms
+Logged.access5_0 : Logged.reports 7 1 Logged.log5_0 1 10000 = true
+'Logged.access5_0' does not depend on any axioms
+Logged.access5_1 : Logged.reports 7 1 Logged.log5_1 1 10000 = true
+'Logged.access5_1' does not depend on any axioms
+Logged.access5_2 : Logged.reports 7 1 Logged.log5_2 1 10000 = true
+'Logged.access5_2' does not depend on any axioms
+Logged.access9_0 : Logged.reports 5 6 Logged.log9_0 2 3333 = true
+'Logged.access9_0' does not depend on any axioms
+Logged.access9_1 : Logged.reports 5 6 Logged.log9_1 1 1667 = true
+'Logged.access9_1' does not depend on any axioms
+Logged.access9_2 : Logged.reports 5 6 Logged.log9_2 1 1667 = true
+'Logged.access9_2' does not depend on any axioms
+Logged.access14_0 : Logged.reports 5 27 Logged.log14_0 3 1111 = true
+'Logged.access14_0' does not depend on any axioms
+Logged.access14_1 : Logged.reports 5 27 Logged.log14_1 1 370 = true
+'Logged.access14_1' does not depend on any axioms
+Logged.access14_2 : Logged.reports 5 27 Logged.log14_2 2 741 = true
+'Logged.access14_2' does not depend on any axioms
+Logged.access19_0 : Logged.reports 5 98 Logged.log19_0 3 306 = true
+'Logged.access19_0' does not depend on any axioms
+Logged.access19_1 : Logged.reports 5 98 Logged.log19_1 1 102 = true
+'Logged.access19_1' does not depend on any axioms
+Logged.access19_2 : Logged.reports 5 98 Logged.log19_2 2 204 = true
+'Logged.access19_2' does not depend on any axioms
+Logged.access24_0 : Logged.reports 5 315 Logged.log24_0 3 95 = true
+'Logged.access24_0' does not depend on any axioms
+Logged.access24_1 : Logged.reports 5 315 Logged.log24_1 1 32 = true
+'Logged.access24_1' does not depend on any axioms
+Logged.access24_2 : Logged.reports 5 315 Logged.log24_2 2 63 = true
+'Logged.access24_2' does not depend on any axioms
+Logged.wireSpec : ∀ (s : Bool) (n : Nat) (h : OPAC.Port.good s ↑n) (r : Nat),
+  r < OPAC.Port.Direct.modN s →
+    ∀ (x : OPAC.Shape) (i : Nat),
+      x ∈ Logged.cls s n r →
+        i < OPAC.Port.deg s →
+          (Logged.signedWire s n h r (x, i)).fst ∈ Logged.cls s n ((r + 1) % OPAC.Port.Direct.modN s) ∧
+            (Logged.signedWire s n h r (x, i)).snd < OPAC.Port.deg s ∧
+              Logged.signedWire s n h r (Logged.signedWire s n h r (x, i)) = (x, i)
+'Logged.wireSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Logged.assemble : ∀ {s : Bool} {n : Nat} {h : OPAC.Port.good s ↑n} {t : Logged.Table} (R : List Logged.Row),
+  Logged.fields s n t = true →
+    Logged.mirrors s n t = true →
+      List.map (fun q => (q.fst, q.snd.fst)) R = Logged.rowKeys s n →
+        R.all (Logged.rowStored s n t) = true →
+          (∀ (q : Logged.Row), q ∈ R → Logged.rowTrue s n h q) → Logged.Agrees s n h t
+'Logged.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Logged.queryReads : ∀ {X : Type} [inst : DecidableEq X] {c : X → Int} {d : Nat} {Q : X → Prop} (fin : OPAC.Small Q)
+  {t : Logged.Table} {V : Bool → List X} (h : 0 < d),
+  t.d = d →
+    ∀ (r j : Nat),
+      j ≤ 6 →
+        ∀ {P : X → Prop} [inst_1 : DecidablePred P] (a : OPAC.Strip.Net P c d) (sub : ∀ (x : X), P x → Q x),
+          Logged.Sides P c t.k V →
+            Logged.Reads t V (Logged.level t r (6 - j)) a →
+              ∀ {b : Bool} {x : Nat} {v : X},
+                (V b)[x]? = some v →
+                  P v →
+                    (Logged.query t r b x j).fst.ok = true →
+                      (Logged.query t r b x j).fst.out < t.k ∧
+                        (V !b)[(Logged.query t r b x j).fst.out]? = some ((OPAC.Strip.solve a fin sub h).run v)
+'Logged.queryReads' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Logged.queryMap : ∀ {s : Bool} {n : Nat} {h : OPAC.Port.good s ↑n} {t : Logged.Table},
+  Logged.Agrees s n h t →
+    ∀ {r : Nat},
+      r < t.p →
+        ∀ (side : Bool) {x : Nat} {v : OPAC.Shape},
+          (Logged.pairSides s n r side)[x]? = some v →
+            (Logged.query t r side x 6).fst.ok = true →
+              (Logged.query t r side x 6).fst.out < t.k ∧
+                (Logged.pairSides s n r !side)[(Logged.query t r side x 6).fst.out]? =
+                  some ((OPAC.Port.Direct.raw s n h ↑r).run v)
+'Logged.queryMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Logged.turnMap : ∀ {s : Bool} {n : Nat} {h : OPAC.Port.good s ↑n} {t : Logged.Table},
+  Logged.Agrees s n h t →
+    ∀ (y : OPAC.Port.Direct.Part n) {r x : Nat},
+      OPAC.Port.Direct.res s y = r →
+        Logged.At s n r x y.val →
+          (Logged.turn t r x).ok = true →
+            Logged.At s n ((r + 1) % OPAC.Port.Direct.modN s) (Logged.turn t r x).out
+              ((OPAC.Port.Direct.system s n h).turn y).val
+'Logged.turnMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Logged.traced4 : Logged.Access Logged.tab4 0 1 10000 ∧
+  Logged.Access Logged.tab4 1 1 10000 ∧ Logged.Access Logged.tab4 2 1 10000
+'Logged.traced4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Logged.traced5 : Logged.Access Logged.tab5 0 1 10000 ∧
+  Logged.Access Logged.tab5 1 1 10000 ∧ Logged.Access Logged.tab5 2 1 10000
+'Logged.traced5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Logged.traced9 : Logged.Access Logged.tab9 0 2 3333 ∧
+  Logged.Access Logged.tab9 1 1 1667 ∧ Logged.Access Logged.tab9 2 1 1667
+'Logged.traced9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Logged.traced14 : Logged.Access Logged.tab14 0 3 1111 ∧
+  Logged.Access Logged.tab14 1 1 370 ∧ Logged.Access Logged.tab14 2 2 741
+'Logged.traced14' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Hybrid.five : ∀ (k : Nat), OPAC.Port.Direct.Statement 5 (5 * k + 4) (OPAC.Port.Hybrid.step ⋯)
+'OPAC.Port.Hybrid.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Hybrid.seven : ∀ (k : Nat), OPAC.Port.Direct.Statement 7 (7 * k + 5) (OPAC.Port.Hybrid.step ⋯)
+'OPAC.Port.Hybrid.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.onto : ∀ (x : OPAC.Shape), OPAC.IsPart x → ∃ d, Strip.shape d ∧ Strip.read d = x
+'Strip.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.inject : ∀ {d e : Strip.D}, Strip.shape d → Strip.shape e → Strip.read d = Strip.read e → d = e
+'Strip.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.readJ : ∀ {d : Strip.D}, Strip.shape d → OPAC.conjugate (Strip.read d) = Strip.read (Strip.J d)
+'Strip.readJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.rankRead : ∀ {d : Strip.D}, Strip.shape d → OPAC.rank (Strip.read d) = Strip.score d
+'Strip.rankRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.extent : ∀ {h : Int} (d : Strip.D),
+  Strip.shape d →
+    Strip.shape (Strip.move h d) →
+      List.sum (Strip.read (Strip.move h d)) = List.sum (Strip.read d) ∧
+        OPAC.width (Strip.read (Strip.move h d)) + List.length (Strip.read (Strip.move h d)) =
+          OPAC.width (Strip.read d) + List.length (Strip.read d)
+'Strip.extent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.movement : ∀ {h : Int},
+  h = 2 ∨ h = 3 →
+    ∀ {d : Strip.D},
+      Strip.shape d →
+        Strip.live h d →
+          (Strip.delta h d = h + 1 ∨ Strip.delta h d = -h) ∧
+            ↑(OPAC.width (Strip.read (Strip.move h d))) = ↑(OPAC.width (Strip.read d)) + Strip.delta h d ∧
+              ↑(List.length (Strip.read d)) = ↑(List.length (Strip.read (Strip.move h d))) + Strip.delta h d ∧
+                Strip.loss (List.length d) (Strip.read d) (Strip.read (Strip.move h d)) =
+                  ↑(Strip.first h d) * ↑(Strip.delta h d).natAbs
+'Strip.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC.Port.Extend.allCycles : ∀ {s : Bool} {n : Nat} {U : OPAC.Shape → Prop} (wire : OPAC.Port.Extend.Wiring U s n)
+  (stable : OPAC.Port.Extend.Closed U) (h : OPAC.Port.good s ↑n),
+  OPAC.Port.Extend.task stable (OPAC.Port.Direct.modN s) (OPAC.Port.Extend.system wire stable h)
+'OPAC.Port.Extend.allCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.rectangle : ∀ {x : OPAC.Shape} {w h : Nat},
+  OPAC.IsPart x →
+    0 < w →
+      List.sum x = (h + 1) * w →
+        x ≠ List.replicate (h + 1) w → Strip.row x h < w ∧ (w < OPAC.width x ∨ h + 1 < List.length x)
+'Strip.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Examples.five : ∀ (f : OPAC.Shape → OPAC.Shape),
+  OPAC.Port.Direct.Statement 5 4 f →
+    List.map f [[2, 2], [3, 1], [1, 1, 1, 1], [4], [2, 1, 1]] = [[3, 1], [1, 1, 1, 1], [4], [2, 1, 1], [2, 2]]
+'Strip.Examples.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Examples.hook : OPAC.Port.Hybrid.step ⋯ [5, 1, 1, 1, 1] = [3, 1, 1, 1, 1, 1, 1]
+'Strip.Examples.hook' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC.Port.Hybrid.Run.runForward : ∀ {s : Bool} {G : Nat → OPAC.Shape → OPAC.Shape} {fuel n : Nat}
+  (h : OPAC.Port.good s ↑n),
+  OPAC.Port.Hybrid.Run.Transfers s n h G →
+    ∀ {x y : OPAC.Shape},
+      OPAC.IsPart x →
+        List.sum x = n → OPAC.Port.Hybrid.Run.hybridRun s G fuel false x = some y → OPAC.Port.Hybrid.step h x = y
+'OPAC.Port.Hybrid.Run.runForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC.Port.Hybrid.Run.runBackward : ∀ {s : Bool} {G : Nat → OPAC.Shape → OPAC.Shape} {fuel n : Nat}
+  (h : OPAC.Port.good s ↑n),
+  OPAC.Port.Hybrid.Run.Transfers s n h G →
+    ∀ {x y : OPAC.Shape},
+      OPAC.IsPart x →
+        List.sum x = n →
+          OPAC.Port.Hybrid.Run.hybridRun s G fuel true x = some y →
+            OPAC.IsPart y ∧ List.sum y = n ∧ OPAC.Port.Hybrid.step h y = x
+'OPAC.Port.Hybrid.Run.runBackward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Logged.tableTransfers : ∀ {s : Bool} {n : Nat} {h : OPAC.Port.good s ↑n} {t : Logged.Table},
+  Logged.Agrees s n h t → OPAC.Port.Hybrid.Run.Transfers s n h (Logged.tableMove s n h t)
+'Logged.tableTransfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.window : ∀ {h L x : Int},
+  h = 2 ∨ h = 3 →
+    0 ≤ x ∧ x < L → ¬Strip.active h L x → -(2 * (2 * h + 1)) < 2 * x - L + 1 ∧ 2 * x - L + 1 < 2 * (2 * h + 1)
+'Strip.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.expBound : ∀ {h : Int},
+  h = 2 ∨ h = 3 →
+    ∀ (n : Nat), (Strip.freq n fun d => ¬Strip.live h d) * 2 ^ (n.sqrt / (2 * Strip.unitCost 1)) ≤ (OPAC.parts n).length
+'Strip.expBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.firstRare : ∀ {h : Int},
+  h = 2 ∨ h = 3 →
+    ∀ (n B : Nat), 0 < B → Strip.threshold B ≤ n → Strip.freq n (Strip.bad h) * B ≤ 2 * (OPAC.parts n).length
+'Strip.firstRare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.rareTail : ∀ (r M : Nat),
+  ∃ N, ∀ (n : Nat), n ≥ N → Strip.freq n (Strip.narrow 14 (4 * Strip.cutAt r)) * n ^ r * M ≤ (OPAC.parts n).length
+'Strip.rareTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.momentControl : ∀ (r M : Nat),
+  ∃ N,
+    ∀ (n : Nat),
+      n ≥ N →
+        ∀ (s : Bool) (ok : OPAC.Port.good s ↑n) (f : Nat → Nat) (S : Nat),
+          (∀ (i : Nat), f i ≤ S * i ^ r) →
+            M * (Strip.pN s * Strip.moment ok f) ≤
+                M * (Strip.target (Strip.halfN s) f * (OPAC.parts n).length) + S * (OPAC.parts n).length ∧
+              M * (Strip.target (Strip.halfN s) f * (OPAC.parts n).length) ≤
+                M * (Strip.pN s * Strip.moment ok f) + S * (OPAC.parts n).length
+'Strip.momentControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.corollary : ∀ (r : Strip.Exponent) (M : Nat),
+  ∃ N,
+    ∀ (n : Nat),
+      n ≥ N →
+        ∀ (s : Bool) (ok : OPAC.Port.good s ↑n),
+          (Strip.freq n fun d => ¬Strip.live (OPAC.Port.Hybrid.T.half s) d) * 2 ^ (n.sqrt / (2 * Strip.unitCost 1)) ≤
+              (OPAC.parts n).length ∧
+            ∀ (t : Nat),
+              Strip.close M (Strip.pN s * Strip.moment ok (Strip.approx r t))
+                (Strip.target (Strip.halfN s) (Strip.approx r t) * (OPAC.parts n).length) (t * (OPAC.parts n).length)
+'Strip.corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.brackets : ∀ (r : Strip.Exponent) (t d : Nat),
+  Strip.lower r d t (Strip.approx r t d) ∧ ¬Strip.lower r d t (Strip.approx r t d + 1)
+'Strip.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.endpoint : ∀ (r : Strip.Exponent) (M : Nat),
+  ∃ N,
+    ∀ (n : Nat),
+      n ≥ N →
+        ∀ (s : Bool) (ok : OPAC.Port.good s ↑n) (t : Nat),
+          2 * M ≤ t →
+            have P := (OPAC.parts n).length;
+            have X := Strip.pN s * Strip.moment ok (Strip.approx r t);
+            have Y := Strip.target (Strip.halfN s) (Strip.approx r t) * P;
+            M * (X + Strip.pN s * P) ≤ M * Y + t * (Strip.pN s * P) ∧
+              M * (Y + Strip.pN s * P) ≤ M * X + t * (Strip.pN s * P)
+'Strip.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.means : ∀ (M : Nat),
+  ∃ N,
+    ∀ (n : Nat),
+      n ≥ N →
+        (∀ (ok : OPAC.Port.good false ↑n),
+            Strip.close M (5 * Strip.moment ok id) (12 * (OPAC.parts n).length) (OPAC.parts n).length) ∧
+          ∀ (ok : OPAC.Port.good true ↑n),
+            Strip.close M (7 * Strip.moment ok id) (24 * (OPAC.parts n).length) (OPAC.parts n).length
+'Strip.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.sound : ∀ {h L i : Int},
+  h = 2 ∨ h = 3 →
+    0 < L →
+      0 ≤ i ∧ i < Strip.remaining h L →
+        0 ≤ Strip.place h L i ∧ Strip.place h L i < L ∧ ¬Strip.active h L (Strip.place h L i)
+'Strip.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.distinct : ∀ {h L i j : Int}, h = 2 ∨ h = 3 → Strip.place h L i = Strip.place h L j → i = j
+'Strip.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.covers : ∀ {h L x : Int},
+  h = 2 ∨ h = 3 → 0 ≤ x ∧ x < L → ¬Strip.active h L x → ∃ i, (0 ≤ i ∧ i < Strip.remaining h L) ∧ Strip.place h L i = x
+'Strip.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Analysis.represents : ∀ (r : Strip.Exponent) (d : Nat),
+  Strip.Analysis.value (Strip.Analysis.powName r d) = Strip.Analysis.power r d
+'Strip.Analysis.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Analysis.sumCut : ∀ (a b : Strip.Analysis.Name),
+  Strip.Analysis.value (Strip.Analysis.add a b) = Strip.Analysis.plus (Strip.Analysis.value a) (Strip.Analysis.value b)
+'Strip.Analysis.sumCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Analysis.realMoments : ∀ (r : Strip.Exponent) (M : Nat),
+  0 < M →
+    ∃ N,
+      ∀ (n : Nat),
+        n ≥ N →
+          ∀ (s : Bool) (ok : OPAC.Port.good s ↑n),
+            Strip.Analysis.within M (Strip.Analysis.average ok r) (Strip.Analysis.limit s r) ∧
+              Strip.Analysis.within M (Strip.Analysis.limit s r) (Strip.Analysis.average ok r)
+'Strip.Analysis.realMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Analysis.isReal : ∀ (a : Strip.Analysis.Name) (p : Nat),
+  0 < p → Strip.Analysis.IsReal (Strip.Analysis.divided (Strip.Analysis.value a) p)
+'Strip.Analysis.isReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Analysis.powerSup : ∀ (r : Strip.Exponent) (d : Nat) (U : Strip.Analysis.Cut),
+  (∀ (x y : Nat), Strip.Analysis.power r d x y → U x y) ↔
+    ∀ (a b : Nat), 0 < a → 0 < b → r.below a b → ∀ (x y : Nat), Strip.Analysis.root d a b x y → U x y
+'Strip.Analysis.powerSup' does not depend on any axioms
+Strip.Analysis.powerReal : ∀ (r : Strip.Exponent) (d : Nat), Strip.Analysis.IsReal (Strip.Analysis.power r d)
+'Strip.Analysis.powerReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Analysis.positiveRealLimit : ∀ (A : Strip.Analysis.Cut) (h : Strip.Analysis.IsReal A) (pos : A 0 1),
+  have r := Strip.Analysis.fromCut A h pos;
+  (∀ (n : Nat) (s : Bool) (ok : OPAC.Port.good s ↑n),
+      Strip.Analysis.IsReal (Strip.Analysis.average ok r) ∧ Strip.Analysis.IsReal (Strip.Analysis.limit s r)) ∧
+    ∀ (M : Nat),
+      0 < M →
+        ∃ N,
+          ∀ (n : Nat),
+            n ≥ N →
+              ∀ (s : Bool) (ok : OPAC.Port.good s ↑n),
+                Strip.Analysis.within M (Strip.Analysis.average ok r) (Strip.Analysis.limit s r) ∧
+                  Strip.Analysis.within M (Strip.Analysis.limit s r) (Strip.Analysis.average ok r)
+'Strip.Analysis.positiveRealLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.extract : ∀ (b n : Nat) (p : Strip.Series.Poly),
+  Strip.Series.size p < b → Strip.Series.coefficient p n = Strip.Series.fast b n p / b ^ n
+'Strip.Series.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.binaryExpansion : ∀ (i j : Nat),
+  (Strip.Series.terms (Strip.Series.geom i j)).Perm (List.map (fun x => i * x) (List.range (2 ^ j)))
+'Strip.Series.binaryExpansion' depends on axioms: [propext, Quot.sound]
+Strip.Series.truncate : ∀ (i n m : Nat),
+  0 < i →
+    n < 1024 →
+      List.count n (List.map (fun x => i * x) (List.range (1024 + m))) =
+        Strip.Series.coefficient (Strip.Series.geom i 10) n
+'Strip.Series.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.share54 : Strip.Series.row 2 54 7 386155 64970 831751
+'Strip.Series.share54' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.share254 : Strip.Series.row 2 254 15 313891991306665 2253772051760 992820
+'Strip.Series.share254' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.share504 : Strip.Series.row 2 504 22 2869289850802400662045 1703543674151625320 999406
+'Strip.Series.share504' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.share75 : Strip.Series.row 3 75 8 8118264 2200793 728908
+'Strip.Series.share75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.share355 : Strip.Series.row 3 355 18 387632532919029223 8990549522269000 976807
+'Strip.Series.share355' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.share705 : Strip.Series.row 3 705 26 76364642479247406973532354 244331065510626474430351 996800
+'Strip.Series.share705' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.exactCount : ∀ (h d n : Nat),
+  h = 2 ∨ h = 3 →
+    Strip.Series.coefficient (Strip.Series.series h d) n =
+      List.count n (List.map (Strip.Series.weight h) (Strip.Series.census h d))
+'Strip.Series.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.censusNodup : ∀ (h d : Nat), (Strip.Series.census h d).Nodup
+'Strip.Series.censusNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.hookTerms : ∀ (h i : Nat),
+  h = 2 ∨ h = 3 →
+    (Strip.Series.terms (Strip.Series.factor h i)).Perm
+      (List.map (fun c => i * Strip.Series.width h c) (Strip.Series.codes h))
+'Strip.Series.hookTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.completeCode : ∀ {h s : Nat},
+  h = 2 ∨ h = 3 →
+    s < Strip.Series.period h * 1024 →
+      ∀ {x : Int},
+        0 ≤ x ∧ x < ↑s + 1 →
+          ¬Strip.active (↑h) (↑s + 1) x →
+            ∃ c, c ∈ Strip.Series.codes h ∧ Strip.Series.width h c = s ∧ Strip.Series.pos h c = x
+'Strip.Series.completeCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.uniqueCode : ∀ {h : Nat},
+  h = 2 ∨ h = 3 →
+    ∀ {a b : Strip.Series.Code},
+      a ∈ Strip.Series.codes h →
+        b ∈ Strip.Series.codes h →
+          Strip.Series.width h a = Strip.Series.width h b → Strip.Series.pos h a = Strip.Series.pos h b → a = b
+'Strip.Series.uniqueCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.validCode : ∀ {h : Nat},
+  h = 2 ∨ h = 3 →
+    ∀ {c : Strip.Series.Code},
+      c ∈ Strip.Series.codes h →
+        0 ≤ Strip.Series.pos h c ∧
+          Strip.Series.pos h c < ↑(Strip.Series.width h c) + 1 ∧
+            ¬Strip.active (↑h) (↑(Strip.Series.width h c) + 1) (Strip.Series.pos h c)
+'Strip.Series.validCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.censusIff : ∀ {h d n : Nat},
+  h = 2 ∨ h = 3 →
+    n < 1024 →
+      n < (d + 1) ^ 2 →
+        ∀ (k : Nat) (xs : List Strip.Series.Hook),
+          (∃ a, a ∈ Strip.Series.census h d ∧ Strip.Series.decode h a = (k, xs) ∧ Strip.Series.weight h a = n) ↔
+            xs.length = k ∧
+              (∀ (x : Strip.Series.Hook), x ∈ xs → Strip.Series.legal h x) ∧ k ^ 2 + Strip.Series.cost k xs = n
+'Strip.Series.censusIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.censusUnique : ∀ {h d : Nat},
+  h = 2 ∨ h = 3 →
+    ∀ {a b : Nat × List Strip.Series.Code},
+      a ∈ Strip.Series.census h d →
+        b ∈ Strip.Series.census h d → Strip.Series.decode h a = Strip.Series.decode h b → a = b
+'Strip.Series.censusUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.deckSound : ∀ {h d : Nat},
+  h = 2 ∨ h = 3 →
+    ∀ {l : List Strip.Series.Code},
+      l ∈ Strip.Series.decks h d →
+        l.length = d ∧ ∀ (x : Strip.Series.Hook), x ∈ List.map (Strip.Series.readHook h) l → Strip.Series.legal h x
+'Strip.Series.deckSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.deckComplete : ∀ {h : Nat},
+  h = 2 ∨ h = 3 →
+    ∀ (xs : List Strip.Series.Hook),
+      (∀ (x : Strip.Series.Hook), x ∈ xs → Strip.Series.legal h x) →
+        Strip.Series.cost xs.length xs < 1024 →
+          ∃ l, l ∈ Strip.Series.decks h xs.length ∧ List.map (Strip.Series.readHook h) l = xs
+'Strip.Series.deckComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.deckUnique : ∀ {h d : Nat},
+  h = 2 ∨ h = 3 →
+    ∀ {l r : List Strip.Series.Code},
+      l ∈ Strip.Series.decks h d →
+        r ∈ Strip.Series.decks h d → List.map (Strip.Series.readHook h) l = List.map (Strip.Series.readHook h) r → l = r
+'Strip.Series.deckUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.costMap : ∀ (h d : Nat) (l : List Strip.Series.Code),
+  Strip.Series.cost d (List.map (Strip.Series.readHook h) l) = Strip.Series.mass h d l
+'Strip.Series.costMap' depends on axioms: [propext]
+@Strip.Series.transfer : ∀ {α : Type} {n : Nat} (C : List α),
+  C.Nodup →
+    ∀ (dec : α → Nat × List Strip.Series.Hook) (w : α → Nat) (ok : Strip.Series.Hook → Prop),
+      (∀ (a : α), a ∈ C → ∀ (b : α), b ∈ C → dec a = dec b → a = b) →
+        (∀ (k : Nat) (xs : List Strip.Series.Hook),
+            (∃ a, a ∈ C ∧ dec a = (k, xs) ∧ w a = n) ↔
+              xs.length = k ∧ (∀ (x : Strip.Series.Hook), x ∈ xs → ok x) ∧ k ^ 2 + Strip.Series.cost k xs = n) →
+          (∀ (x : Strip.Series.Hook), ok x → 0 ≤ x.snd ∧ x.snd < ↑x.fst + 1) →
+            ∀ (f : Strip.D → Prop),
+              (∀ (z : Strip.D), Strip.shape z → (f z ↔ ∀ (y : Int × Int), y ∈ z → ok (Strip.Series.ofDigit y))) →
+                List.count n (List.map w C) = Strip.freq n f
+'Strip.Series.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.residualPopulation : ∀ {h d n : Nat},
+  h = 2 ∨ h = 3 →
+    n < 1024 →
+      n < (d + 1) ^ 2 → Strip.Series.coefficient (Strip.Series.series h d) n = Strip.freq n fun z => ¬Strip.live (↑h) z
+'Strip.Series.residualPopulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.Series.totalPopulation : ∀ {d n : Nat},
+  n < 1024 → n < (d + 1) ^ 2 → Strip.Series.coefficient (Strip.Series.series 0 d) n = (Strip.pop n).length
+'Strip.Series.totalPopulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.coverage : ∀ (s : Bool) {d n : Nat},
+  n < 1024 →
+    n < (d + 1) ^ 2 →
+      (OPAC.parts n).length = Strip.Series.coefficient (Strip.Series.series 0 d) n ∧
+        0 < Strip.Series.coefficient (Strip.Series.series 0 d) n ∧
+          (Strip.Series.rest s n).length = Strip.Series.coefficient (Strip.Series.series (Strip.Series.modulus s) d) n ∧
+            (Strip.Series.direct s n).length =
+                Strip.Series.coefficient (Strip.Series.series 0 d) n -
+                  Strip.Series.coefficient (Strip.Series.series (Strip.Series.modulus s) d) n ∧
+              Strip.Series.coefficient (Strip.Series.series (Strip.Series.modulus s) d) n ≤
+                Strip.Series.coefficient (Strip.Series.series 0 d) n
+'Strip.Series.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.partitions54 : Strip.Series.Share false 54 386155 64970 831751
+'Strip.Series.partitions54' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.partitions254 : Strip.Series.Share false 254 313891991306665 2253772051760 992820
+'Strip.Series.partitions254' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.partitions504 : Strip.Series.Share false 504 2869289850802400662045 1703543674151625320 999406
+'Strip.Series.partitions504' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.partitions75 : Strip.Series.Share true 75 8118264 2200793 728908
+'Strip.Series.partitions75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.partitions355 : Strip.Series.Share true 355 387632532919029223 8990549522269000 976807
+'Strip.Series.partitions355' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.partitions705 : Strip.Series.Share true 705 76364642479247406973532354 244331065510626474430351 996800
+'Strip.Series.partitions705' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.Series.directStep : ∀ (s : Bool) {n : Nat} (h : OPAC.Port.good s ↑n) {x : OPAC.Shape},
+  x ∈ Strip.Series.direct s n → OPAC.Port.Hybrid.step h x = OPAC.Port.Hybrid.T.S s x
+'Strip.Series.directStep' depends on axioms: [propext, Classical.choice, Quot.sound]

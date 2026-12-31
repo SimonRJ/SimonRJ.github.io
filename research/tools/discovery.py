@@ -16,7 +16,7 @@ def fields(bib):
             for k,v in re.findall(r'^\s*(\w+)\s*=\s*\{(.*)\},?\s*$',bib,re.M)}
 
 def build(root,base,problems,write,paths):
-    source=root/"research/opac/opac-038/project/paper/main.pdf"
+    source=root/"research/opac-038/paper/main.pdf"
     if source.exists():(root/PDF[1:]).write_bytes(source.read_bytes())
     records={}
     links=defaultdict(list)
@@ -64,7 +64,7 @@ def build(root,base,problems,write,paths):
             for s in a['slots']:
                 if s['kind'] in ['lean','explained'] and s.get('href'):
                     actions.append(anchor(s['href'],a['id']+((' · Explanatory guide' if s.get('meta','').startswith('Explanatory guide') else ' · Interactive paper') if s['kind']=='explained' else ' · Lean project')))
-        if is038:actions.extend([anchor('https://hexagonmath.org/2612.06810v1','Hexagon preprint'),anchor('/opac-038/lecture.html','Narrated lecture'),anchor('/research/opac/opac-038/project/explainer/slides.pdf','Slides')])
+        if is038:actions.extend([anchor('https://hexagonmath.org/2612.06810v1','Hexagon preprint'),anchor('/opac-038/lecture.html','Narrated lecture'),anchor('/research/opac-038/explainer/slides.pdf','Slides')])
         authors=', '.join(anchor('/simon-watts/',n) if n=='Simon Watts' else e(n) for n in names)
         body=f'<small>{ids} &nbsp; / &nbsp; {e(p["publication"]["label"])}</small><h1>{e(title)}</h1><p>{authors} · {date}</p>'
         if is038:body+='<h2>Abstract</h2><p>'+e(ABSTRACT)+'</p>'

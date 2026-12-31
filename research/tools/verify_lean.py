@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Refresh published verification evidence from the existing Lean proofs workflow.
+"""Refresh published verification evidence from this repository's Lean proofs workflow.
 
     python3 research/tools/verify_lean.py                 # newest successful main push
     python3 research/tools/verify_lean.py 50571917616     # a specific successful run
     python3 research/tools/verify_lean.py --check         # offline, check saved evidence
 
-Requires Python 3.10+ and (for refresh only) gh with read access to Actions logs.
+Requires Python 3.10+ and, for a refresh, a full clone and gh with read access to Actions logs.
 This never triggers builds or writes to GitHub. It publishes only matched reports
 and repository metadata, never arbitrary log text. A failed refresh leaves the
 existing evidence intact. For reproducibility refresh before logs expire.
 """
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -20,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "assets/lean/catalog.js"
 JS = ROOT / "assets/lean/evidence.js"
-REPO = 'SimonRJ/lean-proofs'
+REPO = 'SimonRJ/simonrj.github.io'
+LEAN = re.compile(r'(^|/)(lakefile\.toml|lakefile\.lean|lake-manifest\.json|lean-toolchain|[^/]+\.lean)$')
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 BEGIN, END = '/* verification-data */', '/* end-verification-data */'
 REPORT = re.compile(r"^'([\w.']+)' (?:depends on axioms: \[([\w., ]*)\]|does not depend on any axioms)$")
@@ -37,15 +39,18 @@ def api(path, raw=False):
 
 
 @lru_cache(maxsize=None)
-def trees(commit):
-    data = api('git/trees/' + commit)
-    require(not data.get('truncated'), 'Incomplete tree at ' + commit)
-    return {item['path']: item['sha'] for item in data['tree'] if item['type'] == 'tree'}
+def source(commit, root):
+    """One hash for the Lean files and build settings of a project at a commit."""
+    out = subprocess.check_output(['git', '-C', str(ROOT), 'ls-tree', '-r', '-z', commit + ':' + root], text=True)
+    files = [line for line in out.split('\0') if line and LEAN.search(line.split('\t', 1)[1])]
+    require(files, f'No Lean files in {root} at {commit}')
+    return hashlib.sha1('\n'.join(sorted(files)).encode()).hexdigest()
 
 
 def projects():
     catalog = json.loads(CATALOG.read_text(encoding='utf-8').split('window.LEAN_CATALOG = ', 1)[1].strip().rstrip(';'))
-    return {p['slug']: p for p in catalog if p['repo'] == REPO and p['status'] != 'external'}
+    # opac-001 is too heavy for this workflow. Its record is in evidence.js itself.
+    return {p['slug']: p for p in catalog if p['repo'] == REPO and p['slug'] != 'opac-001'}
 
 
 def extract(log, p):
@@ -98,6 +103,7 @@ def snapshot(run, jobs, cat):
             and run['head_branch'] == 'main' and run['head_repository']['full_name'] == REPO
             and run['conclusion'] == 'success', 'Expected successful proof workflow on main')
     sha = run['head_sha']
+    subprocess.check_call(['git', '-C', str(ROOT), 'cat-file', '-e', sha + '^{commit}'])
     data = {'run': run['id'], 'commit': sha, 'projects': {}}
     for slug, p in cat.items():
         job, = [j for j in jobs if j['name'] == slug]
@@ -106,14 +112,13 @@ def snapshot(run, jobs, cat):
         passed = {s['name'] for s in job['steps'] if s['conclusion'] == 'success'}
         required = {'Build and check the axiom report'} if slug == 'opac-016' else {'Build', 'Check the axiom report'}
         require(required <= passed, slug + ' missing check step')
-        folders, dep = [slug], p
-        while dep.get('dependsOn'):
-            folders.append(dep['dependsOn'].lower())
-            dep = cat[folders[-1]]
-        for folder in folders:
-            require(trees(p['commit'])[folder] == trees(sha)[folder], 'Different project directory: ' + folder)
+        used = [p]
+        while used[-1].get('dependsOn'):
+            used.append(cat[used[-1]['dependsOn'].lower()])
+        for d in used:
+            require(source(p['commit'], d['root']) == source(sha, d['root']), slug + ': different source in ' + d['root'])
         q = {'job': job['id'], 'completed': job['completed_at'], 'viewer': p['commit'], 'root': p['root'],
-             'tree': trees(sha)[slug]}
+             'tree': source(sha, p['root'])}
         if p.get('dependsOn'):
             q['dependsOn'] = p['dependsOn']
         q.update(extract(api(f"actions/jobs/{job['id']}/logs", True), p))

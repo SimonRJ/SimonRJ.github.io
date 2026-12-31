@@ -1,0 +1,489 @@
+OPAC.Blocks.backward (ms : List Nat) (k i : Nat) (h : OPAC.Blocks.valid ms k i) :
+  have r := OPAC.Blocks.offset ms k i;
+  r.fst < ms.sum ∧ (OPAC.Blocks.locate ms r.fst).fst = (k, i) ∧ r.snd ≤ ms.length
+'OPAC.Blocks.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Blocks.equivalent (n s i : Nat) (hi : i < n) (par : n % 2 = s % 2) :
+  OPAC.Blocks.adjacent s i < n ∧
+    OPAC.Blocks.adjacent s (OPAC.Blocks.adjacent s i) = i ∧
+      (OPAC.Blocks.adjacent s i = i ↔ i < s) ∧
+        OPAC.Blocks.relabel n s i < n ∧
+          OPAC.Blocks.undo n s (OPAC.Blocks.relabel n s i) = i ∧
+            OPAC.Blocks.relabel n s (OPAC.Blocks.adjacent s i) = OPAC.Fibre.mateNum n s (OPAC.Blocks.relabel n s i)
+'OPAC.Blocks.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Blocks.forward (ms : List Nat) (i : Nat) (h : i < ms.sum) :
+  have r := OPAC.Blocks.locate ms i;
+  have t := OPAC.Blocks.offset ms r.fst.fst r.fst.snd;
+  OPAC.Blocks.valid ms r.fst.fst r.fst.snd ∧ t.fst = i ∧ r.snd ≤ ms.length ∧ t.snd ≤ ms.length
+'OPAC.Blocks.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Blocks.onto (n s i : Nat) (hi : i < n) (par : n % 2 = s % 2) :
+  OPAC.Blocks.undo n s i < n ∧ OPAC.Blocks.relabel n s (OPAC.Blocks.undo n s i) = i
+'OPAC.Blocks.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.bits (rank : Bool) (n d : Nat) (z : OPAC.PartitionDP.Node) :
+  OPAC.PartitionDP.spec rank n d z ≤ 2 ^ ((2 * n + 1) * d)
+'OPAC.PartitionDP.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.decoded (rank : Bool) (n : Nat) (z : OPAC.PartitionDP.Node) (h : OPAC.PartitionDP.bounded n z)
+  (i : Nat) (ok : i < (OPAC.PartitionDP.lookup z (OPAC.PartitionDP.build rank n n).fst).fst) :
+  have r := OPAC.PartitionDP.readPath rank n (OPAC.PartitionDP.build rank n n).fst n z i;
+  OPAC.PartitionDP.accept rank z r.fst ∧
+    r.snd ≤ 1 + n * OPAC.PartitionDP.actionCost n ∧ (OPAC.PartitionDP.allPaths rank n n z)[i]? = some r.fst
+'OPAC.PartitionDP.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.distinct (rank : Bool) (n d : Nat) (z : OPAC.PartitionDP.Node) :
+  (OPAC.PartitionDP.allPaths rank n d z).Nodup
+'OPAC.PartitionDP.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.enumerates (rank : Bool) (n d : Nat) (z : OPAC.PartitionDP.Node) (h : OPAC.PartitionDP.bounded n z)
+  (a : OPAC.PartitionDP.fuel rank z ≤ d) (p : OPAC.PartitionDP.Word) :
+  p ∈ OPAC.PartitionDP.allPaths rank n d z ↔ OPAC.PartitionDP.accept rank z p
+'OPAC.PartitionDP.enumerates' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.exactCount (rank : Bool) (n : Nat) (z : OPAC.PartitionDP.Node) (h : OPAC.PartitionDP.bounded n z) :
+  have a := OPAC.PartitionDP.lookup z (OPAC.PartitionDP.build rank n n).fst;
+  a.fst = OPAC.PartitionDP.spec rank n n z ∧
+    a.snd ≤ OPAC.PartitionDP.states n + 1 ∧ OPAC.PartitionDP.spec rank n (n + 1) z = a.fst
+'OPAC.PartitionDP.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.inverse (rank : Bool) (n d : Nat) (z : OPAC.PartitionDP.Node) (h : OPAC.PartitionDP.bounded n z)
+  (hd : OPAC.PartitionDP.fuel rank z ≤ d) (hdn : d ≤ n) (i : Nat)
+  (v : i < (OPAC.PartitionDP.allPaths rank n d z).length) :
+  have t := OPAC.PartitionDP.row rank n n;
+  have p := (OPAC.PartitionDP.readPath rank n t d z i).fst;
+  (OPAC.PartitionDP.writePath rank n t z p).fst = i ∧
+    (OPAC.PartitionDP.writePath rank n t z p).snd ≤ 1 + d * OPAC.PartitionDP.actionCost n
+'OPAC.PartitionDP.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.size (rank : Bool) (n d : Nat) (z : OPAC.PartitionDP.Node) :
+  (OPAC.PartitionDP.allPaths rank n d z).length = OPAC.PartitionDP.spec rank n d z
+'OPAC.PartitionDP.size' depends on axioms: [propext, Quot.sound]
+OPAC.PartitionDP.table (rank : Bool) (n d : Nat) :
+  (OPAC.PartitionDP.build rank n d).fst = OPAC.PartitionDP.row rank n d ∧
+    (OPAC.PartitionDP.build rank n d).snd ≤
+      OPAC.PartitionDP.states n + d * (OPAC.PartitionDP.states n * OPAC.PartitionDP.cost n)
+'OPAC.PartitionDP.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.traversal (rank : Bool) (n d : Nat) (z : OPAC.PartitionDP.Node) (i : Nat) :
+  (OPAC.PartitionDP.readPath rank n (OPAC.PartitionDP.row rank n n) d z i).snd ≤ 1 + d * OPAC.PartitionDP.actionCost n
+'OPAC.PartitionDP.traversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Direct.computed {K X Y : Type} {J : OPAC.Route.Interface K} {A : OPAC.Fibre.World X} {B : OPAC.Fibre.World Y}
+  {S : Nat} {a : OPAC.Route.Codec J A} {b : OPAC.Route.Codec J B} (d : OPAC.Route.Direct a b S)
+  (e : OPAC.Route.Equal a b) (move : Y → Y) (x : X) :
+  (d.eval move x).fst = (OPAC.Route.step a b move x).fst ∧
+    (d.eval move x).snd ≤ 2 * a.depth * OPAC.Route.Machine.rate S a.depth
+'OPAC.Route.Direct.computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Machine.bits {S : Nat} (m : OPAC.Route.Machine S) (n : Nat) (i : Fin S) : m.count n i ≤ 2 ^ n
+'OPAC.Route.Machine.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Machine.charge {S : Nat} (m : OPAC.Route.Machine S) (L : Nat) (p : OPAC.Route.Path) (h : List.length p ≤ L) :
+  (m.query L p).snd ≤ 2 * S + L * (S * (2 * S + 3)) + L
+'OPAC.Route.Machine.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Machine.rank_bound {S : Nat} (m : OPAC.Route.Machine S) (L : Nat) (p w : OPAC.Route.Path)
+  (h : List.length w + List.length p = L) :
+  (m.rank L p w).fst = (OPAC.Route.enc (m.oracle L) p w).fst ∧
+    (m.rank L p w).snd ≤ List.length w * OPAC.Route.Machine.rate S L
+'OPAC.Route.Machine.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Machine.roundTrip {S : Nat} (m : OPAC.Route.Machine S) (L : Nat) (w : OPAC.Route.Path)
+  (ok : OPAC.Route.Leaf (m.oracle L) L [] w) :
+  have i := m.rank L [] w;
+  have r := m.unrank L L [] i.fst;
+  r.fst = w ∧ i.snd + r.snd ≤ 2 * L * OPAC.Route.Machine.rate S L
+'OPAC.Route.Machine.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Machine.table {S : Nat} (m : OPAC.Route.Machine S) (n : Nat) :
+  (m.build n).fst = List.ofFn (m.count n) ∧ (m.build n).snd ≤ S + n * (S * (2 * S + 3))
+'OPAC.Route.Machine.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Machine.unrank_bound {S : Nat} (m : OPAC.Route.Machine S) (L n : Nat) (p : OPAC.Route.Path) (i : Nat)
+  (h : n + List.length p = L) :
+  (m.unrank L n p i).fst = (OPAC.Route.dec (m.oracle L) n p i).fst ∧
+    (m.unrank L n p i).snd ≤ n * OPAC.Route.Machine.rate S L
+'OPAC.Route.Machine.unrank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Machine.valid {S : Nat} (m : OPAC.Route.Machine S) (L n : Nat) (p : OPAC.Route.Path)
+  (h : n + List.length p = L) : OPAC.Route.Tree (m.oracle L) n p
+'OPAC.Route.Machine.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Slots.bounded (L : Nat) (p : OPAC.Route.Path) (h : List.length p ≤ L) :
+  OPAC.Route.Slots.low L p + 2 ^ (L - List.length p) ≤ 2 ^ L
+'OPAC.Route.Slots.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Slots.cost (N L : Nat) (p : OPAC.Route.Path) (h : List.length p ≤ L) :
+  OPAC.Route.Slots.query N L p = (OPAC.Route.Slots.mass N L p, L + 4)
+'OPAC.Route.Slots.cost' depends on axioms: [propext]
+OPAC.Route.Slots.decoded (N L i : Nat) (ok : N ≤ 2 ^ L) (hi : i < N) :
+  OPAC.Route.Slots.index (List.reverse (OPAC.Route.dec (OPAC.Route.Slots.mass N L) L [] i).fst) = i ∧
+    (OPAC.Route.dec (OPAC.Route.Slots.mass N L) L [] i).snd = L
+'OPAC.Route.Slots.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Slots.terminal (N L : Nat) (p : OPAC.Route.Path) (h : List.length p = L) :
+  OPAC.Route.Slots.mass N L p = 1 ↔ OPAC.Route.Slots.index p < N
+'OPAC.Route.Slots.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.Slots.valid (N L n : Nat) (p : OPAC.Route.Path) (h : n + List.length p = L) :
+  OPAC.Route.Tree (OPAC.Route.Slots.mass N L) n p
+'OPAC.Route.Slots.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.correct {K X Y : Type} {J : OPAC.Route.Interface K} {A : OPAC.Fibre.World X} {B : OPAC.Fibre.World Y}
+  (a : OPAC.Route.Codec J A) (b : OPAC.Route.Codec J B) (e : OPAC.Route.Equal a b) (x : X) :
+  (OPAC.Route.route b a (OPAC.Route.route a b x).fst).fst = x ∧
+    B.wt (OPAC.Route.route a b x).fst = A.wt x ∧
+      (OPAC.Route.route a b (A.rev x)).fst = B.rev (OPAC.Route.route a b x).fst ∧
+        (OPAC.Route.route a b x).snd = a.depth + b.depth
+'OPAC.Route.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.optimalStep {K X Y : Type} {J : OPAC.Route.Interface K} {A : OPAC.Fibre.World X} {B : OPAC.Fibre.World Y}
+  {Z : Type} {E : OPAC.Fibre.World Z} {n N : Nat} {H : Int → Int} (big : 1 ≤ n) (fin : OPAC.Fibre.limit H N)
+  (hist : A.n = OPAC.Fibre.expand n 1 H) (a : OPAC.Route.Codec J A)
+  (b : OPAC.Route.Codec J (OPAC.Variation.Perm.deck big B E)) (eq : OPAC.Route.Equal a b)
+  (size : ↑E.all.length = OPAC.Variation.Perm.Dsum H A.s N) :
+  ∃ F l,
+    (∀ (x : X),
+        F.f x = (OPAC.Route.step a b OPAC.Route.shift x).fst ∧
+          (OPAC.Route.step a b OPAC.Route.shift x).snd = 2 * (a.depth + b.depth)) ∧
+      (∀ (x : X) (k : Nat), OPAC.Fibre.run F.f x k = x ↔ k % OPAC.Variation.Perm.period n = 0) ∧
+        OPAC.Variation.Perm.Spread A F
+            (OPAC.Variation.Perm.optimum (OPAC.Variation.Perm.modulus n) (OPAC.Variation.Perm.Dsum H A.s N)) ∧
+          OPAC.Variation.Perm.Jumps A F
+              (OPAC.Variation.Perm.optimum (OPAC.Variation.Perm.modulus n) (OPAC.Variation.Perm.Dsum H A.s N)) ∧
+            OPAC.Variation.Perm.Cost A F = OPAC.Variation.Perm.price A n (OPAC.Variation.Perm.Dsum H A.s N) ∧
+              OPAC.Variation.Perm.Exceptions l = OPAC.Variation.Perm.Dsum H A.s N
+'OPAC.Route.optimalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.polynomial {K X Y : Type} {J : OPAC.Route.Interface K} {A : OPAC.Fibre.World X} {B : OPAC.Fibre.World Y}
+  (a : OPAC.Route.Codec J A) (b : OPAC.Route.Codec J B) (e : OPAC.Route.Equal a b) (move : Y → Y) (x : X)
+  (m d t Q R : Nat) (da : a.depth ≤ m ^ d) (db : b.depth ≤ m ^ d) (cq : Q ≤ m ^ t) (cr : R ≤ m ^ t) (one : 1 ≤ m) :
+  OPAC.Route.budget (OPAC.Route.step a b move x).snd Q R ≤ 9 * m ^ (d + t)
+'OPAC.Route.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.predecessor {K X Y : Type} {J : OPAC.Route.Interface K} {A : OPAC.Fibre.World X} {n : Nat}
+  {B : OPAC.Fibre.World (Y × OPAC.Fibre.Idx n)} (a : OPAC.Route.Codec J A) (b : OPAC.Route.Codec J B)
+  (e : OPAC.Route.Equal a b) (x : X) :
+  (OPAC.Route.step a b OPAC.Route.unshift (OPAC.Route.step a b OPAC.Route.shift x).fst).fst = x ∧
+    (OPAC.Route.step a b OPAC.Route.shift (OPAC.Route.step a b OPAC.Route.unshift x).fst).fst = x ∧
+      (OPAC.Route.step a b OPAC.Route.unshift x).snd = 2 * (a.depth + b.depth)
+'OPAC.Route.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Route.queries {K X Y : Type} {J : OPAC.Route.Interface K} {A : OPAC.Fibre.World X} {B : OPAC.Fibre.World Y}
+  (a : OPAC.Route.Codec J A) (b : OPAC.Route.Codec J B) (e : OPAC.Route.Equal a b) (move : Y → Y) (x : X) :
+  (OPAC.Route.step a b move x).snd = 2 * (a.depth + b.depth)
+'OPAC.Route.queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.amplitude {P : Int → Int} {M : Int} (g : ∀ (x : Int), 0 ≤ P x ∧ P x ≤ M) (h k : Nat) (i : Int) :
+  -(↑k * M) ≤ (OPAC.Variation.Perm.coefficient P h k i).fst ∧ (OPAC.Variation.Perm.coefficient P h k i).fst ≤ ↑k * M
+'OPAC.Variation.Perm.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.complete {X : Type} {A : OPAC.Fibre.World X} {n : Nat} (big : 1 ≤ n) (x : X) :
+  (∃ F, OPAC.Variation.Perm.Laws A n F ∧ OPAC.Variation.Perm.Spread A F (OPAC.Variation.Perm.modulus n + 1)) ↔
+    ∃ B N,
+      OPAC.Fibre.limit B N ∧
+        A.n = OPAC.Fibre.expand n 1 B ∧
+          OPAC.Variation.Perm.Test B A.s ∧
+            B 0 % 2 = A.s % 2 ∧
+              OPAC.Variation.Perm.Bounds A n (OPAC.Variation.Perm.Dsum B A.s N) ∧
+                OPAC.Variation.Perm.Optimal A n (OPAC.Variation.Perm.Dsum B A.s N)
+'OPAC.Variation.Perm.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.finiteTest {P B : Int → Int} {h N : Nat} (f : OPAC.Fibre.limit B N)
+  (e : P = OPAC.Fibre.expand h 1 B) (s : Int) :
+  OPAC.Variation.Perm.Test B s ↔
+    (∀ (u : Int × Int), u ∈ OPAC.Variation.Perm.rows P h N s → 0 ≤ u.fst) ∧
+      s ≤
+        OPAC.Variation.Perm.rest (OPAC.Variation.Perm.recover P h N) s 0 +
+          OPAC.Variation.Perm.defect (OPAC.Variation.Perm.recover P h N) s 0
+'OPAC.Variation.Perm.finiteTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.parity {X : Type} {A : OPAC.Fibre.World X} {n : Nat} {B : Int → Int} (fin : OPAC.Fibre.finite B)
+  (eq : A.n = OPAC.Fibre.expand n 1 B) : B 0 % 2 = A.s % 2
+'OPAC.Variation.Perm.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.quotient {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {n : Nat} (big : 1 ≤ n)
+  (l : OPAC.Variation.Perm.Laws A n F) : ∃ B, OPAC.Fibre.finite B ∧ A.n = OPAC.Fibre.expand n 1 B
+'OPAC.Variation.Perm.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.restored {P B : Int → Int} {h N : Nat} (f : OPAC.Fibre.limit B N)
+  (e : P = OPAC.Fibre.expand h 1 B) : OPAC.Variation.Perm.recover P h N = B
+'OPAC.Variation.Perm.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.tabulated {P B : Int → Int} {h N : Nat} (f : OPAC.Fibre.limit B N)
+  (e : P = OPAC.Fibre.expand h 1 B) :
+  (OPAC.Variation.Perm.tabulate P h N).fst = List.map B (OPAC.Fibre.span N) ∧
+    (OPAC.Variation.Perm.tabulate P h N).snd = 2 * (2 * N + 1) ^ 2
+'OPAC.Variation.Perm.tabulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.universal {X : Type} {A : OPAC.Fibre.World X} {n : Nat} {B : Int → Int} {N : Nat} (big : 1 ≤ n)
+  (x : X) (fin : OPAC.Fibre.limit B N) (eq : A.n = OPAC.Fibre.expand n 1 B) :
+  OPAC.Variation.Perm.Bounds A n (OPAC.Variation.Perm.Dsum B A.s N) ∧
+    ((∃ F, OPAC.Variation.Perm.Laws A n F ∧ OPAC.Variation.Perm.Spread A F (OPAC.Variation.Perm.modulus n + 1)) ↔
+        OPAC.Variation.Perm.Test B A.s) ∧
+      (OPAC.Variation.Perm.Test B A.s → OPAC.Variation.Perm.Optimal A n (OPAC.Variation.Perm.Dsum B A.s N))
+'OPAC.Variation.Perm.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.binaryWords (h m : Nat) (pos : 1 ≤ m) (cases : h = 3 * m ∨ h + 1 = 3 * m) :
+  OPAC.Variation.Perm.Bounds (OPAC.Words.space h) h ↑m ∧ OPAC.Variation.Perm.Optimal (OPAC.Words.space h) h ↑m
+'OPAC.Words.binaryWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.costFormula (h m : Nat) :
+  OPAC.Variation.Perm.price (OPAC.Words.space h) h ↑m =
+    2 * (OPAC.Variation.Perm.modulus h - 1) *
+      ((OPAC.Variation.Perm.modulus h - 1) * (OPAC.Variation.Perm.modulus h - 2) / 6 + ↑m)
+'OPAC.Words.costFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.fixes (h : Nat) : (OPAC.Words.space h).s = ↑h
+'OPAC.Words.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.formula (h : Nat) (he : 2 ≤ h) (hm : ↑h % 3 ≠ 1) :
+  (OPAC.Words.space h).n = OPAC.Fibre.expand h 1 (OPAC.Words.coeff h)
+'OPAC.Words.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Worked.action (x : OPAC.Worked.X) :
+  OPAC.Worked.F (OPAC.Worked.F (OPAC.Worked.F (OPAC.Worked.F (OPAC.Worked.F x)))) = x ∧
+    OPAC.Worked.F x ≠ x ∧
+      OPAC.Worked.F (OPAC.Worked.F x) ≠ x ∧
+        OPAC.Worked.F (OPAC.Worked.F (OPAC.Worked.F x)) ≠ x ∧
+          OPAC.Worked.F (OPAC.Worked.F (OPAC.Worked.F (OPAC.Worked.F x))) ≠ x ∧
+            OPAC.Worked.I x ≠ x ∧
+              OPAC.Worked.I (OPAC.Worked.I x) = x ∧
+                OPAC.Worked.I (OPAC.Worked.F (OPAC.Worked.I (OPAC.Worked.F x))) = x ∧
+                  OPAC.Worked.w (OPAC.Worked.I x) = -OPAC.Worked.w x ∧
+                    (OPAC.Worked.w (OPAC.Worked.F x) - OPAC.Worked.w x) % 5 = 1 ∧
+                      OPAC.Worked.jump x ≤ 6 ∧ -3 ≤ OPAC.Worked.w x ∧ OPAC.Worked.w x ≤ 3
+'OPAC.Worked.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Worked.central :
+  OPAC.Variation.Perm.defect OPAC.Worked.B 0 0 = 2 ∧
+    (0 - OPAC.Worked.B 0) / 2 = 1 ∧ OPAC.Variation.Perm.Test OPAC.Worked.B 0
+'OPAC.Worked.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Worked.coefficients (i : Int) :
+  OPAC.Fibre.expand 2 1 OPAC.Worked.B i = 2 * OPAC.Worked.hist i ∧
+    OPAC.Fibre.expand 2 1 OPAC.Worked.B' i = OPAC.Worked.hist (i - 1) + OPAC.Worked.hist (i + 1)
+'OPAC.Worked.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Worked.fails :
+  OPAC.Variation.Perm.defect OPAC.Worked.B' 2 0 = 0 ∧
+    OPAC.Variation.Perm.defect OPAC.Worked.B' 2 1 = 1 ∧
+      OPAC.Variation.Perm.defect OPAC.Worked.B' 2 (-1) = 1 ∧
+        (∀ (i : Int), OPAC.Variation.Perm.rest OPAC.Worked.B' 2 i = 0) ∧ ¬OPAC.Variation.Perm.Test OPAC.Worked.B' 2
+'OPAC.Worked.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Worked.values :
+  (∀ (b : Bool),
+      OPAC.Worked.w (b, 2) = -3 ∧
+        OPAC.Worked.w (b, 3) = 3 ∧
+          OPAC.Worked.jump (b, 2) = 6 ∧ (List.map (fun i => OPAC.Worked.jump (b, i)) (List.finRange 5)).sum = 16) ∧
+    (List.map (fun b => (List.map (fun i => OPAC.Worked.jump (b, i)) (List.finRange 5)).sum) [false, true]).sum = 32
+'OPAC.Worked.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.fromCounts {B C T : Int → Int} {s : Int} (c : ∀ (i : Int), 0 ≤ C i) (t : ∀ (i : Int), 0 ≤ T i)
+  (sy : ∀ (i : Int), T (-i) = T i) (e : ∀ (i : Int), B i = C i + T (i - 1) - T i + T (i + 1)) (z : s ≤ C 0 + T 0) :
+  (∀ (i : Int), OPAC.Variation.Perm.defect B s i ≤ T i) ∧ OPAC.Variation.Perm.Test B s
+'OPAC.Variation.Perm.fromCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.fallsQuotient {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {h : Nat} {b : Int}
+  (pb : 0 < b) {C : Int → Int} (fin : OPAC.Fibre.finite C) (eq : A.n = OPAC.Fibre.expand h b C)
+  (two : ∀ (x : X), A.wt (F.f x) - A.wt x = b ∨ A.wt (F.f x) - A.wt x = b - OPAC.Fibre.width h b) (m : Int) :
+  OPAC.Variation.Perm.fallsFrom A F h b m = C (m - b * ↑h)
+'OPAC.Variation.Perm.fallsQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.consecutiveSpread {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {h : Nat}
+  (l : OPAC.Variation.Perm.Laws A h F) :
+  (∀ (x : X), OPAC.Variation.Perm.step2 A F h x) ↔ OPAC.Variation.Perm.Spread A F (OPAC.Variation.Perm.modulus h - 1)
+'OPAC.Variation.Perm.consecutiveSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.seedTest {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {h : Nat}
+  (l : OPAC.Variation.Perm.Laws A h F)
+  (v :
+    ∀ (x : X),
+      A.wt x % OPAC.Variation.Perm.modulus h = 0 →
+        ∀ (i : Nat), i < h → OPAC.Variation.Perm.step2 A F h (OPAC.Fibre.run F.f x i)) :
+  OPAC.Variation.Perm.Spread A F (OPAC.Variation.Perm.modulus h - 1) ↔
+    ∀ (x : X),
+      A.wt x % OPAC.Variation.Perm.modulus h = 0 →
+        OPAC.Variation.Perm.fallsAlong A F h x h + OPAC.Variation.Perm.fallsAlong A F h (A.rev x) h ≤ 1
+'OPAC.Variation.Perm.seedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.middle {h a b w : Int} :
+  -h ≤ a → (a < b ∧ b < w - a - b ∧ w - a - b ≤ h ↔ max (a + 1) (w - a - h) ≤ b ∧ b ≤ min (h - 1) ((w - a - 1) / 2))
+'OPAC.Words.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.middleZero {a b : Int} : ((-(-a - b), -b, -a) = (a, b, -a - b) ↔ b = 0) ∧ (b ≠ 0 → (0 < b ↔ ¬0 < -b))
+'OPAC.Words.middleZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.parityCount (t : Nat) :
+  (∀ (b : Nat), (∃ a, 2 * a + 3 * b = t) ↔ b ∈ List.filter (fun b => decide (b % 2 = t % 2)) (List.range (t / 3 + 1))) ∧
+    ↑(List.filter (fun b => decide (b % 2 = t % 2)) (List.range (t / 3 + 1))).length = OPAC.Words.ways ↑t
+'OPAC.Words.parityCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.twoSpread {h : Nat} (big : 1 ≤ h) {F : OPAC.Fibre.Bij (OPAC.Words.Pair h) (OPAC.Words.Pair h)}
+  (l : OPAC.Variation.Perm.Laws (OPAC.Words.pairSpace h) h F) (b : Int) :
+  OPAC.Variation.Perm.Spread (OPAC.Words.pairSpace h) F b ↔ 2 * (OPAC.Variation.Perm.modulus h - 2) ≤ b
+'OPAC.Words.twoSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.rotationLaws {h t : Nat} (lo : 0 < t) (hi : t < 2 * h + 1) {j : Int} (e : 3 * ↑t = 1 + (2 * ↑h + 1) * j) :
+  OPAC.Variation.Perm.Laws (OPAC.Words.space h) h (OPAC.Words.rotation h t lo hi)
+'OPAC.Words.rotationLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.rotationJump {h t m : Nat} (big : 2 ≤ m) (c : h + 1 = 3 * m ∧ t = 2 * m ∨ h = 3 * m ∧ t = 4 * m + 1) :
+  ∃ lo hi,
+    OPAC.Variation.Perm.Laws (OPAC.Words.space h) h (OPAC.Words.rotation h t lo hi) ∧
+      (∀ (b : Int),
+          OPAC.Variation.Perm.Jumps (OPAC.Words.space h) (OPAC.Words.rotation h t lo hi) b →
+            (if h = 3 * m then 2 * OPAC.Variation.Perm.modulus h + 1 else 2 * OPAC.Variation.Perm.modulus h - 1) ≤ b) ∧
+        ¬OPAC.Variation.Perm.Jumps (OPAC.Words.space h) (OPAC.Words.rotation h t lo hi)
+            (OPAC.Variation.Perm.modulus h + 1)
+'OPAC.Words.rotationJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.twoLaws {h : Nat} : 1 ≤ h → OPAC.Variation.Perm.Laws (OPAC.Words.pairSpace h) h (OPAC.Words.rotateTwo h)
+'OPAC.Words.twoLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.twoQuotient {h : Nat} : 1 ≤ h → (OPAC.Words.pairSpace h).n = OPAC.Fibre.expand h 1 (OPAC.Words.comb h)
+'OPAC.Words.twoQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.twoFixed (h : Nat) : (OPAC.Words.pairSpace h).s = ↑h
+'OPAC.Words.twoFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Words.twoOnes {h : Nat} (big : 1 ≤ h) :
+  (OPAC.Words.pairSpace h).n = OPAC.Fibre.expand h 1 (OPAC.Words.comb h) ∧
+    (∀ (i : Int), 0 ≤ OPAC.Words.comb h i) ∧
+      (OPAC.Words.pairSpace h).s = ↑h ∧
+        (∃ F, OPAC.Variation.Perm.Laws (OPAC.Words.pairSpace h) h F) ∧
+          (∀ (F : OPAC.Fibre.Bij (OPAC.Words.Pair h) (OPAC.Words.Pair h)),
+              OPAC.Variation.Perm.Laws (OPAC.Words.pairSpace h) h F →
+                ∀ (b : Int),
+                  OPAC.Variation.Perm.Spread (OPAC.Words.pairSpace h) F b ↔
+                    2 * (OPAC.Variation.Perm.modulus h - 2) ≤ b) ∧
+            (3 ≤ h →
+              ¬∃ F,
+                  OPAC.Variation.Perm.Laws (OPAC.Words.pairSpace h) h F ∧
+                    OPAC.Variation.Perm.Spread (OPAC.Words.pairSpace h) F (OPAC.Variation.Perm.modulus h + 1))
+'OPAC.Words.twoOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OPAC.Variation.Perm.fallsFrom : {X : Type} → OPAC.Fibre.World X → OPAC.Fibre.Bij X X → Nat → Int → Int → Int :=
+fun {X} A F h b m => OPAC.Fibre.num A.toEnum fun x => A.wt x = m ∧ A.wt (F.f x) - A.wt x = b - OPAC.Fibre.width h b
+def OPAC.Variation.Perm.fallsAlong : {X : Type} → OPAC.Fibre.World X → OPAC.Fibre.Bij X X → Nat → X → Nat → Int :=
+fun {X} A F h x x_1 => Nat.brecOn x_1 (OPAC.Variation.Perm.fallsAlong._f A F h x)
+def OPAC.Variation.Perm.step2 : {X : Type} → OPAC.Fibre.World X → OPAC.Fibre.Bij X X → Nat → X → Prop :=
+fun {X} A F h x => A.wt (F.f x) - A.wt x = 1 ∨ A.wt (F.f x) - A.wt x = 1 - OPAC.Variation.Perm.modulus h
+def OPAC.Words.pairSpace : (h : Nat) → OPAC.Fibre.World (OPAC.Words.Pair h) :=
+fun h =>
+  {
+    all :=
+      (List.filter (fun x => decide (-↑h ≤ x.fst ∧ x.fst < x.snd ∧ x.snd ≤ ↑h))
+            (OPAC.Fibre.pairs (OPAC.Fibre.span h) fun x => OPAC.Fibre.span h)).attachWith
+        (fun x => -↑h ≤ x.fst ∧ x.fst < x.snd ∧ x.snd ≤ ↑h) ⋯,
+    nodup := ⋯, full := ⋯, wt := fun x => x.val.fst + x.val.snd, rev := fun x => ⟨(-x.val.snd, -x.val.fst), ⋯⟩,
+    inv := ⋯, flip := ⋯ }
+def OPAC.Words.rotation : (h t : Nat) →
+  0 < t → t < 2 * h + 1 → OPAC.Fibre.Bij (OPAC.Words.Word h) (OPAC.Words.Word h) :=
+fun h t lo hi =>
+  { f := fun x => ⟨OPAC.Words.turn3 (2 * ↑h + 1) (↑t) x.val, ⋯⟩,
+    g := fun x => ⟨OPAC.Words.turn3 (2 * ↑h + 1) (2 * ↑h + 1 - ↑t) x.val, ⋯⟩, left := ⋯, right := ⋯ }
+def OPAC.Words.rotateTwo : (h : Nat) → OPAC.Fibre.Bij (OPAC.Words.Pair h) (OPAC.Words.Pair h) :=
+fun h =>
+  { f := fun x => ⟨OPAC.Words.moveTwo (OPAC.Words.shiftTwo h) x.val, ⋯⟩,
+    g := fun x => ⟨OPAC.Words.moveTwo (OPAC.Words.backTwo h) x.val, ⋯⟩, left := ⋯, right := ⋯ }
+def OPAC.Words.comb : Nat → Int → Int :=
+fun h i => if i.natAbs + 1 ≤ h ∧ (i - ↑h) % 2 = 1 then 1 else 0
+OPAC.Transport.exchange {a b c d : Int} (x : a ≤ b) (y : c ≤ d) :
+  (a - c).natAbs + (b - d).natAbs ≤ (a - d).natAbs + (b - c).natAbs
+'OPAC.Transport.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Transport.bring {c : Int} {ys : List Int} (m : c ∈ ys) (lo : ∀ (d : Int), d ∈ ys → c ≤ d) {a : Int} {xs : List Int}
+  (n : (a :: xs).length = ys.length) (left : ∀ (b : Int), b ∈ xs → a ≤ b) :
+  ∃ zs, ys.Perm (c :: zs) ∧ OPAC.Transport.distance (a :: xs) (c :: zs) ≤ OPAC.Transport.distance (a :: xs) ys
+'OPAC.Transport.bring' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Transport.sortedMinimum {xs ys zs : List Int} (x : OPAC.Transport.Sorted xs) (y : OPAC.Transport.Sorted ys)
+  (n : xs.length = ys.length) (p : ys.Perm zs) : OPAC.Transport.distance xs ys ≤ OPAC.Transport.distance xs zs
+'OPAC.Transport.sortedMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Transport.aligned (first x : List Int) (ys : List (List Int)) :
+  OPAC.Transport.Matches first x ys (OPAC.Transport.route first x ys)
+'OPAC.Transport.aligned' depends on axioms: [propext, Classical.choice]
+OPAC.Transport.routeMinimum {first x : List Int} {ys : List (List Int)} {v : Nat}
+  (m : OPAC.Transport.Matches first x ys v) (s : OPAC.Transport.Sorted first) (t : OPAC.Transport.Sorted x)
+  (e : x.length = first.length) (h : ∀ (y : List Int), y ∈ ys → OPAC.Transport.Sorted y ∧ y.length = first.length) :
+  OPAC.Transport.route first x ys ≤ v
+'OPAC.Transport.routeMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.threshold {B : Int → Int} {s : Int} (sy : ∀ (i : Int), B (-i) = B i) (nonneg : 0 ≤ s) :
+  OPAC.Variation.Perm.Test B s ↔ OPAC.Variation.Perm.Test B 0 ∧ s ≤ OPAC.Variation.Perm.capacity B
+'OPAC.Variation.Perm.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.differenceD {B : Int → Int} {s : Int} (par : B 0 % 2 = s % 2) (N : Nat) :
+  2 * (OPAC.Variation.Perm.Dsum B s N - OPAC.Variation.Perm.Dsum B 0 N) = OPAC.Variation.Perm.surcharge B s
+'OPAC.Variation.Perm.differenceD' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.fixedPrice {B : Int → Int} {X : Type} {A : OPAC.Fibre.World X} {n N : Nat}
+  (fin : OPAC.Fibre.limit B N) (eq : A.n = OPAC.Fibre.expand n 1 B) :
+  OPAC.Variation.Perm.price A n (OPAC.Variation.Perm.Dsum B A.s N) =
+    OPAC.Variation.Perm.price A n (OPAC.Variation.Perm.Dsum B 0 N) +
+      (OPAC.Variation.Perm.modulus n - 1) * OPAC.Variation.Perm.surcharge B A.s
+'OPAC.Variation.Perm.fixedPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.fixedOptimum {B : Int → Int} {X : Type} {A : OPAC.Fibre.World X} {n N : Nat} (big : 1 ≤ n) (x : X)
+  (fin : OPAC.Fibre.limit B N) (eq : A.n = OPAC.Fibre.expand n 1 B) :
+  ((∃ F, OPAC.Variation.Perm.Laws A n F ∧ OPAC.Variation.Perm.Spread A F (OPAC.Variation.Perm.modulus n + 1)) ↔
+      OPAC.Variation.Perm.Test B 0 ∧ A.s ≤ OPAC.Variation.Perm.capacity B) ∧
+    OPAC.Variation.Perm.Bounds A n (OPAC.Variation.Perm.Dsum B A.s N) ∧
+      (OPAC.Variation.Perm.Test B 0 →
+        A.s ≤ OPAC.Variation.Perm.capacity B → OPAC.Variation.Perm.Optimal A n (OPAC.Variation.Perm.Dsum B A.s N))
+'OPAC.Variation.Perm.fixedOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.twinExample :
+  OPAC.Variation.Perm.capacity OPAC.Variation.Perm.twin = 2 ∧
+    OPAC.Variation.Perm.Test OPAC.Variation.Perm.twin 0 ∧
+      OPAC.Variation.Perm.Test OPAC.Variation.Perm.twin 2 ∧
+        OPAC.Variation.Perm.Dsum OPAC.Variation.Perm.twin 0 1 = 0 ∧
+          OPAC.Variation.Perm.Dsum OPAC.Variation.Perm.twin 2 1 = 1 ∧
+            2 * (5 - 1) * (2 + OPAC.Variation.Perm.Dsum OPAC.Variation.Perm.twin 0 1) = 16 ∧
+              2 * (5 - 1) * (2 + OPAC.Variation.Perm.Dsum OPAC.Variation.Perm.twin 2 1) = 24
+'OPAC.Variation.Perm.twinExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.ceilingCount {B : Int → Int} (sy : ∀ (j : Int), B (-j) = B j) :
+  OPAC.Variation.Perm.capacity B =
+    OPAC.Variation.Perm.rest B 0 0 + OPAC.Variation.Perm.defect B 0 0 + 2 * OPAC.Variation.Perm.rest B 0 1
+'OPAC.Variation.Perm.ceilingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.spectrum {X : Type} {A : OPAC.Fibre.World X} {n : Nat} {B : Int → Int} {N : Nat} (big : 1 ≤ n)
+  (x : X) (fin : OPAC.Fibre.limit B N) (eq : A.n = OPAC.Fibre.expand n 1 B) (ok : OPAC.Variation.Perm.Test B 0)
+  (r : Int) (pos : 0 ≤ r) (pr : B 0 % 2 = r % 2) (le : r ≤ OPAC.Variation.Perm.capacity B) :
+  ∃ C, C.toEnum = A.toEnum ∧ C.wt = A.wt ∧ C.s = r ∧ OPAC.Variation.Perm.Optimal C n (OPAC.Variation.Perm.Dsum B r N)
+'OPAC.Variation.Perm.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.ceilingAttained {X : Type} {A : OPAC.Fibre.World X} {n : Nat} {B : Int → Int} {N : Nat}
+  (big : 1 ≤ n) (x : X) (fin : OPAC.Fibre.limit B N) (eq : A.n = OPAC.Fibre.expand n 1 B)
+  (ok : OPAC.Variation.Perm.Test B 0) :
+  ∃ C,
+    C.toEnum = A.toEnum ∧
+      C.wt = A.wt ∧
+        C.s = OPAC.Variation.Perm.capacity B ∧
+          OPAC.Variation.Perm.Optimal C n (OPAC.Variation.Perm.Dsum B (OPAC.Variation.Perm.capacity B) N)
+'OPAC.Variation.Perm.ceilingAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.exactJump {p : Int} (hp : 3 ≤ p) (d : Int) (r : d % p = 1 % p) :
+  p * max d 0 = p - 1 + d + p * (p - 1) * OPAC.Variation.up p d + p * OPAC.Variation.Perm.deep p d
+'OPAC.Variation.Perm.exactJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.orbitExact {p : Int} (hp : 3 ≤ p) (h : Int) (o : OPAC.Variation.Cycle p) (N : Nat)
+  (large : ∀ (x : Int), x ∈ o.xs → -↑N ≤ x - h ∧ x - h ≤ ↑N) :
+  OPAC.Fibre.total (OPAC.Fibre.span N) (OPAC.Variation.Perm.negQ hp h o) = OPAC.Variation.excess o
+'OPAC.Variation.Perm.orbitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.exactList {p : Int} (hp : 3 ≤ p) (h : Int) (N : Nat) (os : List (OPAC.Variation.Cycle p))
+  (large : ∀ (o : OPAC.Variation.Cycle p), o ∈ os → ∀ (x : Int), x ∈ o.xs → -↑N ≤ x - h ∧ x - h ≤ ↑N) (d : Int → Int) :
+  OPAC.Variation.count os OPAC.Variation.total - 2 * (p - 1) * (↑os.length + OPAC.Fibre.total (OPAC.Fibre.span N) d) =
+    2 * (p - 1) * OPAC.Variation.Perm.slackSum hp h N os d + 2 * OPAC.Variation.Perm.depthSum os
+'OPAC.Variation.Perm.exactList' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.slackIdentity {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {n : Nat} {B : Int → Int}
+  {N : Nat} (l : OPAC.Variation.Perm.Laws A n F) (hp : 3 ≤ OPAC.Variation.Perm.modulus n) (fin : OPAC.Fibre.limit B N)
+  (eq : A.n = OPAC.Fibre.expand n 1 B)
+  (large :
+    ∀ (o : OPAC.Variation.Cycle (OPAC.Variation.Perm.modulus n)),
+      o ∈ OPAC.Variation.Perm.extracted l → ∀ (x : Int), x ∈ o.xs → -↑N ≤ x - ↑n ∧ x - ↑n ≤ ↑N) :
+  OPAC.Variation.Perm.Cost A F - OPAC.Variation.Perm.price A n (OPAC.Variation.Perm.Dsum B A.s N) =
+      2 * (OPAC.Variation.Perm.modulus n - 1) *
+          OPAC.Variation.Perm.slackSum hp (↑n) N (OPAC.Variation.Perm.extracted l) (OPAC.Variation.Perm.defect B A.s) +
+        2 * OPAC.Variation.Perm.depthSum (OPAC.Variation.Perm.extracted l) ∧
+    ∀ (i : Int),
+      OPAC.Variation.Perm.defect B A.s i ≤
+        OPAC.Variation.count (OPAC.Variation.Perm.extracted l) fun o => OPAC.Variation.Perm.negQ hp (↑n) o i
+'OPAC.Variation.Perm.slackIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.largeWindow {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {h : Nat} {Q : Int → Int}
+  (l : OPAC.Variation.Perm.Laws A h F) (fin : OPAC.Fibre.finite Q) :
+  ∃ N,
+    OPAC.Fibre.limit Q N ∧
+      ∀ (o : OPAC.Variation.Cycle (OPAC.Variation.Perm.modulus h)),
+        o ∈ OPAC.Variation.Perm.extracted l → ∀ (x : Int), x ∈ o.xs → -↑N ≤ x - ↑h ∧ x - ↑h ≤ ↑N
+'OPAC.Variation.Perm.largeWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.noOuter {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {h N : Nat}
+  (l : OPAC.Variation.Perm.Laws A h F) (hp : 3 ≤ OPAC.Variation.Perm.modulus h)
+  (large :
+    ∀ (o : OPAC.Variation.Cycle (OPAC.Variation.Perm.modulus h)),
+      o ∈ OPAC.Variation.Perm.extracted l → ∀ (x : Int), x ∈ o.xs → -↑N ≤ x - ↑h ∧ x - ↑h ≤ ↑N)
+  (i : Int) (mi : ¬i ∈ OPAC.Fibre.span N) :
+  (OPAC.Variation.count (OPAC.Variation.Perm.extracted l) fun o => OPAC.Variation.Perm.negQ hp (↑h) o i) = 0
+'OPAC.Variation.Perm.noOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.slackEquality {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {h : Nat} {Q : Int → Int}
+  {N : Nat} (l : OPAC.Variation.Perm.Laws A h F) (hp : 3 ≤ OPAC.Variation.Perm.modulus h) (fin : OPAC.Fibre.limit Q N)
+  (eq : A.n = OPAC.Fibre.expand h 1 Q)
+  (large :
+    ∀ (o : OPAC.Variation.Cycle (OPAC.Variation.Perm.modulus h)),
+      o ∈ OPAC.Variation.Perm.extracted l → ∀ (x : Int), x ∈ o.xs → -↑N ≤ x - ↑h ∧ x - ↑h ≤ ↑N) :
+  OPAC.Variation.Perm.Cost A F = OPAC.Variation.Perm.price A h (OPAC.Variation.Perm.Dsum Q A.s N) ↔
+    (∀ (i : Int),
+        i ∈ OPAC.Fibre.span N →
+          (OPAC.Variation.count (OPAC.Variation.Perm.extracted l) fun o => OPAC.Variation.Perm.negQ hp (↑h) o i) =
+            OPAC.Variation.Perm.defect Q A.s i) ∧
+      ∀ (o : OPAC.Variation.Cycle (OPAC.Variation.Perm.modulus h)),
+        o ∈ OPAC.Variation.Perm.extracted l →
+          ∀ (d : Int), d ∈ OPAC.Jumps.cyclic o.xs → -1 ≤ (d - 1) / OPAC.Variation.Perm.modulus h
+'OPAC.Variation.Perm.slackEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.restore {X : Type} {A : OPAC.Fibre.World X} {F : OPAC.Fibre.Bij X X} {h : Nat} (big : 1 ≤ h)
+  (l : OPAC.Variation.Perm.Laws A h F) (cap : OPAC.Variation.Perm.Spread A F (OPAC.Variation.Perm.modulus h + 1)) :
+  ∃ Y Z B D u, OPAC.Fibre.turn u.toBij = F
+'OPAC.Variation.Perm.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.inventoryB {X Y Z : Type} {A : OPAC.Fibre.World X} {h : Nat} {B : OPAC.Fibre.World Y}
+  {D : OPAC.Fibre.World Z} {Q : Int → Int} {N : Nat} (big : 1 ≤ h) (u : A.Iso (OPAC.Variation.Perm.deck big B D))
+  (fin : OPAC.Fibre.limit Q N) (eq : A.n = OPAC.Fibre.expand h 1 Q)
+  (cost :
+    OPAC.Variation.Perm.Cost A (OPAC.Fibre.turn u.toBij) =
+      OPAC.Variation.Perm.price A h (OPAC.Variation.Perm.Dsum Q A.s N)) :
+  B.n = OPAC.Variation.Perm.rest Q A.s ∧
+    D.n = OPAC.Variation.Perm.defect Q A.s ∧ B.s = min A.s (B.n 0) ∧ D.s = A.s - B.s
+'OPAC.Variation.Perm.inventoryB' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.labelling {X Y Z : Type} {A : OPAC.Fibre.World X} {h : Nat} {B : OPAC.Fibre.World Y}
+  {D : OPAC.Fibre.World Z} {big : 1 ≤ h} (d e : A.Iso (OPAC.Variation.Perm.deck big B D))
+  (s : OPAC.Fibre.turn d.toBij = OPAC.Fibre.turn e.toBij) :
+  d.chain (OPAC.Variation.Perm.rowLift big (OPAC.Variation.Perm.inlIso d e s) (OPAC.Variation.Perm.inrIso d e s)) = e
+'OPAC.Variation.Perm.labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.liftInject {X Y Z : Type} {A : OPAC.Fibre.World X} {h : Nat} {B : OPAC.Fibre.World Y}
+  {D : OPAC.Fibre.World Z} {big : 1 ≤ h} (d : A.Iso (OPAC.Variation.Perm.deck big B D)) (u v : B.Iso B × D.Iso D)
+  (e : d.chain (OPAC.Variation.Perm.rowLift big u.fst u.snd) = d.chain (OPAC.Variation.Perm.rowLift big v.fst v.snd)) :
+  u = v
+'OPAC.Variation.Perm.liftInject' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.optimalEnumeration {X : Type} {A : OPAC.Fibre.World X} {h : Nat} {Q : Int → Int} {N M : Nat}
+  (big : 1 ≤ h) (fin : OPAC.Fibre.limit Q N) (eq : A.n = OPAC.Fibre.expand h 1 Q) (ok : OPAC.Variation.Perm.Test Q A.s)
+  (lim : OPAC.Fibre.limit A.n M) :
+  OPAC.Fibre.Sized (OPAC.Variation.Perm.Winners A h (OPAC.Variation.Perm.Dsum Q A.s N))
+    (OPAC.Variation.Perm.countValue A Q N M)
+'OPAC.Variation.Perm.optimalEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Variation.Perm.leastEnumeration {X : Type} {A : OPAC.Fibre.World X} {h : Nat} {Q : Int → Int} {N M : Nat}
+  (big : 1 ≤ h) (x : X) (fin : OPAC.Fibre.limit Q N) (eq : A.n = OPAC.Fibre.expand h 1 Q)
+  (ok : OPAC.Variation.Perm.Test Q A.s) (lim : OPAC.Fibre.limit A.n M) :
+  OPAC.Fibre.Sized (OPAC.Variation.Perm.Least A h) (OPAC.Variation.Perm.countValue A Q N M)
+'OPAC.Variation.Perm.leastEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]

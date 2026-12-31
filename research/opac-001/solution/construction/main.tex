@@ -1,0 +1,2221 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.15in,top=1.15in,bottom=1.18in,headheight=15pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor,fancyhdr,graphicx}
+\definecolor{ink}{RGB}{26,65,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Explicit rank cycles for OPAC-001 modulo five and seven},
+ pdfsubject={Explicit rank cycles for OPAC-001 modulo five and seven},
+ pdfkeywords={combinatorics, cyclic actions, integer partitions, Lean 4},
+ pdfauthor={Simon Watts}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape OPAC-001: Dyson's rank and Ramanujan's congruences}
+\fancyhead[R]{\small Simon Watts}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\scn}{s(N)}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\title{\bfseries\Large Explicit rank cycles for OPAC-001\\ modulo five and seven}
+\author{Simon Watts}
+\date{\small 22 December 2026}
+\newcommand{\gridfloor}[1]{\lfloor #1\rfloor}
+\newcommand{\gridceil}[1]{\lceil #1\rceil}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct permutations answering Stanton's OPAC-001 for Dyson's
+rank on partitions of \(5k+4\) and \(7k+5\). Each successor advances
+rank by one modulo the corresponding period, and conjugation reverses
+the action. Our first construction proves equidistribution by signed
+walks and eliminates the auxiliary labels by finite cancellation.
+A second, polynomial-time rule uses the resulting equality to match
+Ferrers boundaries. We also give a strip transfer on a union of cycles
+whose complement has relative size \(O(e^{-c\sqrt n})\). A count-free
+extension closes the complement. For a uniform partition the mean
+number of cells moved by this extension tends to \(12/5\) and \(24/7\),
+respectively. Lean verifies the cycle laws for all three actions for every
+\(k\ge0\), the exponential bound and convergence of the moments for
+every positive real exponent.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 05A17, 05A19. Secondary 11P83.}
+\section{Rank cycles for OPAC-001}\label{sec:intro}
+Write \(\mathcal{Y}(n)\) for the partitions of \(n\) and
+\(\ell(\lambda)\) for the number of parts. Dyson's rank is
+\[
+ R(\lambda)=\lambda_1-\ell(\lambda),\qquad R(\varnothing)=0.
+\]
+Conjugation \(J\) of the Ferrers diagram negates the rank. Put
+\(A_r(n,p)=\{\lambda\in\mathcal{Y}(n):R(\lambda)\equiv r\pmod p\}\).
+When \(p,n\) are understood, write \(A_r\) with the subscript read
+modulo \(p\).
+
+Dyson conjectured that the five classes at size \(5t+4\) and the seven
+classes at size \(7t+5\) are equinumerous within their respective
+progressions~\cite{Dyson}. Atkin and Swinnerton-Dyer proved these
+conjectures~\cite{ASD}. In \emph{Open Problems in Algebraic Combinatorics},
+Stanton asks for explicit five- and seven-cycles realising these
+rank-class bijections (\mbox{OPAC-001}~\cite{Stanton}). We use \(p\) for the modulus.
+
+\begin{theorem}\label{thm:main}
+Let \(p=5\) and \(n\equiv4\pmod5\), or \(p=7\) and \(n\equiv5\pmod7\),
+with \(n\ge0\). The algorithm in Section~\ref{sec:how} defines a permutation \(f\) of
+\(\mathcal{Y}(n)\) satisfying
+\[
+ R(f\lambda)\equiv R(\lambda)+1\pmod p,\qquad
+ f^p=\mathrm{id},\qquad JfJ=f^{-1}.
+\]
+Every orbit has length exactly \(p\).
+\end{theorem}
+
+\paragraph{A first step at size nine.}
+For $p=5$ the signed rule sends $(7,2)$ to $(8,1)$, increasing the
+rank from $7-2=5$ to $8-2=6$. Section~\ref{sec:how} traces the winning
+label. For a geometric example, the strip action $T$ of
+Theorem~\ref{thm:strips} sends the hook $(5,1^4)$ to $(3,1^6)$.
+The corner stays in place. Its four neighbours to the right and four
+below become two to the right and six below, so the rank changes by
+$-4\equiv1\pmod5$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{strip.pdf}
+\caption{A reversible strip transfer for $T$. The two brown cells leave the
+first row and extend the first column. Within $[2,6]$, add three to
+$a-2$ modulo five and restore the offset two. Subtract three in the
+same coordinates to move the cells back.}
+\label{fig:strip}
+\end{figure}
+
+There are two routes to these cycle laws. The first proves equality
+of the rank-class sizes as it builds the cycles. The second, in
+Theorem~\ref{thm:grid}, uses that equality to compute a different
+permutation \(g\) by reading the boundary of one diagram. For example,
+at size nine, \(f(7,2)=(8,1)\) whereas \(g(7,2)=(2^3,1^3)\).
+
+The main step in the first route is a construction on individual partitions with a small
+auxiliary label. Write \([d]=\{0,\ldots,d-1\}\).
+
+\begin{theorem}\label{thm:lift}
+Under the hypotheses of Theorem~\ref{thm:main}, for every \(r\) there is an
+explicit bijection
+\[
+ \Phi_r:A_r\times[d]\longrightarrow A_{r+1}\times[d],
+ \qquad d=\begin{cases}5&p=5,\\14&p=7.\end{cases}
+\]
+The same signed walk computes both directions from the given partition
+and its label, without listing either rank class.
+\end{theorem}
+
+\subsection{Computing one successor or predecessor}
+\label{sec:how}
+Write \(P(n)=|\mathcal{Y}(n)|\). A cycle visits each residue once.
+Thus Theorem~\ref{thm:main} proves both equidistribution and
+\[
+ P(5k+4)\equiv0\pmod5,\qquad P(7k+5)\equiv0\pmod7.
+\]
+Sorting two classes and pairing equal positions would require their
+sizes to agree. Here the signed walk supplies the inverse before
+any equality of class sizes is used.
+
+\paragraph{Input and conventions.}
+Given \(p\) and a partition \(x\), compute its size and residue
+\(r=R(x)\bmod p\). Set \(h=(p-1)/2\).
+Each label is a port, numbered from zero. Use the following three
+steps, with all residue indices taken modulo \(p\).
+
+\begin{enumerate}
+\item \textbf{Evaluate a labelled wire.}
+For the pair of classes \(i,i+1\), start with the partition and
+port at the leading triangular layer \(m=1-h\). Pair the mark locally
+with an endpoint. Alternate the endpoint walk and local pairing
+until a mark is reached. For a lower layer use its smaller-size
+labelled bijection and continue until back on the leading layer.
+The opposite end gives the inverse by the same instructions.
+Section~\ref{sec:extract} specifies the elementary moves and signs.
+Marks come first in increasing order. Endpoints are ordered by
+decoration, family occurrence, endpoint choice and internal copy.
+\item \textbf{Remove the ports.}
+Each left shape proposes through zero. A right shape accepts the
+least port whose inverse arrives at zero. A left input tests its
+proposal at its destination. A right input scans its own ports.
+Return the other shape on acceptance. Otherwise repeat with residual
+wires. To evaluate one such wire follow the preceding wire, crossing
+each accepted pair back at the same port number until reaching a
+surviving shape. Reverse this path for an inverse query.
+Call the resulting maps \(g_i\) and \(g_i^{-1}\).
+\item \textbf{Close the cycle.}
+Set \(B_0=\mathrm{id}\), \(B_j=g_{j-1}\cdots g_0\) and
+\(B_{-j}=J B_j J\) for \(1\le j\le h\). Compute the rank-zero seed
+\(s=B_r^{-1}x\) by reversing the indicated composition.
+Return \(B_{r+1}s\) for a successor or \(B_{r-1}s\) for a predecessor.
+\end{enumerate}
+
+\paragraph{Example.}
+For \(x=(7,2)\), \(p=5\), we have \(r=0\). Its proposal reaches
+port two of \((8,1)\). The inverse wires at ports zero and one there
+come from nonzero ports, so two wins. Hence \(f(x)=(8,1)\).
+The inverse test returns \((7,2)\). The next successor is
+\((6,1^3)\). Example~\ref{ex:nine} gives a second-round path.
+
+\paragraph{Dependence on choices.}
+The return paths use the finite subtraction argument of Doyle and Conway~\cite[Subtraction Theorem]{DC}.
+Our construction supplies the signed partition walks and the ordered
+labels on which cancellation operates. Changing port order can
+change the answer. Section~\ref{sec:grid} removes the need for
+ports and rerouting by using counts of boundary completions.
+Section~\ref{sec:strips} gives a direct strip rule with a signed fallback.
+A uniform geometric move without such a fallback remains open.
+
+\paragraph{Proof dependencies.}
+Arrows indicate which results feed the next step.
+\[
+\begin{gathered}
+\boxed{\text{\S2 Splicing}}\quad
+\boxed{\text{\S3 Translation}}\quad
+\boxed{\text{\S4 Lattice bijection}}\\[-2pt]
+\downarrow\\[-2pt]
+\boxed{\text{\S5 Signed coefficient identities}}\\
+\downarrow\\
+\boxed{\text{\S6 Labelled walks (Theorem 1.2)}}\\
+\downarrow\\
+\boxed{\text{\S7 Cancellation and reflection}}\ \Longrightarrow\ 
+\boxed{\text{Theorem 1.1}}
+\end{gathered}
+\]
+
+The second proof uses only equality of the class sizes. Take
+cardinalities in Theorem~\ref{thm:lift} and divide by \(d\), or use the
+classical rank identities. The Lean boundary development takes the
+dissection route independently of port reduction.
+
+\subsection{Context and scope}
+Propp asked for a map advancing rank at five~\cite{Propp}. The
+cycle and reversal requirements give a common framework for both moduli.
+\paragraph{From divisibility to a map.}
+Ramanujan's 1919 paper~\cite{Ram1919} established the congruences
+modulo five and seven. For example, \(P(9)=30\) is divisible by five.
+Dyson's rank conjecture of 1944~\cite{Dyson} says more in this case.
+Each rank residue occurs six times. Atkin and Swinnerton-Dyer
+proved the rank identities in 1954~\cite{ASD}. The constructive
+question posed by Stanton in 2019~\cite{Stanton} asks how to move
+between the classes. At size nine, for example, the rule of
+Section~\ref{sec:how} specifies which of the six partitions of
+residue one follows \((7,2)\). The numerical equality alone does
+not specify that choice. For partitions into three parts, Breuer,
+Eichhorn and Kronholm~\cite{BEK} use polyhedral geometry to give
+explicit permutations whose cycles witness divisibility by primes
+congruent to \(-1\) modulo six.
+
+\paragraph{The role of reflection.}
+Conjugation already pairs opposite rank residues. Our successor
+\(f\) advances the residue and satisfies \(JfJ=f^{-1}\), so the
+two maps give an action of the dihedral group of order \(2p\).
+There is a distinction between this action on all partitions of
+a given size and a reflection of each separate cycle. Conjugation
+can exchange two cycles. In Section~\ref{sec:structure} we show
+that the cycles it preserves are precisely those whose seed in
+residue zero is self-conjugate. 
+The action depends on the port order, so the construction does
+not single out a unique symmetry of Ferrers diagrams.
+
+\paragraph{What can be reused?}
+The signed walks use the specific rank identities and triangular
+weights of Sections~\ref{sec:fe}--\ref{sec:extract}. The reduction in
+Section~\ref{sec:divide} needs only a two-sided map on equally
+many labelled copies, with fixed port orders. Its return paths
+implement finite subtraction~\cite{DC}. The round bound proved
+there therefore applies to other finite labelled bijections as
+well. Applying it to a different statistic still requires a suitable
+labelled map.
+
+The second route separates the rank calculation from a general
+observation about binary trees. Given equally many accepted leaves at
+a common depth, the rounding rule of Section~\ref{sec:grid} pairs
+the leaves using only prefix counts. For partitions, the area and
+width give a small table for computing these counts. Extending this
+approach to another statistic would require an efficient way to count
+its boundary completions.
+
+The coefficient sets in Section~\ref{sec:fe} are motivated by
+Hecke--Rogers expansions of the rank generating function. The first two
+scalar identities recover equations (2.18) and (2.20) of the preprint version of
+Garvan~\cite{Garvan} after a change of variables. See also
+Bradley-Thrush~\cite{BT} for related expansions. Garvan discusses
+the difficulty of extending this approach to seven in Sections~5--6
+of his paper. We use a third family with both a definite quadratic
+form and a form restricted to a cone. The feature needed here is an
+involution at each individual coefficient. Scalar identities alone
+would give no instructions for moving a labelled partition.
+
+
+\emph{Optimal reflected cycles for integer weights}~\cite{PaperB} treats displacement optima, cranks,
+core restrictions and rank dissections. No optimization claim about the
+particular signed or boundary successor is needed here.
+
+\section{Signed sets and alternating paths}\label{sec:splice}
+A signed set has signs in \(\{1,-1\}\). Write \(-S\) for reversal of
+every sign and \(\sqcup\) for disjoint union, retaining all copy
+indices. A \emph{match} on \(S\) is a sign-reversing involution of all
+its elements. A match on \(S\sqcup(-T)\) may pair two elements of the
+same summand. This freedom will be used when changing lattices.
+
+\begin{lemma}[Splicing]\label{lem:splice}
+Let \(S\) be a finite signed set and \(E\subseteq S\). Given a match
+on \(S\) and a match on \(S\setminus E\), there is a specified match
+on \(E\).
+\end{lemma}
+\begin{proof}
+Use the two matches as edges of different colours, allowing parallel
+edges. Start at \(x\in E\) and take the first colour, then alternate
+until reaching \(E\) again. Every vertex outside \(E\) has one edge of
+each colour. A finite component with an endpoint is a path, so this
+walk terminates at a distinct endpoint. The path starts and ends with
+the first colour. Its length is odd and its signs alternate. Reversing
+the path gives the same rule from its other endpoint.
+\end{proof}
+
+This is the form of the involution principle of Garsia and
+Milne~\cite{GM} used throughout. We also need a convention for small
+ordered lists of distinct decorations with signed sum zero. Retain
+the list order within each sign and pair the \(j\)-th positive entry
+with the \(j\)-th negative entry. A common change of sign does not
+change this rule. We apply it only with the underlying partition or
+the unordered lattice coordinates fixed.
+
+Set
+\[
+ T(m)=\frac{m(m-1)}2,\qquad \sigma(m)=(-1)^m,\qquad
+ \mathcal C=\mathbb Z_{\ge0}^2\cup\mathbb Z_{<0}^2 ,
+\]
+where the two quadrants of integer points form the
+cone \(\mathcal C\). The energies of the lattice points are
+\[
+ Q(a,b)=\frac{a^2+4ab+b^2+a+b}{2},\qquad
+ D(a,b)=\frac{3a^2+3b^2+a+b}{2}.
+\]
+Both are integral. We will use \(Q\) only on \(\mathcal C\).
+
+
+\section{A signed functional equation}\label{sec:fe}
+
+For each \(k\in\{1,2,3\}\) we shall match a signed set
+\(Y_k(i,N)\) at every power \(i\in\mathbb Z\) and energy \(N\in\mathbb Z\).
+The same local construction works for all three values of \(k\).
+It relates two neighbouring coefficients. For \(k=1\) this already gives
+a descent in energy.
+
+\subsection{The coefficient sets}
+
+A partition term of \(F_k(i,N)\) consists of an integer \(m\), a partition
+\(\lambda\) and a copy index \(d\). Take \(d=0\) for \(k=1,2\) and
+\(d\in\{0,1\}\) for \(k=3\). The sign is \(\sigma(m)\), the energy is
+\(N=T(m)+|\lambda|\), and the power satisfies
+\begin{equation}\label{eq:reduced}
+   R(\lambda)+km\ \le i <\ R(\lambda)+k(1-m).
+\end{equation}
+In particular \(m\le 0\). We call this the reduced interval. To obtain it
+from just the lower bound on \(i\), pair \(m\) with \(1-m\) whenever both
+are allowed, keeping \(\lambda,d\) fixed. The two indices have equal
+triangular weight and opposite signs.
+
+A lattice term of \(H_k(i,N)\) is an ordered integer pair \((a,b)\)
+with one of the tags in Table~\ref{tab:tags}. Write \(s=a+b\) in the
+table. A term of energy \(D(a,b)\) has sign \(\sigma(s)\) and is allowed
+on the whole lattice. A term of energy \(Q(a,b)\) is confined to the cone.
+Its sign is \(\sigma(s)\) for \(a,b\ge0\) and \(-\sigma(s)\) for
+\(a,b<0\). Only the tag \(C\) occurs in two copies, indexed by \(d=0,1\).
+Define
+\[
+   Y_k(i,N)=F_k(i,N)\ \sqcup\ \bigl(-H_k(i,N)\bigr).
+\]
+In particular the lattice signs in \(Y_k\) are the negatives of the
+ones just given. Both parts are finite and empty for \(N<0\). Indeed
+\(T(m)\) grows quadratically, and both \(2D\) on the lattice and \(2Q\)
+on the cone are at least \(|a|+|b|\). For the negative part of the cone
+the mixed term \(4ab\) in \(2Q\) covers the linear terms, since
+\(2ab\ge |a|+|b|\).
+
+\begin{table}[htbp]
+\centering
+\caption{Lattice terms and the translation from side \(0\) to side \(1\).
+Each energy is evaluated at \((a,b)\).}\label{tab:tags}
+\begin{tabular}{ccccc}
+\toprule
+\(k\)&Tag&Energy&Power \(i\)&Translation\\
+\midrule
+1 & \(Q\)    & \(Q\) & \(a-b\)       & \((-1,1)\)\\
+2 & \(Q_1\)  & \(Q\) & \(a+2b+1\)    & \((1,0)\)\\
+2 & \(Q_2\)  & \(Q\) & \(-a-2b\)     & \((-1,0)\)\\
+3 & \(C\) (twice) & \(D\) & \(1+3(a-b)\) & \((1,-1)\)\\
+3 & \(D_+,Q_+\)& \(D,Q\) & \(2+3s\)     & \((1,1)\)\\
+3 & \(D_-,Q_-\)& \(D,Q\) & \(-3s\)      & \((-1,-1)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The scalar identities.}
+For clarity, we record how to recognise these coefficient sets in
+generating functions. This calculation is independent of the
+construction of the matches. Here we work in
+\(\mathbb Z[z,z^{-1}][[q]]\), before reducing any powers modulo \(p\).
+Write \(\mathcal R(z,q)=
+\sum_\lambda z^{R(\lambda)}q^{|\lambda|}\), let \(b_1=b_2=1\),
+\(b_3=2\), and write \(s(S)\) for the sum of the signs on \(S\).
+The interval in \eqref{eq:reduced} gives
+\begin{align*}
+ (1-z)\sum_{i,N}s(F_k(i,N))z^i q^N
+ &=b_k\mathcal R(z,q)\sum_{m\le0}
+     \sigma(m)(z^{km}-z^{k(1-m)})q^{T(m)}\\
+ &=b_k\mathcal R(z,q)\sum_{m\in\mathbb Z}
+     \sigma(m)z^{km}q^{T(m)}.
+\end{align*}
+The Jacobi triple product writes the last sum as
+\((1-z^k)\prod_{j\ge1}(1-q^j)(1-z^kq^j)(1-z^{-k}q^j)\).
+Thus the scalar form of the match replaces the series of \(F_k\)
+by the series of \(H_k\) in this calculation.
+
+To see the first two Hecke--Rogers sums explicitly, put \(j=b\)
+and take \(u=a+2b\) for \(b\ge0\), \(u=-a-2b-1\) for \(b<0\).
+Then \(u\ge2|j|\), the energy is
+\((u^2+u-3j^2-j)/2\), and the lattice sign in \(H_k\) is
+\(\sigma(u+j)\). For \(H_2\) the powers are \(u+1,-u\).
+For \(H_1\) they are \(u-3j\) when \(j\ge0\) and \(-u-3j-1\)
+when \(j<0\). Averaging the first-family expression with its image
+under \(z\mapsto z^{-1}\) leaves it unchanged by symmetry in
+\(a,b\). In the negative half, replacing \(j\) by \(-j\) gives the
+second pair of powers \(\pm(u-3j+1)\) with \(j>0\). These are the two expansions cited in Section~\ref{sec:intro}.
+We next give the combinatorial construction.
+
+
+
+\begin{proposition}\label{prop:fe}
+Put \(i'=i+k^2-3\) and \(N'=N+i-1+T(k)\). There is an explicit
+sign-reversing involution on
+\begin{equation}\label{eq:fe}
+      Y_k(i,N)\ \sqcup\ \sigma(k)Y_k(i',N').
+\end{equation}
+Consequently a match on either coefficient gives a match on the other.
+\end{proposition}
+
+\begin{proof}
+Call the two summands sides \(0\) and \(1\). All signs below include
+the factor \(\sigma(k)\) on side \(1\). We first enlarge the partition
+terms and construct a match on the enlarged set. A second matching will
+remove the extra terms.
+
+\paragraph{Three kinds of partition vertices.}
+Fix \(m,d\), put \(c=i-km\), and introduce vertices as follows.
+\[
+\begin{array}{cclc}
+\text{vertex}& \text{rank condition}&\text{energy condition}&\text{sign}\\
+\hline
+ L_m(\lambda)& R(\lambda)\le c   & T(m)+|\lambda|=N   & \sigma(m)\\
+ U_m(\mu)    & R(\mu)\le c-3     & T(m+k)+|\mu|=N'    & \sigma(m)\\
+ M_m(\mu)    & \text{none}       & T(m+k)+|\mu|=N'    & -\sigma(m)
+\end{array}
+\]
+The suppressed copy index is preserved until the boundary step.
+The vertices \(L,U\) use just the lower power bound of
+\eqref{eq:reduced} on sides \(0,1\), respectively. Indeed, the actual
+partition index on side \(1\) is \(m+k\), so
+\(i'-k(m+k)=c-3\) and \(\sigma(k)\sigma(m+k)=\sigma(m)\).
+The middle vertices \(M\) allow every partition of the indicated size.
+The enlarged set is finite by the same triangular weight bound as before.
+
+\paragraph{The partition matching.}
+Pair \(U_m(\mu)\) with \(M_m(\mu)\). The remaining middle vertices have
+\(R(\mu)\ge c-2\). To match these with \(L_m(\lambda)\), delete the first
+column of \(\lambda\), discard zero rows, and prepend a row of length
+\[
+     w=\ell(\lambda)+c-1,
+\]
+omitting this row if \(w=0\). Write \(\mu\) for the result.
+The case \(\lambda=\varnothing,\ c=0\) is set aside. In all other cases
+\(w\ge0\) and the largest remaining row has length at most \(w\), by
+\(R(\lambda)\le c\). Thus the largest part of \(\mu\) is \(w\), using
+zero as the width of the empty partition, and
+\[
+ R(\mu)\ge w-\ell(\lambda)-1=c-2,\qquad
+ |\mu|=|\lambda|+c-1.
+\]
+The energy is correct because \(T(m+k)=T(m)+km+T(k)\).
+
+Conversely, let \(w\) be the largest part of \(\mu\). Remove it if present,
+add one to every remaining row, and pad with ones to length \(w-c+1\).
+For nonempty \(\mu\) this length is at least \(\ell(\mu)-1\).
+For empty \(\mu\) the rank bound gives \(c\le2\), so precisely
+\(\mu=\varnothing,\ c=2\) must be set aside. In every allowed case the
+result has width at most \(w+1\), hence rank at most \(c\).
+These two operations undo each other, including the case \(w=0\) when
+the inverse consists entirely of ones or is empty. The two exposed
+vertices, with their required indices, are therefore
+\[
+\begin{array}{cclcc}
+ &\text{vertex}& i & N &\text{sign}\\
+\hline
+ Z_m & L_m(\varnothing) & km & T(m) & \sigma(m)\\
+ W_m & M_m(\varnothing) & km+2 & T(m)-1 & -\sigma(m).
+\end{array}
+\]
+
+\paragraph{Translation and boundary matching.}
+Translate the lattice terms of side \(0\) by Table~\ref{tab:tags}, keeping
+the tag and copy. Use inverse translation on side \(1\).
+For a \(Q\)-term require the endpoints to lie in the same half of the cone.
+In table order, the energy increments are
+\[
+ a-b-1,\quad a+2b+1,\quad -a-2b,\quad
+ 3(a-b)+3,\quad 3s+4,\quad -3s+2.
+\]
+Each is \(i-1+T(k)\) for the corresponding power. The power increment
+is \(k^2-3\), and the change in \(a+b\) has parity \(1-k\).
+The extra sign of side \(1\) therefore gives opposite signs.
+
+The unmatched lattice terms occur precisely where a coordinate would
+move from \(0\) to \(-1\) or from \(-1\) to \(0\). Table~\ref{tab:boundary}
+pairs them with the exposed partition vertices. In the table \([j]B(a,b)\)
+denotes the term with tag \(B\) on side \(j\).
+For \(k=3\), copy \(d=0\) uses the displayed order and \(d=1\) its
+transpose in each strict range. In the equality cases the two entries
+are given in copy order.
+
+\begin{table}[htbp]
+\centering
+\caption{All exposed partners. On the first line \(Z_1\) and \(W_{-1}\)
+are paired directly.}\label{tab:boundary}
+\small
+\begin{tabular}{ccll}
+\toprule
+\(k\) & Vertex & Range & Partner\\
+\midrule
+1 & \(Z_m\) & \(m\le0,\ m=1,\ m\ge2\)
+  & \([0]Q(0,-m),\ W_{-1},\ [1]Q(-1,1-m)\)\\
+1 & \(W_m\) & \(m\le-2,\ m=-1,\ m\ge0\)
+  & \([0]Q(m+1,-1),\ Z_1,\ [1]Q(m,0)\)\\
+\midrule
+2 & \(Z_m\) & \(m\le0,\ m>0\)
+  & \([0]Q_2(0,-m),\ [1]Q_2(-1,-m)\)\\
+2 & \(W_m\) & \(m<-1,\ m\ge-1\)
+  & \([0]Q_1(-1,m+1),\ [1]Q_1(0,m+1)\)\\
+\midrule
+3 & \(Z_m\) & \(m<0,\ m>0\)
+  & \([0]Q_-(0,-m),\ [1]Q_-(-1,-m-1)\)\\
+3 & \(Z_0\) & \(m=0\)
+  & \([0]Q_-(0,0),\ [1]Q_-(-1,-1)\)\\
+3 & \(W_m\) & \(m<-2,\ m>-2\)
+  & \([0]Q_+(-1,m+1),\ [1]Q_+(0,m+2)\)\\
+3 & \(W_{-2}\) & \(m=-2\)
+  & \([0]Q_+(-1,-1),\ [1]Q_+(0,0)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For completeness, the boundary checks use
+\[
+ Q(0,t)=Q(t,0)=T(-t),\qquad
+ Q(-1,t)=Q(t,-1)=T(t-1)-1.
+\]
+Substituting in the table and subtracting \(j(k^2-3)\) from the power
+and \(j(i-1+T(k))\) from the energy gives \((km,T(m))\) in the
+\(Z_m\) rows and \((km+2,T(m)-1)\) in the \(W_m\) rows.
+For example, \([1]Q_-(-1,-m-1)\) has power \(3m+6\) and energy
+\(T(-m-2)-1=T(m)+3m+2\).
+The sign of each lattice entry is
+\(-\sigma(a+b+jk)\) on the nonnegative half and
+\(\sigma(a+b+jk)\) on the negative half. This gives
+\(-\sigma(m)\) for the \(Z_m\) partners and \(\sigma(m)\) for the
+\(W_m\) partners. The direct pair for \(k=1\) has \((i,N)=(1,0)\)
+and opposite signs. To invert the table, the tag and side determine
+the possible moving coordinates. At each boundary the stationary or
+other coordinate determines \(m\) uniquely. Only the double crossings
+for \(k=3\) allow both coordinates at the boundary, and the specified
+copy rule separates them. This completes the first matching.
+
+\paragraph{Removing the extra vertices.}
+On \(L\) use \(m\mapsto1-m\) whenever the partner satisfies the rank
+bound. On \(U\) and \(M\) the reflection of the actual index \(m+k\)
+gives \(m\mapsto1-m-2k\). Apply it on \(U\) when the partner is allowed
+and on \(M\) unconditionally. These reflections preserve weight, reverse
+sign and have no integer fixed points. Their unmatched vertices are exactly
+the two reduced partition sets, by \eqref{eq:reduced}, together with all
+lattice terms. Lemma~\ref{lem:splice} now gives a match on \eqref{eq:fe}.
+A second application removes either summand for which a match is given,
+since multiplying all signs on that summand by a common sign preserves
+its matching.
+\end{proof}
+
+\begin{lemma}\label{lem:first}
+There is a match on \(Y_1(i,N)\) for every \(i,N\in\mathbb Z\).
+\end{lemma}
+\begin{proof}
+For negative energy the coefficient is empty. If \(i\le0\), use the
+match at \((i-2,N+i-1)\) in Proposition~\ref{prop:fe}. If \(i>0\),
+use the proposition in the other direction with the match at
+\((i+2,N-i-1)\). In both cases the required energy is strictly smaller,
+so induction gives the stated construction.
+\end{proof}
+
+
+\section{From the first family to the definite lattice}\label{sec:bridge}
+
+For the next specialisation we need to retain the weight while allowing
+the power to change. On the reduced partition side of the first family
+write $j=i-R(\lambda)$. Forgetting $i$ then gives the triples
+\[
+    (m,j,\lambda),\qquad m\le j\le -m,
+    \qquad N=T(m)+|\lambda|,\qquad \text{sign }\sigma(m).
+\]
+The coordinate $j$ is retained, so $i$ can always be recovered.
+
+\begin{lemma}\label{lem:bridge}
+At each weight $N$ there is an explicit sign-reversing involution on the
+disjoint union of these triples and the ordered pairs $(a,b)\in\mathbb Z^2$
+with $D(a,b)=N$, the latter given sign $-\sigma(a+b)$.
+\end{lemma}
+
+\begin{proof}
+We first change coordinates, then perform two cancellations. Only the
+exceptions to both cancellations will be paired with lattice points.
+
+\smallskip
+\noindent\textit{Charge and two strict partitions.}
+Put
+\[
+ t=\begin{cases}m& j<0,\\1-m&j\ge0,\end{cases}
+ \qquad
+ I(t)=[\min(0,t),\max(0,t))\cap\mathbb Z .
+\]
+The new constraint is $j\in I(t)$, and the inverse is
+$m=\min(t,1-t)$. In particular $T(t)=T(m)$.
+
+Pad $\lambda$ by zeros and let $d$ be the number of nonnegative terms
+of the strictly decreasing sequence $\lambda_\nu+t-\nu$, indexed from $\nu=1$.
+Set $c=d-t$. Since $d\ge\max(t,0)$ we have $c\ge0$, and the tail
+$\mu=(\lambda_{d+1},\lambda_{d+2},\ldots)$ has largest part at most $c$.
+Form two strict lists
+\[
+ U_\nu=\lambda_\nu+t-\nu\quad(1\le \nu\le d),\qquad
+ B_\nu=(J\mu)_\nu+c+1-\nu\quad(1\le \nu\le c),
+\]
+where $J\mu$ is also padded by zeros. The entries of $U$ are
+nonnegative and those of $B$ positive. Write $z\in\{0,1\}$ for the
+indicator that $0$ occurs in $U$, and $A$ for the positive entries of $U$.
+Thus $A$ and $B$ are partitions into distinct parts.
+
+Conversely, append a zero to $A$ if $z=1$ to recover $U$. Set
+$d=\ell(A)+z$, $c=\ell(B)$ and $t=d-c$. Subtract the staircase
+$(c,c-1,\ldots,1)$ from $B$ and conjugate the result to recover $\mu$.
+Strict decrease gives a weakly decreasing nonnegative difference.
+The first $d$ rows of $\lambda$ are $U_\nu+\nu-t$, followed by $\mu$.
+They are weakly decreasing, and when $d>0$ their last entry is
+$U_d+c\ge c$. Hence the rows fit together. Zero rows are discarded.
+The next position $\lambda_{d+1}+t-d-1$ is negative, so the forward
+procedure recovers exactly $d$ entries, even when zero rows were discarded.
+The weight follows by summation,
+\[
+ |A|+|B|=|\lambda|+dt-\frac{d(d+1)}2+\frac{c(c+1)}2
+         =|\lambda|+T(t).
+\]
+
+\smallskip
+\noindent\textit{Toggling the zero position.}
+For fixed $A,B$ write $u=\ell(A)-\ell(B)$, so $t=u+z$.
+The two intervals $I(u)$ and $I(u+1)$ differ only at $j=u$.
+For $j\ne u$ toggle $z$ and retain $A,B,j$. If $j<0$ both charges
+are negative and $m=t$ in both cases. Otherwise both are positive and
+$m=1-t$ in both cases. Thus the two values of $m$ differ by one and the
+sign reverses.
+
+There is exactly one remaining state per pair $A,B$. It has $j=u$ and
+$z=0$ for $u<0$, $z=1$ for $u\ge0$. In this state $m=-|u|$, and hence
+the sign is $\sigma(u)=(-1)^{\ell(A)+\ell(B)}$. Whenever we alter $A,B$
+below, we recompute this unique state before applying the inverse
+change of coordinates.
+
+\smallskip
+\noindent\textit{Franklin's involution~\cite{Franklin}.}
+For a nonempty strict partition with $h$ parts let $s$ be its smallest
+part and $v$ the length of the initial run of consecutive decreasing parts.
+If $s\le v$ and $s<h$, remove the last part and increase the first $s$
+parts by one each. The new initial run has length exactly $s$ and the new
+smallest part exceeds $s$. If the run fills the new partition, the
+smallest part is at least $s+2$.
+
+If $s>v$ and either $v<h$ or $s>v+1$, decrease the first $v$ parts
+by one each and append a part $v$. When $v<h$, the gap following the
+run was at least two. When $v=h$, the condition $s>v+1$ keeps the
+decreased last part strictly above the appended part. The result has
+smallest part $v$ and initial run of length at least $v$. These two
+rules therefore undo each other, preserve weight and change length by one.
+The exceptions, left fixed, are
+\[
+ E_0=\varnothing,\qquad
+ E_{-h}=(2h-1,\ldots,h),\qquad
+ E_h=(2h,\ldots,h+1)\qquad(h\ge1).
+\]
+They satisfy $|E_a|=(3a^2+a)/2$ and $\ell(E_a)=|a|$.
+
+Apply the rule to $A$ if possible, and otherwise to $B$ if possible.
+The same component is selected on the return step. If both are
+exceptional, pair $(E_a,E_b)$ with the ordered lattice point $(a,b)$.
+Their common weight is $D(a,b)$ and their signs are opposite.
+From a lattice point the inverse constructs these two exceptions and
+their unique remaining state. This accounts for every object, including
+the two objects of weight zero.
+\end{proof}
+
+
+\section{Specialisations and descent for the higher coefficients}
+\label{sec:higher}
+
+For $k=2$ the translation in Proposition~\ref{prop:fe} changes the
+power by one, so it suffices to match one power at every energy.
+For $k=3$ the step is six. We shall use two different ways of grouping
+the powers to handle the resulting base cases.
+
+For $k=2,3$ put
+\[
+  W_k(i,N)=\bigsqcup_{t\in\mathbb Z} Y_k(i+kt,N-t),
+  \qquad
+  V_k(i,N)=\bigsqcup_{t\in\mathbb Z} Y_k(i+kt,N).
+\]
+In either group every object retains its power $h=i+kt$ and its
+individual energy $M$. Thus $W_k$ fixes $M+h/k=N+i/k$ and $V_k$ fixes
+$M=N$, both at prescribed $h\bmod k$.
+
+Both groups are finite. For a partition term, $M=T(m)+|\lambda|$.
+By the reduced interval \eqref{eq:reduced} and $R(\lambda)\ge-|\lambda|$,
+\[
+ M+h/k \ \ge\ T(m)+m+(1-1/k)|\lambda|.
+\]
+The right side bounds both $|m|$ and $|\lambda|$ when the left side is
+fixed, since $T(m)+m=m(m+1)/2$. Fixing $M$ also bounds these quantities,
+and the interval bounds $h$. For a lattice term, write $L=|a|+|b|$.
+The bounds $M\ge(a^2+b^2-L)/2$ and $|h|\le 3L+2$ follow from
+Table~\ref{tab:tags}, using $ab\ge0$ on the cone. Hence both $M$ and
+$M+h/k$ tend to infinity with $L$.
+
+We will repeatedly use the following consequence of
+Lemma~\ref{lem:splice}. Given a matching of an entire group and a
+matching within each summand for $t\ne0$, we can match $Y_k(i,N)$.
+Starting in the $t=0$ summand, take a group edge. If the result has
+$t\ne0$, take that summand's edge, then another group edge, and
+continue until returning to the $t=0$ summand. Finiteness and
+reversibility give a terminating, sign-reversing involution.
+
+\subsection{The weighted groups}
+
+\begin{lemma}\label{lem:weighted}
+There are explicit sign-reversing involutions on $W_2(i,N)$ for every
+$i$, and on $W_3(i,N)$ for $i\not\equiv0\pmod3$.
+\end{lemma}
+\begin{proof}
+For the partition terms keep $\lambda$ and any copy label fixed.
+Write $R=R(\lambda)$ and change the power and index by
+\[
+ (h,m)\longmapsto
+ \begin{cases}
+   (h-km,m+1),&h<R,\\
+   (h+k(m-1),m-1),&h\ge R .
+ \end{cases}
+\]
+Indeed, in the first case $m<0$ and the new power lies in
+$[R,R-km)$. This is exactly the portion at or above $R$ of the
+interval for $m+1$. The second line is its inverse. The parity of
+$m$ changes, and $T(m+1)-T(m)=m$ proves invariance of $M+h/k$.
+
+For the $k=2$ lattice terms use $j=b$ and set
+\[
+ u=\begin{cases}a+2b,&b\ge0,\\-a-2b-1,&b<0.\end{cases}
+\]
+The cone condition is equivalent to $u\ge2|j|$, with $a$ recovered
+from the corresponding line. Call the two entries at $(u,j)$ plus and
+minus according as their powers are $u+1$ and $-u$. Thus plus is $Q_1$
+for $j\ge0$ and $Q_2$ for $j<0$. These names specify the powers only.
+Both entries have energy and sign in $Y_2$ given by
+\[
+ E(u,j)=\frac{u^2+u-3j^2-j}{2},\qquad \sigma(u+j+1).
+\]
+Pair plus at $(u,j)$ with minus at $(u+1,j)$. Their powers are
+congruent modulo two and
+\[
+ E(u+1,j)-(u+1)/2=E(u,j)+(u+1)/2.
+\]
+This leaves just minus at $(2|j|,j)$ for each $j$. Its power is even,
+its weighted energy is $E(2|j|,j)-|j|=T(j)$, and its sign is
+$\sigma(j+1)$. Pair this entry with the corresponding one for $1-j$.
+
+For $k=3$ only $C,D_+,Q_+$ occur in the indicated residue classes.
+On either copy of $C$ and on $D_+$ send $a$ to $-1-a$, fixing $b$.
+The energy $D$ increases by $2a+1$ and the power decreases by
+$3(2a+1)$. The sign reverses since $a$ changes parity.
+On $Q_+$ send $(a,b)$ to $(-1-a,-1-b)$. The energy $Q$ increases by
+$2(a+b+1)$ and the power decreases by $6(a+b+1)$. This exchanges the
+two regions of the cone while preserving the parity of $a+b$, so it
+also reverses sign. All three rules preserve the power modulo three
+and are involutions.
+\end{proof}
+
+\subsection{The fixed-energy groups for the third family}
+
+\begin{lemma}\label{lem:flat}
+For $v=1,2$ the group $V_3(v,N)$ has an explicit sign-reversing
+involution.
+\end{lemma}
+\begin{proof}
+In the reduced interval for a partition term put $R=R(\lambda)$ and
+let $\delta$ be the least nonnegative residue of $v-R$ modulo three.
+The powers in this residue class are exactly
+\[
+   h=R+3j+\delta,\qquad m\le j\le -m .
+\]
+Indeed, $j=\lfloor(h-R)/3\rfloor$ gives the inverse. Keep the label
+$d\in\{0,1\}$ of the partition copy. Each copy has now been identified
+with one full set of the triples $(m,j,\lambda)$ of
+Lemma~\ref{lem:bridge}, with energy and sign unchanged.
+
+If $v=1$, assign lattice copy $d$ of $C$ to partition copy $d$.
+If $v=2$, assign $D_+$ to copy zero and $Q_+$ to copy one. In each
+case retain $(a,b)$ and forget the power, which is determined by the
+tag. These assignments exhaust the lattice terms by
+Table~\ref{tab:tags}. For $C$ and $D_+$ the lattice side consists of
+all definite points with the signs of the signed difference, so we
+use Lemma~\ref{lem:bridge}. For $Q_+$ use Lemma~\ref{lem:first}
+over all powers at energy $N$. In this identification a partition
+triple has first-family power $R+j$, and a cone point has
+first-family power $a-b$. After applying the corresponding matching,
+restore the powers and copy labels by the inverse identifications.
+\end{proof}
+
+\subsection{From groups to individual powers}
+
+\begin{theorem}\label{thm:allcoeff}
+For $k=1,2,3$ and all integers $i,N$ there is an explicit
+sign-reversing involution of $Y_k(i,N)$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:first} covers $k=1$. For the other two families, a
+matching at either end of a translation in Proposition~\ref{prop:fe}
+gives a matching at the other end by splicing. A uniform change of sign
+on a summand leaves its matching valid. We use only finite chains of
+these translations.
+
+\paragraph{The second family.}
+The translation takes $(i,N)$ to $(i+1,N+i)$. Thus for any $j$ a
+matching at $(0,B)$ gives one at $(j,B+T(j))$ by $|j|$ steps, since
+$T(j+1)-T(j)=j$. Construct the base matchings by induction on $B$,
+using the empty matching for $B<0$. At $(0,B)$ use $W_2(0,B)$ and
+Lemma~\ref{lem:weighted}. The summand at $t\ne0$ has coordinates
+$(2t,B-t)$ and needs only the base energy
+\[
+ B-t-T(2t)=B-2t^2<B .
+\]
+Splicing therefore solves the base case at energy $B$. For arbitrary
+$(i,N)$ start at $B=N-T(i)$.
+
+\paragraph{The third family.}
+First deal with $i\not\equiv0\pmod3$. Set $r\in\{0,1\}$ equal to
+$i-1\bmod3$. There are two possible base powers
+\[
+ i_-=1+(r-3),\qquad i_+=1+r .
+\]
+Write $i=1+b+6u$ with $b\in\{r-3,r\}$ and $u\in\mathbb Z$, uniquely.
+Define $C_b(u)=u(3u+b)$. The translation takes $(i,N)$ to
+$(i+6,N+i+2)$. Since
+\[
+ C_b(u+1)-C_b(u)=6u+b+3 ,
+\]
+we can transfer a matching at $(1+b,B)$ to $(1+b+6u,B+C_b(u))$
+in $|u|$ steps. It remains to construct the two base matchings.
+
+Again start with empty matchings at negative base energies. At each
+$B\ge0$, construct the matching for $i_-$ first, using $W_3(i_-,B)$.
+The summand at $t\ne0$ has coordinates $(i_-+3t,B-t)$. The following
+table gives the base power it needs and the amount to subtract from $B$
+to obtain its base energy.
+\[
+\begin{array}{ccc}
+\toprule
+t & \text{base power} & \text{decrease}\\
+\midrule
+2u   & i_- & C_{r-3}(u)+2u=3u^2+(r-1)u\\
+2u+1 & i_+ & C_r(u)+2u+1=3u^2+(r+2)u+1\\
+\bottomrule
+\end{array}
+\]
+The first decrease is positive for $u\ne0$. The second is positive
+for all integers $u$ since $r+2\le3$. Thus Lemma~\ref{lem:weighted}
+and the earlier base matchings suffice.
+
+Next use $V_3(i_+,B)$ and Lemma~\ref{lem:flat}. Here $i_+=1$ or $2$,
+and the other summands have coordinates $(i_++3t,B)$. For $t=2u\ne0$
+we need base $i_+$ at energy $B-C_r(u)<B$. For $t=2u-1$ we need
+base $i_-$ at energy $B-C_{r-3}(u)$. Now
+\[
+ C_{r-3}(u)=3u(u-1)+ru\ge0
+\]
+for integral $u$, with equality just at $u=0$ or at $r=0,u=1$.
+Both ties use the matching already constructed for $i_-$ at $B$.
+This completes the induction, including the cases in which a
+translated summand has negative base energy.
+
+Finally, for $i\equiv0\pmod3$ use the sign-preserving identification
+with $Y_3(2-i,N)$. On partition terms apply $J$ and replace $i$ by
+$2-i$, preserving $m$ and the copy label. Negating the rank in
+\eqref{eq:reduced} verifies the new interval, with the shift by two
+accounting for its strict upper endpoint. On $C$ interchange $a,b$,
+retaining the label. On the other lattice terms exchange $D_+$ with
+$D_-$ and $Q_+$ with $Q_-$, retaining the coordinates. These rules
+are involutive and give the indicated power. Transport the matching
+at $2-i\equiv2\pmod3$ back through this identification.
+\end{proof}
+
+
+\section{Extracting the labelled bijections}\label{sec:extract}
+
+We now work with a fixed admissible pair \(p,n\) as in
+Theorem~\ref{thm:main}. To locate the rank classes \(A_r,A_{r+1}\), put
+\[
+ h=(p-1)/2,\qquad \gamma=T(h),\qquad E=n+\gamma,\qquad \tau=r+\gamma.
+\]
+We shall compare the two powers contributed by the endpoints of
+each reduced interval. The choice of \(E\) shifts the desired
+partition size to the first surviving triangular weight.
+The energy in this section is \(E\). Powers are taken in
+\(\mathbb Z/p\mathbb Z\). A polynomial in \(\mathbb Z[z]/(z^p-1)\)
+will be written as a vector of coefficients in the order \(0,1,\ldots,p-1\).
+
+\subsection{A signed set at one residue}
+
+Write \(Y_k=\bigsqcup_iY_k(i,E)\), retaining the power of each term.
+The monomial \(z^w\) adds \(w\) to that power. A negative coefficient
+reverses signs and an absolute coefficient \(b\) makes \(b\) distinct
+copies. In this notation form
+\begin{equation}\label{eq:combo}
+ \Omega_p(z)(1-z)L_p,\qquad
+ \begin{array}{ccl}
+ p & \Omega_p(z)&L_p\\
+ \hline
+ 5&-z+2z^2-z^3 &(1+z)Y_1-Y_2\\
+ 7&1-2z+z^2 &-2(z^4+z^5)Y_1+2(z^3+z^4+z^5)Y_2+Y_3 .
+ \end{array}
+\end{equation}
+The third family already has two copies on its partition side.
+Retain only terms of power \(\tau\) modulo \(p\). All sets are finite
+since the energy bounds the partition sizes and the lattice
+coordinates, and the reduced intervals are finite.
+
+Here are the decoration conventions. The four occurrences of \(\Omega_p\)
+are indexed in order of exponents \(1,2,2,3\) for five and \(0,1,1,2\)
+for seven. Write \(\alpha\) for such an occurrence and \(u_\alpha\)
+for its exponent. Its sign is \(\sigma(u_\alpha)\). Each occurrence
+in \(L_p\) specifies a family \(k\), a shift \(w\), a copy number and
+a sign \(\eta\). Order the occurrences by \(k\), then \(w\), then copy
+number, always increasing and starting copy numbers at zero. Write
+\(e=0,1\) for the two terms of \(1-z\). A term of original power \(i\)
+has final power and sign multiplier
+\begin{equation}\label{eq:decs}
+ i+u_\alpha+w+e,\qquad \sigma(u_\alpha)\eta\,\sigma(e).
+\end{equation}
+Keep \(\alpha\), the occurrence in \(L_p\), and \(e\) fixed.
+The internal copy index \(d\) of the third family belongs to the
+coefficient being matched and may change. Apply Theorem~\ref{thm:allcoeff} at the
+original power \(i\). This matches the entire retained set.
+
+For a fixed partition term and fixed \(\alpha,k,w\) and copies,
+put \(l=R(\lambda)+km\), \(b=R(\lambda)+k(1-m)\).
+For \(l<i<b\) pair \((i,0)\) with \((i-1,1)\) in the coordinates
+\((i,e)\). This preserves the final power and reverses the sign.
+The only remaining terms are
+\[
+ (l,0),\quad (b-1,1).
+\]
+Their powers before adding \(u_\alpha+w\) are \(l,b\).
+By Lemma~\ref{lem:splice} we have a match on the union of these
+endpoints and all retained lattice terms. We must next remove the
+lattice terms without losing any endpoints.
+
+\subsection{Matching the lattice terms}\label{sec:lattice}
+
+For a fixed occurrence \(\alpha\), let \(v=\tau-u_\alpha\bmod p\).
+Hold fixed the form \(Q\) or \(D\) and an unordered pair of coordinates
+of energy \(E\). Take all its distinct orders. The sign in \(-H_k\)
+is common to these orders and tags of the fixed form. Denote it by
+\(\epsilon_Q(a,b)\) or \(\epsilon_D(a,b)\), respectively, so that
+\[
+ \epsilon_Q(a,b)=
+ \begin{cases}-\sigma(a+b)&a,b\ge0,\\ \sigma(a+b)&a,b<0,\end{cases}
+ \qquad \epsilon_D(a,b)=-\sigma(a+b).
+\]
+Temporarily suppress this sign and \(\sigma(u_\alpha)\).
+
+\paragraph{Five.}
+Here \(E\equiv0\pmod5\). Only \(Q\) occurs. Before multiplication
+by \(1-z\), each order contributes
+\[
+ B(a,b)=(1+z)z^{a-b}-z^{a+2b+1}-z^{-a-2b}.
+\]
+The unordered residue pairs solving \(2Q\equiv0\pmod5\) are
+\((0,0),(0,4),(3,3),(3,4)\). For equal residues \(B=0\) already.
+For the two other pairs \(B(a,b)=-B(b,a)\) by substitution.
+Thus at every \(v\) the signed list balances, including when \(a=b\)
+and there is only one order.
+
+\paragraph{Seven.}
+Now \(2E\equiv2\pmod7\). The contributions at one order before
+multiplication by \(1-z\) are
+\begin{align*}
+ B_Q(a,b)={}&-2(z^4+z^5)z^{a-b}
+     +2(z^3+z^4+z^5)(z^{a+2b+1}+z^{-a-2b})\\
+ &\quad+z^{2+3(a+b)}+z^{-3(a+b)},\\
+ B_D(a,b)={}&2z^{1+3(a-b)}+z^{2+3(a+b)}+z^{-3(a+b)} .
+\end{align*}
+Table~\ref{tab:res} gives the complete residue calculation.
+For example, for \((a,b)=(0,1)\) the first summand of \(B_Q\)
+contributes \(-2(z^3+z^4)\), and the two powers in its second
+summand are \(3,5\) modulo seven. To reproduce the whole table,
+for \(a=0,\ldots,6\) and \(b=a,\ldots,6\) retain the pairs satisfying
+\(a^2+4ab+b^2+a+b\equiv2\) for \(Q\), or
+\(3a^2+3b^2+a+b\equiv2\) for \(D\). Add each displayed polynomial
+to its transpose, reducing each power modulo seven.
+
+\begin{table}[htbp]
+\centering
+\caption{Unordered residue pairs and the contribution of both orders
+in modulus seven. No diagonal occurs.}\label{tab:res}
+\begin{tabular}{ccc}
+\toprule
+Form & Residues & \(B(a,b)+B(b,a)\)\\
+\midrule
+\(Q\)&\((0,1),(0,5),(1,2),(2,4)\)&\((4,4,4,2,2,2,2)\)\\
+\(D\)&\((0,3),(0,6),(2,3),(2,6)\)&\((0,0,0,2,2,2,2)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Multiplication by \(1-z\) gives \(2(1-z^3)\) for \(Q\) and
+\(-2(1-z^3)\) for \(D\). For \(v=0,3\) insert one auxiliary object
+at each order of the fixed pair. With the suppressed signs restored,
+the sign of this object for form \(G\in\{Q,D\}\) is
+\begin{equation}\label{eq:aux}
+ \sigma(u_\alpha)\epsilon_G(a,b)
+ (-1)^{\mathbf 1_{G=D}+\mathbf 1_{v=0}} .
+\end{equation}
+There are two orders, so the auxiliaries exactly balance the list.
+
+\paragraph{Cancelling the auxiliaries.}
+For either modulus, pair the balanced list by the convention of
+Section~\ref{sec:splice}. Take increasing coordinate order first,
+then decreasing order if distinct. Within one order take the auxiliary
+first if present, then the occurrences of \(L_p\) in the stated order,
+then \(e\), tag and internal copy number, filtering for the required
+power. The tag order is \(Q,Q_1,Q_2,C,D_+,Q_+,D_-,Q_-\).
+For five this finishes the lattice matching.
+
+For seven it remains to match the auxiliaries by themselves.
+At fixed energy take the union over all powers of the first-family
+match of Lemma~\ref{lem:first}. Its partition terms are precisely the
+triples of Lemma~\ref{lem:bridge}. Adjoin the match of that lemma with
+all its signs reversed. Pair identical triples in these two copies
+and splice them out. This leaves a match on ordered cone points with
+sign \(\epsilon_Q\) and ordered definite points with sign
+\(-\epsilon_D\). A matched pair can belong to the same form. At fixed
+\(\alpha,v\) these are exactly the signs of \eqref{eq:aux} up to a
+common factor. The auxiliary set contains every such ordered point
+of energy \(E\), since neither form has a diagonal at this residue.
+Use this match to splice out the auxiliaries. We now have a match on
+the lattice terms alone. A further application of Lemma~\ref{lem:splice}
+to the endpoint and lattice union leaves a match on the partition
+endpoints alone.
+
+\subsection{Endpoints and the leading triangular weight}
+
+Fix \(m\le0\) and \(\lambda\) with \(T(m)+|\lambda|=E\).
+For \(u=m\bmod p\) set \(X_k(u)=z^{ku}-z^{k(1-u)}\) and
+\begin{align*}
+ U_5(u)&=(1+z)X_1(u)-X_2(u),\\
+ U_7(u)&=-(z^4+z^5)X_1(u)+(z^3+z^4+z^5)X_2(u)+X_3(u).
+\end{align*}
+Put \(b=1\) for five and \(b=2\) for seven. By the two endpoints
+in Section~\ref{sec:extract}, their signed polynomial including all
+decorations, before restriction to \(\tau\), is
+\[
+ \sigma(m)z^{R(\lambda)} b \Omega_p(z) U_p(u).
+\]
+The common factor two for seven counts the two copies in each family.
+The endpoint subtraction is already contained in \(X_k\).
+
+Let \(\delta(u)=1\) at \(h\), \(-1\) at \(1-h\) modulo \(p\), and
+zero elsewhere. Then
+\begin{equation}\label{eq:endcalc}
+ b\Omega_p(z)U_p(u)=\delta(u)d z^{\gamma-1}(1-z).
+\end{equation}
+Indeed \(U_p(1-u)=-U_p(u)\), and at the fixed residue \(2u=1\)
+each \(X_k\) vanishes. Substituting \(0\) for five and \(0,2\) for
+seven gives zero. The remaining calculation is
+\[
+\begin{array}{ccc}
+\toprule
+ p & U_p(h) & b\Omega_p(z)U_p(h)\\
+\midrule
+ 5&(-1,0,1,2,-2)&5(1-z)\\
+ 7&(-2,-3,3,2,1,0,-1)&14z^2(1-z)\\
+\bottomrule
+\end{array}
+\]
+where the middle column is in coefficient order. One can also see
+why the two multipliers \(\Omega_p\) work by taking a cyclic first
+difference. With \(S_p=1+z+\cdots+z^{p-1}\) the middle column gives
+\[
+ (1-z)U_5(2)=S_5-5z^4,\qquad
+ (1-z)U_7(3)=7z^2-S_7.
+\]
+A second difference kills \(S_p\). The extra factor \(-z\) in
+\(\Omega_5=-z(1-z)^2\) brings the resulting power back to zero, whereas
+\(\Omega_7=(1-z)^2\) retains the shift by two.
+
+At \(\tau=r+\gamma\), equation~\eqref{eq:endcalc} leaves a nonzero sum
+only if \(\delta(u)\ne0\) and \(R(\lambda)\equiv r\) or \(r+1\).
+In these cases add \(d\) marks numbered \(0,\ldots,d-1\), each
+with sign
+\[
+ \sigma(m)\delta(u)
+ \begin{cases}
+ +1 & R(\lambda)\equiv r,\\
+ -1 & R(\lambda)\equiv r+1 .
+ \end{cases}
+\]
+These are the negatives of the residual signs. Pair opposite entries
+at this \((m,\lambda)\), with marks in increasing order first and
+endpoints ordered by \(\alpha\), occurrence in \(L_p\), \(e\), and
+internal copy number. Splice out the endpoints using their previously
+constructed match. Where no marks are added, the two endpoint lists
+pair with each other. The result after splicing matches marks alone.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]
+Induct on \(n\) in the stated progression. The largest nonpositive
+\(m\) with \(\delta(m\bmod p)\ne0\) is \(m_0=1-h\).
+Since \(T(m_0)=\gamma\), its marks have partition size \(n\).
+For every other surviving \(m\) we have
+\[
+ T(m)>\gamma,\qquad T(m)\equiv \gamma\pmod p.
+\]
+The first assertion uses strict decrease of \(T\) on the nonpositive
+integers. The second follows from \(T(1-h)=T(h)\) and invertibility
+of two. Thus \(n'=E-T(m)\) is smaller than \(n\) and in the same
+progression whenever a mark exists. At each such \(m\), pair the marks
+by the lift at size \(n'\) and its inverse with the same \(r\).
+This reverses signs because \(\sigma(m)\delta(m\bmod p)\) is constant
+there. At the least admissible size there are no such marks.
+
+Splice out these lower layers. The only remaining marks are exactly
+\(A_r\times[d]\) and \(A_{r+1}\times[d]\) at \(m_0\), with constant
+opposite signs. The induced involution restricts to the claimed
+bijection and its inverse. Each splicing step follows one path from
+its input. The lists used to pair decorations refer only to the
+fixed partition or lattice pair in that step. No prior knowledge of
+the number of partitions in either class was used.
+\end{proof}
+
+\begin{example}[A walk at size four]\label{ex:walk}
+Take \(p=5\), \(r=0\), \(n=4\), so \(E=5\), \(\tau=1\) and
+\(m_0=-1\). Write \(M_j(\lambda)\) for a mark at this leading
+index. Number the four occurrences of \(\Omega_5\) from zero.
+Let \(X_k(m,\lambda)\) denote an endpoint with \(\alpha=1\)
+(the first occurrence of \(z^2\)), shift \(w=0\) and \(e=0\).
+All endpoints in the following walk have these decorations.
+At \((-1,(2,2))\) there is one positive endpoint and there are
+six negative endpoints. The five positive marks come before the
+positive endpoint, so mark zero takes the first negative endpoint,
+namely \(X_1(-1,(2,2))\).
+
+Use \(L\) for the local matching at fixed \((m,\lambda)\) and
+\(H\) for the endpoint match after removing lattice terms. With
+these two steps the outer walk reads
+\[
+\begin{aligned}
+ M_0((2,2)) &\xrightarrow{L} X_1(-1,(2,2))
+            \xrightarrow{H} X_1(0,(2,2,1))\\
+ &\xrightarrow{L} X_2(0,(2,2,1))
+            \xrightarrow{H} X_2(-1,(3,1))
+            \xrightarrow{L} M_3((3,1)).
+\end{aligned}
+\]
+The next possible index is \(-3\), whose triangular weight is six.
+There is no smaller-size layer to visit. Hence
+\(\Phi_0((2,2),0)=((3,1),3)\).
+\end{example}
+
+
+\section{Removing the labels and closing the cycles}\label{sec:divide}
+
+Take \(A=A_r\), \(B=A_{r+1}\) and \(F=\Phi_r\). Call a label at a
+vertex a \emph{port}. Regard \(F:A\times[d]\to B\times[d]\) as
+wires between ports, traversed backwards using \(F^{-1}\). The
+\emph{support} consists of the pairs of shapes joined by at least
+one wire. The following reduction works for any two finite sides
+and any \(d>0\).
+
+\paragraph{One round.}
+Each left vertex \(x\) proposes along port zero. At a right vertex
+\(y\) inspect the ports \(j=0,\ldots,d-1\) in order. Accept the first
+for which the port of \(F^{-1}(y,j)\) is zero. If none qualifies,
+accept nothing. For a left input, compute \(F(x,0)=(y,j)\) and test
+whether \(y\) accepts \(j\). For a right input, the accepting port
+itself identifies the partner by the inverse walk.
+
+\begin{lemma}\label{lem:perfect}
+Acceptance is mutual, the accepted pairs are disjoint, and at least
+one pair is accepted whenever the two sides are not both empty.
+\end{lemma}
+\begin{proof}
+The port map is bijective. Each left vertex sends one proposal and
+each right vertex receiving any proposals accepts exactly one.
+The two tests agree because the wires have two-sided inverses.
+In Lean an unsuccessful right search defaults to port zero, but
+that port then has no zero-port preimage and fails the mutual test.
+If either side is nonempty, so is the left side since \(d>0\).
+\end{proof}
+
+\paragraph{Return wires.}
+Write \(M\) for the accepted pairs. Remove their vertices from the
+two sides, leaving \(A',B'\). For each \((x,y)\in M\) connect
+\((y,i)\) back to \((x,i)\) for \emph{every} \(i\in[d]\).
+These return wires preserve the port number even when the proposal
+went from zero to a nonzero port.
+
+\begin{proposition}\label{prop:support}
+Alternating forward and return wires induces a bijection
+\(F':A'\times[d]\to B'\times[d]\). Repeating the round with this
+new map defines a bijection \(g_r:A_r\to A_{r+1}\) computable in
+both directions from an individual input.
+\end{proposition}
+\begin{proof}
+Start at a remaining left port. Follow \(F\), returning along the
+equal-numbered wire whenever the right vertex has been accepted.
+The initial port has no predecessor and every port has at most one.
+A first repetition would therefore give a predecessor at the start
+or an earlier repetition. Finiteness forces a stop, necessarily at
+a remaining right port. Reversal, beginning with \(F^{-1}\), gives
+the inverse. Disjoint closed circuits need never be visited.
+This is the path cancellation of Lemma~\ref{lem:splice}.
+
+By Lemma~\ref{lem:perfect} the number of remaining vertices strictly
+decreases in each nonempty round. Every vertex is accepted exactly
+once. Its partner is accepted at the same round, which proves the
+two inverse laws.
+
+For evaluation, start with the given vertex and the signed walk.
+If the vertex is accepted, return its partner. Otherwise repeat the
+test at the same vertex with the residual map. A query to that map
+uses only earlier queries and acceptance tests along its path.
+Induction on the depth gives the same answer as simultaneous
+reduction. The size bound proves termination and is never queried.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{ports.pdf}
+\caption{Removing labels after the signed walk. At the accepted pair
+$(u,v)$ the return wire keeps port $j$. Following $F$ again reaches
+a remaining right port. Reading the path backwards inverts this
+residual edge. The acceptance rule ultimately selects one partner per vertex.}
+\label{fig:ports}
+\end{figure}
+
+\paragraph{How many rounds are needed?}
+Consider simultaneous reduction of a finite labelled bijection with
+\(d\ge1\) ports per vertex. Let \(m_i\) be the number of remaining
+left vertices after \(i\) rounds, extending the sequence by zeros.
+Then, for every \(k\ge0\),
+\[
+ d^k m_k\le (d-1)^k m_0,\qquad
+ \sum_{i=0}^{k-1}m_i\le d(m_0-m_k).
+\]
+Indeed, each of the \(m_i\) proposals uses a distinct receiving
+port. Group them by recipient. Each nonempty group contains at most
+\(d\) proposals and gives exactly one accepted pair. Equivalently,
+record for each proposal the accepted left vertex of its group
+together with the receiving port of the proposal. These data recover
+the recipient and then the proposer by the inverse wire. Hence
+\[
+ m_i\le d(m_i-m_{i+1}).
+\]
+Summation proves the second bound. Rearranging gives
+\(d m_{i+1}\le(d-1)m_i\), which proves the first by induction.
+For \(d>1\) and \(m_0>0\), any integer
+\(k>\log(m_0)/\log(d/(d-1))\) suffices, since then \(m_k<1\).
+With one port a single round suffices.
+
+The one-round fraction \(1/d\) is sharp for general labelled
+bijections. Give each side \(d\) vertices numbered from zero and
+use \(F(x,i)=(i,x)\). All proposals arrive at vertex zero,
+which accepts only the proposal from vertex zero. This example
+does not assert sharpness for the particular partition walks.
+
+Thus for fixed \(d\) the number of simultaneous rounds grows at
+most logarithmically in the class size. The sum counts proposals
+once per surviving left vertex per round. It does not count the
+cost of tracing a residual wire or of repeating earlier queries
+during evaluation on one input.
+
+\paragraph{What depends on the labels.}
+Identifying the ports of accepted pairs gives the common finite
+summand in Doyle and Conway's cancellation argument~\cite[Subtraction Theorem]{DC}.
+For constructive cardinal division see also Doyle and Qiu~\cite{DQ}. Here the ports have the fixed orders
+of Section~\ref{sec:extract}. Independent renumbering can change
+the result. For example, with two vertices on each side and one
+wire between every left and right vertex, assign port zero at the
+left vertices to opposite destinations. Both proposals succeed.
+Swapping the two ports at each left vertex switches both destinations.
+No perfect matching of the original support is sought. Such a
+matching exists by Hall's theorem~\cite{Hall}, since \(d|S|\le
+d|N(S)|\) by counting wires incident to a left subset \(S\).
+Rerouting can instead produce pairs outside that support.
+
+\begin{example}\label{ex:nine}
+At \(n=9\) and \(p=5\) the following table gives the multiplicities for
+\(\Phi_0\). We write \(1^j\) for \(j\) ones. The column headings
+\(a,\ldots,f\) denote, in order,
+\[
+ (8,1),\quad (5,2,1,1),\quad(4,3,2),\quad(4,4,1),\quad
+ (2,2,2,1^3),\quad(3,1^6).
+\]
+Number the rows from one. The entries count the original wires.
+\[
+\begin{array}{lrrrrrr}
+\toprule
+ x &a&b&c&d&e&f\\
+\midrule
+ (7,2)       &2&2&1&0&0&0\\
+ (5,1^4)     &1&2&0&0&1&1\\
+ (4,3,1,1)   &0&0&2&3&0&0\\
+ (4,2,2,1)   &0&0&0&0&4&1\\
+ (3,3,3)     &1&1&2&1&0&0\\
+ (2,2,1^5)   &1&0&0&1&0&3\\
+\bottomrule
+\end{array}
+\]
+For example, the labels \(0,1,2,3,4\) on \((7,2)\) give
+\((a,2),(b,3),(a,0),(c,2),(b,1)\), respectively. Every row and
+column sums to five. Among the \(6!\) possible bijections, exactly 16 use only
+nonzero entries, as can be checked by summing
+\(\prod_{i=1}^6 \mathbf 1_{m_{i,\pi(i)}>0}\) over the permutations
+\(\pi\), where \(m\) is the displayed matrix.
+These multiplicities alone do not specify the proposals.
+Write \(a_j\) for port \(j\) at column \(a\), and \(i_j\) for
+port \(j\) at row \(i\). The zero ports reach, in row order,
+\[
+ a_2,\quad e_0,\quad c_1,\quad f_1,\quad c_3,\quad f_2 .
+\]
+Rows one through four succeed. In the second round the zero ports
+of the last two rows follow the paths
+\[
+\begin{aligned}
+ 5_0&\to c_3\to 3_3\to d_4,\\
+ 6_0&\to f_2\to 4_2\to e_1\to 2_1\to f_3\to 4_3\to e_2
+       \to 2_2\to b_0 .
+\end{aligned}
+\]
+Their destinations differ, so both succeed. Thus \(g_0\) gives
+\((a,e,c,f,d,b)\) in row order. The last pair has multiplicity zero
+in the original table. The inverse follows the second path backwards.
+\end{example}
+
+\paragraph{Scale of the computation.}
+At \(p=5\) and \(n=4,9,14,19,24\) each original adjacent support
+is connected, with \(1,6,27,98,315\) vertices per side respectively.
+For \(n=24\) and \(r=0\) the successive rounds accept
+\(231,55,19,7,2,1\) pairs. These are finite checks on the labelled
+tables. The checks in \texttt{Networks} and \texttt{RecordedRounds}
+use the stored wires as input. Section~\ref{sec:lean} states how the
+stored wires were compared with \(\Phi_r\). The recursion need not construct a component, but may repeat
+earlier queries. We give no bound independent of size on its radius.
+
+\paragraph{How much of a class is visited?}
+The reference evaluator counts distinct shapes in the original
+input class touched in one query, including the input, endpoints
+of queried wires and any conjugates computed. It caches wire
+queries and scans ports in increasing order. For the full successor
+it follows the seed formula below without cancelling common factors.
+We pool every input at each size, across all residues, and divide
+by the size of one class. Entries are percentages. The final column
+is the maximum attained separately in each of the three tests.
+\begin{center}\small
+\begin{tabular}{rrr|rrr|r}
+\toprule
+&&&\multicolumn{3}{c|}{Median share (\%)}&Maximum\\
+$p$&$n$&Class size&$g_r$&$g_r^{-1}$&$f$&share (\%)\\
+\midrule
+5&4&1&100&100&100&100\\
+5&9&6&33.33&16.67&16.67&100\\
+5&14&27&11.11&3.70&7.41&100\\
+5&19&98&3.06&1.02&2.04&100\\
+5&24&315&0.95&0.32&0.63&100\\
+7&5&1&100&100&100&100\\
+\bottomrule
+\end{tabular}
+\end{center}
+At size 24 the median successor query touches two of the 315
+input shapes. Some calls visit the entire class. These counts
+exclude other classes and work inside signed walks. We use stored
+wire tables to measure access, not elapsed time. The singleton
+case for seven gives no scaling evidence. The checks in
+\texttt{AccessSummary} verify the medians, maxima and rounding
+from the recorded counts. For a stored table that agrees with
+\(\Phi_r\), the theorems \texttt{queryMap} and \texttt{turnMap} show
+that a completed traced query returns \(g_r\), \(g_r^{-1}\) or \(f\).
+At sizes 4, 5, 9 and 14 \texttt{AccessTrace} proves that the recorded
+counts are those of the traced queries on the stored tables. At sizes 19
+and 24 the same comparison was made by running the program.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set \(B_0=\mathrm{id}_{A_0}\), and for \(1\le j\le h\) put
+\[
+ B_j=g_{j-1}\circ\cdots\circ g_0,\qquad B_{-j}=J B_j J.
+\]
+These give bijections \(B_r:A_0\to A_r\) for all residues, since
+\(J(A_r)=A_{-r}\) and \(p=2h+1\). For \(x\in A_r\) set
+\[
+ f(x)=B_{r+1}B_r^{-1}(x).
+\]
+Equivalently, the coordinates of \(x\) are \((r,s)\) where
+\(s=B_r^{-1}x\in A_0\). On these coordinates the two operations are
+\[
+ f(r,s)=(r+1,s),\qquad J(r,s)=(-r,Js).
+\]
+This proves the rank increment, exact period and reversal, including
+the step from \(h\) to \(-h\).
+\end{proof}
+
+For instance, one cycle at size nine, beginning at the first row of
+Example~\ref{ex:nine}, is
+\[
+ (7,2)\to (8,1)\to (6,1^3)\to (3,2^2,1^2)\to (4,2,1^3)\to (7,2).
+\]
+The integer ranks along this cycle are \(5,6,2,-2,-1\).
+The proof of \texttt{signedNine} checks all five arrows for
+\texttt{turn5 1}. For the second round it uses the labelled table
+above in both directions. Each reverse wire follows by involutivity.
+The lookup agrees with the original wire function on every input,
+using that function outside the table. Thus this acceleration
+preserves the matching even along the longer path from row six.
+At size five the seven-cycle, in cyclic notation, is
+\[
+ \bigl((3,1,1),\ (3,2),\ (4,1),\ (1^5),\ (5),\
+          (2,1,1,1),\ (2,2,1)\bigr).
+\]
+The first \(h\) transitions from rank zero use \(g_0,\ldots,g_{h-1}\).
+The remaining transitions use reflection and the common seed.
+Applying the independently constructed \(g_r\) at every residue
+would require a separate proof of closure.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{mirror.pdf}
+\caption{The signed cycle $f$ at size nine and its conjugate.
+Read the top row rightwards and the bottom row leftwards, wrapping
+at each end. Vertical pairs transpose the diagrams. Labels give
+integer rank and residue modulo five.}
+\label{fig:mirror}
+\end{figure}
+
+\section{Reflection axes}\label{sec:structure}
+Write \(s(N)\) for the number of self-conjugate partitions of \(N\).
+
+\begin{proposition}\label{prop:axis}
+Let $f$ be as in Theorem~\ref{thm:main}, at size $N$. For any integer
+$t$, put $u=3t\bmod 5$ or $u=4t\bmod 7$, respectively.
+The map $\lambda\mapsto f^u\lambda$ is a bijection from self-conjugate
+partitions to the fixed points of $f^tJ$. The orbits under $f,J$ consist
+of $s(N)$ orbits of size $p$ and $(P(N)/p-s(N))/2$ orbits of size $2p$.
+\end{proposition}
+\begin{proof}
+In the coordinates $(r,x)$ from the proof of Theorem~\ref{thm:main},
+$f^tJ$ sends $(r,x)$ to $(t-r,Jx)$. Its fixed points have $r=u$ and
+$Jx=x$, since $2u=t\bmod p$. Each fixed seed gives one rotation cycle,
+and each pair of distinct conjugate seeds gives two rotation cycles
+exchanged by $J$. This also exhibits the inverse $f^{-u}$ on fixed points.
+\end{proof}
+
+More generally, on any finite set with equal residue classes of size
+$w$, an involution negating residues and an odd modulus $p=2h+1$,
+there are exactly $(w!)^h$ permutations with $p$-cycles advancing by one
+and reversed by that involution. Choose the first $h$ bijections
+between successive classes. Reflection and the identity after $p$ steps
+determine every other arrow as in Section~\ref{sec:divide}.
+Conversely those choices can be recovered from the permutation. This
+count imposes no support restriction.
+
+\section{A second action from Ferrers boundaries}\label{sec:grid}
+We return to OPAC-001. In this section \(d\) denotes the length of a
+boundary word. No copy of a partition carries a label. The input to
+the rule is the list of row lengths, and its output is another such
+list. The table stores only the number of completions of each boundary state.
+
+\begin{theorem}[Ferrers boundary cycles]\label{thm:grid}
+For every integer $k\geq 0$, take $(p,n)=(5,5k+4)$ or $(7,7k+5)$.
+The boundary rule below computes a permutation $g$ of $\mathcal{Y}(n)$ and its inverse from the row lengths of a single diagram. It satisfies
+\[
+ R(g\lambda)\equiv R(\lambda)+1\pmod p,\qquad
+ g^p=\mathrm{id},\qquad JgJ=g^{-1}.
+\]
+Every orbit has exactly $p$ distinct diagrams, one in each rank class.
+For any $r,t$, the same boundary calculation also gives a bijection
+$T_{rt}\colon A_r\to A_t$ with inverse $T_{tr}$.
+\end{theorem}
+
+The two actions obey the same cycle laws but can give different
+orbits. The bounds on port reduction in Section~\ref{sec:divide}
+concern \(f\) alone. Below we give separate cost bounds for \(g\).
+
+\subsection{Counting completions of a diagram}\label{sec:gridcount}
+Set $d=2n+1$. Start with a row bound $b=n$. Write a zero to decrease the bound by one when the next row is shorter than $b$. Write a one to take a row of length $b$, leaving $b$ unchanged. After the last row, pad with zeros to length $d$. For instance, at $n=9$ the boundary of $(7,2)$ is
+\[
+    00\,1\,0^5\,1\,0^{10}.
+\]
+Here superscripts on bits denote repetitions. There are at most $n$ rows and at most $n$ decreases before padding. Reading the ones at their current widths recovers the rows. Lean stores the word in reverse order to make each extension a list insertion at the front. All words here are printed in reading order.
+
+\paragraph{A table shared by every residue.}
+To count completions in $A_r$, keep the remaining area $a$, the current bound $b$,
+the outstanding rank residue $s$, and a flag $e$ equal to one until the first row is taken and zero afterwards. Start at $(n,n,r,1)$. With positive area and bound, the allowed transitions are
+\[
+\begin{array}{c@{\quad}l@{\quad}l}
+ 0 & (a,b-1,s,e) & \text{lower the bound},\\[2pt]
+ 1 & (a-b,b,s+1-eb,0) & \text{take a row if }b\leq a .
+\end{array}
+\]
+Each row adds one to the outstanding residue. Only the first row subtracts its length. Consequently the final residue is $r-R(\lambda)$. A completed diagram permits only zero padding. All illegal transitions have count zero.
+
+Let $C(a,b,s,e)$ count valid continuations. A zero area contributes $[s=0]$ and a zero bound at positive area contributes zero. At positive area and bound,
+\[
+ C(a,b,s,e)=C(a,b-1,s,e)
+ + \begin{cases}
+   C(a-b,b,s+1-eb,0), & b\leq a,\\
+   0,& b>a .
+ \end{cases}
+\]
+Compute by increasing $a$ and then increasing $b$. Each active step decreases $a+b$, so every legal prefix leaves enough bits for this count to be exact.
+Write $C_r(u)$ for the table value reached after prefix $u$, or zero after rejection. Thus $C_r(u0)+C_r(u1)=C_r(u)$ at lengths below $d$. At length $d$ the value is the indicator of a valid diagram in $A_r$.
+
+\paragraph{Where equality enters.}
+The empty prefix $\varepsilon$ has $C_r(\varepsilon)=|A_r|$. For these progressions the equality of all $|A_r|$ is the classical rank theorem \cite{Dyson,ASD}. In the Lean derivation the coefficient \texttt{ordinaryRank} at doubled area $2n$ equals $|A_r|-|A_0|$ for the standard representative of $r$. Since $2n\equiv3\pmod p$ in both cases, the corresponding dissection gives zero. This argument is independent of the boundary map.
+
+Alternatively, taking cardinalities in Theorem~\ref{thm:lift} gives
+the same equality. Thus this second construction depends on a
+counting identity. It gives no independent proof of that identity.
+
+\subsection{How one boundary determines another}
+Fix residues $r,t$ and abbreviate $A=C_r$, $B=C_t$. For prefixes $u,v$ of lengths at most $d$, set
+\[
+ M(u,\varepsilon)=A(u),\qquad M(\varepsilon,v)=B(v).
+\]
+These agree at $(\varepsilon,\varepsilon)$. For steps $i,j\in\{0,1\}$ put $m=M(u,v)$, $X_i=M(ui,v)$ and $Y_j=M(u,vj)$. The following rule determines every remaining entry by increasing the sum of prefix lengths.
+\[
+\boxed{\displaystyle
+ M(ui,vj)=
+ \begin{cases}
+  0,&m=0,\\
+  \gridfloor{X_iY_j/m},&m>0,\ i=j,\\
+  \gridceil{X_iY_j/m},&m>0,\ i\ne j .
+ \end{cases}}
+\]
+\paragraph{Why the rounded entries fit together.}
+At the outer edges the prefix counts split into their two child counts. Suppose the two splits at $(u,v)$ give $X_0+X_1=Y_0+Y_1=m$. For $m>0$, row $i$ of the new two-by-two array sums to $X_i$, since its diagonal and off-diagonal entries add to
+\[
+  \gridfloor{z}+\gridceil{X_i-z}=X_i,\qquad z=X_iY_i/m.
+\]
+The columns sum to $Y_j$ by symmetry. For $m=0$ every margin vanishes. This proves both splitting identities by induction. It also gives $M(u,v)\leq\min(A(u),B(v))$. Interchanging $A$ and $B$ transposes the array, because the rule is symmetric in the two steps and the two factors.
+
+\paragraph{Why there is a unique image.}
+Take a complete source word $w$ with $A(w)=1$. Start at $v=\varepsilon$.
+Since $M(w,v)=1$, exactly one of $M(w,v0),M(w,v1)$ is one. Follow that child. After $d$ steps the resulting word $z$ has $M(w,z)=1$, hence $B(z)=1$. Decode $z$ to obtain $T_{rt}$. Transposition shows that the reverse procedure sends $z$ to $w$. This proves both inverse laws.
+
+Summing the complete pairs below any two prefixes shows that $M(u,v)$ counts the actual matched pairs with those prefixes. The prescription therefore forces the map on valid leaves. This uniqueness is relative to the specified encoding and directions of rounding.
+
+\paragraph{How to compute just one image.}
+Keep one column of $d+1$ entries $M(u,v)$, where $u$ ranges over the prefixes of the given $w$. Initialise it with $A(u)$. To try $vj$, start a new column with $B(vj)$ and sweep down $w$ using two adjacent old entries and the preceding new entry. Try $j=1$ first. If the last entry is zero, use the column for $j=0$. Continue for $d$ steps. This computes only the columns needed along the selected output boundary.
+
+\subsection{Making the transfers into cycles}
+The individual transfers need not compose consistently through a third residue. To obtain cycles, choose one map $B_i$ from $A_0$ onto each $A_i$.
+For $1\leq i\leq(p-1)/2$, define
+\[
+ B_0=\mathrm{id}_{A_0},\qquad B_i=T_{0i},\qquad B_{-i}=J B_i J.
+\]
+Conjugation negates the rank, so these maps have the indicated targets. Each inverse is computed by reversing the transfer and keeping any conjugations.
+For $\lambda\in A_r$, put
+\[
+ F_k(\lambda)=B_{r+k}\bigl(B_r^{-1}(\lambda)\bigr),
+ \qquad g=F_1,\qquad b=F_{p-1}.
+\]
+This requires at most two transfers. The intermediate diagram in $A_0$ is computed from the input. No information is carried from one application to the next.
+
+\paragraph{Completion of the proof of Theorem~\ref{thm:grid}.}
+The image lies in $A_{r+k}$. In $F_h F_k$ the two middle factors are inverse maps on the same class, giving $F_h F_k=F_{h+k}$. Since $F_0=\mathrm{id}$, it follows that $b=g^{-1}$ and $g^p=\mathrm{id}$. A return after $j$ steps forces $r+j\equiv r\pmod p$, so the period is exactly $p$. As $j$ ranges from $0$ to $p-1$, the residues $r+j$ occur exactly once each.
+
+The definition gives $J B_i=B_{-i}J$ for all $i$. Writing $\lambda=B_r(\mu)$ yields
+\[
+ J g J \lambda=J B_{-r+1}(J\mu)=B_{r-1}(\mu)=b(\lambda).
+\]
+This completes the proof for both progressions. No step restricts the Durfee square, the number of rows or any intermediate depth. \hfill$\square$
+
+\goodbreak
+\begin{proposition}\label{prop:gridorder}
+For every admissible \(n\ge9\), there exist \(x,y\in A_0\)
+with \(x<y\) and \(g(y)<g(x)\) in lexicographic row order.
+\end{proposition}
+\begin{proof}
+For every admissible $n\geq9$ there are at least two rank-zero shapes. Set $a=\gridfloor{(n-1)/2}$ and $c=n-2a+2$. Then $a\geq4$, $c\in\{3,4\}$, and
+\[
+   (a,c,1^{a-2}),\qquad (a,c-1,2,1^{a-3})
+\]
+both have area $n$, width $a$ and $a$ rows. By equidistribution, the two classes $A_0,A_1$ therefore each have a first boundary fork with both children nonempty. All leaves pass through their respective first forks, so the paired prefixes have full mass. All four margins there are positive. Both off-diagonal entries round up and are positive. Each contains an actual matched pair. The pair entering source child $0$ precedes the one entering source child $1$, while their images have the reverse order. Boundary order agrees with lexicographic row order, since a zero at the first difference lowers the next row width. As $g|_{A_0}=T_{01}$, this is an inversion of the successor itself.
+
+\end{proof}
+\paragraph{A further test of the pairwise rule.}
+Could all transfers $T_{ab}$ between distinct residues just use fixed keys chosen separately for source and target? Suppose $S_a(x)=D_b(T_{ab}x)$ with each $D_b$ injective on $A_b$. For distinct $a,b,c$, whenever $T_{ab}x=T_{cb}z$ and $T_{ca}z=w$, we would have $S_a(x)=D_a(w)$. Exchanging $b$ and $c$ would have to give the same endpoint. The kernel-checked examples in \texttt{GridCases.lean} give different endpoints.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$(p,n)$ & $(a,b,c)$ & $x$ & $w$ & Endpoint after exchange\\
+\midrule
+$(5,14)$ & $(0,2,4)$ & $(7,7)$ & $(3,3,3,1^5)$ & $(4,4,3,3)$\\
+$(7,12)$ & $(1,0,5)$ & $(4,4,4)$ & $(6,3,1^3)$ & $(5,5,1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This obstruction concerns the family of raw transfers at those two sizes. The coherent action $F_k$ deliberately uses a common representative in $A_0$. Thus the obstruction does not extend to $F_k$.
+
+\subsection{Two complete orbits}
+\begin{figure}[htbp]
+\centering
+\textbf{Modulus 5, area 9}\par
+\includegraphics[width=.95\linewidth]{five.pdf}\par
+\textbf{Modulus 7, area 12}\par
+\includegraphics[width=.95\linewidth]{seven.pdf}
+\caption{Orbits of \(g\). Each last diagram returns to the first.
+Dark cells mark the first row. Labels give integer rank and residue modulo the indicated modulus.}
+\label{fig:grid}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{fork.pdf}
+\caption{The first genuine fork for $(7,2)$. Rows extend $00$ on
+the source side and columns extend $0$ on the target side. The unit
+in the shaded cell forces the target left. Repeating the test isolates
+the target at seven zeros.}
+\label{fig:fork}
+\end{figure}
+
+\begin{example}\label{ex:grid}
+We compute the first arrow of Figure~\ref{fig:grid}.
+For $p=5$ and $\lambda=(7,2)$, the rank is $5$. The successor therefore uses $T_{01}$ alone. Here $A=C_0$ and $B=C_1$. The source begins $001$, with $A(00)=6$ and $A(001)=1$. The target starts with a forced zero. The recurrence in Section~\ref{sec:gridcount} gives
+\[
+\begin{array}{c|rrrrrrrr}
+ k&0&1&2&3&4&5&6&7\\ \hline
+ B(0^k)&6&6&5&5&5&4&2&1 .
+\end{array}
+\]
+At the first pair of genuine forks, $u=00$ and $v=0$. In the order $0,1$, both margins are $(5,1)$. The rule gives
+\[
+ \begin{pmatrix}
+ \gridfloor{25/6}&\gridceil{5/6}\\
+ \gridceil{5/6}&\gridfloor{1/6}
+ \end{pmatrix}
+ =\begin{pmatrix}4&1\\1&0\end{pmatrix}.
+\]
+The source takes step $1$. The bottom row forces target step $0$.
+All accepted source words start with $00$, and $001$ already isolates $(7,2)$.
+As long as $B(v0)>0$, the row of mass one at this source fork receives
+$\gridceil{B(v0)/B(v)}=1$ in column zero. In particular, at $v=0^6$ both margins are $(1,1)$ and the two off-diagonal entries are one. The prefix $0^7$ now has just one target completion. It is
+\[
+ 0^7\,111\,0\,111\,0^5,\qquad
+ T_{01}(7,2)=(2,2,2,1,1,1).
+\]
+Its rank is $-4$, as required. The transpose rule takes it back to $(7,2)$.
+\end{example}
+The two rows of Figure~\ref{fig:grid} start at \((7,2)\) and
+\((4,4,4)\). Their successive integer ranks are
+\(5,-4,-8,-2,-6\) and \(1,-5,-4,4,5,-1,0\), respectively.
+
+\subsection{Size of the calculation}
+With $d=2n+1$, the verified table dimensions and the operation counts for a single transfer are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Quantity & Bound\\
+\midrule
+Natural numbers stored in the completion table & $2p(n+1)(n+2)$ exactly\\
+Prefix queries in a transfer & $\leq 3d+1$\\
+Boundary steps read across those queries & $\leq 3d(d+1)/2$\\
+Calls to the rounding rule & $\leq 2d^2$\\
+Bits per table count & $\leq 2n+2$\\
+Bits per rounding numerator & $\leq 4n+3$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The table includes one spare area row. Each step of $g$ shares one table between its transfers. A word of length $d$ has at most $2^d$ possible bit patterns. Thus each completion count is at most $2^d$, and $X_iY_j+m<2^{2d+1}$. The counts above concern mathematical operations. They exclude allocation, row encoding and decoding, conjugation and the time taken by integer arithmetic.
+
+The counts depend on the entire permitted set of continuations.
+The construction therefore does not imply that only a bounded
+region of the Ferrers diagram changes.
+
+\section{A strip move on almost all diagrams}\label{sec:strips}
+
+There is a way to retain the count-free property of the signed
+construction while making almost all of its evaluations elementary.
+Measure the change from \(\lambda\) to \(\mu\) of equal size by
+\(d(\lambda,\mu)=|\lambda\setminus\mu|\), using English Ferrers
+diagrams with a common top left corner. This counts cells removed,
+or equivalently cells added.
+
+\begin{theorem}[Strip extension]\label{thm:strips}
+For either progression of Theorem~\ref{thm:main} there is a permutation
+\(T\) with the same three laws, computed without rank-class counts.
+On the conjugation-stable set of diagrams with a selected block,
+its successor moves either \(hi\) or \((h+1)i\) cells, where
+\(h=(p-1)/2\) and \(i\) is the first selected index.
+\end{theorem}
+
+\begin{proof}
+Let the Durfee square have side \(D\). For \(1\le i\le D\) let
+\(a_i\) count columns of height \(i\) to its right, and \(b_i\)
+rows of length \(i\) below. Thus
+\[
+ n=D^2+\sum_i i(a_i+b_i),\qquad R=\sum_i(a_i-b_i).
+\]
+Conjugation exchanges the two lists. With \(L=a_i+b_i+1\), the
+possible \(a_i\)'s occupy the integer interval \([0,L-1]\).
+Take \(\lfloor L/(2p)\rfloor\) disjoint blocks of length \(p\) from
+each end. If the remaining interval has odd length at least \(p\),
+take its central block of length \(p\) as well. The selected blocks
+are carried to selected blocks by \(a\mapsto L-1-a\).
+
+Use the least \(i\) for which \(a_i\) lies in a selected block.
+If the block starts at \(j\), replace \(a_i\) by
+\[
+ j+\big((a_i-j+h+1)\bmod p\big)
+\]
+and change \(b_i\) by the opposite amount. Denote this map on its
+domain \(U\) by \(S\). This moves \(h+1\) strips in one direction or
+\(h\) in the other. The set of eligible indices is unchanged.
+As \(2(h+1)\equiv1\pmod p\), the rank advances by one and \(S\)
+has exact period \(p\). Reflection of a block reverses the translation,
+so \(JSJ=S^{-1}\). The inverse uses the negative increment.
+For example, at size nine and modulus five the hook \((5,1^4)\)
+has \(a_1=b_1=4\). Its block is \([2,6]\) and the output is
+\((3,1^6)\), with rank change \(-4\).
+
+\paragraph{Closing the complement.}
+For \(0\le j<h\), restrict the signed construction's unlabelled
+bijection \(g_j:A_j\to A_{j+1}\) by the following cancellation.
+Starting at \(x\notin U\), take \(y=g_j(x)\).
+While \(y\in U\), replace \(y\) by \(g_j(S^{-1}y)\).
+The partial successor on the target side is injective and its
+image is \(g_j(U\cap A_j)\), which excludes the starting target.
+Thus no target repeats and the process stops. The inverse starts
+with \(g_j^{-1}\) and alternates \(S\) and \(g_j^{-1}\).
+These bijections on the complements give the reflected seed construction
+of Section~\ref{sec:divide}, since \(J\) preserves the complement.
+Use that action there and \(S\) on \(U\). All tests are on single
+diagrams. The complement still uses signed ports internally.
+
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{fallback.pdf}
+\caption{A whole orbit outside the strip domain at $n=4$, $p=5$.
+For the hooks $L=4$ and for the square both lengths are one. No block
+fits. Each residue occurs once, so the complementary action is forced.
+Labels give rank and residue modulo five.}
+\label{fig:fallback}
+\end{figure}
+
+\begin{corollary}[Coverage and movement]\label{cor:moments}
+For the permutation of Theorem~\ref{thm:strips}, let \(n\) tend to infinity
+along either admissible progression.
+Outside a conjugation-stable union of complete orbits of relative size
+\(O(\exp(-c_p\sqrt n))\), a single transfer of equal-length strips
+computes \(T\) using no signed walk or auxiliary port. For fixed
+\(r>0\) and a uniform partition of \(n\),
+\[
+ \lim_{n\to\infty}\mathbb E\big[d(\lambda,T\lambda)^r\big]
+ =\frac{h(h+1)^r+(h+1)h^r}{p},\qquad h=(p-1)/2.
+\]
+In particular the mean numbers of cells moved tend to \(12/5\)
+and \(24/7\), respectively.
+\end{corollary}
+\begin{proof}
+\textit{Compression.}
+Write $P=P(n)=|\mathcal Y(n)|$ and $s_i=a_i+b_i$.
+Let $N_m(n,u)$ count diagrams satisfying $|a_i-b_i|<m$ through
+index $u$, testing only indices present. For positive integers $m,B,k$ put
+$R_*=8m+1$, $C=R_*^4 B$ and $A(m,B)=30+8C$. We claim
+\[
+ B^kN_m(n,4k)\le P\qquad(n\ge4(A(m,B)k)^2).
+\]
+We encode a diagram and $k$ independent digits $0\le r<B$.
+Pad missing positions through $4k$ with blanks. For each group of
+four positions, write $e_i=0$ for a blank and otherwise put
+\[
+ e_i=1+(s_i\bmod 4)+4(m+a_i-b_i)<R_*.
+\]
+Numbering locally, replace the four pairs by three:
+\[
+ (e_1+R_*(e_2+R_*(e_3+R_*(e_4+R_*r))),0),\quad
+ (q_1,q_2),\quad(q_3,q_4),
+ \qquad q_i=\lfloor s_i/4\rfloor,
+\]
+using zero quotients for blanks. Keep the remaining pairs in order.
+The new side is $E=3k+\max(D-4k,0)$. Fill any unused area by
+increasing the second component of the first output pair. Clear
+that component to decode. The base-$R_*$ digits distinguish blanks
+and recover the remainders and differences. Together with the
+quotients these recover the original pairs and all $k$ digits.
+
+To check that the area fits, let $W,W'$ be the nonsquare areas
+before and after compression, prior to filling. Write $V$ for the
+tail area in the output and $T_*$ for the sum of tail multiplicities.
+The original tail weighs $V+kT_*$. Each quotient is stored at an
+index at most twice its original index, so the quotients cost at most
+$(W-V-kT_*)/2$. The $k$ signatures each cost at most $4kC$.
+Consequently
+\[
+ 2W'\le W+V+8Ck^2,\qquad E^2+kD\le D^2+13k^2,
+\]
+the latter by separating $D\ge4k$ from $D<4k$. If $E^2+W'>n$,
+then $W-V+2kD<(26+8C)k^2<Ak^2$, where $A=A(m,B)$.
+Since $kT_*\le W-V$, both $D$ and $T_*$ are at most $Ak$.
+Also $E\le Ak$, whence $V\le (Ak)^2$. This gives
+$n=D^2+(W-V)+V\le3(Ak)^2$, a contradiction.
+
+\textit{Three consequences.}
+An unselected position has $|a_i-b_i|<2p\le14$, since the
+uncovered middle has length less than $2p$. Take $B=2$ and
+$k=\lfloor\sqrt n/(4A(14,1))\rfloor$. As $A(14,2)\le2A(14,1)$,
+the complement has proportion at most $2^{-k}$, also trivial at $k=0$.
+The construction preserves that complement and so does conjugation.
+
+Next fix an integer $r\ge0$, set $k=2r+1$ and take
+$B=\lfloor\sqrt n/(2kA(14,1))\rfloor$. For large $n$ this is positive
+and $A(14,B)\le BA(14,1)$. Thus
+$n^r N_{14}(n,4k)/P\le n^r/B^k\to0$.
+
+Finally the first position alone fails with probability tending to zero.
+Fix any $B\ge1$ and put $Q=84B$. At most $P/B$ diagrams are narrow
+through four positions with $m=Q+1$ for sufficiently large $n$.
+For any other first failure take the first $j\in\{2,3,4\}$ with
+$|a_j-b_j|>Q$. Remove $Q$ from the larger multiplicity there,
+preserving its strict lead. Increase $s_1$ by $jQ$, setting
+\[
+ a'_1=(j-2)+3(14+a_1-b_1+28r'),\qquad 0\le r'<B.
+\]
+This is in $[0,Q)$ and the new total determines $b'_1$.
+Division by three and then by 28 recovers $j$, the difference and
+$r'$. Undoing the transfer recovers the diagram. These failures
+therefore also number at most $P/B$.
+
+\textit{Movement.}
+When index one is selected, the width changes by $h+1$ or $-h$.
+The changes sum to zero on each orbit. Hence exactly $h$ steps move
+$h+1$ cells and $h+1$ steps move $h$ cells. For an integer $r\ge0$
+and $k=2r+1$, selection through $4k$ moves at most $16k$ cells.
+Elsewhere at most $n$ cells move. In particular for any integer $M\ge1$,
+eventually, uniformly for all $f:\mathbb N\to\mathbb N$ with
+$f(i)\le S i^r$,
+\[
+ M\left|p\sum_\lambda f(d(\lambda,T\lambda))-
+ P\big(hf(h+1)+(h+1)f(h)\big)\right|\le SP .
+\]
+Indeed after cancelling the first-position orbits, the absolute
+difference divided by $SP$ for $S>0$ is bounded by $2p(16k)^r$
+times the first failure proportion plus $p n^r N_{14}(n,4k)/P$.
+The case $S=0$ is immediate.
+
+For clarity, the following gives the rational formulation used in Lean.
+For a positive real $\rho$ take all positive rational pairs $a,b$
+with $a/b<\rho$. For precision $t\ge1$ let $f(i)$ be the greatest
+integer $j\ge0$ for which $j^b\le t^b i^a$ for some such pair.
+Then $f(i)\le t i^{\lceil\rho\rceil}$ and
+\[
+ f(i)/t\le i^\rho\le(f(i)+1)/t .
+\]
+For $i>1$ this follows by taking the supremum over rational exponents
+from below, with $i=0,1$ immediate. Put $X=p\sum_\lambda f(d(\lambda,T\lambda))$
+and $Y=P(hf(h+1)+(h+1)f(h))$. Using $2M$ in the preceding estimate
+and $t\ge2M$ gives
+\[
+ M(X+pP)\le MY+tpP,\qquad M(Y+pP)\le MX+tpP .
+\]
+After division by $MtpP$ these compare the upper endpoint on each
+side to the lower endpoint on the other within $1/M$. This proves
+the limit for every $\rho>0$. At exponent one the value is $2h(h+1)/p$.
+\end{proof}
+
+\paragraph{What locality can mean.}
+A single bounded patch cannot suffice. In a rectangle of height \(H\)
+and width \(W\), any different diagram of the same size removes
+\((H,W)\) and adds \((1,W+1)\) or \((H+1,1)\).
+The changed cells therefore have sup-norm diameter at least
+\(\min(H,W)-1\). Both dimensions can grow on either progression
+by taking \(H\equiv1\) and \(W\) in the desired size class modulo \(p\).
+This obstruction allows separated patches. A strip-only construction
+on every diagram remains open here.
+
+\paragraph{Reproducible counts.}
+For \(L\ge1\) put \(u=L\bmod 2p\). The number of unselected positions is
+\(r(L)=u-p\mathbf1_{\{u\ge p,\ u\ {\rm odd}\}}\).
+To enumerate them, start at the left of the middle interval of length
+$u$ and skip its central $p$ positions when the indicated condition holds.
+The file \texttt{ResidualCount.lean} proves that this enumeration is
+one-to-one and exhaustive. Since $r$ has period $2p$, summing over
+$s_i=L-1$ independently at each position gives the following series.
+Thus the exact generating function of the residual diagrams, including
+the empty one, is
+\[
+ \sum_{D\ge0}q^{D^2}
+ \prod_{i=1}^D\frac{\sum_{j=0}^{2p-1}r(j+1)q^{ij}}{1-q^{2pi}} .
+\]
+For the table, truncate at $D=\lfloor\sqrt n\rfloor$ and replace
+each geometric factor $(1-q^a)^{-1}$ by
+$\prod_{j=0}^9(1+q^{a2^j})$. The lemma \texttt{binaryExpansion} gives exactly the
+terms through exponent $1023a$, sufficient since $n<1024$.
+For the total use the ordinary Durfee product with two geometric
+factors at each $i$. To check both finite polynomials, evaluate
+at $b=2^{640}$ modulo $b^{n+1}$ and divide by $b^n$, discarding
+the remainder. The sum of the coefficients is less than $b$ in
+each case, so there is no carry. The lemma \texttt{Strip.Series.extract}
+proves this digit rule. The six checks in \texttt{TableShares}
+include the size bound and rounding to four decimal places. These are
+coverage figures and give no bound on the running time of a residual walk.
+
+\paragraph{From coefficients to hook lists.}
+Write $s_i=j+2p b$ with $0\le j<2p$. A code $(j,t,b)$ records the
+index $0\le t<r(j+1)$ in the unselected positions and a quotient
+$0\le b<1024$. Periodicity gives $r(s_i+1)=r(j+1)$.
+For $n<1024$, every hook in a diagram of size $n$ has $s_i\le n$,
+so the quotient bound loses no terms. The numerator supplies the
+choices of $t$ and the binary product supplies the choices of $b$.
+Their combined exponent is $i s_i$. Read the hooks in decreasing
+order of $i$ and add the square $D^2$.
+In \texttt{HookCodes.lean}, \texttt{exactCount} identifies the residual
+coefficient with the count of coded lists of the given weight, and
+\texttt{censusNodup} excludes repetitions. In \texttt{ResidualDeck.lean},
+\texttt{censusIff} and \texttt{censusUnique} show that the decoded lists
+are exactly the legal unselected hook lists of that weight, each appearing
+once, when $n<(d+1)^2$ and the sum stops at $d$.
+
+\paragraph{From hook lists to partitions.}
+A hook with $s_i$ and first coordinate $a_i$ is the pair $(L,a_i)$ with
+$L=s_i+1$. Reversing the list gives the coordinates used for the strip
+rule, and these are inverse to the reading of a diagram. For $n<1024$ and
+$n<(d+1)^2$ the theorem \texttt{residualPopulation} therefore identifies
+the residual coefficient with the number of partitions of $n$ that have no
+selected block. The theorem \texttt{totalPopulation} identifies the
+coefficient of the ordinary Durfee product with $P(n)$, using one geometric
+factor for each of $a_i$ and $b_i$. The theorem \texttt{coverage} deduces
+that the difference counts the partitions on which $T$ is a strip move and
+that $P(n)>0$. The six theorems \texttt{partitions54} to
+\texttt{partitions705} state the table in these terms, with each share
+the nearest multiple of $0.0001\%$. These Lean statements are bounded by
+$n<1024$. The series above for all degrees is proved in the text only.
+\begin{center}
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+\(p\)&\(n\)&Direct share&\(p\)&\(n\)&Direct share\\
+\midrule
+5&54&83.1751\%&7&75&72.8908\%\\
+5&254&99.2820\%&7&355&97.6807\%\\
+5&504&99.9406\%&7&705&99.6800\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Formal verification and scope}\label{sec:lean}
+
+The accompanying Lean~4.37.1 sources use the standard distribution.
+They represent a partition by a weakly decreasing list of positive
+natural numbers. The lemma \texttt{partsEq} identifies membership in
+the finite enumeration at size \(n\) with precisely the shape condition
+and sum \(n\). The empty list has rank zero. To avoid fractions the
+coefficient code stores twice the energies \(T,Q,D\) used above.
+Signs are stored as exponents modulo two.
+
+\begin{table}[htbp]
+\centering
+\caption{Entry points in the formalisation. Names are relative to
+\texttt{OPAC} in the first two data rows and \texttt{OPAC.Port} thereafter.}
+\label{tab:lean}
+\small
+\begin{tabular}{lll}
+\toprule
+File & Declaration & Role\\
+\midrule
+\texttt{Bridge.lean}&\texttt{Bridge.signedBridge}&Definite lattice match\\
+\texttt{Third.lean}&\texttt{Cell.threeSignedIdentities}&All three coefficient matches\\
+\texttt{Outside.lean}&\texttt{endMatch}&Removal of lattice terms\\
+\texttt{Descent.lean}&\texttt{labelledMatch}&Triangular descent\\
+\texttt{Universal.lean}&\texttt{fiveLift}, \texttt{sevenLift}&Two-sided labelled maps\\
+\texttt{Main.lean}&\texttt{pointLaws}&Single-input evaluation\\
+\texttt{DirectRank.lean}&\texttt{Direct.raw}&Unlabelled walk\\
+\texttt{DirectRank.lean}&\texttt{Direct.adj}&Two inverse directions\\
+\texttt{DirectMain.lean}&\texttt{Direct.OPAC5}, \texttt{Direct.OPAC7}&Cycle laws\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The signed matches store the map together with its closure, involution
+and parity proofs. The recursion that follows an alternating path uses
+the accessibility proof obtained from finiteness. The residue checks in
+\texttt{Tables} and \texttt{EndTable} evaluate the finite decoration lists
+in the kernel. The passage to all integer indices and the induction
+over partition sizes are separate proofs. The concluding theorems have
+no rank-count or asymptotic hypotheses. Their reported axioms are
+propositional extensionality, classical choice and quotient soundness.
+
+In \texttt{Direct.lean}, \texttt{OPAC.Strip.pair} and
+\texttt{progress} establish Lemma~\ref{lem:perfect}.
+The function \texttt{shrink} uses \texttt{removeMatched} to splice
+equal-port wires. The file \texttt{RoundRate.lean}
+proves the one-round capacity inequality and the two resulting
+integer bounds. The transposition example is checked in
+\texttt{RoundSharp.lean}. The measure in \texttt{less} is erased from
+\texttt{solve}. The proof in \texttt{DirectNine.lean} checks the
+proposal list and the individual path entries of Example~\ref{ex:nine}.
+The file \texttt{SmallFigures.lean} proves the displayed hook
+transfer, the forced size-four orbit and the size-five seven-cycle.
+The theorem \texttt{signedNine} verifies the full orbit of
+\texttt{turn5 1}. The six round sizes at $n=24$ are checked on
+the recorded wire table in \texttt{RecordedRounds}.
+
+\paragraph{Reading the sources.}
+The file \texttt{anc/signed/EntryPoints.lean} checks the fully qualified
+names in Table~\ref{tab:lean}. The file \texttt{DirectMain.lean} gives the final assertion as a predicate
+\texttt{Statement} on an ordinary function from lists to lists.
+It includes preservation of membership in the partition set, the rank
+formula for every iterate, the two inverse laws, the exact period at
+each input and the equation \(fJf=J\). To examine just the lifted map,
+\texttt{Main.lean} provides \texttt{point}, which takes a modulus flag, a size, a rank, a proof of the
+progression condition and a pair consisting of a shape and a label.
+The flag is false for five and true for seven. Its specification
+requires the input to belong to one of the two indicated fibres with
+the label in range.
+
+The reflection and orbit results for the ordered-port action are in
+\texttt{DirectReflections.lean} and \texttt{DirectCounts.lean}.
+
+\paragraph{The main Lean statement.}
+In the namespace \texttt{OPAC.Port.Direct} the source reads
+\begin{verbatim}
+theorem OPAC5 (k : Nat) : Statement 5 (5*k+4) (turn5 k) :=
+  complete false _ _
+\end{verbatim}
+Here \texttt{Statement} has the meaning above. The theorem
+\texttt{OPAC7} uses \texttt{7*k+5} and \texttt{turn7 k}.
+The kernel checks the formal propositions. It does not certify the
+translation of every prose step, novelty, priority, the scope intended
+by the problem's author, or performance measurements.
+
+\paragraph{The Ferrers action.}
+Section~\ref{sec:grid} has its own build in \texttt{anc/grid}.
+Its files use the namespace \texttt{OPAC.Grid}. The theorem
+signatures in \texttt{GridMain.lean} are
+\begin{verbatim}
+theorem OPAC5 (k : Nat) : Laws 5 (5*k+4)
+theorem OPAC7 (k : Nat) : Laws 7 (7*k+5)
+\end{verbatim}
+The predicate \texttt{Laws} concerns \texttt{forward} and
+\texttt{backward}, the two directions of \(g\).
+Theorem~\ref{thm:grid} uses \texttt{ferrers} and \texttt{between}.
+The equality of the root counts follows from \texttt{pureBalance}.
+The declaration \texttt{notSorted} proves Proposition~\ref{prop:gridorder}.
+The two examples of incompatible keys are checked in \texttt{GridCases.lean}.
+The file \texttt{SmallOrbit.lean} checks both orbits of Figure~\ref{fig:grid}
+and the prefix counts of Example~\ref{ex:grid}. The operation and bit
+bounds are in \texttt{GridCost.lean} and \texttt{GridBits.lean}.
+
+The proof uses finite presentations of rank classes. The program
+computing an image uses a table of counts. Run \texttt{bash verify.sh}
+in \texttt{anc/grid} to replay the 68 modules and inspect the dependencies
+of the four operations \texttt{forward}, \texttt{backward},
+\texttt{jump} and \texttt{transport}. This audit checks Lean declarations
+and their bodies. It does not inspect machine code.
+
+
+\paragraph{Verification boundary.}
+The signed files are in \texttt{anc/signed}. Use \texttt{bash verify.sh}
+in each of the signed and grid directories separately. For the strip construction run \texttt{bash check.sh} in \texttt{anc}
+after the signed build. The entry points \texttt{five} and \texttt{seven}
+in \texttt{OPAC.Port.Hybrid} prove the same \texttt{Statement} on
+ordinary partitions. \texttt{Coordinates.lean} removes the first row and
+column recursively. If the remainder has width \(w\) and length \(l\),
+the original dimensions are \(w+1+a_1\) and \(l+1+b_1\).
+The successive pairs therefore record precisely the strip multiplicities.
+The file proves inversion, rank and conjugation. \texttt{SelectStrip.lean}
+checks the block choice and its laws. \texttt{Residual.lean} and
+\texttt{Extension.lean} restrict adjacent bijections by splicing paths and
+construct the reflected action on the remainder.
+\texttt{Movement.lean} counts deleted cells in successive diagonal hooks
+on the selected domain. \texttt{Patch.lean} proves the rectangle corner
+and dimension obstruction.
+
+The hybrid definition uses classical choice of uniquely specified
+coordinates and endpoints. The kernel verifies the permutation laws.
+The ten files from \texttt{Measure.lean} through \texttt{Corollary.lean}
+in the build order prove the compression bound, tail estimates and movement
+inequalities for this same action. The declarations \texttt{corollary},
+\texttt{brackets}, \texttt{endpoint} and \texttt{means} use integer inequalities
+and positive rational approximants. The file \texttt{RealCuts.lean} then gives a self-contained
+real formulation. A nonnegative real is a bounded, downward closed,
+rounded set of nonnegative rationals strictly below it. The empty
+set represents zero. For $d\ge1$, take $d^\rho$ to be the supremum
+of the positive rational powers from below. The cut for $d^{a/b}$
+contains $x/y$ precisely when $x/y<j/t$ for some $t>0$ with
+$j^b\le t^b d^a$. The same rule gives zero for $d=0$ and $a>0$.
+
+The proof represents a cut by the supremum of $A(t)/t$ with
+$A(t)u\le A(tu)$ and $A(t)\le Ct$. The lemma \texttt{sumCut}
+shows that pointwise addition of these numerators represents
+ordinary cut addition, using a common multiple to refine two
+rational approximations. The lemma \texttt{powerSup} gives the
+least-upper-bound property. The declaration \texttt{positiveRealLimit}
+takes every positive real cut as input. It proves that the average
+and the stated limit are real cuts and that eventually, in either
+direction, subtracting $1/M$ from a rational strictly below the
+first value gives a negative rational or one strictly below the
+second. This is the two-sided convergence assertion. No external
+library of real powers or Python execution is used in this proof.
+Files \texttt{strips.py},
+\texttt{check\_strips.py} and \texttt{density.py} supply the evaluator,
+finite checks and coverage calculation.
+
+\paragraph{An executable strip extension.}
+For either direction, each cancellation walk needs at most
+$|Y(n)|$ signed transfers. Indeed, record the partition on the starting
+side just before each transfer. The first is outside the strip domain
+and every later one is inside it. A repeated state would therefore have
+two predecessors. Undoing the strip and signed maps gives the same
+predecessor in both cases, contradicting minimality of the first repetition.
+This argument applies separately at each rung of the ladder.
+
+The evaluator in \texttt{HybridTotal.lean} uses $2^{n-1}$ as a safe limit
+per walk. Every partition is a composition, and a composition is determined
+by the cuts in the $n-1$ gaps between consecutive units. No list of
+partitions is needed to set this limit. Peeling recovers the hook coordinates
+by induction on the number of rows, so the coordinate check also succeeds.
+The theorems \texttt{executableLaws} and \texttt{inverseLaws} establish
+the cycle laws and both inverse identities for the executable signed
+implementation. The bound counts calls to a signed transfer, without
+bounding the work inside one call.
+
+The program \texttt{strips.py} is separate code. It agreed with
+this evaluator in both directions on all 2,242 partitions of 4, 9, 14, 19
+and 24 for $p=5$ and of 5 for $p=7$. That is a test, not a proof about
+the Python program.
+
+\paragraph{The stored wires.}
+The file \texttt{WireIndex.lean} fixes the order, direction and reflection
+of the packed tables, and defines agreement with $\Phi_r$ on every port in
+both directions. The files in \texttt{anc/wires} prove agreement at
+sizes 4, 9 and 14 for \(p=5\). A compiled program compared all 11,273
+wires at these sizes, at 19 and 24, and at size 5 for \(p=7\), and found
+no difference. At those last three sizes this is a test only.
+
+\paragraph{Authorship and computational assistance.}
+The author directed the research and used ChatGPT and Codex extensively
+for mathematical development, drafting, implementation and verification.
+Claude supplied comments on earlier work and helped to write the Lean files
+on partition counts, stored tables and the executable strip extension. The two papers grew out of an earlier joint draft. Formal verification applies
+only to the indicated statements.
+
+\begin{thebibliography}{99}
+\bibitem{ASD}
+A.~O.~L. Atkin and P. Swinnerton-Dyer,
+Some properties of partitions,
+\emph{Proc. London Math. Soc.} (3) \textbf{4} (1954), 84--106.
+\href{https://doi.org/10.1112/plms/s3-4.1.84}{doi:10.1112/plms/s3-4.1.84}.
+
+\bibitem{BT}
+J.~G. Bradley-Thrush,
+Evaluation of Hecke--Rogers series and expansions of the rank function,
+\emph{Ramanujan J.} \textbf{65} (2024), 1949--1970.
+\href{https://doi.org/10.1007/s11139-024-00842-5}{doi:10.1007/s11139-024-00842-5}.
+
+\bibitem{BEK}
+F. Breuer, D. Eichhorn and B. Kronholm,
+Polyhedral geometry, supercranks, and combinatorial witnesses of
+congruences for partitions into three parts,
+\href{https://arxiv.org/abs/1508.00397}{arXiv:1508.00397}.
+
+\bibitem{DC}
+P.~G. Doyle and J.~H. Conway, Division by three,
+\url{https://arxiv.org/abs/math/0605779}.
+
+\bibitem{DQ}
+P.~G. Doyle and C. Qiu, Division by four,
+\url{https://math.dartmouth.edu/~doyle/docs/four/four.pdf}.
+
+\bibitem{Dyson}
+F.~J. Dyson, Some guesses in the theory of partitions,
+\emph{Eureka} \textbf{8} (1944), 10--15.
+
+\bibitem{Franklin}
+F. Franklin, Sur le d\'eveloppement du produit infini
+\((1-x)(1-x^2)(1-x^3)(1-x^4)\cdots\),
+\emph{C. R. Acad. Sci. Paris} \textbf{92} (1881), 448--450.
+
+\bibitem{GM}
+A.~M. Garsia and S.~C. Milne, A Rogers--Ramanujan bijection,
+\emph{J. Combin. Theory Ser. A} \textbf{31} (1981), 289--339.
+\href{https://doi.org/10.1016/0097-3165(81)90062-5}{doi:10.1016/0097-3165(81)90062-5}.
+
+\bibitem{Garvan}
+F.~G. Garvan, A new approach to the Dyson rank conjectures,
+\emph{Ramanujan J.} \textbf{61} (2023), 545--566.
+\href{https://doi.org/10.1007/s11139-021-00530-8}{doi:10.1007/s11139-021-00530-8}.
+See also \href{https://arxiv.org/abs/2012.06676}{arXiv:2012.06676}.
+
+\bibitem{Hall}
+P. Hall, On representatives of subsets,
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{doi:10.1112/jlms/s1-10.37.26}.
+
+\bibitem{Ram1919}
+S.~Ramanujan, Some properties of \(p(n)\), the number of partitions of \(n\),
+\emph{Proc. Cambridge Philos. Soc.} \textbf{19} (1919), 207--210.
+\url{https://ramanujan.sirinudi.org/Volumes/published/ram25.html}.
+
+\bibitem{Stanton}
+D. Stanton, The rank and cranks,
+\emph{Open Problems in Algebraic Combinatorics}, OPAC-001 through OPAC-005,
+2 September 2019.
+\url{https://realopacblog.wordpress.com/2019/09/02/rankcrank/}.
+
+\bibitem{Propp}
+J. Propp, Bijective proof of Ramanujan's congruence,
+\href{https://mathoverflow.net/questions/119190}{MathOverflow question 119190} (2013).
+
+\bibitem{PaperB} Simon Watts, \emph{Optimal reflected cycles for integer weights}, manuscript (2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+\begin{table}[htbp]\centering
+\caption{Supplementary stored-wire verification. The original 850 wires
+are outside these totals.}\label{tab:wires}
+\begin{tabular}{rrrrr}\toprule
+Size & Modulus & Wires & Kernel checked & Pending\\\midrule
+5 & 7 & 98 & 98 & 0\\
+19 & 5 & 2,450 & 2,370 & 80\\
+24 & 5 & 7,875 & 6,401 & 1,474\\
+\midrule Total & & 10,423 & 8,869 & 1,554\\\bottomrule
+\end{tabular}\end{table}
+The size-five statement \texttt{Logged.Strict.allSeven} covers all 98
+ports. The supplement retains an earlier proof of 6,881 entries.
+In \texttt{Progress8869.lean}, \texttt{additional} proves
+the new batch and \texttt{countVerified} combines it with any verified
+batch having the prior address mask. The supplied replay covers the
+new batch and this implication. The prior proof has its own replay
+record. The whole-table lemmas for sizes 19 and 24 require the complete
+mask. The tabulated counts alone do not establish that hypothesis.

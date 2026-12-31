@@ -927,7 +927,7 @@ def _(f):
 @check('stanley-05')
 def _(f):
     F, _ = counted(['ABC']); assert sorted(''.join(s) for s in F) == sorted(f['faces']) and sorted(sum(f['groups'], [])) == sorted(f['faces']) and all(sorted(g) == sorted(g[0]+x for x in ('', 'A', 'B', 'AB')) or sorted(map(sorted, g)) == sorted(sorted(g[0]+x) for x in ('', 'A', 'B', 'AB')) for g in f['groups'])
-    data = 'research/stanley/stanley-05/project/Stanley05/Data.lean'; top, _ = lean_lists(data, 'def omegaL', '\n\n', r'\[(\d+(?:, *\d+)*)\]'); _, t = lean_lists(data, 'def posCodes', ']\n', r'\[(\d+)\]')
+    data = 'research/stanley-05/project/Stanley05/Data.lean'; top, _ = lean_lists(data, 'def omegaL', '\n\n', r'\[(\d+(?:, *\d+)*)\]'); _, t = lean_lists(data, 'def posCodes', ']\n', r'\[(\d+)\]')
     import re
     plus = set(map(int, re.findall(r'\d+', t[t.index(':='):]))); F, c = counted(top); w = {s: 1 if sum(1 << v for v in s) in plus else -1 for s in F}
     assert c == f['shape'] == [1, 20, 136, 216, 99] and sum(c) == f['total'] == 472 == 4*118 and [sum(v > 0 for v in w.values()), sum(v < 0 for v in w.values())] == f['weights'] == [235, 237]
@@ -937,7 +937,7 @@ def _(f):
 @check('stanley-06')
 def _(f):
     F, _ = counted(['AB', 'BC']); assert sorted(''.join(s) for s in F) == sorted(sum(f['path']['groups'], [])) and [g[-1] for g in f['path']['groups']] == f['path']['edges']
-    top, _ = lean_lists('research/stanley/stanley-06/project/Stanley06/Example.lean', 'def facets', 'def C3', r'\{(\d+(?:, *\d+)*)\}'); F, c = counted(top); assert c == f['shape'] == [1, 16, 71, 98, 42]
+    top, _ = lean_lists('research/stanley-06/Stanley06/Example.lean', 'def facets', 'def C3', r'\{(\d+(?:, *\d+)*)\}'); F, c = counted(top); assert c == f['shape'] == [1, 16, 71, 98, 42]
     for p in F:                                              # no bad holes, in the shape or around any piece
         H = holes(around(F, p)); assert all(v == 0 for k, v in H.items() if k < 3-len(p))
     copies = [top[14*i:14*i+14] for i in range(3)]; A = counted(copies[0])[0] & counted(copies[1])[0] & counted(copies[2])[0]

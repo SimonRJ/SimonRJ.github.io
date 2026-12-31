@@ -1,0 +1,74 @@
+OPAC.Engine.advance (r f : Bool) (h : Nat) (x y : OPAC.Shape) (v : OPAC.IsPart x) (big : 2 ≤ List.sum x)
+  (e : (OPAC.Engine.execute r f h x).fst = some y) :
+  OPAC.Engine.statistic r y % OPAC.Engine.period h =
+    (OPAC.Engine.statistic r x + OPAC.Engine.deltaStep f) % OPAC.Engine.period h
+'OPAC.Engine.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.built (a : List Nat) (n h : Nat) (l : a.length = n + 2) :
+  (OPAC.Engine.deck a n h).fst.length = 2 * (2 * n + 3) ∧ (OPAC.Engine.deck a n h).snd ≤ OPAC.Engine.setup n
+'OPAC.Engine.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.codec (r : Bool) (n : Nat) (x : OPAC.Shape) (h : OPAC.IsPart x) (s : List.sum x = n) (big : 2 ≤ n) :
+  have p := OPAC.Engine.raw r n x;
+  p ≠ [] ∧
+    List.length p ≤ n + 1 ∧
+      (OPAC.Engine.emit r n p).fst = x ∧
+        OPAC.Engine.chargeIn r n x ≤ OPAC.Engine.envelope n ∧ (OPAC.Engine.emit r n p).snd ≤ OPAC.Engine.envelope n
+'OPAC.Engine.codec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.endToEnd (r forward : Bool) (h : Nat) (x : OPAC.Shape) (v : OPAC.IsPart x) (big : 2 ≤ List.sum x) :
+  OPAC.Engine.good (List.sum x) (OPAC.Engine.execute r forward h x).fst ∧
+    (OPAC.Engine.execute r forward h x).snd ≤ OPAC.Engine.total (List.sum x)
+'OPAC.Engine.endToEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.joinBound {d : OPAC.Crank.Data} (h : d.ok) : OPAC.Engine.joinWork d ≤ OPAC.Engine.conversion d.size
+'OPAC.Engine.joinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.moveCost (h : Nat) (l : List OPAC.Engine.Block) (f : Bool) (x : OPAC.Engine.Place) :
+  (OPAC.Engine.move h l f x).snd ≤ 2 * l.length + 3
+'OPAC.Engine.moveCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.oriented (r : Bool) (n a b : Nat) (p : OPAC.PartitionDP.Word) (v : OPAC.Engine.valid r n ((a, b) :: p))
+  (big : 2 ≤ n) :
+  have z := OPAC.Engine.orientPath r ((a, b) :: p);
+  z.snd.snd ∈ OPAC.PartitionDP.fibre r n z.fst.w z.fst.mode
+'OPAC.Engine.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.readBound (r : Bool) (n : Nat) (x : OPAC.Shape) (h : OPAC.IsPart x) (s : List.sum x = n) (big : 2 ≤ n) :
+  have a := OPAC.Engine.readInput r n x (OPAC.PartitionDP.build r n n).fst;
+  a.fst.idx < (OPAC.PartitionDP.fibre r n a.fst.key.w a.fst.key.mode).length ∧ a.snd ≤ OPAC.Engine.budget n
+'OPAC.Engine.readBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.realized (r f : Bool) (h : Nat) (hp : 0 < h) (x : OPAC.Shape) (v : OPAC.IsPart x) (big : 2 ≤ List.sum x)
+  (a :
+    OPAC.Engine.Inventory r (List.sum x) h
+      (OPAC.Engine.deck (OPAC.PartitionDP.preload r (List.sum x)).fst (List.sum x) h).fst) :
+  ∃ y,
+    (OPAC.Engine.execute r f h x).fst = some y ∧
+      OPAC.IsPart y ∧ List.sum y = List.sum x ∧ (OPAC.Engine.execute r f h x).snd ≤ OPAC.Engine.total (List.sum x)
+'OPAC.Engine.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.safeMove (h : Nat) (hp : 0 < h) (l : List OPAC.Engine.Block) (hl : OPAC.Engine.closed l) (f : Bool)
+  (x : OPAC.Engine.Place) (a : x.idx < OPAC.Engine.volume h x.key l) :
+  ∃ y, (OPAC.Engine.move h l f x).fst = some y ∧ OPAC.Engine.legalKey y.key ∧ y.idx < OPAC.Engine.volume h y.key l
+'OPAC.Engine.safeMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.splitBound {x : OPAC.Shape} (h : OPAC.IsPart x) :
+  OPAC.Engine.splitWork x ≤ OPAC.Engine.conversion (List.sum x)
+'OPAC.Engine.splitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.validFibre {r : Bool} {n : Nat} {p : OPAC.PartitionDP.Word} (k : OPAC.Engine.Key)
+  (v : p ∈ OPAC.PartitionDP.fibre r n k.w k.mode) : OPAC.Engine.valid r n p
+'OPAC.Engine.validFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.writeBound (r : Bool) (n : Nat) (big : 2 ≤ n) (a : OPAC.Engine.Place) :
+  have y := OPAC.Engine.writeOutput r n (OPAC.PartitionDP.build r n n).fst a;
+  OPAC.Engine.good n y.fst ∧
+    y.snd ≤ OPAC.Engine.budget n ∧ (y.fst ≠ none ↔ a.idx < (OPAC.PartitionDP.fibre r n a.key.w a.key.mode).length)
+'OPAC.Engine.writeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.zeroSplit (h : Nat) (hp : 0 < h) (b : OPAC.Engine.Block) (v : OPAC.Engine.proper b) :
+  OPAC.Engine.allAt h 0 b = OPAC.Engine.zero h b + OPAC.Engine.pairs h b + OPAC.Engine.pairs h (OPAC.Engine.mirror b)
+'OPAC.Engine.zeroSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Engine.executeReference (r f : Bool) (h : Nat) (x : OPAC.Shape) (v : OPAC.IsPart x) (big : 2 ≤ List.sum x) :
+  (OPAC.Engine.execute r f h x).fst =
+    OPAC.Engine.reference r f h (List.sum x) (OPAC.Engine.lists r (List.sum x)) (OPAC.Engine.table r h (List.sum x)) x
+'OPAC.Engine.executeReference' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OPAC.Engine.reference : Bool →
+  Bool → Nat → Nat → List (List OPAC.PartitionDP.Word) → List OPAC.Engine.Block → OPAC.Shape → Option OPAC.Shape :=
+fun r forward h n t d x =>
+  have z := OPAC.Engine.orientPath r (OPAC.Engine.raw r n x);
+  match
+    (OPAC.Engine.move h d forward
+        { key := z.fst, rev := z.snd.fst, idx := List.idxOf z.snd.snd (OPAC.Engine.pick t z.fst) }).fst with
+  | none => none
+  | some a =>
+    Option.map (fun p => (OPAC.Engine.emit r n (if a.rev = true then OPAC.RankPath.swap p else p)).fst)
+      (OPAC.Engine.pick t a.key)[a.idx]?

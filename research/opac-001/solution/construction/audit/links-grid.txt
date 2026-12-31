@@ -1,0 +1,37 @@
+@OPAC.Grid.ferrers : ∀ {p n : Nat},
+  OPAC.Grid.Prog p n →
+    OPAC.Grid.Laws p n ∧
+      ∀ (x : OPAC.Shape),
+        OPAC.IsPart x →
+          List.sum x = n →
+            OPAC.conjugate (OPAC.Grid.forward p n (OPAC.conjugate x)) = OPAC.Grid.backward p n x ∧
+              ∀ (r : Fin p),
+                ∃ k,
+                  OPAC.rankMod p (OPAC.Grid.iterate (OPAC.Grid.forward p n) x ↑k) = ↑r ∧
+                    ∀ (j : Fin p), OPAC.rankMod p (OPAC.Grid.iterate (OPAC.Grid.forward p n) x ↑j) = ↑r → j = k
+'OPAC.Grid.ferrers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC.Grid.between : ∀ {p n : Nat},
+  OPAC.Grid.Prog p n →
+    ∀ (r t : Int) (x : OPAC.Shape),
+      OPAC.Grid.validInput p n r x →
+        OPAC.Grid.validInput p n t (OPAC.Grid.transport p n r t x) ∧
+          OPAC.Grid.transport p n t r (OPAC.Grid.transport p n r t x) = x
+'OPAC.Grid.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Grid.OPAC5 : ∀ (k : Nat), OPAC.Grid.Laws 5 (5 * k + 4)
+'OPAC.Grid.OPAC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Grid.OPAC7 : ∀ (k : Nat), OPAC.Grid.Laws 7 (7 * k + 5)
+'OPAC.Grid.OPAC7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OPAC.Grid.notSorted : ∀ {p n : Nat},
+  OPAC.Grid.Prog p n →
+    9 ≤ n →
+      ∃ x y,
+        OPAC.Grid.validInput p n 0 x ∧
+          OPAC.Grid.validInput p n 0 y ∧ x < y ∧ OPAC.Grid.forward p n y < OPAC.Grid.forward p n x
+'OPAC.Grid.notSorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Grid.Sample.nineCounts : have A := OPAC.Grid.tableCap 5 9 0;
+have B := OPAC.Grid.tableCap 5 9 1;
+A [] = 6 ∧
+  A [false, false] = 6 ∧
+    A [true, false, false] = 1 ∧
+      List.map (fun k => B (List.replicate k false)) (List.range 8) = [6, 6, 5, 5, 5, 4, 2, 1]
+'OPAC.Grid.Sample.nineCounts' depends on axioms: [propext, Classical.choice, Quot.sound]

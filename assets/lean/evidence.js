@@ -337,7 +337,7 @@
   }
 }
 /* end-verification-data */;
-  const repo = 'https://github.com/SimonRJ/lean-proofs';
+  const REPO = 'SimonRJ/simonrj.github.io', repo = 'https://github.com/' + REPO, logs = 'https://github.com/SimonRJ/lean-proofs';
   function tag(type, content, cls) {
     const el = document.createElement(type);
     if (cls) el.className = cls;
@@ -366,7 +366,7 @@
   };
   function recorded(p) {
     const q = evidence.projects[p.slug];
-    return p.repo === 'SimonRJ/lean-proofs' && q && q.viewer === p.commit && q.root === p.root && q.dependsOn === p.dependsOn ? q : null;
+    return p.repo === REPO && q && q.viewer === p.commit && q.root === p.root && q.dependsOn === p.dependsOn ? q : null;
   }
   // The date of the record shown for exactly this version of a project, or null.
   window.leanChecked = function (p) {
@@ -394,12 +394,12 @@
       return;
     }
     const q = recorded(p);
-    if (p.status === 'external' || p.repo !== 'SimonRJ/lean-proofs') {
+    if (p.status === 'external' || p.repo !== REPO) {
       container.append(tag('p', 'This external project maintains its own verification records. The local build series excludes it.'),
         link('Inspect source · ' + (p.release || p.commit.slice(0, 9)), p.browse));
       return;
     }
-    const history = link('Build after cleanup', repo + '/actions/runs/51301112983');
+    const history = link('Build after cleanup', logs + '/actions/runs/51301112983');
     if (!q) {
       container.append(tag('p', 'No matching build record has been archived here for this revision.'), history);
       return;
@@ -410,7 +410,7 @@
     time.dateTime = q.completed;
     time.title = q.completed;
     const cleanJobs = {"opac-022":158476144326,"opac-007":158476144610,"opac-034":158476144671,"opac-038":158476144810,"stanley-22":158476144827,"opac-006":158476144840,"other-02":158476144884,"opac-005":158476144915,"opac-009":158476144932,"stanley-05":158476144997,"opac-035":158476145058,"opac-021":158476145068,"other-01":158476145085,"stanley-06":158476145125,"stanley-20":158476145181,"stanley-24":158476145184};
-    const jobUrl = q.job ? repo + '/actions/runs/' + q.run + '/job/' + q.job : repo + '/actions/runs/51301112983/job/' + cleanJobs[p.slug];
+    const jobUrl = q.job ? logs + '/actions/runs/' + q.run + '/job/' + q.job : logs + '/actions/runs/51301112983/job/' + cleanJobs[p.slug];
     row.append(result, time, q.job ? link('Check build log', jobUrl) : cleanJobs[p.slug] ? link('Check rebuild log', jobUrl) : history);
     container.append(row);
     const scope = tag('p');

@@ -270,7 +270,7 @@
       note.innerHTML = '<b>' + PARTS[i].label + '</b><p>' + PARTS[i].text + '</p>';
     }
     observe(box, function () {
-      fetch('lean/src/stanley-22/Stanley22.lean').then(function (r) { return r.text(); }).then(function (t) {
+      fetch('research/stanley-22/lean/Stanley22.lean').then(function (r) { return r.text(); }).then(function (t) {
         var lines = t.split('\n');
         var a = lines.findIndex(function (l) { return /^theorem counterexample/.test(l); });
         if (a < 0) { code.textContent = ''; return; }
@@ -315,7 +315,7 @@
     phone.innerHTML = '' +
       '<div class="ww-scr" data-s="0"><div class="ww-h">All problems</div><div class="ww-row"><b>Stanley-21</b><i class="dot s-solved"></i></div><div class="ww-row ww-tap"><b>Stanley-22</b><span class="ww-pill">Lean · Complete</span><i class="dot s-disproved"></i></div><div class="ww-row"><b>Stanley-23</b><i class="dot s-solved"></i></div><div class="ww-row"><b>Stanley-24</b><span class="ww-pill">Lean · Complete</span><i class="dot s-solved"></i></div></div>' +
       '<div class="ww-scr" data-s="1"><div class="ww-h">Stanley-22</div><div class="ww-tile"><small>PROBLEM</small><b>Disproved</b></div><div class="ww-tile ww-tap"><small>LEAN COVERAGE</small><b>Complete</b></div><div class="ww-tile"><small>PUBLICATION RECORD</small><b>Preprint</b></div></div>' +
-      '<div class="ww-scr" data-s="2"><div class="ww-h">Files</div><div class="ww-file">README.md</div><div class="ww-file">Colourings.lean</div><div class="ww-file">Schur.lean</div><div class="ww-file ww-tap">★ Stanley22.lean</div><div class="ww-file">Totals.lean</div></div>' +
+      '<div class="ww-scr" data-s="2"><div class="ww-h">Files</div><div class="ww-file">GUIDE.md</div><div class="ww-file">Colourings.lean</div><div class="ww-file">Schur.lean</div><div class="ww-file ww-tap">★ Stanley22.lean</div><div class="ww-file">Totals.lean</div></div>' +
       '<div class="ww-scr dark" data-s="3"><div class="ww-bar"><span class="ww-play ww-tap">▶ Play</span><small>Step 10 of 16</small></div><pre class="ww-code"></pre></div>' +
       '<div class="ww-scr" data-s="4"><div class="ww-h">What’s happening</div><p class="ww-ex">“Not positive” means “positive leads to a contradiction”, so assume it is positive and call that h.</p><div class="ww-goal"><small>AFTER THIS STEP</small><pre></pre></div></div>' +
       '<div class="ww-scr" data-s="5"><div class="ww-h">Check it yourself</div><div class="ww-dl ww-tap">Download stanley-22.zip</div><pre class="ww-term">lake build\nBuild completed successfully.</pre></div>' +
@@ -347,7 +347,7 @@
     function tick() { if (!auto) return; show(cur + 1); later(tick, 3600); }
     var box = el('div', { class: 'w-walk' }, [phone, el('div', { class: 'ww-side' }, [el('h3', { text: 'How to open a Lean proof' }), cap, dots, el('a', { class: 'w-btn', href: 'lean/#stanley-22', text: 'Try it for real' })])]);
     observe(box, function () {
-      fetch('lean/src/stanley-22/Stanley22.lean').then(function (r) { return r.text(); }).then(function (t) {
+      fetch('research/stanley-22/lean/Stanley22.lean').then(function (r) { return r.text(); }).then(function (t) {
         var l = t.split('\n'), a = l.findIndex(function (x) { return /^theorem counterexample/.test(x); });
         if (a >= 0) codeLines = l.slice(a, a + 5);
       }).catch(function () {});

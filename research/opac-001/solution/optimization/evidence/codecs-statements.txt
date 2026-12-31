@@ -1,0 +1,144 @@
+OPAC.CrankPath.countsRows (p : OPAC.PartitionDP.Word) (r u v k : Nat) :
+  OPAC.PartitionDP.accept false { mode := OPAC.PartitionDP.Mode.free, r := r, a := u, b := v, k := k + 1 } p ↔
+    List.length p = k ∧
+      OPAC.CrankPath.limit u k p ∧
+        have t := OPAC.CrankPath.mass k (List.map Prod.fst p) + OPAC.CrankPath.mass k (List.map Prod.snd p);
+        t ≤ r ∧ (0 < u ∨ t = r)
+'OPAC.CrankPath.countsRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.CrankPath.crankRoundTrip (x : OPAC.Shape) (h : OPAC.IsPart x) (big : 2 ≤ List.sum x) :
+  have d := OPAC.Crank.Data.encode x;
+  (OPAC.CrankPath.restore (List.sum x) (OPAC.CrankPath.pack d)).rows = x ∧
+    List.length (OPAC.CrankPath.pack d).left = List.length (OPAC.CrankPath.pack d).right ∧
+      OPAC.CrankPath.charge d ≤ 2 * (2 + List.sum x * (4 * List.sum x + 6))
+'OPAC.CrankPath.crankRoundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.CrankPath.diagram (p : OPAC.PartitionDP.Word) (n i u v : Nat) (m : OPAC.PartitionDP.Mode)
+  (h : (u, v) :: p ∈ OPAC.PartitionDP.fibre false n i m) :
+  have d := OPAC.CrankPath.restore n (OPAC.CrankPath.frameOf u v p);
+  d.ok ∧ d.size = n ∧ d.load = ↑i ∧ OPAC.CrankPath.pack d = OPAC.CrankPath.frameOf u v p
+'OPAC.CrankPath.diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.CrankPath.digitRoundTrip (k n : Nat) (x : OPAC.Shape) (v : OPAC.Crank.Bare (k + 1) x) (s : List.sum x ≤ n)
+  (u : k ≤ n) :
+  OPAC.CrankPath.unpack k (OPAC.CrankPath.digits k x) = x ∧
+    OPAC.CrankPath.readCost k x + OPAC.CrankPath.emitCost k (OPAC.CrankPath.digits k x) ≤ 2 + n * (4 * n + 6)
+'OPAC.CrankPath.digitRoundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.CrankPath.inverse (k : Nat) (x : OPAC.Shape) (h : OPAC.Crank.Bare (k + 1) x) :
+  (OPAC.CrankPath.digits k x).length = k ∧ OPAC.CrankPath.unpack k (OPAC.CrankPath.digits k x) = x
+'OPAC.CrankPath.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.CrankPath.mirror (d : OPAC.Crank.Data) :
+  OPAC.CrankPath.pack d.reflect = OPAC.CrankPath.flip (OPAC.CrankPath.pack d)
+'OPAC.CrankPath.mirror' depends on axioms: [propext]
+OPAC.CrankPath.modeLaw (p : OPAC.PartitionDP.Word) (rank : Bool) (r u v k : Nat) (m : OPAC.PartitionDP.Mode) :
+  OPAC.PartitionDP.accept rank { mode := m, r := r, a := u, b := v, k := k } p ↔
+    OPAC.PartitionDP.accept rank { mode := OPAC.PartitionDP.Mode.free, r := r, a := u, b := v, k := k } p ∧
+      OPAC.CrankPath.scan m p
+'OPAC.CrankPath.modeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.CrankPath.revisit (d : OPAC.Crank.Data) (h : d.ok) (u v : Nat) (p : OPAC.PartitionDP.Word)
+  (e : OPAC.CrankPath.pack d = OPAC.CrankPath.frameOf u v p) (m : OPAC.PartitionDP.Mode) (i : Nat)
+  (k : ¬(i = 0 ↔ m = OPAC.PartitionDP.Mode.free)) (a : v = u + i) (s : OPAC.CrankPath.scan m p) :
+  (u, v) :: p ∈ OPAC.PartitionDP.fibre false d.size i m
+'OPAC.CrankPath.revisit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.CrankPath.rootSpec (p : OPAC.PartitionDP.Word) (n i u v : Nat) (m : OPAC.PartitionDP.Mode) (hv : 0 < v) :
+  (u, v) :: p ∈ OPAC.PartitionDP.fibre false n i m ↔
+    ¬(i = 0 ↔ m = OPAC.PartitionDP.Mode.free) ∧
+      v = u + i ∧
+        (0 < u ∨ 2 ≤ v) ∧
+          List.length p = v - 1 ∧
+            OPAC.CrankPath.limit u (v - 1) p ∧
+              OPAC.CrankPath.scan m p ∧
+                have t :=
+                  u * v + u + v + OPAC.CrankPath.mass (v - 1) (List.map Prod.fst p) +
+                    OPAC.CrankPath.mass (v - 1) (List.map Prod.snd p);
+                t ≤ n ∧ (0 < u ∨ t = n)
+'OPAC.CrankPath.rootSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.CrankPath.unpackSpec (k : Nat) (xs : List Nat) (len : xs.length = k) :
+  OPAC.Crank.Bare (k + 1) (OPAC.CrankPath.unpack k xs) ∧
+    OPAC.CrankPath.digits k (OPAC.CrankPath.unpack k xs) = xs ∧
+      List.sum (OPAC.CrankPath.unpack k xs) = OPAC.CrankPath.mass k xs
+'OPAC.CrankPath.unpackSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.fibreSpec (rank : Bool) (n i : Nat) (m : OPAC.PartitionDP.Mode) (x : OPAC.PartitionDP.Symbol)
+  (p : OPAC.PartitionDP.Word) :
+  x :: p ∈ OPAC.PartitionDP.fibre rank n i m ↔
+    ∃ z, OPAC.PartitionDP.root rank n i m x = some z ∧ OPAC.PartitionDP.accept rank z p
+'OPAC.PartitionDP.fibreSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.histogram (rank : Bool) (n : Nat) :
+  (OPAC.PartitionDP.preload rank n).fst =
+      List.map (fun k => (OPAC.PartitionDP.fibre rank n k.fst k.snd).length) (OPAC.PartitionDP.keys n) ∧
+    (OPAC.PartitionDP.preload rank n).snd ≤
+      OPAC.PartitionDP.states n + n * (OPAC.PartitionDP.states n * OPAC.PartitionDP.cost n) +
+        (n + 2) * OPAC.PartitionDP.cost n
+'OPAC.PartitionDP.histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.reverseTrip (rank : Bool) (n i : Nat) (m : OPAC.PartitionDP.Mode) (p : OPAC.PartitionDP.Word)
+  (v : p ∈ OPAC.PartitionDP.fibre rank n i m) :
+  have t := (OPAC.PartitionDP.build rank n n).fst;
+  have a := OPAC.PartitionDP.toIndex rank n i m t p;
+  have b := OPAC.PartitionDP.fromIndex rank n i m t a.fst;
+  a.fst < (OPAC.PartitionDP.fibre rank n i m).length ∧
+    b.fst = p ∧ a.snd ≤ (n + 1) * OPAC.PartitionDP.actionCost n ∧ b.snd ≤ (n + 1) * OPAC.PartitionDP.actionCost n
+'OPAC.PartitionDP.reverseTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.roundTrip (rank : Bool) (n i : Nat) (m : OPAC.PartitionDP.Mode) (j : Nat)
+  (v : j < (OPAC.PartitionDP.fibre rank n i m).length) :
+  have t := (OPAC.PartitionDP.build rank n n).fst;
+  have a := OPAC.PartitionDP.fromIndex rank n i m t j;
+  have b := OPAC.PartitionDP.toIndex rank n i m t a.fst;
+  (OPAC.PartitionDP.fibre rank n i m)[j]? = some a.fst ∧
+    b.fst = j ∧ a.snd ≤ (n + 1) * OPAC.PartitionDP.actionCost n ∧ b.snd ≤ (n + 1) * OPAC.PartitionDP.actionCost n
+'OPAC.PartitionDP.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.PartitionDP.uniquePaths (rank : Bool) (n i : Nat) (m : OPAC.PartitionDP.Mode) :
+  (OPAC.PartitionDP.fibre rank n i m).Nodup
+'OPAC.PartitionDP.uniquePaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.RankPath.decodeSpec (p : OPAC.PartitionDP.Word) (d u v : Nat) (h : OPAC.RankPath.legal u v p) (f : v ≤ d) :
+  OPAC.Valid u (OPAC.RankPath.decode p) ∧
+    List.length (OPAC.RankPath.decode p) ≤ v ∧ OPAC.RankPath.encode d (OPAC.RankPath.decode p) = p
+'OPAC.RankPath.decodeSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.RankPath.diagram (p : OPAC.PartitionDP.Word) (n i a b : Nat) (m : OPAC.PartitionDP.Mode)
+  (h : (a, b) :: p ∈ OPAC.PartitionDP.fibre true n i m) :
+  have x := OPAC.RankPath.decode ((a, b) :: p);
+  OPAC.IsPart x ∧ List.sum x = n ∧ OPAC.rank x = ↑i ∧ OPAC.RankPath.encode n x = (a, b) :: p
+'OPAC.RankPath.diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.RankPath.encodeSpec (d u v : Nat) (x : OPAC.Shape) (h : OPAC.Valid u x) (b : List.length x ≤ v)
+  (f : List.length x ≤ d) :
+  OPAC.RankPath.legal u v (OPAC.RankPath.encode d x) ∧
+    OPAC.RankPath.decode (OPAC.RankPath.encode d x) = x ∧ OPAC.RankPath.area (OPAC.RankPath.encode d x) = List.sum x
+'OPAC.RankPath.encodeSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.RankPath.mirror (d : Nat) (x : OPAC.Shape) (h : OPAC.IsPart x) :
+  OPAC.RankPath.encode d (OPAC.conjugate x) = OPAC.RankPath.swap (OPAC.RankPath.encode d x)
+'OPAC.RankPath.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.RankPath.rankRoundTrip (x : OPAC.Shape) (n : Nat) (h : OPAC.IsPart x) (s : List.sum x = n) :
+  OPAC.RankPath.decode (OPAC.RankPath.encode n x) = x ∧
+    OPAC.RankPath.area (OPAC.RankPath.encode n x) = n ∧
+      OPAC.RankPath.readCost n x + OPAC.RankPath.emitCost (OPAC.RankPath.encode n x) ≤ 2 + n * (5 * n + 8)
+'OPAC.RankPath.rankRoundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.RankPath.revisit {x : OPAC.Shape} (v : OPAC.IsPart x) (n : Nat) (s : List.sum x = n) (p : OPAC.PartitionDP.Word)
+  (a b i : Nat) (m : OPAC.PartitionDP.Mode) (e : OPAC.RankPath.encode n x = (a, b) :: p)
+  (k : ¬(i = 0 ↔ m = OPAC.PartitionDP.Mode.free)) (l : a = b + i) (c : OPAC.CrankPath.scan m p) :
+  (a, b) :: p ∈ OPAC.PartitionDP.fibre true n i m
+'OPAC.RankPath.revisit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.RankPath.rootSpec (p : OPAC.PartitionDP.Word) (n i a b : Nat) (m : OPAC.PartitionDP.Mode) :
+  (a, b) :: p ∈ OPAC.PartitionDP.fibre true n i m ↔
+    ¬(i = 0 ↔ m = OPAC.PartitionDP.Mode.free) ∧
+      a = b + i ∧ OPAC.RankPath.legal n n ((a, b) :: p) ∧ OPAC.RankPath.area ((a, b) :: p) = n ∧ OPAC.CrankPath.scan m p
+'OPAC.RankPath.rootSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.fixedCrank (d : OPAC.Crank.Data) (a : Nat) (p : OPAC.PartitionDP.Word) (h : d.ok)
+  (e : OPAC.CrankPath.pack d = OPAC.CrankPath.frameOf a a p) :
+  d.reflect = d ↔ OPAC.CrankPath.scan OPAC.PartitionDP.Mode.fixed p
+'OPAC.fixedCrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.fixedRank (x : OPAC.Shape) (n a : Nat) (p : OPAC.PartitionDP.Word) (v : OPAC.IsPart x) (s : List.sum x = n)
+  (e : OPAC.RankPath.encode n x = (a, a) :: p) :
+  OPAC.conjugate x = x ↔ OPAC.CrankPath.scan OPAC.PartitionDP.Mode.fixed p
+'OPAC.fixedRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.oneSide (p : OPAC.PartitionDP.Word) :
+  OPAC.CrankPath.scan OPAC.PartitionDP.Mode.fixed p ∧
+      ¬OPAC.CrankPath.scan OPAC.PartitionDP.Mode.first p ∧
+        ¬OPAC.CrankPath.scan OPAC.PartitionDP.Mode.first (OPAC.RankPath.swap p) ∨
+    ¬OPAC.CrankPath.scan OPAC.PartitionDP.Mode.fixed p ∧
+        OPAC.CrankPath.scan OPAC.PartitionDP.Mode.first p ∧
+          ¬OPAC.CrankPath.scan OPAC.PartitionDP.Mode.first (OPAC.RankPath.swap p) ∨
+      ¬OPAC.CrankPath.scan OPAC.PartitionDP.Mode.fixed p ∧
+        ¬OPAC.CrankPath.scan OPAC.PartitionDP.Mode.first p ∧
+          OPAC.CrankPath.scan OPAC.PartitionDP.Mode.first (OPAC.RankPath.swap p)
+'OPAC.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.orient (i : Nat) (p : OPAC.PartitionDP.Word) :
+  ¬(i = 0 ↔ OPAC.chooseMode i p = OPAC.PartitionDP.Mode.free) ∧
+    (OPAC.CrankPath.scan (OPAC.chooseMode i p) p ∨
+      i = 0 ∧ OPAC.CrankPath.scan (OPAC.chooseMode i p) (OPAC.RankPath.swap p))
+'OPAC.orient' depends on axioms: [propext, Classical.choice, Quot.sound]

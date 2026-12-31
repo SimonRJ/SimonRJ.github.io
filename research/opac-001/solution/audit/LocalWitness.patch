@@ -1,0 +1,32 @@
+--- work/OriginalWitness.lean	2026-12-23 08:18:32.210306473 +0800
++++ work/MinimalRepair.lean	2026-12-23 08:18:09.631193607 +0800
+@@ -35,15 +35,24 @@
+ theorem outsideSupport :
+     turn5 1 [9]=[7,1,1] ∧
+     ¬ (universal false 9 3 (by simp [good])).edge ⟨[9],by decide⟩ ⟨[7,1,1],by decide⟩ := by
+-  have u := congrArg (fun l : List Shape => l[3]?.getD []) five
+-  refine ⟨u,?_⟩
++  have pick (F : Shape → Shape)
++      (a : word5.map F = [[8,1],[6,1,1,1],[9],[7,1,1],[7,2]]) : F [9]=[7,1,1] := by
++    exact congrArg (fun l : List Shape => l[3]?.getD []) a
++  refine ⟨pick _ five,?_⟩
+   rintro ⟨i,e⟩
+   have j := congrArg Subtype.val e
+   change (at9 3 ([9],i.val)).1=[7,1,1] at j
+   have k : i.val<5 := i.isLt
+-  have h : i.val=0 ∨ i.val=1 ∨ i.val=2 ∨ i.val=3 ∨ i.val=4 := by omega
+-  rcases h with h|h|h|h|h <;> rw [h] at j <;>
+-    simp only [missing0,missing1,missing2,missing3,missing4] at j <;> contradiction
++  have avoid (F : Label → Label)
++      (a : F ([9],0)=([2,1,1,1,1,1,1,1],2))
++      (b : F ([9],1)=([6,3],3))
++      (c : F ([9],2)=([2,1,1,1,1,1,1,1],4))
++      (d : F ([9],3)=([2,1,1,1,1,1,1,1],1))
++      (e : F ([9],4)=([4,2,1,1,1],0)) (t : Nat) (ht : t<5) :
++      (F ([9],t)).1≠[7,1,1] := by
++    have h : t=0 ∨ t=1 ∨ t=2 ∨ t=3 ∨ t=4 := by omega
++    rcases h with h|h|h|h|h <;> rw [h] <;> simp only [a,b,c,d,e] <;> decide
++  exact avoid (at9 3) missing0 missing1 missing2 missing3 missing4 i.val k j
+ 
+ theorem integerRanks : word5.map rank=[5,6,2,8,4] := by decide +kernel
+ #print axioms cheaper

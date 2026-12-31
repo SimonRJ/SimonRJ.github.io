@@ -1,0 +1,27 @@
+\begin{table}[htbp]\centering
+\caption{Stored-wire verification. The original 850 wires
+are outside these totals.}\label{tab:wires}
+\begin{tabular}{rrrrr}\toprule
+Size & Modulus & Wires & Kernel checked & Pending\\\midrule
+5 & 7 & 98 & 98 & 0\\
+19 & 5 & 2,450 & 2,450 & 0\\
+24 & 5 & 7,875 & 7,875 & 0\\
+\midrule Total & & 10,423 & 10,423 & 0\\\bottomrule
+\end{tabular}\end{table}
+In \texttt{Whole.lean}, \texttt{confirmed5}, \texttt{confirmed19} and
+\texttt{confirmed24} state that at every residue, partition and port the
+forward and inverse lookups agree with the signed map. The declaration
+\texttt{current} lists all 10,423 addresses once each, with both
+directions and no address left over. These statements have no
+remaining hypotheses. They depend only on propositional extensionality,
+classical choice and quotient soundness.
+
+\paragraph{How the tables were checked.}
+The walks for different wires pass through many of the same steps of the
+second coefficient family. In \texttt{Shared.lean} a recorded
+alternating walk is proved to compute the match of
+Theorem~\ref{thm:allcoeff} at \(k=2\) once its individual steps are
+checked. The 51,270 distinct steps needed are then proved once each and cited.
+\texttt{Ladder.lean} treats the descent to smaller sizes in the same way.
+The recorded walks are untrusted input, since the kernel checks every step.
+A clean build compiled and replayed all 2,117 modules from source.

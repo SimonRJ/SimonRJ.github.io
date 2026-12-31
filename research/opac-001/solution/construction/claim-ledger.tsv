@@ -1,0 +1,55 @@
+label	number	page	assertion	hypotheses	Lean file: declaration	status	command (from the package root or anc)	outcome	gap or note
+thm:main	1.1	1	Permutation f with rank advance, exact period p, JfJ=f^-1	p=5,n=5k+4 or p=7,n=7k+5, all k>=0	signed/DirectMain.lean: OPAC5, OPAC7	proved	bash signed/verify.sh	pass	Statement covers membership, every iterate, both inverse laws, exact period, reversal. That the prose steps describe the same algorithm is a reading, not a theorem.
+sec:how	1.1	2	Three-step algorithm for one successor or predecessor	as thm:main	signed/DirectRank.lean: raw, adj, system; Direct.lean: solve	proved laws; informal match of prose to code	bash signed/verify.sh	pass	Ordering conventions in prose were not separately formalised. Example 7.3 and the wire tests exercise them.
+thm:lift	1.2	2	Bijection A_r x [d] -> A_{r+1} x [d], d=5 or 14, both directions by one walk	same	signed/Universal.lean: fiveLift, sevenLift; Main.lean: pointLaws	proved	bash signed/verify.sh	pass	
+lem:splice	2.1	5	Match on S and on S minus E gives a match on E	finite signed set	signed/Splice.lean: splice; Slice.lean: removeMatched	proved	bash signed/verify.sh	pass	
+eq:reduced	3.1	5	Reduced interval for partition terms	k=1,2,3	signed/Intervals.lean, Cells.lean: valid	proved as a definition used in prop:fe	bash signed/verify.sh	pass	
+tab:tags	1	6	Lattice terms and translations	k=1,2,3	signed/Tiles.lean	proved inside prop:fe; finite test	bash signed/verify.sh; python3 audit/manuscript_checks.py anc	pass	Script checks |a|,|b|<=8.
+sec:fe scalar identities	3	5	Recovery of Hecke-Rogers sums	formal series		informal		not applicable	Explanatory. Not used in a proof.
+prop:fe	3.1	6	Sign-reversing involution on Y_k(i,N) and the shifted set	k=1,2,3, all integers i,N	signed/Functional.lean: path; Cells.lean: functional	proved	bash signed/verify.sh	pass	
+eq:fe	3.2	6	The union matched in prop:fe	same	signed/Cells.lean: obs	proved with prop:fe	bash signed/verify.sh	pass	
+tab:boundary	2	8	Exposed partners	k=1,2,3, all m	signed/Tiles.lean: allTiles; Network.lean: boundary	proved inside prop:fe; finite test	bash signed/verify.sh; python3 audit/manuscript_checks.py anc	pass	Script checks |m|<=12.
+lem:first	3.2	8	Match on Y_1(i,N)	all i,N	signed/Slice.lean: first	proved	bash signed/verify.sh	pass	
+lem:bridge	4.1	9	Involution on triples and definite lattice points	every weight	signed/Bridge.lean: signedBridge	proved	bash signed/verify.sh	pass	
+lem:weighted	5.1	11	Involutions on W_2, and W_3 for i not 0 mod 3	as stated	signed/Weighted.lean: halfSpec; Groups.lean: moveGroup, second	proved	bash signed/verify.sh	pass	
+lem:flat	5.2	11	Involution on V_3(v,N), v=1,2	every N	signed/Flat.lean: flat	proved	bash signed/verify.sh	pass	
+thm:allcoeff	5.3	12	Involution on Y_k(i,N)	k=1,2,3, all i,N	signed/Third.lean: threeSignedIdentities	proved	bash signed/verify.sh	pass	
+eq:combo	6.1	13	Decorated combination for each modulus	p=5,7	signed/Decor.lean: decs, pathMatch	proved as used in thm:lift	bash signed/verify.sh	pass	
+eq:decs	6.2	14	Power and sign of a decorated term	p=5,7	signed/Decor.lean: add, shade	proved as definitions used in thm:lift	bash signed/verify.sh	pass	
+tab:res	3	15	Residue pairs and contributions modulo seven	p=7	signed/Tables.lean: H5, H7	proved balance; finite test	bash signed/verify.sh; python3 audit/manuscript_checks.py anc	pass	Displayed vectors recomputed by the script.
+eq:aux	6.3	15	Signs of the auxiliary objects	p=7	signed/Cross.lean, Lateral.lean	proved as used in thm:lift	bash signed/verify.sh	pass	Displayed sign formula itself is read against the code.
+eq:endcalc	6.4	16	Endpoint polynomial identity	all residues u	signed/EndTable.lean: E5, E7	proved balance; finite test	bash signed/verify.sh; python3 audit/manuscript_checks.py anc	pass	Displayed polynomials recomputed by the script.
+ex:walk	6.1	17	Walk from (2,2) port 0 to (3,1) port 3	n=4,p=5	signed/ExampleFour.lean: traceFour	proved	bash signed/verify.sh	pass	
+lem:perfect	7.1	17	Acceptance is mutual, disjoint and nonempty	d>0	signed/Direct.lean: legal, pair, progress	proved	bash signed/verify.sh	pass	
+prop:support	7.2	17	Contraction of ports to g_r	d>0, finite sides	signed/Direct.lean: shrink, combine, less, solve; DirectRank.lean: adj	proved	bash signed/verify.sh	pass	
+sec:divide round bounds	7	17	d^k m_k<=(d-1)^k m_0 and the sum bound; sharp example	d>=1	signed/RoundRate.lean: capacity, decay, totalOffers; RoundSharp.lean: sharpRound	proved	bash signed/verify.sh	pass	The logarithm remark is informal.
+sec:divide dependence on labels	7	17	Renumbering ports changes the result; Hall matching exists			informal		not applicable	Elementary example and cited theorem.
+ex:nine	7.3	19	Size-nine table, two rounds, full orbit with ranks 5,6,2,-2,-1	n=9,p=5	signed/DirectNine.lean: directTrace; CachedNine.lean: agrees, trail; SignedNine.lean: signedNine, nineRanks	proved	bash signed/verify.sh; bash check.sh	pass	The count of 16 supported bijections is a finite test in the script.
+sec:divide scale	7	17	Supports connected; rounds 231,55,19,7,2,1 at n=24,r=0	stored tables, n=4,5,9,14,19,24	Networks.lean: networks; RecordedRounds.lean: round1..round6, finished; wires/	proved on the stored tables; link to the signed map proved for sizes 4, 9, 14, finite test otherwise	bash check.sh; bash wires/verify.sh; python3 audit/manuscript_checks.py anc	pass	At n=24 the statement about the signed map is a finite test.
+sec:divide access table	7	17	Medians and maxima of shapes visited	stored tables	AccessSummary.lean; AccessTrace.lean: traced4, traced5, traced9, traced14; TraceMap.lean: queryMap, turnMap	proved on the stored tables for n=4,5,9,14; finite test for 19,24	bash check.sh	pass	Proof that a finished trace gives the signed output needs Agrees, so the same size limits apply.
+fig:mirror	3	21	Signed cycle at size nine and its conjugate	n=9,p=5	SignedNine.lean: signedNine	proved (data); drawing by figures.py	bash check.sh	pass	
+prop:axis	8.1	21	Fixed points of f^t J and orbit counts	as thm:main	signed/DirectCounts.lean: fixedInteger, allIntegerAxes, orbitCounts	proved	bash signed/verify.sh	pass	
+sec:structure count	8	21	(w!)^h reversible lifts	odd p=2h+1		informal; finite test	python3 audit/manuscript_checks.py anc	pass	Script checks p=5,w=2 only.
+thm:grid	9.1	22	Boundary cycle g, inverse, transfers T_rt	as thm:main	grid/Ferrers.lean: ferrers; GridMain.lean: OPAC5, OPAC7, between	proved	bash grid/verify.sh	pass	Uses equal class sizes, proved independently in the grid build.
+sec:gridcount	9.1	22	Completion table		grid/DP.lean, GridState.lean	proved	bash grid/verify.sh	pass	
+prop:gridorder	9.2	24	g reverses a pair in A_0	n>=9	grid/GridResults.lean: notSorted	proved	bash grid/verify.sh	pass	
+sec:grid raw transfers table	9	22	No separate keys at (5,14),(7,12)	those two sizes	grid/GridCases.lean: five, seven	proved	bash grid/verify.sh	pass	
+fig:grid	4	25	Two orbits of g	(5,9),(7,12)	grid/SmallOrbit.lean: orbit5, orbit7	proved (data)	bash grid/verify.sh	pass	
+fig:fork	5	26	First fork for (7,2)	(5,9)	grid/SmallOrbit.lean: nineCounts	proved (counts); drawing read by eye	bash grid/verify.sh	pass	
+ex:grid	9.3	25	T_01(7,2)=(2^3,1^3) with prefix counts	(5,9)	grid/SmallOrbit.lean: nineCounts, orbit5	proved	bash grid/verify.sh	pass	
+sec:grid size table	9	22	Table size, query, rounding and bit bounds		grid/GridCost.lean; GridBits.lean	proved	bash grid/verify.sh	pass	Counts of mathematical operations. Running time not claimed.
+fig:strip	1	2	Strip transfer of (5,1^4)	n=9,p=5	SmallFigures.lean: hook	proved (data)	bash check.sh	pass	
+thm:strips	10.1	27	Strip extension T, same laws, hi or (h+1)i cells moved	as thm:main	Hybrid.lean: five, seven; Movement.lean: movement; Extension.lean: allCycles	proved	bash check.sh	pass	"Computed without rank-class counts" is a description of the definition.
+thm:strips executable	10.1	27	Evaluator for T and T^-1	valid partition in either progression	HybridTotal.lean, executableLaws and inverseLaws	proved total correctness	leanchecker -v HybridTotal	pass	Signed evaluator. Python equivalence and unchecked tables excluded.
+strips.py			Python evaluator	n=4,9,14,19,24 (p=5), n=5 (p=7)		finite test	python3 hybrid_check.py	pass	2,242 partitions, both directions, 0 differences. No verified semantics for Python.
+fig:fallback	6	28	Forced orbit at n=4	n=4,p=5	SmallFigures.lean: five	proved (data)	bash check.sh	pass	
+cor:moments	10.2	27	Exponentially small complement; moment limits; means 12/5 and 24/7	n->infinity in either progression, r>0 real	Tails.lean: expBound; RealCuts.lean: positiveRealLimit; Corollary.lean: corollary, endpoint, means	proved	bash check.sh	pass	Real powers use the cut definition in RealCuts.lean. No bridge to Mathlib Real.rpow.
+sec:strips locality	10	27	No single bounded patch suffices	rectangles	Patch.lean: rectangle	proved corner statement; informal diameter remark	bash check.sh	pass	
+sec:strips residual series	10	27	All-degree generating function	all n	ResidualCount.lean: sound, distinct, covers	informal for all degrees; proved for n<1024 below	bash check.sh	pass	An all-degree Lean statement would need a variable truncation depth.
+sec:strips residual count	10	27	Residual coefficient = partitions with no selected block	h=2,3, n<1024, n<(d+1)^2	ResidualPopulation.lean: residualPopulation	proved	bash check.sh	pass	
+sec:strips total count	10	27	Durfee coefficient = P(n)	n<1024, n<(d+1)^2	TotalPopulation.lean: totalPopulation	proved	bash check.sh	pass	
+sec:strips coverage table	10	27	Six direct shares to four decimal places	n=54,254,504 (p=5), n=75,355,705 (p=7)	PopulationShares.lean: coverage, partitions54, partitions254, partitions504, partitions75, partitions355, partitions705	proved	bash check.sh; python3 audit/series_check.py	pass	
+fig:ports	2	18	Return wires			informal		not applicable	Illustration.
+tab:lean	4	31	Entry points		signed/EntryPoints.lean	proved names exist	bash signed/verify.sh	pass	
+OPAC-001 scope			Whether these constructions are the "explicit" cycles intended by the problem			unresolved		not applicable	Judgement for the author and a human expert. See referee packet.
+novelty			Priority of the constructions			unresolved		not applicable	Search found no earlier explicit cycles. That is a search limit, not a proof of priority.

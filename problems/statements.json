@@ -194,7 +194,7 @@
     "statement": "Theorem. For $n\\ge39$ and $0\\le m\\le n-3$, $$N(m,n)\\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton's conjecture holds: for all $n\\ge0$, $$\\frac{\\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\\qquad\\text{and}\\qquad\\frac{\\operatorname{Mrank}_{7n+5}(z)}{1+z+\\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.",
     "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
     "checked": true,
-    "caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case. This library then wrote its own repair of the step, with a new error bound checked by interval arithmetic (research/opac/opac-002/project in the library's repository). The repair is not the authors' and has not been refereed. The check found no counterexample to the theorem."
+    "caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case. This library then wrote its own repair of the step, with a new error bound checked by interval arithmetic (research/opac-002 in the library's repository). The repair is not the authors' and has not been refereed. The check found no counterexample to the theorem."
    },
    "illustrated": {
     "steps": [
@@ -3708,7 +3708,7 @@
      "Let $\\lambda_n$ be the block row of Other-04 for a ratio $\\gamma$, without its last part. Under it stand eight more parts: $t_1+L-1$, $t_1$, then $t_2+L-3$ and five times $t_2$. Here $t_1$ and $t_2$ are about $q\\sqrt n/\\alpha$ and slightly less, for fixed integers $q$ and $L$."
     ],
     "statement": "Theorem. $$\\lim_{n\\to\\infty}M_-(n)=1\\qquad\\text{and}\\qquad\\lim_{n\\to\\infty}M_0(n)=1.$$ So $\\liminf M_-(n)=\\limsup M_-(n)=1$. For every $\\varepsilon\\gt0$ and every large $n$ some row of the character table of $\\mathfrak S_n$ is negative on more than $(1-\\varepsilon)\\,p(n)$ conjugacy classes. The value $1$ is never reached, because every row is positive on the class of the identity.",
-    "source": "SimonRJ/lean-proofs, folder other-03: theorems Hopkins.trace_limit, Hopkins.trace_supremum and Hopkins.Zeros.maximum_limit",
+    "source": "SimonRJ/simonrj.github.io, folder research/other-03: theorems Hopkins.trace_limit, Hopkins.trace_supremum and Hopkins.Zeros.maximum_limit",
     "checked": true,
     "caveat": "Not peer reviewed. The proof is checked in Lean 4. The formal maximum runs over genuine irreducible complex representations, and each conjugacy class counts once. The proof gives no explicit $n$ from which a given share is reached."
    }
@@ -3739,7 +3739,7 @@
      "The rows $\\lambda_n$, the constant terms $A$ and $B$ and the number $r$ of long parts are those of the question."
     ],
     "statement": "Theorem. Fix $0\\lt\\gamma\\lt1$. There are $\\varepsilon_n\\to0$ and a set of $(1-o(1))\\,p(n)$ columns such that for each of them a real number $\\mathcal M_f\\gt0$ satisfies $$|A-\\mathcal M_f|\\le\\varepsilon_n\\mathcal M_f,\\qquad|B-r^2A|\\le\\varepsilon_n\\sqrt n\\,\\mathcal M_f.$$ Hence $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$, the share of zeros tends to $0$, and $\\liminf_n M_-(n)\\ge1-1/e$.",
-    "source": "SimonRJ/lean-proofs, folder other-04: theorems Contour.AllRatios.proposition_two and OPAC038.Limit.negative_limit",
+    "source": "SimonRJ/simonrj.github.io, folder research/other-04: theorems Contour.AllRatios.proposition_two and OPAC038.Limit.negative_limit",
     "checked": true,
     "caveat": "Not peer reviewed. The proof is checked in Lean 4, for the exact rounding rules of Section 2. The columns left out are those of Lemma 3 and two more sets, whose shares also tend to $0$."
    }

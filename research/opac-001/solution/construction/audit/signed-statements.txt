@@ -1,0 +1,127 @@
+OPAC.Bridge.signedBridge (x : OPAC.Bridge.Raw) (v : OPAC.Bridge.legal x) :
+  OPAC.Bridge.legal (OPAC.Bridge.mate x) ∧
+    OPAC.Bridge.mate (OPAC.Bridge.mate x) = x ∧
+      OPAC.Bridge.energy (OPAC.Bridge.mate x) = OPAC.Bridge.energy x ∧
+        OPAC.Bridge.color (OPAC.Bridge.mate x) % 2 ≠ OPAC.Bridge.color x % 2
+'OPAC.Bridge.signedBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Cell.first (i n : Int) : OPAC.Cell.Solved 1 i n
+'OPAC.Cell.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Cell.flat (r n : Int) (hr : r = 1 ∨ r = 2) : OPAC.Match (OPAC.Cell.group 3 r n 0) OPAC.Cell.color
+'OPAC.Cell.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Cell.functional (k i n : Int) : OPAC.Match (OPAC.Cell.obs k i n) (OPAC.Cell.signed k)
+'OPAC.Cell.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Cell.halfSpec (k : Int) (x : OPAC.Cell) (v : OPAC.Cell.valid k x) (g : k = 2 ∨ k = 3 ∧ x.index % 3 ≠ 0) :
+  OPAC.Cell.valid k (OPAC.Cell.half k x) ∧
+    OPAC.Cell.half k (OPAC.Cell.half k x) = x ∧
+      (OPAC.Cell.half k x).color % 2 ≠ x.color % 2 ∧
+        ((OPAC.Cell.half k x).index - x.index) % k = 0 ∧
+          k * (OPAC.Cell.half k x).energy + 2 * (OPAC.Cell.half k x).index = k * x.energy + 2 * x.index
+'OPAC.Cell.halfSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Cell.moveGroup (k i n : Int) (p : k = 2 ∨ k = 3 ∧ i % 3 ≠ 0) : OPAC.Match (OPAC.Cell.group k i n 2) OPAC.Cell.color
+'OPAC.Cell.moveGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Cell.second (i n : Int) : OPAC.Cell.Solved 2 i n
+'OPAC.Cell.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Cell.threeSignedIdentities (k i n : Int) (v : k = 1 ∨ k = 2 ∨ k = 3) : OPAC.Cell.Solved k i n
+'OPAC.Cell.threeSignedIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Network.path (k i n : Int) :
+  OPAC.Match (fun x => OPAC.Network.fiber k i n x ∧ OPAC.Network.mirror k i x = x) OPAC.Network.sign
+'OPAC.Network.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Audit.directTrace :
+  OPAC.Port.Audit.actual = OPAC.Port.Audit.row0 ∧
+    OPAC.Port.Audit.proposals OPAC.Port.Audit.actual =
+        [([8, 1], 2), ([2, 2, 2, 1, 1, 1], 0), ([4, 3, 2], 1), ([3, 1, 1, 1, 1, 1, 1], 1), ([4, 3, 2], 3),
+          ([3, 1, 1, 1, 1, 1, 1], 2)] ∧
+      OPAC.Port.Audit.accepts (OPAC.Port.Audit.proposals OPAC.Port.Audit.actual) =
+          [([8, 1], 2), ([2, 2, 2, 1, 1, 1], 0), ([4, 3, 2], 1), ([3, 1, 1, 1, 1, 1, 1], 1)] ∧
+        [OPAC.Port.Audit.wire 5 0, OPAC.Port.Audit.wire 3 3] = [([4, 3, 2], 3), ([4, 4, 1], 4)] ∧
+          [OPAC.Port.Audit.wire 6 0, OPAC.Port.Audit.wire 4 2, OPAC.Port.Audit.wire 2 1, OPAC.Port.Audit.wire 4 3,
+                OPAC.Port.Audit.wire 2 2] =
+              [([3, 1, 1, 1, 1, 1, 1], 2), ([2, 2, 2, 1, 1, 1], 1), ([3, 1, 1, 1, 1, 1, 1], 3), ([2, 2, 2, 1, 1, 1], 2),
+                ([5, 2, 1, 1], 0)] ∧
+            ((OPAC.Port.Audit.row0[5]?.getD []).all fun z => z.fst != [5, 2, 1, 1]) = true
+'OPAC.Port.Audit.directTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Audit.traceFour :
+  OPAC.Port.Audit.local4 (Sum.inl ((-1, [2, 2]), 0)) = Sum.inr (OPAC.Port.Audit.ent (-1) [2, 2] 1) ∧
+    OPAC.Port.Audit.outer4 (OPAC.Port.Audit.ent (-1) [2, 2] 1) = OPAC.Port.Audit.ent 0 [2, 2, 1] 1 ∧
+      OPAC.Port.Audit.local4 (Sum.inr (OPAC.Port.Audit.ent 0 [2, 2, 1] 1)) =
+          Sum.inr (OPAC.Port.Audit.ent 0 [2, 2, 1] 2) ∧
+        OPAC.Port.Audit.outer4 (OPAC.Port.Audit.ent 0 [2, 2, 1] 2) = OPAC.Port.Audit.ent (-1) [3, 1] 2 ∧
+          OPAC.Port.Audit.local4 (Sum.inr (OPAC.Port.Audit.ent (-1) [3, 1] 2)) = Sum.inl ((-1, [3, 1]), 3) ∧
+            OPAC.Port.point false 4 0 ⋯ ([2, 2], 0) = ([3, 1], 3)
+'OPAC.Port.Audit.traceFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.Dihedral.allIntegerAxes {s : Bool} {n : Nat} (h : OPAC.Port.good s ↑n) (t : Int)
+  (x : OPAC.Port.Direct.Dihedral.SelfConj n) :
+  ((OPAC.Port.Direct.Dihedral.fixedInteger h t).go x).val =
+    (OPAC.Port.Direct.system s n h).run x.val (OPAC.Port.Direct.Dihedral.intAxis s t)
+'OPAC.Port.Direct.Dihedral.allIntegerAxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.Dihedral.fixedInteger {s : Bool} {n : Nat} (h : OPAC.Port.good s ↑n) (t : Int) :
+  OPAC.Port.Direct.Pairing (OPAC.Port.Direct.Dihedral.SelfConj n)
+    { x // OPAC.Port.Direct.Dihedral.power h t (OPAC.Port.Direct.transpose x) = x }
+'OPAC.Port.Direct.Dihedral.fixedInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.Dihedral.orbitCounts (s : Bool) (n : Nat) (h : OPAC.Port.good s ↑n) :
+  (OPAC.Port.Direct.Dihedral.groupOf s n Ordering.eq).length = OPAC.Port.Direct.Dihedral.selfCount n ∧
+    (OPAC.Port.Direct.Dihedral.groupOf s n Ordering.lt).length =
+        ((OPAC.parts n).length / OPAC.Port.Direct.modN s - OPAC.Port.Direct.Dihedral.selfCount n) / 2 ∧
+      (OPAC.parts n).length =
+        (OPAC.Port.Direct.Dihedral.selfCount n + 2 * (OPAC.Port.Direct.Dihedral.groupOf s n Ordering.lt).length) *
+          OPAC.Port.Direct.modN s
+'OPAC.Port.Direct.Dihedral.orbitCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.OPAC5 (k : Nat) : OPAC.Port.Direct.Statement 5 (5 * k + 4) (OPAC.Port.Direct.turn5 k)
+'OPAC.Port.Direct.OPAC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.OPAC7 (k : Nat) : OPAC.Port.Direct.Statement 7 (7 * k + 5) (OPAC.Port.Direct.turn7 k)
+'OPAC.Port.Direct.OPAC7' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.adj (s : Bool) (n : Nat) (h : OPAC.Port.good s ↑n) (r : Int) :
+  OPAC.Port.Direct.Pairing (OPAC.Port.Direct.Fiber s n r) (OPAC.Port.Direct.Fiber s n (r + 1))
+'OPAC.Port.Direct.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.Direct.partsEq (n : Nat) (x : OPAC.Shape) : x ∈ OPAC.parts n ↔ OPAC.IsPart x ∧ List.sum x = n
+'OPAC.Port.Direct.partsEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.fiveLift (k : Nat) (r : Int) :
+  OPAC.Lift (OPAC.Port.Fiber false (5 * k + 4) r) (OPAC.Port.Fiber false (5 * k + 4) (r + 1)) (Fin 5)
+'OPAC.Port.fiveLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.labelledMatch (s : Bool) (n : Nat) (t : Int) (h : OPAC.Port.good s ↑n) :
+  OPAC.Match (OPAC.Port.pureP s n t) (OPAC.Port.pureC s t)
+'OPAC.Port.labelledMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.pointLaws (s : Bool) (n : Nat) (r : Int) (h : OPAC.Port.good s ↑n) :
+  (∀ (x : OPAC.Port.Side s n r),
+      OPAC.Port.point s n r h (OPAC.Port.expose x) = OPAC.Port.expose ((OPAC.Port.universal s n r h).f x)) ∧
+    (∀ (y : OPAC.Port.Side s n (r + 1)),
+        OPAC.Port.point s n r h (OPAC.Port.expose y) = OPAC.Port.expose ((OPAC.Port.universal s n r h).g y)) ∧
+      (∀ (x : OPAC.Port.Label),
+          OPAC.Port.onSide s n r x →
+            OPAC.Port.onSide s n (r + 1) (OPAC.Port.point s n r h x) ∧
+              OPAC.Port.point s n r h (OPAC.Port.point s n r h x) = x) ∧
+        ∀ (y : OPAC.Port.Label),
+          OPAC.Port.onSide s n (r + 1) y →
+            OPAC.Port.onSide s n r (OPAC.Port.point s n r h y) ∧ OPAC.Port.point s n r h (OPAC.Port.point s n r h y) = y
+'OPAC.Port.pointLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Port.sevenLift (k : Nat) (r : Int) :
+  OPAC.Lift (OPAC.Port.Fiber true (7 * k + 5) r) (OPAC.Port.Fiber true (7 * k + 5) (r + 1)) (Fin 14)
+'OPAC.Port.sevenLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Splice.splice {α : Type} (s : OPAC.Splice α) {x : α} (first : s.b x = x) :
+  ∃ y, s.Path x y ∧ s.Path y x ∧ s.b y = y ∧ s.sign y = !s.sign x ∧ ∀ (z : α), s.Path x z → y = z
+'OPAC.Splice.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Strip.combine {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d) [DecidablePred P]
+  (h : 0 < d) (next : (∃ x, P x) → OPAC.Match (OPAC.Strip.rest a) c) : OPAC.Match P c
+'OPAC.Strip.combine' depends on axioms: [propext, Quot.sound]
+OPAC.Strip.legal {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d) (h : 0 < d) (x : X) :
+  OPAC.Strip.port a x < d
+'OPAC.Strip.legal' depends on axioms: [propext, Quot.sound]
+OPAC.Strip.less {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d) [DecidablePred P]
+  {Q : X → Prop} (f : OPAC.Small Q) (sub : ∀ (x : X), P x → Q x) (h : 0 < d) (ne : ∃ x, P x) :
+  OPAC.Strip.size f (OPAC.Strip.rest a) < OPAC.Strip.size f P
+'OPAC.Strip.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Strip.pair {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d) (h : 0 < d) (x : X)
+  (v : P x) (u : OPAC.Strip.hit a x) :
+  P (OPAC.Strip.out a x) ∧
+    OPAC.Strip.hit a (OPAC.Strip.out a x) ∧
+      OPAC.Strip.out a (OPAC.Strip.out a x) = x ∧ c (OPAC.Strip.out a x) % 2 ≠ c x % 2
+'OPAC.Strip.pair' depends on axioms: [propext, Quot.sound]
+OPAC.Strip.progress {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d) (h : 0 < d)
+  (ne : ∃ x, P x) : ∃ x, P x ∧ OPAC.Strip.hit a x
+'OPAC.Strip.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Strip.shrink {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d) [DecidablePred P]
+  [DecidableEq X] (h : 0 < d) (fin : OPAC.Small P) : OPAC.Strip.Net (OPAC.Strip.rest a) c d
+'OPAC.Strip.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+OPAC.Strip.solve {X : Type} {d : Nat} {c : X → Int} [DecidableEq X] {Q P : X → Prop} [DecidablePred P]
+  (a : OPAC.Strip.Net P c d) (f : OPAC.Small Q) (sub : ∀ (x : X), P x → Q x) (h : 0 < d) : OPAC.Match P c
+'OPAC.Strip.solve' depends on axioms: [propext, Classical.choice, Quot.sound]

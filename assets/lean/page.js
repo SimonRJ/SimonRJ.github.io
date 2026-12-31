@@ -267,7 +267,7 @@
       return res.json();
     }).then(d => {
       if (instance !== viewer) return;
-      files = isOwn(q) ? [{ path: 'README.md', readme: true }].concat(d.files) : d.files;
+      files = isOwn(q) ? [{ path: 'GUIDE.md', readme: true }].concat(d.files) : d.files;
       picker.ready();
       loadSelection();
     }).catch(() => {
@@ -298,9 +298,9 @@
       el('div', { class: 'ln-btns' }, [out(q.browse, 'This version on GitHub ↗', 'ln-btn alt'), out(q.archive, 'Download it as a zip from GitHub ↗', 'ln-btn alt')])
     ]);
     const version = q.toolchain.replace(/.*:v?/, ''), check = q.check || 'AxiomCheck.lean', tour = TOURS[q.slug] || {};
-    const get = [para('The zip holds the Lean files and build settings for commit <code>' + q.commit.slice(0, 12) + '</code>. Unzip it and open a terminal in the <code>' + q.slug + '</code> folder.')];
+    const get = [para('The zip holds the Lean files and build settings for commit <code>' + q.commit.slice(0, 12) + '</code>. Unzip it and open a terminal in the <code>' + (q.root.startsWith('research/') ? q.root.slice(9) : q.slug) + '</code> folder.')];
     if (q.repo && !q.local) get.push(para('Or clone the repository and check out the same version.'),
-      pre('git clone https://github.com/' + q.repo + '\ncd ' + q.repo.split('/')[1] + '\ngit checkout --detach ' + q.commit + (q.root ? '\ncd ' + q.root : '')));
+      pre('git clone --filter=blob:none https://github.com/' + q.repo + '\ncd ' + q.repo.split('/')[1] + '\ngit checkout --detach ' + q.commit + (q.root ? '\ncd ' + q.root : '')));
     const build = [];
     if (q.usesMathlib || q.dependsOn) build.push(para('Fetch the ready-made parts of Mathlib.'), pre('lake exe cache get'));
     build.push(para('Build the project and read the log, including any warning about a placeholder or a missing proof.'), pre('lake build'));
@@ -392,7 +392,10 @@
     let hash;
     try { hash = decodeURIComponent(location.hash.slice(1)); } catch (_) { hash = ''; }
     const cut = hash.indexOf('/'), path = cut < 0 ? '' : hash.slice(cut + 1), line = /:L([1-9]\d*)$/.exec(path);
-    return { id: (cut < 0 ? hash : hash.slice(0, cut)).toLowerCase(), path: line ? path.slice(0, -line[0].length) : path, line: line ? Number(line[1]) - 1 : null };
+    const id = (cut < 0 ? hash : hash.slice(0, cut)).toLowerCase(), file = line ? path.slice(0, -line[0].length) : path;
+    // Old addresses of our own projects' notes end in README.md.
+    const own = (window.LEAN_CATALOG || []).some(q => q.slug === id && isOwn(q));
+    return { id, path: own && file === 'README.md' ? 'GUIDE.md' : file, line: line ? Number(line[1]) - 1 : null };
   }
   function show(id) {
     const node = document.getElementById(id);

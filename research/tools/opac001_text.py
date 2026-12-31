@@ -275,6 +275,8 @@ def main(folder):
     out = (f'<h1 class="title">{d.title}</h1>\n<p class="author">Simon Watts</p>\n<p class="date">Preprint, version 2 · 24 December 2026<br>First version 23 December 2026</p>\n{body}'
            f'<section class="ltx_bibliography r" id="bib" data-r="refs"><h3>References</h3><ul class="ltx_biblist">{refs}</ul></section>\n')
     if d.after.strip(): print('AFTER BIB', d.after.strip()[:200])
+    # The paper names the repository where its files were first. The words stay; the link leads to where they are now.
+    out = out.replace('href="https://github.com/SimonRJ/opac-001/tree/main/solution"', 'href="https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-001/solution"')
     (ROOT/'assets/papers/opac-001-text.html').write_text(out)
     bad = [(k, v[0], d.aux[k][0]) for k, v in d.lab.items() if k in d.aux and v[0] != d.aux[k][0]]
     print('blocks', len(d.keys), 'labels', len(d.lab), 'of', len(d.aux), 'wrong numbers', bad, 'warnings', d.warn)
@@ -395,7 +397,7 @@ def page(folder):
   <button disabled class="btn" id="labels" aria-pressed="false">Show the parts</button>
   <button disabled class="btn" id="glossBtn" aria-expanded="false" aria-controls="gloss">Symbols</button>
   <select disabled aria-label="Jump to illustration" class="btn" id="figures"><option value="">Illustrations</option></select>
-  <a target="_blank" rel="noopener" href="https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf">Original PDF ↗</a>
+  <a target="_blank" rel="noopener" href="https://github.com/SimonRJ/simonrj.github.io/blob/main/research/opac-001/solution/manuscript/main.pdf">Original PDF ↗</a>
  </div>
  <nav class="roadmap" aria-label="How the paper is built" id="roadmap"></nav>
  <div class="progress" aria-live="polite"><span class="bar"><i id="pbar"></i></span><span id="ptext">0 of 0 parts explored</span></div>
@@ -405,13 +407,13 @@ def page(folder):
 
 <div class="reader">
  <article class="sheet" id="paper" tabindex="-1">
-  <p class="copynote">The full text of the paper by Simon Watts, reproduced from <a href="https://github.com/SimonRJ/opac-001/tree/main/solution/manuscript" target="_blank" rel="noopener">the published source</a> (preprint, version 2, 24 December 2026; version 1 is <a href="https://hexagonmath.org/2612.06793v1" target="_blank" rel="noopener">hexagon:2612.06793v1</a>) under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: the paper is set as a web page, so line breaks and page breaks differ and figures stand where they are placed in the source. The explanations, pictures and activities beside it belong to this library and are not part of the paper. It has not been peer reviewed. The author also runs this library.</p>
+  <p class="copynote">The full text of the paper by Simon Watts, reproduced from <a href="https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-001/solution/manuscript" target="_blank" rel="noopener">the published source</a> (preprint, version 2, 24 December 2026; version 1 is <a href="https://hexagonmath.org/2612.06793v1" target="_blank" rel="noopener">hexagon:2612.06793v1</a>) under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: the paper is set as a web page, so line breaks and page breaks differ and figures stand where they are placed in the source. The explanations, pictures and activities beside it belong to this library and are not part of the paper. It has not been peer reviewed. The author also runs this library.</p>
   <p id="loading" role="status">Preparing the paper…</p>
   <div id="transcript">{out}</div>
  </article>
  <aside class="panel" id="panel" aria-label="Explanation" aria-live="polite"><div class="panel-in" id="panelIn"></div></aside>
 </div>
-<footer class="foot"><a href="../problems/opac-001.html#research">Back to OPAC-001</a> · <a target="_blank" rel="noopener" href="https://github.com/SimonRJ/opac-001/raw/main/solution/manuscript/main.pdf">Original paper ↗</a></footer>
+<footer class="foot"><a href="../problems/opac-001.html#research">Back to OPAC-001</a> · <a target="_blank" rel="noopener" href="https://github.com/SimonRJ/simonrj.github.io/raw/main/research/opac-001/solution/manuscript/main.pdf">Original paper ↗</a></footer>
 <script type="application/json" id="paper-data">{json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')}</script>
 </body></html>
 """

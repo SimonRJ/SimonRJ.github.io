@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
 """Build the data for the Lean viewer (lean/index.html).
 
-Usage: python3 research/tools/build_lean_viewer.py CLONES
+Usage: python3 research/tools/build_lean_viewer.py
 
-CLONES is a folder holding a git clone of every repository named in
-research/tools/lean_projects.json (folder name = its "clone" field).
-Most projects are folders of SimonRJ/lean-proofs ("folder" field).
-For each project this script:
+Commit changes to a Lean project first. Every project in
+research/tools/lean_projects.json is a folder of this repository
+("root"), which the viewer reads in place. For each project this script:
 
-* copies every .lean file, plus the README and build files, exactly as
-  they are at the cloned commit, into lean/src/<slug>/ (skipped for
-  projects marked "copy": false, and for projects already inside this
-  repository, which the viewer reads in place);
-* writes lean/zips/<slug>-<commit>.zip, the project at that commit, for
-  people who want to check it on their own computer;
+* finds the last commit that changed its Lean files or build settings;
+* writes lean/zips/<slug>-<commit>.zip, the project with the projects it
+  uses, for people who want to check it on their own computer;
 * lists the files, their line counts and SHA-256 hashes, the theorems
   named in the project's axiom-check file and where they are, and a scan
   for `sorry`, `admit` and new `axiom` declarations;
@@ -22,12 +18,12 @@ For each project this script:
 
 Nothing here runs Lean. The viewer quotes the files; it never rewrites them.
 """
-import hashlib, json, os, re, shutil, subprocess, sys, zipfile
+import hashlib, json, os, re, subprocess, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, '..', '..'))
-EXTRA = ('README.md', 'lakefile.toml', 'lakefile.lean', 'lean-toolchain', 'lake-manifest.json', 'LICENSE')
-ZIP_LIMIT = 6 * 1024 * 1024
+REPO = 'SimonRJ/simonrj.github.io'
+EXTRA = ('GUIDE.md', 'lakefile.toml', 'lakefile.lean', 'lean-toolchain', 'lake-manifest.json', 'LICENSE')
 
 
 def git(cwd, *args):
@@ -78,17 +74,40 @@ def lean_files(root):
     return found
 
 
-def project_files(root, repo_root):
-    """The .lean files and build files of a project, as (path in project, file).
-    README and LICENSE fall back to the repository's top folder when the
-    Lean project sits in a subfolder without its own."""
-    out = [(rel, os.path.join(root, rel)) for rel in lean_files(root)]
+def problem_folder(root):
+    """research/other-01/lean -> research/other-01"""
+    return '/'.join(root.split('/')[:2])
+
+
+def nearest(root, name):
+    """A project in a subfolder uses the guide and the licence of its problem's folder when it has none."""
+    for folder in (root, problem_folder(root)):
+        if os.path.isfile(os.path.join(SITE, folder, name)):
+            return folder + '/' + name
+    return None
+
+
+def project_files(root):
+    """The .lean files and build files of a project, as (path in project, file)."""
+    out = [(rel, os.path.join(SITE, root, rel)) for rel in lean_files(os.path.join(SITE, root))]
     for x in EXTRA:
-        if os.path.isfile(os.path.join(root, x)):
-            out.append((x, os.path.join(root, x)))
-        elif x in ('README.md', 'LICENSE') and os.path.isfile(os.path.join(repo_root, x)):
-            out.append((x, os.path.join(repo_root, x)))
+        f = nearest(root, x) if x in ('GUIDE.md', 'LICENSE') else root + '/' + x
+        if f and os.path.isfile(os.path.join(SITE, f)):
+            out.append((x, os.path.join(SITE, f)))
     return out
+
+
+def last_change(root):
+    """The last commit that changed the Lean files or the build settings under root."""
+    return git(SITE, 'log', '-1', '--format=%H', '--', *(f':(glob){root}/**/{x}' for x in
+               ('*.lean', 'lakefile.toml', 'lake-manifest.json', 'lean-toolchain')))
+
+
+def add(z, name, src):
+    """The same files always make the same zip."""
+    info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+    info.external_attr = 0o644 << 16
+    z.writestr(info, open(src, 'rb').read(), zipfile.ZIP_DEFLATED)
 
 
 def find_decl(files_text, full):
@@ -117,54 +136,25 @@ def find_decl(files_text, full):
     return {'file': hits[0][2], 'line': hits[0][3]}
 
 
-def main(clones):
+def main():
     cfg = json.load(open(os.path.join(HERE, 'lean_projects.json'), encoding='utf-8'))
+    by_id = {p['id']: p for p in cfg['projects']}
     ptxt = open(os.path.join(SITE, 'assets', 'problems.js'), encoding='utf-8').read()
     problems = {q['id']: q for q in json.loads(ptxt[ptxt.index('['):ptxt.rindex(']') + 1])}
     out = []
     zips_dir = os.path.join(SITE, 'lean', 'zips')
-    os.makedirs(zips_dir, exist_ok=True)
     for p in cfg['projects']:
-        if p.get('status')=='external':continue
         slug = p['id'].lower()
-        e = {k: p[k] for k in p if k not in ('clone',)}
-        e['slug'] = slug
+        root = os.path.join(SITE, p['root'])
+        commit = last_change(p['root'])
         q = problems.get(p['id'], {})
-        e['title'] = q.get('title', '')
-        e['problemStatus'] = q.get('label', '')
-        clone = None
-        if 'local' in p:
-            root = os.path.join(SITE, p['local'])
-            commit = git(SITE, 'rev-parse', 'HEAD')
-            e['base'] = '../' + p['local'] + '/'
-            e['browse'] = 'https://github.com/SimonRJ/SimonRJ.github.io/tree/' + commit + '/' + p['local']
-            e['repoUrl'] = 'https://github.com/SimonRJ/SimonRJ.github.io/tree/main/' + p['local']
-        else:
-            clone = os.path.join(clones, p['clone'])
-            root = os.path.join(clone, p.get('root', ''))
-            if p.get('folder'):
-                # One folder of a shared repository such as SimonRJ/lean-proofs:
-                # use the last commit that changed this folder, so its zip and
-                # links stay the same when other folders change.
-                commit = git(clone, 'log', '-1', '--format=%H', '--', p['folder'])
-                repo_root = os.path.join(clone, p['folder'])
-                e['repoUrl'] = 'https://github.com/' + p['repo'] + '/tree/main/' + p['folder']
-            else:
-                commit = git(clone, 'rev-parse', 'HEAD')
-                repo_root = clone
-                e['repoUrl'] = 'https://github.com/' + p['repo']
-                e['archive'] = 'https://github.com/' + p['repo'] + '/archive/' + commit + '.zip'
-            e['browse'] = 'https://github.com/' + p['repo'] + '/tree/' + commit + ('/' + p['root'] if p.get('root') else '')
-            if p.get('copy', True):
-                dest = os.path.join(SITE, 'lean', 'src', slug)
-                if os.path.isdir(dest):
-                    shutil.rmtree(dest)
-                for rel, src in project_files(root, repo_root):
-                    os.makedirs(os.path.dirname(os.path.join(dest, rel)), exist_ok=True)
-                    shutil.copyfile(src, os.path.join(dest, rel))
-                if slug in ('stanley-05','stanley-20') and not os.path.exists(os.path.join(dest, 'LICENSE')):
-                    shutil.copyfile(os.path.join(SITE, 'research', 'stanley', slug, 'project', 'LICENSE'), os.path.join(dest, 'LICENSE'))
-                e['base'] = 'src/' + slug + '/'
+        e = {**p, 'repo': REPO, 'slug': slug, 'title': q.get('title', ''), 'problemStatus': q.get('label', ''),
+             'repoUrl': f'https://github.com/{REPO}/tree/main/{problem_folder(p["root"])}',
+             'browse': f'https://github.com/{REPO}/tree/{commit}/{p["root"]}',
+             'base': '../' + p['root'] + '/'}
+        guide = nearest(p['root'], 'GUIDE.md')
+        if guide != p['root'] + '/GUIDE.md':
+            e['notes'] = os.path.relpath(guide, p['root'])
         e['commit'] = commit
         files, texts, total = [], {}, {'sorry': 0, 'admit': 0, 'axiom': 0, 'native_decide': 0, 'theorems': 0, 'defs': 0}
         for rel in lean_files(root):
@@ -201,22 +191,16 @@ def main(clones):
         for old in os.listdir(zips_dir):
             if old.startswith(slug + '-') and old != zname:
                 os.remove(os.path.join(zips_dir, old))
-        if p.get('copy', True):
-            with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
-                for rel, src in project_files(root, repo_root if 'local' not in p else root):
-                    z.write(src, slug + '/' + rel)
-                if slug in ('stanley-05','stanley-20') and slug + '/LICENSE' not in z.namelist():
-                    z.write(os.path.join(SITE, 'research', 'stanley', slug, 'project', 'LICENSE'), slug + '/LICENSE')
-                # A project that imports a sibling folder (opac-021 -> ../opac-022)
-                # gets that folder in the same zip, so it builds after unzipping.
-                # The sibling keeps its place in the repository, and its own sibling comes along.
-                dep = p
-                while (dep := next((d for d in cfg['projects'] if d['id'] == dep.get('dependsOn')), None)) and p.get('folder') and dep.get('folder'):
-                    droot = os.path.join(clones, dep['clone'], dep.get('root', ''))
-                    for rel, src in project_files(droot, os.path.join(clones, dep['clone'], dep['folder'])):
-                        z.write(src, dep['root'] + '/' + rel)
-            e['zip'] = 'zips/' + zname
-            e['zipBytes'] = os.path.getsize(zpath)
+        with zipfile.ZipFile(zpath, 'w') as z:
+            # A project that imports another (research/opac-021 -> ../opac-022) gets it in the
+            # same zip. The folders lie as they do in research/, so it builds after unzipping.
+            dep = p
+            while dep:
+                for rel, src in project_files(dep['root']):
+                    add(z, dep['root'].removeprefix('research/') + '/' + rel, src)
+                dep = by_id.get(dep.get('dependsOn'))
+        e['zip'] = 'zips/' + zname
+        e['zipBytes'] = os.path.getsize(zpath)
         out.append(e)
     pdir = os.path.join(SITE, 'assets', 'lean', 'projects')
     os.makedirs(pdir, exist_ok=True)
@@ -238,4 +222,4 @@ def main(clones):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main()

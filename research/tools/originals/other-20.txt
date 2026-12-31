@@ -5,8 +5,8 @@
 @by Simon Watts
 @date 31 December 2026
 @paper Simon Watts, “Sign laws in the character tables of the symmetric groups: a partial answer”, 31 December 2026 (not refereed; some of the theorems are checked in Lean 4)
-@source https://github.com/SimonRJ/lean-proofs/tree/main/other-20
-@pdf https://github.com/SimonRJ/lean-proofs/blob/main/other-20/paper.pdf
+@source https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20
+@pdf https://github.com/SimonRJ/simonrj.github.io/blob/main/research/other-20/paper.pdf
 @own yes
 @full yes
 @scope **What this page proves.** This is a partial solution. The theorems on rows, on other groups and on columns are proved in the paper, with estimates from two companion papers that have [their](../read/other-04.html) [own pages](../read/other-03.html). Lean 4 has checked only a part of them, listed in Section 9. Rows with some zeros, the speed, the most negative columns and the whole table are open. The paper has not been refereed.
@@ -660,7 +660,7 @@ The proof assistant Lean 4 [13] with the library mathlib [10] has checked the fo
 ? Second statement | For the alternating groups there are rows that are almost entirely negative and rows that are almost entirely zero. | For $\varepsilon=0.01$: more than 99% of the classes.
 (3) Let $0<a<1-1/e$ and $\varepsilon>0$. For all large $n$ the group $\mathfrak{S}_n$ has an irreducible complex representation with real traces such that the proportion of negative traces differs from $a$ by less than $\varepsilon$ and the proportion of zero traces is less than $\varepsilon$. This is a part of Theorem 1.1 (edge).
 ? Third statement | You choose a share below 63.2% and an allowed error. | $1-1/e\approx0.632$.
-The first statement is elementary. The second statement is derived from the corresponding result for $\mathfrak{S}_n$, whose formal proof accompanies [18], by restriction to a subgroup of index two. The third statement uses the rows of [17] without clusters. The case $a=1$ and the corner $(0,1,0)$ of Theorem 1.1 are already contained in the formal proofs of [18]. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at [https://github.com/SimonRJ/lean-proofs/tree/main/other-20](https://github.com/SimonRJ/lean-proofs/tree/main/other-20).
+The first statement is elementary. The second statement is derived from the corresponding result for $\mathfrak{S}_n$, whose formal proof accompanies [18], by restriction to a subgroup of index two. The third statement uses the rows of [17] without clusters. The case $a=1$ and the corner $(0,1,0)$ of Theorem 1.1 are already contained in the formal proofs of [18]. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20).
 ? The easy one | Its proof is the mirror argument. | | mirror@5,1,1
 The other results are not formalised. This concerns Theorem 1.1 for $1-1/e\le a<1$, Theorem 1.2 for the alternating groups with $a<1$ and for the other groups, Theorem 3.1, and the parts (ii) and (iii) of Theorem 1.3. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
 ? The rest | Everything else was checked by people and AI tools only. | | plan@lean:4
@@ -688,5 +688,5 @@ The author selected the problem and directed the research. Generative AI tools w
 [[14]] S. Peluse and K. Soundararajan, *Zeros in the character table of the symmetric group*, preprint, 2026. [arXiv:2603.28510](https://arxiv.org/abs/2603.28510).
 [[15]] A. M. Vershik, *Statistical mechanics of combinatorial partitions, and their limit configurations*, Funct. Anal. Appl. **30** (1996), no. 2, 90–105.
 [[16]] S. Watts, *A disproof of OPAC-038 by blocks of equal parts*, preprint, 2026. Zenodo, [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583); Hexagon, [hexagon:2612.06810v1](https://hexagonmath.org/2612.06810v1).
-[[17]] S. Watts, *Block partitions and negative character values of the symmetric group*, preprint, 2026. [https://github.com/SimonRJ/lean-proofs/tree/main/other-04](https://github.com/SimonRJ/lean-proofs/tree/main/other-04)
-[[18]] S. Watts, *Rows of the character table of the symmetric group with almost all entries negative*, preprint, 2026. [https://github.com/SimonRJ/lean-proofs/tree/main/other-03](https://github.com/SimonRJ/lean-proofs/tree/main/other-03)
+[[17]] S. Watts, *Block partitions and negative character values of the symmetric group*, preprint, 2026. [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04)
+[[18]] S. Watts, *Rows of the character table of the symmetric group with almost all entries negative*, preprint, 2026. [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03)

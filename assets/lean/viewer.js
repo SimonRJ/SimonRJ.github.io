@@ -359,7 +359,7 @@
     this.codeBox.textContent = '';
     this.codeBox.appendChild(el('p', { class: 'lv-loading', text: 'Loading ' + path + '…' }));
     this.overlay.hidden = true;
-    var url = this.root + proj.base + path + '?v=' + proj.commit.slice(0, 12);
+    var url = this.root + proj.base + (path === 'GUIDE.md' && proj.notes || path) + '?v=' + proj.commit.slice(0, 12);
     var goalsP = proj.goals ? getJSON(this.assets + 'goals/' + proj.goals + '.json').catch(function () { return null; }) : Promise.resolve(null);
     return Promise.all([readSource(proj,path,url,this.assets), goalsP]).then(function (r) {
       if (self.request !== request) return;
@@ -395,7 +395,7 @@
     this.goals = goals || [];
     this.steps = [];
     if (!isLean) {
-      this.steps.push({ a: 0, b: lines.length - 1, title: 'The project’s notes', text: 'This is the project’s README: notes written by its author for people, explaining what is proved and how to check it. Lean does not read this file.' });
+      this.steps.push({ a: 0, b: lines.length - 1, title: 'The project’s notes', text: 'This is the project’s guide: notes written by its author for people, explaining what is proved and how to check it. Lean does not read this file.' });
     } else {
       splitBlocks(lines).forEach(function (b) { self.addSteps(b, tour); });
     }
@@ -499,7 +499,7 @@
     this.updateBar();
   };
   Viewer.prototype.explain = function (s, instant) {
-    if (!this.proj.archiveOnly && this.proj.browse && this.path !== 'README.md') {
+    if (!this.proj.archiveOnly && this.proj.browse && this.path !== 'README.md' && this.path !== 'GUIDE.md') {
       this.source.href = this.proj.browse.replace('/tree/', '/blob/') + '/' + this.path + '#L' + (s.a + 1) + (s.a === s.b ? '' : '-L' + (s.b + 1));
       this.source.title = 'Open this step on GitHub · ' + (this.proj.release || this.proj.commit.slice(0, 9));
       this.source.hidden = false;

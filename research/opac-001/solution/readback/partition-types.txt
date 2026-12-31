@@ -1,0 +1,440 @@
+@OPAC.Core.Charges.xiong : ∀ {n : Nat}, n % 5 = 4 → ∀ (j i : Int), 0 ≤ OPAC.Core.Charges.quotient n j i
+'OPAC.Core.Charges.xiong' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CoreXiong.lean OPAC.Core.Charges.xiong TYPE #[Nat, Eq, HMod.hMod, instHMod, Nat.instMod, OfNat.ofNat, instOfNatNat, Int, LE.le, Int.instLEInt, instOfNat, OPAC.Core.Charges.quotient] BODY #[Nat, Eq, HMod.hMod, instHMod, Nat.instMod, OfNat.ofNat, instOfNatNat, Int, OPAC.Core.Charges.positive, OPAC.Core.Charges.regular, OPAC.Core.Charges.compensation]
+@OPAC.Core.Cut.lower : ∀ {F A : Type} [inst : DecidableEq F] {p : Nat} (t : Int) (x : F) (f : A → F × Int)
+  (objects : List A) {pos neg : List (F × Int)} {d : Int},
+  2 ≤ p →
+    OPAC.Core.Cut.Divisible p (List.map f objects) pos neg →
+      OPAC.Core.Cut.coefficient pos neg (x, t) = -d →
+        ∀ (rs : List (OPAC.Core.Cut.Cycle F)),
+          OPAC.Core.Cut.Covers f objects p rs →
+            2 * d ≤ OPAC.Core.total OPAC.Core.Cut.variableRow rs ∧ 4 * d ≤ OPAC.Core.total OPAC.Core.Cut.changes rs
+'OPAC.Core.Cut.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CoreCutLower.lean OPAC.Core.Cut.lower TYPE #[DecidableEq, Nat, Int, Prod, List, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Core.Cut.Divisible, List.map, Eq, OPAC.Core.Cut.coefficient, Prod.mk, Neg.neg, Int.instNegInt, OPAC.Core.Cut.Cycle, OPAC.Core.Cut.Covers, And, Int.instLEInt, HMul.hMul, instHMul, Int.instMul, instOfNat, OPAC.Core.total, OPAC.Core.Cut.variableRow, OPAC.Core.Cut.changes] BODY #[DecidableEq, Nat, Int, Prod, List, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Core.Cut.Divisible, List.map, Eq, OPAC.Core.Cut.coefficient, Prod.mk, Neg.neg, Int.instNegInt, OPAC.Core.Cut.Cycle, OPAC.Core.Cut.Covers, And.casesOn, OPAC.Core.Cut.Sizes, List.Perm, List.flatMap, OPAC.Core.Cut.sites, And, Int.instLEInt, HMul.hMul, instHMul, Int.instMul, instOfNat, OPAC.Core.total, OPAC.Core.Cut.variableRow, OPAC.Core.Cut.changes, Iff.mp, OPAC.Core.Cut.cover_iff, OPAC.Core.Cut.price, Nat.cast, instNatCastInt, OPAC.Core.Cut.bound, Decidable.byContradiction, instDecidableAnd, Int.decLe, Not, OPAC.Core.Cut.lower._proof_1_1, Eq.mp, congrArg, OPAC.Core.Cut.price_identity, OPAC.Core.total_perm]
+@OPAC.Core.Cut.pair_identity : ∀ {F : Type} [DecidableEq F] (k : Nat) (t : Int) (x y : F),
+  (List.flatMap OPAC.Core.Cut.sites (OPAC.Core.Cut.pair k t x y) ++ OPAC.Core.Cut.interval (k + 3) (x, t)).Perm
+    (OPAC.Core.Cut.expand (k + 3) (OPAC.Core.Cut.triple t x y))
+'OPAC.Core.Cut.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CoreCutRepair.lean OPAC.Core.Cut.pair_identity TYPE #[DecidableEq, Nat, Int, List.Perm, Prod, HAppend.hAppend, List, instHAppendOfAppend, List.instAppend, List.flatMap, OPAC.Core.Cut.Cycle, OPAC.Core.Cut.sites, OPAC.Core.Cut.pair, OPAC.Core.Cut.interval, HAdd.hAdd, instHAdd, instAddNat, OfNat.ofNat, instOfNatNat, Prod.mk, OPAC.Core.Cut.expand, OPAC.Core.Cut.triple] BODY #[DecidableEq, Nat, Int, Eq.mpr, List.Perm, Prod, HAppend.hAppend, List, instHAppendOfAppend, List.instAppend, List.flatMap, OPAC.Core.Cut.Cycle, OPAC.Core.Cut.sites, OPAC.Core.Cut.pair, OPAC.Core.Cut.interval, HAdd.hAdd, instHAdd, instAddNat, OfNat.ofNat, instOfNatNat, Prod.mk, OPAC.Core.Cut.expand, OPAC.Core.Cut.triple, List.cons, HSub.hSub, instHSub, Int.instSub, instOfNat, Int.instAdd, Nat.cast, instNatCastInt, List.nil, id, Eq, congrArg, OPAC.Core.Cut.pair_walk, OPAC.Core.Cut.expand.eq_1, OPAC.Core.Cut.triple.eq_1, Eq.trans, List.flatMap_cons, List.flatMap_nil, List.append_nil, OPAC.Core.Cut.lineLeft, Int.sub_add_cancel, OPAC.Core.Cut.lineRight, Decidable.byContradiction, Int.instDecidableEq, Not, OPAC.Core.Cut.pair_identity._proof_1_2, OPAC.Core.Cut.pair_identity._proof_1_3, Iff.mpr, List.count, instBEqProd, instBEqOfDecidableEq, Std.PreorderPackage.toBEq, Std.LinearPreorderPackage.toPreorderPackage, Std.LinearOrderPackage.toLinearPreorderPackage, Int.instLinearOrderPackage, List.perm_iff_count, Prod.instLawfulBEq, instLawfulBEq, Std.LawfulBEqOrd.lawfulBEq, instOrdInt, Std.instLawfulBEqOrdOfLawfulOrderOrdOfLawfulOrderBEq, Int.instLEInt, Int.instLawfulOrderOrd, Std.PreorderPackage.toLawfulOrderBEq, Int.instLawfulEqOrd, ite, Bool, BEq.beq, Bool.true, instDecidableEqBool, congr, List.count_append, List.count_cons, congrFun', instDecidableEqNat, OPAC.Core.Cut.pair_identity._proof_1_4]
+@OPAC.Core.Cut.sharp : ∀ {A F : Type} [inst : DecidableEq F] {p : Nat} (t : Int) (x : F) (f : A → F × Int)
+  (objects : List A) {d : Nat} {pos : List (F × Int)},
+  3 ≤ p →
+    OPAC.Core.Cut.Divisible p (List.map f objects) pos (List.replicate d (x, t)) →
+      ¬(x, t) ∈ pos →
+        OPAC.Core.Cut.Supply t x d pos →
+          (∀ (rs : List (OPAC.Core.Cut.Cycle F)),
+              OPAC.Core.Cut.Covers f objects p rs →
+                2 * ↑d ≤ OPAC.Core.total OPAC.Core.Cut.variableRow rs ∧
+                  4 * ↑d ≤ OPAC.Core.total OPAC.Core.Cut.changes rs) ∧
+            ∃ rs,
+              OPAC.Core.Cut.Covers f objects p rs ∧
+                OPAC.Core.total OPAC.Core.Cut.variableRow rs = 2 * ↑d ∧
+                  OPAC.Core.total OPAC.Core.Cut.changes rs = 4 * ↑d
+'OPAC.Core.Cut.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CoreCutSharp.lean OPAC.Core.Cut.sharp TYPE #[DecidableEq, Nat, Int, Prod, List, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Core.Cut.Divisible, List.map, List.replicate, Prod.mk, Not, Membership.mem, List.instMembership, OPAC.Core.Cut.Supply, And, OPAC.Core.Cut.Cycle, OPAC.Core.Cut.Covers, Int.instLEInt, HMul.hMul, instHMul, Int.instMul, instOfNat, Nat.cast, instNatCastInt, OPAC.Core.total, OPAC.Core.Cut.variableRow, OPAC.Core.Cut.changes, Exists, Eq] BODY #[DecidableEq, Nat, Int, Prod, List, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Core.Cut.Divisible, List.map, List.replicate, Prod.mk, Not, Membership.mem, List.instMembership, OPAC.Core.Cut.Supply, Eq, OPAC.Core.Cut.coefficient, Neg.neg, Int.instNegInt, Nat.cast, instNatCastInt, Eq.mpr, HSub.hSub, instHSub, Int.instSub, List.count, instBEqProd, instBEqOfDecidableEq, Std.PreorderPackage.toBEq, Std.LinearPreorderPackage.toPreorderPackage, Std.LinearOrderPackage.toLinearPreorderPackage, Int.instLinearOrderPackage, id, congrArg, OPAC.Core.Cut.coefficient.eq_1, Iff.mpr, List.count_eq_zero, Prod.instLawfulBEq, instLawfulBEq, Std.LawfulBEqOrd.lawfulBEq, instOrdInt, Std.instLawfulBEqOrdOfLawfulOrderOrdOfLawfulOrderBEq, Int.instLEInt, Int.instLawfulOrderOrd, Std.PreorderPackage.toLawfulOrderBEq, Int.instLawfulEqOrd, ite, Bool, BEq.beq, Bool.true, instDecidableEqBool, List.count_replicate, of_eq_true, Eq.trans, True, congrFun', instOfNat, ite_eq_left_of_eq_true, BEq.rfl, Prod.instReflBEq, EquivBEq.toReflBEq, instEquivBEqOfLawfulBEq, Std.LawfulBEqOrd.equivBEq, Int.instTransOrd, eq_self, Int.zero_sub, And.intro, OPAC.Core.Cut.Cycle, OPAC.Core.Cut.Covers, And, HMul.hMul, instHMul, Int.instMul, OPAC.Core.total, OPAC.Core.Cut.variableRow, OPAC.Core.Cut.changes, Exists, OPAC.Core.Cut.lower, Decidable.byContradiction, Nat.decLe, OPAC.Core.Cut.sharp._proof_1_2, Exists.casesOn, HAdd.hAdd, instHAdd, instAddNat, Exists.intro, instSubNat, instDecidableEqNat, OPAC.Core.Cut.sharp._proof_1_3, Eq.ndrec, OPAC.Core.Cut.Sizes, List.flatMap, OPAC.Core.Cut.sites, OPAC.Core.Cut.attainable, And.casesOn, List.Perm, OPAC.Core.Cut.cover_iff, List.perm_iff_count, HAppend.hAppend, instHAppendOfAppend, List.instAppend, OPAC.Core.Cut.expand, List.Perm.count_eq, List.Perm.trans, List.Perm.symm, OPAC.Core.Cut.sharp._proof_1_4, Eq.mp, List.count_append, Eq.symm]
+@OPAC.Core.Cut.specificLower : ∀ {F A : Type} [inst : DecidableEq F] {p : Nat} (t : Int) (x : F) (f : A → F × Int)
+  (objects : List A) {pos neg : List (F × Int)} {d : Int},
+  2 ≤ p →
+    OPAC.Core.Cut.Divisible p (List.map f objects) pos neg →
+      OPAC.Core.Cut.coefficient pos neg (x, t) = -d →
+        ∀ (rs : List (OPAC.Core.Cut.Cycle F)),
+          OPAC.Core.Cut.Covers f objects p rs →
+            2 * d ≤ OPAC.Core.total OPAC.Core.Cut.variableRow (List.map (OPAC.Core.Cut.binaryRow x) rs) ∧
+              4 * d ≤ OPAC.Core.total OPAC.Core.Cut.changes (List.map (OPAC.Core.Cut.binaryRow x) rs)
+'OPAC.Core.Cut.specificLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE SpecificCut.lean OPAC.Core.Cut.specificLower TYPE #[DecidableEq, Nat, Int, Prod, List, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Core.Cut.Divisible, List.map, Eq, OPAC.Core.Cut.coefficient, Prod.mk, Neg.neg, Int.instNegInt, OPAC.Core.Cut.Cycle, OPAC.Core.Cut.Covers, And, Int.instLEInt, HMul.hMul, instHMul, Int.instMul, instOfNat, OPAC.Core.total, Bool, OPAC.Core.Cut.variableRow, instDecidableEqBool, OPAC.Core.Cut.binaryRow, OPAC.Core.Cut.changes] BODY #[DecidableEq, Nat, Int, Prod, List, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Core.Cut.Divisible, List.map, Eq, OPAC.Core.Cut.coefficient, Prod.mk, Neg.neg, Int.instNegInt, OPAC.Core.Cut.Cycle, OPAC.Core.Cut.Covers, And.casesOn, OPAC.Core.Cut.Sizes, List.Perm, List.flatMap, OPAC.Core.Cut.sites, And, Int.instLEInt, HMul.hMul, instHMul, Int.instMul, instOfNat, OPAC.Core.total, Bool, OPAC.Core.Cut.variableRow, instDecidableEqBool, OPAC.Core.Cut.binaryRow, OPAC.Core.Cut.changes, Iff.mp, OPAC.Core.Cut.cover_iff, Membership.mem, List.instMembership, Exists.casesOn, Exists, OPAC.Core.Cut.Size, List.mem_map, Eq.ndrec, Eq.mpr, HAdd.hAdd, instHAdd, instAddNat, List.length, OPAC.Core.Cut.Cycle.rest, id, congrFun', congrArg, List.length_map, Decidable.decide, OPAC.Core.Cut.price, Nat.cast, instNatCastInt, Bool.true, List.rec, Eq.refl, List.nil, List.cons, List.map_cons, HAppend.hAppend, instHAppendOfAppend, List.instAppend, List.flatMap_cons, Int.instAdd, OPAC.Core.total_append, Eq.symm, OPAC.Core.Cut.walk, OPAC.Core.Cut.Cycle.start, OPAC.Core.Cut.Cycle.first, OPAC.Core.Cut.binaryPrice, OPAC.Core.Cut.bound, Decidable.byContradiction, instDecidableAnd, Int.decLe, Not, OPAC.Core.Cut.specificLower._proof_1_2, Eq.mp, OPAC.Core.Cut.price_identity, OPAC.Core.total_perm]
+OPAC.Core.Frozen.cyclePermutation : ∀ (m : OPAC.Core.Frozen.Mask),
+  OPAC.Core.Frozen.number m ≤ 9 →
+    ∃ f iter,
+      (∀ (x : OPAC.Shape), iter 0 x = x) ∧
+        (∀ (n : Nat) (x : OPAC.Shape), iter (n + 1) x = f (iter n x)) ∧
+          ∀ (x : OPAC.Shape),
+            OPAC.Core.Frozen.Admissible x →
+              OPAC.Core.Frozen.Admissible (f x) ∧
+                List.sum (f x) = List.sum x ∧
+                  OPAC.Core.Frozen.saved m (OPAC.Core.Frozen.encode (f x)).fst =
+                      OPAC.Core.Frozen.saved m (OPAC.Core.Frozen.encode x).fst ∧
+                    OPAC.Core.bg (f x) = OPAC.Core.bg x ∧
+                      (OPAC.Core.crank (f x) = OPAC.Core.crank x + 1 ∨ OPAC.Core.crank (f x) = OPAC.Core.crank x - 4) ∧
+                        (∀ (n : Nat), iter n x = x ↔ n % 5 = 0) ∧
+                          ∀ (r : OPAC.Core.Runners),
+                            OPAC.Core.Frozen.ValidQ r →
+                              f (OPAC.Core.Frozen.replace m r x) = OPAC.Core.Frozen.replace m r (f x)
+'OPAC.Core.Frozen.cyclePermutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CoreXiong.lean OPAC.Core.Frozen.cyclePermutation TYPE #[OPAC.Core.Frozen.Mask, LE.le, Nat, instLENat, OPAC.Core.Frozen.number, OfNat.ofNat, instOfNatNat, Exists, OPAC.Shape, And, Eq, HAdd.hAdd, instHAdd, instAddNat, OPAC.Core.Frozen.Admissible, List.sum, Zero.ofOfNat0, List, OPAC.Core.Frozen.saved, Prod.fst, OPAC.Core.Runners, OPAC.Core.Frozen.encode, Int, OPAC.Core.bg, Or, OPAC.Core.crank, Int.instAdd, instOfNat, HSub.hSub, instHSub, Int.instSub, Iff, HMod.hMod, instHMod, Nat.instMod, OPAC.Core.Frozen.ValidQ, OPAC.Core.Frozen.replace] BODY #[OPAC.Core.Frozen.Mask, LE.le, Nat, instLENat, OPAC.Core.Frozen.number, OfNat.ofNat, instOfNatNat, Exists.casesOn, OPAC.Shape, List, OPAC.Core.Frozen.Action, Exists, And, Eq, HAdd.hAdd, instHAdd, instAddNat, OPAC.Core.Frozen.Admissible, List.sum, Zero.ofOfNat0, OPAC.Core.Frozen.saved, Prod.fst, OPAC.Core.Runners, OPAC.Core.Frozen.encode, Int, OPAC.Core.bg, Or, OPAC.Core.crank, Int.instAdd, instOfNat, HSub.hSub, instHSub, Int.instSub, Iff, HMod.hMod, instHMod, Nat.instMod, OPAC.Core.Frozen.ValidQ, OPAC.Core.Frozen.replace, Iff.mpr, OPAC.Core.Frozen.sharpAction, Exists.intro, OPAC.Core.Frozen.turn, OPAC.Core.Frozen.turns, And.intro, rfl, And.casesOn, OPAC.Core.Frozen.turn_spec, OPAC.Core.Frozen.exact_period, OPAC.Core.Frozen.turn_commutes]
+OPAC.Core.Frozen.sharpAction : ∀ (m : OPAC.Core.Frozen.Mask),
+  (∃ row, OPAC.Core.Frozen.Action m row) ↔ OPAC.Core.Frozen.number m ≤ 9
+'OPAC.Core.Frozen.sharpAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CoreXiong.lean OPAC.Core.Frozen.sharpAction TYPE #[OPAC.Core.Frozen.Mask, Iff, Exists, OPAC.Shape, List, OPAC.Core.Frozen.Action, LE.le, Nat, instLENat, OPAC.Core.Frozen.number, OfNat.ofNat, instOfNatNat] BODY #[OPAC.Core.Frozen.Mask, OPAC.Core.Charges.boundary, OPAC.Core.Charges.allSizes]
+OPAC.Core.Frozen.sharpCoefficient : ∀ (m : OPAC.Core.Frozen.Mask),
+  OPAC.Core.Frozen.Positive m ↔ OPAC.Core.Frozen.number m ≤ 9
+'OPAC.Core.Frozen.sharpCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CoreXiong.lean OPAC.Core.Frozen.sharpCoefficient TYPE #[OPAC.Core.Frozen.Mask, Iff, OPAC.Core.Frozen.Positive, LE.le, Nat, instLENat, OPAC.Core.Frozen.number, OfNat.ofNat, instOfNatNat] BODY #[OPAC.Core.Frozen.Mask, OPAC.Core.Frozen.coefficient_boundary, OPAC.Core.Charges.allSizes]
+OPAC.Core.eight_partitions : ∀ (i : Fin 10),
+  (∀ (rs : List (OPAC.Core.Run OPAC.Core.Runners)),
+      OPAC.Core.Realised OPAC.Core.inspect (OPAC.parts 34) rs →
+        8 ≤ OPAC.Core.total OPAC.Core.mixed rs ∧ 16 ≤ OPAC.Core.total OPAC.Core.moves rs) ∧
+    ∃ rs,
+      OPAC.Core.Realised OPAC.Core.inspect (OPAC.parts 34) rs ∧
+        OPAC.Core.total OPAC.Core.mixed rs = 8 ∧
+          OPAC.Core.total OPAC.Core.moves rs = 16 ∧
+            ∀ (r : OPAC.Core.Run OPAC.Core.Runners), r ∈ rs → OPAC.Core.kept (OPAC.Core.fixed i) r
+'OPAC.Core.eight_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CorePartitions.lean OPAC.Core.eight_partitions TYPE #[Fin, OfNat.ofNat, Nat, instOfNatNat, And, List, OPAC.Core.Run, OPAC.Core.Runners, OPAC.Core.Realised, OPAC.Shape, OPAC.Core.inspect, OPAC.parts, LE.le, Int, Int.instLEInt, instOfNat, OPAC.Core.total, OPAC.Core.mixed, instDecidableEqList, instDecidableEqNat, OPAC.Core.moves, Exists, Eq, Membership.mem, List.instMembership, OPAC.Core.kept, OPAC.Core.fixed] BODY #[Fin, OfNat.ofNat, Nat, instOfNatNat, Exists.casesOn, List, Prod, OPAC.Core.Runners, And, List.Perm, OPAC.Core.labels, List.cons, Prod.mk, OPAC.Core.emptyQ, OPAC.Core.boxQ, Membership.mem, List.instMembership, Ne, Prod.fst, Exists, OPAC.Core.Run, OPAC.Core.Realised, OPAC.Shape, OPAC.Core.inspect, OPAC.parts, LE.le, Int, Int.instLEInt, instOfNat, OPAC.Core.total, OPAC.Core.mixed, instDecidableEqList, instDecidableEqNat, OPAC.Core.moves, Eq, OPAC.Core.kept, OPAC.Core.fixed, OPAC.Core.prepare, OPAC.Core.labels_unique, OPAC.Core.emptyLabel, OPAC.Core.boxLabel, And.casesOn, OPAC.Core.transfer, And.right, OPAC.Core.weight, OPAC.Core.Good, OPAC.Core.boxGood, And.intro, OPAC.Core.lowSizes, Prod.snd, And.left, OPAC.Core.restLow, Eq.symm, List.eraseIdx, List.set, Fin.val, List.nil, List.eraseIdx_set_eq, List.Perm.trans, List.map, OPAC.Core.observe, OPAC.Core.objects, OPAC.Core.Key, OPAC.Core.family, OPAC.Core.inventory_stats, List.Perm.map, OPAC.Core.perm_family]
+OPAC.Core.inventory_stats : ∀ (n : Nat),
+  (List.map OPAC.Core.inspect (OPAC.parts n)).Perm (List.map OPAC.Core.observe (OPAC.Core.objects n))
+'OPAC.Core.inventory_stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CorePartitions.lean OPAC.Core.inventory_stats TYPE #[Nat, List.Perm, Prod, OPAC.Core.Runners, Int, List.map, OPAC.Shape, OPAC.Core.inspect, OPAC.parts, OPAC.Core.observe, OPAC.Core.objects] BODY #[Nat, List.Perm, Prod, OPAC.Core.Runners, OPAC.Core.Key, List.map, OPAC.Shape, OPAC.Core.observe, OPAC.Core.split10, OPAC.Core.ample, OPAC.parts, OPAC.Core.objects, List.Perm.map, OPAC.Core.inventory, Eq, List, Int, OPAC.Core.inspect, Function.comp, List.map_congr_left, Membership.mem, List.instMembership, List.sum, instAddNat, Zero.ofOfNat0, instOfNatNat, And.right, OPAC.IsPart, Iff.mp, And, OPAC.Port.partsEq, And.casesOn, OPAC.Core.bg, Prod.snd, OPAC.Core.crank, OPAC.Core.intoObjects, OPAC.Core.enough, Eq.mpr, Prod.mk, OPAC.Core.components, OPAC.Core.βset, id, congrArg, OPAC.Core.inspect.eq_1, Eq.refl, Eq.rec, Eq.mp, List.map_map, Eq.symm]
+OPAC.Core.smaller_partitions : ∀ (n : Nat),
+  n ∈ OPAC.Core.lowSizes →
+    ∃ rs,
+      OPAC.Core.Realised OPAC.Core.inspect (OPAC.parts n) rs ∧
+        OPAC.Core.total OPAC.Core.mixed rs = 0 ∧
+          OPAC.Core.total OPAC.Core.moves rs = 0 ∧ ∀ (r : OPAC.Core.Run OPAC.Core.Runners), r ∈ rs → OPAC.Core.kept id r
+'OPAC.Core.smaller_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CorePartitions.lean OPAC.Core.smaller_partitions TYPE #[Nat, Membership.mem, List, List.instMembership, OPAC.Core.lowSizes, Exists, OPAC.Core.Run, OPAC.Core.Runners, And, OPAC.Core.Realised, OPAC.Shape, OPAC.Core.inspect, OPAC.parts, Eq, Int, OPAC.Core.total, OPAC.Core.mixed, instDecidableEqList, instDecidableEqNat, OfNat.ofNat, instOfNat, OPAC.Core.moves, OPAC.Core.kept, id] BODY #[Nat, Membership.mem, List, List.instMembership, OPAC.Core.lowSizes, Exists.casesOn, OPAC.Core.Run, OPAC.Core.Runners, And, OPAC.Core.Realised, Prod, OPAC.Shape, OPAC.Core.observe, OPAC.Core.objects, Eq, Int, OPAC.Core.total, OPAC.Core.mixed, instDecidableEqList, instDecidableEqNat, OfNat.ofNat, instOfNat, OPAC.Core.moves, OPAC.Core.kept, id, Exists, OPAC.Core.inspect, OPAC.parts, OPAC.Core.smaller, And.casesOn, Exists.intro, And.intro, Iff.mpr, List.Perm, OPAC.Core.Key, List.flatMap, OPAC.Core.positions, List.map, OPAC.Core.realised_iff, List.Perm.trans, Iff.mp, List.Perm.symm, OPAC.Core.inventory_stats]
+@OPAC.Crank.DirectTransfer.actionLaws : ∀ {s : Bool} {n : Nat} {h : OPAC.Port.good s ↑n} {r k : Bool}
+  (u : OPAC.Crank.Intertwines h r k) (x : OPAC.Port.Part n),
+  have f := OPAC.Crank.DirectTransfer.cycles u;
+  (f.run x (OPAC.Port.modN s) = x ∧ ∀ (i : Nat), 0 < i → i < OPAC.Port.modN s → f.run x i ≠ x) ∧
+    (∀ (i : Nat),
+        OPAC.Crank.DirectTransfer.residue h k (f.run x i) =
+          (OPAC.Crank.DirectTransfer.residue h k x + i) % OPAC.Port.modN s) ∧
+      (f.turn (f.run x (OPAC.Port.modN s - 1)) = x ∧ f.run (f.turn x) (OPAC.Port.modN s - 1) = x) ∧
+        f.turn
+            (OPAC.Crank.I
+              (have this := OPAC.Crank.enough h;
+              Decidable.byContradiction fun a => OPAC.Crank.DirectTransfer.reflects._proof_1 x this a)
+              (f.turn x)) =
+          OPAC.Crank.I
+            (have this := OPAC.Crank.enough h;
+            Decidable.byContradiction fun a => OPAC.Crank.DirectTransfer.reflects._proof_1 x this a)
+            x
+'OPAC.Crank.DirectTransfer.actionLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectCrank.lean OPAC.Crank.DirectTransfer.actionLaws TYPE #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Crank.Intertwines, OPAC.Port.Part, OPAC.Frame, OPAC.Port.Direct.Seed, OPAC.Port.modN, OPAC.Crank.DirectTransfer.cycles, And, Eq, OPAC.Frame.run, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Ne, OPAC.Crank.DirectTransfer.residue, HMod.hMod, instHMod, Nat.instMod, HAdd.hAdd, instHAdd, instAddNat, OPAC.Frame.turn, HSub.hSub, instHSub, instSubNat, OPAC.Crank.I, LE.le, instLENat, OPAC.Crank.enough, Decidable.byContradiction, Nat.decLe, Not, OPAC.Crank.DirectTransfer.reflects._proof_1] BODY #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Crank.Intertwines, OPAC.Port.Part, OPAC.Frame, OPAC.Port.Direct.Seed, OPAC.Port.modN, OPAC.Crank.DirectTransfer.cycles, And.intro, And, Eq, OPAC.Frame.run, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Ne, OPAC.Crank.DirectTransfer.residue, HMod.hMod, instHMod, Nat.instMod, HAdd.hAdd, instHAdd, instAddNat, OPAC.Frame.turn, HSub.hSub, instHSub, instSubNat, OPAC.Crank.I, LE.le, instLENat, OPAC.Crank.enough, Decidable.byContradiction, Nat.decLe, Not, OPAC.Crank.DirectTransfer.reflects._proof_1, OPAC.Frame.exactPeriod, OPAC.Frame.rankLaw, OPAC.Frame.inverseLaw, OPAC.Frame.reversed, OPAC.Port.Direct.Pairing.go, OPAC.Port.Direct.J, id, OPAC.Frame.atR, Eq.mpr, OPAC.Fibre.Bij.f, OPAC.Crank.DirectTransfer.transport, OPAC.Port.Direct.Part, OPAC.Port.Direct.modN, OPAC.Port.Direct.system, OPAC.Port.transpose, congrArg, Eq.symm, OPAC.Crank.DirectTransfer.reflects, OPAC.Port.Direct.reflectLaw]
+@OPAC.Crank.DirectTransfer.conjugateTurn : ∀ {s : Bool} {n : Nat} {h : OPAC.Port.good s ↑n} {r k : Bool}
+  (u : OPAC.Crank.Intertwines h r k) (x : OPAC.Port.Part n),
+  (OPAC.Crank.DirectTransfer.cycles u).turn x =
+    (OPAC.Crank.DirectTransfer.transport u).f
+      ((OPAC.Port.Direct.system s n h).turn ((OPAC.Crank.DirectTransfer.transport u).g x))
+'OPAC.Crank.DirectTransfer.conjugateTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectCrank.lean OPAC.Crank.DirectTransfer.conjugateTurn TYPE #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Crank.Intertwines, OPAC.Port.Part, Eq, OPAC.Frame.turn, OPAC.Port.Direct.Seed, OPAC.Port.modN, OPAC.Crank.DirectTransfer.cycles, OPAC.Fibre.Bij.f, OPAC.Crank.DirectTransfer.transport, OPAC.Port.Direct.Part, OPAC.Port.Direct.modN, OPAC.Port.Direct.system, OPAC.Fibre.Bij.g] BODY #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Crank.Intertwines, OPAC.Port.Part, id, Eq, OPAC.Frame.turn, OPAC.Port.Direct.Seed, OPAC.Port.modN, OPAC.Crank.DirectTransfer.cycles, OPAC.Fibre.Bij.f, OPAC.Crank.DirectTransfer.transport, OPAC.Port.Direct.Part, OPAC.Port.Direct.modN, OPAC.Port.Direct.system, OPAC.Fibre.Bij.g, OPAC.Frame.atR, HMod.hMod, instHMod, Nat.instMod, HAdd.hAdd, instHAdd, instAddNat, OPAC.Frame.residue, OfNat.ofNat, instOfNatNat, OPAC.Frame.back, Eq.mpr, OPAC.Crank.DirectTransfer.residue, congrArg, OPAC.Crank.DirectTransfer.backResidue, Eq.refl]
+OPAC.Crank.FixedSeries.identityAt : ∀ (n a b : Nat),
+  n ≤ a →
+    (n + 1) / 2 ≤ b →
+      (OPAC.Durfee.PF.unit ↑n + OPAC.Durfee.PF.unit (↑n - 1) +
+          OPAC.Fibre.total (List.range a) fun k =>
+            OPAC.Crank.FixedSeries.reciprocal k (↑n - ↑((k + 1) * (k + 1 + 2)))) =
+        OPAC.Crank.FixedSeries.oddPartial b ↑n
+'OPAC.Crank.FixedSeries.identityAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE TailFixedIdentity.lean OPAC.Crank.FixedSeries.identityAt TYPE #[Nat, LE.le, instLENat, HDiv.hDiv, instHDiv, Nat.instDiv, HAdd.hAdd, instHAdd, instAddNat, OfNat.ofNat, instOfNatNat, Eq, Int, Int.instAdd, OPAC.Durfee.PF.unit, Nat.cast, instNatCastInt, HSub.hSub, instHSub, Int.instSub, instOfNat, OPAC.Fibre.total, List.range, OPAC.Crank.FixedSeries.reciprocal, HMul.hMul, instHMul, instMulNat, OPAC.Crank.FixedSeries.oddPartial] BODY #[Nat, LE.le, instLENat, HDiv.hDiv, instHDiv, Nat.instDiv, HAdd.hAdd, instHAdd, instAddNat, OfNat.ofNat, instOfNatNat, Eq.trans, Int, Int.instAdd, OPAC.Durfee.PF.unit, Nat.cast, instNatCastInt, HSub.hSub, instHSub, Int.instSub, instOfNat, OPAC.Fibre.total, List.range, OPAC.Crank.FixedSeries.term, OPAC.Crank.FixedSeries.lhs, OPAC.Crank.FixedSeries.oddPartial, OPAC.Crank.FixedSeries.sumTruncation, OPAC.Crank.FixedSeries.oddProduct, OPAC.Crank.FixedSeries.identity, Eq.symm, OPAC.Crank.FixedSeries.oddTruncation]
+@OPAC.Crank.Tail.centralCount : ∀ {n p b : Nat} (v : 2 ≤ n),
+  OPAC.Crank.Tail.row p b n →
+    have z := OPAC.Crank.Tail.quotient v p b 0 - ↑(OPAC.Tail.s n);
+    if OPAC.Crank.Tail.deficit n then z = -2 ∧ OPAC.Crank.Tail.quotient v p b ↑b = 1
+    else if OPAC.Crank.Tail.tied p b n then z = 0 else 0 < z
+'OPAC.Crank.Tail.centralCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CrankUnconditional.lean OPAC.Crank.Tail.centralCount TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.row, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Crank.Tail.quotient, instOfNat, Nat.cast, instNatCastInt, OPAC.Tail.s, ite, OPAC.Crank.Tail.deficit, OPAC.Crank.Tail.instDecidableDeficit, And, Eq, Neg.neg, Int.instNegInt, OPAC.Crank.Tail.tied, OPAC.Crank.Tail.instDecidableTied, LT.lt, Int.instLTInt] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.row, OPAC.Crank.Tail.central, OPAC.Crank.Tail.decreasing]
+@OPAC.Crank.Tail.crankIntervals : ∀ {n p b k : Nat} (v : 2 ≤ n),
+  OPAC.Crank.Tail.listed p b k n → ((∃ f, OPAC.Fibre.Laws (OPAC.Crank.Tail.family v p b) (p / 2) (↑b) f) ↔ k ≠ 1)
+'OPAC.Crank.Tail.crankIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CrankUnconditional.lean OPAC.Crank.Tail.crankIntervals TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.listed, Iff, Exists, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Fibre.Laws, OPAC.Crank.Tail.family, HDiv.hDiv, instHDiv, Nat.instDiv, Nat.cast, Int, instNatCastInt, Ne] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.listed, OPAC.Crank.Tail.anySize, OPAC.Crank.Tail.decreasing]
+@OPAC.Crank.Tail.quotientData : ∀ {n p b : Nat} (v : 2 ≤ n),
+  OPAC.Crank.Tail.row p b n →
+    OPAC.Fibre.finite (OPAC.Crank.Tail.quotient v p b) ∧
+      (OPAC.Crank.Tail.family v p b).n = OPAC.Fibre.expand (p / 2) (↑b) (OPAC.Crank.Tail.quotient v p b) ∧
+        (∀ (i : Int), 0 ≤ OPAC.Crank.Tail.quotient v p b i) ∧
+          (OPAC.Crank.Tail.deficit n →
+              OPAC.Crank.Tail.quotient v p b 0 = ↑(OPAC.Tail.s n) - 2 ∧ OPAC.Crank.Tail.quotient v p b ↑b = 1) ∧
+            (¬OPAC.Crank.Tail.deficit n → ↑(OPAC.Tail.s n) ≤ OPAC.Crank.Tail.quotient v p b 0)
+'OPAC.Crank.Tail.quotientData' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CrankUnconditional.lean OPAC.Crank.Tail.quotientData TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.row, And, OPAC.Fibre.finite, OPAC.Crank.Tail.quotient, Eq, Int, OPAC.Fibre.World.n, OPAC.Port.Part, OPAC.Crank.Tail.family, OPAC.Fibre.expand, HDiv.hDiv, instHDiv, Nat.instDiv, Nat.cast, instNatCastInt, Int.instLEInt, instOfNat, OPAC.Crank.Tail.deficit, HSub.hSub, instHSub, Int.instSub, OPAC.Tail.s, Not] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.row, OPAC.Crank.Tail.complete, OPAC.Crank.Tail.decreasing, OPAC.Crank.Tail.everyRow]
+@OPAC.Crank.interCount : ∀ {s : Bool} {n : Nat} (h : OPAC.Port.good s ↑n) (r k : Bool),
+  have w := (OPAC.Crank.mean s n).toNat;
+  have a := OPAC.Tail.s n;
+  have u := (w - a) / 2;
+  OPAC.Fibre.Sized (OPAC.Crank.Intertwines h r k)
+    (OPAC.Fibre.fac a * 2 ^ u * OPAC.Fibre.fac u * OPAC.Fibre.fac w ^ (OPAC.Port.modN s / 2))
+'OPAC.Crank.interCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE TransferCount.lean OPAC.Crank.interCount TYPE #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, Int.toNat, OPAC.Crank.mean, OPAC.Tail.s, HDiv.hDiv, instHDiv, Nat.instDiv, HSub.hSub, instHSub, instSubNat, OfNat.ofNat, instOfNatNat, OPAC.Fibre.Sized, OPAC.Crank.Intertwines, HMul.hMul, instHMul, instMulNat, OPAC.Fibre.fac, HPow.hPow, instHPow, instPowNat, instNatPowNat, OPAC.Port.modN] BODY #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Crank.interCountFromUniform, OPAC.Crank.crankUniform]
+@OPAC.Crank.intertwiner : {s : Bool} →
+  {n : Nat} → (h : OPAC.Port.good s ↑n) → (r k : Bool) → OPAC.Crank.Intertwines h r k
+'OPAC.Crank.intertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CrankUniform.lean OPAC.Crank.intertwiner TYPE #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Crank.Intertwines] BODY #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Fibre.Bij.g, OPAC.Crank.Intertwines, OPAC.Crank.Isos, OPAC.Crank.equivIso, OPAC.Fibre.World.classify, OPAC.Port.Part, OPAC.Crank.balanced, OPAC.Crank.R, OPAC.Crank.K, OPAC.Crank.intertwiner._proof_1, OPAC.Crank.sameFixed]
+OPAC.DirectModified.modified5 : ∀ (k : Nat),
+  OPAC.DirectModified.Laws 5 (5 * k + 4)
+    (OPAC.DirectModified.step Bool.false (5 * k + 4)
+      (of_eq_true
+        (Eq.trans (ite_eq_right_of_eq_false (↑(5 * k + 4) % 7 = 5) (↑(5 * k + 4) % 5 = 4) Bool.false_eq_true)
+          (Eq.trans (congrFun' (congrArg Eq (Int.mul_add_emod_self_left 5 (↑k) 4)) 4) (eq_self 4)))))
+'OPAC.DirectModified.modified5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectModified.lean OPAC.DirectModified.modified5 TYPE #[Nat, OPAC.DirectModified.Laws, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.DirectModified.step, Bool.false, of_eq_true, ite, Eq, Bool, Bool.true, instDecidableEqBool, Int, HMod.hMod, instHMod, Int.instMod, Nat.cast, instNatCastInt, instOfNat, Eq.trans, True, ite_eq_right_of_eq_false, Bool.false_eq_true, congrFun', congrArg, Int.mul_add_emod_self_left, eq_self] BODY #[Nat, OPAC.DirectModified.cycles, Bool.false, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, of_eq_true, ite, Eq, Bool, Bool.true, instDecidableEqBool, Int, HMod.hMod, instHMod, Int.instMod, Nat.cast, instNatCastInt, instOfNat, Eq.trans, True, ite_eq_right_of_eq_false, Bool.false_eq_true, congrFun', congrArg, Int.mul_add_emod_self_left, eq_self]
+OPAC.DirectModified.modified7 : ∀ (k : Nat),
+  OPAC.DirectModified.Laws 7 (7 * k + 5)
+    (OPAC.DirectModified.step Bool.true (7 * k + 5)
+      (of_eq_true
+        (Eq.trans (ite_eq_left_of_eq_true (↑(7 * k + 5) % 7 = 5) (↑(7 * k + 5) % 5 = 4) (eq_self Bool.true))
+          (Eq.trans (congrFun' (congrArg Eq (Int.mul_add_emod_self_left 7 (↑k) 5)) 5) (eq_self 5)))))
+'OPAC.DirectModified.modified7' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectModified.lean OPAC.DirectModified.modified7 TYPE #[Nat, OPAC.DirectModified.Laws, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.DirectModified.step, Bool.true, of_eq_true, ite, Eq, Bool, instDecidableEqBool, Int, HMod.hMod, instHMod, Int.instMod, Nat.cast, instNatCastInt, instOfNat, Eq.trans, True, ite_eq_left_of_eq_true, eq_self, congrFun', congrArg, Int.mul_add_emod_self_left] BODY #[Nat, OPAC.DirectModified.cycles, Bool.true, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, of_eq_true, ite, Eq, Bool, instDecidableEqBool, Int, HMod.hMod, instHMod, Int.instMod, Nat.cast, instNatCastInt, instOfNat, Eq.trans, True, ite_eq_left_of_eq_true, eq_self, congrFun', congrArg, Int.mul_add_emod_self_left]
+OPAC.Dissect.fullDissection5 : ∀ (n : Nat) (i : Fin 5),
+  OPAC.Dissect.rankCount 5 n ↑↑i - OPAC.Dissect.rankCount 5 n 0 =
+    OPAC.Dissect.U 5 ↑↑i * OPAC.Dissect.B 5 1 1 2 (2 * ↑n) +
+              OPAC.Dissect.Z 5 2 2 ↑↑i * OPAC.Dissect.mockSeries 5 1 Bool.true (2 * ↑n) +
+            OPAC.Dissect.U 5 ↑↑i * OPAC.Dissect.A 5 1 (2 * ↑n - 2) +
+          OPAC.Dissect.C 5 1 ↑↑i * OPAC.Dissect.A 5 2 (2 * ↑n - 4) -
+        OPAC.Dissect.C 5 1 ↑↑i * OPAC.Dissect.B 5 2 2 1 (2 * ↑n - 6) +
+      OPAC.Dissect.Z 5 1 2 ↑↑i * OPAC.Dissect.mockSeries 5 2 Bool.true (2 * ↑n + 4)
+'OPAC.Dissect.fullDissection5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE MixedResidue.lean OPAC.Dissect.fullDissection5 TYPE #[Nat, Fin, OfNat.ofNat, instOfNatNat, Eq, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Dissect.rankCount, instOfNat, Nat.cast, instNatCastInt, Fin.val, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, OPAC.Dissect.U, OPAC.Dissect.B, OPAC.Dissect.Z, OPAC.Dissect.mockSeries, Bool.true, OPAC.Dissect.A, OPAC.Dissect.C] BODY #[Nat, Fin, OfNat.ofNat, instOfNatNat, Eq.mpr, Eq, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Dissect.rankCount, instOfNat, Nat.cast, instNatCastInt, Fin.val, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, OPAC.Dissect.U, OPAC.Dissect.B, OPAC.Dissect.Z, OPAC.Dissect.mockSeries, Bool.true, OPAC.Dissect.A, OPAC.Dissect.C, OPAC.Dissect.rhs5, id, congrArg, OPAC.Dissect.rankDissection5, ite, HMod.hMod, instHMod, Nat.instMod, instDecidableEqNat, Neg.neg, Int.instNegInt, OPAC.Dissect.rhs5.eq_1, Ne, Int.instMod, OPAC.Dissect.supported.off, OPAC.Dissect.BResidue, OPAC.Dissect.mockResidue, OPAC.Dissect.AResidue, dite, congrFun', ite_eq_left, OPAC.Dissect.fullDissection5._proof_1_2, Not, ite_eq_right, OPAC.Dissect.fullDissection5._proof_1_3, OPAC.Dissect.fullDissection5._proof_1_4, OPAC.Dissect.fullDissection5._proof_1_5, OPAC.Dissect.fullDissection5._proof_1_6]
+OPAC.Dissect.fullDissection7 : ∀ (n : Nat) (i : Fin 7),
+  OPAC.Dissect.rankCount 7 n ↑↑i - OPAC.Dissect.rankCount 7 n 0 =
+    (OPAC.Dissect.C 7 1 ↑↑i - OPAC.Dissect.U 7 ↑↑i) * OPAC.Dissect.B 7 1 2 3 (2 * ↑n) +
+                    (2 * OPAC.Dissect.U 7 ↑↑i - OPAC.Dissect.C 7 1 ↑↑i) *
+                      OPAC.Dissect.mockSeries 7 1 Bool.false (2 * ↑n) +
+                  OPAC.Dissect.U 7 ↑↑i * OPAC.Dissect.A 7 1 (2 * ↑n - 2) +
+                OPAC.Dissect.C 7 1 ↑↑i * OPAC.Dissect.B 7 3 1 2 (2 * ↑n - 4) +
+              (OPAC.Dissect.C 7 1 ↑↑i - OPAC.Dissect.C 7 2 ↑↑i) * OPAC.Dissect.mockSeries 7 3 Bool.true (2 * ↑n + 10) +
+            (OPAC.Dissect.U 7 ↑↑i + OPAC.Dissect.C 7 2 ↑↑i) * OPAC.Dissect.A 7 2 (2 * ↑n - 6) -
+          OPAC.Dissect.C 7 2 ↑↑i * OPAC.Dissect.A 7 3 (2 * ↑n - 8) -
+        (OPAC.Dissect.U 7 ↑↑i + OPAC.Dissect.C 7 3 ↑↑i) * OPAC.Dissect.B 7 2 3 1 (2 * ↑n - 12) +
+      (OPAC.Dissect.C 7 2 ↑↑i - OPAC.Dissect.C 7 3 ↑↑i) * OPAC.Dissect.mockSeries 7 2 Bool.true (2 * ↑n + 2)
+'OPAC.Dissect.fullDissection7' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE MixedResidue.lean OPAC.Dissect.fullDissection7 TYPE #[Nat, Fin, OfNat.ofNat, instOfNatNat, Eq, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Dissect.rankCount, instOfNat, Nat.cast, instNatCastInt, Fin.val, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, OPAC.Dissect.C, OPAC.Dissect.U, OPAC.Dissect.B, OPAC.Dissect.mockSeries, Bool.false, OPAC.Dissect.A, Bool.true] BODY #[Nat, Fin, OfNat.ofNat, instOfNatNat, Eq.mpr, Eq, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Dissect.rankCount, instOfNat, Nat.cast, instNatCastInt, Fin.val, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, OPAC.Dissect.C, OPAC.Dissect.U, OPAC.Dissect.B, OPAC.Dissect.mockSeries, Bool.false, OPAC.Dissect.A, Bool.true, OPAC.Dissect.rhs7, id, congrArg, OPAC.Dissect.rankDissection7, ite, HMod.hMod, instHMod, Nat.instMod, instDecidableEqNat, Neg.neg, Int.instNegInt, OPAC.Dissect.rhs7.eq_1, Ne, Int.instMod, OPAC.Dissect.supported.off, OPAC.Dissect.BResidue, OPAC.Dissect.mockResidue, OPAC.Dissect.AResidue, dite, congrFun', ite_eq_left, OPAC.Dissect.fullDissection7._proof_1_2, Not, ite_eq_right, OPAC.Dissect.fullDissection7._proof_1_3, OPAC.Dissect.fullDissection7._proof_1_4, OPAC.Dissect.fullDissection7._proof_1_5, OPAC.Dissect.fullDissection7._proof_1_6, OPAC.Dissect.fullDissection7._proof_1_7, OPAC.Dissect.fullDissection7._proof_1_8]
+OPAC.Dissect.rankDissection5 : ∀ (n : Nat) (i : Fin 5),
+  OPAC.Dissect.rankCount 5 n ↑↑i - OPAC.Dissect.rankCount 5 n 0 = OPAC.Dissect.rhs5 n ↑↑i
+'OPAC.Dissect.rankDissection5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DissectIdentity.lean OPAC.Dissect.rankDissection5 TYPE #[Nat, Fin, OfNat.ofNat, instOfNatNat, Eq, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Dissect.rankCount, instOfNat, Nat.cast, instNatCastInt, Fin.val, OPAC.Dissect.rhs5] BODY #[Nat, Fin, OfNat.ofNat, instOfNatNat, Eq, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Dissect.rankCount, Nat.cast, instNatCastInt, Fin.val, instOfNat, OPAC.Dissect.ordinaryRank, HMul.hMul, instHMul, Int.instMul, OPAC.Dissect.countEq, of_decide_eq_true, Or, instDecidableOr, instDecidableEqNat, id, Bool, Decidable.decide, Bool.true, Eq.refl, OPAC.Dissect.rhs5, ite, HMod.hMod, instHMod, Nat.instMod, HAdd.hAdd, instHAdd, Int.instAdd, OPAC.Dissect.U, OPAC.Dissect.B, OPAC.Dissect.Z, OPAC.Dissect.mockSeries, OPAC.Dissect.A, OPAC.Dissect.C, Neg.neg, Int.instNegInt, Eq.mpr, congrArg, OPAC.Dissect.pureRatio, OPAC.Dissect.Series, OPAC.Dissect.Aeq, And, LT.lt, Int.instLTInt, instDecidableAnd, Int.decLt, OPAC.Dissect.mixedRatio, OPAC.Dissect.Beq, dite, ite_eq_left, Eq.mp, congr, Int.sub_zero, OPAC.Dissect.p50, Decidable.byContradiction, LE.le, Int.instLEInt, Int.decLe, Not, OPAC.Dissect.rankDissection5._proof_1_1, Int.instMod, Int.instDecidableEq, OPAC.Dissect.rankDissection5._proof_1_2, ite_eq_right, OPAC.Dissect.p51, OPAC.Dissect.rankDissection5._proof_1_3, OPAC.Dissect.rankDissection5._proof_1_4, OPAC.Dissect.p52, OPAC.Dissect.rankDissection5._proof_1_5, OPAC.Dissect.rankDissection5._proof_1_6, Int.sub_neg, OPAC.Dissect.p53, OPAC.Dissect.rankDissection5._proof_1_7, OPAC.Dissect.rankDissection5._proof_1_8, OPAC.Dissect.zero5, OPAC.Dissect.rankDissection5._proof_1_9, OPAC.Dissect.rankDissection5._proof_1_10]
+OPAC.Dissect.rankDissection7 : ∀ (n : Nat) (i : Fin 7),
+  OPAC.Dissect.rankCount 7 n ↑↑i - OPAC.Dissect.rankCount 7 n 0 = OPAC.Dissect.rhs7 n ↑↑i
+'OPAC.Dissect.rankDissection7' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DissectIdentity.lean OPAC.Dissect.rankDissection7 TYPE #[Nat, Fin, OfNat.ofNat, instOfNatNat, Eq, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Dissect.rankCount, instOfNat, Nat.cast, instNatCastInt, Fin.val, OPAC.Dissect.rhs7] BODY #[Nat, Fin, OfNat.ofNat, instOfNatNat, Eq, Int, HSub.hSub, instHSub, Int.instSub, OPAC.Dissect.rankCount, Nat.cast, instNatCastInt, Fin.val, instOfNat, OPAC.Dissect.ordinaryRank, HMul.hMul, instHMul, Int.instMul, OPAC.Dissect.countEq, of_decide_eq_true, Or, instDecidableOr, instDecidableEqNat, id, Bool, Decidable.decide, Bool.true, Eq.refl, OPAC.Dissect.rhs7, ite, HMod.hMod, instHMod, Nat.instMod, HAdd.hAdd, instHAdd, Int.instAdd, OPAC.Dissect.C, OPAC.Dissect.U, OPAC.Dissect.B, OPAC.Dissect.mockSeries, Bool.false, OPAC.Dissect.A, Neg.neg, Int.instNegInt, Eq.mpr, congrArg, OPAC.Dissect.pureRatio, OPAC.Dissect.Series, OPAC.Dissect.Aeq, And, LT.lt, Int.instLTInt, instDecidableAnd, Int.decLt, OPAC.Dissect.mixedRatio, OPAC.Dissect.Beq, dite, ite_eq_left, Eq.mp, congr, Int.sub_zero, OPAC.Dissect.p70, Decidable.byContradiction, LE.le, Int.instLEInt, Int.decLe, Not, OPAC.Dissect.rankDissection7._proof_1_1, Int.instMod, Int.instDecidableEq, OPAC.Dissect.rankDissection7._proof_1_2, ite_eq_right, OPAC.Dissect.p71, OPAC.Dissect.rankDissection7._proof_1_3, OPAC.Dissect.rankDissection7._proof_1_4, Int.sub_neg, OPAC.Dissect.p72, OPAC.Dissect.rankDissection7._proof_1_5, OPAC.Dissect.rankDissection7._proof_1_6, OPAC.Dissect.p73, OPAC.Dissect.rankDissection7._proof_1_7, OPAC.Dissect.rankDissection7._proof_1_8, OPAC.Dissect.p74, OPAC.Dissect.rankDissection7._proof_1_9, OPAC.Dissect.rankDissection7._proof_1_10, OPAC.Dissect.zero7, OPAC.Dissect.rankDissection7._proof_1_11, OPAC.Dissect.rankDissection7._proof_1_12, OPAC.Dissect.p76, OPAC.Dissect.rankDissection7._proof_1_13, OPAC.Dissect.rankDissection7._proof_1_14]
+@OPAC.Dissect.rootDissection5 : ∀ {R : Type u_1} [inst : Lean.Grind.Field R] (z : R),
+  z ^ 5 = 1 →
+    z ≠ 1 →
+      ∀ (n : Nat),
+        OPAC.Dissect.rootCoefficient z n =
+          ↑(OPAC.Dissect.B 5 1 1 2 (2 * ↑n)) +
+                    OPAC.Dissect.rootD z 2 ^ 2 * ↑(OPAC.Dissect.mockSeries 5 1 Bool.true (2 * ↑n)) +
+                  ↑(OPAC.Dissect.A 5 1 (2 * ↑n - 2)) +
+                OPAC.Dissect.rootC z 1 * ↑(OPAC.Dissect.A 5 2 (2 * ↑n - 4)) -
+              OPAC.Dissect.rootC z 1 * ↑(OPAC.Dissect.B 5 2 2 1 (2 * ↑n - 6)) +
+            OPAC.Dissect.rootD z 1 * OPAC.Dissect.rootD z 2 * ↑(OPAC.Dissect.mockSeries 5 2 Bool.true (2 * ↑n + 4))
+'OPAC.Dissect.rootDissection5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE MixedRoot.lean OPAC.Dissect.rootDissection5 TYPE #[Lean.Grind.Field, Eq, HPow.hPow, Nat, Lean.Grind.Semiring.npow, Lean.Grind.CommSemiring.toSemiring, Lean.Grind.CommRing.toCommSemiring, Lean.Grind.Field.toCommRing, OfNat.ofNat, instOfNatNat, Lean.Grind.Semiring.ofNat, Ne, OPAC.Dissect.rootCoefficient, HAdd.hAdd, instHAdd, Lean.Grind.Semiring.toAdd, HSub.hSub, instHSub, Lean.Grind.Ring.toSub, Lean.Grind.CommRing.toRing, Int.cast, Lean.Grind.Ring.intCast, OPAC.Dissect.B, Int, instOfNat, HMul.hMul, instHMul, Int.instMul, Nat.cast, instNatCastInt, Lean.Grind.Semiring.toMul, OPAC.Dissect.rootD, OPAC.Dissect.mockSeries, Bool.true, OPAC.Dissect.A, Int.instSub, OPAC.Dissect.rootC, Int.instAdd] BODY #[Lean.Grind.Field, Eq, HPow.hPow, Nat, Lean.Grind.Semiring.npow, Lean.Grind.CommSemiring.toSemiring, Lean.Grind.CommRing.toCommSemiring, Lean.Grind.Field.toCommRing, OfNat.ofNat, instOfNatNat, Lean.Grind.Semiring.ofNat, Ne, Int, Int.toNat, HMod.hMod, instHMod, Int.instMod, Nat.cast, instNatCastInt, Lean.Grind.Field.zpow, OPAC.Dissect.Root.powerRank, of_decide_eq_true, LT.lt, instLTNat, Nat.decLt, id, Bool, Decidable.decide, Bool.true, Eq.refl, OPAC.Dissect.rootC, instOfNat, HAdd.hAdd, instHAdd, Lean.Grind.Semiring.toAdd, Eq.mpr, Neg.neg, Int.instNegInt, congrArg, OPAC.Dissect.rootC.eq_1, Lean.Grind.Field.zpow_one, Eq.symm, OPAC.Dissect.rootD, HSub.hSub, instHSub, Lean.Grind.Ring.toSub, Lean.Grind.CommRing.toRing, OPAC.Dissect.rootD.eq_1, OPAC.Dissect.rootCoefficient, Int.cast, Lean.Grind.Ring.intCast, OPAC.Dissect.B, HMul.hMul, instHMul, Int.instMul, Lean.Grind.Semiring.toMul, OPAC.Dissect.mockSeries, OPAC.Dissect.A, Int.instSub, Int.instAdd, OPAC.Dissect.Root.ev, OPAC.Dissect.rankCount, OPAC.Dissect.rootRank, Int.instDecidableEq, OPAC.Dissect.Root.ring5, OPAC.Dissect.Root.geomRel5]
+@OPAC.Dissect.rootDissection7 : ∀ {R : Type u_1} [inst : Lean.Grind.Field R] (z : R),
+  z ^ 7 = 1 →
+    z ≠ 1 →
+      ∀ (n : Nat),
+        OPAC.Dissect.rootCoefficient z n =
+          (OPAC.Dissect.rootC z 1 - 1) * ↑(OPAC.Dissect.B 7 1 2 3 (2 * ↑n)) +
+                          (2 - OPAC.Dissect.rootC z 1) * ↑(OPAC.Dissect.mockSeries 7 1 Bool.false (2 * ↑n)) +
+                        ↑(OPAC.Dissect.A 7 1 (2 * ↑n - 2)) +
+                      OPAC.Dissect.rootC z 1 * ↑(OPAC.Dissect.B 7 3 1 2 (2 * ↑n - 4)) +
+                    (OPAC.Dissect.rootC z 1 - OPAC.Dissect.rootC z 2) *
+                      ↑(OPAC.Dissect.mockSeries 7 3 Bool.true (2 * ↑n + 10)) +
+                  (1 + OPAC.Dissect.rootC z 2) * ↑(OPAC.Dissect.A 7 2 (2 * ↑n - 6)) -
+                OPAC.Dissect.rootC z 2 * ↑(OPAC.Dissect.A 7 3 (2 * ↑n - 8)) -
+              (1 + OPAC.Dissect.rootC z 3) * ↑(OPAC.Dissect.B 7 2 3 1 (2 * ↑n - 12)) +
+            (OPAC.Dissect.rootC z 2 - OPAC.Dissect.rootC z 3) * ↑(OPAC.Dissect.mockSeries 7 2 Bool.true (2 * ↑n + 2))
+'OPAC.Dissect.rootDissection7' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE MixedRoot.lean OPAC.Dissect.rootDissection7 TYPE #[Lean.Grind.Field, Eq, HPow.hPow, Nat, Lean.Grind.Semiring.npow, Lean.Grind.CommSemiring.toSemiring, Lean.Grind.CommRing.toCommSemiring, Lean.Grind.Field.toCommRing, OfNat.ofNat, instOfNatNat, Lean.Grind.Semiring.ofNat, Ne, OPAC.Dissect.rootCoefficient, HAdd.hAdd, instHAdd, Lean.Grind.Semiring.toAdd, HSub.hSub, instHSub, Lean.Grind.Ring.toSub, Lean.Grind.CommRing.toRing, HMul.hMul, instHMul, Lean.Grind.Semiring.toMul, OPAC.Dissect.rootC, Int, instOfNat, Int.cast, Lean.Grind.Ring.intCast, OPAC.Dissect.B, Int.instMul, Nat.cast, instNatCastInt, OPAC.Dissect.mockSeries, Bool.false, OPAC.Dissect.A, Int.instSub, Bool.true, Int.instAdd] BODY #[Lean.Grind.Field, Eq, HPow.hPow, Nat, Lean.Grind.Semiring.npow, Lean.Grind.CommSemiring.toSemiring, Lean.Grind.CommRing.toCommSemiring, Lean.Grind.Field.toCommRing, OfNat.ofNat, instOfNatNat, Lean.Grind.Semiring.ofNat, Ne, Int, Int.toNat, HMod.hMod, instHMod, Int.instMod, Nat.cast, instNatCastInt, Lean.Grind.Field.zpow, OPAC.Dissect.Root.powerRank, of_decide_eq_true, LT.lt, instLTNat, Nat.decLt, id, Bool, Decidable.decide, Bool.true, Eq.refl, OPAC.Dissect.rootC, instOfNat, HAdd.hAdd, instHAdd, Lean.Grind.Semiring.toAdd, Eq.mpr, Neg.neg, Int.instNegInt, congrArg, OPAC.Dissect.rootC.eq_1, Lean.Grind.Field.zpow_one, Eq.symm, OPAC.Dissect.rootCoefficient, HSub.hSub, instHSub, Lean.Grind.Ring.toSub, Lean.Grind.CommRing.toRing, HMul.hMul, instHMul, Lean.Grind.Semiring.toMul, Int.cast, Lean.Grind.Ring.intCast, OPAC.Dissect.B, Int.instMul, OPAC.Dissect.mockSeries, Bool.false, OPAC.Dissect.A, Int.instSub, Int.instAdd, OPAC.Dissect.Root.ev, OPAC.Dissect.rankCount, OPAC.Dissect.rootRank, Int.instDecidableEq, OPAC.Dissect.Root.ring7, OPAC.Dissect.Root.geomRel7]
+@OPAC.Fibre.actionCriterion : ∀ {X : Type} (A : OPAC.Fibre.World X) (h : Nat) (b : Int),
+  0 < b →
+    ∀ {C : Int → Int},
+      OPAC.Fibre.finite C →
+        A.n = OPAC.Fibre.expand h b C → ((∃ u, OPAC.Fibre.Laws A h b u) ↔ (∀ (m : Int), 0 ≤ C m) ∧ A.s ≤ C 0)
+'OPAC.Fibre.actionCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE IntervalActions.lean OPAC.Fibre.actionCriterion TYPE #[OPAC.Fibre.World, Nat, Int, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, OPAC.Fibre.finite, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, Iff, Exists, OPAC.Fibre.Bij, OPAC.Fibre.Laws, And, LE.le, Int.instLEInt, OPAC.Fibre.World.s] BODY #[OPAC.Fibre.World, Nat, Int, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, OPAC.Fibre.finite, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, Iff.intro, Exists, OPAC.Fibre.Bij, OPAC.Fibre.Laws, And, LE.le, Int.instLEInt, OPAC.Fibre.World.s, Exists.casesOn, OPAC.Fibre.drops, HSub.hSub, instHSub, Int.instSub, HMul.hMul, instHMul, Int.instMul, Nat.cast, instNatCastInt, OPAC.Fibre.dropValue, And.left, OPAC.Fibre.Short, Iff, OPAC.Fibre.run, OPAC.Fibre.Bij.f, HMod.hMod, instHMod, Nat.instMod, HAdd.hAdd, instHAdd, instAddNat, instMulNat, instOfNatNat, OPAC.Fibre.World.rev, OPAC.Fibre.Bij.g, And.intro, Int.instAdd, OPAC.Fibre.numPos, OPAC.Fibre.World.toEnum, OPAC.Fibre.World.wt, OPAC.Fibre.isDrop, Eq.mp, congrArg, Eq.trans, congrFun, Int.add_sub_cancel, id, OPAC.Fibre.num, Eq.mpr, OPAC.Fibre.total, OPAC.Fibre.Enum.all, OPAC.Fibre.ind, OPAC.Fibre.power, OPAC.Fibre.changeVar, OPAC.Fibre.totalLE, dite, Classical.propDecidable, OPAC.Fibre.yes, OPAC.Fibre.centralHit, Decidable.byContradiction, Int.decLe, Not, OPAC.Fibre.actionCriterion._proof_1_1, OPAC.Fibre.no, ite, ite_eq_left, OPAC.Fibre.actionCriterion._proof_1_2, ite_eq_right, OPAC.Fibre.actionCriterion._proof_1_3, Int.sub_self, OPAC.Fibre.actionCriterion.match_1_4, OPAC.Fibre.buildAction]
+@OPAC.Fibre.forcedQuotient : ∀ {X : Type} {A : OPAC.Fibre.World X} {h : Nat} {b : Int} {u : OPAC.Fibre.Bij X X},
+  0 < b → OPAC.Fibre.Short A h b u → ∃ C, OPAC.Fibre.finite C ∧ A.n = OPAC.Fibre.expand h b C ∧ ∀ (j : Int), 0 ≤ C j
+'OPAC.Fibre.forcedQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Recover.lean OPAC.Fibre.forcedQuotient TYPE #[OPAC.Fibre.World, Nat, Int, OPAC.Fibre.Bij, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, OPAC.Fibre.Short, Exists, And, OPAC.Fibre.finite, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, LE.le, Int.instLEInt] BODY #[OPAC.Fibre.World, Nat, Int, OPAC.Fibre.Bij, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, OPAC.Fibre.Short, OPAC.Fibre.drops, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, Nat.cast, instNatCastInt, OPAC.Fibre.finite, Exists.casesOn, OPAC.Fibre.limit, OPAC.Fibre.dropsFinite, Exists.intro, instAddNat, Int.natAbs, Or, Neg.neg, Int.instNegInt, Decidable.byContradiction, instDecidableOr, Int.decLt, Not, OPAC.Fibre.forcedQuotient._proof_1_1, LE.le, Int.instLEInt, OPAC.Fibre.numPos, OPAC.Fibre.World.toEnum, And, Eq, OPAC.Fibre.World.wt, OPAC.Fibre.isDrop, OPAC.Fibre.expand, OPAC.Fibre.total, List.range, instMulNat, instOfNatNat, OPAC.Fibre.byTerms, HSub.hSub, instHSub, Int.instSub, OPAC.Fibre.shift, Membership.mem, List, List.instMembership, instLTNat, Iff.mp, List.mem_range, Int.mul_le_mul_of_nonneg_right, Int.decLe, OPAC.Fibre.forcedQuotient._proof_1_2, Int.le_of_lt, OPAC.Fibre.forcedQuotient._proof_1_3, id, OPAC.Fibre.forcedQuotient._proof_1_4, Eq.mp, congrArg, Int.neg_mul, Eq.mpr, List.length, OPAC.Fibre.totalConst, Int.mul_zero, Eq.refl, OPAC.Fibre.World.n, And.intro, OPAC.Fibre.diffUnique, OPAC.Fibre.bounded, OPAC.Fibre.width, OPAC.Fibre.difference, OPAC.Fibre.conserve, Eq.trans, Int.add_mul, congr, Int.mul_assoc, Int.one_mul, Int.instDecidableEq, OPAC.Fibre.forcedQuotient._proof_1_5, OPAC.Fibre.forcedQuotient._proof_1_6, OPAC.Fibre.forcedQuotient._proof_1_7, Int.sub_add_cancel]
+@OPAC.Fibre.fullConjugacy : ∀ {X : Type} {A : OPAC.Fibre.World X} {h : Nat} {b : Int} {u v : OPAC.Fibre.Bij X X},
+  0 < b → OPAC.Fibre.Laws A h b u → OPAC.Fibre.Laws A h b v → ∃ r, ∀ (x : X), r.f (u.f x) = v.f (r.f x)
+'OPAC.Fibre.fullConjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Recover.lean OPAC.Fibre.fullConjugacy TYPE #[OPAC.Fibre.World, Nat, Int, OPAC.Fibre.Bij, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, OPAC.Fibre.Laws, Exists, OPAC.Fibre.World.Iso, Eq, OPAC.Fibre.Bij.f, OPAC.Fibre.World.Iso.toBij] BODY #[OPAC.Fibre.World, Nat, Int, OPAC.Fibre.Bij, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, OPAC.Fibre.Laws, Exists, OPAC.Fibre.World.Iso, Eq, OPAC.Fibre.Bij.f, OPAC.Fibre.World.Iso.toBij, OPAC.Fibre.turn, OPAC.Fibre.Top, Prod, OPAC.Fibre.Idx, OPAC.Fibre.slots, OPAC.Fibre.orbitWorld, OPAC.Fibre.World.Iso.back, OPAC.Fibre.recover, OPAC.Fibre.conjugacy, Eq.mp, congrArg, OPAC.Fibre.recoverTurn]
+@OPAC.Fibre.plainEnumeration : ∀ {X Y : Type} {A : OPAC.Fibre.World X} {B : OPAC.Fibre.World Y} {b : Int} {h : Nat},
+  0 < b →
+    A.n = OPAC.Fibre.expand h b B.n →
+      ∀ {n m : Nat},
+        OPAC.Fibre.limit A.n n →
+          OPAC.Fibre.limit B.n m →
+            OPAC.Fibre.Sized (OPAC.Fibre.Rotations Bool.false A h b)
+              (OPAC.Fibre.allFact A (OPAC.Fibre.span n) / OPAC.Fibre.allFact B (OPAC.Fibre.span m))
+'OPAC.Fibre.plainEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CountFormula.lean OPAC.Fibre.plainEnumeration TYPE #[OPAC.Fibre.World, Int, Nat, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, OPAC.Fibre.limit, OPAC.Fibre.Sized, OPAC.Fibre.Rotations, Bool.false, HDiv.hDiv, instHDiv, Nat.instDiv, OPAC.Fibre.allFact, OPAC.Fibre.span] BODY #[OPAC.Fibre.World, Int, Nat, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, OPAC.Fibre.limit, OPAC.Fibre.intervalEnumeration, Bool.false, of_eq_true, Bool, Bool.true, OPAC.Fibre.World.s, Eq.trans, False, True, implies_congr, Bool.false_eq_true, Eq.refl, false_implies]
+@OPAC.Fibre.reflectedEnumeration : ∀ {X Y : Type} {A : OPAC.Fibre.World X} {B : OPAC.Fibre.World Y} {b : Int} {h : Nat},
+  0 < b →
+    A.n = OPAC.Fibre.expand h b B.n →
+      A.s = B.s →
+        ∀ {n m : Nat},
+          OPAC.Fibre.limit A.n n →
+            OPAC.Fibre.limit B.n m →
+              OPAC.Fibre.Sized (OPAC.Fibre.Rotations Bool.true A h b)
+                (2 ^ (OPAC.Fibre.twins A - OPAC.Fibre.twins B) * OPAC.Fibre.fac (OPAC.Fibre.twins A) *
+                    OPAC.Fibre.posFact A n /
+                  (OPAC.Fibre.fac (OPAC.Fibre.twins B) * OPAC.Fibre.posFact B m))
+'OPAC.Fibre.reflectedEnumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CountFormula.lean OPAC.Fibre.reflectedEnumeration TYPE #[OPAC.Fibre.World, Int, Nat, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, OPAC.Fibre.World.s, OPAC.Fibre.limit, OPAC.Fibre.Sized, OPAC.Fibre.Rotations, Bool.true, HDiv.hDiv, instHDiv, Nat.instDiv, HMul.hMul, instHMul, instMulNat, HPow.hPow, instHPow, instPowNat, instNatPowNat, instOfNatNat, HSub.hSub, instHSub, instSubNat, OPAC.Fibre.twins, OPAC.Fibre.fac, OPAC.Fibre.posFact] BODY #[OPAC.Fibre.World, Int, Nat, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, OPAC.Fibre.World.s, OPAC.Fibre.limit, OPAC.Fibre.Sized, OPAC.Fibre.Rotations, Bool.true, HDiv.hDiv, instHDiv, Nat.instDiv, OPAC.Fibre.order, OPAC.Fibre.intervalEnumeration, Bool, LE.le, Int.instLEInt, OPAC.Fibre.atZero, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, Nat.cast, instNatCastInt, OPAC.Fibre.twins, OPAC.Fibre.twinsEq, HPow.hPow, instHPow, instPowNat, instNatPowNat, instOfNatNat, instMulNat, HSub.hSub, instHSub, instSubNat, Eq.mpr, instAddNat, id, congrArg, Eq.symm, Nat.pow_add, Decidable.byContradiction, instDecidableEqNat, Not, OPAC.Fibre.reflectedEnumeration._proof_1_1, Eq.refl, OPAC.Fibre.fixed, Int.toNat, instLTNat, OPAC.Fibre.fac, Nat.mul_pos, Nat.pow_pos, of_decide_eq_true, Nat.decLt, Decidable.decide, OPAC.Fibre.facPos, OPAC.Fibre.posFact, of_eq_true, Eq.trans, True, congr, ite, instDecidableEqBool, OPAC.Fibre.reflected, OPAC.Fibre.allFact, OPAC.Fibre.span, instDecidableTrue, ite.congr_simp, eq_self, congrFun', Nat.mul_comm, Nat.mul_left_comm, ite_true, Nat.mul_assoc, Eq.mp, Nat.mul_div_mul_left]
+@OPAC.Fibre.unrestricted : ∀ {X : Type} (A : OPAC.Fibre.World X) (h : Nat) (b : Int),
+  0 < b →
+    ∀ {C : Int → Int},
+      OPAC.Fibre.finite C →
+        A.n = OPAC.Fibre.expand h b C →
+          ((∃ u, OPAC.Fibre.Short A h b u ∧ ∀ (x : X) (k : Nat), OPAC.Fibre.run u.f x k = x ↔ k % (2 * h + 1) = 0) ↔
+            ∀ (m : Int), 0 ≤ C m)
+'OPAC.Fibre.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE IntervalActions.lean OPAC.Fibre.unrestricted TYPE #[OPAC.Fibre.World, Nat, Int, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, OPAC.Fibre.finite, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, Iff, Exists, OPAC.Fibre.Bij, And, OPAC.Fibre.Short, OPAC.Fibre.run, OPAC.Fibre.Bij.f, HMod.hMod, instHMod, Nat.instMod, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, instOfNatNat, LE.le, Int.instLEInt] BODY #[OPAC.Fibre.World, Nat, Int, LT.lt, Int.instLTInt, OfNat.ofNat, instOfNat, OPAC.Fibre.finite, Eq, OPAC.Fibre.World.n, OPAC.Fibre.expand, Iff.intro, Exists, OPAC.Fibre.Bij, And, OPAC.Fibre.Short, Iff, OPAC.Fibre.run, OPAC.Fibre.Bij.f, HMod.hMod, instHMod, Nat.instMod, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, instOfNatNat, LE.le, Int.instLEInt, Exists.casesOn, And.casesOn, OPAC.Fibre.drops, Int.instAdd, Int.instMul, Nat.cast, instNatCastInt, OPAC.Fibre.numPos, OPAC.Fibre.World.toEnum, OPAC.Fibre.World.wt, OPAC.Fibre.isDrop, Eq.mp, congrArg, Eq.trans, HSub.hSub, instHSub, Int.instSub, congrFun, OPAC.Fibre.dropValue, Int.add_sub_cancel, Neg.neg, Int.instNegInt, OPAC.Fibre.centerSymm, OPAC.Fibre.limit, OPAC.Fibre.Copy, OPAC.Fibre.centers, Prod, OPAC.Fibre.Idx, OPAC.Fibre.slots, id, Eq.mpr, OPAC.Fibre.slotsHist, OPAC.Fibre.centersHist, Eq.refl, OPAC.Fibre.DistEq, OPAC.Fibre.fit, Exists.intro, OPAC.Fibre.turn, And.intro, OPAC.Fibre.shortTurn, OPAC.Fibre.matchWeight, OPAC.Fibre.exactPeriod]
+@OPAC.Local.oddPath : ∀ {X : Type} (s : OPAC.Splice X) {x y : X},
+  s.Path x y → x ≠ y ∧ ∃ n, OPAC.Local.Counted s x y (2 * n + 1)
+'OPAC.Local.oddPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE LocalOrder.lean OPAC.Local.oddPath TYPE #[OPAC.Splice, OPAC.Splice.Path, And, Ne, Exists, Nat, OPAC.Local.Counted, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat] BODY #[OPAC.Splice, OPAC.Splice.Path, And.intro, Ne, Exists, Nat, OPAC.Local.Counted, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, Eq, Eq.ndrec, False, Bool, OPAC.Splice.sign, Bool.not, OPAC.Splice.opposite, Bool.casesOn, Bool.false, False.elim, Eq.mp, Eq.trans, Bool.true, congr, congrArg, Bool.not_false, Bool.false_eq_true, Eq.symm, Eq.refl, Bool.not_true, Bool.true_eq_false, OPAC.Splice.Path.rec, OPAC.Splice.b, OPAC.Splice.a, Exists.intro, OPAC.Local.Counted.last, Exists.casesOn, Eq.mpr, id, Decidable.byContradiction, instDecidableEqNat, Not, OPAC.Local.oddPath._proof_1_1, OPAC.Local.Counted.step]
+OPAC.Mixed.Series.Reindex.corrected : (i N : Int) →
+  OPAC.Match (OPAC.Mixed.Series.Reindex.correctedAt i N) OPAC.Mixed.Series.Reindex.correctedSign
+'OPAC.Mixed.Series.Reindex.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE MixedReindex.lean OPAC.Mixed.Series.Reindex.corrected TYPE #[Int, OPAC.Match, OPAC.Mixed.Series.Reindex.Corrected, OPAC.Mixed.Series.Reindex.correctedAt, OPAC.Mixed.Series.Reindex.correctedSign] BODY #[Int, OPAC.transport, OPAC.Mixed.Series.Reindex.Corrected, OPAC.Mixed.Series.ProductTerm, OPAC.Mixed.Series.Reindex.correctedAt, OPAC.Mixed.Series.productSlice, OPAC.Mixed.Series.Family.mk, OfNat.ofNat, instOfNat, Bool.false, HMul.hMul, instHMul, Int.instMul, OPAC.Mixed.Series.Reindex.correctedSign, OPAC.Mixed.Series.productSign, OPAC.Mixed.Series.Reindex.contract, OPAC.Mixed.Series.Reindex.expand, OPAC.Mixed.Series.Reindex.correctedGo, OPAC.Mixed.Series.Reindex.correctedBack, OPAC.Mixed.Series.productTwo]
+OPAC.Mixed.Series.productOne : (i N : Int) →
+  OPAC.Match (OPAC.Mixed.Series.productSlice { k := 1, common := Bool.false } i (2 * N))
+    (OPAC.Mixed.Series.productSign { k := 1, common := Bool.false } i)
+'OPAC.Mixed.Series.productOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE MixedProduct.lean OPAC.Mixed.Series.productOne TYPE #[Int, OPAC.Match, OPAC.Mixed.Series.ProductTerm, OPAC.Mixed.Series.productSlice, OPAC.Mixed.Series.Family.mk, OfNat.ofNat, instOfNat, Bool.false, HMul.hMul, instHMul, Int.instMul, OPAC.Mixed.Series.productSign] BODY #[Int, OPAC.Mixed.Series.product, OPAC.Mixed.Series.Family.mk, OfNat.ofNat, instOfNat, Bool.false, OPAC.Mixed.Series.productOne._proof_1]
+OPAC.Mixed.Series.productTwo : (i N : Int) →
+  OPAC.Match (OPAC.Mixed.Series.productSlice { k := 2, common := Bool.false } i (2 * N))
+    (OPAC.Mixed.Series.productSign { k := 2, common := Bool.false } i)
+'OPAC.Mixed.Series.productTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE MixedProduct.lean OPAC.Mixed.Series.productTwo TYPE #[Int, OPAC.Match, OPAC.Mixed.Series.ProductTerm, OPAC.Mixed.Series.productSlice, OPAC.Mixed.Series.Family.mk, OfNat.ofNat, instOfNat, Bool.false, HMul.hMul, instHMul, Int.instMul, OPAC.Mixed.Series.productSign] BODY #[Int, OPAC.Mixed.Series.product, OPAC.Mixed.Series.Family.mk, OfNat.ofNat, instOfNat, Bool.false, OPAC.Mixed.Series.productTwo._proof_1]
+@OPAC.Splice.splice : ∀ {α : Type} (s : OPAC.Splice α) {x : α},
+  s.b x = x → ∃ y, s.Path x y ∧ s.Path y x ∧ s.b y = y ∧ s.sign y = !s.sign x ∧ ∀ (z : α), s.Path x z → y = z
+'OPAC.Splice.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Splice.lean OPAC.Splice.splice TYPE #[OPAC.Splice, Eq, OPAC.Splice.b, Exists, And, OPAC.Splice.Path, Bool, OPAC.Splice.sign, Bool.not] BODY #[OPAC.Splice, Eq, OPAC.Splice.b, Exists.casesOn, OPAC.Splice.Path, Exists, And, Bool, OPAC.Splice.sign, Bool.not, OPAC.Splice.existsPath, Exists.intro, And.intro, OPAC.Splice.finishPath, And.left, OPAC.Splice.Chain, OPAC.Splice.reverse, And.right, OPAC.Splice.opposite, OPAC.Splice.only]
+OPAC.Tail.centralBound : ∀ (N p : Nat),
+  OPAC.Tail.admissible N p →
+    if N ≤ 2 * p + p / 2 + 2 then OPAC.Tail.centred N p 0 = ↑(OPAC.Tail.s N)
+    else ↑(OPAC.Tail.s N) + 2 ≤ OPAC.Tail.centred N p 0
+'OPAC.Tail.centralBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE RankConclusion.lean OPAC.Tail.centralBound TYPE #[Nat, OPAC.Tail.admissible, ite, LE.le, instLENat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, HDiv.hDiv, instHDiv, Nat.instDiv, Nat.decLe, Eq, Int, OPAC.Tail.centred, instOfNat, Nat.cast, instNatCastInt, OPAC.Tail.s, Int.instLEInt, Int.instAdd] BODY #[Nat, OPAC.Tail.admissible, OPAC.Tail.centralEstimate, OPAC.Tail.rankMonotone]
+OPAC.Tail.exactSix : ∀ (N p : Nat),
+  OPAC.Tail.admissible N p →
+    (OPAC.Tail.centred N p 0 = ↑(OPAC.Tail.s N) ↔ p = 5 ∧ (N = 4 ∨ N = 9 ∨ N = 14) ∨ p = 7 ∧ (N = 5 ∨ N = 12 ∨ N = 19))
+'OPAC.Tail.exactSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE RankConclusion.lean OPAC.Tail.exactSix TYPE #[Nat, OPAC.Tail.admissible, Iff, Eq, Int, OPAC.Tail.centred, OfNat.ofNat, instOfNat, Nat.cast, instNatCastInt, OPAC.Tail.s, Or, And, instOfNatNat] BODY #[Nat, OPAC.Tail.admissible, OPAC.Tail.equalityCases, OPAC.Tail.rankMonotone]
+OPAC.Tail.integerTailBound : ∀ (N t : Int),
+  16000 ≤ N →
+    N ≤ 2 * t + 24 →
+      ↑(OPAC.Tail.P t.toNat) - 2 * ↑(OPAC.Tail.P (t - 1).toNat) + ↑(OPAC.Tail.P (t - 2).toNat) > ↑(OPAC.Tail.s N.toNat)
+'OPAC.Tail.integerTailBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE TailBound.lean OPAC.Tail.integerTailBound TYPE #[Int, LE.le, Int.instLEInt, OfNat.ofNat, instOfNat, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, GT.gt, Int.instLTInt, HSub.hSub, instHSub, Int.instSub, Nat.cast, instNatCastInt, OPAC.Tail.P, Int.toNat, OPAC.Tail.s] BODY #[Int, LE.le, Int.instLEInt, OfNat.ofNat, instOfNat, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, GT.gt, Int.instLTInt, OPAC.Tail.g, Int.toNat, Nat.cast, instNatCastInt, OPAC.Tail.s, OPAC.Tail.tailBound, Decidable.byContradiction, Nat, instLENat, instOfNatNat, Nat.decLe, Not, OPAC.Tail.integerTailBound._proof_1_1, instAddNat, instMulNat, OPAC.Tail.integerTailBound._proof_1_2, Eq.mpr, HSub.hSub, instHSub, Int.instSub, OPAC.Tail.P, instSubNat, id, Eq, congrArg, instDecidableEqNat, OPAC.Tail.integerTailBound._proof_1_3, OPAC.Tail.integerTailBound._proof_1_4]
+OPAC.Tail.modifiedAction : ∀ (N p : Nat) (ok : OPAC.Tail.admissible N p),
+  ∃ u,
+    OPAC.Fibre.Laws
+      (OPAC.Tail.rankWorld N (Decidable.byContradiction fun a => OPAC.Tail.modifiedIntervals._proof_1 N p ok a)) (p / 2)
+      1 u
+'OPAC.Tail.modifiedAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE RankConclusion.lean OPAC.Tail.modifiedAction TYPE #[Nat, OPAC.Tail.admissible, Exists, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Fibre.Laws, OPAC.Tail.rankWorld, Decidable.byContradiction, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Nat.decLe, Not, OPAC.Tail.modifiedIntervals._proof_1, HDiv.hDiv, instHDiv, Nat.instDiv, Int, instOfNat] BODY #[Nat, OPAC.Tail.admissible, OPAC.Tail.actionAll, OPAC.Tail.rankMonotone]
+OPAC.Tail.modifiedIntervals : ∀ (N p : Nat) (ok : OPAC.Tail.admissible N p),
+  OPAC.Fibre.Intervals
+    (OPAC.Tail.rankWorld N (Decidable.byContradiction fun a => OPAC.Tail.modifiedIntervals._proof_1 N p ok a)) (p / 2) 1
+'OPAC.Tail.modifiedIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE RankConclusion.lean OPAC.Tail.modifiedIntervals TYPE #[Nat, OPAC.Tail.admissible, OPAC.Fibre.Intervals, OPAC.Port.Part, OPAC.Tail.rankWorld, Decidable.byContradiction, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Nat.decLe, Not, OPAC.Tail.modifiedIntervals._proof_1, HDiv.hDiv, instHDiv, Nat.instDiv, Int, instOfNat] BODY #[Nat, OPAC.Tail.admissible, OPAC.Tail.intervalsAll, OPAC.Tail.rankMonotone]
+OPAC.Tail.quotientBound : ∀ (N p : Nat),
+  OPAC.Tail.admissible N p → (∀ (i : Int), 0 ≤ OPAC.Tail.centred N p i) ∧ ↑(OPAC.Tail.s N) ≤ OPAC.Tail.centred N p 0
+'OPAC.Tail.quotientBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE RankConclusion.lean OPAC.Tail.quotientBound TYPE #[Nat, OPAC.Tail.admissible, And, Int, LE.le, Int.instLEInt, OfNat.ofNat, instOfNat, OPAC.Tail.centred, Nat.cast, instNatCastInt, OPAC.Tail.s] BODY #[Nat, OPAC.Tail.admissible, OPAC.Tail.coefficients, OPAC.Tail.rankMonotone]
+OPAC.Tail.secondDifference : ∀ (t : Nat),
+  3 ≤ t → (OPAC.Tail.targets t).length + 2 * OPAC.Tail.P (t - 1) = OPAC.Tail.P t + OPAC.Tail.P (t - 2)
+'OPAC.Tail.secondDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE TailCounts.lean OPAC.Tail.secondDifference TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Eq, HAdd.hAdd, instHAdd, instAddNat, List.length, OPAC.Shape, OPAC.Tail.targets, HMul.hMul, instHMul, instMulNat, OPAC.Tail.P, HSub.hSub, instHSub, instSubNat] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Eq, OPAC.Tail.P, HAdd.hAdd, instHAdd, instAddNat, HSub.hSub, instHSub, instSubNat, List.length, OPAC.Shape, OPAC.Tail.bare, OPAC.Tail.bareCount, OPAC.Tail.targets, OPAC.Tail.targetCount, Decidable.byContradiction, Nat.decLe, Not, OPAC.Tail.secondDifference._proof_1_1, HMul.hMul, instHMul, instMulNat, instDecidableEqNat, OPAC.Tail.secondDifference._proof_1_4, Eq.mp, congrArg, OPAC.Tail.secondDifference._proof_1_2, OPAC.Tail.secondDifference._proof_1_3]
+@OPAC.Variation.Perm.crankAllSteps : ∀ {h n k : Nat} (v : 2 ≤ n),
+  1 ≤ k →
+    h = 2 ∧ n = 5 * k + 4 ∨ h = 3 ∧ n = 7 * k + 5 ∨ h = 5 ∧ n = 11 * k + 6 →
+      OPAC.Variation.Perm.AllSteps (OPAC.Crank.ordinary v) h (OPAC.Variation.crankE k)
+'OPAC.Variation.Perm.crankAllSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE VariationFull.lean OPAC.Variation.Perm.crankAllSteps TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Or, And, Eq, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.Variation.Perm.AllSteps, OPAC.Port.Part, OPAC.Crank.ordinary, OPAC.Variation.crankE] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Or, And, Eq, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.Variation.Perm.allSteps, OPAC.Port.Part, OPAC.Crank.ordinary, OPAC.Variation.crankE, Decidable.byContradiction, instDecidableOr, instDecidableEqNat, Not, OPAC.Variation.Perm.crankAllSteps._proof_1_1, OPAC.Variation.Perm.crankFree, OPAC.Fibre.Bij, And.left, OPAC.Variation.Perm.Laws, OPAC.Variation.Perm.Lower, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.period, OPAC.Variation.Perm.OtherLower, OPAC.Variation.Perm.Simultaneous, OPAC.Variation.Perm.crankSharp, And.right]
+@OPAC.Variation.Perm.crankLiteral : ∀ {p b k n : Nat} (v : 2 ≤ n),
+  OPAC.Crank.Tail.listed p b k n →
+    ((∃ F,
+        OPAC.Variation.Perm.Advance (OPAC.Crank.Tail.family v p b) (p / 2) b F ∧
+          ∀ (x : OPAC.Port.Part n), OPAC.Variation.Perm.Progression (OPAC.Crank.Tail.family v p b) (p / 2) b F x) ↔
+      k ≠ 1)
+'OPAC.Variation.Perm.crankLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE VariationProgression.lean OPAC.Variation.Perm.crankLiteral TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.listed, Iff, Exists, OPAC.Fibre.Bij, OPAC.Port.Part, And, OPAC.Variation.Perm.Advance, OPAC.Crank.Tail.family, HDiv.hDiv, instHDiv, Nat.instDiv, OPAC.Variation.Perm.Progression, Ne] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.listed, OPAC.Variation.Perm.Strides, HDiv.hDiv, instHDiv, Nat.instDiv, id, Decidable.byContradiction, Or, And, Eq, instDecidableOr, instDecidableAnd, instDecidableEqNat, Not, OPAC.Variation.Perm.crankLiteral._proof_1_1, Eq.mpr, Iff, Exists, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Advance, OPAC.Crank.Tail.family, OPAC.Variation.Perm.Progression, Ne, OPAC.Fibre.Laws, Nat.cast, Int, instNatCastInt, congrArg, Eq.symm, propext, OPAC.Crank.Tail.crankIntervals, Iff.intro, Exists.casesOn, And.casesOn, Exists.intro, OPAC.Variation.Perm.periodProgression, OPAC.Fibre.finite, OPAC.Crank.Tail.quotient, OPAC.Fibre.World.n, OPAC.Fibre.expand, Int.instLEInt, instOfNat, OPAC.Crank.Tail.deficit, HSub.hSub, instHSub, Int.instSub, OPAC.Tail.s, OPAC.Crank.Tail.quotientData, OPAC.Crank.Tail.row, HMod.hMod, instHMod, Nat.instMod, OPAC.Variation.Perm.crankLiteral._proof_1_2, LT.lt, Int.instLTInt, Int.decLt, OPAC.Variation.Perm.crankLiteral._proof_1_3, OPAC.Fibre.World, Nonempty, OPAC.Fibre.Layout, OPAC.Fibre.Intervals, Iff.mpr, OPAC.Fibre.World.s, OPAC.Fibre.criterion, Eq.mp, OPAC.Fibre.actionCriterion, Nonempty.casesOn, OPAC.Fibre.turn, OPAC.Fibre.World.Iso.toBij, Prod, OPAC.Fibre.Idx, OPAC.Fibre.slots, And.intro, OPAC.Variation.Perm.lawAdvance, OPAC.Fibre.turnLaws, OPAC.Variation.Perm.layoutProg]
+@OPAC.Variation.Perm.crankPowers : ∀ {n k h : Nat} (v : 2 ≤ n),
+  1 ≤ k →
+    h = 2 ∧ n = 5 * k + 4 ∨ h = 3 ∧ n = 7 * k + 5 ∨ h = 5 ∧ n = 11 * k + 6 →
+      ∃ F l,
+        OPAC.Variation.Perm.Attains l (OPAC.Variation.crankE k) ∧
+          (∀ (x : OPAC.Port.Part n) (t : Nat), OPAC.Fibre.run F.f x t = x ↔ t % OPAC.Variation.Perm.period h = 0) ∧
+            ∀ (a : Nat),
+              2 ≤ a →
+                a ≤ OPAC.Variation.Perm.period h - 2 →
+                  OPAC.Variation.Perm.OtherSharp (OPAC.Crank.ordinary v) h a (OPAC.Fibre.power F a) ∧
+                    ∀ (x : OPAC.Port.Part n) (t : Nat),
+                      OPAC.Fibre.run (OPAC.Fibre.power F a).f x t = x ↔ t % OPAC.Variation.Perm.period h = 0
+'OPAC.Variation.Perm.crankPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CrankSharp.lean OPAC.Variation.Perm.crankPowers TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Or, And, Eq, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, Exists, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Laws, OPAC.Crank.ordinary, OPAC.Variation.Perm.Attains, OPAC.Variation.crankE, Iff, OPAC.Fibre.run, OPAC.Fibre.Bij.f, HMod.hMod, instHMod, Nat.instMod, OPAC.Variation.Perm.period, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.OtherSharp, OPAC.Fibre.power] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Or, And, Eq, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, Exists.casesOn, OPAC.Fibre.Bij, OPAC.Port.Part, Exists, OPAC.Variation.Perm.Laws, OPAC.Crank.ordinary, OPAC.Variation.Perm.Attains, OPAC.Variation.crankE, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.period, OPAC.Variation.Perm.OtherSharp, OPAC.Fibre.power, OPAC.Variation.Perm.Simultaneous, Iff, OPAC.Fibre.run, OPAC.Fibre.Bij.f, HMod.hMod, instHMod, Nat.instMod, And.right, OPAC.Variation.Perm.OtherLower, OPAC.Variation.Perm.Lower, OPAC.Variation.Perm.crankSharp, And.casesOn, Exists.intro, And.intro, OPAC.Variation.Perm.firstPeriod, OPAC.Variation.Perm.otherPeriod, Decidable.byContradiction, instDecidableOr, instDecidableEqNat, Not, OPAC.Variation.Perm.crankPowers._proof_1_1, And.left, OPAC.Variation.Perm.Advance, OPAC.Variation.Perm.Spread, Int, Int.instAdd, OPAC.Variation.Perm.modulus, instOfNat, OPAC.Variation.Perm.Jumps, Max.max, Int.instMax, Nat.cast, instNatCastInt, Int.instSub, OPAC.Variation.Perm.Cost, Int.instMul, HDiv.hDiv, instHDiv, Int.instDiv, List.length, OPAC.Fibre.Enum.all, OPAC.Fibre.World.toEnum]
+@OPAC.Variation.Perm.crankSharp : ∀ {n k h : Nat} (v : 2 ≤ n),
+  1 ≤ k →
+    h = 2 ∧ n = 5 * k + 4 ∨ h = 3 ∧ n = 7 * k + 5 ∨ h = 5 ∧ n = 11 * k + 6 →
+      (∀ {F : OPAC.Fibre.Bij (OPAC.Port.Part n) (OPAC.Port.Part n)}
+          (l : OPAC.Variation.Perm.Laws (OPAC.Crank.ordinary v) h F),
+          OPAC.Variation.Perm.Lower l (OPAC.Variation.crankE k)) ∧
+        (∀ (a : Nat),
+            2 ≤ a → a ≤ OPAC.Variation.Perm.period h - 2 → OPAC.Variation.Perm.OtherLower (OPAC.Crank.ordinary v) h a) ∧
+          OPAC.Variation.Perm.Simultaneous (OPAC.Crank.ordinary v) h (OPAC.Variation.crankE k)
+'OPAC.Variation.Perm.crankSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CrankSharp.lean OPAC.Variation.Perm.crankSharp TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Or, And, Eq, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Laws, OPAC.Crank.ordinary, OPAC.Variation.Perm.Lower, OPAC.Variation.crankE, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.period, OPAC.Variation.Perm.OtherLower, OPAC.Variation.Perm.Simultaneous] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Or, And, Eq, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, And.intro, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Laws, OPAC.Crank.ordinary, OPAC.Variation.Perm.Lower, OPAC.Variation.crankE, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.period, OPAC.Variation.Perm.OtherLower, OPAC.Variation.Perm.Simultaneous, And.left, OPAC.Variation.Perm.crankNecessary, And.right, OPAC.Variation.Perm.crankAttainment, OPAC.Crank.Tail.decreasing]
+@OPAC.Variation.Perm.crankZeroBoth : ∀ {h n : Nat},
+  h = 2 ∧ n = 4 ∨ h = 3 ∧ n = 5 ∨ h = 5 ∧ n = 6 →
+    ∀ (v : 2 ≤ n),
+      OPAC.Variation.Perm.ExactBoth (OPAC.Crank.ordinary v) h (if h = 2 then 8 else if h = 3 then 10 else 12)
+        (if h = 2 then 6 else if h = 3 then 8 else 12) (if h = 2 then 24 else if h = 3 then 36 else 40)
+'OPAC.Variation.Perm.crankZeroBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE VariationFull.lean OPAC.Variation.Perm.crankZeroBoth TYPE #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, LE.le, instLENat, OPAC.Variation.Perm.ExactBoth, OPAC.Port.Part, OPAC.Crank.ordinary, ite, Int, instDecidableEqNat, instOfNat] BODY #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, LE.le, instLENat, OPAC.Variation.Perm.smallBoth, OPAC.Port.Part, OPAC.Crank.ordinary, ite, Int, instDecidableEqNat, instOfNat, Eq.mpr, OPAC.Variation.Perm.Full, OPAC.Variation.Perm.Scores, List.map, OPAC.Shape, OPAC.Variation.crank, OPAC.parts, id, congrArg, List, OPAC.Variation.Perm.crankScores, Or.casesOn, And.casesOn, Eq.ndrec, OPAC.Variation.Perm.crankZeroBoth._proof_1_1, Eq.symm, OPAC.Variation.Perm.crankZeroBoth._proof_1_2, OPAC.Variation.Perm.crankZeroBoth._proof_1_3, OPAC.Variation.Perm.kZero]
+@OPAC.Variation.Perm.deficitLiteral : ∀ {p b n : Nat} (v : 2 ≤ n),
+  OPAC.Crank.Tail.listed p b 1 n → OPAC.Variation.Perm.RepairLiteral (OPAC.Crank.Tail.family v p b) (p / 2) b
+'OPAC.Variation.Perm.deficitLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE VariationProgression.lean OPAC.Variation.Perm.deficitLiteral TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.listed, OPAC.Variation.Perm.RepairLiteral, OPAC.Port.Part, OPAC.Crank.Tail.family, HDiv.hDiv, instHDiv, Nat.instDiv] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.listed, OPAC.Variation.Perm.Strides, HDiv.hDiv, instHDiv, Nat.instDiv, id, Decidable.byContradiction, Or, And, Eq, instDecidableOr, instDecidableAnd, instDecidableEqNat, Not, OPAC.Variation.Perm.deficitLiteral._proof_1_1, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Advance, OPAC.Crank.Tail.family, Exists, OPAC.Variation.Perm.Progression, Classical.byContradiction, Iff.mp, Ne, OPAC.Variation.Perm.crankLiteral, Exists.intro, And.intro, rfl, And.casesOn, OPAC.Variation.Perm.StrideLaws, Nat.cast, Int, instNatCastInt, OPAC.Variation.Perm.OffOne, OPAC.Variation.Perm.Spread, HMul.hMul, instHMul, Int.instMul, HAdd.hAdd, instHAdd, Int.instAdd, OPAC.Variation.Perm.modulus, instOfNat, OPAC.Variation.Perm.Jumps, Int.instLEInt, OPAC.Fibre.width, Int.natAbs, HSub.hSub, instHSub, Int.instSub, OPAC.Fibre.World.wt, OPAC.Fibre.Bij.f, OPAC.Variation.Perm.Repair, OPAC.Variation.Perm.RepairLiteral, OPAC.Variation.Perm.deficitRepair, Exists.casesOn, OPAC.Variation.Perm.SameClass, OPAC.Variation.Perm.strideEquiv, OPAC.Variation.Perm.OneGap, OPAC.Variation.Perm.fromOffOne, And.right, Iff.mpr]
+@OPAC.Variation.Perm.deficitRepair : ∀ {n p b : Nat} (v : 2 ≤ n),
+  OPAC.Crank.Tail.listed p b 1 n → OPAC.Variation.Perm.Repair (OPAC.Crank.Tail.family v p b) (p / 2) ↑b
+'OPAC.Variation.Perm.deficitRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE CrankSharp.lean OPAC.Variation.Perm.deficitRepair TYPE #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.listed, OPAC.Variation.Perm.Repair, OPAC.Port.Part, OPAC.Crank.Tail.family, HDiv.hDiv, instHDiv, Nat.instDiv, Nat.cast, Int, instNatCastInt] BODY #[Nat, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Crank.Tail.listed, And.casesOn, OPAC.Variation.Perm.Repair, OPAC.Port.Part, OPAC.Crank.adjusted, of_decide_eq_true, Nat.decLe, id, Eq, Bool, Decidable.decide, Bool.true, Eq.refl, Int, instOfNat, And, OPAC.Crank.ordinary, OPAC.Crank.Tail.family, HDiv.hDiv, instHDiv, Nat.instDiv, Nat.cast, instNatCastInt, OPAC.Variation.Perm.fourRepairs, Or.casesOn, Or, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, Eq.ndrec, Eq.symm]
+@OPAC.Variation.Perm.rankAllSteps : ∀ {h n k : Nat},
+  h = 2 ∧ n = 5 * k + 4 ∨ h = 3 ∧ n = 7 * k + 5 →
+    OPAC.Variation.Perm.AllSteps (OPAC.Crank.rankWorld n) h (OPAC.Variation.rankE (OPAC.Variation.Perm.modulus h) n)
+'OPAC.Variation.Perm.rankAllSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE VariationFull.lean OPAC.Variation.Perm.rankAllSteps TYPE #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.Variation.Perm.AllSteps, OPAC.Port.Part, OPAC.Crank.rankWorld, OPAC.Variation.rankE, OPAC.Variation.Perm.modulus] BODY #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.Variation.Perm.allSteps, OPAC.Port.Part, OPAC.Crank.rankWorld, OPAC.Variation.rankE, OPAC.Variation.Perm.modulus, Decidable.byContradiction, instDecidableOr, instDecidableEqNat, Not, OPAC.Variation.Perm.rankAllSteps._proof_1_1, OPAC.Variation.Perm.rankFree, OPAC.Fibre.Bij, And.left, OPAC.Variation.Perm.Laws, OPAC.Variation.Perm.Lower, LE.le, instLENat, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.period, OPAC.Variation.Perm.OtherLower, OPAC.Variation.Perm.Simultaneous, OPAC.Variation.Perm.rankSharp, And.right]
+@OPAC.Variation.Perm.rankPowers : ∀ {h n k : Nat},
+  h = 2 ∧ n = 5 * k + 4 ∨ h = 3 ∧ n = 7 * k + 5 →
+    ∃ F l,
+      OPAC.Variation.Perm.Attains l (OPAC.Variation.rankE (OPAC.Variation.Perm.modulus h) n) ∧
+        (∀ (x : OPAC.Port.Part n) (t : Nat), OPAC.Fibre.run F.f x t = x ↔ t % OPAC.Variation.Perm.period h = 0) ∧
+          ∀ (a : Nat),
+            2 ≤ a →
+              a ≤ OPAC.Variation.Perm.period h - 2 →
+                OPAC.Variation.Perm.OtherSharp (OPAC.Crank.rankWorld n) h a (OPAC.Fibre.power F a) ∧
+                  ∀ (x : OPAC.Port.Part n) (t : Nat),
+                    OPAC.Fibre.run (OPAC.Fibre.power F a).f x t = x ↔ t % OPAC.Variation.Perm.period h = 0
+'OPAC.Variation.Perm.rankPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE RankConclusion.lean OPAC.Variation.Perm.rankPowers TYPE #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, Exists, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Laws, OPAC.Crank.rankWorld, OPAC.Variation.Perm.Attains, OPAC.Variation.rankE, OPAC.Variation.Perm.modulus, Iff, OPAC.Fibre.run, OPAC.Fibre.Bij.f, HMod.hMod, instHMod, Nat.instMod, OPAC.Variation.Perm.period, LE.le, instLENat, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.OtherSharp, OPAC.Fibre.power] BODY #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, Exists.casesOn, OPAC.Fibre.Bij, OPAC.Port.Part, Exists, OPAC.Variation.Perm.Laws, OPAC.Crank.rankWorld, OPAC.Variation.Perm.Attains, OPAC.Variation.rankE, OPAC.Variation.Perm.modulus, LE.le, instLENat, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.period, OPAC.Variation.Perm.OtherSharp, OPAC.Fibre.power, OPAC.Variation.Perm.Simultaneous, Iff, OPAC.Fibre.run, OPAC.Fibre.Bij.f, HMod.hMod, instHMod, Nat.instMod, And.right, OPAC.Variation.Perm.OtherLower, OPAC.Variation.Perm.Lower, OPAC.Variation.Perm.rankSharp, And.casesOn, Exists.intro, And.intro, OPAC.Variation.Perm.firstPeriod, OPAC.Variation.Perm.otherPeriod, Decidable.byContradiction, instDecidableOr, instDecidableEqNat, Not, OPAC.Variation.Perm.rankPowers._proof_1_1, And.left, OPAC.Variation.Perm.Advance, OPAC.Variation.Perm.Spread, Int, Int.instAdd, instOfNat, OPAC.Variation.Perm.Jumps, Max.max, Int.instMax, Nat.cast, instNatCastInt, Int.instSub, OPAC.Variation.Perm.Cost, Int.instMul, HDiv.hDiv, instHDiv, Int.instDiv, List.length, OPAC.Fibre.Enum.all, OPAC.Fibre.World.toEnum]
+@OPAC.Variation.Perm.rankSharp : ∀ {h n k : Nat},
+  h = 2 ∧ n = 5 * k + 4 ∨ h = 3 ∧ n = 7 * k + 5 →
+    (∀ {F : OPAC.Fibre.Bij (OPAC.Port.Part n) (OPAC.Port.Part n)}
+        (l : OPAC.Variation.Perm.Laws (OPAC.Crank.rankWorld n) h F),
+        OPAC.Variation.Perm.Lower l (OPAC.Variation.rankE (OPAC.Variation.Perm.modulus h) n)) ∧
+      (∀ (a : Nat),
+          2 ≤ a → a ≤ OPAC.Variation.Perm.period h - 2 → OPAC.Variation.Perm.OtherLower (OPAC.Crank.rankWorld n) h a) ∧
+        OPAC.Variation.Perm.Simultaneous (OPAC.Crank.rankWorld n) h
+          (OPAC.Variation.rankE (OPAC.Variation.Perm.modulus h) n)
+'OPAC.Variation.Perm.rankSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE RankConclusion.lean OPAC.Variation.Perm.rankSharp TYPE #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Laws, OPAC.Crank.rankWorld, OPAC.Variation.Perm.Lower, OPAC.Variation.rankE, OPAC.Variation.Perm.modulus, LE.le, instLENat, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.period, OPAC.Variation.Perm.OtherLower, OPAC.Variation.Perm.Simultaneous] BODY #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, And.intro, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Laws, OPAC.Crank.rankWorld, OPAC.Variation.Perm.Lower, OPAC.Variation.rankE, OPAC.Variation.Perm.modulus, LE.le, instLENat, HSub.hSub, instHSub, instSubNat, OPAC.Variation.Perm.period, OPAC.Variation.Perm.OtherLower, OPAC.Variation.Perm.Simultaneous, And.left, OPAC.Tail.RankDecreasing, OPAC.Variation.Perm.rankMinima, And.right, OPAC.Tail.rankMonotone]
+@OPAC.Variation.Perm.singleSharp : ∀ {h n k : Nat},
+  h = 2 ∧ n = 5 * k + 4 ∨ h = 3 ∧ n = 7 * k + 5 →
+    (∃ F l, OPAC.Variation.Perm.Exceptions l = 1) ∧
+      ∀ {F : OPAC.Fibre.Bij (OPAC.Port.Part n) (OPAC.Port.Part n)}
+        (l : OPAC.Variation.Perm.Laws (OPAC.Crank.rankWorld n) h F),
+        1 ≤ OPAC.Variation.Perm.Exceptions l ∧
+          (OPAC.Variation.Perm.Exceptions l = 1 →
+            ∀ (b : Int), OPAC.Variation.Perm.Spread (OPAC.Crank.rankWorld n) F b ↔ 2 * ↑n - 2 ≤ b)
+'OPAC.Variation.Perm.singleSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE RankConclusion.lean OPAC.Variation.Perm.singleSharp TYPE #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, Exists, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Laws, OPAC.Crank.rankWorld, Int, OPAC.Variation.Perm.Exceptions, instOfNat, LE.le, Int.instLEInt, Iff, OPAC.Variation.Perm.Spread, HSub.hSub, instHSub, Int.instSub, Int.instMul, Nat.cast, instNatCastInt] BODY #[Nat, Or, And, Eq, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, And.intro, Exists, OPAC.Fibre.Bij, OPAC.Port.Part, OPAC.Variation.Perm.Laws, OPAC.Crank.rankWorld, Int, OPAC.Variation.Perm.Exceptions, instOfNat, LE.le, Int.instLEInt, Iff, OPAC.Variation.Perm.Spread, HSub.hSub, instHSub, Int.instSub, Int.instMul, Nat.cast, instNatCastInt, OPAC.Variation.Perm.oneExists, OPAC.Tail.rankMonotone, OPAC.Variation.Perm.oneNecessary]

@@ -1,0 +1,43 @@
+OPAC.Grid.OPAC5 : ∀ (k : Nat), OPAC.Grid.Laws 5 (5 * k + 4)
+'OPAC.Grid.OPAC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE GridMain.lean OPAC.Grid.OPAC5 TYPE #[Nat, OPAC.Grid.Laws, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat] BODY #[Nat, OPAC.Grid.direct, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, Or.inl, And, Eq, HMod.hMod, instHMod, Nat.instMod, And.intro, rfl, Decidable.byContradiction, instDecidableEqNat, Not, OPAC.Grid.OPAC5._proof_1_1]
+OPAC.Grid.OPAC7 : ∀ (k : Nat), OPAC.Grid.Laws 7 (7 * k + 5)
+'OPAC.Grid.OPAC7' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE GridMain.lean OPAC.Grid.OPAC7 TYPE #[Nat, OPAC.Grid.Laws, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat] BODY #[Nat, OPAC.Grid.direct, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, Or.inr, And, Eq, HMod.hMod, instHMod, Nat.instMod, And.intro, rfl, Decidable.byContradiction, instDecidableEqNat, Not, OPAC.Grid.OPAC7._proof_1_1]
+OPAC.Grid.Sample.nineCounts : have A := OPAC.Grid.tableCap 5 9 0;
+have B := OPAC.Grid.tableCap 5 9 1;
+A [] = 6 ∧
+  A [Bool.false, Bool.false] = 6 ∧
+    A [Bool.true, Bool.false, Bool.false] = 1 ∧
+      List.map (fun k => B (List.replicate k Bool.false)) (List.range 8) = [6, 6, 5, 5, 5, 4, 2, 1]
+'OPAC.Grid.Sample.nineCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE SmallOrbit.lean OPAC.Grid.Sample.nineCounts TYPE #[List, Bool, Nat, OPAC.Grid.tableCap, OfNat.ofNat, instOfNatNat, Int, instOfNat, And, Eq, List.nil, List.cons, Bool.false, Bool.true, List.map, List.replicate, List.range] BODY #[OPAC.Grid.Sample.nineCounts._proof_1_1]
+@OPAC.Grid.between : ∀ {p n : Nat},
+  OPAC.Grid.Prog p n →
+    ∀ (r t : Int) (x : OPAC.Shape),
+      OPAC.Grid.validInput p n r x →
+        OPAC.Grid.validInput p n t (OPAC.Grid.transport p n r t x) ∧
+          OPAC.Grid.transport p n t r (OPAC.Grid.transport p n r t x) = x
+'OPAC.Grid.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE GridMain.lean OPAC.Grid.between TYPE #[Nat, OPAC.Grid.Prog, Int, OPAC.Shape, OPAC.Grid.validInput, And, OPAC.Grid.transport, Eq] BODY #[Nat, OPAC.Grid.Prog, Int, OPAC.Shape, OPAC.Grid.validInput, OPAC.Grid.transfer, Decidable.byContradiction, Or, Eq, OfNat.ofNat, instOfNatNat, instDecidableOr, instDecidableEqNat, Not, OPAC.Grid.between._proof_1_1, OPAC.Grid.totals]
+@OPAC.Grid.ferrers : ∀ {p n : Nat},
+  OPAC.Grid.Prog p n →
+    OPAC.Grid.Laws p n ∧
+      ∀ (x : OPAC.Shape),
+        OPAC.IsPart x →
+          List.sum x = n →
+            OPAC.conjugate (OPAC.Grid.forward p n (OPAC.conjugate x)) = OPAC.Grid.backward p n x ∧
+              ∀ (r : Fin p),
+                ∃ k,
+                  OPAC.rankMod p (OPAC.Grid.iterate (OPAC.Grid.forward p n) x ↑k) = ↑r ∧
+                    ∀ (j : Fin p), OPAC.rankMod p (OPAC.Grid.iterate (OPAC.Grid.forward p n) x ↑j) = ↑r → j = k
+'OPAC.Grid.ferrers' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Ferrers.lean OPAC.Grid.ferrers TYPE #[Nat, OPAC.Grid.Prog, And, OPAC.Grid.Laws, OPAC.Shape, OPAC.IsPart, Eq, List.sum, instAddNat, Zero.ofOfNat0, instOfNatNat, OPAC.conjugate, OPAC.Grid.forward, OPAC.Grid.backward, Fin, Exists, OPAC.rankMod, OPAC.Grid.iterate, Fin.val] BODY #[Nat, OPAC.Grid.Prog, And.intro, OPAC.Grid.Laws, OPAC.Shape, OPAC.IsPart, Eq, List.sum, instAddNat, Zero.ofOfNat0, instOfNatNat, And, OPAC.conjugate, OPAC.Grid.forward, OPAC.Grid.backward, Fin, Exists, OPAC.rankMod, OPAC.Grid.iterate, Fin.val, OPAC.Grid.direct, OPAC.Grid.mirrorInverse, OPAC.Grid.once]
+@OPAC.Grid.notSorted : ∀ {p n : Nat},
+  OPAC.Grid.Prog p n →
+    9 ≤ n →
+      ∃ x y,
+        OPAC.Grid.validInput p n 0 x ∧
+          OPAC.Grid.validInput p n 0 y ∧ x < y ∧ OPAC.Grid.forward p n y < OPAC.Grid.forward p n x
+'OPAC.Grid.notSorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE GridResults.lean OPAC.Grid.notSorted TYPE #[Nat, OPAC.Grid.Prog, LE.le, instLENat, OfNat.ofNat, instOfNatNat, Exists, OPAC.Shape, And, OPAC.Grid.validInput, Int, instOfNat, LT.lt, List.instLT, instLTNat, OPAC.Grid.forward] BODY #[Nat, OPAC.Grid.Prog, LE.le, instLENat, OfNat.ofNat, instOfNatNat, OPAC.Grid.inversionBeyondFirst, Decidable.byContradiction, Or, Eq, instDecidableOr, instDecidableEqNat, Not, OPAC.Grid.notSorted._proof_1_1, OPAC.Grid.totals]

@@ -1,4 +1,4 @@
-"""Check the identities and examples on the OPAC-009 page. The finite test of the theorem itself is research/opac/opac-009/check-opac-009.py."""
+"""Check the identities and examples on the OPAC-009 page. The finite test of the theorem itself is research/opac-009/check-opac-009.py."""
 from collections import Counter
 from itertools import combinations
 from fractions import Fraction

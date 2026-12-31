@@ -404,9 +404,6 @@ def register(slug, m, pictures):
         if about: t = t.replace(f'</a> · {escape(about)}</p>', f'</a> · {escape(meta)}</p>')
         t = t.replace(escape(was), escape(title))
     page.write_text(t, encoding='utf-8')
-    for notes in ROOT.glob(f'research/*/{slug}/README.md'):
-        t = notes.read_text(encoding='utf-8')
-        notes.write_text(re.sub(r'\[[^\]]*\](\(https://simonrj\.github\.io/read/%s\.html\))' % slug, lambda x: '['+title+']'+x[1], t), encoding='utf-8')
 
 
 def main(slugs):

@@ -225,7 +225,7 @@ def build(problems):
     proofs = [p for p in problems if p['leanStatus']!='none']
     write('/lean/','lean','Lean projects · '+NAME,
           'What has been proved in Lean 4 for each problem, in words and in maths, with the assumptions, the files and the proof itself.',
-          f'<h1>Lean projects</h1><p>{len(proofs)} of the {total} problems have a Lean proof or a Lean project to read. The page needs JavaScript to show them. The source is in <a href="https://github.com/SimonRJ/lean-proofs">lean-proofs</a> and in the projects linked from each problem.</p><ul>'+
+          f'<h1>Lean projects</h1><p>{len(proofs)} of the {total} problems have a Lean proof or a Lean project to read. The page needs JavaScript to show them. The source is in <a href="https://github.com/SimonRJ/simonrj.github.io/tree/main/research">the research folders</a> and in the projects linked from each problem.</p><ul>'+
           ''.join(f'<li><a href="/lean/#{p["id"].lower()}">{esc(p["id"])} · {titles.html(p["title"])}</a> — {esc(p["leanLabel"])}</li>\n' for p in proofs)+'</ul>')
     for p in problems:
         paths.append(p['page'])

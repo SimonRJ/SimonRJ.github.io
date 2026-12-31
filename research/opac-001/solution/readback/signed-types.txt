@@ -1,0 +1,185 @@
+OPAC.Bridge.signedBridge : ∀ (x : OPAC.Bridge.Raw),
+  OPAC.Bridge.legal x →
+    OPAC.Bridge.legal (OPAC.Bridge.mate x) ∧
+      OPAC.Bridge.mate (OPAC.Bridge.mate x) = x ∧
+        OPAC.Bridge.energy (OPAC.Bridge.mate x) = OPAC.Bridge.energy x ∧
+          OPAC.Bridge.color (OPAC.Bridge.mate x) % 2 ≠ OPAC.Bridge.color x % 2
+'OPAC.Bridge.signedBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Bridge.lean OPAC.Bridge.signedBridge TYPE #[OPAC.Bridge.Raw, OPAC.Bridge.legal, And, OPAC.Bridge.mate, Eq, Int, OPAC.Bridge.energy, Ne, HMod.hMod, instHMod, Int.instMod, OPAC.Bridge.color, OfNat.ofNat, instOfNat] BODY #[OPAC.Bridge.Raw, OPAC.Bridge.legal, And.casesOn, OPAC.Bridge.good, OPAC.Bridge.unpack, And, Eq, OPAC.Bridge.pack, Int, OPAC.Bridge.energy, OPAC.Bridge.wt, OPAC.Bridge.color, OPAC.Bridge.col, OPAC.Bridge.mate, Ne, HMod.hMod, instHMod, Int.instMod, OfNat.ofNat, instOfNat, OPAC.Bridge.up, OPAC.Bridge.move, OPAC.Bridge.State, OPAC.Bridge.OK, OPAC.Bridge.moveSpec, OPAC.Bridge.down, id, And.intro, Eq.mpr, congrArg, Eq.refl, Eq.trans, Eq.mp, Eq.symm]
+OPAC.Cell.first : (i n : Int) → OPAC.Cell.Solved 1 i n
+'OPAC.Cell.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Slice.lean OPAC.Cell.first TYPE #[Int, OPAC.Cell.Solved, OfNat.ofNat, instOfNat] BODY #[Int, Nat, LT.lt, Int.instLTInt, Nat.cast, instNatCastInt, OPAC.Cell.Solved, OfNat.ofNat, instOfNat, Nat.recAux, instOfNatNat, OPAC.Cell.negative, HAdd.hAdd, instHAdd, instAddNat, dite, LE.le, Int.instLEInt, Int.decLe, OPAC.Ways.mpr, OPAC.Cell.nxt, Int.instAdd, OPAC.Lattice.shift, OPAC.Cell.both, OPAC.Cell.first._proof_6, Not, HSub.hSub, instHSub, Int.instSub, HMul.hMul, instHMul, Int.instMul, OPAC.Ways.mp, OPAC.Cell.first._proof_7, Eq.mp, OPAC.Cell.first._proof_8, OPAC.Cell.first._proof_9, Int.toNat, OPAC.Cell.first._proof_10]
+OPAC.Cell.flat : (r n : Int) → r = 1 ∨ r = 2 → OPAC.Match (OPAC.Cell.group 3 r n 0) OPAC.Cell.color
+'OPAC.Cell.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Flat.lean OPAC.Cell.flat TYPE #[Int, Or, Eq, OfNat.ofNat, instOfNat, OPAC.Match, OPAC.Cell, OPAC.Cell.group, OPAC.Cell.color] BODY #[Int, Or, Eq, OfNat.ofNat, instOfNat, OPAC.combine, OPAC.Cell, Bool, OPAC.Cell.group, OPAC.Cell.color, OPAC.Cell.lane, OPAC.transport, OPAC.Bridge.Raw, And, OPAC.Cell.rawP, OPAC.Cell.isCone, OPAC.Cell.rawC, OPAC.Cell.raw3, OPAC.Cell.three, OPAC.Cell.flat._proof_2, OPAC.Cell.flat._proof_3, OPAC.Cell.rawMatch]
+OPAC.Cell.functional : (k i n : Int) → OPAC.Match (OPAC.Cell.obs k i n) (OPAC.Cell.signed k)
+'OPAC.Cell.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Cells.lean OPAC.Cell.functional TYPE #[Int, OPAC.Match, Prod, Bool, OPAC.Cell, OPAC.Cell.obs, OPAC.Cell.signed] BODY #[Int, OPAC.transport, Prod, Bool, OPAC.Cell, OPAC.Network.Node, OPAC.Cell.obs, OPAC.Cell.ext, OPAC.Cell.signed, OPAC.Network.sign, OPAC.Cell.send, OPAC.Cell.ret, OPAC.Cell.encode, OPAC.Cell.decode, OPAC.Network.path]
+OPAC.Cell.halfSpec : ∀ (k : Int) (x : OPAC.Cell),
+  OPAC.Cell.valid k x →
+    k = 2 ∨ k = 3 ∧ x.index % 3 ≠ 0 →
+      OPAC.Cell.valid k (OPAC.Cell.half k x) ∧
+        OPAC.Cell.half k (OPAC.Cell.half k x) = x ∧
+          (OPAC.Cell.half k x).color % 2 ≠ x.color % 2 ∧
+            ((OPAC.Cell.half k x).index - x.index) % k = 0 ∧
+              k * (OPAC.Cell.half k x).energy + 2 * (OPAC.Cell.half k x).index = k * x.energy + 2 * x.index
+'OPAC.Cell.halfSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Weighted.lean OPAC.Cell.halfSpec TYPE #[Int, OPAC.Cell, OPAC.Cell.valid, Or, Eq, OfNat.ofNat, instOfNat, And, Ne, HMod.hMod, instHMod, Int.instMod, OPAC.Cell.index, OPAC.Cell.half, OPAC.Cell.color, HSub.hSub, instHSub, Int.instSub, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, OPAC.Cell.energy] BODY #[Int, OPAC.Cell, OPAC.Cell.valid, Or, Eq, OfNat.ofNat, instOfNat, And, Ne, HMod.hMod, instHMod, Int.instMod, OPAC.Cell.index, OPAC.Cell.casesOn, OPAC.Cell.half, OPAC.Cell.color, HSub.hSub, instHSub, Int.instSub, HAdd.hAdd, instHAdd, Int.instAdd, HMul.hMul, instHMul, Int.instMul, OPAC.Cell.energy, Bool, OPAC.Shape, OPAC.Cell.f, Eq.ndrec, And.casesOn, OPAC.Network.copies, OPAC.IsPart, OPAC.Intervals.reduced, OPAC.rank, Prod.snd, OPAC.Cell.pairF, Prod.fst, Prod, Prod.mk, OPAC.Lattice.T, OPAC.Cell.pairFgood, Decidable.byContradiction, LT.lt, Int.instLTInt, Int.decLt, Not, OPAC.Cell.halfSpec._proof_1_1, Eq.mpr, True, Nat.cast, instNatCastInt, List.sum, Nat, instAddNat, Zero.ofOfNat0, instOfNatNat, id, congrArg, congrFun', Eq.trans, congr, eq_self, And.intro, True.intro, OPAC.Cell.halfSpec._proof_1_3, Eq.symm, OPAC.Tiles.Tag, OPAC.Cell.h, Or.casesOn, Exists, OPAC.Cell.rotate2, Exists.casesOn, Eq.refl, _private.Weighted.0.OPAC.Cell.rotate2.match_1.splitter, OPAC.Cell.rotate2.match_1, ite, GE.ge, Int.instLEInt, Int.decLe, OPAC.Cell.terms, Decidable.decide, OPAC.Tiles.Tag.hi, OPAC.Tiles.instDecidableEqTag, Neg.neg, Int.instNegInt, OPAC.Tiles.Tag.lo, dite, Bool.true, instDecidableEqBool, OPAC.Cell.chart, Bool.false, GT.gt, Int.natAbs, funext, ite_eq_left, Exists.intro, rfl, ite_eq_right, ite_congr, False, OPAC.Cell.rotate2Spec, Int.instDecidableEq, OPAC.Cell.halfSpec._proof_1_5, OPAC.Cell.rotate3, OPAC.Tiles.Tag.casesOn, OPAC.Tiles.Tag.q, OPAC.Tiles.Tag.c, OPAC.Tiles.Tag.dp, OPAC.Tiles.Tag.qp, OPAC.Tiles.Tag.dm, OPAC.Tiles.Tag.qm, OPAC.Cell.rotate3Spec]
+OPAC.Cell.moveGroup : (k i n : Int) → k = 2 ∨ k = 3 ∧ i % 3 ≠ 0 → OPAC.Match (OPAC.Cell.group k i n 2) OPAC.Cell.color
+'OPAC.Cell.moveGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Groups.lean OPAC.Cell.moveGroup TYPE #[Int, Or, Eq, OfNat.ofNat, instOfNat, And, Ne, HMod.hMod, instHMod, Int.instMod, OPAC.Match, OPAC.Cell, OPAC.Cell.group, OPAC.Cell.color] BODY #[Int, Or, Eq, OfNat.ofNat, instOfNat, And, Ne, HMod.hMod, instHMod, Int.instMod, OPAC.Match.mk, OPAC.Cell, OPAC.Cell.group, OPAC.Cell.color, OPAC.Cell.half, OPAC.Cell.moveGroup._proof_6]
+OPAC.Cell.second : (i n : Int) → OPAC.Cell.Solved 2 i n
+'OPAC.Cell.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Groups.lean OPAC.Cell.second TYPE #[Int, OPAC.Cell.Solved, OfNat.ofNat, instOfNat] BODY #[Int, Nat, LT.lt, Int.instLTInt, Nat.cast, instNatCastInt, OPAC.Cell.Solved, OfNat.ofNat, instOfNat, Nat.recAux, instOfNatNat, OPAC.Cell.negative, HAdd.hAdd, instHAdd, instAddNat, OPAC.Cell.peel, OPAC.Cell.second._proof_3, OPAC.Cell.second._proof_4, OPAC.Cell.moveGroup, OPAC.Cell.second._proof_5, Ne, Int.instAdd, OPAC.Lattice.T, HMul.hMul, instHMul, Int.instMul, OPAC.Lattice.twoDrop, HSub.hSub, instHSub, Int.instSub, OPAC.Ways.mp, OPAC.Cell.reduceTwo, OPAC.Cell.second._proof_6, Eq.mpr, OPAC.Cell.second._proof_7, Eq.mp, OPAC.Cell.second._proof_8, Int.toNat, OPAC.Cell.second._proof_9, OPAC.Cell.second._proof_10]
+OPAC.Cell.threeSignedIdentities : (k i n : Int) → k = 1 ∨ k = 2 ∨ k = 3 → OPAC.Cell.Solved k i n
+'OPAC.Cell.threeSignedIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Third.lean OPAC.Cell.threeSignedIdentities TYPE #[Int, Or, Eq, OfNat.ofNat, instOfNat, OPAC.Cell.Solved] BODY #[Int, Or, Eq, OfNat.ofNat, instOfNat, dite, OPAC.Cell.Solved, Int.instDecidableEq, Eq.ndrec, OPAC.Cell.first, OPAC.Cell.threeSignedIdentities._proof_2, Not, OPAC.Cell.second, OPAC.Cell.threeSignedIdentities._proof_3, OPAC.Cell.threeSignedIdentities._proof_4, OPAC.Cell.third, OPAC.Cell.threeSignedIdentities._proof_5]
+OPAC.Network.path : (k i n : Int) →
+  OPAC.Match (fun x => OPAC.Network.fiber k i n x ∧ OPAC.Network.mirror k i x = x) OPAC.Network.sign
+'OPAC.Network.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Functional.lean OPAC.Network.path TYPE #[Int, OPAC.Match, OPAC.Network.Node, And, OPAC.Network.fiber, Eq, OPAC.Network.mirror, OPAC.Network.sign] BODY #[Int, OPAC.matchSplice, OPAC.Network.Node, OPAC.Network.instDecidableEqNode, OPAC.Network.fiber, OPAC.Network.instDecidablePredNodeFiber, OPAC.Network.sign, OPAC.Network.main, OPAC.Network.mirror, OPAC.Network.small, OPAC.Network.path._proof_1, OPAC.Network.path._proof_2]
+OPAC.Port.Audit.directTrace : OPAC.Port.Audit.actual = OPAC.Port.Audit.row0 ∧
+  OPAC.Port.Audit.proposals OPAC.Port.Audit.actual =
+      [([8, 1], 2), ([2, 2, 2, 1, 1, 1], 0), ([4, 3, 2], 1), ([3, 1, 1, 1, 1, 1, 1], 1), ([4, 3, 2], 3),
+        ([3, 1, 1, 1, 1, 1, 1], 2)] ∧
+    OPAC.Port.Audit.accepts (OPAC.Port.Audit.proposals OPAC.Port.Audit.actual) =
+        [([8, 1], 2), ([2, 2, 2, 1, 1, 1], 0), ([4, 3, 2], 1), ([3, 1, 1, 1, 1, 1, 1], 1)] ∧
+      [OPAC.Port.Audit.wire 5 0, OPAC.Port.Audit.wire 3 3] = [([4, 3, 2], 3), ([4, 4, 1], 4)] ∧
+        [OPAC.Port.Audit.wire 6 0, OPAC.Port.Audit.wire 4 2, OPAC.Port.Audit.wire 2 1, OPAC.Port.Audit.wire 4 3,
+              OPAC.Port.Audit.wire 2 2] =
+            [([3, 1, 1, 1, 1, 1, 1], 2), ([2, 2, 2, 1, 1, 1], 1), ([3, 1, 1, 1, 1, 1, 1], 3), ([2, 2, 2, 1, 1, 1], 2),
+              ([5, 2, 1, 1], 0)] ∧
+          ((OPAC.Port.Audit.row0[5]?.getD []).all fun z => z.fst != [5, 2, 1, 1]) = Bool.true
+'OPAC.Port.Audit.directTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectNine.lean OPAC.Port.Audit.directTrace TYPE #[And, Eq, List, OPAC.Port.Label, OPAC.Port.Audit.actual, OPAC.Port.Audit.row0, OPAC.Port.Audit.proposals, List.cons, Prod, Nat, Prod.mk, OfNat.ofNat, instOfNatNat, List.nil, OPAC.Port.Audit.accepts, OPAC.Port.Audit.wire, Bool, List.all, Option.getD, GetElem?.getElem?, LT.lt, instLTNat, List.length, List.instGetElem?NatLtLength, bne, List.instBEq, instBEqOfDecidableEq, instDecidableEqNat, Prod.fst, OPAC.Shape, Bool.true] BODY #[Eq.mpr, And, Eq, List, OPAC.Port.Label, OPAC.Port.Audit.actual, OPAC.Port.Audit.row0, OPAC.Port.Audit.proposals, List.cons, Prod, Nat, Prod.mk, OfNat.ofNat, instOfNatNat, List.nil, OPAC.Port.Audit.accepts, OPAC.Port.Audit.wire, Bool, List.all, Option.getD, GetElem?.getElem?, LT.lt, instLTNat, List.length, List.instGetElem?NatLtLength, bne, List.instBEq, instBEqOfDecidableEq, instDecidableEqNat, Prod.fst, OPAC.Shape, Bool.true, id, congrArg, OPAC.Port.Audit.table0, OPAC.Port.Audit.directTrace._proof_1_1]
+OPAC.Port.Audit.traceFour : OPAC.Port.Audit.local4 (Sum.inl ((-1, [2, 2]), 0)) =
+    Sum.inr (OPAC.Port.Audit.ent (-1) [2, 2] 1) ∧
+  OPAC.Port.Audit.outer4 (OPAC.Port.Audit.ent (-1) [2, 2] 1) = OPAC.Port.Audit.ent 0 [2, 2, 1] 1 ∧
+    OPAC.Port.Audit.local4 (Sum.inr (OPAC.Port.Audit.ent 0 [2, 2, 1] 1)) = Sum.inr (OPAC.Port.Audit.ent 0 [2, 2, 1] 2) ∧
+      OPAC.Port.Audit.outer4 (OPAC.Port.Audit.ent 0 [2, 2, 1] 2) = OPAC.Port.Audit.ent (-1) [3, 1] 2 ∧
+        OPAC.Port.Audit.local4 (Sum.inr (OPAC.Port.Audit.ent (-1) [3, 1] 2)) = Sum.inl ((-1, [3, 1]), 3) ∧
+          OPAC.Port.point Bool.false 4 0
+              (of_eq_true
+                (Eq.trans (ite_eq_right_of_eq_false (↑4 % 7 = 5) (↑4 % 5 = 4) Bool.false_eq_true) (eq_self 4)))
+              ([2, 2], 0) =
+            ([3, 1], 3)
+'OPAC.Port.Audit.traceFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE ExampleFour.lean OPAC.Port.Audit.traceFour TYPE #[And, Eq, Sum, OPAC.Port.Mark, OPAC.Port.EndPt, OPAC.Port.Audit.local4, Sum.inl, Prod.mk, OPAC.Port.Base, Nat, Int, OPAC.Shape, Neg.neg, Int.instNegInt, OfNat.ofNat, instOfNat, List.cons, instOfNatNat, List.nil, Sum.inr, OPAC.Port.Audit.ent, OPAC.Port.Audit.outer4, OPAC.Port.Label, OPAC.Port.point, Bool.false, of_eq_true, ite, Bool, Bool.true, instDecidableEqBool, HMod.hMod, instHMod, Int.instMod, Nat.cast, instNatCastInt, Eq.trans, True, ite_eq_right_of_eq_false, Bool.false_eq_true, eq_self, List] BODY #[OPAC.Port.Audit.traceFour._proof_1_1]
+@OPAC.Port.Direct.Dihedral.allIntegerAxes : ∀ {s : Bool} {n : Nat} (h : OPAC.Port.good s ↑n) (t : Int)
+  (x : OPAC.Port.Direct.Dihedral.SelfConj n),
+  ((OPAC.Port.Direct.Dihedral.fixedInteger h t).go x).val =
+    (OPAC.Port.Direct.system s n h).run x.val (OPAC.Port.Direct.Dihedral.intAxis s t)
+'OPAC.Port.Direct.Dihedral.allIntegerAxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectCounts.lean OPAC.Port.Direct.Dihedral.allIntegerAxes TYPE #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Port.Direct.Dihedral.SelfConj, Eq, OPAC.Port.Direct.Part, Subtype.val, OPAC.Port.Direct.Dihedral.power, OPAC.Port.Direct.transpose, OPAC.Port.Direct.Pairing.go, Subtype, OPAC.Port.Direct.Dihedral.fixedInteger, OPAC.Frame.run, OPAC.Port.Direct.Seed, OPAC.Port.Direct.modN, OPAC.Port.Direct.system, OPAC.Port.Direct.Dihedral.intAxis] BODY #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Port.Direct.Dihedral.SelfConj, Eq, OPAC.Port.Direct.Dihedral.intAxis, OPAC.Port.Direct.Dihedral.axis, Int.toNat, HMod.hMod, instHMod, Int.instMod, OPAC.Port.Direct.modN, Bool.casesOn, Bool.false, Eq.ndrec, Eq.mpr, HMul.hMul, instHMul, Int.instMul, OfNat.ofNat, instOfNat, Nat.instMod, instMulNat, instOfNatNat, id, congr, congrArg, ite, Bool.true, instDecidableEqBool, ite_eq_right_of_eq_false, Bool.false_eq_true, Eq.trans, congrFun', Decidable.byContradiction, instDecidableEqNat, Not, OPAC.Port.Direct.Dihedral.allIntegerAxes._proof_1_2, Eq.symm, ite_eq_left_of_eq_true, eq_self, OPAC.Port.Direct.Dihedral.allIntegerAxes._proof_1_3, Eq.refl, OPAC.Port.Direct.Part, Subtype.val, OPAC.Port.Direct.Dihedral.power, OPAC.Port.Direct.transpose, OPAC.Port.Direct.Pairing.go, Subtype, OPAC.Port.Direct.Dihedral.fixedInteger, OPAC.Frame.run, OPAC.Port.Direct.Seed, OPAC.Port.Direct.system, OPAC.Port.Direct.Dihedral.explicitRotation]
+@OPAC.Port.Direct.Dihedral.fixedInteger : {s : Bool} →
+  {n : Nat} →
+    (h : OPAC.Port.good s ↑n) →
+      (t : Int) →
+        OPAC.Port.Direct.Pairing (OPAC.Port.Direct.Dihedral.SelfConj n)
+          { x // OPAC.Port.Direct.Dihedral.power h t (OPAC.Port.Direct.transpose x) = x }
+'OPAC.Port.Direct.Dihedral.fixedInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectCounts.lean OPAC.Port.Direct.Dihedral.fixedInteger TYPE #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Port.Direct.Pairing, OPAC.Port.Direct.Dihedral.SelfConj, Subtype, OPAC.Port.Direct.Part, Eq, OPAC.Port.Direct.Dihedral.power, OPAC.Port.Direct.transpose] BODY #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Port.Direct.Dihedral.fixedBijection, Int.toNat, HMod.hMod, instHMod, Int.instMod, OPAC.Port.Direct.modN]
+OPAC.Port.Direct.Dihedral.orbitCounts : ∀ (s : Bool) (n : Nat),
+  OPAC.Port.good s ↑n →
+    (OPAC.Port.Direct.Dihedral.groupOf s n Ordering.eq).length = OPAC.Port.Direct.Dihedral.selfCount n ∧
+      (OPAC.Port.Direct.Dihedral.groupOf s n Ordering.lt).length =
+          ((OPAC.parts n).length / OPAC.Port.Direct.modN s - OPAC.Port.Direct.Dihedral.selfCount n) / 2 ∧
+        (OPAC.parts n).length =
+          (OPAC.Port.Direct.Dihedral.selfCount n + 2 * (OPAC.Port.Direct.Dihedral.groupOf s n Ordering.lt).length) *
+            OPAC.Port.Direct.modN s
+'OPAC.Port.Direct.Dihedral.orbitCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectCounts.lean OPAC.Port.Direct.Dihedral.orbitCounts TYPE #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, And, Eq, List.length, OPAC.Port.Direct.Seed, OPAC.Port.Direct.Dihedral.groupOf, Ordering.eq, OPAC.Port.Direct.Dihedral.selfCount, Ordering.lt, HDiv.hDiv, instHDiv, Nat.instDiv, HSub.hSub, instHSub, instSubNat, OPAC.Shape, OPAC.parts, OPAC.Port.Direct.modN, OfNat.ofNat, instOfNatNat, HMul.hMul, instHMul, instMulNat, HAdd.hAdd, instHAdd, instAddNat] BODY #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, Eq.mpr, And, Eq, List.length, OPAC.Port.Direct.Seed, OPAC.Port.Direct.Dihedral.groupOf, Ordering.eq, OPAC.Port.Direct.Dihedral.selfCount, Ordering.lt, HDiv.hDiv, instHDiv, Nat.instDiv, HSub.hSub, instHSub, instSubNat, OPAC.Shape, OPAC.parts, OPAC.Port.Direct.modN, OfNat.ofNat, instOfNatNat, HMul.hMul, instHMul, instMulNat, HAdd.hAdd, instHAdd, instAddNat, OPAC.Port.Direct.Dihedral.seeds, id, congrArg, OPAC.Port.Direct.Dihedral.partitionCount, Nat.mul_div_cancel, OPAC.Port.Direct.positive, OPAC.Port.Direct.Dihedral.splitCount, OPAC.Port.Direct.Dihedral.fixedCount, And.intro, rfl, Decidable.byContradiction, instDecidableEqNat, Not, OPAC.Port.Direct.Dihedral.orbitCounts._proof_1_1]
+OPAC.Port.Direct.OPAC5 : ∀ (k : Nat), OPAC.Port.Direct.Statement 5 (5 * k + 4) (OPAC.Port.Direct.turn5 k)
+'OPAC.Port.Direct.OPAC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectMain.lean OPAC.Port.Direct.OPAC5 TYPE #[Nat, OPAC.Port.Direct.Statement, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.Port.Direct.turn5] BODY #[Nat, OPAC.Port.Direct.complete, Bool.false, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, OPAC.Port.Direct.turn5._proof_1]
+OPAC.Port.Direct.OPAC7 : ∀ (k : Nat), OPAC.Port.Direct.Statement 7 (7 * k + 5) (OPAC.Port.Direct.turn7 k)
+'OPAC.Port.Direct.OPAC7' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectMain.lean OPAC.Port.Direct.OPAC7 TYPE #[Nat, OPAC.Port.Direct.Statement, OfNat.ofNat, instOfNatNat, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OPAC.Port.Direct.turn7] BODY #[Nat, OPAC.Port.Direct.complete, Bool.true, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, OPAC.Port.Direct.turn7._proof_1]
+OPAC.Port.Direct.adj : (s : Bool) →
+  (n : Nat) →
+    OPAC.Port.good s ↑n →
+      (r : Int) → OPAC.Port.Direct.Pairing (OPAC.Port.Direct.Fiber s n r) (OPAC.Port.Direct.Fiber s n (r + 1))
+'OPAC.Port.Direct.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectRank.lean OPAC.Port.Direct.adj TYPE #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Port.Direct.Pairing, OPAC.Port.Direct.Fiber, HAdd.hAdd, instHAdd, Int.instAdd, OfNat.ofNat, instOfNat] BODY #[Bool, Nat, OPAC.Port.good, Nat.cast, Int, instNatCastInt, OPAC.Match, OPAC.Shape, OPAC.Port.Direct.both, OPAC.Port.Direct.tone, OPAC.Port.Direct.raw, OPAC.Port.Direct.fiber, Eq, OfNat.ofNat, instOfNat, OPAC.Port.Direct.adj._proof_1, HAdd.hAdd, instHAdd, Int.instAdd, OPAC.Port.Direct.adj._proof_2, OPAC.Port.Direct.Fiber, OPAC.Match.run, Subtype.val, OPAC.Port.Direct.adj._proof_3, OPAC.Port.Direct.adj._proof_4, OPAC.Port.Direct.Pairing.mk, Subtype.mk, OPAC.Port.Direct.adj._proof_6, OPAC.Port.Direct.adj._proof_8]
+OPAC.Port.Direct.partsEq : ∀ (n : Nat) (x : OPAC.Shape), x ∈ OPAC.parts n ↔ OPAC.IsPart x ∧ List.sum x = n
+'OPAC.Port.Direct.partsEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE DirectMain.lean OPAC.Port.Direct.partsEq TYPE #[Nat, OPAC.Shape, Iff, Membership.mem, List, List.instMembership, OPAC.parts, And, OPAC.IsPart, Eq, List.sum, instAddNat, Zero.ofOfNat0, instOfNatNat] BODY #[Nat, OPAC.Shape, id, Iff, Membership.mem, List, List.instMembership, OPAC.parts, And, OPAC.IsPart, Eq, List.sum, instAddNat, Zero.ofOfNat0, instOfNatNat, Eq.mpr, OPAC.enumP, HAdd.hAdd, instHAdd, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, OPAC.Valid, congrArg, propext, OPAC.spec, Decidable.byContradiction, LT.lt, instLTNat, Nat.decLt, Not, OPAC.Port.Direct.partsEq._proof_1_1, Iff.intro, And.intro, And.left, LE.le, instLENat, OPAC.width, OPAC.cap, And.right, OPAC.mono, Nat.le_trans, OPAC.widthSum, Nat.le_of_eq]
+OPAC.Port.fiveLift : (k : Nat) →
+  (r : Int) →
+    OPAC.Lift (OPAC.Port.Fiber Bool.false (5 * k + 4) r) (OPAC.Port.Fiber Bool.false (5 * k + 4) (r + 1)) (Fin 5)
+'OPAC.Port.fiveLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Universal.lean OPAC.Port.fiveLift TYPE #[Nat, Int, OPAC.Lift, OPAC.Port.Fiber, Bool.false, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, Int.instAdd, instOfNat, Fin] BODY #[Nat, Int, OPAC.Port.universal, Bool.false, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, OPAC.Port.fiveLift._proof_1]
+OPAC.Port.labelledMatch : (s : Bool) →
+  (n : Nat) → (t : Int) → OPAC.Port.good s ↑n → OPAC.Match (OPAC.Port.pureP s n t) (OPAC.Port.pureC s t)
+'OPAC.Port.labelledMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Descent.lean OPAC.Port.labelledMatch TYPE #[Bool, Nat, Int, OPAC.Port.good, Nat.cast, instNatCastInt, OPAC.Match, OPAC.Port.Label, OPAC.Port.pureP, OPAC.Port.pureC] BODY #[Bool, Nat, Int, OPAC.Port.good, Nat.cast, instNatCastInt, OPAC.Port.boundedMatch, Nat.le_refl]
+OPAC.Port.pointLaws : ∀ (s : Bool) (n : Nat) (r : Int) (h : OPAC.Port.good s ↑n),
+  (∀ (x : OPAC.Port.Side s n r),
+      OPAC.Port.point s n r h (OPAC.Port.expose x) = OPAC.Port.expose ((OPAC.Port.universal s n r h).f x)) ∧
+    (∀ (y : OPAC.Port.Side s n (r + 1)),
+        OPAC.Port.point s n r h (OPAC.Port.expose y) = OPAC.Port.expose ((OPAC.Port.universal s n r h).g y)) ∧
+      (∀ (x : OPAC.Port.Label),
+          OPAC.Port.onSide s n r x →
+            OPAC.Port.onSide s n (r + 1) (OPAC.Port.point s n r h x) ∧
+              OPAC.Port.point s n r h (OPAC.Port.point s n r h x) = x) ∧
+        ∀ (y : OPAC.Port.Label),
+          OPAC.Port.onSide s n (r + 1) y →
+            OPAC.Port.onSide s n r (OPAC.Port.point s n r h y) ∧ OPAC.Port.point s n r h (OPAC.Port.point s n r h y) = y
+'OPAC.Port.pointLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Main.lean OPAC.Port.pointLaws TYPE #[Bool, Nat, Int, OPAC.Port.good, Nat.cast, instNatCastInt, And, OPAC.Port.Side, Eq, OPAC.Port.Label, OPAC.Port.point, OPAC.Port.expose, HAdd.hAdd, instHAdd, Int.instAdd, OfNat.ofNat, instOfNat, OPAC.Lift.f, OPAC.Port.Fiber, OPAC.Port.Ports, OPAC.Port.universal, OPAC.Lift.g, OPAC.Port.onSide] BODY #[Bool, Nat, Int, OPAC.Port.good, Nat.cast, instNatCastInt, And.intro, OPAC.Port.Side, Eq, OPAC.Port.Label, OPAC.Port.point, OPAC.Port.expose, HAdd.hAdd, instHAdd, Int.instAdd, OfNat.ofNat, instOfNat, OPAC.Lift.f, OPAC.Port.Fiber, OPAC.Port.Ports, OPAC.Port.universal, And, OPAC.Lift.g, OPAC.Port.onSide, rfl, OPAC.Lift, OPAC.Port.shown, OPAC.Port.restore, congrArg, OPAC.Lift.left, OPAC.Lift.right]
+OPAC.Port.sevenLift : (k : Nat) →
+  (r : Int) →
+    OPAC.Lift (OPAC.Port.Fiber Bool.true (7 * k + 5) r) (OPAC.Port.Fiber Bool.true (7 * k + 5) (r + 1)) (Fin 14)
+'OPAC.Port.sevenLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Universal.lean OPAC.Port.sevenLift TYPE #[Nat, Int, OPAC.Lift, OPAC.Port.Fiber, Bool.true, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, Int.instAdd, instOfNat, Fin] BODY #[Nat, Int, OPAC.Port.universal, Bool.true, HAdd.hAdd, instHAdd, instAddNat, HMul.hMul, instHMul, instMulNat, OfNat.ofNat, instOfNatNat, OPAC.Port.sevenLift._proof_1]
+@OPAC.Splice.splice : ∀ {α : Type} (s : OPAC.Splice α) {x : α},
+  s.b x = x → ∃ y, s.Path x y ∧ s.Path y x ∧ s.b y = y ∧ s.sign y = !s.sign x ∧ ∀ (z : α), s.Path x z → y = z
+'OPAC.Splice.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Splice.lean OPAC.Splice.splice TYPE #[OPAC.Splice, Eq, OPAC.Splice.b, Exists, And, OPAC.Splice.Path, Bool, OPAC.Splice.sign, Bool.not] BODY #[OPAC.Splice, Eq, OPAC.Splice.b, Exists.casesOn, OPAC.Splice.Path, Exists, And, Bool, OPAC.Splice.sign, Bool.not, OPAC.Splice.existsPath, Exists.intro, And.intro, OPAC.Splice.finishPath, And.left, OPAC.Splice.Chain, OPAC.Splice.reverse, And.right, OPAC.Splice.opposite, OPAC.Splice.only]
+@OPAC.Strip.combine : {X : Type} →
+  {d : Nat} →
+    {P : X → Prop} →
+      {c : X → Int} →
+        (a : OPAC.Strip.Net P c d) →
+          [DecidablePred P] → 0 < d → ((∃ x, P x) → OPAC.Match (OPAC.Strip.rest a) c) → OPAC.Match P c
+'OPAC.Strip.combine' depends on axioms: [propext, Quot.sound]
+SOURCE Direct.lean OPAC.Strip.combine TYPE #[Nat, Int, OPAC.Strip.Net, DecidablePred, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Exists, OPAC.Match, OPAC.Strip.rest] BODY #[Nat, Int, OPAC.Strip.Net, DecidablePred, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Exists, OPAC.Match, OPAC.Strip.rest, OPAC.Match.mk, ite, OPAC.Strip.hit, OPAC.Strip.instDecidablePredHit, OPAC.Strip.out, dite, OPAC.Match.run, OPAC.Strip.combine._proof_1, Not, OPAC.Strip.combine._proof_3]
+@OPAC.Strip.legal : ∀ {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d),
+  0 < d → ∀ (x : X), OPAC.Strip.port a x < d
+'OPAC.Strip.legal' depends on axioms: [propext, Quot.sound]
+SOURCE Direct.lean OPAC.Strip.legal TYPE #[Nat, Int, OPAC.Strip.Net, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, OPAC.Strip.port] BODY #[Nat, Int, OPAC.Strip.Net, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, id, OPAC.Strip.port, dite, ite, Eq, HMod.hMod, instHMod, Int.instMod, instOfNat, Int.instDecidableEq, Option.getD, List.find?, BEq.beq, instBEqOfDecidableEq, instDecidableEqNat, Prod.snd, OPAC.Match.run, Prod, OPAC.Strip.box, Prod.fst, Prod.mk, List.range, Eq.mpr, congrFun', congrArg, ite_eq_left, Not, ite_eq_right, Option.casesOn, Option, Option.none, Eq.ndrec, Eq.symm, Eq.refl, Option.some, Iff.mp, Membership.mem, List, List.instMembership, List.mem_range, List.mem_of_find?_eq_some]
+@OPAC.Strip.less : ∀ {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d)
+  [inst : DecidablePred P] {Q : X → Prop} (f : OPAC.Small Q),
+  (∀ (x : X), P x → Q x) → 0 < d → (∃ x, P x) → OPAC.Strip.size f (OPAC.Strip.rest a) < OPAC.Strip.size f P
+'OPAC.Strip.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Direct.lean OPAC.Strip.less TYPE #[Nat, Int, OPAC.Strip.Net, DecidablePred, OPAC.Small, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Exists, OPAC.Strip.size, OPAC.Strip.rest, OPAC.Strip.instDecidablePredRest] BODY #[Nat, Int, OPAC.Strip.Net, DecidablePred, OPAC.Small, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Exists, Exists.casesOn, And, OPAC.Strip.hit, OPAC.Strip.size, OPAC.Strip.rest, OPAC.Strip.instDecidablePredRest, OPAC.Strip.progress, And.casesOn, Membership.mem, List, List.instMembership, Exists.choose, Exists.choose_spec, id, List.rec, List.length, List.filter, Decidable.decide, List.nil, False.elim, Eq.mp, False, List.not_mem_nil._simp_1, List.cons, LE.le, instLENat, of_eq_true, Std.le_refl._simp_1, Std.instReflLeOfIsPreorder, Lean.Grind.instIsPreorderNat, Eq.mpr, ite, Eq, Bool, Bool.true, instDecidableEqBool, congr, congrArg, List.filter_cons, dite, congrFun', ite_eq_left, OPAC.Strip.less._proof_1_2, Not, ite_eq_right, OPAC.Strip.less._proof_1_3, True, Eq.trans, instDecidableTrue, Decidable.decide.congr_simp, eq_true, decide_eq_true_eq, Decidable.intro, Bool.and, instDecidableNot, OPAC.Strip.instDecidablePredHit, instDecidableAnd._proof_1, OPAC.Strip.less._proof_1_4, Or.casesOn, Or, Iff.mp, List.mem_cons, Eq.ndrec, Bool.not, HAdd.hAdd, instHAdd, instAddNat, funext, Bool.decide_and, decide_not, List.filter_cons_of_neg, Bool.false, decide_true, Bool.not_true, Bool.and_false, Bool.false_eq_true, not_false_eq_true, List.filter_cons_of_pos, eq_self, gt_iff_lt._simp_1, Decidable.byContradiction, Nat.decLt, OPAC.Strip.less._proof_1_5, OPAC.Strip.less._proof_1_6, OPAC.Strip.less._proof_1_7, OPAC.Strip.less._proof_1_8]
+@OPAC.Strip.pair : ∀ {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d),
+  0 < d →
+    ∀ (x : X),
+      P x →
+        OPAC.Strip.hit a x →
+          P (OPAC.Strip.out a x) ∧
+            OPAC.Strip.hit a (OPAC.Strip.out a x) ∧
+              OPAC.Strip.out a (OPAC.Strip.out a x) = x ∧ c (OPAC.Strip.out a x) % 2 ≠ c x % 2
+'OPAC.Strip.pair' depends on axioms: [propext, Quot.sound]
+SOURCE Direct.lean OPAC.Strip.pair TYPE #[Nat, Int, OPAC.Strip.Net, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, OPAC.Strip.hit, And, OPAC.Strip.out, Eq, Ne, HMod.hMod, instHMod, Int.instMod, instOfNat] BODY #[Nat, Int, OPAC.Strip.Net, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, OPAC.Strip.hit, And.casesOn, OPAC.Strip.box, OPAC.Match.run, Prod, Prod.fst, Prod.mk, OPAC.Strip.port, And, Eq, Ne, HMod.hMod, instHMod, Int.instMod, instOfNat, OPAC.Strip.out, OPAC.Match.spec, And.intro, Prod.snd, OPAC.Strip.legal, Eq.mpr, id, congrArg, Eq.symm, And.left, Eq.refl]
+@OPAC.Strip.progress : ∀ {X : Type} {d : Nat} {P : X → Prop} {c : X → Int} (a : OPAC.Strip.Net P c d),
+  0 < d → (∃ x, P x) → ∃ x, P x ∧ OPAC.Strip.hit a x
+'OPAC.Strip.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Direct.lean OPAC.Strip.progress TYPE #[Nat, Int, OPAC.Strip.Net, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Exists, And, OPAC.Strip.hit] BODY #[Nat, Int, OPAC.Strip.Net, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, Exists, Exists.casesOn, And, OPAC.Strip.hit, Ne, HMod.hMod, instHMod, Int.instMod, instOfNat, Eq, Prod.snd, OPAC.Match.run, Prod, OPAC.Strip.box, Prod.fst, Prod.mk, And.casesOn, OPAC.Match.spec, And.intro, dite, Int.instDecidableEq, Exists.intro, And.left, id, Eq.mp, Not, congrArg, And.right, OPAC.Strip.progress._proof_1_1, OPAC.Strip.port, OPAC.Strip.legal, OPAC.Strip.out, ite_eq_left, Decidable.byContradiction, OPAC.Strip.progress._proof_1_2, Option.getD, List.find?, BEq.beq, instBEqOfDecidableEq, instDecidableEqNat, List.range, Eq.mpr, ite, ite_eq_right, Option.casesOn, Option, Option.none, Eq.ndrec, Bool, Bool.true, Iff.mp, Membership.mem, List, List.instMembership, List.find?_eq_none, Iff.mpr, List.mem_range, False.elim, False, Eq.trans, True, congrFun', BEq.rfl, EquivBEq.toReflBEq, Std.LawfulBEqOrd.equivBEq, instOrdNat, Std.instLawfulBEqOrdOfLawfulOrderOrdOfLawfulOrderBEq, instLENat, Nat.instLawfulOrderOrd, Nat.instLawfulOrderBEq, Nat.instTransOrd, eq_self, not_true_eq_false, Eq.symm, Eq.refl, Option.some, List.find?_some, LawfulBEq.eq_of_beq, Std.LawfulBEqOrd.lawfulBEq, Nat.instLawfulEqOrd]
+@OPAC.Strip.shrink : {X : Type} →
+  {d : Nat} →
+    {P : X → Prop} →
+      {c : X → Int} →
+        (a : OPAC.Strip.Net P c d) →
+          [DecidablePred P] → [DecidableEq X] → 0 < d → OPAC.Small P → OPAC.Strip.Net (OPAC.Strip.rest a) c d
+'OPAC.Strip.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Direct.lean OPAC.Strip.shrink TYPE #[Nat, Int, OPAC.Strip.Net, DecidablePred, DecidableEq, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, OPAC.Small, OPAC.Strip.rest] BODY #[Nat, Int, OPAC.Strip.Net, DecidablePred, DecidableEq, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, OPAC.Small, OPAC.removeMatched, Prod, instDecidableEqProd, instDecidableEqNat, OPAC.Strip.box, OPAC.Strip.rest, OPAC.Strip.instDecidablePredProdNatBox, OPAC.Strip.instDecidablePredRest, Prod.fst, OPAC.Strip.shrink._proof_1, OPAC.Strip.shrink._proof_2, OPAC.Match.mk, And, Not, Prod.mk, OPAC.Strip.out, Prod.snd, OPAC.Strip.shrink._proof_3]
+@OPAC.Strip.solve : {X : Type} →
+  {d : Nat} →
+    {c : X → Int} →
+      [DecidableEq X] →
+        {Q P : X → Prop} →
+          [DecidablePred P] → OPAC.Strip.Net P c d → OPAC.Small Q → (∀ (x : X), P x → Q x) → 0 < d → OPAC.Match P c
+'OPAC.Strip.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Direct.lean OPAC.Strip.solve TYPE #[Nat, Int, DecidableEq, DecidablePred, OPAC.Strip.Net, OPAC.Small, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, OPAC.Match] BODY #[Nat, Int, DecidableEq, DecidablePred, OPAC.Strip.Net, OPAC.Small, LT.lt, instLTNat, OfNat.ofNat, instOfNatNat, OPAC.Strip.solve._unary, PSigma.mk, PSigma]

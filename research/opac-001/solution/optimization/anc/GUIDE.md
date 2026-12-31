@@ -1,0 +1,4 @@
+# Verification groups
+The accompanying top-level guide and verify.sh give the full build sequence. Use Lean 4.37.1 on Linux. The original partition development uses different import paths from the 51-module optimal group. Its central count and labelling libraries also support the mixed-orbit enumeration. The codecs, engine and alignment builds link the partition algorithms with their proofs. Keep their search path order unchanged.
+
+The earlier partition check is reproduced by the three scripts in partition. The final audit scans all five proof groups. Each component has been built from source and replayed by leanchecker. The verification record supplied with the release reports the declaration totals and readbacks for this revision. Read claims.tsv for the mapping between printed labels and formal statements.

@@ -918,8 +918,8 @@ window.PROBLEMS = [
 "sources": [
 "https://hexagonmath.org/2612.06793v1",
 "https://arxiv.org/abs/2612.39290",
-"https://github.com/SimonRJ/opac-001/blob/main/solution/manuscript/main.pdf",
-"https://github.com/SimonRJ/opac-001/tree/main/solution",
+"https://github.com/SimonRJ/simonrj.github.io/blob/main/research/opac-001/solution/manuscript/main.pdf",
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-001/solution",
 "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
 "https://arxiv.org/abs/2209.12239"
 ],
@@ -942,7 +942,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/opac-001/tree/main/solution/construction/anc/signed",
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-001/solution/construction/anc/signed",
 "leanPage": true
 }
 ],
@@ -956,7 +956,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Version 2 of the paper (24 December), source and complete verification",
-"href": "https://github.com/SimonRJ/opac-001/tree/main/solution"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-001/solution"
 },
 {
 "title": "Independent solution by Li, Lin and Zang (arXiv, same day)",
@@ -1216,7 +1216,7 @@ window.PROBLEMS = [
 "text": "S. Watts, OPAC-001 and Ramanujan’s partition congruences: explicit bijections, optimal rank and crank cycles, and formal verification, Hexagon preprint hexagon:2612.06793v1 (2026). https://hexagonmath.org/2612.06793v1",
 "bibtex": "@misc{Watts2026opac001,\n  author = {Watts, Simon},\n  title = {{OPAC}-001 and {R}amanujan's Partition Congruences: Explicit Bijections, Optimal Rank and Crank Cycles, and Formal Verification},\n  year = {2026},\n  howpublished = {Hexagon preprint hexagon:2612.06793v1},\n  note = {23 December 2026},\n  url = {https://hexagonmath.org/2612.06793v1}\n}",
 "url": "https://hexagonmath.org/2612.06793v1",
-"pdf": "https://raw.githubusercontent.com/SimonRJ/opac-001/main/solution/manuscript/main.pdf",
+"pdf": "https://simonrj.github.io/research/opac-001/solution/manuscript/main.pdf",
 "checked": true,
 "note": "Version 1, 23 Dec 2026; no DOI. Also on GitHub. Not refereed."
 },
@@ -1251,7 +1251,7 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/2209.12239",
-"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac/opac-002/project"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-002"
 ],
 "page": "/problems/opac-002.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
@@ -1300,7 +1300,7 @@ window.PROBLEMS = [
 "statement": "Theorem. For $n\\ge39$ and $0\\le m\\le n-3$, $$N(m,n)\\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton's conjecture holds: for all $n\\ge0$, $$\\frac{\\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\\qquad\\text{and}\\qquad\\frac{\\operatorname{Mrank}_{7n+5}(z)}{1+z+\\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.",
 "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
 "checked": true,
-"caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case. This library then wrote its own repair of the step, with a new error bound checked by interval arithmetic (research/opac/opac-002/project in the library's repository). The repair is not the authors' and has not been refereed. The check found no counterexample to the theorem."
+"caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case. This library then wrote its own repair of the step, with a new error bound checked by interval arithmetic (research/opac-002 in the library's repository). The repair is not the authors' and has not been refereed. The check found no counterexample to the theorem."
 }
 }
 },
@@ -1620,7 +1620,7 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/2610.28186",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-005"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-005"
 ],
 "page": "/problems/opac-005.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
@@ -1641,7 +1641,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-005"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-005"
 }
 ],
 "kind": "lean"
@@ -1756,7 +1756,7 @@ window.PROBLEMS = [
 "sources": [
 "https://doi.org/10.1016/j.jcta.2021.105542",
 "https://arxiv.org/abs/2006.12324",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-006"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-006"
 ],
 "page": "/problems/opac-006.html",
 "original": "https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/",
@@ -1777,7 +1777,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-006"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-006"
 }
 ],
 "kind": "lean"
@@ -1894,7 +1894,7 @@ window.PROBLEMS = [
 "sources": [
 "https://doi.org/10.1016/j.jcta.2021.105542",
 "https://arxiv.org/abs/2006.12324",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-007"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-007"
 ],
 "page": "/problems/opac-007.html",
 "original": "https://realopacblog.wordpress.com/2019/09/08/sorting-via-chip-firing/",
@@ -1915,7 +1915,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-007"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-007"
 }
 ],
 "kind": "lean"
@@ -2153,8 +2153,8 @@ window.PROBLEMS = [
 "https://github.com/pseudoeffective/opac009",
 "https://arxiv.org/abs/0903.2831v2",
 "https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/",
-"https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/opac/opac-009/check-opac-009.py",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-009"
+"https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/opac-009/check-opac-009.py",
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-009"
 ],
 "page": "/problems/opac-009.html",
 "original": "https://realopacblog.wordpress.com/2019/09/22/the-schur-cone-and-the-cone-of-log-concavity/",
@@ -2175,7 +2175,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-009"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-009"
 }
 ],
 "kind": "lean"
@@ -3511,7 +3511,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/pdf/2101.11078#page=17",
 "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-021"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-021"
 ],
 "page": "/problems/opac-021.html",
 "original": "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
@@ -3532,7 +3532,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-021"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-021"
 }
 ],
 "kind": "lean"
@@ -3648,7 +3648,7 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/2101.11078",
 "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-022"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-022"
 ],
 "page": "/problems/opac-022.html",
 "original": "https://realopacblog.wordpress.com/2019/11/24/a-localized-version-of-greenes-theorem/",
@@ -3669,7 +3669,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-022"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-022"
 }
 ],
 "kind": "lean"
@@ -4980,7 +4980,7 @@ window.PROBLEMS = [
 "sources": [
 "https://doi.org/10.5802/alco.352",
 "https://arxiv.org/abs/2305.17194",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-034"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-034"
 ],
 "page": "/problems/opac-034.html",
 "original": "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/",
@@ -5001,7 +5001,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-034"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-034"
 }
 ],
 "kind": "lean"
@@ -5121,7 +5121,7 @@ window.PROBLEMS = [
 "sources": [
 "https://doi.org/10.5802/alco.352",
 "https://arxiv.org/abs/2305.17194",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-035"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-035"
 ],
 "page": "/problems/opac-035.html",
 "original": "https://realopacblog.wordpress.com/2021/01/10/banff-louise-and-class-p-quivers/",
@@ -5142,7 +5142,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-035"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-035"
 }
 ],
 "kind": "lean"
@@ -5444,7 +5444,7 @@ window.PROBLEMS = [
 "sources": [
 "https://doi.org/10.5281/zenodo.25224583",
 "https://hexagonmath.org/2612.06810v1",
-"https://github.com/SimonRJ/lean-proofs/tree/main/opac-038",
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-038",
 "https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries"
 ],
 "page": "/problems/opac-038.html",
@@ -5466,7 +5466,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/opac-038"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-038"
 }
 ],
 "kind": "lean"
@@ -5487,7 +5487,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Slides · 8 pages",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/opac/opac-038/project/explainer/slides.pdf"
+"href": "https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/opac-038/explainer/slides.pdf"
 }
 ],
 "kind": "paper"
@@ -6165,7 +6165,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-05"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-05"
 }
 ],
 "kind": "lean"
@@ -6282,7 +6282,7 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/1504.04279",
-"https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-06"
 ],
 "page": "/problems/stanley-06.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=7",
@@ -6303,7 +6303,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-06"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-06"
 }
 ],
 "kind": "lean"
@@ -8147,7 +8147,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-20"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-20"
 }
 ],
 "kind": "lean"
@@ -8415,7 +8415,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-22"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-22"
 }
 ],
 "kind": "lean"
@@ -8432,7 +8432,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Illustrated note by Simon Watts",
-"href": "https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/stanley/stanley-22/project/paper/main.pdf"
+"href": "https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/stanley-22/paper/main.pdf"
 }
 ],
 "kind": "paper"
@@ -8670,7 +8670,7 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/1010.2565",
-"https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-24"
 ],
 "page": "/problems/stanley-24.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=26",
@@ -8691,7 +8691,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/stanley-24"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-24"
 }
 ],
 "kind": "lean"
@@ -8973,7 +8973,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-01"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-01"
 }
 ],
 "kind": "lean"
@@ -9114,7 +9114,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-02"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-02"
 }
 ],
 "kind": "lean"
@@ -9227,10 +9227,10 @@ window.PROBLEMS = [
 "publication": {
 "label": "Preprint",
 "note": "Watts, 31 December 2026, published with the Lean source. Not peer reviewed.",
-"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03"
+"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03"
 },
 "sources": [
-"https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03",
 "https://mathoverflow.net/questions/420865",
 "https://doi.org/10.5281/zenodo.25224583",
 "https://doi.org/10.4153/S0008439522000443",
@@ -9256,7 +9256,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03"
 }
 ],
 "kind": "lean"
@@ -9264,7 +9264,7 @@ window.PROBLEMS = [
 {
 "title": "Rows of the character table of the symmetric group with almost all entries negative",
 "meta": "Simon Watts · paper with the Lean source · not peer reviewed",
-"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf",
+"href": "https://github.com/SimonRJ/simonrj.github.io/blob/main/research/other-03/paper.pdf",
 "state": "available",
 "also": [
 {
@@ -9281,7 +9281,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Exact counts for n ≤ 44 and the program",
-"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-03"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03"
 },
 {
 "title": "4-cores exist for every n (Granville and Ono)",
@@ -9292,7 +9292,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Almost every entry can be negative",
-"meta": "How negative, and how zero, a row of the character table can be · The full paper with a note for every sentence and formula, and 46 pictures and activities",
+"meta": "How negative, and how zero, a row of the character table can be · The full paper with a note for every sentence and formula, and 13 pictures and activities",
 "href": "read/other-03.html",
 "state": "available",
 "badge": "Interactive",
@@ -9428,7 +9428,7 @@ window.PROBLEMS = [
 "Let $\\lambda_n$ be the block row of Other-04 for a ratio $\\gamma$, without its last part. Under it stand eight more parts: $t_1+L-1$, $t_1$, then $t_2+L-3$ and five times $t_2$. Here $t_1$ and $t_2$ are about $q\\sqrt n/\\alpha$ and slightly less, for fixed integers $q$ and $L$."
 ],
 "statement": "Theorem. $$\\lim_{n\\to\\infty}M_-(n)=1\\qquad\\text{and}\\qquad\\lim_{n\\to\\infty}M_0(n)=1.$$ So $\\liminf M_-(n)=\\limsup M_-(n)=1$. For every $\\varepsilon\\gt0$ and every large $n$ some row of the character table of $\\mathfrak S_n$ is negative on more than $(1-\\varepsilon)\\,p(n)$ conjugacy classes. The value $1$ is never reached, because every row is positive on the class of the identity.",
-"source": "SimonRJ/lean-proofs, folder other-03: theorems Hopkins.trace_limit, Hopkins.trace_supremum and Hopkins.Zeros.maximum_limit",
+"source": "SimonRJ/simonrj.github.io, folder research/other-03: theorems Hopkins.trace_limit, Hopkins.trace_supremum and Hopkins.Zeros.maximum_limit",
 "checked": true,
 "caveat": "Not peer reviewed. The proof is checked in Lean 4. The formal maximum runs over genuine irreducible complex representations, and each conjugacy class counts once. The proof gives no explicit $n$ from which a given share is reached."
 }
@@ -9470,10 +9470,10 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "S. Watts, Rows of the character table of the symmetric group with almost all entries negative, preprint with Lean 4 source, GitHub (31 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
-"bibtex": "@misc{Watts2026negative,\n  author = {Watts, Simon},\n  title = {Rows of the character table of the symmetric group with almost all entries negative},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-03},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-03}\n}",
-"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
-"pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-03/paper.pdf",
+"text": "S. Watts, Rows of the character table of the symmetric group with almost all entries negative, preprint with Lean 4 source, GitHub (31 December 2026). https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03",
+"bibtex": "@misc{Watts2026negative,\n  author = {Watts, Simon},\n  title = {Rows of the character table of the symmetric group with almost all entries negative},\n  howpublished = {GitHub, SimonRJ/simonrj.github.io, folder research/other-03},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03}\n}",
+"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03",
+"pdf": "https://simonrj.github.io/research/other-03/paper.pdf",
 "checked": true,
 "note": "Paper and Lean source in the same folder. No DOI. Not peer reviewed."
 }
@@ -9497,12 +9497,12 @@ window.PROBLEMS = [
 "publication": {
 "label": "Preprint",
 "note": "Watts, 31 December 2026, published with the Lean source. Not peer reviewed.",
-"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04"
+"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04"
 },
 "sources": [
-"https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04",
 "https://doi.org/10.5281/zenodo.25224583",
-"https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllParameters.lean"
+"https://github.com/SimonRJ/simonrj.github.io/blob/main/research/opac-038/lean/Proof/AllParameters.lean"
 ],
 "page": "/problems/other-04.html",
 "original": "https://doi.org/10.5281/zenodo.25224583",
@@ -9523,7 +9523,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04"
 }
 ],
 "kind": "lean"
@@ -9531,7 +9531,7 @@ window.PROBLEMS = [
 {
 "title": "Block partitions and negative character values of the symmetric group",
 "meta": "Simon Watts · paper with the Lean source · not peer reviewed",
-"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-04/paper.pdf",
+"href": "https://github.com/SimonRJ/simonrj.github.io/blob/main/research/other-04/paper.pdf",
 "state": "available",
 "also": [
 {
@@ -9544,14 +9544,14 @@ window.PROBLEMS = [
 },
 {
 "title": "Checks for this site",
-"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-04"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04"
 }
 ],
 "kind": "paper"
 },
 {
 "title": "Block rows at every fixed ratio",
-"meta": "Why a row of the character table can be 63.2% negative · The full paper with a note for every sentence and formula, and 53 pictures and activities",
+"meta": "Why a row of the character table can be 63.2% negative · The full paper with a note for every sentence and formula, and 15 pictures and activities",
 "href": "read/other-04.html",
 "state": "available",
 "badge": "Interactive",
@@ -9584,7 +9584,7 @@ window.PROBLEMS = [
 "The rows $\\lambda_n$, the constant terms $A$ and $B$ and the number $r$ of long parts are those of the question."
 ],
 "statement": "Theorem. Fix $0\\lt\\gamma\\lt1$. There are $\\varepsilon_n\\to0$ and a set of $(1-o(1))\\,p(n)$ columns such that for each of them a real number $\\mathcal M_f\\gt0$ satisfies $$|A-\\mathcal M_f|\\le\\varepsilon_n\\mathcal M_f,\\qquad|B-r^2A|\\le\\varepsilon_n\\sqrt n\\,\\mathcal M_f.$$ Hence $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$, the share of zeros tends to $0$, and $\\liminf_n M_-(n)\\ge1-1/e$.",
-"source": "SimonRJ/lean-proofs, folder other-04: theorems Contour.AllRatios.proposition_two and OPAC038.Limit.negative_limit",
+"source": "SimonRJ/simonrj.github.io, folder research/other-04: theorems Contour.AllRatios.proposition_two and OPAC038.Limit.negative_limit",
 "checked": true,
 "caveat": "Not peer reviewed. The proof is checked in Lean 4, for the exact rounding rules of Section 2. The columns left out are those of Lemma 3 and two more sets, whose shares also tend to $0$."
 }
@@ -9622,14 +9622,14 @@ window.PROBLEMS = [
 "bibtex": "@misc{Watts2026disproof,\n  author = {Watts, Simon},\n  title = {A disproof of {OPAC}-038 by blocks of equal parts},\n  howpublished = {Zenodo preprint},\n  version = {1.0.0},\n  note = {Proposition 2},\n  year = {2026},\n  doi = {10.5281/zenodo.25224583},\n  url = {https://doi.org/10.5281/zenodo.25224583}\n}",
 "url": "https://doi.org/10.5281/zenodo.25224583",
 "checked": true,
-"note": "Zenodo record read: version 1.0.0, published 15 December 2026, CC BY 4.0. Proposition 2 read in paper/main.tex of the release (SimonRJ/lean-proofs, folder opac-038)."
+"note": "Zenodo record read: version 1.0.0, published 15 December 2026, CC BY 4.0. Proposition 2 read in paper/main.tex of the release (SimonRJ/simonrj.github.io, folder research/opac-038)."
 },
 "solutions": [
 {
-"text": "S. Watts, Block partitions and negative character values of the symmetric group, preprint with Lean 4 source, GitHub (31 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
-"bibtex": "@misc{Watts2026ratio,\n  author = {Watts, Simon},\n  title = {Block partitions and negative character values of the symmetric group},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-04},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-04}\n}",
-"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
-"pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-04/paper.pdf",
+"text": "S. Watts, Block partitions and negative character values of the symmetric group, preprint with Lean 4 source, GitHub (31 December 2026). https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04",
+"bibtex": "@misc{Watts2026ratio,\n  author = {Watts, Simon},\n  title = {Block partitions and negative character values of the symmetric group},\n  howpublished = {GitHub, SimonRJ/simonrj.github.io, folder research/other-04},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04}\n}",
+"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04",
+"pdf": "https://simonrj.github.io/research/other-04/paper.pdf",
 "checked": true,
 "note": "Paper and Lean source in the same folder. No DOI. Not peer reviewed."
 }
@@ -12932,17 +12932,17 @@ window.PROBLEMS = [
 "publication": {
 "label": "Partial results",
 "note": "Watts, 31 December 2026, published with the Lean source. It solves a part of the problem. Not peer reviewed.",
-"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20"
+"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20"
 },
 "sources": [
-"https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
 "https://mathoverflow.net/questions/420865",
 "https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/",
 "https://arxiv.org/abs/2603.28510",
 "https://doi.org/10.5281/zenodo.25224583"
 ],
 "page": "/problems/other-20.html",
-"original": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"original": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
@@ -12960,7 +12960,7 @@ window.PROBLEMS = [
 "also": [
 {
 "title": "Source on GitHub",
-"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20"
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20"
 }
 ],
 "kind": "lean"
@@ -12968,13 +12968,13 @@ window.PROBLEMS = [
 {
 "title": "Sign laws in the character tables of the symmetric groups: a partial answer",
 "meta": "Simon Watts · paper with the Lean source · not peer reviewed",
-"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-20/paper.pdf",
+"href": "https://github.com/SimonRJ/simonrj.github.io/blob/main/research/other-20/paper.pdf",
 "state": "available",
 "badge": "Partial result",
 "also": [
 {
 "title": "Rows with almost all entries negative (Watts, Other-03)",
-"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf"
+"href": "https://github.com/SimonRJ/simonrj.github.io/blob/main/research/other-03/paper.pdf"
 },
 {
 "title": "Zeros in the character table (Peluse and Soundararajan, preprint)",
@@ -13075,9 +13075,9 @@ window.PROBLEMS = [
 },
 "cite": {
 "original": {
-"text": "S. Watts, Sign laws in the character tables of the symmetric groups: a partial answer, preprint with Lean 4 source, GitHub (31 December 2026), Section 1.1. https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
-"bibtex": "@misc{Watts2026signlaws,\n  author = {Watts, Simon},\n  title = {Sign laws in the character tables of the symmetric groups: a partial answer},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-20},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-20}\n}",
-"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"text": "S. Watts, Sign laws in the character tables of the symmetric groups: a partial answer, preprint with Lean 4 source, GitHub (31 December 2026), Section 1.1. https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
+"bibtex": "@misc{Watts2026signlaws,\n  author = {Watts, Simon},\n  title = {Sign laws in the character tables of the symmetric groups: a partial answer},\n  howpublished = {GitHub, SimonRJ/simonrj.github.io, folder research/other-20},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20}\n}",
+"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
 "checked": true,
 "note": "The problem is stated in Section 1.1 of this preprint, which also answers a part of it. Not peer reviewed."
 },

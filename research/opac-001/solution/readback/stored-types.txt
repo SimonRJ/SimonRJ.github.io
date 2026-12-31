@@ -1,0 +1,18 @@
+Logged.Strict.confirmed19 : Logged.Agrees Bool.false 19 (Logged.Strict.ok Logged.Strict.Case.nineteen) Logged.tab19
+'Logged.Strict.confirmed19' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Whole.lean Logged.Strict.confirmed19 TYPE #[Logged.Agrees, Bool.false, OfNat.ofNat, Nat, instOfNatNat, Logged.Strict.ok, Logged.Strict.Case.nineteen, Logged.tab19] BODY #[Logged.Strict.table19, Logged.Strict.listTotal, Logged.Strict.total]
+Logged.Strict.confirmed24 : Logged.Agrees Bool.false 24 (Logged.Strict.ok Logged.Strict.Case.twentyfour) Logged.tab24
+'Logged.Strict.confirmed24' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Whole.lean Logged.Strict.confirmed24 TYPE #[Logged.Agrees, Bool.false, OfNat.ofNat, Nat, instOfNatNat, Logged.Strict.ok, Logged.Strict.Case.twentyfour, Logged.tab24] BODY #[Logged.Strict.table24, Logged.Strict.listTotal, Logged.Strict.total]
+Logged.Strict.confirmed5 : Logged.Agrees Bool.true 5 (Logged.Strict.ok Logged.Strict.Case.five) Logged.tab5
+'Logged.Strict.confirmed5' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Whole.lean Logged.Strict.confirmed5 TYPE #[Logged.Agrees, Bool.true, OfNat.ofNat, Nat, instOfNatNat, Logged.Strict.ok, Logged.Strict.Case.five, Logged.tab5] BODY #[Logged.Strict.entire, Logged.Strict.listTotal, OfNat.ofNat, Nat, instOfNatNat, HSub.hSub, instHSub, instSubNat, HPow.hPow, instHPow, instPowNat, instNatPowNat, Logged.Strict.Case.five, Logged.Strict.total, Logged.Strict.confirmed5._proof_1_1, Logged.Strict.confirmed5._proof_1_2, Logged.Strict.confirmed5._proof_1_3]
+Logged.Strict.current : Logged.Strict.listTotal.length = 10423 ∧
+  (List.map Logged.Strict.address Logged.Strict.listTotal).Nodup ∧
+    (∀ (z : Logged.Strict.Entry), z ∈ Logged.Strict.listTotal → Logged.Strict.BothWays z) ∧
+      (Logged.Strict.pending Logged.Strict.listTotal).length = 0
+'Logged.Strict.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Whole.lean Logged.Strict.current TYPE #[And, Eq, Nat, List.length, Logged.Strict.Entry, Logged.Strict.listTotal, OfNat.ofNat, instOfNatNat, List.Nodup, List.map, Logged.Strict.address, Membership.mem, List, List.instMembership, Logged.Strict.BothWays, Logged.Strict.pending] BODY #[And.casesOn, Logged.Strict.Verified, Logged.Strict.listTotal, And, Eq, Nat, List.length, Logged.Strict.Entry, OfNat.ofNat, instOfNatNat, List.Nodup, List.map, Logged.Strict.address, Logged.Strict.bits, HSub.hSub, instHSub, instSubNat, HPow.hPow, instHPow, instPowNat, instNatPowNat, Logged.Strict.UniqueBatch, Membership.mem, List, List.instMembership, Logged.Strict.BothWays, Logged.Strict.pending, Logged.Strict.total, And.intro, Logged.Strict.bothWays, HAdd.hAdd, instHAdd, instAddNat, Logged.Strict.census, Nat.add_left_cancel, Eq.mp, congrArg]
+Logged.Strict.total : Logged.Strict.UniqueBatch Logged.Strict.listTotal 10423 (2 ^ 10423 - 1)
+'Logged.Strict.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE Total.lean Logged.Strict.total TYPE #[Logged.Strict.UniqueBatch, Logged.Strict.listTotal, OfNat.ofNat, Nat, instOfNatNat, HSub.hSub, instHSub, instSubNat, HPow.hPow, instHPow, instPowNat, instNatPowNat] BODY #[Eq, Nat, OfNat.ofNat, instOfNatNat, HSub.hSub, instHSub, instSubNat, HPow.hPow, instHPow, instPowNat, instNatPowNat, Logged.Strict.total._proof_1_1, Eq.rec, Logged.Strict.UniqueBatch, Logged.Strict.listTotal, Logged.Strict.batchTotal]

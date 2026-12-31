@@ -1,0 +1,825 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Rows of the character table of the symmetric group with almost all entries negative},
+ pdfauthor={Simon Watts},
+ pdfkeywords={symmetric group, irreducible characters, random partitions, random power series, saddle point method, Lean}}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sn}{\mathfrak{S}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\maj}{\mathrm{maj}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\Gg}{C}
+
+\title[Rows with almost all entries negative]{Rows of the character table of the symmetric group\\ with almost all entries negative}
+\author{Simon Watts}
+\address{Independent researcher}
+\thanks{ORCID: 0009-0008-1527-2953.}
+\date{31 December 2026}
+\subjclass[2020]{Primary 20C30; Secondary 05E10, 05A17, 30B20, 60C05}
+\keywords{symmetric group, irreducible characters, random partitions, random power series, saddle point method, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Let $M_-(n)$ and $M_0(n)$ be the largest proportions of negative entries and of zeros in a row of the character table of the symmetric group $\Sn_n$, where each conjugacy class is counted once. Hopkins asked how large these proportions can be asymptotically. We prove that both tend to $1$. For zeros this follows from known facts, and we include a short proof. For negative entries we take a partition made of blocks of equal parts and add eight further parts whose sizes are proportional to $n^{1/4}$. After a comparison with constant terms, the sign of the character value is decided by the saddle points of a random analytic function on the unit disc. We show that for a suitable ratio of the sizes the relevant saddle points are almost surely not real, and we choose the eight parts such that the resulting product of two orthogonal polynomials is negative with probability close to $1$. The theorem has been verified in the Lean~4 proof assistant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Results}
+Let $\chi^\lambda(\mu)$ be the value of the irreducible character of $\Sn_n$ indexed by $\lambda\vdash n$ on the class of cycle type $\mu\vdash n$, and let $p(n)$ be the number of partitions of $n$. Put $N_-(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)<0\}$ and $N_0(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)=0\}$, and
+\[
+ M_-(n)=\max_{\lambda\vdash n}\frac{N_-(\lambda)}{p(n)},\qquad M_0(n)=\max_{\lambda\vdash n}\frac{N_0(\lambda)}{p(n)} .
+\]
+Every conjugacy class counts once, whatever its size. The sign character is negative on about half of the classes. Hopkins \cite{HopkinsMO,HopkinsOPAC} asked whether it maximises $N_-$ for large $n$. The preprint \cite{WattsBlocks} showed that it does not and gave rows with a proportion of negative entries tending to $0.5599\ldots$. In a comment of 16 December 2026 on \cite{HopkinsMO}, Hopkins asked for the asymptotic behaviour of $M_-(n)$ and $M_0(n)$, and whether $M_-(n)$ can be close to $1$. The companion paper \cite{WattsBlockRows} proves $\liminf M_-(n)\ge1-1/e$. Here we show that the answer to the question is as large as possible.
+
+\begin{theorem}\label{thm:main}
+We have $\displaystyle\lim_{n\to\infty}M_-(n)=1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:zeros}
+We have $\displaystyle\lim_{n\to\infty}M_0(n)=1$.
+\end{theorem}
+
+The value $1$ is not attained in either case, because $\chi^\lambda(1^n)>0$ for every $\lambda$. If one counts the negative entries only among the nonzero ones, as A.~Miller suggested (see \cite{HopkinsOPAC}), the corresponding maximum also tends to $1$, since $N_-(\lambda)/(p(n)-N_0(\lambda))\ge N_-(\lambda)/p(n)$.
+
+The rows used for Theorem~\ref{thm:main} are explicit up to the choice of three integers $q$, $L$ and $j$ which depend on the desired proportion but not on $n$. Put
+\begin{equation}\label{eq:alpha}
+ \alpha=\frac\pi{\sqrt6},\qquad s_n=\frac{\sqrt n}\alpha,\qquad\gamma=1-\frac1j,\qquad r_*=\sqrt{\gamma s_n},
+\end{equation}
+\begin{equation}\label{eq:tails}
+ t_1=\Bigl\lfloor\Bigl(q+\frac1j\Bigr)r_*\Bigr\rfloor,\qquad t_2=\lfloor q\,r_*\rfloor .
+\end{equation}
+The partition consists of the parts greater than $1$ of the block partition of \cite{WattsBlockRows} for the ratio $\gamma$, which we call the \emph{core}, and of the eight parts
+\begin{equation}\label{eq:eight}
+ t_1+L-1,\quad t_1,\quad t_2+L-3,\quad t_2,\quad t_2,\quad t_2,\quad t_2,\quad t_2 .
+\end{equation}
+The core has about $r_*$ parts and is chosen such that the total size is $n$.
+
+\begin{theorem}\label{thm:rows}
+For every $\varepsilon>0$ there are integers $q\ge1$, $L\ge3$ and $j\ge2$ such that, for all large $n$, the partition just described is negative on more than $(1-\varepsilon)p(n)$ classes.
+\end{theorem}
+
+Theorem~\ref{thm:rows} implies Theorem~\ref{thm:main}. The proof gives no explicit bound for the size of $n$ in terms of $\varepsilon$.
+
+Zeros in the character table have been studied by many authors \cite{Miller14,Miller19,McSpiritOno,BarmanMahatab,MillerScheinerman}. In particular, Theorem~\ref{thm:zeros} is a direct consequence of known results on $4$-cores. We explain this in Section~\ref{sec:zeros} and give a second proof that uses only the Murnaghan--Nakayama rule and the asymptotic formula for $p(n)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=-1cm,line width=.5pt]
+ \draw[fill=black!7] (0,0) rectangle (9.4,.9);
+ \draw[fill=black!12] (0,.9) rectangle (6.2,1.45);
+ \draw (0,1.45)--(0,1.85); \draw[dotted,line width=.8pt] (1.0,1.5)--(1.0,1.82);
+ \draw[fill=black!18] (0,1.85) rectangle (3.4,2.6);
+ \foreach \y/\w in {2.6/1.75,2.76/1.4,2.92/1.3,3.08/1.12,3.24/1.12,3.40/1.12,3.56/1.12,3.72/1.12}
+   \draw[fill=black!42] (0,\y) rectangle (\w,\y+.16);
+ \draw[decorate,decoration={brace,amplitude=4pt}] (9.65,0)--(9.65,2.6);
+ \node[right,font=\small,align=left] at (9.8,1.3) {core: $r$ parts,\\ blocks of equal parts};
+ \node[right,font=\small] at (2.0,3.24) {eight parts of size proportional to $n^{1/4}$};
+\end{tikzpicture}
+\caption{The partition of Theorem~\ref{thm:rows}, not to scale. The core carries almost all boxes and has about $r_*$ parts, where $r_*$ is of order $n^{1/4}$.}
+\label{fig:row}
+\end{figure}
+
+\subsection{Outline}\label{ssec:outline}
+For a partition $\mu$ of $n$ let $f_k$ be the number of parts equal to $k$. By the Frobenius formula, $\chi^\lambda(\mu)$ is a constant term in one variable for each part of $\lambda$. We separate the $r$ variables $z_i$ of the core from the eight variables $w_v$ of the added parts. The results of \cite{WattsBlockRows}, which we collect in Section~\ref{sec:core}, show that the integral over the core variables is concentrated near points where all $z_i$ are close to a common value, and that the remaining region is exponentially small. If all $z_i$ were equal to $1$, the power sums would be
+\[
+ \sum_iz_i^k+\sum_vw_v^k=r\Bigl(1+\frac{\sum_vw_v^k}r\Bigr).
+\]
+The product over $k$ of the $f_k$-th powers and the factors $\prod_{i,v}(1-w_v/z_i)$ then become
+\[
+ r^{\sum_kf_k}\exp\Bigl(r\sum_v h_n(w_v)+O(1)\Bigr),\qquad h_n(w)=\sum_{k\ge1}\Bigl(\frac{f_k}{r^2}-\frac1k\Bigr)w^k .
+\]
+For a random partition $\mu$ the numbers $kf_k/s_n$ converge to independent exponential random variables $X_k$ of mean $1$. Hence $h_n$ converges to the random power series $\sum_k(X_k/\gamma-1)w^k/k$. For $\gamma$ close to $1$ this is close to
+\begin{equation}\label{eq:h}
+ h(w)=\sum_{k\ge1}(X_k-1)\frac{w^k}k\qquad(|w|<1).
+\end{equation}
+
+A variable $w$ that belongs to a part of size about $qr$ contributes $\exp(r(h(w)-q\log w))$. For large $r$ its integral over a loop around $0$ is governed by saddle points, that is, by solutions of $wh'(w)=q$. If the loop passes over a single pair of conjugate saddle points $\varrho e^{\pm\ii\theta}$ with $0<\theta<\pi$, then an even number $2m$ of variables distributes itself equally among the two points, because the factors $(1-w_a/w_b)(1-w_b/w_a)$ make every other distribution smaller by a power of $r$. The absolute values are positive, the phases cancel, and the sign comes only from the small differences $L-1$ and $L-3$ in \eqref{eq:eight}. The sign of the character value turns out to be that of
+\[
+ U_{L-1}(\cos\theta_1)\;\Gg^{(3)}_{L-3}(\cos\theta_2),
+\]
+where $\theta_1$ and $\theta_2$ belong to the two ratios $q+1/j$ and $q$, $U_d$ is the Chebyshev polynomial of the second kind and $\Gg^{(3)}_d$ is a Gegenbauer polynomial. Since $8\,\Gg^{(3)}_{L-3}=U_{L-1}''$, and since an oscillating function and its second derivative have opposite signs most of the time, this product is negative for most $L$ if $\theta_1$ and $\theta_2$ are close.
+
+Two points require proof. First, the integral over the core must be compared with its central part in the presence of the additional variables, although the power sums $S_k$ may vanish in the exterior region. This is done in Sections~\ref{sec:transfer} and~\ref{sec:transferproof}. Secondly, for large $q$ the dominant saddle points of the random function \eqref{eq:h} must exist inside the disc and must not be real. This is shown in Sections~\ref{sec:boundary} and~\ref{sec:saddles} by a study of the boundary behaviour of $h$. The construction with eight short parts and the use of the inverse branch in Section~\ref{sec:saddles} come from an earlier unpublished draft, \emph{Hopkins-Limit-Review-v6}, of 17 December 2026.
+
+Theorems~\ref{thm:main} and~\ref{thm:zeros} have been verified in Lean~4 \cite{Lean4,Mathlib}. We describe the formal statements in Section~\ref{sec:lean}. The proofs given here are complete and do not depend on the formal ones.
+
+\subsection{Conventions}
+We write $x^{[m]}$ for $m$ copies of $x$ in a list, and $\CT G$ for the constant term of a Laurent polynomial $G$. For $m\ge1$ and $d\ge0$ let $\Gg^{(m)}_d$ be the Gegenbauer polynomial defined by
+\begin{equation}\label{eq:gegenbauer}
+ \sum_{d\ge0}\Gg^{(m)}_d(x)\,t^d=\frac1{(1-2xt+t^2)^m},
+\end{equation}
+so that $U_d=\Gg^{(1)}_d$. The notation $X\ll Y$ means $X=O(Y)$.
+
+\section{The core}\label{sec:core}
+
+We recall the results of \cite{WattsBlockRows} in the form in which they will be used. Let $0<\gamma<1$ be fixed. For large $n'$ let $\lambda_{n'}=(H,1)$ be the block partition of \cite[Construction~2.1]{WattsBlockRows}, where
+\[
+ H=(H_0^{N_0},H_1^{N_1},\dots,H_{\ell}^{N_{\ell}})
+\]
+is a partition of $n'-1$ into $r=N_0+\dots+N_\ell$ parts. Put
+\[
+ M=\sqrt{n'},\qquad T=\log M,\qquad N_{\min}=\min_lN_l,\qquad K=\lfloor M^{17/20}\rfloor .
+\]
+By \cite[Lemma~2.2]{WattsBlockRows},
+\begin{equation}\label{eq:coresizes}
+ r^2\sim\frac{\gamma M}\alpha,\qquad\frac r{N_0}=O(T^5),\qquad N_{\min}\gg\frac{\sqrt M}{T^6},\qquad\frac{N_{\min}}r=O(T^{-5}),\qquad\frac{H_\ell}r\to\infty .
+\end{equation}
+Let $\mu'$ be a partition of $n'$ with multiplicities $f_k'$ and $f_1'\ge1$, and let $b_1=f_1'-1$ and $b_k=f_k'$ for $k\ge2$. Let $S_k=\sum_{i=1}^rz_i^k$, let $\mathsf c(i)$ be the index of the block of $i$, and let
+\begin{equation}\label{eq:F}
+ F=\prod_{i=1}^rz_i^{-H_{\mathsf c(i)}}\prod_{k\ge1}S_k^{b_k}\prod_{\mathsf c(i)<\mathsf c(i')}\Bigl(1-\frac{z_{i'}}{z_i}\Bigr)\prod_{\substack{i<i'\\\mathsf c(i)=\mathsf c(i')}}\Bigl(1-\frac{z_{i'}}{z_i}\Bigr)\Bigl(1-\frac{z_i}{z_{i'}}\Bigr).
+\end{equation}
+
+\begin{theorem}[{\cite{WattsBlockRows}}]\label{thm:core}
+There are sets $\cG_{n'}$ of $(1-o(1))p(n')$ partitions of $n'$ such that the following statements hold uniformly for $\mu'\in\cG_{n'}$. We have $f_1'\ge1$, $b_k=0$ for $k>CMT$ and $kb_k\le CMT$. There are a probability measure $\mathrm d\omega$ on $\T^r$, functions $z_i=z_i(\theta)$ and $\cJ=\cJ(\theta)$ on $\T^r$, and a number $\cM>0$, all depending on $\mu'$, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:contour} $\CT G=\int G(z)\,\cJ\dd\omega$ for every Laurent polynomial $G$ in $z_1,\dots,z_r$.
+\item\label{it:patterns} $\T^r$ is the disjoint union of measurable sets $\Omega_{\mathsf p}$, indexed by patterns $\mathsf p$. A pattern consists of a set $J\subset\{1,\dots,r\}$, the exceptional labels, and one of the words narrow and wide. If it is wide, then $|J|\ge N_0$. Let $\Omega$ be the set of the narrow pattern with $J=\emptyset$.
+\item\label{it:nodes} On $\Omega_{\mathsf p}$ we have $z_i=e^{\ii\phi}(1+O(M^{-1/3}))$ for $i\notin J$, with an angle $\phi=\phi(\theta)$. For all $i$ we have $|z_i|\le e^{O(1/M)}$ and $|z_i|^{-1}\le1+O(M^{-1/3})$. If $b_k>0$, then $|z_i|^k\le1+o(1)$.
+\item\label{it:reference} There are numbers $S_k^\circ=S_k^\circ(\theta)$ with $|S_k^\circ|\ge(1-o(1))N_0$ and $|S_k-S_k^\circ|\le3|J|$ for $1\le k\le K$ and for all $k$ with $b_k>0$.
+\item\label{it:central} $\int_\Omega F\cJ\dd\omega=(1+o(1))\cM$ and $\int_\Omega|F\cJ|\dd\omega=(1+o(1))\cM$.
+\item\label{it:exterior} There is a function $F^\maj\ge|F|$ on $\T^r$ such that for every pattern with $J\ne\emptyset$
+\[
+ \int_{\Omega_{\mathsf p}}F^\maj|\cJ|\dd\omega\le e^{-N_{\min}|J|}\cM .
+\]
+If integers $0\le j_k\le b_k$ are given for $k\le K$, and if $S_k^{b_k}$ is replaced by $S_k^{b_k-j_k}$ in $F$ for $k\le K$, then the absolute value of the resulting function is at most $F^\maj\prod_{k\le K}(e^{1/2}/|S_k^\circ|)^{j_k}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All references are to \cite{WattsBlockRows}. The bounds for $b_k$ are in Lemma~3.1. Statement \ref{it:contour} is Lemma~7.1, the patterns are defined in Section~9.2, and $|J|\ge N_0$ in the wide case holds because then all labels of the first block are exceptional. The points $z_i$ are $\exp(-d_l+\varsigma_i+\ii(\phi+\varphi_i))$ for $i$ in the $l$-th block, where $0=d_0<d_1<\dots<d_\ell\le M^{-1/3}$, $|\varsigma_i|=O(M^{-1})$ for $l=0$ and $|\varsigma_i|\le d_l/2$ for $l\ge1$, and $\varphi_i=O(M^{-1/3})$ for the retained labels. This gives the first two parts of \ref{it:nodes}. The third part is trivial for $l\ge1$. For $l=0$ the sharper bound $\varsigma_i=O(M^{-1}T^{-10})$ and $k\le CMT$ suffice. The numbers $S_k^\circ$ are the power sums of the reference list, which differs from $z$ only in the exceptional points and has moduli bounded in the same way. The lower bounds are Lemma~11.1 for $k\le K$, where $D_k\ge N_0$, and formula (10.4) for $k>K$. Statement \ref{it:central} is Proposition~8.1, and \ref{it:exterior} is Theorem~9.2 with Lemma~9.1, where $\cU\ge N_{\min}|J|$.
+\end{proof}
+
+\section{Added clusters of parts}\label{sec:transfer}
+
+\subsection{The partitions}
+We add several clusters of nearly equal parts to the core. In the application there are two clusters, but the general case is not more difficult. Fix $0<\gamma<1$ and real numbers $q_1>\dots>q_p>0$. For $1\le j\le p$ fix integers $m_j\ge1$ and $g_j\ge0$, and put $a_j=2m_j$. The data $(q_j,m_j,g_j)_j$ do not depend on $n$, and implied constants may depend on them. With $s_n$ and $r_*=\sqrt{\gamma s_n}$ as in \eqref{eq:alpha} let
+\begin{equation}\label{eq:clusters}
+ t_j=\lfloor q_jr_*\rfloor,\qquad d=\sum_{j=1}^p(a_jt_j+g_j),\qquad n'=n-d+1,
+\end{equation}
+let $H$ be the core of degree $n'-1=n-d$ for the ratio $\gamma$, and let
+\begin{equation}\label{eq:Lambda}
+ \Lambda_n=\bigl(H,\ t_1+g_1,\,t_1^{a_1-1},\ \dots,\ t_p+g_p,\,t_p^{a_p-1}\bigr).
+\end{equation}
+Since $d=O(n^{1/4})$, we have $n'/n\to1$ and $r/r_*\to1$, and therefore $t_j/r\to q_j$. By the last relation in \eqref{eq:coresizes} and $q_j>q_{j+1}$, the list $\Lambda_n$ is a partition of $n$ for large $n$.
+
+Let $\mu$ be a partition of $n$ with multiplicities $f_k$. We call $\mu$ \emph{admissible} if $f_1\ge2d$ and if the partition $\mu'$ of $n'$ that arises from $\mu$ by deleting $d-1$ parts equal to $1$ belongs to $\cG_{n'}$. The numbers $b_k$ for $\mu'$ are then
+\begin{equation}\label{eq:bk}
+ b_1=f_1-d\ge d,\qquad b_k=f_k\quad(k\ge2).
+\end{equation}
+
+\begin{lemma}\label{lem:admissible}
+The proportion of admissible partitions among all partitions of $n$ tends to $1$.
+\end{lemma}
+
+\begin{proof}
+Deleting $i$ parts equal to $1$ is a bijection from the partitions of $n$ with $f_1\ge i$ to the partitions of $n-i$. By the Hardy--Ramanujan formula
+\begin{equation}\label{eq:HR}
+ p(n)\sim\frac{e^{2\alpha\sqrt n}}{4\sqrt3\,n}
+\end{equation}
+the proportion of partitions with $f_1\ge2d$ is $p(n-2d)/p(n)\to1$. The number of partitions of $n$ with $f_1\ge d-1$ whose reduction is not in $\cG_{n'}$ is $o(p(n'))=o(p(n))$.
+\end{proof}
+
+\subsection{The integral formula}
+We use tail variables $w=(w^{(1)},\dots,w^{(p)})$ with $w^{(j)}=(w_{j,1},\dots,w_{j,a_j})$. Let $v$ run through all $a=\sum_ja_j$ indices. Put
+\begin{equation}\label{eq:tailnotation}
+\begin{gathered}
+ P_k=\sum_vw_v^k,\qquad\mathsf C(w)=\prod_{j<j'}\prod_{u,u'}\Bigl(1-\frac{w_{j',u'}}{w_{j,u}}\Bigr),\\
+ W_j(w)=\frac1{a_j!}\prod_{u\ne u'}\Bigl(1-\frac{w_{j,u}}{w_{j,u'}}\Bigr)\,\mathsf h_{g_j}\bigl(w_{j,1}^{-1},\dots,w_{j,a_j}^{-1}\bigr),
+\end{gathered}
+\end{equation}
+where $\mathsf h_g$ is the complete homogeneous symmetric polynomial of degree $g$.
+
+\begin{lemma}\label{lem:integral}
+If $f_1\ge d$, then
+\begin{equation}\label{eq:integral}
+ \Bigl(\prod_lN_l!\Bigr)\chi^{\Lambda_n}(\mu)=\CT_{z,w}\Bigl[F(z)\;S_1^d\prod_{k\ge1}\Bigl(1+\frac{P_k}{S_k}\Bigr)^{f_k}\prod_{i,v}\Bigl(1-\frac{w_v}{z_i}\Bigr)\,\mathsf C(w)\prod_{j=1}^pW_j(w)\prod_{u=1}^{a_j}w_{j,u}^{-t_j}\Bigr],
+\end{equation}
+where $F$ is defined by \eqref{eq:F} with the exponents \eqref{eq:bk}. The expression in brackets is a Laurent polynomial.
+\end{lemma}
+
+\begin{proof}
+By the Frobenius formula \cite[Theorem~5.15.1]{Etingof}, $\chi^{\Lambda}(\mu)$ is the constant term of $\prod_ix_i^{-\Lambda_i}\prod_{i<i'}(1-x_{i'}/x_i)\prod_k(\sum_ix_i^k)^{f_k}$ in variables $x=(z,w)$. The power sums of $x$ are $S_k+P_k$, and by \eqref{eq:bk} $\prod_k(S_k+P_k)^{f_k}=S_1^d\prod_kS_k^{b_k}\prod_k(1+P_k/S_k)^{f_k}$. The constant term does not change if we average over permutations of the variables inside each block of the core and inside each cluster. For $a$ variables let $V(w)=\prod_{u<u'}(1-w_{u'}/w_u)=\det(w_u^{a-u'})/\prod_uw_u^{a-u}$. For the core the average replaces $V(z)$ by $V(z)V(z^{-1})/N_l!$ in each block, see \cite[Lemma~2.3]{WattsBlockRows}. In a cluster the factors which are not symmetric are $V(w)w_1^{-g}$, and
+\[
+ \sum_{\pi\in\Sn_a}V(w_{\pi(1)},\dots,w_{\pi(a)})\,w_{\pi(1)}^{-g}=\det\bigl(w_u^{a-u'}\bigr)\det\bigl(w_u^{-(a-u')-g[u'=1]}\bigr)=V(w)V(w^{-1})\,\mathsf h_g(w^{-1})
+\]
+by the formula for a Schur polynomial as a quotient of alternants, applied to the partition $(g)$. Here $V(w)V(w^{-1})=\prod_{u\ne u'}(1-w_u/w_{u'})$.
+\end{proof}
+
+\subsection{Admissible phases}
+Let $\cA$ be the space of holomorphic functions on the open unit disc with real Taylor coefficients, with the topology of locally uniform convergence. For $h\in\cA$, $q>0$ and $0<|w|<1$ put
+\begin{equation}\label{eq:height}
+ \mathsf u_{h,q}(w)=\operatorname{Re}h(w)-q\log|w| .
+\end{equation}
+
+\begin{definition}\label{def:admissible}
+Let $h\in\cA$ and $q>0$. An \emph{admissible path} for $(h,q)$ is a closed piecewise $C^2$ curve $\cC$ in $\{0<|w|<1\}$ with winding number $1$ about $0$ and with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Complex conjugation maps $\cC$ to itself and reverses the orientation.
+\item The restriction of $\mathsf u_{h,q}$ to $\cC$ attains its maximum at exactly two points $w_*$ and $\bar w_*$, with $\operatorname{Im}w_*>0$. The curve passes through each of them once and is regular there.
+\item We have $w_*h'(w_*)=q$, and the second derivative of $\mathsf u_{h,q}$ along $\cC$ with respect to arc length is negative at $w_*$.
+\end{enumerate}
+The number $\theta=\arg w_*\in(0,\pi)$ is called the \emph{angle} of the path.
+\end{definition}
+
+\begin{lemma}\label{lem:open}
+Let $\cC$ be an admissible path for $(h,q)$ with angle $\theta$, and let $\varepsilon>0$. There is a neighbourhood of $(h,q)$ in $\cA\times(0,\infty)$ such that every $(\tilde h,\tilde q)$ in it has an admissible path whose angle differs from $\theta$ by less than $\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Put $\Phi(w)=h(w)-q\log w$ near $w_*$. Then $\Phi'(w_*)=0$. If $\tau$ is the unit tangent of $\cC$ at $w_*$, then the second derivative in (c) is $\operatorname{Re}(\Phi''(w_*)\tau^2)$. Hence $\Phi''(w_*)\ne0$, and for $(\tilde h,\tilde q)$ close to $(h,q)$ there is a unique zero $\tilde w_*$ of $\tilde\Phi'$ close to $w_*$. We move a short arc of $\cC$ about $w_*$ by the translation by $\tilde w_*-w_*$, multiplied by a smooth cutoff function, and the conjugate arc correspondingly. The new curve is close to $\cC$ in $C^2$ on this arc and equal to $\cC$ elsewhere. On a fixed neighbourhood of $w_*$ in the arc the second derivative of $\mathsf u$ remains bounded above by a negative constant. On the rest of the curve $\mathsf u_{h,q}$ is smaller than its maximum by a positive constant, and this persists. Hence the new curve is admissible for $(\tilde h,\tilde q)$.
+\end{proof}
+
+\subsection{The sign of a character value}
+Consider a sequence of integers $n\to\infty$ and for each $n$ an admissible partition $\mu$ of $n$. Suppose that for some real numbers $x_k$
+\begin{equation}\label{eq:convergence}
+ \frac{f_k}{s_n}\to\frac{x_k}k\quad\text{for every }k\ge1,\qquad\sup_{n,k}\frac{f_k}{s_n}<\infty .
+\end{equation}
+Then the functions
+\begin{equation}\label{eq:hn}
+ h_n(w)=\sum_{k\ge1}\Bigl(\frac{f_k}{r^2}-\frac1k\Bigr)w^k,\qquad h_\infty(w)=\sum_{k\ge1}\Bigl(\frac{x_k}\gamma-1\Bigr)\frac{w^k}k
+\end{equation}
+belong to $\cA$, and $h_n\to h_\infty$ in $\cA$, because $r^2/s_n\to\gamma$.
+
+\begin{theorem}\label{thm:transfer}
+Suppose that \eqref{eq:convergence} holds and that for every $j$ there is an admissible path $\cC_j$ for $(h_\infty,q_j)$ with angle $\theta_j$. If $\Gg^{(m_j)}_{g_j}(\cos\theta_j)\ne0$ for all $j$, then for all large $n$ in the sequence
+\begin{equation}\label{eq:sign}
+ \sgn\chi^{\Lambda_n}(\mu)=\prod_{j=1}^p\sgn\Gg^{(m_j)}_{g_j}(\cos\theta_j).
+\end{equation}
+\end{theorem}
+
+The proof is given in the next section. Nothing is claimed if one of the values $\Gg^{(m_j)}_{g_j}(\cos\theta_j)$ vanishes. The hypothesis on the paths concerns only the limit function $h_\infty$.
+
+\section{Proof of Theorem \ref{thm:transfer}}\label{sec:transferproof}
+
+We write $\nu=|J|$ for the number of exceptional labels of a pattern, $a=\sum_ja_j$ for the number of tail variables, and $T(z)$ for the constant term in $w$ of the expression in brackets in \eqref{eq:integral} without the factor $F(z)$. Thus $F(z)T(z)$ is a Laurent polynomial in $z$, and by Theorem~\ref{thm:core}\ref{it:contour}
+\begin{equation}\label{eq:FT}
+ \Bigl(\prod_lN_l!\Bigr)\chi^{\Lambda_n}(\mu)=\int_{\T^r}F(z)\,T(z)\,\cJ\dd\omega .
+\end{equation}
+
+\subsection{Many exceptional labels}\label{ssec:many}
+Consider the patterns with $\nu>N_{\min}/10$. We expand
+\[
+ S_1^d\prod_kS_k^{b_k}\prod_k\Bigl(1+\frac{P_k}{S_k}\Bigr)^{f_k}=S_1^d\prod_k\sum_{0\le j_k\le f_k}\binom{f_k}{j_k}S_k^{b_k-j_k}P_k^{j_k}.
+\]
+As functions of $w$ the factors $\mathsf C$, $W_j$ and $\prod_uw_{j,u}^{-t_j}$ are homogeneous of the degrees $0$, $-g_j$ and $-a_jt_j$, whose sum is $-d$. Hence only the terms of degree $d$ in $w$ of the product $\prod_kP_k^{j_k}\prod_{i,v}(1-w_v/z_i)$ contribute to the constant term. For these $\sum_kkj_k\le d$. In particular $j_1\le d\le b_1$, and $j_k\ne0$ only for $k\le d<K$, because $d=O(\sqrt M)$. Thus no negative powers of $S_k$ occur, and Theorem~\ref{thm:core}\ref{it:exterior} applies to every term. Since $|S_k^\circ|\ge N_0/2\ge e^{1/2}$ for large $n$, the replacement of $S_k^{b_k}$ by $S_k^{b_k-j_k}$ yields a function that is at most $F^\maj$ in absolute value.
+
+It remains to bound the coefficients. We take the constant term in $w$ on the torus $|w_v|=1$. There $|P_k|\le a$, and the coefficients of $\mathsf C\prod_jW_j$ are bounded in number and size. The binomial coefficients and the powers of $a$ contribute at most $(an)^d$, the number of sequences $(j_k)$ with $\sum kj_k\le d$ is at most $2^{d+1}$, the terms of degree at most $d$ of $\prod_{i,v}(1-w_v/z_i)$ have an absolute sum of at most $(1+2ar)^d$, and $|S_1|^d\le(2r)^d$. Together these factors are $\exp(O(d\log n))=\exp(O(rT))$. Hence $|FT|\le e^{O(rT)}F^\maj$ on these patterns. There are at most $2^{r+1}$ patterns, and Theorem~\ref{thm:core}\ref{it:exterior} gives
+\begin{equation}\label{eq:many}
+ \sum_{\nu>N_{\min}/10}\int_{\Omega_{\mathsf p}}|FT\cJ|\dd\omega\le\cM\exp\bigl(-N_{\min}^2/10+O(rT)\bigr).
+\end{equation}
+By \eqref{eq:coresizes} we have $N_{\min}^2\gg MT^{-12}$ and $r\ll\sqrt M$. So the right side is $\cM\exp(-r\,\eta_n)$ with $\eta_n\to\infty$.
+
+\subsection{The logarithm of the tail factors}
+Now let $\nu\le N_{\min}/10$. These patterns are narrow, since $N_{\min}/10<N_0$. By \eqref{eq:coresizes} we have $\nu/r=O(T^{-5})$. Put
+\begin{equation}\label{eq:normalise}
+ \bar z=\frac{S_1}r,\qquad y_i=\frac{z_i}{\bar z},\qquad R_k=\sum_iy_i^k=\frac{S_k}{\bar z^k}\quad(k\in\Z),\qquad\epsilon=M^{-2/3}+\frac\nu r .
+\end{equation}
+By Theorem~\ref{thm:core}\ref{it:nodes}, $\bar z=e^{\ii\phi}(1+O(M^{-1/3}+\nu/r))$. So $\bar z\ne0$, $|y_i|^{\pm1}\le1+O(M^{-1/3}+\nu/r)$ for all $i$, and $y_i-1=O(M^{-1/3}+\nu/r)$ for all but $\nu$ labels. Consequently
+\begin{equation}\label{eq:ymoments}
+ \sum_i(y_i-1)=0,\qquad\frac1r\sum_i|y_i-1|^2=O(\epsilon).
+\end{equation}
+
+\begin{lemma}\label{lem:tracesum}
+Let $C_1>0$ and $L_0=\lceil C_1\log M\rceil$. For large $n$ we have $|R_k|\ge r/2$ for $1\le k\le L_0$ and $|R_k|\ge N_0/3$ for all $k\ge1$ with $f_k>0$. For every $\mathsf b>1$, uniformly for $1\le k\le L_0$,
+\[
+ \frac{R_{\pm k}}r=1+O_{\mathsf b}(k^2\mathsf b^k\epsilon).
+\]
+\end{lemma}
+
+\begin{proof}
+For $k\le L_0$ the numbers $y_i^k$ are $1+o(1)$ for all but $\nu=o(r)$ labels, and they are bounded for all labels. This gives the first bound. If $f_k>0$ and $k\ge2$, then $b_k>0$. By Theorem~\ref{thm:core}\ref{it:reference} we have $|S_k|\ge(1-o(1))N_0-3\nu\ge N_0/2$ if $k\le K$ or $b_k>0$. By part \ref{it:nodes} $|\bar z|^k\le\max_i|z_i|^k\le1+o(1)$ if $b_k>0$, and for $k=1$ this is trivial. This gives the second bound. Finally, $|y^k-1-k(y-1)|\le k^2\mathsf b^k|y-1|^2$ if $|y|\le\mathsf b$ and $k\ge1$. With $y=y_i$ and \eqref{eq:ymoments} we obtain the assertion for $R_k$. For $R_{-k}$ we take $y=y_i^{-1}$ and use $y_i^{-1}-1=-(y_i-1)+(y_i-1)^2/y_i$.
+\end{proof}
+
+Let $0<\varrho<1$ be fixed. For $|w_v|\le\varrho$ put
+\begin{equation}\label{eq:tailphase}
+ \Psi(w)=\sum_{k:f_k>0}f_k\log\Bigl(1+\frac{P_k}{R_k}\Bigr)+\sum_{i,v}\log\Bigl(1-\frac{w_v}{y_i}\Bigr),\qquad B_n(w)=-\frac1{2r^2}\sum_{k\ge1}f_kP_k^2 .
+\end{equation}
+Here $|P_k/R_k|\le3a\varrho^k/N_0$ is small and $|w_v/y_i|<1$ for large $n$, and we use the principal values.
+
+\begin{lemma}\label{lem:tail}
+Uniformly for $|w_v|\le\varrho$ and for all patterns with $\nu\le N_{\min}/10$,
+\begin{equation}\label{eq:TC}
+ \Psi(w)=r\sum_vh_n(w_v)+B_n(w)+O\Bigl(rM^{-2/3}+\nu+\frac1r\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $\Psi=\sum f_k\log(1+P_k/R_k)-\sum_{k\ge1}P_kR_{-k}/k$. Choose $\mathsf b>1$ with $\mathsf b\varrho<1$ and then $C_1$ with $(\mathsf b\varrho)^{L_0}\le M^{-2}$. By \eqref{eq:convergence}, $f_k=O(r^2)$ uniformly in $k$, and $|P_k|\le a\varrho^k$.
+
+Let $k\le L_0$. Taylor's formula and Lemma~\ref{lem:tracesum} give
+\[
+ f_k\log\Bigl(1+\frac{P_k}{R_k}\Bigr)=f_k\frac{P_k}{R_k}-f_k\frac{P_k^2}{2R_k^2}+O\Bigl(\frac{\varrho^{3k}}r\Bigr)
+ =f_k\frac{P_k}r-f_k\frac{P_k^2}{2r^2}+O\Bigl(r\,\epsilon\,k^2(\mathsf b\varrho)^k+\frac{\varrho^k}r\Bigr),
+\]
+and $P_kR_{-k}/k=rP_k/k+O(r\,\epsilon\,k^2(\mathsf b\varrho)^k)$. The sums of the error terms over $k$ are $O(r\epsilon+1/r)$, and $r\epsilon=rM^{-2/3}+\nu$.
+
+For $k>L_0$ the first sum is $O(\sum_{k>L_0}r^2\varrho^k/N_0)=O(rT^5M^{-2})$ by \eqref{eq:coresizes}, the second sum is $O(r\sum_{k>L_0}(\mathsf b\varrho)^k)=O(rM^{-2})$, and the corresponding terms of $r\sum_vh_n(w_v)=\sum_k(f_k/r-r/k)P_k$ and of $B_n$ are $O(rM^{-2})$. All this is $O(1/r)$.
+\end{proof}
+
+By \eqref{eq:convergence} the functions $B_n$ converge locally uniformly on $\{|w_v|<1\}$ to the function $-\sum_kx_kP_k^2/(2\gamma k)$. In particular, they are bounded on $|w_v|\le\varrho$.
+
+We now rewrite $T(z)$. In the constant term with respect to $w$ we may replace $w$ by $\bar zw$. By the degrees given in Section~\ref{ssec:many} this produces the factor $\bar z^{-d}$, and $S_1^d\bar z^{-d}=r^d$. Therefore
+\begin{equation}\label{eq:Tnormal}
+ T(z)=r^d\oint\cdots\oint e^{\Psi(w)}\,\mathsf C(w)\prod_{j=1}^p\Bigl(W_j(w)\prod_{u=1}^{a_j}w_{j,u}^{-t_j}\Bigr)\prod_v\frac{\dd w_v}{2\pi\ii w_v} .
+\end{equation}
+Since $R_k\ne0$ whenever $f_k>0$, the integrand is a Laurent polynomial in $w$. The variables of the $j$-th cluster can therefore be integrated over any closed curve in $\{0<|w|<\varrho\}$ with winding number $1$ about $0$.
+
+\subsection{The saddle points}\label{ssec:saddle}
+Choose $\varrho<1$ such that the curves $\cC_j$ lie in $|w|<\varrho$. We have $(h_n,t_j/r)\to(h_\infty,q_j)$. By Lemma~\ref{lem:open} and its proof there are, for large $n$, admissible paths $\cC_{j,n}$ for $(h_n,t_j/r)$ which arise from $\cC_j$ by moving two short arcs. Let $w_j$ and $\bar w_j$ be the points of maximal height on $\cC_{j,n}$, where $\operatorname{Im}w_j>0$ and the dependence on $n$ is suppressed. Put
+\[
+ \Phi_j(w)=h_n(w)-\frac{t_j}r\log w,\qquad E_j=\exp\bigl(2m_jr\operatorname{Re}\Phi_j(w_j)\bigr),\qquad\beta_j=w_j^2h_n''(w_j)+\frac{t_j}r .
+\]
+The factor $e^{r\Phi_j}$ is single-valued because $t_j$ is an integer. Outside fixed neighbourhoods of the two points the height is smaller than its maximum by a constant that is independent of $n$.
+
+We use the coordinate $x$ defined by $w=w_je^{\ii x}$ near $w_j$. Then $\dd w/(2\pi\ii w)=\dd x/(2\pi)$, and since $w_jh_n'(w_j)=t_j/r$,
+\[
+ \Phi_j(w_je^{\ii x})=\Phi_j(w_j)-\tfrac12\beta_jx^2+O(|x|^3).
+\]
+Let $\tau$ with $|\tau|=1$ be the tangent of the path at $x=0$. Condition (c) of Definition~\ref{def:admissible} says that $\operatorname{Re}(\beta_j\tau^2)>0$, and this quantity is bounded away from $0$ for large $n$. The number $\beta_j$ converges to a nonzero limit.
+
+\emph{The local integral.} Suppose that $b$ of the variables of the $j$-th cluster are integrated over a neighbourhood of $w_j$ in $\cC_{j,n}$. The factors of $W_j$ that belong to a pair of them are
+\[
+ \bigl(1-e^{\ii(x-x')}\bigr)\bigl(1-e^{\ii(x'-x)}\bigr)=(x-x')^2+O(|x-x'|^4).
+\]
+We parametrise the path by the arc length $\sigma$ in the coordinate $x$ and put $\sigma=\varsigma/\sqrt r$. On a small fixed neighbourhood $r\operatorname{Re}(\Phi_j(w)-\Phi_j(w_j))\le-c\,\varsigma^2$ with $c>0$ independent of $n$. By dominated convergence the integral of the exponentials and these pair factors, divided by $e^{br\Phi_j(w_j)}$, is
+\begin{equation}\label{eq:localgauss}
+ (1+o(1))\,\mathsf g_b\,r^{-b^2/2}\,\tau^{b^2}(\beta_j\tau^2)^{-b^2/2},\qquad\mathsf g_b=\frac1{(2\pi)^b}\int_{\R^b}e^{-\frac12\sum x_i^2}\prod_{i<i'}(x_i-x_{i'})^2\dd x>0,
+\end{equation}
+with the principal value of the power. Indeed the $b$ measures give the factor $(\tau/\sqrt r)^b$ and the pairs give $(\tau^2/r)^{b(b-1)/2}$, and for a parameter $\kappa$ with $\operatorname{Re}\kappa>0$ the integral of $e^{-\kappa\sum x_i^2/2}\prod(x_i-x_{i'})^2$ is $\kappa^{-b^2/2}$ times its value at $\kappa=1$, first for $\kappa>0$ and then by analytic continuation. The integral of the absolute values is $O(r^{-b^2/2})$ in the same normalisation. All other factors of the integrand are continuous near the points $w_j$, $\bar w_j$ and may be replaced by their values there.
+
+\emph{Distribution of the variables.} If $b$ of the $2m_j$ variables of a cluster are near $w_j$ and $2m_j-b$ are near $\bar w_j$, the contribution has the order $r^{-(b^2+(2m_j-b)^2)/2}=r^{-m_j^2-(b-m_j)^2}$ relative to $E_j$. Hence only the $\binom{2m_j}{m_j}$ distributions with $b=m_j$ matter, and they contribute equally by symmetry. The path near $\bar w_j$ is the reflected path with the opposite orientation. In the coordinate $x$, reflection is the map $x\mapsto-\bar x$, so that the tangent at $\bar w_j$ is $\bar\tau$. The two factors \eqref{eq:localgauss} for $b=m_j$ are therefore complex conjugate to each other, and their product is $\mathsf g_{m_j}^2r^{-m_j^2}|\beta_j|^{-m_j^2}$. The product of the exponentials is $E_j>0$. Each of the $m_j^2$ pairs of variables at different points contributes
+\[
+ \bigl(1-e^{2\ii\vartheta_j}\bigr)\bigl(1-e^{-2\ii\vartheta_j}\bigr)=4\sin^2\vartheta_j,\qquad\vartheta_j=\arg w_j .
+\]
+By \eqref{eq:gegenbauer} and the generating function $\sum_g\mathsf h_g(x)t^g=\prod_u(1-x_ut)^{-1}$,
+\[
+ \mathsf h_g\bigl((w_j^{-1})^{[m]},(\bar w_j^{-1})^{[m]}\bigr)=|w_j|^{-g}\,\Gg^{(m)}_g(\cos\vartheta_j).
+\]
+So the leading factor of the $j$-th cluster is
+\begin{equation}\label{eq:Lj}
+ \cL_j=E_j\,r^{-m_j^2}\,\frac{\mathsf g_{m_j}^2\,(4\sin^2\vartheta_j)^{m_j^2}}{(m_j!)^2\,|\beta_j|^{m_j^2}}\,|w_j|^{-g_j}\,\Gg^{(m_j)}_{g_j}(\cos\vartheta_j).
+\end{equation}
+Since $\vartheta_j\to\theta_j$ and $\Gg^{(m_j)}_{g_j}(\cos\theta_j)\ne0$, it has the sign of $\Gg^{(m_j)}_{g_j}(\cos\theta_j)$ for large $n$.
+
+\emph{All clusters.} Let $w_*$ be the list which contains $w_j$ and $\bar w_j$ with multiplicity $m_j$ for every $j$. It is invariant under conjugation, so that $B_n(w_*)$ is real. For $j<j'$ the factors of $\mathsf C(w_*)$ belonging to these clusters have the product
+\[
+ \Bigl|1-\frac{w_{j'}}{w_j}\Bigr|^{2m_jm_{j'}}\Bigl|1-\frac{\bar w_{j'}}{w_j}\Bigr|^{2m_jm_{j'}} .
+\]
+The limits of $w_j$ and $w_{j'}$ are solutions of $wh_\infty'(w)=q_j$ and $wh_\infty'(w)=q_{j'}$ and hence neither equal nor conjugate. Therefore $\mathsf C(w_*)$ is positive and bounded away from $0$. Put
+\begin{equation}\label{eq:Vn}
+ V_n=r^d\,\mathsf C(w_*)\,e^{B_n(w_*)}\prod_{j=1}^p\cL_j .
+\end{equation}
+
+\subsection{Conclusion}
+Without the error term in \eqref{eq:TC} the integral \eqref{eq:Tnormal} is $(1+o(1))V_n$ by Section~\ref{ssec:saddle}, and the integral of the absolute value is $O(|V_n|)$. By Lemma~\ref{lem:tail} we obtain
+\[
+ T(z)=(1+o(1))V_n\quad\text{on }\Omega,\qquad|T(z)|\le e^{C(1+\nu)}|V_n|\quad\text{if }1\le\nu\le N_{\min}/10,
+\]
+uniformly, because $rM^{-2/3}=o(1)$. By Theorem~\ref{thm:core}\ref{it:central},
+\[
+ \int_\Omega FT\cJ\dd\omega=(1+o(1))\cM V_n .
+\]
+For the patterns with $1\le\nu\le N_{\min}/10$, Theorem~\ref{thm:core}\ref{it:exterior} shows that the sum of the integrals of $|FT\cJ|$ is at most
+\[
+ \cM|V_n|e^C\sum_{\nu\ge1}\binom r\nu e^{(C-N_{\min})\nu}\le\cM|V_n|e^C\bigl((1+e^{C-N_{\min}})^r-1\bigr)=o(\cM|V_n|).
+\]
+Finally, $|V_n|\ge e^{-O(r)}$, since the heights are bounded and the remaining factors are bounded below by powers of $r$ with fixed exponents. So \eqref{eq:many} is $o(\cM|V_n|)$ as well. By \eqref{eq:FT}
+\[
+ \Bigl(\prod_lN_l!\Bigr)\chi^{\Lambda_n}(\mu)=(1+o(1))\,\cM\,V_n ,
+\]
+and the sign of $V_n$ is the right side of \eqref{eq:sign}. This proves Theorem~\ref{thm:transfer}.\qed
+
+\section{Random partitions and random power series}\label{sec:random}
+
+Let $X_1,X_2,\dots$ be independent exponential random variables with mean $1$. For $0<\gamma\le1$ put
+\begin{equation}\label{eq:hgamma}
+ h_\gamma(w)=\sum_{k\ge1}\Bigl(\frac{X_k}\gamma-1\Bigr)\frac{w^k}k,\qquad h=h_1 .
+\end{equation}
+Almost surely $X_k=O(\log k)$ for $k\to\infty$. On this event all $h_\gamma$ belong to $\cA$, and $h_\gamma\to h$ in $\cA$ for $\gamma\to1$. They are random elements of the separable metric space $\cA$. Let $c_0$ be the space of real sequences with limit $0$, with the supremum norm.
+
+\begin{lemma}\label{lem:law}
+Let $\mu$ be uniformly distributed on the partitions of $n$. For $n\to\infty$ the sequences $(f_k/s_n)_{k\ge1}$ converge in distribution in $c_0$ to $(X_k/k)_{k\ge1}$.
+\end{lemma}
+
+\begin{proof}
+Deleting prescribed numbers $i_k$ of parts equal to $k$ gives $\Prb(f_k\ge i_k\text{ for }k\le m)=p(n-\sum ki_k)/p(n)$ if $\sum ki_k\le n$. For $i_k=\lceil s_nx_k/k\rceil$ with $x_k\ge0$ this converges to $e^{-\sum x_k}$ by \eqref{eq:HR}. So the finite-dimensional distributions converge.
+
+There are constants $C,c>0$ with $p(n-i)/p(n)\le Ce^{-ci/\sqrt n}$ for $0\le i\le n$. For $i\le n/2$ this follows from \eqref{eq:HR}. For larger $i$ we have $p(n-i)\le p(\lfloor n/2\rfloor)$ and $i/\sqrt n\le\sqrt n$. Hence for $\eta>0$
+\begin{equation}\label{eq:tight}
+ \Prb(f_k/s_n>\eta)\le Ce^{-c'\eta k}
+\end{equation}
+with $c'>0$ independent of $k$, $n$ and $\eta$, and $\Prb(\sup_{k>m}f_k/s_n>\eta)\to0$ for $m\to\infty$ uniformly in $n$. Together with the convergence of the finite-dimensional distributions this gives the claim.
+\end{proof}
+
+Fix data $(q_j,m_j,g_j)_{j\le p}$ and $0<\gamma<1$ as in Section~\ref{sec:transfer}. Let $\cN$ be the set of all $g\in\cA$ for which there are admissible paths for $(g,q_1),\dots,(g,q_p)$ with angles $\theta_1,\dots,\theta_p$ such that
+\begin{equation}\label{eq:negativeset}
+ \prod_{j=1}^p\Gg^{(m_j)}_{g_j}(\cos\theta_j)<0 .
+\end{equation}
+By Lemma~\ref{lem:open} the set $\cN$ is open in $\cA$.
+
+\begin{proposition}\label{prop:liminf}
+For the partitions $\Lambda_n$ of \eqref{eq:Lambda},
+\[
+ \liminf_{n\to\infty}\frac{N_-(\Lambda_n)}{p(n)}\ge\Prb(h_\gamma\in\cN).
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:law} and Skorokhod's representation theorem there is a probability space with random partitions $\mu^{(n)}$, uniformly distributed on the partitions of $n$, and with variables $X_k$ as above such that almost surely $(f_k(\mu^{(n)})/s_n)_k\to(X_k/k)_k$ in $c_0$. Consider a sample for which this convergence holds and $h_\gamma\in\cN$. We claim that for all large $n$ either $\mu^{(n)}$ is not admissible or $\chi^{\Lambda_n}(\mu^{(n)})<0$. Otherwise there are infinitely many $n$ for which $\mu^{(n)}$ is admissible and the value is not negative. Along these $n$ condition \eqref{eq:convergence} holds with $x_k=X_k$, and $h_\infty=h_\gamma$. Theorem~\ref{thm:transfer} and \eqref{eq:negativeset} show that the values are eventually negative, a contradiction. By Fatou's lemma
+\[
+ \Prb(h_\gamma\in\cN)\le\liminf_{n\to\infty}\Bigl(\Prb\bigl(\chi^{\Lambda_n}(\mu^{(n)})<0\bigr)+\Prb\bigl(\mu^{(n)}\text{ is not admissible}\bigr)\Bigr),
+\]
+and the last probability tends to $0$ by Lemma~\ref{lem:admissible}.
+\end{proof}
+
+\section{Boundary behaviour of the random power series}\label{sec:boundary}
+
+In this section and the next one $h=h_1$ is the random power series \eqref{eq:h}. The following lemma will prevent a certain inverse function from reaching the unit circle. It says that $h$ varies noticeably along every path of a certain length near the boundary.
+
+\begin{lemma}\label{lem:oscillation}
+Almost surely $h$ extends to a Hölder continuous function of exponent $\frac7{16}$ on the closed unit disc. Moreover, almost surely the following holds. For every $C>0$ there is $N_*$ such that for every power $N\ge N_*$ of $2$ and $\delta=1/N$ there is no continuous path $\Gamma$ in $\{|z-z_*|\le\delta/8\}$ from a point $z_*$ with $|z_*|=1-2\delta$ to a point $z$ with $|z-z_*|=\delta/8$ such that
+\[
+ |h(z)-h(z_*)|\le C\delta\qquad(z\in\Gamma).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Continuity.} For a power $N$ of $2$ let $\cP_N(z)=\sum_{N\le k<2N}(X_k-1)z^k/k$ and $B_N=\max_{|z|=1}|\cP_N(z)|$. For $|u|\le\frac12$ we have $\log\E e^{u(X_k-1)}=-u-\log(1-u)\le u^2$. At a point $z$ with $|z|=1$ the real and the imaginary part of $\cP_N(z)$ have the form $\sum a_k(X_k-1)$ with $|a_k|\le1/N$ and $\sum a_k^2\le1/N$. The exponential Markov inequality with parameter $Nv/4$ yields
+\[
+ \Prb(|\cP_N(z)|>v)\le4e^{-Nv^2/16}\qquad(0<v\le2).
+\]
+Since $\cP_N$ has degree less than $2N$, the maximum principle for $z^{2N}\overline{\cP_N(1/\bar z)}$ gives $|\cP_N(z)|\le eB_N$ for $|z|\le1+\frac1{2N}$, and Cauchy's estimate gives $|\cP_N'|\le2eNB_N$ on the closed unit disc. Hence the maximum of $|\cP_N|$ over a set of $O(N)$ equally spaced points of the circle with spacing at most $1/(8eN)$ is at least $B_N/2$. With $v=N^{-7/16}$ we get
+\[
+ \Prb(B_N>2N^{-7/16})\ll Ne^{-N^{1/8}/16},
+\]
+which is summable over the powers of $2$. By the Borel--Cantelli lemma $B_N=O(N^{-7/16})$ almost surely. So $\sum_N\cP_N$ converges uniformly on the closed disc. If $|z-z'|=\eta$, then $|\cP_N(z)-\cP_N(z')|\ll N^{-7/16}\min(1,N\eta)$, and summation over $N$ gives $|h(z)-h(z')|\ll\eta^{7/16}$.
+
+\emph{Increments in radial directions.} Let $m=40$, $\alpha_j=2+\frac j{64m}$ for $0\le j\le m$, and $\zeta_j=(1-\alpha_j/N)e^{\ii\theta}$. We claim that for large $N$ the random vector
+\[
+ Y=\sqrt N\,\bigl(\operatorname{Re}(h(\zeta_j)-h(\zeta_0))\bigr)_{1\le j\le m}\in\R^m
+\]
+has a density that is bounded by a constant independent of $N$ and $\theta$. Write $Y=\sum_k(X_k-1)y_k$ with $y_k\in\R^m$. For a unit vector $v\in\R^m$ let
+\[
+ A_v(x)=\frac1x\sum_{j=1}^mv_j\bigl(e^{-\alpha_jx}-e^{-\alpha_0x}\bigr)\qquad(x>0).
+\]
+Uniformly for $N\le k\le4N$ and all $v$ we have $\sqrt N\langle v,y_k\rangle=\cos(k\theta)A_v(k/N)+O(1/N)$. The function $A_v$ is real analytic and not identically zero, because exponential functions with distinct exponents are linearly independent. Hence for every $v$ there is an interval of positive length in $(1,2)$ on which $|A_v(x)|$ and $|A_v(2x)|$ have a positive lower bound. This remains true with half the bound for all $v'$ in a neighbourhood of $v$. By compactness the lengths and the bounds can be chosen from a finite set of positive numbers. For an integer $k$ we have $\max(|\cos k\theta|,|\cos2k\theta|)\ge\frac12$, since $\cos2k\theta=2\cos^2k\theta-1$. Choosing $k$ or $2k$ for every integer $k$ with $k/N$ in the interval, we find at least $c_1N$ different indices $l$ with $|\langle v,y_l\rangle|\ge c_2N^{-1/2}$, where $c_1,c_2>0$ do not depend on $v$, $\theta$ and $N$. Since $|\E e^{\ii u(X_l-1)}|=(1+u^2)^{-1/2}$, we obtain for $t\in\R^m$
+\[
+ |\E e^{\ii\langle t,Y\rangle}|\le\Bigl(1+\frac{c_2^2|t|^2}N\Bigr)^{-c_1N/2}.
+\]
+The right side is decreasing in $N$ and integrable over $\R^m$ if $c_1N>m$. The claim follows by Fourier inversion.
+
+Now take $O(N)$ equally spaced angles $\theta$ with spacing at most $1/(64N)$. For each of them the probability that $|\operatorname{Re}(h(\zeta_j)-h(\zeta_0))|\le N^{-11/20}$ for all $j$ is $O((N^{1/2-11/20})^m)=O(N^{-2})$. The sum over the angles and over the powers $N$ of $2$ is finite. So almost surely, for all large $N$, there is no angle in the mesh for which all $m$ increments are this small.
+
+\emph{Interpolation.} Consider a sample for which this and the Hölder estimate hold, and suppose that $\Gamma$ is a path as in the lemma for some $C$ and a large $N$. Let $H(z)=h(z)-h(z_*)$ and $J=\lfloor\frac1{10}\log N\rfloor$. By continuity there are points $\xi_l\in\Gamma$ with $|\xi_l-z_*|=l\delta/(8J)$ for $1\le l\le J$. Then $|\xi_l-\xi_{l'}|\ge|l-l'|\delta/(8J)$. Let $P$ be the polynomial of degree less than $J$ with $P(\xi_l)=H(\xi_l)$ for all $l$. By Lagrange's formula, for $|z-z_*|\le\delta/8$
+\[
+ |P(z)|\le C\delta\sum_{l=1}^J\frac{(2J)^{J-1}}{(l-1)!\,(J-l)!}=C\delta\,\frac{(4J)^{J-1}}{(J-1)!}\le C\delta\,(4e)^J .
+\]
+With $D(z)=\prod_l(z-\xi_l)$ the remainder is
+\[
+ H(z)-P(z)=\frac1{2\pi\ii}\oint_{|\xi-z_*|=\delta}\frac{H(\xi)}{\xi-z}\,\frac{D(z)}{D(\xi)}\dd\xi .
+\]
+The circle of integration lies in the open unit disc, and $H(\xi)=O(\delta^{7/16})$ there. Each of the $J$ factors of $D(z)/D(\xi)$ is at most $\frac{1/4}{7/8}=\frac27$ in absolute value. Hence for $|z-z_*|\le\delta/8$
+\[
+ |H(z)|\ll_CN^{-1}(4e)^J+N^{-7/16}\Bigl(\frac27\Bigr)^J=o(N^{-11/20}),
+\]
+because $1-\frac1{10}\log(4e)>\frac{11}{20}$ and $\frac7{16}+\frac1{10}\log\frac72>\frac{11}{20}$. Choose an angle $\theta$ of the mesh with $|\theta-\arg z_*|\le1/(64N)$. The points $\zeta_j$ for this angle satisfy $|\zeta_j-z_*|\le\delta/32$. So for large $N$ all increments $|\operatorname{Re}(h(\zeta_j)-h(\zeta_0))|$ are smaller than $N^{-11/20}$, a contradiction.
+\end{proof}
+
+By Lemma~\ref{lem:oscillation} the number
+\[
+ M_*=\max_{|z|\le1}\operatorname{Re}h(z)=\max_{|z|=1}\operatorname{Re}h(z)
+\]
+is well defined almost surely.
+
+\begin{lemma}\label{lem:notreal}
+Almost surely $M_*>\max(h(1),h(-1))$.
+\end{lemma}
+
+\begin{proof}
+Let $\eta\in\{1,-1\}$. For $\delta=2^{-i}$ consider
+\[
+ Y_\delta=\frac{h(\eta(1-\delta))-h(\eta)}{\sqrt\delta}=\sum_{k\ge1}y_k(X_k-1),\qquad y_k=\frac{\eta^k((1-\delta)^k-1)}{k\sqrt\delta} .
+\]
+The series converges in $L^2$, since $|y_k|\le\min(\sqrt\delta,1/(k\sqrt\delta))$. This bound also shows that $\E Y_\delta^2=\sum y_k^2$ is bounded. For $1/\delta\le k<2/\delta$ we have $1-(1-\delta)^k\ge1-e^{-1}$, so that $\E Y_\delta^2$ is bounded below by a positive constant. The fourth moment of $Y_\delta$ is at most a constant times $(\sum y_k^2)^2+\sum y_k^4$ and hence bounded. By Hölder's inequality $\E|Y_\delta|\ge(\E Y_\delta^2)^{3/2}(\E Y_\delta^4)^{-1/2}\ge c$ with $c>0$. Since $\E Y_\delta=0$, the positive part of $Y_\delta$ has expectation at least $c/2$, and by the Cauchy--Schwarz inequality $\Prb(Y_\delta>c/4)$ is bounded below by a positive constant. So with positive probability $Y_\delta>c/4$ for infinitely many $\delta=2^{-i}$. A change of finitely many $X_k$ changes $Y_\delta$ by $o(1)$ for $\delta\to0$. Hence $\{\limsup Y_\delta\ge c/4\}$ is a tail event, and by Kolmogorov's zero-one law its probability is $1$. In particular, almost surely there is a real $x$ with $|x|<1$ and $h(x)>h(\eta)$, and therefore $M_*>h(\eta)$.
+\end{proof}
+
+\section{Saddle points for large ratios}\label{sec:saddles}
+
+We write $\mathsf u_q=\mathsf u_{h,q}$ for the height \eqref{eq:height}. The solutions of $zh'(z)=q$ with $0<|z|<1$ are called the critical points for $q$.
+
+\begin{lemma}\label{lem:generic}
+Almost surely the following holds for every integer $q\ge1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All critical points for $q$ are simple zeros of $zh'(z)-q$.
+\item If $z\ne z'$ are critical points for $q$ and $\mathsf u_q(z)=\mathsf u_q(z')$, then $z'=\bar z$.
+\item If $z$ is a critical point for $q$ with $\operatorname{Im}z>0$, then $\arg z$ is not a rational multiple of $\pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $q$ and put $a_k=X_k-1$, so that $zh'(z)=\sum a_kz^k$. The three exceptional sets are countable unions of events which are given by closed conditions on $h$ and on points $z,z'$ in compact sets. So they are measurable.
+
+(i) Fix $a_k$ for $k\ge2$. A critical point satisfies $a_1=q/z-\sum_{k\ge2}a_kz^{k-1}$, and if it is not simple, then the derivative of the right side vanishes at $z$. The right side is not constant, because it has a pole at $0$. Hence there are only countably many such points and countably many exceptional values of $a_1$.
+
+(ii) Fix $a_k$ for $k\ge3$. By (i) we may assume that the critical points are simple. Locally they are smooth functions of $(a_1,a_2)$. Since the derivative of $h(z)-q\log z$ vanishes at a critical point, we have along such a function $z=z(a_1,a_2)$
+\[
+ \nabla\mathsf u_q(z)=\bigl(\operatorname{Re}z,\tfrac12\operatorname{Re}z^2\bigr).
+\]
+This vector determines $\operatorname{Re}z$ and $|\operatorname{Im}z|$. So if $z'\notin\{z,\bar z\}$ is another critical point, the gradient of $\mathsf u_q(z)-\mathsf u_q(z')$ is not zero, and the set where this difference vanishes is locally a smooth curve in the $(a_1,a_2)$-plane. Countably many pairs of local functions suffice. Hence the exceptional set has measure $0$ in the plane.
+
+(iii) Fix $a_k$ for $k\ge3$ and $\theta\in(0,\pi)$. For $z=te^{\ii\theta}$, $0<t<1$, the equation $a_1z+a_2z^2=q-\sum_{k\ge3}a_kz^k$ determines $(a_1,a_2)$ uniquely as a smooth function of $t$, since $z$ and $z^2$ are linearly independent over $\R$. The image is a countable union of smooth arcs and has measure $0$. The set of rational multiples of $\pi$ is countable.
+\end{proof}
+
+\begin{proposition}\label{prop:interior}
+Almost surely there is a number $q_*$ such that for every integer $q\ge q_*$ there is an admissible path for $(h,q)$ whose angle is not a rational multiple of $\pi$.
+\end{proposition}
+
+\begin{proof}
+Fix a sample for which the statements of Lemmas \ref{lem:oscillation}, \ref{lem:notreal} and~\ref{lem:generic} hold, and an integer $q\ge1$. Let
+\[
+ G(z)=G_q(z)=z\,e^{-h(z)/q}\qquad(|z|<1),\qquad\text{so that }\ \mathsf u_q(z)=-q\log|G(z)| .
+\]
+We have $G(0)=0$ and $G'(0)=1$. A point $z\ne0$ is a critical point for $q$ if and only if $G'(z)=0$. We construct the path as a level curve of $|G|$ with a small detour near the critical points of largest height.
+
+\emph{Step 1: the inverse function.} Let $R$ be the supremum of all $t>0$ for which there is a holomorphic function $\psi$ on $\{|w|<t\}$ with values in the open unit disc, $\psi(0)=0$ and $G(\psi(w))=w$. By uniqueness these functions define a function $\psi$ on $\{|w|<R\}$. Schwarz's lemma yields
+\begin{equation}\label{eq:schwarz}
+ |\psi(w)|\le\frac{|w|}R\qquad(|w|<R),
+\end{equation}
+and $R\le1$ since $\psi'(0)=1$.
+
+\emph{Step 2: the image stays away from the unit circle.} Suppose that $\sup|\psi|=1$. Let $\delta=1/N$ for a large power $N$ of $2$. There is a radius $[0,w_1]$ of the disc $\{|w|<R\}$ with $|\psi(w_1)|>1-\delta$. Choose $w_*$ on it with $|z_*|=1-2\delta$ for $z_*=\psi(w_*)$, and follow the radius from $w_*$ towards $w_1$ up to the first point $w$ with $|\psi(w)-z_*|=\delta/8$. For all $w$ on this segment \eqref{eq:schwarz} gives $1\le w/w_*<(1-2\delta)^{-1}$, and $G(\psi(w))=w$ gives with $z=\psi(w)$
+\[
+ h(z)-h(z_*)=q\Bigl(\log\frac z{z_*}-\log\frac w{w_*}\Bigr)=O(q\delta).
+\]
+For large $N$ this contradicts Lemma~\ref{lem:oscillation}, applied with a constant $C$ that depends on $q$. Hence $|\psi|\le\varrho_q$ for some $\varrho_q<1$.
+
+\emph{Step 3: boundary values.} Let $|w_0|=R$. The set of limit points of $\psi(w)$ for $w\to w_0$ is the intersection of a decreasing sequence of compact connected sets and hence connected. It is contained in the finite set $\{|z|\le\varrho_q,\ G(z)=w_0\}$. So it consists of one point, and $\psi$ extends continuously to $\{|w|\le R\}$, with $G\circ\psi=\mathrm{id}$. In particular the extension is injective.
+
+If $G'(\psi(w_0))\ne0$, then $\psi$ continues analytically to a neighbourhood of $w_0$. If this were the case for all $w_0$ with $|w_0|=R$, then by compactness finitely many of these continuations, which agree on their overlaps, would extend $\psi$ to a larger disc with values in the unit disc, in contradiction to the definition of $R$. So the set $Z$ of the critical points $\psi(w_0)$ with $|w_0|=R$ is not empty. It is finite because $G'$ has finitely many zeros in $\{|z|\le\varrho_q\}$. All points of $Z$ have the height
+\[
+ \mathsf h_q=-q\log R .
+\]
+Since $\psi(\bar w)=\overline{\psi(w)}$, the set $Z$ is invariant under conjugation. By Lemma~\ref{lem:generic}(ii) either $Z=\{z_0\}$ with a real number $z_0$ or $Z=\{z_0,\bar z_0\}$ with $\operatorname{Im}z_0>0$.
+
+\emph{Step 4: the path.} Let $z_0\in Z$ and $w_0=G(z_0)$. By Lemma~\ref{lem:generic}(i) the function $-\log(G(z)/w_0)$ has a double zero at $z_0$. Hence there is a holomorphic injective function $\mathsf Z$ on a neighbourhood of $0$ with
+\[
+ G(\mathsf Z(v))=w_0e^{-v^2},\qquad\mathsf Z(0)=z_0,\qquad\mathsf Z'(0)\ne0 ,
+\]
+and we can choose the sign of $v$ such that $\psi(w)=\mathsf Z\bigl(\sqrt{-\log(w/w_0)}\bigr)$ for $w$ near $w_0$ with $|w|<R$, where the square root has positive real part. This formula continues $\psi$ to a neighbourhood of $w_0$ from which the radial ray $\{tw_0:t\ge1\}$ is removed. Choose a small $\eta>0$. On the arcs $\{|w|=R,\ |\arg(w/w_0)|\ge\eta\text{ for all }w_0\in G(Z)\}$ the function $\psi$ continues analytically to a neighbourhood. So for all sufficiently small $\xi>0$ it is defined on the corresponding arcs of the circle $|w|=Re^{\xi}$, and at their end points it agrees with the continuation just described. These end points have $w=w_0e^{\xi\pm\ii\eta}$ and correspond to the points $v_\pm$ with $v_\pm^2=-\xi\mp\ii\eta$ and $\operatorname{Re}v_\pm>0$.
+
+Let $\cC$ be the closed curve that consists of the images under $\psi$ of the arcs of $\{|w|=Re^\xi\}$ and, for each $z_0\in Z$, of the image under $\mathsf Z$ of the broken line that joins $v_\pm$ horizontally to $\ii\operatorname{Im}v_\pm$ and these two points along the imaginary axis. See Figure~\ref{fig:detour}. For small $\eta$ and $\xi$ it lies in $\{0<|z|<1\}$. Since $\mathsf u_q(\mathsf Z(v))=\mathsf h_q+q\operatorname{Re}v^2$, the height is $\mathsf h_q-q\xi$ on the arcs, at most $\mathsf h_q-q\xi$ on the horizontal lines, and $\mathsf h_q-qy^2$ at $\mathsf Z(\ii y)$. So its maximum on $\cC$ is $\mathsf h_q$. It is attained exactly at the points of $Z$, once at each, the curve is regular there, and the second derivative of the height is negative.
+
+The image $G(\cC)$ is obtained from the circle $|w|=Re^\xi$ by replacing short arcs near the points $w_0$ by curves near $w_0$ with the same end points. Hence it has winding number $1$ about $0$. As $G(z)/z=e^{-h(z)/q}$ has a holomorphic logarithm, $\cC$ also has winding number $1$. By choosing the parameters equal at conjugate points we obtain a curve that is mapped to itself under conjugation with the opposite orientation. If $Z=\{z_0,\bar z_0\}$ with $\operatorname{Im}z_0>0$, then $\cC$ is an admissible path, and by Lemma~\ref{lem:generic}(iii) its angle is not a rational multiple of $\pi$.
+
+\emph{Step 5: large $q$.} It remains to show that $Z=Z_q$ is not real if $q$ is large. Let $|\zeta|=1$ and $\operatorname{Re}h(\zeta)=M_*$. The curve $\cC$ meets the segment $(0,\zeta)$. Let $\varepsilon>0$. On this segment we have $\mathsf u_q\ge\operatorname{Re}h>M_*-\varepsilon$ near $\zeta$, and on the remaining part $\mathsf u_q\ge\min\operatorname{Re}h-q\log|z|$, which is larger than $M_*$ if $q$ is large. Consequently
+\begin{equation}\label{eq:heightlower}
+ \liminf_{q\to\infty}\mathsf h_q\ge M_* .
+\end{equation}
+Let $z_q\in Z_q$. As $|z_qh'(z_q)|=q$ and $h'$ is bounded on compact subsets of the open disc, $|z_q|\to1$. Cauchy's estimate for $h(\cdot)-h(z)$ on the circle of radius $\frac12(1-|z|)$ about $z$ and the Hölder continuity give $|h'(z)|\ll(1-|z|)^{-9/16}$. Hence
+\[
+ q(1-|z_q|)\ll(1-|z_q|)^{7/16}\to0,
+\]
+and therefore $\mathsf h_q=\operatorname{Re}h(z_q)-q\log|z_q|=\operatorname{Re}h(z_q)+o(1)$. If $z_q$ were real for infinitely many $q$, then a subsequence would converge to $1$ or $-1$, and \eqref{eq:heightlower} would give $h(1)\ge M_*$ or $h(-1)\ge M_*$. This contradicts Lemma~\ref{lem:notreal}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,line width=.6pt]
+ % left: w-plane
+ \begin{scope}
+  \draw[dashed] (0,0) circle (1.5);
+  \draw[thick] (72:1.68) arc (72:288:1.68);
+  \draw[thick] (48:1.68) arc (48:-48:1.68);
+  \draw[thick] (72:1.68) .. controls (66:1.62) and (63:1.50) .. (60:1.5) .. controls (57:1.50) and (54:1.62) .. (48:1.68);
+  \draw[thick] (-72:1.68) .. controls (-66:1.62) and (-63:1.50) .. (-60:1.5) .. controls (-57:1.50) and (-54:1.62) .. (-48:1.68);
+  \fill (60:1.5) circle (1.6pt) (-60:1.5) circle (1.6pt) (0,0) circle (1pt);
+  \node[font=\small] at (60:1.12) {$w_0$};
+  \node[font=\small] at (-60:1.10) {$\bar w_0$};
+  \node[font=\small] at (-.75,.35) {$|w|=R$};
+  \node[font=\small] at (0,-2.3) {the $w$-plane};
+ \end{scope}
+ % right: v-plane
+ \begin{scope}[xshift=5.6cm]
+  \draw[->] (-1.1,0)--(1.9,0) node[right,font=\small] {$\operatorname{Re}v$};
+  \draw[->] (0,-1.7)--(0,1.8) node[above,font=\small] {$\operatorname{Im}v$};
+  \draw[densely dotted] (0,0)--(1.6,1.6) (0,0)--(1.6,-1.6);
+  \draw[very thick] (.75,1.05)--(0,1.05)--(0,-1.05)--(.75,-1.05);
+  \fill (0,0) circle (1.8pt) (.75,1.05) circle (1.4pt) (.75,-1.05) circle (1.4pt);
+  \node[above right,font=\small] at (.72,1.02) {$v_-$};
+  \node[below right,font=\small] at (.72,-1.02) {$v_+$};
+  \node[font=\small] at (1.15,.42) {$|w|<R$};
+  \node[left,font=\small] at (-.05,.28) {$z_0$};
+  \node[font=\small] at (.3,-2.3) {the coordinate $v$ near $z_0$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The path in the proof of Proposition~\ref{prop:interior}. Left: the image $G(\cC)$ follows a circle slightly larger than $|w|=R$ and returns to the circle $|w|=R$ only at $w_0$ and $\bar w_0$. Right: near $z_0$ the path follows the imaginary $v$-axis, on which the height is $\mathsf h_q-q|v|^2$. The region $|w|<R$ corresponds to $|\arg v|<\pi/4$.}
+\label{fig:detour}
+\end{figure}
+
+\section{Two polynomials with opposite signs}\label{sec:signs}
+
+Recall that $U_d(\cos\theta)=\sin((d+1)\theta)/\sin\theta$ and that $\Gg^{(m)}_d$ is defined by \eqref{eq:gegenbauer}. Two differentiations of $\sum_dU_d(x)t^d=(1-2xt+t^2)^{-1}$ with respect to $x$ give $8t^2(1-2xt+t^2)^{-3}$. Hence
+\begin{equation}\label{eq:second}
+ U_{L-1}''=8\,\Gg^{(3)}_{L-3}\qquad(L\ge3).
+\end{equation}
+
+\begin{lemma}\label{lem:density}
+Let $\theta\in(0,\pi)$ and suppose that $\theta/\pi$ is irrational. The set of integers $L\ge3$ with
+\[
+ U_{L-1}(\cos\theta)\,\Gg^{(3)}_{L-3}(\cos\theta)<0
+\]
+has density $1$.
+\end{lemma}
+
+\begin{proof}
+Put $x=\cos\theta$, $y=\sin\theta$, $S=\sin L\theta$ and $\mathsf c=\cos L\theta$. Then $U_{L-1}(x)=S/y$, and differentiating twice with respect to $x$ we obtain
+\[
+ y^5U_{L-1}''(x)=-(L^2y^2-1-2x^2)\,S-3Lxy\,\mathsf c .
+\]
+If $L^2y^2>6$, then the coefficient of $S$ exceeds $L^2y^2/2$ in absolute value. If moreover $|S|>6/(Ly^2)$, then the first term exceeds $3L$ in absolute value and thus dominates the second one, and $U_{L-1}''(x)$ has the opposite sign of $S$ and of $U_{L-1}(x)$. By \eqref{eq:second} the inequality of the lemma holds for these $L$. Since $\theta/\pi$ is irrational, the multiples $L\theta$ are equidistributed modulo $\pi$. For every $\eta>0$ the set of all $L$ with $|\sin L\theta|\le\eta$ therefore has density $\frac2\pi\arcsin\eta$, and $6/(Ly^2)<\eta$ for all large $L$. The claim follows as $\eta\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:rows} and~\ref{thm:main}]
+Let $0<\varepsilon<1$. For integers $q\ge1$ and $L\ge3$ let $\mathcal V_q\subset\cA$ be the set of all $g$ for which there is an admissible path for $(g,q)$ whose angle $\theta$ satisfies $\theta/\pi\notin\mathbb Q$, and let $\mathcal V_{q,L}$ be the set of all $g$ for which there is an admissible path for $(g,q)$ whose angle $\theta$ satisfies the inequality of Lemma~\ref{lem:density}. By Lemma~\ref{lem:open} the set $\mathcal V_{q,L}$ is open. Lemma~\ref{lem:density} shows that for every $g\in\mathcal V_q$
+\begin{equation}\label{eq:average}
+ \lim_{B\to\infty}\frac1B\#\{3\le L\le B:g\in\mathcal V_{q,L}\}=1 .
+\end{equation}
+
+\emph{Choice of $q$.} By Proposition~\ref{prop:interior} almost surely $h\in\mathcal V_q$ for all large $q$. Hence $h$ satisfies \eqref{eq:average} for all large $q$ almost surely. Fix $q$ such that \eqref{eq:average} holds for $g=h$ with probability greater than $1-\varepsilon/3$.
+
+\emph{Choice of $L$.} By Fatou's lemma
+\[
+ \liminf_{B\to\infty}\frac1B\sum_{L=3}^B\Prb(h\in\mathcal V_{q,L})>1-\frac\varepsilon3 .
+\]
+So we can fix $L\ge3$ with $\Prb(h\in\mathcal V_{q,L})>1-\frac{2\varepsilon}3$.
+
+\emph{Choice of $j$.} For $j\ge2$ let $\cN_j$ be the set of all $g\in\cA$ for which there are admissible paths for $(g,q+\frac1j)$ and for $(g,q)$ with angles $\theta_1$ and $\theta_2$ such that
+\[
+ U_{L-1}(\cos\theta_1)\,\Gg^{(3)}_{L-3}(\cos\theta_2)<0 .
+\]
+This is the set $\cN$ of Section~\ref{sec:random} for $p=2$ and
+\[
+ (q_1,m_1,g_1)=\bigl(q+\tfrac1j,1,L-1\bigr),\qquad(q_2,m_2,g_2)=(q,3,L-3).
+\]
+Suppose that $h\in\mathcal V_{q,L}$ and that $h_\gamma\to h$ in $\cA$ for $\gamma\to1$. By Lemma~\ref{lem:open} and the continuity of the two polynomials, $h_{1-1/j}\in\cN_j$ for all large $j$. Fatou's lemma gives
+\[
+ \liminf_{j\to\infty}\Prb(h_{1-1/j}\in\cN_j)\ge\Prb(h\in\mathcal V_{q,L})>1-\frac{2\varepsilon}3 .
+\]
+We fix $j\ge2$ with $\Prb(h_{1-1/j}\in\cN_j)>1-\varepsilon$ and put $\gamma=1-1/j$.
+
+For these data the partition \eqref{eq:Lambda} consists of a core for the ratio $\gamma$ and the parts $t_1+L-1$, $t_1$, $t_2+L-3$ and five times $t_2$, where $t_1$ and $t_2$ are given by \eqref{eq:tails}. This is the partition of Theorem~\ref{thm:rows}. By Proposition~\ref{prop:liminf} the lower limit of the proportion of classes on which it is negative is greater than $1-\varepsilon$. This proves Theorem~\ref{thm:rows}, and Theorem~\ref{thm:main} follows.
+\end{proof}
+
+\begin{remark}
+The event that $h$ satisfies \eqref{eq:average} is measurable because the sets $\mathcal V_{q,L}$ are open. No measurable choice of the paths is needed. The core estimates of \cite{WattsBlockRows} are used only for the fixed number $\gamma=1-1/j<1$. The value $\gamma=1$ occurs only in the study of the random function $h$.
+\end{remark}
+
+\section{Zeros}\label{sec:zeros}
+
+\begin{proof}[First proof of Theorem~\ref{thm:zeros}]
+A partition is called a $4$-core if none of its hook lengths is divisible by $4$. By a theorem of Granville and Ono \cite{GranvilleOno} there is a $4$-core $\lambda$ of $n$ for every $n$. If $\mu$ has a part equal to $4$, then $\chi^\lambda(\mu)=0$ by the Murnaghan--Nakayama rule, because no rim hook of length $4$ can be removed from $\lambda$. This argument for $t$-cores is well known, see \cite{BarmanMahatab}. The partitions of $n$ with a part equal to $4$ correspond to the partitions of $n-4$. Hence $M_0(n)\ge p(n-4)/p(n)\to1$.
+\end{proof}
+
+The existence of $4$-cores is an arithmetic fact. The next argument avoids it, and it is the one that we verified formally.
+
+\begin{proof}[Second proof of Theorem~\ref{thm:zeros}]
+Let $s=\lfloor\sqrt n\rfloor$ and $b=n-s^2$, so that $0\le b\le2s$, and let $\lambda=(s+b,s^{s-1})$. All hook lengths of $\lambda$ are at most $(s+b)+s-1<4\sqrt n$. By the Murnaghan--Nakayama rule $\chi^\lambda(\mu)=0$ whenever $\mu$ has a part that is at least $a+1$, where $a=\lceil4\sqrt n\rceil$. Let $m\ge1$ be fixed. If $\mu$ is uniformly distributed on the partitions of $n$, then the probability that given distinct numbers $k_1,\dots,k_i\in\{a+1,\dots,a+m\}$ all occur as parts of $\mu$ is $p(n-k_1-\dots-k_i)/p(n)$, which converges to $e^{-4\alpha i}$ by \eqref{eq:HR}. By inclusion and exclusion the probability that none of the numbers $a+1,\dots,a+m$ occurs converges to
+\[
+ \sum_{i=0}^m(-1)^i\binom mie^{-4\alpha i}=(1-e^{-4\alpha})^m .
+\]
+Therefore $\limsup_{n\to\infty}(1-M_0(n))\le(1-e^{-4\alpha})^m$ for every $m$, and the right side tends to $0$ for $m\to\infty$.
+\end{proof}
+
+\section{The formal verification}\label{sec:lean}
+
+Theorems~\ref{thm:main} and~\ref{thm:zeros} have been verified in Lean~4.19.0 with Mathlib~4.19.0. The source code is available at
+\begin{center}
+ \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03}
+\end{center}
+and uses the projects of \cite{WattsBlocks} and \cite{WattsBlockRows} in the folders \texttt{opac-038} and \texttt{other-04} of the same repository. Table~\ref{tab:lean} lists the final statements.
+
+\begin{table}[ht]
+\centering
+\caption{The formal statements, in the namespace \lean{Hopkins}.}
+\label{tab:lean}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+In this paper & Lean declaration\\
+\midrule
+Theorem~\ref{thm:main}, in terms of Mathlib only & \lean{Standard.negative}\\
+Theorem~\ref{thm:zeros}, in terms of Mathlib only & \lean{Standard.vanishing}\\
+Theorem~\ref{thm:main}, as a limit & \lean{trace\_limit}\\
+The supremum is $1$ and is not attained & \lean{trace\_supremum}\\
+Theorem~\ref{thm:zeros}, as a limit & \lean{Zeros.maximum\_limit}\\
+The comparison with the core for the eight parts & \lean{pattern\_estimate}\\
+The eight parts \eqref{eq:eight} & \lean{tail}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The statement \lean{Standard.negative} reads as follows. For every real $\varepsilon>0$ and for all sufficiently large $n$ there is a finite-dimensional complex representation of the group of permutations of $\{0,\dots,n-1\}$ that is simple as a module over the group algebra and for which the number of conjugacy classes on which the trace is real and negative exceeds $(1-\varepsilon)$ times the number of all conjugacy classes. In \lean{Standard.vanishing} the condition on the trace is that it is zero. These two statements use only definitions of Mathlib. They mention neither partitions nor the Frobenius formula.
+
+All final theorems depend only on the three standard axioms of Lean, \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. In addition, the 20\,837 safe declarations of the 1312 project modules on which the results depend, among them 16\,030 theorems, were checked a second time by the kernel of Lean, independently of the build process. The transcripts are part of the repository.
+
+The formal proof follows the plan of this paper. It treats the eight parts \eqref{eq:eight} directly and does not contain the general form of Theorem~\ref{thm:transfer}. The transition to the limit is carried out along subsequences with explicit couplings. As in the text, no bound for the size of $n$ in terms of $\varepsilon$ is obtained.
+
+\subsection*{Acknowledgements and use of AI tools}
+The author selected the problem and directed the research. Generative AI tools were used extensively: in the search for the construction and the estimates, in writing the Lean code, and in drafting this text. The question is due to Sam Hopkins, whose posts and comments made it widely known.
+
+\begin{thebibliography}{99}
+
+\bibitem{BarmanMahatab}
+R.~Barman and K.~Mahatab, \emph{Lower bound for the number of zeros in the character table of the symmetric group}, preprint, 2025. \href{https://arxiv.org/abs/2504.17037}{arXiv:2504.17037}.
+
+\bibitem{Etingof}
+P.~Etingof, O.~Golberg, S.~Hensel, T.~Liu, A.~Schwendner, D.~Vaintrob and E.~Yudovina, \emph{Introduction to representation theory}, Student Mathematical Library, vol.~59, American Mathematical Society, Providence, RI, 2011.
+
+\bibitem{GranvilleOno}
+A.~Granville and K.~Ono, \emph{Defect zero $p$-blocks for finite simple groups}, Trans. Amer. Math. Soc. \textbf{348} (1996), no.~1, 331--347.
+
+\bibitem{HopkinsMO}
+S.~Hopkins, \emph{Row of the character table of symmetric group with most negative entries}, MathOverflow, question 420865, April 2022. \url{https://mathoverflow.net/questions/420865}
+
+\bibitem{HopkinsOPAC}
+S.~Hopkins, \emph{Maximizing negative entries in symmetric group character tables}, Open Problems in Algebraic Combinatorics, OPAC-038, 2 May 2025. \url{https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/}
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp.~367--381.
+
+\bibitem{McSpiritOno}
+E.~McSpirit and K.~Ono, \emph{Zeros in the character tables of symmetric groups with an $\ell$-core index}, Canad. Math. Bull. \textbf{66} (2023), no.~2, 467--476.
+
+\bibitem{Miller14}
+A.~R.~Miller, \emph{The probability that a character value is zero for the symmetric group}, Math. Z. \textbf{277} (2014), 1011--1015.
+
+\bibitem{Miller19}
+A.~R.~Miller, \emph{On parity and characters of symmetric groups}, J. Combin. Theory Ser. A \textbf{162} (2019), 231--240.
+
+\bibitem{MillerScheinerman}
+A.~R.~Miller and D.~Scheinerman, \emph{Large-scale Monte Carlo simulations for zeros in character tables of symmetric groups}, Math. Comp. \textbf{94} (2025), 505--515.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE~28, Lecture Notes in Computer Science, vol.~12699, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{WattsBlocks}
+S.~Watts, \emph{A disproof of OPAC-038 by blocks of equal parts}, preprint, 2026. Zenodo, \href{https://doi.org/10.5281/zenodo.25224583}{doi:10.5281/zenodo.25224583}; Hexagon, \href{https://hexagonmath.org/2612.06810v1}{hexagon:2612.06810v1}.
+
+\bibitem{WattsBlockRows}
+S.~Watts, \emph{Block partitions and negative character values of the symmetric group}, preprint, 2026. \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04}
+
+\end{thebibliography}
+
+\end{document}
