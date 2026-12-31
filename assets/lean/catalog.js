@@ -1284,16 +1284,16 @@ window.LEAN_CATALOG = [
 "title": "Which mixes of plus, zero and minus can a character table have?",
 "problemStatus": "Partial",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/221833a3b51c137d59ca09fcc6248d930028e5cf/research/other-20",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/2531527f9018826a174cc9f56975c5ffda46d7e2/research/other-20",
 "base": "../research/other-20/",
-"commit": "221833a3b51c137d59ca09fcc6248d930028e5cf",
+"commit": "2531527f9018826a174cc9f56975c5ffda46d7e2",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 812,
-"defs": 208
+"theorems": 1047,
+"defs": 276
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1383,12 +1383,32 @@ window.LEAN_CATALOG = [
 "name": "SignLaws.column_zero_segment",
 "file": "SignLaws/ColumnLimits.lean",
 "line": 122
+},
+{
+"name": "SignLaws.short_columns",
+"file": "SignLaws/FixColumn.lean",
+"line": 166
+},
+{
+"name": "SignLaws.odd_short_columns",
+"file": "SignLaws/FixColumn.lean",
+"line": 192
+},
+{
+"name": "SignLaws.two_even_columns",
+"file": "SignLaws/FixArcsin.lean",
+"line": 263
+},
+{
+"name": "SignLaws.Fix.joint_exists",
+"file": "SignLaws/FixGauss.lean",
+"line": 132
 }
 ],
-"zip": "zips/other-20-221833a.zip",
-"zipBytes": 3150276,
-"fileCount": 72,
-"lineCount": 18881,
+"zip": "zips/other-20-2531527.zip",
+"zipBytes": 3218060,
+"fileCount": 86,
+"lineCount": 23445,
 "flagged": []
 },
 {

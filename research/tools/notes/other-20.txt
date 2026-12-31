@@ -352,8 +352,6 @@ The two simplest cases | With odd cycles only, almost no entry is negative. With
 > $0.5-0.249=0.251$ | the share of minus signs
 = 1o2qsis3d | Thus the column of a  3 -cycle is positive in almost all rows, and so
 A cycle of length 3 | The column of a 3-cycle is positive in almost every row, when $n$ is large. | The same holds for any fixed collection of odd cycles. | contents@7,4
-= 12m4osvy | For  \rho=(4,2)  the limit is  \nu(\rho)\approx0.2510 .
-The first interesting column | One 4-cycle and one 2-cycle: a quarter of the entries is negative in the limit. | The number is computed, not guessed: it comes from two integrals. | nu@2,1
 = 1kbzvg727 | All correlations  \kappa_{ab}  that we computed are positive, so that
 Always below one half | For two even cycles a positive correlation means that both noises tend to have the same sign. So the product is negative in less than half of the rows. | All correlations up to index 30 were computed, and all are positive. This is a computation, not a proof. | nu@4,3
 = 1fu6t5h1e | Columns with a single long cycle give two segments of limits.
@@ -2373,8 +2371,6 @@ The curve | At each height above the real axis there is exactly one such point. 
 Only upwards | Walk up the curve and watch this number. Its derivative is positive at every point. | | plan@lean:0
 = 1skfzau1z | It tends to 0 at the lower end of the curve and to a positive multiple
 From 0 to the cumulant | A function that starts at 0 and only grows has a positive limit. So $R_{2j+2}$ is positive. | For $j=1$ the limit is a positive multiple of $R_4=2.7$. | cumulants@4
-= 11mp5qi2q | This concerns the proportions a in Theorem 1.2 for the groups other th
-What is missing in Lean | The other shares for wreath products and type $D$, the master formula, and the limits for columns with a fixed cycle type. |  | plan@lean:5
 = 1lrtsv224 | For these there are only the proofs in this paper, which have not been
 No outside check | Nobody outside this project has checked these proofs yet. | Read them critically. | plan@lean:5
 = 1afr1u014 | The numerical values are not formalised either.
@@ -2389,3 +2385,47 @@ AI tools | They were used in every step of the work. | The paper says this openl
 The people behind the questions | The questions come from others, and the work began with posts by Sam Hopkins. | | plan@credit:0
 = fhz1of | block References
 The sources | The list of books and papers that are cited. | A number in square brackets points to this list. | plan@credit:1
+= 1jl12is1q | For \rho=(4,2) the limit is \nu(\rho)=\frac12-\frac1\pi\arcsin\sqrt{80
+The first interesting column | One 4-cycle and one 2-cycle: a quarter of the entries is negative in the limit. | The value is exact. The correlation of the two Gaussian numbers is $\sqrt{80/161}\approx0.705$. | nu@2,1
+= 1fqvdons | This covariance has a simple form.
+A shorter formula | The integral in (7.5) can be replaced by a covariance of one random number. | | cloud@0.705
+= u6yw4v1d | Let X be a random variable with the logistic density e^x/(1+e^x)^2 .
+The logistic law | A bell curve that looks like the normal curve, with somewhat heavier tails. | The mean is 0 and the variance is $\pi^2/3\approx3.29$. | logistic
+= hc99nm2b | \operatorname{Cov}(\mathcal{G}_k,\mathcal{G}_l)=\alpha^{-1}\operatorna
+One number for all covariances | Put the same random number $X/\alpha$ into both polynomials and take the covariance. | $k=l=2$: the variance of $\mathcal G_2$ is $\frac{64}5\cdot\frac{\sqrt6}\pi\approx9.98$. | cloud@0.705
+= x8yaxk10 | Indeed, let F(u)=\mathbb{P}(X/\alpha\le u)=(1+e^{-\alpha u})^{-1} .
+The chance to stay below $u$ | $F(u)$ is the distribution function of $X/\alpha$. | $F(0)=\tfrac12$. | logistic
+= 1dezuvo1o | The substitution u=v-y(v) gives e^{\alpha v}=1+e^{\alpha u} and \mathr
+A better coordinate | $u=v-y(v)$ says how far a point of the limit curve is from the diagonal. | $u=0$ is the point where the curve meets the diagonal. | limitshape
+= 118t22822 | So \phi_k becomes \int_{-\infty}^uQ_k'(a)F(a)\,\mathrm d a , and the m
+Both parts in the new coordinate | The function and the weight are written with $u$. The weight becomes a simple exponential function. | | logistic
+= 1vj3r7dt | Hence the integral in (7.5) is equal to
+Put together | Multiply the two functions and integrate. | | plan@moments:2
+= 1kc46pn30 | \frac1\alpha\iint Q_k'(a)Q_l'(b)F(a)F(b)e^{-\alpha\max(a,b)}\,\mathrm 
+Two double integrals | First the integral over $u$ is carried out from the larger one of $a$ and $b$ on. Then $F(m)e^{-\alpha m}=1-F(m)$ is used for the larger number $m$. | $m=0$: $\tfrac12\cdot1=1-\tfrac12$. | logistic
+= 1iyahoa24 | and the last double integral is \operatorname{Cov}(Q_k(X/\alpha),Q_l(X
+Hoeffding's formula | It writes the covariance of two functions of one random number as a double integral of the derivatives. | For $Q_k=Q_l$ it gives the variance. | cloud@0.705
+= 1xh0jp61d | For example, Q_2(z)=z^2-2 , and Q_4(z) differs from z^4-4z^2 by a cons
+The first two polynomials | A constant does not change a covariance, so it need not be known. | $Q_2(3)=7$. | contents
+= 1ex8d4l11 | The moments of X then give \kappa_{24}=\sqrt{80/161} .
+An exact correlation | The moments of $X$ are known numbers. The powers of $\pi$ cancel. | $\sqrt{80/161}\approx0.705$. | cloud@0.705
+= tex1qk1g | (11) Theorem 1.3(ii): let \rho be a list of numbers \ge2 and \varepsil
+Eleventh statement | The list $\rho$ contains the lengths of the cycles that move something. You also choose an allowed error. | $\rho=(4,2)$, $\varepsilon=0.01$. | plan@cols7:0
+= 7udq835x | For all large n and every permutation g\in\mathfrak{S}_n whose cycles 
+The limits, checked | For all large tables the shares of plus, minus and zero are as close to the limits as you want. This is the whole part (ii) of Theorem 1.3. | $\rho=(4,2)$: between 24% and 26% minus signs. | nu@2,1
+= 1if36hb2t | The covariance is defined there by (7.5'), and the existence of the Ga
+What Lean uses for the Gaussian numbers | Lean takes the shorter formula for the covariances. It also proves that such Gaussian numbers exist. | | cloud@0.705
+= 1pexm2c20 | The two special cases at the end of Theorem 1.3 are odd_short_columns 
+Two special cases | Only odd cycles: almost every entry is positive. Exactly two different even cycles: the formula with the arcsine. | $\kappa=0.705$ gives 25.1%. | nu@2,1
+= 1dho5m82x | The formal proof of the eleventh statement does not use the functions 
+Another way | Lean follows a second proof, with other tools than Section 7. | | plan@lean:0
+= 1yby67vv | A partition is described by its beads.
+A row of beads | Each line of the diagram becomes a bead on a row of places. | | beads@0,3,0
+= 1gexiuz3z | The formula of Frobenius, applied to one cycle after the other, writes
+From cycles to sums | Only the sign of the entry matters, so the positive number in front can be dropped. What is left is a polynomial in sums over the beads. | | beads@0,3,0
+= p5407y4l | The joint characteristic function of these power sums is a double Four
+Free the beads | Independent beads are easy to handle. Two integrals put the two conditions back: the number of the beads and the number of the boxes. | | plan@fourier:4
+= 15ivfm52y | By dominated convergence it tends to the characteristic function of a 
+A bell curve in the limit | The integrals converge, so the sums over the beads become Gaussian numbers. | | cloud@0.705
+= 2cza229 | This concerns the proportions a in Theorem 1.2 for the groups other th
+What is missing in Lean | The other shares for wreath products and for the groups of type $B$ and $D$, and the master formula. | | plan@lean:5

@@ -67,4 +67,9 @@ let top=-9;for(const s of [20,60,200,600]){const E=rg(1,Math.floor(s)).map(m=>1/
 for(let u=.1;u<=1;u+=.1)for(let r=.05;r<=u;r+=.05)for(let x=0;x<pi;x+=.2){const f=k=>Math.sqrt(1-2*k*Math.cos(x)+k*k);T(f(u)<=Math.sqrt(u/r)*f(r)+1e-12,'radius')}
 near(1/(Math.exp(10/77.97)-1),7.31,.01,'e_10');near(Math.log(Math.E/(Math.E-1)),.459,1e-3,'large parts');T(Math.abs(slope(1e10)-.4)<.05,'slope');for(const m of [1100,1500,1900])near(Math.log(quo(m,1,.7)),-.7+.5*Math.log(((m+1-ZR[0][0])**2+81)/((m-ZR[0][0])**2+81)),1e-12,'quotient')}
 {const M=mid8(27);console.log('middle hook n = 27',M.L.map(v=>v.toFixed(4)).join(' '),'even',M.E.map(v=>v.toFixed(4)).join(' '))}{const M=mid8(21);console.log('n = 21',M.L.map(v=>v.toFixed(4)).join(' '),'cores 200/33',coreShare(200,33).toFixed(4),'120/24',coreShare(120,24).toFixed(4))}}
+// ---- the covariance (7.5) and its logistic form (7.5'), for Q_2 = z^2-2 and Q_4 = z^4-4z^2+c
+{const N=60000,U=40,h=2*U/N,F=u=>1/(1+Math.exp(-al*u)),d2=u=>2*u,d4=u=>4*u**3-8*u;let f2=0,f4=0,c22=0,c24=0,c44=0;const M=Array(9).fill(0);
+ for(let i=0;i<N;i++){const u=-U+(i+.5)*h,w=Math.exp(-al*u);f2+=d2(u)*F(u)*h/2;f4+=d4(u)*F(u)*h/2;c22+=f2*f2*w*h;c24+=f2*f4*w*h;c44+=f4*f4*w*h;f2+=d2(u)*F(u)*h/2;f4+=d4(u)*F(u)*h/2;const p=al*F(u)*(1-F(u))*h;for(let k=0;k<9;k++)M[k]+=p*u**k}
+ const l22=(M[4]-M[2]**2)/al,l24=(M[6]-M[2]*M[4]-4*(M[4]-M[2]**2))/al,l44=(M[8]-M[4]**2-8*(M[6]-M[2]*M[4])+16*(M[4]-M[2]**2))/al;
+ near(c22/l22,1,1e-4,'logistic form 22');near(c24/l24,1,1e-4,'logistic form 24');near(c44/l44,1,1e-3,'logistic form 44');near(l22,64/5*Math.sqrt(6)/pi,1e-6,'variance of G2');near(l24/Math.sqrt(l22*l44),Math.sqrt(80/161),1e-6,'correlation 80/161');near(.5-Math.asin(Math.sqrt(80/161))/pi,.2510,5e-5,'nu(4,2)');near(M[2]*al*al,pi*pi/3,1e-6,'logistic variance')}
 console.log(ok+' checks passed, '+bad+' failed');process.exit(bad?1:0);
