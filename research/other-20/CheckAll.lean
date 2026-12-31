@@ -22,3 +22,5 @@ import SignLaws
 #print axioms SignLaws.wreath_zeros
 #check @SignLaws.even_signed_zeros
 #print axioms SignLaws.even_signed_zeros
+#check @SignLaws.odd_long_column
+#print axioms SignLaws.odd_long_column

@@ -213,3 +213,25 @@ SignLaws.even_signed_zeros : ∀ (ε : ℝ),
                   (1 - ε) * ↑(Nat.card (ConjClasses ↥D)) <
                     ↑(Nat.card { C // ∀ (g : ↥D), ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 })
 'SignLaws.even_signed_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignLaws.odd_long_column : ∀ {κ : ℝ},
+  0 < κ →
+    ∀ (k : ℕ → ℕ),
+      (∀ (n : ℕ), Odd (k n)) →
+        Filter.Tendsto (fun n => ↑(k n) * (Real.pi / √(6 * ↑n))) Filter.atTop (nhds κ) →
+          ∀ {ε : ℝ},
+            0 < ε →
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (g : Equiv.Perm (Fin n)),
+                  g.cycleType = {k n} →
+                    |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ 0 < (χ g).re }) /
+                              ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                            (1 + Real.exp (-κ)) / 2| <
+                        ε ∧
+                      |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ (χ g).re < 0 }) /
+                                ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                              (1 - Real.exp (-κ)) / 2| <
+                          ε ∧
+                        ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ χ g = 0 }) /
+                            ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) <
+                          ε
+'SignLaws.odd_long_column' depends on axioms: [propext, Classical.choice, Quot.sound]
