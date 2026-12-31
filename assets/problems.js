@@ -12954,7 +12954,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Parts of the paper in Lean 4",
-"meta": "22 Lean files · In progress · Uses Other-03",
+"meta": "33 Lean files · In progress · Uses Other-03",
 "href": "lean/#other-20",
 "state": "available",
 "also": [

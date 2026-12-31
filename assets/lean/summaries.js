@@ -581,6 +581,11 @@ window.LEAN_SUMMARIES = {
 "line": 313
 },
 {
+"name": "inside",
+"file": "SignLaws/Interior.lean",
+"line": 468
+},
+{
 "name": "odd_column",
 "file": "SignLaws/Balance.lean",
 "line": 82
@@ -607,7 +612,7 @@ window.LEAN_SUMMARIES = {
 }
 ],
 "file": "SignLaws/Full.lean",
-"label": "Theorems 1.1 and 1.6 and parts of Theorems 1.2 and 1.3 of the paper",
+"label": "Theorems 1.1, 1.6 and 1.8 and parts of Theorems 1.2 and 1.3 of the paper",
 "setup": [
 "Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and those on which it is zero, and divide by the number of all classes."
 ],
@@ -617,12 +622,14 @@ window.LEAN_SUMMARIES = {
 "The same shares if only the even classes or only the odd classes are counted.",
 "Every odd column has as many positive as negative entries.",
 "For the alternating groups the same shares, a row that is almost entirely negative and a row that is almost entirely zero, for every large n.",
-"Rows with some zeros: for every large N some row with n between N and 2N has a share of zeros between any two bounds that are more than one half apart, for example between 24% and 75%."
+"Rows with some zeros: for every large N some row with n between N and 2N has a share of zeros between any two bounds that are more than one half apart, for example between 24% and 75%.",
+"A limit inside the triangle: for infinitely many n some row has at least 25% zeros, and its shares of positive and of negative entries both stay above one fixed number."
 ],
 "outside": [
 "The problem is open, and this project proves only a part of the paper.",
-"The Weyl groups, the wreath products, the formula for size and sign, the limits for columns and the theorem on a limit inside the triangle are proved in the paper only.",
-"The proof gives no number n from which a given share is reached."
+"The Weyl groups, the wreath products, the formula for size and sign and the limits for columns are proved in the paper only.",
+"The proof gives no number n from which a given share is reached.",
+"It does not say where the limit inside the triangle lies."
 ],
 "line": 352,
 "code": "theorem every_row_share (a : ℝ) (h0 : 0 ≤ a) (h1 : a ≤ 1) (ε : ℝ) (hε : 0 < ε) :\n    ∀ᶠ n : ℕ in atTop, ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V)\n        (_ : Module.Finite ℂ V) (ρ : Representation ℂ (Perm (Fin n)) V),\n      IsSimpleModule (MonoidAlgebra ℂ (Perm (Fin n))) ρ.asModule ∧\n      (∀ g, (LinearMap.trace ℂ V (ρ g)).im = 0) ∧\n      ∀ S : ConjClasses (Perm (Fin n)) → Prop,\n        S = (fun _ => True) ∨ S = (fun C => ∀ g, ConjClasses.mk g = C → sign g = 1) ∨\n          S = (fun C => ∀ g, ConjClasses.mk g = C → sign g = -1) →\n        |(Nat.card {C // S C ∧ ∀ g, ConjClasses.mk g = C →\n            (LinearMap.trace ℂ V (ρ g)).re < 0} : ℝ)/Nat.card {C // S C} - a| < ε ∧\n        (Nat.card {C // S C ∧ ∀ g, ConjClasses.mk g = C →\n            LinearMap.trace ℂ V (ρ g) = 0} : ℝ)/Nat.card {C // S C} < ε"

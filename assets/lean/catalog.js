@@ -1284,16 +1284,16 @@ window.LEAN_CATALOG = [
 "title": "Which mixes of plus, zero and minus can a character table have?",
 "problemStatus": "Partial",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/01b257dd8bb81997de4ce7b8e2a7f9d1b6754805/research/other-20",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/f73977ce7772a713b1badcdc1e5d6765a62409de/research/other-20",
 "base": "../research/other-20/",
-"commit": "01b257dd8bb81997de4ce7b8e2a7f9d1b6754805",
+"commit": "f73977ce7772a713b1badcdc1e5d6765a62409de",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 190,
-"defs": 56
+"theorems": 331,
+"defs": 78
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1338,12 +1338,17 @@ window.LEAN_CATALOG = [
 "name": "SignLaws.every_alternating_share",
 "file": "SignLaws/Full.lean",
 "line": 367
+},
+{
+"name": "SignLaws.Interior.inside",
+"file": "SignLaws/Interior.lean",
+"line": 468
 }
 ],
-"zip": "zips/other-20-01b257d.zip",
-"zipBytes": 2941185,
-"fileCount": 22,
-"lineCount": 4754,
+"zip": "zips/other-20-f73977c.zip",
+"zipBytes": 3001165,
+"fileCount": 33,
+"lineCount": 8900,
 "flagged": []
 },
 {
