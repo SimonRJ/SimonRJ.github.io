@@ -85,7 +85,7 @@ return {name: 'The Dittert conjecture: the problem', poster: 78, logic: {phi, pe
   }],
   /* 16 */ [18, 'How far people came', (g, s) => {
     const A = [[.7, 0, .3], [.2, .8, .1], [0, .3, .6]], u = go(s, 5, 6); square(g, A, 22, 86, 58, {size: 19, look: (i, j) => A[i][j] ? null : [C.paper, C.red], name: v => v || '0'}); g.text(109, 284, 'score ' + phi(A).toFixed(3), 21, C.ink); g.fade(u, () => { g.text(218, 173, '<', 40, C.rust); square(g, even(3), 242, 86, 58, {size: 23, name: () => '⅓', look: () => [C.gold, C.brown]}); g.text(329, 284, 'score ' + phi(even(3)).toFixed(3), 21, C.deep); }); sweep(g, s, [[20, 84, 176, 176], [240, 84, 176, 176]], 1.6, s > 6 ? 2 : 1);
-    g.say(on(s, .2), 320, 36, 'The problem in one picture', {w: 500, tone: 'big', size: 23}); g.say(on(s, 1.6), 528, 120, '$\\Phi$: row product plus column product minus permanent', {w: 196, size: 18}); g.say(on(s, 6.4), 528, 236, 'Does the even grid **always** win?', {w: 196, size: 19, tone: 'gold'}); g.say(on(s, 10), 320, 374, 'In 2026 Xinan Dai and four co-authors posted a proof for every size. **The next film shows the idea.**', {w: 580, size: 19, tone: 'green'});
+    g.say(on(s, .2), 320, 36, 'The problem in one picture', {w: 500, tone: 'big', size: 23}); g.say(on(s, 1.6), 528, 120, '$\\Phi$: row product plus column product minus permanent', {w: 196, size: 18}); g.say(on(s, 6.4), 528, 236, 'Does the even grid **always** win?', {w: 196, size: 19, tone: 'gold'}); g.say(on(s, 10), 320, 374, 'In 2026 Xinan Dai and four co-authors posted a proof for every size. One step has a gap. **The next film shows both.**', {w: 580, size: 19, tone: 'green'});
   }]
 ]};
 });
