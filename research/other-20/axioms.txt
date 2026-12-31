@@ -54,3 +54,54 @@ SignLaws.edge : ∀ (a : ℝ),
                             ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n)))) <
                           ε
 'SignLaws.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.alternating_edge : ∀ (a : ℝ),
+  0 < a →
+    a < 1 - Real.exp (-1) →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ V x x_1,
+              ∃ (_ : Module.Finite ℂ V),
+                ∃ ρ,
+                  IsSimpleModule (MonoidAlgebra ℂ ↥(alternatingGroup (Fin n))) ρ.asModule ∧
+                    (∀ (g : ↥(alternatingGroup (Fin n))), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                      |↑(Nat.card
+                                    { C //
+                                      ∀ (g : ↥(alternatingGroup (Fin n))),
+                                        ConjClasses.mk g = C → ((LinearMap.trace ℂ V) (ρ g)).re < 0 }) /
+                                ↑(Nat.card (ConjClasses ↥(alternatingGroup (Fin n)))) -
+                              a| <
+                          ε ∧
+                        ↑(Nat.card
+                                { C //
+                                  ∀ (g : ↥(alternatingGroup (Fin n))),
+                                    ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 }) /
+                            ↑(Nat.card (ConjClasses ↥(alternatingGroup (Fin n)))) <
+                          ε
+'SignLaws.alternating_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.Hook.some_zeros : ∀ (α β : ℝ),
+  α < β - 1 / 2 →
+    1 / 2 ≤ β →
+      β ≤ 1 →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          ∃ n,
+            N ≤ n ∧
+              n ≤ 2 * N ∧
+                ∃ V x x_1,
+                  ∃ (_ : Module.Finite ℂ V),
+                    ∃ ρ,
+                      IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+                        (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                          α <
+                              ↑(Nat.card
+                                    { C //
+                                      ∀ (g : Equiv.Perm (Fin n)),
+                                        ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 }) /
+                                ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n)))) ∧
+                            ↑(Nat.card
+                                    { C //
+                                      ∀ (g : Equiv.Perm (Fin n)),
+                                        ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 }) /
+                                ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n)))) <
+                              β
+'SignLaws.Hook.some_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]

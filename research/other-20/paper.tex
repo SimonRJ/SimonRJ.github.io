@@ -72,7 +72,7 @@
 \begin{document}
 
 \begin{abstract}
-The \emph{sign law} of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\Sn_n$ as $n\to\infty$, and we give a partial answer. \emph{Rows:} for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\Sn_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. \emph{Columns:} columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. For a single long cycle completed by fixed points we find two further laws: an odd cycle of length $\kappa\sqrt{6n}/\pi$ gives the limit $(\frac{1+e^{-\kappa}}2,0,\frac{1-e^{-\kappa}}2)$, and for even cycles whose length is close to that of the largest parts of a random partition the proportion of zeros follows a Gumbel law. Consequently every point $(1-a,0,a)$ with $a\le\frac12$ and every point with $p_+=p_-$ is a limit of columns. \emph{What remains open:} rows with a proportion of zeros strictly between $0$ and $1$, where we have a candidate for the limit $(\frac14,\frac12,\frac14)$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the whole table two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
+The \emph{sign law} of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\Sn_n$ as $n\to\infty$, and we give a partial answer. \emph{Rows:} for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\Sn_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. \emph{Columns:} columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. For a single long cycle completed by fixed points we find two further laws: an odd cycle of length $\kappa\sqrt{6n}/\pi$ gives the limit $(\frac{1+e^{-\kappa}}2,0,\frac{1-e^{-\kappa}}2)$, and for even cycles whose length is close to that of the largest parts of a random partition the proportion of zeros follows a Gumbel law. Consequently every point $(1-a,0,a)$ with $a\le\frac12$ and every point with $p_+=p_-$ is a limit of columns. \emph{Zeros in rows:} there are rows of hook shape whose proportion of zeros stays strictly between $0$ and $1$, for example between $\frac14$ and $\frac34$ in the limit. \emph{What remains open:} the exact limits for such rows, where we have a candidate $(\frac14,\frac12,\frac14)$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the whole table two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
 \end{abstract}
 
 \maketitle
@@ -98,7 +98,7 @@ The problem contains several questions that have been studied separately. The la
 For every $a\in[0,1]$ there are partitions $\lambda_n\vdash n$ such that $\law^{\lambda_n}\to(1-a,0,a)$. They can be chosen such that the sign laws of the two families $(\chi^{\lambda_n}(\mu))_{\mu\text{ even}}$ and $(\chi^{\lambda_n}(\mu))_{\mu\text{ odd}}$ have the same limit.
 \end{theorem}
 
-Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. We cannot prove that a single point in the interior of $\Delta$ is a limit of rows, but we have a candidate, see Question~\ref{q:interior} and Conjecture~\ref{conj:hook}. The rows in Theorem~\ref{thm:rows} have about $n^{1/4}$ parts, up to a constant factor.
+Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. There are also limits of rows with $0<p_0<1$, see Theorem~\ref{thm:hooks}. We cannot prove that a single point in the interior of $\Delta$ is a limit of rows, but we have a candidate, see Question~\ref{q:interior} and Conjecture~\ref{conj:hook}. The rows in Theorem~\ref{thm:rows} have about $n^{1/4}$ parts, up to a constant factor.
 
 \begin{theorem}\label{thm:groups}
 Let $G$ be a fixed finite group. For every $a\in[0,1]$ the following groups have irreducible characters whose sign laws tend to $(1-a,0,a)$, and also irreducible characters whose sign laws tend to $(0,1,0)$, as $n\to\infty$:
@@ -189,15 +189,35 @@ In contrast to the rows, we found no family of columns with a limit $p_->\frac12
   \node[font=\small] at (.5,-.32) {columns};
  \end{scope}
 \end{tikzpicture}
-\caption{Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the left half of the bottom edge and the axis of symmetry (Corollary~\ref{cor:columns}). The sign laws of all odd columns lie on this axis. Question marks indicate the regions that remain open.}
+\caption{Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the left half of the bottom edge and the axis of symmetry (Corollary~\ref{cor:columns}). The sign laws of all odd columns lie on this axis. Question marks indicate the regions that remain open. In the left triangle at least one limit has $\frac14\le p_0\le\frac34$ by Theorem~\ref{thm:hooks}, but its position is not known.}
 \label{fig:triangle}
 \end{figure}
+
+\subsection{Rows with some zeros}
+The rows in Theorem~\ref{thm:rows} and the corner $(0,1,0)$ have almost no zeros or almost only zeros. The next theorem gives rows between these extremes.
+
+\begin{theorem}\label{thm:hooks}
+Let $\frac12\le\beta\le1$ and $\alpha_0<\beta-\frac12$. For all large $N$ there are $n$ with $N\le n\le2N$ and a hook $\lambda=(n-i,1^i)$ such that
+\[
+ \alpha_0<p_0(\law^\lambda)<\beta .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:hooks}
+For every $\beta\in[\frac12,1]$ some sequence of hooks has a limit of its sign laws with $\beta-\frac12\le p_0\le\beta$. In particular, there is a limit of rows with $\frac14\le p_0\le\frac34$.
+\end{corollary}
+
+\begin{proof}
+Apply the theorem to a sequence $\alpha_0\uparrow\beta-\frac12$ and use that $\Delta$ is compact.
+\end{proof}
+
+The proof is elementary and occupies half a page, see Section~\ref{sec:hooks}. It is a proof by contradiction and does not say which hook has the property or what its signs are.
 
 \subsection{The whole table}
 By Theorem~\ref{thm:columns}\ref{it:odd} the two signs are exactly balanced in the odd half of the table. We have nothing to add to the known results on the even half and on the zeros, but in Section~\ref{sec:open} we state the two conjectures in the present language and give the values of $\law(n)$ for $n\le28$. Section~\ref{sec:open} also discusses the size of $n$ in Theorem~\ref{thm:rows}, for which we have only numerical information, and collects the open questions.
 
 \subsection{Formal verification and status}
-Theorems \ref{thm:rows}, \ref{thm:groups}, \ref{thm:columns} and~\ref{thm:long} are proved in this paper, the first two with the help of the estimates of \cite{WattsBlockRows,WattsRows}. Only some of the statements have been verified in Lean, and Section~\ref{sec:lean} says exactly which. The paper has not been refereed.
+Theorems \ref{thm:rows}, \ref{thm:groups}, \ref{thm:columns}, \ref{thm:long} and~\ref{thm:hooks} are proved in this paper, the first two with the help of the estimates of \cite{WattsBlockRows,WattsRows}. Only some of the statements have been verified in Lean, and Section~\ref{sec:lean} says exactly which. The paper has not been refereed.
 
 \subsection{Conventions}
 The notation follows \cite{WattsRows}. We write $f_k=f_k(\mu)$ for the number of parts of $\mu$ equal to $k$, $x^{[m]}$ for $m$ copies of $x$ in a list, $\CT$ for the constant term of a Laurent polynomial, and $\Gg^{(m)}_g$ for the Gegenbauer polynomials with $\sum_g\Gg^{(m)}_g(x)t^g=(1-2xt+t^2)^{-m}$. In particular $\Gg^{(1)}_{N-1}(\cos\theta)=\sin(N\theta)/\sin\theta$. A sequence of random variables is $O_P(b_n)$ if its quotients by $b_n$ are tight. The number $\alpha$ is always $\pi/\sqrt6$.
@@ -839,6 +859,8 @@ where $\theta$ is the angle for $(h,q)$. We estimated \eqref{eq:qL} with $520$ s
 Which points $(p_+,p_0,p_-)$ with $0<p_0<1$ are limits of sign laws of rows? Is every point of $\Delta$ such a limit?
 \end{question}
 
+By Corollary~\ref{cor:hooks} there are such points. We do not know one of them exactly, and we cannot exclude that $p_+=0$ or $p_-=0$ for all of them.
+
 A row $\lambda$ without a hook of length $k$ vanishes on all classes with a part equal to $k$, and for $k\sim\kappa s_n$ these classes have the proportion $e^{-\kappa}$. So lower bounds for $p_0$ of every size are easy to obtain, even with $O(n^{1/4})$ parts: take a partition for which the numbers $\lambda_i+\ell(\lambda)-i$ form an arithmetic progression with difference $k$ and last term less than $k$. What is missing is the sign of the remaining entries. The formula \eqref{eq:mastersgn} is of no use here, since its right side vanishes with probability $0$.
 
 There is one family of rows with a different source of zeros, for which we have a candidate for the limit. Let $n=2j+1$ and let $\eta_n=(j+1,1^j)$ be the self-conjugate hook. Its row vanishes on all odd classes, so that $p_0(\law^{\eta_n})\ge\frac12-o(1)$. From the generating function $\sum_j\chi^{(n-j,1^j)}(\mu)t^j=(1+t)^{-1}\prod_m(1-(-t)^m)^{f_m}$ one obtains for even $\mu$ with $\ell$ parts
@@ -863,6 +885,49 @@ What is the set of all limits of sign laws of columns? In particular, is it true
 
 For the first $15$ even indices all correlations $\kappa_{ab}$ are positive, and in simulations with up to six even cycles no value of $\nu(\rho)$ exceeded $\frac12$ by more than the statistical error. The same holds for the limits in Remark~\ref{rem:several}. We have no proof of these statements. If the answer to the second question is yes, then the limits of columns lie in the left half $p_-\le p_+$ of $\Delta$, and Corollary~\ref{cor:columns} gives two of the three sides of this half. We do not know a limit of columns in its interior. Finally, Conjecture~\ref{conj:table} remains the central open problem on signs and zeros in the character table.
 
+\subsection{Hooks: proof of Theorem \texorpdfstring{\ref{thm:hooks}}{1.6}}\label{sec:hooks}
+For $0\le i<n$ let $\chi_{n,i}$ be the character of the hook $(n-i,1^i)$ and let $M_{n,i}$ be the number of $\mu\vdash n$ with $\chi_{n,i}(\mu)\ne0$, so that $p_0(\law^{(n-i,1^i)})=1-M_{n,i}/p(n)$. Let $o(n)$ be the number of odd $\mu\vdash n$, and write $\mu\cup1$ for $\mu$ with one more part equal to $1$. The map $\mu\mapsto\mu\cup1$ is injective and does not change the parity.
+
+\begin{lemma}\label{lem:hooks}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:ha} $M_{n,0}=p(n)$.
+\item\label{it:hb} $M_{n,i-1}\le M_{n+1,i}+M_{n,i}$ for $1\le i<n$.
+\item\label{it:hc} $M_{n,i}\le p(n)-o(n)$ for $n=2i+1$.
+\item\label{it:hd} $M_{n,i}\le M_{n+1,i+1}+o(n)$ for $n=2i+2$.
+\item\label{it:he} $o(n)\le\frac12p(n)$, $o(n)/p(n)\to\frac12$ and $p(n+1)/p(n)\to1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The character $\chi_{n,0}$ is trivial, which gives \ref{it:ha}. By the branching rule
+\begin{equation}\label{eq:hookbranch}
+ \chi_{n+1,i}(\mu\cup1)=\chi_{n,i}(\mu)+\chi_{n,i-1}(\mu)\qquad(1\le i<n).
+\end{equation}
+If $\chi_{n,i-1}(\mu)\ne0$, then $\chi_{n,i}(\mu)\ne0$ or $\chi_{n+1,i}(\mu\cup1)\ne0$. This is \ref{it:hb}. The transpose of $(n-i,1^i)$ is $(i+1,1^{n-1-i})$, hence $\chi_{n,n-1-i}=\operatorname{sgn}\cdot\chi_{n,i}$. For $n=2i+1$ it follows that $\chi_{n,i}$ vanishes on all odd classes, which is \ref{it:hc}. For $n=2i+2$ we get $\chi_{n,i+1}(\mu)=\chi_{n,i}(\mu)$ for even $\mu$, and \eqref{eq:hookbranch} gives $\chi_{n+1,i+1}(\mu\cup1)=2\chi_{n,i}(\mu)$ for these $\mu$. This proves \ref{it:hd}. In \ref{it:he}, the number of even minus the number of odd $\mu\vdash n$ is the number of partitions of $n$ into distinct odd parts, which is nonnegative and small compared with $p(n)$. The last statement follows from the Hardy--Ramanujan formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hooks}]
+Choose $\delta>0$ with $2\delta<\beta-\frac12-\alpha_0$, and let $N$ be so large that $o(n)\ge(\frac12-\delta)p(n)$ and $p(n+1)\le(1+\delta)p(n)$ for all $n\ge N$. Suppose that no hook with $N\le n\le2N$ satisfies the inequalities of the theorem. Then for all these $n$ and all $i<n$
+\begin{equation}\label{eq:hookgap}
+ M_{n,i}<(1-\alpha_0)p(n)\quad\text{implies}\quad M_{n,i}\le(1-\beta)p(n).
+\end{equation}
+We claim that $M_{n,i}\le(1-\beta)p(n)$ whenever $n=2i+t+1$ with $t\ge0$, $n\ge N$ and $n+t\le2N$. We use induction on $t$. By \eqref{eq:hookgap} it suffices to show that $M_{n,i}<(1-\alpha_0)p(n)$.
+
+For $t=0$ we have $M_{n,i}\le p(n)-o(n)\le(\frac12+\delta)p(n)$ by \ref{it:hc}, and $\frac12+\delta<1-\alpha_0$ because $\beta\le1$. For $t=1$ we use \ref{it:hd} and the claim for $(n+1,i+1)$, which belongs to $t=0$. So
+\[
+ M_{n,i}\le(1-\beta)(1+\delta)p(n)+\tfrac12p(n)<(1-\alpha_0)p(n).
+\]
+For $t\ge2$ we use \ref{it:hb} and the claim for $(n+1,i+1)$ and $(n,i+1)$, which belong to $t-1$ and $t-2$. So
+\[
+ M_{n,i}\le(1-\beta)(1+\delta)p(n)+(1-\beta)p(n)<(1-\alpha_0)p(n),
+\]
+where the last step uses $1-\beta\le\frac12$. This proves the claim. For $n=N$, $i=0$ and $t=N-1$ it says that $M_{N,0}\le(1-\beta)p(N)<p(N)$, in contradiction to \ref{it:ha}.
+\end{proof}
+
+\begin{remark}\label{rem:hooks}
+If a sequence of rows $\lambda_n$ has a limit with $0<p_0<\frac12$, then there is a limit of rows in the interior of $\Delta$. After passing to a subsequence let $a_\pm$ and $b_\pm$ be the limits of the proportions of the even and of the odd classes with a value of the given sign. Then $p_+=a_++b_+$ and $p_-=a_-+b_-$ for $\lambda_n$, and for the transposes the two proportions are $a_++b_-$ and $a_-+b_+$. If neither of the two limits lies in the interior, then one of the first two and one of the last two of these four sums vanish. In each of the four cases only one of the numbers $a_+,a_-,b_+,b_-$ can be different from $0$. It is at most $\frac12$, so that $p_0\ge\frac12$. Theorem~\ref{thm:hooks} does not give a limit with $0<p_0<\frac12$.
+\end{remark}
+
 \section{Formal verification}\label{sec:lean}
 
 The proof assistant Lean~4 \cite{Lean4} with the library mathlib \cite{Mathlib} has checked the following statements.
@@ -870,10 +935,12 @@ The proof assistant Lean~4 \cite{Lean4} with the library mathlib \cite{Mathlib} 
 \item For every odd permutation $g\in\Sn_n$ there are as many irreducible complex characters $\chi$ of $\Sn_n$ with $\operatorname{Re}\chi(g)<0$ as with $\operatorname{Re}\chi(g)>0$. This is Theorem~\ref{thm:columns}\ref{it:odd}. Its name in the code is \lean{odd\_column}.
 \item For every $\varepsilon>0$ and all large $n$ the group $\An_n$ has an irreducible complex representation whose trace is negative on more than the proportion $1-\varepsilon$ of the conjugacy classes, and another one whose trace vanishes on more than this proportion. These are the case $a=1$ and the corner $(0,1,0)$ of Theorem~\ref{thm:groups} for the alternating groups (\lean{alternating\_negative} and \lean{alternating\_vanishing}).
 \item Let $0<a<1-1/e$ and $\varepsilon>0$. For all large $n$ the group $\Sn_n$ has an irreducible complex representation with real traces such that the proportion of negative traces differs from $a$ by less than $\varepsilon$ and the proportion of zero traces is less than $\varepsilon$. This is a part of Theorem~\ref{thm:rows} (\lean{edge}).
+\item The same as in (3) for the alternating group $\An_n$. This is a part of Theorem~\ref{thm:groups} (\lean{alternating\_edge}).
+\item Theorem~\ref{thm:hooks}: for all large $N$ there are $n$ with $N\le n\le2N$ and an irreducible complex representation of $\Sn_n$ with real traces whose trace vanishes on a proportion of the conjugacy classes strictly between $\alpha_0$ and $\beta$ (\lean{some\_zeros}).
 \end{enumerate}
-The first statement is elementary. The second statement is derived from the corresponding result for $\Sn_n$, whose formal proof accompanies \cite{WattsRows}, by restriction to a subgroup of index two. The third statement uses the rows of \cite{WattsBlockRows} without clusters. The case $a=1$ and the corner $(0,1,0)$ of Theorem~\ref{thm:rows} are already contained in the formal proofs of \cite{WattsRows}. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20}.
+The first statement is elementary. The second statement is derived from the corresponding result for $\Sn_n$, whose formal proof accompanies \cite{WattsRows}, by restriction to a subgroup of index two. The third and the fourth statement use the rows of \cite{WattsBlockRows} without clusters. The proof of the fifth statement is the one in Section~\ref{sec:hooks}. The hook characters are defined there by the Frobenius formula, and the recursion and the irreducibility are part of the formal proof. The final statement does not mention hooks. The case $a=1$ and the corner $(0,1,0)$ of Theorem~\ref{thm:rows} are already contained in the formal proofs of \cite{WattsRows}. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20}.
 
-The other results are not formalised. This concerns Theorem~\ref{thm:rows} for $1-1/e\le a<1$, Theorem~\ref{thm:groups} for the alternating groups with $a<1$ and for the other groups, Theorem~\ref{thm:master}, the parts \ref{it:even} and~\ref{it:cumulants} of Theorem~\ref{thm:columns}, and Theorem~\ref{thm:long}. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
+The other results are not formalised. This concerns Theorem~\ref{thm:rows} for $1-1/e\le a<1$, Theorem~\ref{thm:groups} for the alternating groups with $1-1/e\le a<1$ and for the other groups, Theorem~\ref{thm:master}, the parts \ref{it:even} and~\ref{it:cumulants} of Theorem~\ref{thm:columns}, and Theorem~\ref{thm:long}. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
 
 \subsection*{Acknowledgements and use of AI tools}
 The author selected the problem and directed the research. Generative AI tools were used extensively: in the search for the statements and their proofs, in the computations, in writing the Lean code, and in drafting this text. The questions treated here go back to Sam Hopkins, Alexander Miller and Danny Scheinerman, and the author's work on them started from Hopkins' posts.

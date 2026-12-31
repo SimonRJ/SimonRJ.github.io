@@ -8,3 +8,7 @@ import SignLaws
 #print axioms SignLaws.alternating_vanishing
 #check @SignLaws.edge
 #print axioms SignLaws.edge
+#check @SignLaws.alternating_edge
+#print axioms SignLaws.alternating_edge
+#check @SignLaws.Hook.some_zeros
+#print axioms SignLaws.Hook.some_zeros

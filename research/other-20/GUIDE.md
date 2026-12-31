@@ -16,27 +16,34 @@ negative entries. Every conjugacy class counts once. Which triples of shares are
 | `SignLaws.alternating_negative` | for every ε > 0 and all large n, some irreducible representation of the alternating group has a negative trace on more than the share 1 − ε of the classes | `SignLaws/Alternating.lean` |
 | `SignLaws.alternating_vanishing` | the same for the trace zero | `SignLaws/Alternating.lean` |
 | `SignLaws.edge` | for every 0 < a < 1 − 1/e, every ε > 0 and all large n, some irreducible representation of Sₙ has real traces, a share of negative traces within ε of a, and a share of zeros below ε | `SignLaws/Edge.lean` |
+| `SignLaws.alternating_edge` | the same for the alternating group | `SignLaws/AltEdge.lean` |
+| `SignLaws.Hook.some_zeros` | for 1/2 ≤ β ≤ 1, α < β − 1/2 and all large N there are n between N and 2N and an irreducible representation of Sₙ with real traces that vanish on a share of the classes strictly between α and β | `SignLaws/HookZeros.lean` |
 
-None of them has a further hypothesis. The last three statements use only notions of Mathlib. The first one also uses
+None of them has a further hypothesis. All statements except the first one use only notions of Mathlib. The first one also uses
 `SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`.
+
+`some_zeros` is Theorem 1.6 of the paper, with its complete proof. `SignLaws/HookCoeff.lean` treats the hook characters: their
+recursion, their mirror symmetry and the fact that each of them belongs to an irreducible representation.
 
 ## What Lean has not checked
 
 * Rows with every share a of negative entries from 1 − 1/e up to 1. The case a = 1 itself is proved in [other-03](../other-03).
-* The other wreath products, the Weyl groups of types B and D, and the alternating groups for shares below 1.
+* The other wreath products, the Weyl groups of types B and D, and the alternating groups for shares from 1 − 1/e up to 1.
+  The case of almost all entries negative is proved for them.
 * The master formula for the size and the sign of the entries.
 * The limits for columns with a fixed cycle type, and the free cumulants.
 * The limits for columns with one long cycle (Theorem 1.4 and Corollary 1.5 of the paper).
 
 For these there are only the proofs in the paper. The numerical values are not verified either.
 The limit (1/4, 1/2, 1/4) for the rows of the self-conjugate hooks is a conjecture. Nobody has proved it.
+Theorem 1.6 gives a limit with a share of zeros between 1/4 and 3/4, but not its exact place.
 
 The rows come from [other-03](../other-03) and [other-04](../other-04), which use [opac-038](../opac-038).
 
 ## The paper
 
 *Sign laws in the character tables of the symmetric groups: a partial answer*, Simon Watts, 31 December 2026 ([PDF](paper.pdf),
-[TeX source](paper.tex); 22 pages). The TeX source is one file with the references inside. It compiles with pdfLaTeX and
+[TeX source](paper.tex); 23 pages). The TeX source is one file with the references inside. It compiles with pdfLaTeX and
 needs no other file. Section 10 says which statements are checked in Lean and which are not.
 
 ## Check it yourself
@@ -50,7 +57,7 @@ lake env lean CheckAll.lean
 lake env lean --run CheckReplay.lean modules.txt
 ```
 
-The last command sends every definition and proof between Mathlib and the four theorems through the Lean kernel again.
+The last command sends every definition and proof between Mathlib and the six theorems through the Lean kernel again.
 Its result is saved in `kernel-replay.txt`, and the axiom report in `axioms.txt`. The theorems depend only on
 `propext`, `Classical.choice` and `Quot.sound`.
 
