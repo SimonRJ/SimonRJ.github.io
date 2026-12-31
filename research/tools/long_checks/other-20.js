@@ -10,9 +10,11 @@ same(count(J(P.T)[1]), [2, 1, 2]); same(count(J(P.T).flat()), [14, 4, 7]); ok.eq
 /* tables up to 12, and the listed shares */
 J(P.LAWS).forEach(l => { const t = table(l.n); same(l.rows, t.T.map(count)); same(l.cols, t.all.map((_, j) => count(t.T.map(r => r[j])))); same(l.odd, t.all.map(m => (l.n - m.length) % 2 === 1)); l.cols.forEach((c, j) => { if (l.odd[j]) ok.equal(c[0], c[2]); }); const last = l.rows.at(-1), m = Math.max(...l.rows.map(r => r[2])); ok.equal(last[2], m); ok.ok(2 * m < l.rows.length); ok.equal(last[1], 0); });
 const p = [1, ...Array(100).fill(0)]; for (let k = 1; k <= 100; k++) for (let i = k; i <= 100; i++) p[i] += p[i - k]; ok.equal((p[100] ** 2 / 1e16).toFixed(1), '3.6');
-J(P.BIG).filter(b => b[0] < 15).forEach(([n, z, m]) => { const c = count(table(n).T.flat()); near(c[1] / p[n] ** 2, z, 2e-4); near(c[2] / (c[0] + c[2]), m, 2e-4); });
+J(P.BIG).filter(b => b[0] < 15).forEach(([n, z, m]) => { const c = count(table(n).T.flat()); ok.equal((c[1] / p[n] ** 2).toFixed(4), z.toFixed(4)); ok.equal((c[2] / (c[0] + c[2])).toFixed(4), m.toFixed(4)); });
 // zeros for larger n as in the published counts of A. Miller
-const MILLER = {16: 20615, 18: 57980, 20: 155176, 22: 395473, 24: 970294, 26: 2323476, 28: 5349414}; J(P.BIG).forEach(([n, z]) => { if (MILLER[n]) near(MILLER[n] / p[n] ** 2, z, 2e-4); });
+const MILLER = {16: 20615, 18: 57980, 20: 155176, 22: 395473, 24: 970294, 26: 2323476, 28: 5349414}; J(P.BIG).forEach(([n, z]) => { if (MILLER[n]) ok.equal((MILLER[n] / p[n] ** 2).toFixed(4), z.toFixed(4)); });
+// minus signs among the nonzero entries for larger n, counted by a separate program (Murnaghan-Nakayama on beta numbers)
+const MINUS = {16: .4784096, 18: .4810128, 20: .4872391, 22: .4895872, 24: .4920074, 26: .4936460, 28: .4952148}; J(P.BIG).forEach(([n, , m]) => { if (MINUS[n]) ok.equal(MINUS[n].toFixed(4), m.toFixed(4)); });
 { const n = 9, t = table(n), i = t.all.findIndex(l => l.join() === '3,3,3'), j = t.all.findIndex(l => l.join() === '2,2,1,1,1,1,1'); ok.equal(t.T[i][j], 2); ok.equal(P.LONG.length, 22); ok.equal(sum(J(P.LONG)), 2); ok.equal(J(P.LONG).filter(v => v > 0).length, 12); }
 /* the partial solution: small tables */
 same(Z.T8, table(8).T); { const t = table(5); same(Z.P5, t.all); same(Z.ODD, t.T.map(r => r[t.all.findIndex(m => m.join() === '2,1,1,1')])); const v = J(Z.ODD); v.forEach((x, i) => ok.equal(x + v[v.length - 1 - i], 0)); }
