@@ -314,6 +314,25 @@
         "'OPAC038.Limit.maximum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ],
       "replay": "Project modules 1076, safe constants 18198, theorem entries 13888, skipped partial or unsafe declarations 2921\nFinal theorem Contour.AllRatios.proposition_two is part of the replay.\nFinal theorem OPAC038.Limit.comparison_every_ratio is part of the replay.\nFinal theorem OPAC038.Limit.negative_limit is part of the replay.\nFinal theorem OPAC038.Limit.zero_limit is part of the replay.\nFinal theorem OPAC038.Limit.maximum_bound is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
+    },
+    "other-20": {
+      "job": 163804466269,
+      "run": 52909872246,
+      "commit": "cc8384679a7517ceec5505f6903599525211f237",
+      "completed": "2026-12-31T06:23:18Z",
+      "viewer": "cc8384679a7517ceec5505f6903599525211f237",
+      "root": "other-20",
+      "tree": "59a4adbfdc7d95fc8c387277bdbff92f353171f6",
+      "dependsOn": "Other-03",
+      "dependsTree": "35dcfeae37aa311fe1fd5851c2d9d1d33e67714a",
+      "count": 4,
+      "output": [
+        "'SignLaws.odd_column' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SignLaws.alternating_negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SignLaws.alternating_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SignLaws.edge' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "replay": "Project modules 1331, safe constants 21015, theorem entries 16186, skipped partial or unsafe declarations 3462\nStatement of SignLaws.alternating_negative uses only upstream symbols.\nStatement of SignLaws.alternating_vanishing uses only upstream symbols.\nStatement of SignLaws.edge uses only upstream symbols.\nFinal theorem SignLaws.odd_column is part of the replay.\nFinal theorem SignLaws.alternating_negative is part of the replay.\nFinal theorem SignLaws.alternating_vanishing is part of the replay.\nFinal theorem SignLaws.edge is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     }
   }
 }
@@ -425,7 +444,7 @@
       'Viewer commit   ' + q.viewer,
       'Tree ' + p.slug + '   ' + q.tree
     ];
-    if (q.dependsOn) lines.push('Tree ' + q.dependsOn.toLowerCase() + '   ' + evidence.projects[q.dependsOn.toLowerCase()].tree);
+    if (q.dependsOn) lines.push('Tree ' + q.dependsOn.toLowerCase() + '   ' + (q.dependsTree || evidence.projects[q.dependsOn.toLowerCase()].tree));
     lines.push('Job completed   ' + q.completed);
     meta.append(tag('pre', lines.join('\n')), link('Workflow after cleanup', repo + '/blob/' + built + '/.github/workflows/lean.yml'),
       ' · ', link('How records are collected', 'https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/tools/verify_lean.py'));
