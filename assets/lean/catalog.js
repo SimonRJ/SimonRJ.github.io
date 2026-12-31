@@ -1208,7 +1208,7 @@ window.LEAN_CATALOG = [
 }
 ],
 "zip": "zips/other-03-ec34999.zip",
-"zipBytes": 2875579,
+"zipBytes": 2875623,
 "fileCount": 251,
 "lineCount": 26221,
 "flagged": []
@@ -1284,16 +1284,16 @@ window.LEAN_CATALOG = [
 "title": "Which mixes of plus, zero and minus can a character table have?",
 "problemStatus": "Partial",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/ec34999080da6050ab59b586241887ce12d6a87a/research/other-20",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/f53a8fcd0670d0b64451b8d3b85c4bce87ac4970/research/other-20",
 "base": "../research/other-20/",
-"commit": "ec34999080da6050ab59b586241887ce12d6a87a",
+"commit": "f53a8fcd0670d0b64451b8d3b85c4bce87ac4970",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 1235,
-"defs": 322
+"theorems": 1467,
+"defs": 410
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1413,12 +1413,22 @@ window.LEAN_CATALOG = [
 "name": "SignLaws.Fix.joint_exists",
 "file": "SignLaws/FixGauss.lean",
 "line": 132
+},
+{
+"name": "SignLaws.Master.master_formula",
+"file": "SignLaws/MasterFormula.lean",
+"line": 491
+},
+{
+"name": "SignLaws.Master.admissible_share",
+"file": "SignLaws/MasterShare.lean",
+"line": 85
 }
 ],
-"zip": "zips/other-20-ec34999.zip",
-"zipBytes": 3295675,
-"fileCount": 102,
-"lineCount": 27569,
+"zip": "zips/other-20-f53a8fc.zip",
+"zipBytes": 3377844,
+"fileCount": 119,
+"lineCount": 32697,
 "flagged": []
 },
 {

@@ -622,7 +622,7 @@ window.LEAN_SUMMARIES = {
 }
 ],
 "file": "SignLaws/Full.lean",
-"label": "Theorems 1.1 to 1.4, 1.6 and 1.8 and Corollary 1.5 of the paper",
+"label": "Theorems 1.1 to 1.4, 1.6, 1.8 and 3.1 and Corollary 1.5 of the paper",
 "setup": [
 "Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and those on which it is zero, and divide by the number of all classes."
 ],
@@ -638,11 +638,11 @@ window.LEAN_SUMMARIES = {
 "Columns with one long cycle of even length: the limit of the share of zeros, which can be every number from 0 to 1. The two signs are balanced.",
 "Columns with a fixed list of cycles and many fixed points: the limits of the shares of positive and negative entries, with almost no zeros. If all these cycles are odd, almost every entry is positive.",
 "The free cumulants of the limit shape: zero for odd index, positive for even index, with their generating function.",
-"Wreath products and the Weyl groups of types B and D: again every share of negative entries from 0 to 1 with almost no zeros, and a row that is almost entirely zero, for every large n."
+"Wreath products and the Weyl groups of types B and D: again every share of negative entries from 0 to 1 with almost no zeros, and a row that is almost entirely zero, for every large n.",
+"The general formula for the size and the sign of the entries in the rows that are used here, for any number of clusters and any number of colours. Almost all columns satisfy its conditions."
 ],
 "outside": [
-"The problem is open, and this project proves only a part of the paper.",
-"The general formula for size and sign (Theorem 3.1) is proved in the paper only.",
+"The problem is open. The proved theorems are only partial answers.",
 "The proof gives no number n from which a given share is reached.",
 "It does not say where the limit inside the triangle lies."
 ],

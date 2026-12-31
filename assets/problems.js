@@ -12923,7 +12923,7 @@ window.PROBLEMS = [
 "topic": "Characters of Sₙ",
 "status": "partial",
 "label": "Partial",
-"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros, and some limit of rows has a real share of plus, zero and minus. The exact limits of such rows, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked all these limits for rows and columns and for the other groups, the odd columns and the free cumulants of the limit shape. It has not checked the general formula for size and sign.",
+"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros, and some limit of rows has a real share of plus, zero and minus. The exact limits of such rows, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked all these limits for rows and columns and for the other groups, the general formula for size and sign, the odd columns and the free cumulants of the limit shape.",
 "reviewed": "2026-12-31",
 "lean": false,
 "leanStatus": "progress",
@@ -12954,7 +12954,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Parts of the paper in Lean 4",
-"meta": "102 Lean files · In progress · Uses Other-03",
+"meta": "119 Lean files · In progress · Uses Other-03",
 "href": "lean/#other-20",
 "state": "available",
 "also": [
@@ -13040,7 +13040,7 @@ window.PROBLEMS = [
 ],
 [
 "One formula for the size and the sign of the entries in these rows.",
-"Watts, 2026, preprint"
+"Watts, 2026, preprint; checked in Lean"
 ],
 [
 "Odd columns are exactly balanced. Fixed cycle types have a limit, 25.1% negative for a 4-cycle and a 2-cycle.",
@@ -13076,7 +13076,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "other-20-partial",
-"src": "/assets/long/other-20-partial.js?v=d4fe8cc21de6",
+"src": "/assets/long/other-20-partial.js?v=5346b124adc0",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",

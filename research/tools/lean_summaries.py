@@ -198,7 +198,7 @@ add('other-04', theorem='comparison_every_ratio', also=['negative_limit', 'zero_
     outside=['The proof gives no number n from which the rows beat the sign row.',
              'The columns that are left out are those of Lemma 3 of the preprint and two more sets, whose shares also tend to 0.'])
 
-add('other-20', theorem='every_row_share', also=['every_alternating_share', 'every_wreath_share', 'every_even_signed_share', 'some_zeros', 'inside', 'odd_column', 'alternating_negative', 'alternating_vanishing', 'edge', 'alternating_edge'], file='SignLaws/Full.lean', label='Theorems 1.1 to 1.4, 1.6 and 1.8 and Corollary 1.5 of the paper',
+add('other-20', theorem='every_row_share', also=['every_alternating_share', 'every_wreath_share', 'every_even_signed_share', 'some_zeros', 'inside', 'odd_column', 'alternating_negative', 'alternating_vanishing', 'edge', 'alternating_edge'], file='SignLaws/Full.lean', label='Theorems 1.1 to 1.4, 1.6, 1.8 and 3.1 and Corollary 1.5 of the paper',
     setup=[r'Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and those on which it is zero, and divide by the number of all classes.'],
     maths=r'Let $0\le a\le1$ and $\varepsilon>0$. For every large $n$ some $V$ has real traces, a share of negative traces with $$|\,\text{share}-a\,|<\varepsilon,$$ and a share of zeros below $\varepsilon$. The same $V$ has these properties among all classes, among the even classes and among the odd classes.',
     proved=['Rows with every share of negative entries from 0 to 1 and almost no zeros, for every large n.',
@@ -211,9 +211,9 @@ add('other-20', theorem='every_row_share', also=['every_alternating_share', 'eve
             'Columns with one long cycle of even length: the limit of the share of zeros, which can be every number from 0 to 1. The two signs are balanced.',
             'Columns with a fixed list of cycles and many fixed points: the limits of the shares of positive and negative entries, with almost no zeros. If all these cycles are odd, almost every entry is positive.',
             'The free cumulants of the limit shape: zero for odd index, positive for even index, with their generating function.',
-            'Wreath products and the Weyl groups of types B and D: again every share of negative entries from 0 to 1 with almost no zeros, and a row that is almost entirely zero, for every large n.'],
-    outside=['The problem is open, and this project proves only a part of the paper.',
-             'The general formula for size and sign (Theorem 3.1) is proved in the paper only.',
+            'Wreath products and the Weyl groups of types B and D: again every share of negative entries from 0 to 1 with almost no zeros, and a row that is almost entirely zero, for every large n.',
+            'The general formula for the size and the sign of the entries in the rows that are used here, for any number of clusters and any number of colours. Almost all columns satisfy its conditions.'],
+    outside=['The problem is open. The proved theorems are only partial answers.',
              'The proof gives no number n from which a given share is reached.',
              'It does not say where the limit inside the triangle lies.'])
 

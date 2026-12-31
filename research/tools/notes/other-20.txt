@@ -440,8 +440,10 @@ How large is large? | The theorems speak of large $n$. Section 9 says what is kn
 What is checked and what is not | Before you trust a new proof, you want to know who has checked it. | This part answers that. | plan@lean:0
 = 3sd1nq2d | Theorems 1.1, 1.2, 1.3, 1.4, 1.6 and 1.8 are proved in this paper, the
 Six theorems | All six have complete proofs here. The first two use estimates from two earlier papers. The other four stand on their own. | The earlier papers are preprints by the same author. | plan@abstract:3
-= 18vu7k421 | Only some of the statements have been verified in Lean, and Section 10
-Partly checked by computer | Lean is a program that checks proofs line by line. It has checked a part of the statements. | Section 10 lists them one by one. | plan@lean:0
+= vgvuw826 | These theorems, Corollary 1.5 and the asymptotic formula, Theorem 3.1,
+Checked by computer | Lean is a program that checks proofs line by line. It has checked all six theorems, one corollary and the general formula. | The general formula is the one that gives the size and the sign. | plan@lean:0
+= fp8k3bv | Section 10 says exactly in which form.
+Look there | A theorem in Lean is written in its own way. Section 10 says what each one states. |  | plan@lean:0
 = 40jhv9q | The paper has not been refereed.
 Not refereed | No journal has reviewed the text yet. | So read it with that in mind. | plan@credit:4
 = 1xenbiii | block 1.7. Conventions
@@ -2317,6 +2319,10 @@ Eighth statement | The theorem about one long cycle, complete. | Odd and even le
 Ninth statement | Choose a point of one of the two segments and an allowed error. For all large $n$ some column comes that close. | $a=0.3$: columns with nearly 70% plus and 30% minus. | plan@lean:0
 = 169bcjq6m | (10) Theorem 1.3(iii): the free cumulants of the limit shape vanish fo
 Tenth statement | The numbers $R_j$ of the limit curve: those with odd index are 0, those with even index are positive. The formula with the digamma function $\psi$ is checked as well. | $R_2=1$, $R_3=0$, $R_4=2.7$. | cumulants@4
+= 9g3i9f5s | (12) Theorem 3.1 for every number c of colours, every number of cluste
+Twelfth statement | The general formula, complete. It covers any number of clusters, any number of colours, and rows with or without the last part 1. | One colour means ordinary partitions, so the entries belong to the table of $\mathfrak{S}_n$. | plan@master:4
+= 5tmgtw21 | The proportion of the admissible partitions with c colours tends to 1 
+The conditions are common | The formula has conditions on the column. Almost every column meets them when $n$ is large. |  | plan@master:1
 = s4zualt | The first statement is elementary.
 The easy one | Its proof is the mirror argument. | | mirror@5,1,1
 = 17h3u7r3l | The second statement is derived from the corresponding result for \mat
@@ -2387,14 +2393,26 @@ Fewer minus signs | Without clusters the sign depends only on the number of part
 Why one half is reached | The mean of $c$ exponential variables lies below its expected value 1 in at least half of all cases. | $c=1$: the probability is $1-1/e\approx0.632$. | plan@lean:2
 = irbsy2i | For W(D_n) the parity of the number of negative cycles is changed by m
 From even to odd | Turn one fixed point from plus to minus. The number of negative cycles changes by one, and the permutation stays the same. So the even half shows the same shares. |  | plan@lean:1
-= 20nwnjx | Theorem 3.1 is not formalised in general.
-What is missing in Lean | The master formula in its full form. |  | plan@lean:5
-= b0z5s41h | Lean has only checked the sign (3.3) for the rows that are used above.
-A part of it | These are the rows without clusters and the two families with two clusters. |  | plan@lean:5
-= 125cr472w | For the general sign formula and for the size (3.4) there is only the 
-No outside check | Nobody outside this project has checked this proof yet. | Read it critically. | plan@lean:5
-= 1afr1u014 | The numerical values are not formalised either.
-Numbers | The tables and simulations come from ordinary programs. | | plan@lean:5
+= 19sx8qd3i | In the twelfth statement the admissible paths are continuously differe
+The same theorem | In Lean the paths have no corners. The good set of columns is the one from the earlier Lean files. |  | plan@lean:5
+= hv5weu24 | The formal proof does not compute the quotient of \chi^{\Lambda_n}(\mu
+Less than the paper | The paper finds the ratio of the two entries almost exactly. Lean proves a weaker statement about this ratio. |  | plan@lean:5
+= 10iddru38 | It shows that the quotient has the stated sign and lies between \frac1
+A rough size | The sign is exact. The size is known up to a factor between $\frac19$ and 4. | If the positive number is 900, the ratio has a size between 100 and 3600. | plan@lean:5
+= m3bwfwr | This is enough for both formulas.
+Why this suffices | The size formula divides a logarithm by $r_*$. A fixed factor changes the logarithm by at most $\log9\approx2.2$, and $2.2/r_*$ tends to 0. | For $r_*=1000$ the change is at most 0.0022. | plan@lean:5
+= 16eornl3e | The integral over the variables of the clusters is cut into pieces, su
+Cut and look closely | Each path has two highest points. Every variable is assigned to one of them, and each choice gives one piece. | Four variables give $2^4=16$ pieces. | plan@lean:5
+= 7s5eea31 | Only those pieces contribute in the limit where in every cluster half 
+Half and half | All other pieces become negligible for large $n$. | Of the 16 pieces for one cluster with four variables, 6 remain. | plan@lean:5
+= 1xpksck22 | There the integral over each cluster tends to a positive number times 
+The sign appears | A bell-shaped integral gives the positive number. The sign of the entry comes from the Gegenbauer value. |  | plan@lean:5
+= xu4vaz1o | The variable that belongs to the part 1 is integrated out exactly, as 
+The last part 1 | For this variable no estimate is needed. Its integral is an exact formula with a factor in brackets. | This factor gives the sign of $x_1-\gamma$. | plan@lean:5
+= 187xfgx2r | The lemmas and propositions of the paper are not formalised one by one
+Two sets of proofs | Lean proves the main theorems. On the way it uses its own smaller steps. |  | plan@lean:5
+= 1aws6wp1p | The remarks, the numerical values and the simulations are not formalis
+Numbers | The tables and simulations come from ordinary programs. |  | plan@lean:5
 = 196pqtf10 | block Acknowledgements and use of AI tools
 Credits | Who did what, and which tools were used. | | plan@credit:0
 = 1hqv2vt1d | The author selected the problem and directed the research.
