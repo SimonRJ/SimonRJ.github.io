@@ -46,6 +46,7 @@ has passed verification.
 | [other-02](other-02) | How many Miura-ori patterns allow exactly 8 flips? | **Full proof** (`Miura8.degree_eight`). The paper’s two lists of inputs, quoted results and tables of counts, are proved as well | `other-02/lean` | 4.19.0 |
 | [other-03](other-03) | How negative, or how zero, can a row of the character table be? | **Full proof** that both shares tend to 1 (`Hopkins.trace_limit`, `Hopkins.Zeros.maximum_limit`); uses the code in `other-04` | `other-03` | 4.19.0 |
 | [other-04](other-04) | Do Watts’ block rows reach 1 − 1/e negative? | **Full proof** of Proposition 2 of the OPAC-038 preprint for every ratio below 1 (`Contour.AllRatios.proposition_two`); uses the code in `opac-038` | `other-04` | 4.19.0 |
+| [other-20](other-20) | Which mixes of plus, zero and minus can a character table have? | **Partial.** The problem is open. Odd columns are balanced (`SignLaws.odd_column`), rows with every share of negative entries below 1 − 1/e (`SignLaws.edge`), and almost negative and almost vanishing rows for the alternating groups; uses the code in `other-03` | `other-20` | 4.19.0 |
 | [stanley-05](stanley-05) | Decomposing k-fold acyclic complexes | **Full disproof** (`disproof`) | `stanley-05/project` | 4.19.0 |
 | [stanley-06](stanley-06) | Are Cohen–Macaulay complexes partitionable? | **Full disproof** (`Stanley06.stanley06`) | `stanley-06` | 4.37.0 |
 | [stanley-20](stanley-20) | The Neggers–Stanley conjecture | **Full disproof** (`disproof`) | `stanley-20/project` | 4.19.0 |
