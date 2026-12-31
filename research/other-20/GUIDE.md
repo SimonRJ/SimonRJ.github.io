@@ -27,9 +27,12 @@ negative entries. Every conjugacy class counts once. Which triples of shares are
 | `SignLaws.even_long_column` | if k(n) is even, s = √(6n)/π and k(n)/s − log s − log log s → b, then the share of zeros tends to P = exp(−e^(−b)), and the shares of both signs tend to (1 − P)/2 | `SignLaws/LongEven.lean` |
 | `SignLaws.column_segment` | for 0 ≤ a ≤ 1/2, every ε > 0 and all large n, some column of the table of Sₙ is within ε of the shares (1 − a, 0, a) | `SignLaws/ColumnLimits.lean` |
 | `SignLaws.column_zero_segment` | for 0 ≤ P ≤ 1 the same for the shares ((1 − P)/2, P, (1 − P)/2) | `SignLaws/ColumnLimits.lean` |
+| `SignLaws.shape_cumulants` | the free cumulants of the limit shape vanish for odd index and are positive for even index | `SignLaws/ShapeCumulants.lean` |
+| `SignLaws.Shape.generating` | the content moments of the limit shape are the coefficients of the asymptotic expansion of log w − ψ(1/2 + w), where ψ is the logarithmic derivative of the Gamma function | `SignLaws/ShapeCumulants.lean` |
 
 None of them has a further hypothesis. All statements except those on columns use only notions of Mathlib. The statements on columns also use
-`SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`.
+`SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`. The last two use the moments `mom` of the limit shape
+(`SignLaws/ShapeArea.lean`) and its free cumulants `cum` (`SignLaws/ShapeCumulants.lean`).
 
 `every_row_share` is Theorem 1.1 of the paper with all its parts, and `every_alternating_share` is Theorem 1.2 for the alternating groups. For
 a < 1 − 1/e they use the rows of [other-04](../other-04), for larger a the rows with two clusters of [other-03](../other-03).
@@ -66,11 +69,22 @@ Section 9.5. It is shorter and uses the following files.
 | `LongPairs`, `LongEven` | one hook dominates also for long even cycles |
 | `ColumnLimits` | the two segments |
 
+`shape_cumulants` and `Shape.generating` are Theorem 1.3(iii) of the paper. `mom j` is (j − 1) times the integral of (x − y)^(j − 2) over the
+region below the limit curve e^(−αx) + e^(−αy) = 1, and `cum k` is −1/(k − 1) times the coefficient of 1/z in G(z)^(−(k − 1)), where
+log(z G(z)) is the sum of all `mom j`/z^j. The proof of the positivity is not the one in the paper. The files:
+
+| File | Content |
+| --- | --- |
+| `ShapeLaw`, `ShapePsi` | the logistic law, and the mean of log(w + iX), which is ψ(1/2 + w), up to the line Re w = −1/2 |
+| `ShapeCurve` | the curve on which its imaginary part is π/2, and a function that increases along it |
+| `ShapeAsym`, `ShapePos`, `ShapeSign` | the expansion at infinity, and the sign of the coefficient of 1/w |
+| `ShapeArea`, `ShapeCumulants` | the moments of the limit shape as integrals over its area, and the final theorems |
+
 ## What Lean has not checked
 
 * The wreath products and the Weyl groups of types B and D (parts (ii) and (iii) of Theorem 1.2), except the corner with zeros only.
 * The master formula for the size and the sign of the entries.
-* The limits for columns with a fixed cycle type, and the free cumulants.
+* The limits for columns with a fixed cycle type (part (ii) of Theorem 1.3).
 
 For these there are only the proofs in the paper. The numerical values are not verified either.
 The limit (1/4, 1/2, 1/4) for the rows of the self-conjugate hooks is a conjecture. Nobody has proved it.

@@ -161,6 +161,18 @@ SignLaws.every_alternating_share : ∀ (a : ℝ),
                             ↑(Nat.card (ConjClasses ↥(alternatingGroup (Fin n)))) <
                           ε
 'SignLaws.every_alternating_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.shape_cumulants : ∀ (k : ℕ), 2 ≤ k → (Odd k → SignLaws.Shape.cum k = 0) ∧ (Even k → 0 < SignLaws.Shape.cum k)
+'SignLaws.shape_cumulants' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.Shape.generating : ∀ (J : ℕ),
+  ∃ C,
+    0 < C ∧
+      ∀ (w : ℝ),
+        2 ≤ w →
+          ‖↑(Real.log w - SignLaws.Shape.dig (w + 1 / 2)) -
+                ∑ j ∈ Finset.Icc 2 J,
+                  ↑(SignLaws.Shape.mom j) / (2 * ↑Real.pi * Complex.I * ↑w / ↑SignLaws.Shape.al) ^ j‖ ≤
+            C / w ^ (J + 1)
+'SignLaws.Shape.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
 SignLaws.Interior.inside : ∃ δ,
   0 < δ ∧
     ∀ (N : ℕ),

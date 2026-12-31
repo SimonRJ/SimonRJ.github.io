@@ -626,6 +626,7 @@ window.LEAN_SUMMARIES = {
 "A limit inside the triangle: for infinitely many n some row has at least 25% zeros, and its shares of positive and of negative entries both stay above one fixed number.",
 "Columns with one long cycle of odd length: the limits of the shares of positive and negative entries, with almost no zeros. They give every share of negative entries from 0 to one half.",
 "Columns with one long cycle of even length: the limit of the share of zeros, which can be every number from 0 to 1. The two signs are balanced.",
+"The free cumulants of the limit shape: zero for odd index, positive for even index, with their generating function.",
 "Wreath products and the Weyl groups of types B and D: for every large n a row that is almost entirely zero."
 ],
 "outside": [

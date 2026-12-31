@@ -1284,16 +1284,16 @@ window.LEAN_CATALOG = [
 "title": "Which mixes of plus, zero and minus can a character table have?",
 "problemStatus": "Partial",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/051e33a050bfd57ad711888da53c48304b82155c/research/other-20",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/221833a3b51c137d59ca09fcc6248d930028e5cf/research/other-20",
 "base": "../research/other-20/",
-"commit": "051e33a050bfd57ad711888da53c48304b82155c",
+"commit": "221833a3b51c137d59ca09fcc6248d930028e5cf",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 683,
-"defs": 183
+"theorems": 812,
+"defs": 208
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1340,6 +1340,16 @@ window.LEAN_CATALOG = [
 "line": 367
 },
 {
+"name": "SignLaws.shape_cumulants",
+"file": "SignLaws/ShapeCumulants.lean",
+"line": 276
+},
+{
+"name": "SignLaws.Shape.generating",
+"file": "SignLaws/ShapeCumulants.lean",
+"line": 226
+},
+{
 "name": "SignLaws.Interior.inside",
 "file": "SignLaws/Interior.lean",
 "line": 468
@@ -1375,10 +1385,10 @@ window.LEAN_CATALOG = [
 "line": 122
 }
 ],
-"zip": "zips/other-20-051e33a.zip",
-"zipBytes": 3110513,
-"fileCount": 64,
-"lineCount": 16360,
+"zip": "zips/other-20-221833a.zip",
+"zipBytes": 3150276,
+"fileCount": 72,
+"lineCount": 18881,
 "flagged": []
 },
 {
