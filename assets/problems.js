@@ -876,7 +876,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-06-problem",
-"src": "/assets/long/ss-06-problem.js?v=201372a24422",
+"src": "/assets/long/ss-06-problem.js?v=a05d6fbdfca8",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
