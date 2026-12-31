@@ -906,7 +906,7 @@ The denominator | So $D_k$ is at least $R_l$ up to a small loss. | At such power
 No denominator | It is enough to treat the sum without $D_k$. | A simpler sum is left, and the lost part of the decay is covered by taking $\xi/2$ instead of $\xi$. | plan@decay:0
 > $e^{-\xi ka}\cdot e^{2\delta ka}\le e^{-\xi ka/2}\quad\text{as soon as}\quad2\delta\le\frac\xi2$ | The denominator costs at most half of the damping.
 = 3l23q15 | For  j=2  we use  ka\,e^{-\xi ka/4}\ll_\xi1 , which reduces it to  j=1
-One power less | The damping factor can pay for a power of $k$. | The function $xe^{-x}$ is bounded. So one factor $ka$ may be exchanged for a little of the decay. | curves@ex:0.5
+One power less | The damping factor can pay for a power of $k$. | The function $xe^{-x}$ is bounded. So one factor $ka$ may be exchanged for a little of the decay. | bumps@30,2
 > $x\,e^{-\xi x/4}\le\frac4{e\,\xi}$ | The largest value is reached at $x=4/\xi$. Here $x=ka$.
 = 15jfi4i12 | For  j=1 , summation by parts and (3.1) give the bound
 Partial sums | Now we use what we know about the first $j$ sizes. | Summation by parts is the discrete form of integration by parts. It turns information about partial sums into a bound for a weighted sum. | plan@decay:2
@@ -1019,7 +1019,7 @@ Only one term | Multiplying by $x$ raises the degree by 1. So only the last poly
 > $x\cdot P_2\in\mathrm{span}(P_0,\dots,P_3)$ | For $p=5$ the product with $x$ stays inside the span, because the degree is only 3.
 > $|x|\le3\Lambda\ \Rightarrow\ \|xP_{p-1}\|^2\le9\Lambda^2$ | The polynomial has length 1, and $x^2$ is at most $9\Lambda^2$.
 = ig9e2w1q | The second derivative in  t  of  \log\mathbb{E}_pe^{tS_g}  is the tilt
-Second derivative | The variance is the second derivative of a logarithm. | The first derivative gives the mean value, the second one the spread. This is true for every random number. | curves@ex:0.5
+Second derivative | The variance is the second derivative of a logarithm. | The first derivative gives the mean value, the second one the spread. This is true for every random number. | regular@24,1
 > $\frac{\mathrm d}{\mathrm dt}\log\mathbb Ee^{tS}=\frac{\mathbb E(Se^{tS})}{\mathbb Ee^{tS}}$ | The first derivative is the mean under the tilted law. One more derivative gives the variance.
 = 1al6cg1m | Two integrations prove (4.3).
 Integrate twice | A bounded second derivative gives a quadratic bound. | At $t=0$ the logarithm and its first derivative are 0, because the mean was subtracted. So only the quadratic term is left. | curves@cos:1
@@ -1102,7 +1102,7 @@ An absolute constant | It does not depend on anything. | This is important, beca
 = f11zsy | On  [-\Lambda,\Lambda]^p  clipping has no effect.
 No clipping | Inside the small box clipping changes nothing. | So the clipped list and the list itself have the same value $Y$, and the first lemma applies directly. | edge@clip:0.8
 = 1032d7c1u | Hence  Y^2\le2\widehat Y_p^2+2m^2  by Lemma 4.1, and (i) follows after
-Part (i) | $(a+b)^2\le2a^2+2b^2$, and the first lemma. | The integral over the smaller box is at most the one over the larger box, because all numbers are positive. | curves@cos:1
+Part (i) | $(a+b)^2\le2a^2+2b^2$, and the first lemma. | The integral over the smaller box is at most the one over the larger box, because all numbers are positive. | plan@ensemble:4
 > $(a+b)^2\le2a^2+2b^2\iff0\le(a-b)^2$ | A simple inequality for squares.
 > $aY^2\le\frac{\widehat Y_p^2}{144}+2am^2$ | Because $2a\le\frac1{144}$.
 = 1g993rsw | For (ii) let  x\in\Sigma_g ,  q\in[-1,1]  and  y_i=x_i+(q-g)/p .
@@ -1346,7 +1346,7 @@ Imaginary | The factor $\mathrm i^3=-\mathrm i$ makes it imaginary. | At real po
 Its size | It is at most a constant times $\sigma_l$. | Since $\sigma_l$ tends to 0, the cubic term is a small correction of the bell curve. | small@60
 > $\frac{sp_l+R_lN_l}{N_l^2}\,\sigma_l^2\asymp\frac{Mp_l}{N_l^2}\cdot\frac{R_lN_l}M=\frac{p_lR_l}{N_l}=1$ | All large factors cancel.
 = 1ms3jqm1k | The terms of order four and higher are  O(\sigma_l^2)  by the same rel
-Higher terms | They are smaller. | Each further power of $y$ brings one more factor $\sigma_l$. Therefore they may be put into the rest $E_l$. | curves@ex:0.5
+Higher terms | They are smaller. | Each further power of $y$ brings one more factor $\sigma_l$. Therefore they may be put into the rest $E_l$. | curves@exx:0.25
 = 15egr2812 | Finally, let  W=\beta_l(t)\eta_l(e^{\mathrm{i}\sigma_lty}-1) .
 The other part | Now the part that is not linear in the list. | $W$ is a weighted mean over the points of the block. In $\log(1+W)$ its square and higher powers appear as well. | curves@log2:0.1
 = f6qtkq14 | The part of  g_l  that is not linear in  \eta_l  is  \log(1+W)-W .
