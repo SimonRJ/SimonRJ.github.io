@@ -419,3 +419,43 @@ SignLaws.two_even_columns : ∀ (ρ : List ℕ),
 'SignLaws.two_even_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
 SignLaws.Fix.joint_exists : ∀ (S : Finset ℕ), ∃ P G, MeasureTheory.IsProbabilityMeasure P ∧ SignLaws.Fix.Joint P G S
 'SignLaws.Fix.joint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignLaws.Master.master_formula : ∀ [inst : Hopkins.Palette] {γ : ℝ} {n : ℕ → ℕ} {l : List SignLaws.Master.Part},
+  0 < γ →
+    γ < 1 →
+      Filter.Tendsto n Filter.atTop Filter.atTop →
+        ∀ (o : Bool),
+          l ≠ [] ∨ o = true →
+            ∀ {x : ℕ → ℝ},
+              (∀ c ∈ l, SignLaws.Master.Fits (Hopkins.limitPhase x γ) c) →
+                List.Pairwise (fun c d => d.q < c.q) l →
+                  (o = true → x 1 ≠ γ) →
+                    ∀ {f : ℕ → ℕ → ℕ},
+                      SignLaws.Master.Admissible γ n l o x f →
+                        (∀ᶠ (i : ℕ) in Filter.atTop,
+                            OPAC038.Reduction.Valid (n i)
+                              (SignLaws.Master.coreRow γ n l o i ++ SignLaws.Master.below γ n l o i)) ∧
+                          (∀ᶠ (i : ℕ) in Filter.atTop, 0 < SignLaws.Master.coreValue γ n l o f i) ∧
+                            (∀ᶠ (i : ℕ) in Filter.atTop,
+                                SignType.sign (SignLaws.Master.rowValue γ n l o f i) =
+                                  (if o = true then SignType.sign (x 1 - γ) else 1) *
+                                    (List.map (fun c => SignType.sign (SignLaws.Master.gegen c.m c.g c.u)) l).prod) ∧
+                              Filter.Tendsto
+                                (fun i =>
+                                  1 / OPAC038.AllScale.goal γ (Hopkins.pal * n i) *
+                                    Real.log
+                                      (|↑(SignLaws.Master.rowValue γ n l o f i)| /
+                                        (OPAC038.AllScale.goal γ (Hopkins.pal * n i) ^
+                                            SignLaws.Master.degree γ n l o i *
+                                          ↑(SignLaws.Master.coreValue γ n l o f i))))
+                                Filter.atTop
+                                (nhds
+                                  (2 *
+                                    (List.map (fun c => ↑c.m * SignLaws.Master.height (Hopkins.limitPhase x γ) c)
+                                        l).sum))
+'SignLaws.Master.master_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.Master.admissible_share : ∀ (c : ℕ) (hc : 0 < c) {γ : ℝ},
+  0 < γ →
+    ∀ {l : List SignLaws.Master.Part} {o : Bool},
+      (∀ c ∈ l, 0 < c.m ∧ 0 < c.q) →
+        SignLaws.Colours.Few c fun n F => ¬SignLaws.Master.Suitable γ l o n (SignLaws.Colours.tot F)
+'SignLaws.Master.admissible_share' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -46,3 +46,7 @@ import SignLaws
 #print axioms SignLaws.two_even_columns
 #check @SignLaws.Fix.joint_exists
 #print axioms SignLaws.Fix.joint_exists
+#check @SignLaws.Master.master_formula
+#print axioms SignLaws.Master.master_formula
+#check @SignLaws.Master.admissible_share
+#print axioms SignLaws.Master.admissible_share

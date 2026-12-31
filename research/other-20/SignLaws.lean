@@ -9,3 +9,4 @@ import SignLaws.EvenSigned
 import SignLaws.ColumnLimits
 import SignLaws.ShapeCumulants
 import SignLaws.FixArcsin
+import SignLaws.MasterShare

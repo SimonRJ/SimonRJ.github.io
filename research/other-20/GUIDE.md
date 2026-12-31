@@ -6,7 +6,7 @@ Lean 4 proofs of a part of the results, and the paper
 
 Take a row, a column or the whole character table of the symmetric group Sₙ, and count the shares of its positive, zero and
 negative entries. Every conjugacy class counts once. Which triples of shares are possible in the limit n → ∞? The problem is
-**open**. The paper solves a part of it, and Lean has checked a part of the paper.
+**open**. The paper solves a part of it, and Lean has checked the main theorems of the paper.
 
 ## What Lean has checked
 
@@ -34,9 +34,11 @@ negative entries. Every conjugacy class counts once. Which triples of shares are
 | `SignLaws.short_columns` | for a fixed list ρ of cycle lengths ≥ 2, every ε > 0 and all large n, at every permutation in Sₙ with the cycles ρ and fixed points the shares of positive, negative and zero irreducible characters are within ε of 1 − ν, ν and 0. Here ν is the probability that a product of jointly normal variables, one factor for each even part of ρ, is negative | `SignLaws/FixColumn.lean` |
 | `SignLaws.odd_short_columns` | if all parts of ρ are odd, the share of positive characters tends to 1 | `SignLaws/FixColumn.lean` |
 | `SignLaws.two_even_columns` | if exactly two parts a ≠ b of ρ are even, ν = 1/2 − arcsin(κ)/π with the correlation κ of the two variables | `SignLaws/FixArcsin.lean` |
+| `SignLaws.Master.master_formula` | the size and the sign of the entries in the rows that consist of a core, any number of clusters below it and possibly a last part one, at admissible columns with convergent multiplicities | `SignLaws/MasterFormula.lean` |
+| `SignLaws.Master.admissible_share` | for every number c ≥ 1 of colours almost all c-tuples of partitions of total size n give an admissible column. For c = 1 these are the partitions of n | `SignLaws/MasterShare.lean` |
 | `SignLaws.Fix.joint_exists` | the normal variables with the covariance used in `short_columns` exist | `SignLaws/FixGauss.lean` |
 
-None of them has a further hypothesis. All statements except those on columns use only notions of Mathlib. The statements on columns also use
+None of them has a further hypothesis. All statements except those on columns and the master formula use only notions of Mathlib. The statements on columns also use
 `SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`. `shape_cumulants` and
 `Shape.generating` use the moments `mom` of the limit shape (`SignLaws/ShapeArea.lean`) and its free cumulants `cum` (`SignLaws/ShapeCumulants.lean`).
 `short_columns` uses `Fix.Joint` (`SignLaws/FixGauss.lean`): the given variables are measurable and have the characteristic function of a normal law with the covariances `Fix.cov`.
@@ -110,11 +112,26 @@ with the logistic distribution, where Q_k is the polynomial part of G(z)^(−k).
 | `FixWeak`, `FixGauss` | from characteristic functions to probabilities, and the normal variables |
 | `FixShare`, `FixColumn`, `FixArcsin` | the limits of the shares, the final theorems, and two even cycles |
 
+`master_formula` is Theorem 3.1 of the paper. In the statement a cluster is a `Part` with the numbers q, m, g, the saddle a and the cosine u of its
+angle. `Fits` says that there is an admissible path for q with this saddle and angle and that the Gegenbauer value `gegen m g u` is not zero.
+`Admissible` lists the conditions on the columns: at least 2d parts one, the good set of the core estimates after deleting d − 1 of them, and
+convergent multiplicities. `coreValue` is the character value of the core after deleting d parts one, `rowValue` the one of the whole row, and
+`goal` is the number r_* of the paper. The number of colours is the field `count` of the class `Hopkins.Palette`. `Hopkins.Palette.one` and `Colours.palette c`
+are its instances. The files:
+
+| File | Content |
+| --- | --- |
+| `MasterLaurent`, `MasterKernel`, `MasterOne` | the added parts and the last part one are integrated out exactly |
+| `MasterFar`, `MasterSeries`, `MasterNear` | the integral over the added parts when the nodes of the core are far apart and when they are close together |
+| `MasterCore`, `MasterJoin` | the core for every ratio below one, and the comparison of both sides |
+| `MasterCell`, `MasterLocal`, `MasterGauss` | the integral is cut into cells, with a limit in each cell and a Gegenbauer value in the balanced ones |
+| `MasterCluster`, `MasterChain`, `MasterStack`, `MasterCouple` | one cluster, then several clusters, then the coupling with the core |
+| `MasterFormula`, `MasterShare` | the final theorem, and the share of the admissible columns |
+
 ## What Lean has not checked
 
-* The master formula (Theorem 3.1) for the size and the sign of the entries in general. Only the sign for the rows used above is checked.
-
-For this there is only the proof in the paper. The numerical values are not verified either.
+The lemmas and propositions of the paper are not formalised one by one, because the formal proofs often take another way. The remarks, the
+simulations and the numerical values are not verified.
 The limit (1/4, 1/2, 1/4) for the rows of the self-conjugate hooks is a conjecture. Nobody has proved it.
 `inside` gives a limit inside the triangle, with at least 1/4 zeros and a positive share of both signs, but not its place.
 
