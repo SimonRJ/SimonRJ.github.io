@@ -29,10 +29,15 @@ negative entries. Every conjugacy class counts once. Which triples of shares are
 | `SignLaws.column_zero_segment` | for 0 ≤ P ≤ 1 the same for the shares ((1 − P)/2, P, (1 − P)/2) | `SignLaws/ColumnLimits.lean` |
 | `SignLaws.shape_cumulants` | the free cumulants of the limit shape vanish for odd index and are positive for even index | `SignLaws/ShapeCumulants.lean` |
 | `SignLaws.Shape.generating` | the content moments of the limit shape are the coefficients of the asymptotic expansion of log w − ψ(1/2 + w), where ψ is the logarithmic derivative of the Gamma function | `SignLaws/ShapeCumulants.lean` |
+| `SignLaws.short_columns` | for a fixed list ρ of cycle lengths ≥ 2, every ε > 0 and all large n, at every permutation in Sₙ with the cycles ρ and fixed points the shares of positive, negative and zero irreducible characters are within ε of 1 − ν, ν and 0. Here ν is the probability that a product of jointly normal variables, one factor for each even part of ρ, is negative | `SignLaws/FixColumn.lean` |
+| `SignLaws.odd_short_columns` | if all parts of ρ are odd, the share of positive characters tends to 1 | `SignLaws/FixColumn.lean` |
+| `SignLaws.two_even_columns` | if exactly two parts a ≠ b of ρ are even, ν = 1/2 − arcsin(κ)/π with the correlation κ of the two variables | `SignLaws/FixArcsin.lean` |
+| `SignLaws.Fix.joint_exists` | the normal variables with the covariance used in `short_columns` exist | `SignLaws/FixGauss.lean` |
 
 None of them has a further hypothesis. All statements except those on columns use only notions of Mathlib. The statements on columns also use
-`SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`. The last two use the moments `mom` of the limit shape
-(`SignLaws/ShapeArea.lean`) and its free cumulants `cum` (`SignLaws/ShapeCumulants.lean`).
+`SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`. `shape_cumulants` and
+`Shape.generating` use the moments `mom` of the limit shape (`SignLaws/ShapeArea.lean`) and its free cumulants `cum` (`SignLaws/ShapeCumulants.lean`).
+`short_columns` uses `Fix.Joint` (`SignLaws/FixGauss.lean`): the given variables are measurable and have the characteristic function of a normal law with the covariances `Fix.cov`.
 
 `every_row_share` is Theorem 1.1 of the paper with all its parts, and `every_alternating_share` is Theorem 1.2 for the alternating groups. For
 a < 1 − 1/e they use the rows of [other-04](../other-04), for larger a the rows with two clusters of [other-03](../other-03).
@@ -80,11 +85,21 @@ log(z G(z)) is the sum of all `mom j`/z^j. The proof of the positivity is not th
 | `ShapeAsym`, `ShapePos`, `ShapeSign` | the expansion at infinity, and the sign of the coefficient of 1/w |
 | `ShapeArea`, `ShapeCumulants` | the moments of the limit shape as integrals over its area, and the final theorems |
 
+`short_columns` is Theorem 1.3(ii) of the paper. The covariance `Fix.cov k l` is the covariance of Q_k(X/α)/√α and Q_l(X/α)/√α for one variable X
+with the logistic distribution, where Q_k is the polynomial part of G(z)^(−k). This is formula (7.5′) of the paper. The files:
+
+| File | Content |
+| --- | --- |
+| `FixCoefficient`, `FixSeries`, `FixPoly`, `FixWeight` | the character values at several cycles as polynomials in the centred power sums of the beads |
+| `FixLimit` | the leading part of these polynomials: free cumulants for odd cycles, linear statistics for even ones |
+| `FixRiemann`, `FixChar`, `FixInvert`, `FixNormal` | the central limit theorem for the beads of a random partition |
+| `FixWeak`, `FixGauss` | from characteristic functions to probabilities, and the normal variables |
+| `FixShare`, `FixColumn`, `FixArcsin` | the limits of the shares, the final theorems, and two even cycles |
+
 ## What Lean has not checked
 
 * The wreath products and the Weyl groups of types B and D (parts (ii) and (iii) of Theorem 1.2), except the corner with zeros only.
 * The master formula for the size and the sign of the entries.
-* The limits for columns with a fixed cycle type (part (ii) of Theorem 1.3).
 
 For these there are only the proofs in the paper. The numerical values are not verified either.
 The limit (1/4, 1/2, 1/4) for the rows of the self-conjugate hooks is a conjecture. Nobody has proved it.
@@ -95,7 +110,7 @@ The rows come from [other-03](../other-03) and [other-04](../other-04), which us
 ## The paper
 
 *Sign laws in the character tables of the symmetric groups: a partial answer*, Simon Watts, 31 December 2026 ([PDF](paper.pdf),
-[TeX source](paper.tex); 28 pages). The TeX source is one file with the references inside. It compiles with pdfLaTeX and
+[TeX source](paper.tex); 29 pages). The TeX source is one file with the references inside. It compiles with pdfLaTeX and
 needs no other file. Section 10 says which statements are checked in Lean and which are not.
 
 ## Check it yourself

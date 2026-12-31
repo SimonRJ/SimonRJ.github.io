@@ -7,3 +7,4 @@ import SignLaws.Interior
 import SignLaws.WreathZero
 import SignLaws.ColumnLimits
 import SignLaws.ShapeCumulants
+import SignLaws.FixArcsin

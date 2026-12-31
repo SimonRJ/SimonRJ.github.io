@@ -34,3 +34,11 @@ import SignLaws
 #print axioms SignLaws.column_segment
 #check @SignLaws.column_zero_segment
 #print axioms SignLaws.column_zero_segment
+#check @SignLaws.short_columns
+#print axioms SignLaws.short_columns
+#check @SignLaws.odd_short_columns
+#print axioms SignLaws.odd_short_columns
+#check @SignLaws.two_even_columns
+#print axioms SignLaws.two_even_columns
+#check @SignLaws.Fix.joint_exists
+#print axioms SignLaws.Fix.joint_exists

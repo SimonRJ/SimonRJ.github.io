@@ -140,7 +140,7 @@ where $(\cG_2,\cG_4,\cG_6,\dots)$ is a centred Gaussian sequence with the explic
 In particular, $\nu(\rho)=0$ if all parts of $\rho$ are odd, and $\nu(\rho)=\frac12-\frac1\pi\arcsin\kappa_{ab}$ if the even parts of $\rho$ are $a$ and $b$, where $\kappa_{ab}$ is the correlation of $\cG_a$ and $\cG_b$.
 \end{theorem}
 
-Thus the column of a $3$-cycle is positive in almost all rows, and so is that of every even class with a bounded number of moved points and only odd cycles. For $\rho=(4,2)$ the limit is $\nu(\rho)\approx0.2510$. All correlations $\kappa_{ab}$ that we computed are positive, so that $\nu(\rho)<\frac12$ for two even parts. 
+Thus the column of a $3$-cycle is positive in almost all rows, and so is that of every even class with a bounded number of moved points and only odd cycles. For $\rho=(4,2)$ the limit is $\nu(\rho)=\frac12-\frac1\pi\arcsin\sqrt{80/161}\approx0.2510$. All correlations $\kappa_{ab}$ that we computed are positive, so that $\nu(\rho)<\frac12$ for two even parts. 
 
 Columns with a single long cycle give two segments of limits.
 
@@ -506,6 +506,17 @@ Then $\pi_2=1$, and $\pi_j=0$ for odd $j$ by symmetry. Let $G$ be the Cauchy tra
  \phi_k(t)=\int_0^tQ_k'(v-y(v))\dd v,\qquad\Cov(\cG_k,\cG_l)=\int_0^\infty\phi_k(t)\phi_l(t)\frac{e^{-\alpha t}}{(1-e^{-\alpha t})^2}\dd t
 \end{equation}
 for even $k,l$. The integral converges because $\phi_k(t)=O(t(1+|\log t|)^{k-1})$ for $t\to0$. It defines a positive semidefinite form, and the variance of $\cG_k$ is positive because $\phi_k$ does not vanish identically.
+
+This covariance has a simple form. Let $X$ be a random variable with the logistic density $e^x/(1+e^x)^2$. Then
+\begin{equation}\label{eq:logistic}
+ \Cov(\cG_k,\cG_l)=\alpha^{-1}\Cov\bigl(Q_k(X/\alpha),Q_l(X/\alpha)\bigr).\tag{\ref*{eq:cov}$'$}
+\end{equation}
+Indeed, let $F(u)=\Prb(X/\alpha\le u)=(1+e^{-\alpha u})^{-1}$. The substitution $u=v-y(v)$ gives $e^{\alpha v}=1+e^{\alpha u}$ and $\dd v=F(u)\dd u$. So $\phi_k$ becomes $\int_{-\infty}^uQ_k'(a)F(a)\dd a$, and the measure in \eqref{eq:cov} becomes $e^{-\alpha u}\dd u$. Hence the integral in \eqref{eq:cov} is equal to
+\begin{align*}
+ &\frac1\alpha\iint Q_k'(a)Q_l'(b)F(a)F(b)e^{-\alpha\max(a,b)}\dd a\dd b\\
+ &\qquad=\frac1\alpha\iint Q_k'(a)Q_l'(b)F(\min(a,b))\bigl(1-F(\max(a,b))\bigr)\dd a\dd b,
+\end{align*}
+and the last double integral is $\Cov(Q_k(X/\alpha),Q_l(X/\alpha))$ by Hoeffding's formula. For example, $Q_2(z)=z^2-2$, and $Q_4(z)$ differs from $z^4-4z^2$ by a constant. The moments of $X$ then give $\kappa_{24}=\sqrt{80/161}$.
 
 \begin{proposition}\label{prop:clt}
 Let $\lambda$ be uniformly distributed on the partitions of $n$. For odd $k$ we have $n^{-(k+1)/2}\Sigma_k(\lambda)\to R_{k+1}$ in probability. For even $k$ the variables $n^{-(k+1)/2+1/4}\Sigma_k(\lambda)$ converge jointly in distribution to the Gaussian variables $\cG_k$ with the covariance \eqref{eq:cov}.
@@ -1079,6 +1090,7 @@ The proof assistant Lean~4 \cite{Lean4} with the library mathlib \cite{Mathlib} 
 \item Theorem~\ref{thm:long}: both limits for the columns of one long cycle (\lean{odd\_long\_column} and \lean{even\_long\_column}).
 \item Corollary~\ref{cor:columns}: for every point of the two segments, every $\varepsilon>0$ and all large $n$ there is a column of the table of $\Sn_n$ whose three proportions differ from the point by less than $\varepsilon$ (\lean{column\_segment} and \lean{column\_zero\_segment}).
 \item Theorem~\ref{thm:columns}\ref{it:cumulants}: the free cumulants of the limit shape vanish for odd index and are positive for even index (\lean{shape\_cumulants}), and the expansion of $\log(zG(z))$ at infinity is the one of $\log\frac{\alpha z}{2\pi\ii}-\psi(\frac12+\frac{\alpha z}{2\pi\ii})$, which gives the generating function (\lean{generating}).
+\item Theorem~\ref{thm:columns}\ref{it:even}: let $\rho$ be a list of numbers $\ge2$ and $\varepsilon>0$. For all large $n$ and every permutation $g\in\Sn_n$ whose cycles of length $\ge2$ have the lengths $\rho$, the proportions of the irreducible characters that are positive, negative and zero at $g$ differ from $1-\nu(\rho)$, $\nu(\rho)$ and $0$ by less than $\varepsilon$ (\lean{short\_columns}). The covariance is defined there by \eqref{eq:logistic}, and the existence of the Gaussian variables is part of the formal proof (\lean{joint\_exists}). The two special cases at the end of Theorem~\ref{thm:columns} are \lean{odd\_short\_columns} and \lean{two\_even\_columns}.
 \end{enumerate}
 The first statement is elementary. The second statement is derived from the corresponding result for $\Sn_n$, whose formal proof accompanies \cite{WattsRows}, by restriction to a subgroup of index two. The third and the fourth statement use the rows of \cite{WattsBlockRows} without clusters for $a<1-1/e$ and the rows of \cite{WattsRows} with two clusters for $a>\frac12$. For the second family the formal proof differs from the one in Section~\ref{sec:rows}. The formal estimates of \cite{WattsRows} hold for all clusters $(q+\frac1j,1,L-1)$ and $(q,3,L-3)$ and give the sign of the entry, not only the case where it is negative. If the first random coefficient of $h$ is shifted by a small multiple of $1/L$, the two angles move by known amounts, and the signs of the two factors turn over. An average over these shifts shows that some of the clusters have a proportion of negative signs of at most about $\frac12$ and others one near $1$, that nearby parameters have nearly the same proportion, and hence that every value between $\frac12$ and $1$ is approximated. The proof of the fifth statement is the one in Section~\ref{sec:hooks}. The hook characters are defined there by the Frobenius formula, and the recursion and the irreducibility are part of the formal proof. The final statement does not mention hooks. The corner $(0,1,0)$ for $\Sn_n$ is contained in the formal proofs of \cite{WattsRows}. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20}.
 
@@ -1088,7 +1100,9 @@ The formal proof of the eighth statement compares the beads of a random partitio
 
 The formal proof of the tenth statement does not use the representation of Nevanlinna. Let $K=2j+1$, and let $P$ be the primitive of $\exp(K\psi(\frac12+w))$ on the half-plane $\operatorname{Re}w>-\frac12$ that is real on the real axis. The points with $\operatorname{Im}\psi(\frac12+w)=\frac\pi2$ form a curve between the line $\operatorname{Re}w=-\frac12$ and the imaginary axis. Along this curve the function $(-1)^j\operatorname{Im}P(w)-|\exp(K\psi(\frac12+w))|\operatorname{Re}w$ increases. It tends to $0$ at the lower end of the curve and to a positive multiple of $R_{2j+2}$ at infinity.
 
-The other results are not formalised. This concerns the proportions $a$ in Theorem~\ref{thm:groups} for the groups other than $\An_n$, Theorem~\ref{thm:master}, and part~\ref{it:even} of Theorem~\ref{thm:columns}. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
+The formal proof of the eleventh statement does not use the functions $\Sigma_k$ and the independent multiplicities of Section~\ref{sec:columns}. A partition is described by its beads. The formula of Frobenius, applied to one cycle after the other, writes the value of the character as a positive number times a polynomial in the centred power sums of the beads. The joint characteristic function of these power sums is a double Fourier integral over independent beads, where one variable fixes the number of the beads and the other one the size of the partition. By dominated convergence it tends to the characteristic function of a Gaussian vector, whose covariance appears in the form~\eqref{eq:logistic}.
+
+The other results are not formalised. This concerns the proportions $a$ in Theorem~\ref{thm:groups} for the groups other than $\An_n$, and Theorem~\ref{thm:master}. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
 
 \subsection*{Acknowledgements and use of AI tools}
 The author selected the problem and directed the research. Generative AI tools were used extensively: in the search for the statements and their proofs, in the computations, in writing the Lean code, and in drafting this text. The questions treated here go back to Sam Hopkins, Alexander Miller and Danny Scheinerman, and the author's work on them started from Hopkins' posts.

@@ -310,3 +310,64 @@ SignLaws.column_zero_segment : ∀ (P : ℝ),
                         P| <
                     ε
 'SignLaws.column_zero_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.short_columns : ∀ (ρ : List ℕ),
+  (∀ k ∈ ρ, 2 ≤ k) →
+    ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+      [inst_1 : MeasureTheory.IsProbabilityMeasure P] {G : ℕ → Ω → ℝ},
+      SignLaws.Fix.Joint P G (Finset.filter Even ρ.toFinset) →
+        ∀ {ε : ℝ},
+          0 < ε →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (g : Equiv.Perm (Fin n)),
+                g.cycleType = ↑ρ →
+                  |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ 0 < (χ g).re }) /
+                            ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                          (1 -
+                            (P
+                                {ω |
+                                  (List.map (fun k => G k ω) (List.filter (fun k => decide (Even k)) ρ)).prod <
+                                    0}).toReal)| <
+                      ε ∧
+                    |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ (χ g).re < 0 }) /
+                              ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                            (P
+                                {ω |
+                                  (List.map (fun k => G k ω) (List.filter (fun k => decide (Even k)) ρ)).prod <
+                                    0}).toReal| <
+                        ε ∧
+                      ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ χ g = 0 }) /
+                          ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) <
+                        ε
+'SignLaws.short_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.odd_short_columns : ∀ (ρ : List ℕ),
+  (∀ k ∈ ρ, 2 ≤ k) →
+    (∀ k ∈ ρ, Odd k) →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ (g : Equiv.Perm (Fin n)),
+              g.cycleType = ↑ρ →
+                1 - ε <
+                  ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ 0 < (χ g).re }) /
+                    ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) })
+'SignLaws.odd_short_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.two_even_columns : ∀ (ρ : List ℕ),
+  (∀ k ∈ ρ, 2 ≤ k) →
+    ∀ {a b : ℕ},
+      a ≠ b →
+        (List.filter (fun k => decide (Even k)) ρ).Perm [a, b] →
+          ∀ {ε : ℝ},
+            0 < ε →
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (g : Equiv.Perm (Fin n)),
+                  g.cycleType = ↑ρ →
+                    |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ (χ g).re < 0 }) /
+                              ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                            (1 / 2 - Real.arcsin (SignLaws.Fix.cor a b) / Real.pi)| <
+                        ε ∧
+                      ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ χ g = 0 }) /
+                          ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) <
+                        ε
+'SignLaws.two_even_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.Fix.joint_exists : ∀ (S : Finset ℕ), ∃ P G, MeasureTheory.IsProbabilityMeasure P ∧ SignLaws.Fix.Joint P G S
+'SignLaws.Fix.joint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
