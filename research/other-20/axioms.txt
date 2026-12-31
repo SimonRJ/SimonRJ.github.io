@@ -188,3 +188,28 @@ SignLaws.Interior.inside : ∃ δ,
                                   ConjClasses.mk g = C → ((LinearMap.trace ℂ V) (ρ g)).re < 0 }) /
                           ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n))))
 'SignLaws.Interior.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.wreath_zeros : ∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (ε : ℝ),
+  0 < ε →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∃ V x x_1,
+        ∃ (_ : Module.Finite ℂ V),
+          ∃ ρ,
+            IsSimpleModule (MonoidAlgebra ℂ ((Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n))) ρ.asModule ∧
+              (1 - ε) * ↑(Nat.card (ConjClasses ((Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n)))) <
+                ↑(Nat.card
+                    { C //
+                      ∀ (g : (Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n)),
+                        ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 })
+'SignLaws.wreath_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.even_signed_zeros : ∀ (ε : ℝ),
+  0 < ε →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (D : Subgroup ((Fin n → ℤˣ) ⋊[mulAutArrow] Equiv.Perm (Fin n))),
+        (∀ (x : (Fin n → ℤˣ) ⋊[mulAutArrow] Equiv.Perm (Fin n)), x ∈ D ↔ ∏ i, x.left i = 1) →
+          ∃ V x x_1,
+            ∃ (_ : Module.Finite ℂ V),
+              ∃ ρ,
+                IsSimpleModule (MonoidAlgebra ℂ ↥D) ρ.asModule ∧
+                  (1 - ε) * ↑(Nat.card (ConjClasses ↥D)) <
+                    ↑(Nat.card { C // ∀ (g : ↥D), ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 })
+'SignLaws.even_signed_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]

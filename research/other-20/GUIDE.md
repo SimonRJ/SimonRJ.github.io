@@ -21,6 +21,8 @@ negative entries. Every conjugacy class counts once. Which triples of shares are
 | `SignLaws.alternating_edge` | the same for the alternating group | `SignLaws/AltEdge.lean` |
 | `SignLaws.Hook.some_zeros` | for 1/2 ≤ β ≤ 1, α < β − 1/2 and all large N there are n between N and 2N and an irreducible representation of Sₙ with real traces that vanish on a share of the classes strictly between α and β | `SignLaws/HookZeros.lean` |
 | `SignLaws.Interior.inside` | there is a δ > 0 such that for infinitely many n some irreducible representation of Sₙ has real traces that vanish on at least 1/4 of the classes, are positive on at least the share δ and negative on at least the share δ | `SignLaws/Interior.lean` |
+| `SignLaws.wreath_zeros` | for every finite group G, every ε > 0 and all large n, some irreducible representation of the wreath product G ≀ Sₙ has the trace 0 on more than the share 1 − ε of the classes. For G = {±1} this is the Weyl group of type B | `SignLaws/WreathZero.lean` |
+| `SignLaws.even_signed_zeros` | the same for the signed permutations with an even number of minus signs, the Weyl group of type D | `SignLaws/WreathZero.lean` |
 
 None of them has a further hypothesis. All statements except the first one use only notions of Mathlib. The first one also uses
 `SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`.
@@ -49,7 +51,7 @@ Section 9.5. It is shorter and uses the following files.
 
 ## What Lean has not checked
 
-* The wreath products and the Weyl groups of types B and D (parts (ii) and (iii) of Theorem 1.2).
+* The wreath products and the Weyl groups of types B and D (parts (ii) and (iii) of Theorem 1.2), except the corner with zeros only.
 * The master formula for the size and the sign of the entries.
 * The limits for columns with a fixed cycle type, and the free cumulants.
 * The limits for columns with one long cycle (Theorem 1.4 and Corollary 1.5 of the paper).
