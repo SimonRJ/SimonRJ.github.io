@@ -337,7 +337,7 @@
   }
 }
 /* end-verification-data */;
-  const REPO = 'SimonRJ/simonrj.github.io', repo = 'https://github.com/' + REPO, logs = 'https://github.com/SimonRJ/lean-proofs';
+  const REPO = 'SimonRJ/simonrj.github.io', repo = 'https://github.com/' + REPO;
   function tag(type, content, cls) {
     const el = document.createElement(type);
     if (cls) el.className = cls;
@@ -362,7 +362,7 @@
   // The library's own checks of projects that are outside the build series.
   const LOCAL = {
     'opac-018': ['fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38', '21 Dec 2026'],
-    'opac-001': ['16fec9500da97ca6621d7e4f16109059cefb4896', '23 Dec 2026']
+    'opac-001': ['7cca5498d587665878d574798938cb38ee7c4550', '23 Dec 2026']
   };
   function recorded(p) {
     const q = evidence.projects[p.slug];
@@ -399,9 +399,8 @@
         link('Inspect source · ' + (p.release || p.commit.slice(0, 9)), p.browse));
       return;
     }
-    const history = link('Build after cleanup', logs + '/actions/runs/51301112983');
     if (!q) {
-      container.append(tag('p', 'No matching build record has been archived here for this revision.'), history);
+      container.append(tag('p', 'No matching build record has been archived here for this revision.'));
       return;
     }
     const row = tag('div', null, 'le-attribution');
@@ -409,15 +408,13 @@
     const time = tag('time', date(q.completed) + ' UTC');
     time.dateTime = q.completed;
     time.title = q.completed;
-    const cleanJobs = {"opac-022":158476144326,"opac-007":158476144610,"opac-034":158476144671,"opac-038":158476144810,"stanley-22":158476144827,"opac-006":158476144840,"other-02":158476144884,"opac-005":158476144915,"opac-009":158476144932,"stanley-05":158476144997,"opac-035":158476145058,"opac-021":158476145068,"other-01":158476145085,"stanley-06":158476145125,"stanley-20":158476145181,"stanley-24":158476145184};
-    const jobUrl = q.job ? logs + '/actions/runs/' + q.run + '/job/' + q.job : logs + '/actions/runs/51301112983/job/' + cleanJobs[p.slug];
-    row.append(result, time, q.job ? link('Check build log', jobUrl) : cleanJobs[p.slug] ? link('Check rebuild log', jobUrl) : history);
+    row.append(result, time, link('Check build log', repo + '/actions/runs/' + evidence.run + '/job/' + q.job));
     container.append(row);
     const scope = tag('p');
-    const built = q.commit || evidence.commit;
-    scope.append((q.commit ? '' : 'The recorded build predates the history cleanup. ') + 'The corresponding source is at ', link(built.slice(0, 10), repo + '/commit/' + built),
-      '. The project directory', q.dependsOn ? ' and its dependency ' + q.dependsOn + ' match ' : ' matches ',
-      link('the viewer source at ' + q.viewer.slice(0, 10), p.browse), ' by Git tree hash.');
+    const built = evidence.commit;
+    scope.append('The build used the source at ', link(built.slice(0, 10), repo + '/commit/' + built),
+      '. Its Lean files and build settings', q.dependsOn ? ', and those of the projects it uses,' : '', ' are the same as in ',
+      link('the viewer source at ' + q.viewer.slice(0, 10), p.browse), '. Git hashes were compared.');
     container.append(scope);
     if (p.status === 'progress' || p.status === 'conditional') {
       container.append(tag('p', 'The unresolved hypotheses remain assumptions even when the build passes.', 'le-caution'));
@@ -432,7 +429,7 @@
       (q.count === 1 ? ' report' : ' reports'), body));
     if (q.replay) {
       const replay = tag('div');
-      replay.append(tag('p', 'The authors recorded this separate replay through Lean’s kernel. The linked rebuild checks the build and axiom report.'),
+      replay.append(tag('p', 'The authors recorded this separate replay through Lean’s kernel. The linked build checks the build and axiom report.'),
         tag('pre', q.replay), link('Source transcript', repo + '/blob/' + built + '/' + q.root + '/kernel-replay.txt'));
       container.append(details('Recorded kernel replay · passed for listed safe declarations', replay));
     } else {
@@ -442,11 +439,11 @@
     const lines = [
       'Source snapshot ' + built,
       'Viewer commit   ' + q.viewer,
-      'Tree ' + p.slug + '   ' + q.tree
+      'Lean files of ' + p.slug + '   ' + q.tree
     ];
-    if (q.dependsOn) lines.push('Tree ' + q.dependsOn.toLowerCase() + '   ' + (q.dependsTree || evidence.projects[q.dependsOn.toLowerCase()].tree));
+    if (q.dependsOn) lines.push('Lean files of ' + q.dependsOn.toLowerCase() + '   ' + (evidence.projects[q.dependsOn.toLowerCase()].tree));
     lines.push('Job completed   ' + q.completed);
-    meta.append(tag('pre', lines.join('\n')), link('Workflow after cleanup', repo + '/blob/' + built + '/.github/workflows/lean.yml'),
+    meta.append(tag('pre', lines.join('\n')), link('The workflow', repo + '/blob/' + built + '/.github/workflows/lean.yml'),
       ' · ', link('How records are collected', 'https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/tools/verify_lean.py'));
     container.append(details('Source hashes and workflow', meta));
   };
