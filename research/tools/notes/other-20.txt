@@ -68,12 +68,48 @@
 @s \mathbb{E} | The mean value of a random number.
 @s \mathbb{P}^* | The probability in the model with independent counts.
 @s \mathbb{E}^* | The mean value in the model with independent counts.
+@s s | The unit of length $\sqrt{6n}/\pi$, the same as $s_n$. | @660
+@s \mathcal{B} | The set of all beads of the diagram $\lambda$.
+@s \mathbb{Z}' | The half-integers $\pm\tfrac12,\pm\tfrac32,\dots$, the places for beads.
+@s \lambda\setminus x | The diagram that is left after the bead at $x$ has jumped $k$ places to the left.
+@s f^\nu | The dimension of the row $\nu$: its entry in the column of the identity.
+@s f^\lambda | The dimension of the row $\lambda$.
+@s f^{\lambda\setminus x} | The dimension of the row that is left after the jump.
+@s U_\lambda | The height of a place. Differences of heights give the sizes of the hooks.
+@s U^{(r)} | The same height, calculated with the first $r$ beads only.
+@s \bar U | The mean height. It does not depend on the diagram.
+@s \tilde V | A function that turns out to be $V$.
+@s p_y | The chance of a bead at the place $y$ in the model.
+@s \mathbb{P}^\circ | The probability in the model with independent beads.
+@s \mathcal{N}_n | The event that beads and holes balance and that there are $n$ boxes.
+@s D_k | The mean height at the start of a jump minus the mean height at its end.
+@s m_k | The larger one of the two distances from the middle, for the start and for the end of the jump.
+@s \Xi | The random points that come from the beads on the right.
+@s \Xi' | The random points that come from the holes on the left.
+@s \zeta_1 | The largest one of all random points in the limit.
+@s \zeta_2 | The second largest one of the random points.
+@s c_k(n) | The number of partitions of $n$ without a hook of length $k$.
+@s a_i^* | The coefficient $a_i$ after all minus signs have been changed into plus signs.
+@s \eta_n | The self-conjugate hook: one line and one column of the same length.
+@s \mathsf{L}_{\mu_n} | The sign law of the column $\mu_n$.
+@s \mathsf{L}^{\eta_n} | The sign law of the row $\eta_n$.
+@s \ell(\lambda) | The number of lines of the diagram $\lambda$.
 @l \lambda | A partition that names a row.
 @l \mu | A partition that names a column.
 @l \rho | A list of cycle lengths.
 @l n | The number of objects that are permuted.
 @l c | The number of colours.
 @l \epsilon | 1 if the row ends with a part 1, else 0.
+@l q | The number $e^{-1/s}$, slightly below 1. | @703
+@l q | The ratio of a cluster. | @885
+@l h | The mean of $\log|u-\xi|$ for a logistic random number $\xi$. | @725
+@l V | The area under $h$ from 0 to $u$. | @725
+@l E | The number of boxes, calculated from the beads and holes. | @709
+@l N | The number of points of the same kind that the winning jump passes. | @790
+@l X | The number $e^{-k/s}$, the chance that belongs to one place. | @824
+@l Y | The number $e^{-\zeta_1}$. | @816
+@l k | The length of the long cycle, and so of the hooks. | @660
+@l c | A fixed positive number whose value does not matter. | @660
 = 1t2yhuwd | block Abstract
 The page in one minute | The abstract names one question, the rows and columns for which it is answered, and the parts that stay open. | Come back to it at the end. Then every word will be familiar. | plan@abstract:0
 = 1x2eyfm3q | The sign law of a row or column of a character table is the triple of
@@ -95,10 +131,15 @@ Short cycles and many fixed points | Fix a few cycles, for example a 4-cycle and
 + The picture behind this: divide each entry by the size of its representation. For large $n$ this quotient, suitably scaled, looks like a product of one factor for each cycle.
 = f2d90b38 | It is governed by the free cumulants of the limit shape of random part
 Two ingredients | Odd cycles contribute fixed positive numbers, the free cumulants. Even cycles contribute random noise with a bell-shaped law. | A product of noisy numbers can be positive or negative, and that is where the minus signs come from. | cumulants@4
-= ycjz5h5u | What remains open: rows with a proportion of zeros strictly between  0
-What is open | Four things are not solved: rows with some but not all zeros, how fast the limits are reached, how negative a column can be, and the whole table. | The value one half for columns is suggested by computations, not proved. | plan@eight:1
-= e785zj2p | For the latter two known conjectures predict an even split of the sign
-Two conjectures of others | People expect that plus and minus are equally frequent in the whole table, and that the share of zeros behaves like $2/\log n$. | For $n=28$ the share of zeros is 38.7%, while $2/\log 28$ is about 60%. The tables that can be computed are too small to decide. | whole@9,0
+= g0osbv6q | For a single long cycle completed by fixed points we find two further 
+Columns with one long cycle | Two new families have a limit that can be written down. In the first the long cycle is odd and has the length $\kappa s_n$. In the second it is even and about as long as the longest line of a random diagram. | $\kappa=1$ gives 68.4% plus, no zeros and 31.6% minus. | endlaw@0,1
++ A Gumbel law is the law $\exp(-e^{-b})$. It describes the largest of many random numbers.
+= m5qeba23 | Consequently every point (1-a,0,a) with a\le\frac12 and every point wi
+Two full segments | The limits of columns fill the left half of the bottom edge and the whole middle line of the triangle. | $a=\tfrac14$ is reached with $\kappa=\log 2\approx0.69$. | limits@1
+= 1wac1pi78 | What remains open: rows with a proportion of zeros strictly between 0 
+What is still open | Four things are not settled: rows with some zeros, the speed, the most negative columns, and the whole table. For the first there is now a candidate. | One quarter plus, one half zero, one quarter minus. | plan@whole8:5
+= jga0kw2t | For the whole table two known conjectures predict an even split of the
+Two old conjectures | Other people predicted an even split of the signs and a share of zeros of about $2/\log n$ for the whole table. | For $n=10^6$ the second number is 14.5%. | whole@9,0
 = 86tmwse | We prove neither.
 No claim | The paper does not prove these two conjectures. | It says so in the abstract, so that nobody has to search for it. | whole@9,1
 = rrb8kti | block 1. Introduction
@@ -123,9 +164,9 @@ The problem of this paper | This is the question Other-20 on this site. The box 
 Limits only | For one fixed $n$ the sign laws are a finite list. The question is about the points that can be approached when $n$ grows. | A point counts as a limit if some sequence of rows comes closer and closer to it. | limits@0
 = 1ojq7x41r | The problem contains several questions that have been studied separate
 Several questions in one | Most negative, most zero, evenly split: each of these asks for one special point or edge of the triangle. | Drawing all of them in one picture shows what is missing. | plan@eight:0
-= 1lf4doi26 | The largest proportion of negative entries in a row was the subject of
+= piaxeq26 | The largest proportion of negative entries in a row was the subject of
 The first part of the story | Hopkins asked which row has the most negative entries. | In the triangle: how far can a row go towards the lower right corner? | history
-= 111na9c34 | The preprints [16, 17, 18] show that this proportion exceeds  1-1/e-\v
+= 1dqj2ld34 | The preprints [17, 18, 19] show that this proportion exceeds 1-1/e-\va
 What was shown before | Three earlier preprints by the same author found rows with more than 63% negative entries, and then rows with almost only negative entries. | $1-1/e\approx0.632$. | history
 = 8o8cy11b | The maximal proportion of zeros in a row tends to  1  as well.
 Zeros in a row | The same holds for zeros: some rows are almost entirely zero. | One needs a different row for this than for the minus signs. | core4@14
@@ -133,11 +174,11 @@ Zeros in a row | The same holds for zeros: some rows are almost entirely zero. |
 Two corners | So two corners of the triangle were known: only minus, and only zero. | The lower right corner is $(0,0,1)$, the top is $(0,1,0)$. | history
 = 7u6170r | The corner  (1,0,0)  is the trivial row.
 The third corner | The trivial row has a 1 in every column. | This corner costs no work. | triangle@7,0,0
-= 1hhlck63s | For the whole table, Miller and Scheinerman [12] carried out large sim
+= p1qgag3s | For the whole table, Miller and Scheinerman [13] carried out large sim
 The zeros of the whole table | Miller and Scheinerman sampled very large tables at random. Their data led to the conjecture that the share of zeros is about $2/\log n$. | For $n=10^{6}$ this would be about 14.5%. It tends to 0, but very slowly. | whole@9,0
-= qps08o3m | Peluse and Soundararajan [14] proved that three natural types of zeros
+= 18zejzb3m | Peluse and Soundararajan [15] proved that three natural types of zeros
 What is proved about zeros | Peluse and Soundararajan found three natural reasons for a zero. Each of them alone gives a share of about $2/\log n$. | These kinds overlap, and there may be zeros of other kinds, so the total count is still open. | avoid@1
-= 1tbuerr2w | Computations of Miller, as reported by Hopkins [7], and ours suggest t
+= gcxifu2w | Computations of Miller, as reported by Hopkins [8], and ours suggest t
 Equal shares of plus and minus | Computations suggest that among the entries that are not zero, half are negative in the limit. | For $n=28$ it is 49.5%. | whole@9,1
 = qmyo3tk | block 1.2. Results on rows
 Rows | Two theorems follow: one for the symmetric groups, one for other groups. | Then comes a first version of the formula behind them. | plan@rows5:0
@@ -150,8 +191,8 @@ Even and odd columns agree | The split is the same if you look only at even colu
 Even and odd | A cycle of length $k$ can be built from $k-1$ swaps. A column is even if the total number of swaps is even. | $(3,2)$ needs $2+1=3$ swaps, so it is odd. | table@5,-1,2
 = 1y67r8g2n | Together with the zeros this shows that the set of row limits contains
 Edge and corner | Rows without zeros in the limit fill the bottom edge. The row that is almost all zero gives the top corner. | The two together are everything that is known for rows. | limits@0
-= akxbv321 | We do not know a single limit in the interior of  \Delta  that comes f
-The inside is unknown | Nobody knows a sequence of rows whose limit has, say, one third of each sign. | This is said openly and asked again as a question at the end. | limits@0
+= a1eqr132 | We cannot prove that a single point in the interior of \Delta is a lim
+The inside is unknown | No sequence of rows is proved to have a limit inside the triangle. For one sequence there is a good guess. | The guess is one quarter, one half, one quarter. | middle@21
 = ctmn581i | The rows in Theorem 1.1 have about  n^{1/4}  parts, up to a constant f
 How long the rows are | Up to a constant factor the diagram has $n^{1/4}$ rows. That is very few: a random diagram has about $\sqrt n\log n$ rows. | For $n=10^{8}$ the fourth root is 100. | row@4,1,0
 = 1khrt5hn | Let  G  be a fixed finite group.
@@ -190,12 +231,12 @@ The polynomials | The Gegenbauer polynomials are classical. For $m=1$ the value 
 > $C^{(1)}_1(\cos\theta)=2\cos\theta$ | one step, $m=1$
 > $\theta=60^\circ:\ 2\cdot\tfrac12=1$ | positive
 > $\theta=120^\circ:\ 2\cdot(-\tfrac12)=-1$ | negative
-= 1gpglgx2r | The rows of [16, 17] are those without clusters, and there (1.2) reduc
+= g840172r | The rows of [17, 18] are those without clusters, and there (1.2) reduc
 The earlier rows, first kind | Without clusters only the first factor is left. It is negative if the column has few parts 1. | The chance is $1-e^{-\gamma}$. With $\gamma$ close to 1 it is close to 63.2%. | bracket@0.75,0.4
-= jludl610 | The rows of [18] have two clusters and no part  1 .
+= qrtniz10 | The rows of [19] have two clusters and no part 1 .
 The earlier rows, second kind | The rows that are almost all negative use two clusters and no part 1. | So both earlier papers are special cases of one formula. | row@4,3,0
 = 5n1zdon | block 1.3. Results on columns
-Columns | Now the same question is asked for the columns of the table. | The answers look different: no edge, only single points so far. | limits@1
+Columns | Now the same question is asked for the columns of the table. | The answers look different: half of the bottom edge and the middle line, and nothing beyond. | limits@1
 = dycu742t | Multiplication by the sign character permutes the rows of the table an
 Flip the diagram | Exchange rows and columns of a diagram. In the table this swaps two rows and changes the sign of every entry in an odd column. | Row $(4,1)$ becomes row $(2,1,1,1)$. | mirror@5,1,1
 = dn01h917 | This proves the first statement of the next theorem. Let
@@ -205,7 +246,7 @@ The limit curve | Draw a random diagram with many boxes and shrink it to area 1.
 > $x=y$ | a point on the diagonal
 > $2e^{-\alpha x}=1$ | insert it into the equation
 > $x=\tfrac{\log2}{\alpha}\approx0.54$ | solve for $x$
-= tazr7a54 | be the limit shape of the Young diagram of a uniformly distributed ran
+= 1x3s97v54 | be the limit shape of the Young diagram of a uniformly distributed ran
 Three actors | The curve, a list of numbers $R_2,R_3,\dots$ made from it, and the digamma function $\psi$. | The numbers $R_j$ are called free cumulants. | cumulants@4
 = 1hlwih317 | Theorem 1.3. (i) If  \mu  is odd, then  p_+(\mathsf{L}_\mu)=p_-(\maths
 Odd columns are balanced | An odd column has as many positive as negative entries. | It may have zeros as well. For $n=5$ the column $(2,1,1,1)$ contains 1, 1, 2, 0, $-1$, $-1$, $-2$. | mirror@5,1,1
@@ -229,29 +270,61 @@ A cycle of length 3 | The column of a 3-cycle is positive in almost every row, w
 The first interesting column | One 4-cycle and one 2-cycle: a quarter of the entries is negative in the limit. | The number is computed, not guessed: it comes from two integrals. | nu@2,1
 = 1kbzvg727 | All correlations  \kappa_{ab}  that we computed are positive, so that
 Always below one half | For two even cycles a positive correlation means that both noises tend to have the same sign. So the product is negative in less than half of the rows. | All correlations up to index 30 were computed, and all are positive. This is a computation, not a proof. | nu@4,3
+= 1fu6t5h1e | Columns with a single long cycle give two segments of limits.
+Another kind of column | So far the moved cycles were fixed. Now one cycle grows together with $n$. The limits fill two segments. | The first is half of the bottom edge, the second is the middle line. | endlaw@0,1
+= 1ftjlqip | Let s_n=\sqrt{6n}/\pi and \mu_n=(k_n,1^{n-k_n}) .
+One long cycle, the rest fixed | $s_n$ is the natural unit of length. The column has one cycle of length $k_n$, and all other points stay fixed. | $n=10^6$ gives $s_n\approx780$. | beads@0,3,0
+> $\sqrt{6\cdot10^6}\approx2449$ | $n=10^6$
+> $2449/\pi\approx780$ | this is $s_n$
+= 1ponkv410 | (i) If k_n is odd and k_n/s_n\to\kappa\in(0,\infty) , then
+Odd cycles | The length is odd and grows like a fixed multiple $\kappa$ of $s_n$. | $n=10^6$ and $\kappa=1$: $k_n=779$. | endlaw@0,1
+= 1nk9g3x1l | \mathsf{L}_{\mu_n}\longrightarrow\Bigl(\frac{1+e^{-\kappa}}2,\,0,\,\fr
+The first limit | No zeros are left. The share of minus signs is $\tfrac12(1-e^{-\kappa})$. | Small $\kappa$: almost all plus. Large $\kappa$: close to an even split. | endlaw@0,2
+> $\kappa=1:\ e^{-1}\approx0.368$ | the only number that is needed
+> $\tfrac12(1+0.368)=0.684$ | share of plus signs
+> $\tfrac12(1-0.368)=0.316$ | share of minus signs
+= 1rq4xdd1c | (ii) If k_n is even and k_n/s_n-\log s_n-\log\log s_n\to b\in\mathbb{R
+Even cycles | The length is even and a little larger than $s_n\log s_n$. The number $b$ says where exactly. | $n=10^6$ and $b=0$: $k_n\approx6670$. | endlaw@1,0
+> $\log 779.7\approx6.66$ | the main term
+> $\log 6.66\approx1.90$ | the correction
+> $779.7\cdot(6.66+1.90)\approx6670$ | the length for $b=0$
+= gqr4u91m | \mathsf{L}_{\mu_n}\longrightarrow\Bigl(\frac{1-p}2,\,p,\,\frac{1-p}2\B
+The second limit | A share $p$ is zero, and the rest is split evenly. | $b=0$: $p=e^{-1}\approx36.8\%$, and 31.6% for each sign. | endlaw@1,0
+= 1uousse30 | The set of limits of sign laws of columns contains all points (1-a,0,a
+Two segments of limits | Every split $1-a$, 0, $a$ with at most one half minus occurs, and so does every share of zeros with an even split of the rest. | They meet in the point one half, zero, one half. | limits@1
+= lflfdz35 | The number s_n is the typical size of a part of a random partition up 
+Two scales | In a random diagram many lines have a length around $s_n$. The longest one is longer by the factor $\log s_n$. | $n=10^6$: 780 and about 5200. | limitshape@800
+= 6uwbotp | The proof is given in Section 8.
+Where the proof is | Section 8 contains the whole proof. | It has five steps. | plan@long8:0
+= 118vnvm28 | It uses that in the Murnaghan–Nakayama rule for one long cycle a singl
+One hook wins | An entry of such a column is a sum with one term for each hook of length $k$. One term is far larger than all others together. | So the sign of the entry is the sign of this term. | heavy@1,3
+= 1exjdgs1q | This hook belongs to the longest row or to the longest column of the d
+Where it sits | The winning hook ends in the longest line or in the longest column of the diagram. | Hooks near the edge of the staircase remove boxes far out. | ends@1
+= 126okfl4d | The sign in (i) is the parity of the number of the next rows (or colum
+The sign is a count | Count the next lines that are shorter by less than $k_n$. An even count gives plus, an odd count minus. The lengths behave like random points. | A Poisson process scatters points independently of each other. | ends@1
 = 19ueas11o | In contrast to the rows, we found no family of columns with a limit  p
 No very negative column | Rows can be almost all negative. For columns nothing similar was found. | A column holds the values of all characters at one permutation, and the first character is always 1. | limits@1
-= 19e94ul3f | For small  n  there are columns that are slightly more than half negat
+= 12iovoi3f | For small n there are columns that are slightly more than half negativ
 Small exceptions | For $n=16$ one column has 51.5% negative entries. | Whether such columns exist for every large $n$ is an open question. | plan@whole8:4
 = no43mrk | block 1.4. The whole table
 The table as a whole | Here all entries are counted at once. | This part is about conjectures. | whole@9,1
 = 1arzy2e1r | By Theorem 1.3(i) the two signs are exactly balanced in the odd half o
 Half of the table is settled | In all odd columns together the two signs are equally frequent, exactly. | About half of all columns are odd. | swap@9,2
-= 1m4r4ng48 | We have nothing to add to the known results on the even half and on th
-What Section 8 does | It states the two conjectures in the language of sign laws and lists exact values up to $n=28$. | It adds data, not a proof. | whole@9,0
-= 1gshcxb2z | Section 8 also discusses the size of  n  in Theorem 1.1, for which we
-How large is large? | The theorems speak of large $n$. Section 8 says what is known about the size, which is little, and lists the questions. | Only an estimate from numbers is available. | size@160
+= 1w8bznr48 | We have nothing to add to the known results on the even half and on th
+What Section 9 does | It states the two conjectures in the language of sign laws and lists exact values up to $n=28$. | It adds data, not a proof. | whole@9,0
+= 6ft1z62z | Section 9 also discusses the size of n in Theorem 1.1, for which we ha
+How large is large? | The theorems speak of large $n$. Section 9 says what is known about the size, which is little, and lists the questions. | Only an estimate from numbers is available. | size@160
 = vu6v1vy | block 1.5. Formal verification and status
 What is checked and what is not | Before you trust a new proof, you want to know who has checked it. | This part answers that. | plan@lean:0
-= 6fhcso1w | Theorems 1.1, 1.2 and 1.3 are proved in this paper with the help of th
-Proved here | The three theorems have complete proofs that use estimates from two earlier papers. | Those papers are preprints by the same author, and Lean has checked their main theorems. | plan@lean:4
-= 158jy6a20 | Only some of the statements have been verified in Lean, and Section 9
-Partly checked by computer | Lean is a program that checks proofs line by line. It has checked a part of the statements. | Section 9 lists them one by one. | plan@lean:0
+= 9oi5jw29 | Theorems 1.1, 1.2, 1.3 and 1.4 are proved in this paper, the first two
+Four theorems | All four have complete proofs here. The first two use estimates from two earlier papers. The other two stand on their own. | The earlier papers are preprints by the same author. | plan@abstract:3
+= 18vu7k421 | Only some of the statements have been verified in Lean, and Section 10
+Partly checked by computer | Lean is a program that checks proofs line by line. It has checked a part of the statements. | Section 10 lists them one by one. | plan@lean:0
 = 40jhv9q | The paper has not been refereed.
 Not refereed | No journal has reviewed the text yet. | So read it with that in mind. | plan@credit:4
 = dfhm17i | block 1.6. Conventions
 Notation | A short list of symbols for later. | Skip it and come back when you need it. | plan@abstract:0
-= 6lsyg1k | The notation follows [18].
+= 6btcr2k | The notation follows [19].
 Same letters as before | The symbols agree with those of the earlier paper on rows. | You can read the two side by side. | row@4,3,0
 = 1b5zq4d4s | We write  f_k=f_k(\mu)  for the number of parts of  \mu  equal to  k ,
 The symbols | $f_k$ counts the parts equal to $k$. $x^{[m]}$ is a list with $m$ times the number $x$. CT picks the term without variables. The last formula defines the Gegenbauer polynomials. | For $m=1$ the expansion starts $1+2xt+(4x^2-1)t^2+\dots$. | gegenbauer@1,2,60
@@ -300,11 +373,11 @@ A probability as a quotient | The chance to have at least these parts is a quoti
 Choose the numbers | With counts of the size $x\,s_n/(ck)$ the quotient tends to a product of exponentials. | A product means independence. | removal@400,30,2
 = 1fx2aaa3n | Therefore the variables  ckf_k(\mu^{(i)})/s_n  converge jointly to ind
 The conclusion | The scaled counts of each colour become independent exponential numbers. Adding the colours gives $\Gamma_k$. | This works for any finite number of sizes. | gamma@3,1
-= 1dbtrnx10 | The tightness in  c_0  follows as in [18, Lemma 5.1].
+= vb7wwo10 | The tightness in c_0 follows as in [19, Lemma 5.1].
 All sizes together | Large parts could spoil the limit. A bound from the earlier paper shows that they do not. | Tightness means that no mass escapes. | gamma@3,2
 = 1jcnaaee | block 2.2. The core
 The core | The core is the long part of the row. It was built in an earlier paper. | Here one has to check that it still works for more colours. | row@4,1,0
-= u858cs2s | In [17, Construction 2.1] a partition  (H,1)  of  n  is defined for al
+= b965y52s | In [18, Construction 2.1] a partition (H,1) of n is defined for all la
 Where the core comes from | The construction gives a diagram with blocks of equal lines and one last box. $H$ is the diagram without the box. | $H_0^{N_0}$ means $N_0$ lines of length $H_0$. | row@4,1,1
 = rl4w5615 | It depends on  \gamma  and on the number  s=\sqrt n/\alpha .
 Two numbers | The core depends on the ratio $\gamma$ and on the unit $s$. | The unit is the expected number of ones in a random column. | row@4,1,0
@@ -314,17 +387,17 @@ How many lines | The number of lines is about $\sqrt{\gamma s}$. | For $s=10{,}0
 A new unit | With $c$ colours the typical counts are larger by the factor $\sqrt c$, so the core must be built with this unit. | $s_n=\sqrt{cn}/\alpha$ instead of $\sqrt n/\alpha$. | gamma@2,1
 = 1vvslit25 | All other quantities, in particular  M=\sqrt n ,  T=\log M  and  K=\lf
 The rest stays | All other numbers in the construction are the same. | They only need the right order of size. | plan@core2:2
-= 12j039ty | Let  c\ge1  and use  s=s_n  in [17, Construction 2.1].
+= 16sklosy | Let c\ge1 and use s=s_n in [18, Construction 2.1].
 The assumption | Any fixed number of colours, and the new unit. | | plan@core2:2
-= 1ndxihb4k | Then there are sets  \mathcal{H}_n  of partitions of  n  that contain
+= 1kxkahq4k | Then there are sets \mathcal{H}_n of partitions of n that contain a ra
 Good columns | There is a set of columns, containing almost all random ones, on which every estimate for the core holds, with the same constants. | Uniformly means: one constant for all these columns. | plan@core2:4
-= sd395ym | For  c=1  this is [18, Theorem 2.1].
+= cl220fm | For c=1 this is [19, Theorem 2.1].
 One colour | This case is an earlier theorem. | | plan@core2:0
 = 1thljwv | In general we have to check two points.
 Two points | First the analysis for a fixed column, then the claim that almost all columns are good. | | plan@core2:0
 = 1sz4agif | The analytic part.
 First point | The analysis deals with one column at a time. | | plan@core2:1
-= 1ovppe2q | The estimates of [17, Sections 3–12] are proved for every fixed partit
+= 1ey3z842q | The estimates of [18, Sections 3–12] are proved for every fixed partit
 What the analysis uses | The old estimates hold for every column that satisfies a certain list of bounds. | So it is enough to check the list. | plan@core2:1
 = 188rqbg1i | These are the bounds  f_1\ge1 ,  b_k=0  for  k>CMT  and  kb_k\le CMT ,
 The list begins | There is at least one part 1, there are no gigantic parts, and no size is far too frequent. | $M=\sqrt n$ and $T=\log M$. For $n=10^{8}$: $M=10{,}000$ and $T\approx9.2$. | plan@core2:1
@@ -340,7 +413,7 @@ Nothing else | The old proof never looks at any other property of the column. Th
 So it carries over | If the column satisfies the list, the estimates hold with the new unit. | First point done. | plan@core2:2
 = 12jju5uk | The probabilistic part.
 Second point | Now one shows that almost all random columns satisfy the list. | | plan@core2:3
-= lamqakr | We repeat the proof of [17, Lemma 3.1]. Put  s'=s_n/c .
+= h4quwbr | We repeat the proof of [18, Lemma 3.1].
 Follow the old proof | The unit for one colour is $s'=s_n/c$. | Two colours together give twice the counts of one. | plan@core2:3
 = 1hubrup1z | Let  f_k  be the sum of  c  independent variables with  \mathbb{P}(f^{
 A simpler model | Let the numbers of parts be independent, with geometric laws. | Independent numbers are easy to study. | boltzmann@100
@@ -348,11 +421,11 @@ A simpler model | Let the numbers of parts be independent, with geometric laws. 
 Condition on the size | If the total happens to be $n$, the model gives exactly the random partition with $c$ colours. The chance for this is written down. | So a rare event in the model stays rare, if this chance is not too small. | boltzmann@100
 = lx1my73g | We have  n/s'=\alpha\sqrt{cn}  and  -c\sum_k\log(1-e^{-k/s'})\le c\alp
 The chance is not too small | The two exponentials cancel, and only a power of $n$ is left. | At least $n^{-C}$ for some constant $C$. | boltzmann@225
-= dafmvo28 | The variables  Y_k=kf_k/s_n  are means of  c  independent copies of th
+= 4vdpob28 | The variables Y_k=kf_k/s_n are means of c independent copies of the va
 The scaled counts | Here $Y_k$ is an average of $c$ independent numbers of the old kind. | | gamma@2,1
 = 1rwfuj72b | Hence  \mathbb{E} Y_k=1+O(k/s_n) ,  \mathbb{P}(Y_k>x)\le ce^{-x} , and
 The same bounds | An average is large only if one of the $c$ numbers is large. So the old bounds hold up to the factor $c$. | $\mathbb P(Y_k>x)\le c\,e^{-x}$: with $c=2$ and $x=10$ at most $0.0001$. | gamma@2,2
-= j414xo2p | The estimates in [17] are applications of the exponential Markov inequ
+= 1j08l8b2p | The estimates in [18] are applications of the exponential Markov inequ
 How the old proof works | It bounds a chance by an average of an exponential, at many points of a fine grid. | Polynomially many points with tiny failure chances still give a tiny chance. | plan@core2:4
 = 8k6ayx2r | For every  A  the constants can be chosen such that the failure probab
 Rare in the model, rare in truth | Choose the constants so that a failure is rarer than any given power of $n$. After conditioning on the size it is still rare. | $n^{-A}$ divided by $n^{-C}$ is $n^{C-A}$, which tends to 0 if $A>C$. | plan@core2:4
@@ -372,9 +445,9 @@ The core gets the rest | The core has $n-d$ boxes, so that the whole row has $n$
 The row | Core first, then the clusters. In each cluster one line is longer by $g_j$. A part 1 closes the list if $\epsilon=1$. | $t^{a-1}$ means $a-1$ lines of length $t$. | row@6,3,1
 = 57hiri1q | Since the parts of  H  are much larger than  r_* , this is a partition
 The order is right | The lines of the core are much longer than those of the clusters. So the list is decreasing and really is a partition. | The core lines have about $n^{3/4}$ boxes, the cluster lines about $n^{1/4}$. | row@6,3,1
-= 1rtkjoq12 | For  \epsilon=0  these are the partitions of [18, (3.2)].
+= th90id12 | For \epsilon=0 these are the partitions of [19, (3.2)].
 The rows of the third preprint | Without the extra part 1 these are the rows from the paper on almost negative rows. | There the clusters had two and six lines. | row@4,3,0
-= 1fw6shcw | For  p=0  and  \epsilon=1  they are those of [17].
+= 1k20tvxw | For p=0 and \epsilon=1 they are those of [18].
 The rows of the first preprints | No cluster and one part 1: these are the block rows. | | row@0,1,1
 = ohk7uo20 | If  f_1(\mu)\ge d , let  \mu^-  be the partition of  n-d  that arises
 A smaller column | Take $d$ ones out of the column. What remains fits the core. | $f_1=300$ and $d=204$ leaves 96 ones. | removal@400,30,1
@@ -390,13 +463,13 @@ Almost all are admissible | The number $d$ of removed boxes is of the order $n^{
 The space of landscapes | $\mathcal A$ contains all functions given by a power series with real coefficients that converges inside the unit circle. | Real coefficients make the landscape symmetric about the real line. | landscape@3
 = 6sdhkq1h | For  h\in\mathcal{A}  and  q>0  let  \mathsf{u}_{h,q}(w)=\operatorname
 The height | The real part of $h$ minus $q$ times the logarithm of the distance from 0. Near 0 the height is enormous. | At the distance $0.5$ and $q=3$ the second term is $-3\log0.5\approx2.08$. | landscape@3
-= 1i4bwaq5t | We recall from [18, Definition 3.3] that an admissible path for  (h,q)
+= 2xw21v5t | We recall from [19, Definition 3.3] that an admissible path for (h,q) 
 Good paths | A closed path around 0 that is symmetric and is highest at exactly two mirror points off the real line. | Think of a walk around a mountain that crosses two passes of equal height. | passes@3
 = ufz8hl1b | These are nondegenerate maxima along the curve, and  w_*h'(w_*)=q .
 Real passes | At the top of the path the height falls off like a parabola along the path. The point solves the equation $w h'(w)=q$. | That equation says that the slope of the landscape is 0. | passes@3
 = 1h8tods29 | We call  w_*  the saddle point,  \theta=\arg w_*\in(0,\pi)  the angle
 Three names | The point, its angle and its height. | These are all we need later: the angle for the sign, the height for the size. | passes@5
-= 1l6hwz53i | By [18, Lemma 3.4] the existence of an admissible path is stable under
+= 1ifzxmi3i | By [19, Lemma 3.4] the existence of an admissible path is stable under
 Small changes do no harm | If the function or the ratio changes a little, there is still a good path, and its top moves only a little. | This allows us to replace a column by its limit. | drift@40,5
 = 1tis15lm | Theorem 3.1 (Master formula).
 The main theorem | Box by box: the assumptions, then the sign, then the size. | | plan@master:4
@@ -419,7 +492,7 @@ From some n on | The formula need not hold for small $n$. | For small $n$ the co
 The size | Take the logarithm of the quotient, divide by the number of lines. The limit is twice the sum of $m_j$ times the height. | With one pair of lines, height $0.5$ and $r_*=100$ the factor is about $e^{100}$. | passes@3
 = w0a2e6f | The case  \epsilon=0 .
 First case | No part 1 at the end. | | plan@proof3:0
-= 1k5syh11i | The proof of [18, Theorem 3.5] uses the core only through [18, Theorem
+= s1dhm71i | The proof of [19, Theorem 3.5] uses the core only through [19, Theorem
 The old proof can be used | The earlier theorem needs only one statement about the core. | | plan@proof3:0
 = dw02sax | By Proposition 2.2 it applies for every  c .
 For all colours | That statement was just extended to $c$ colours in Proposition 2.2. | | plan@core2:4
@@ -431,21 +504,21 @@ The entry | The entry times a harmless factor is nearly a product: the mass of t
 A positive mass | $\mathcal M$ is the value of the core integral near its centre. | It cancels in a moment. | plan@proof3:2
 = llxl2hu | V_n=r^d\,\mathsf C(w_*)e^{B_n(w_*)}\prod_j\mathcal{L}_j
 The contribution of the clusters | A power of $r$, a bounded positive factor and one factor for each cluster. | | plan@proof3:1
-= e063rrj | is given by [18, (4.9) and (4.10)].
+= wabaocj | is given by [19, (4.9) and (4.10)].
 Where it is computed | The formula comes from the earlier paper. | Here only the result is used. | plan@proof3:1
 = bm5uv21m | The factor  \mathsf C(w_*)e^{B_n(w_*)}  is positive and bounded from a
 Harmless factors | This factor is positive and neither very large nor very small. | So it changes neither the sign nor the exponential size. | plan@proof3:2
 = ob5nly3w | The factor  \mathcal{L}_j  is a positive number, which up to factors o
 One cluster | Its factor is an exponential with the height in the exponent, times the polynomial at the angle. | The polynomial can be negative. The rest is positive. | gegenbauer@3,5,60
-= 1syuejj20 | On the other hand let  F  be the function in [18, (2.2)] with the expo
+= cbhlui20 | On the other hand let F be the function in [19, (2.2)] with the expone
 The core alone | Now the same calculation without clusters: $d$ ones fewer. | | plan@proof3:1
 = kljvo9t | These are the multiplicities of  \mu^- .
 The counts | These exponents are exactly the numbers of parts of the reduced column. | | removal@400,30,1
-= haws232j | By the Frobenius formula and the symmetrisation inside the blocks, as
+= 1ozoh2g2j | By the Frobenius formula and the symmetrisation inside the blocks, as 
 The formula of Frobenius | An entry of the table is the constant term of a product. | The formula is more than a hundred years old. | plan@proof3:1
 = 1mh57s11g | \Bigl(\prod_lN_l!\Bigr)\chi^H(\mu^-)=\operatorname{CT} F=(1+o(1))\mat
 The core entry | The entry of the core, times the same factor, is nearly the mass $\mathcal M$. | | plan@proof3:1
-= 1bosfre23 | The last equation is the comparison of the central and the exterior re
+= mk2ger23 | The last equation is the comparison of the central and the exterior re
 Why | The centre of the integral dominates everything outside. | This is the estimate for the core that was quoted above. | plan@proof3:0
 = 1tkguxwe | We divide (3.5) by (3.6).
 Divide | In the quotient the mass and the factorials cancel. | Left is the contribution of the clusters. | plan@proof3:2
@@ -468,7 +541,7 @@ The bracket | Collect the terms with one $w_0$. The products give minus the sums
 + The formula in words: the product over all lines contributes $-(S_{-1}+P_{-1})w_0$, because $(1-w_0/z)$ gives $-w_0/z$ in first order. The factor $(S_1+P_1+w_0)^{f_1}$ contributes $f_1w_0/(S_1+P_1)$ times itself.
 = 1po2b3y3o | So the integrand of the case  \epsilon=0  is multiplied by the express
 One extra factor | So everything is as before, times the bracket. | The task is to understand this one factor. | plan@proof3:3
-= lq3j74s | We use the notation of [18, Section 4].
+= 14j38dfs | We use the notation of [19, Section 4].
 The old notation | The next lines use names from the earlier paper. | So the two papers can be read side by side. | plan@proof3:4
 = 17fyyx830 | After the substitution  w_v\to\bar zw_v  with  \bar z=S_1/r , the clus
 Divide by the mean | Measure the cluster variables in units of the mean $\bar z$ of the core variables. The bracket becomes $D(w)$ up to a power of $\bar z$. | $\bar z=S_1/r$ is the average of the $r$ core variables. | plan@proof3:4
@@ -476,7 +549,7 @@ Divide by the mean | Measure the cluster variables in units of the mean $\bar z$
 The factor D | The number of ones divided by about $r$, minus about $r$. | With $f_1=6000$ and $r=70$: $6000/70-70\approx15.7$. | bracket@0.75,1.2
 = 14kz9cbm | Thus  S_1^d\bar z^{-d}=r^d , as before.
 The powers fit | The powers of the mean cancel and leave $r^d$. | | plan@proof3:4
-= 1o7ol4i2w | If the number  \nu  of exceptional labels is at most  N_{\min}/10 , th
+= z7tlfn2w | If the number \nu of exceptional labels is at most N_{\min}/10 , then 
 Nearly r | If few variables are far from the mean, the sum of the inverses is almost $r$, and the clusters add only a bounded amount. | 100 numbers close to 1 have inverses that add up to about 100. | plan@proof3:4
 = j0y4saq | Since  f_1/r^2\to x_1/\gamma  we obtain
 Put in the limit | The number of ones is about $x_1 s_n$, and $r^2$ is about $\gamma s_n$. | So the quotient $f_1/r^2$ tends to $x_1/\gamma$. | bracket@0.75,1.2
@@ -485,9 +558,9 @@ Two facts about D | In the main region it is close to $r(x_1/\gamma-1)$. In the 
 > $f_1\approx x_1s_n,\quad r^2\approx\gamma s_n$ | sizes for large $n$
 > $\tfrac{f_1}r\approx r\,\tfrac{x_1}\gamma$ | divide
 > $\tfrac{f_1}r-r\approx r\bigl(\tfrac{x_1}\gamma-1\bigr)$ | subtract the inverses
-= pkxzyu4t | The factor  D  is therefore constant up to a factor  1+o(1)  in the ce
+= 1mcmnkb4t | The factor D is therefore constant up to a factor 1+o(1) in the centra
 The old estimates survive | A factor that is almost constant, and never much larger elsewhere, cannot upset the balance between centre and rest. | | plan@proof3:5
-= 4ethno1f | For  \nu>N_{\min}/10  we expand (3.7) in powers of the  P_k  as in [18
+= h72gz51f | For \nu>N_{\min}/10 we expand (3.7) in powers of the P_k as in [19, Se
 Many misplaced variables | If more than a tenth of the smallest block is misplaced, the old proof expands everything. We do the same. | | plan@proof3:5
 = 1fc58m611 | Only terms of degree at most  d  in  w  contribute.
 Only small degrees | The coefficient we want limits the degree in the cluster variables. | | plan@proof3:5
@@ -495,7 +568,7 @@ Only small degrees | The coefficient we want limits the degree in the cluster va
 One exponent smaller | Dividing by $S_1+P_1$ lowers its exponent by one. | $S^5/S=S^4$. | plan@proof3:5
 = jji3ld26 | So the exponents of  S_1  are at least  f_1-1-(d-1)=b_1\ge0 , and the
 Still not negative | The exponents stay at least 0, so the old bounds apply. | Admissible columns have twice as many ones as needed. | plan@proof3:5
-= n15bex1w | The additional factors are at most  n  and  O(r) , and they do not aff
+= wau0n21w | The additional factors are at most n and O(r) , and they do not affect
 Extra factors | They are at most $n$, and the price for so many misplaced variables is an exponential. | $n$ against $e^{-cN}$: the exponential wins. | plan@proof3:5
 = 1ngybzv1c | Hence (3.5) holds with the additional factor  r(x_1/\gamma-1)  in  V_n
 The formula with the part 1 | The same formula as in the first case, with one more factor. | | plan@proof3:4
@@ -503,9 +576,9 @@ The formula with the part 1 | The same formula as in the first case, with one mo
 The end | This factor has the sign of $x_1-\gamma$, and it is too small to change the exponential size. | $\log r$ divided by $r$ tends to 0. | bracket@0.75,0.4
 = 1eqws8w36 | If there are no clusters, then  \mathcal A , the paths and the angles
 The simplest rows | Without clusters the sign is just the sign of $x_1-\gamma$. | Count the ones, compare with $\gamma$, done. | bracket@0.95,0.6
-= 12o0nuhn | This is the main result of [17].
+= 155x338n | This is the main result of [18].
 An old theorem | This is the theorem on block rows. | It led to every share below 63.2%. | bracket@0.99,0.6
-= etmy80t | If  \epsilon=0 , then (3.3) is [18, Theorem 3.5].
+= 16po7n5t | If \epsilon=0 , then (3.3) is [19, Theorem 3.5].
 Another old theorem | With clusters and without the part 1 it is the sign rule of the later paper. | | plan@master:4
 = p07wwbi | block 3.2. The limit law
 From one column to many | The formula deals with one sequence of columns. Now we ask for the share of all columns. | | landscape@3
@@ -523,7 +596,7 @@ The assumption | No part 1, and a random column with $c$ colours. | | colours@18
 Both signs at once | The statement holds for plus with $\mathcal N^+$ and for minus with $\mathcal N^-$. | If the two chances add up to almost 1, the sign law is known almost exactly. | dial@200,1
 = 1qldopi5l | More precisely, by Skorokhod’s theorem the random partitions and the v
 The same on one stage | One can build all random columns together with the limit variables, so that the counts really converge. Then the formula applies to each single outcome. | This trick is due to Skorokhod. | gamma@1,1
-= 1c3bdta21 | This is the proof of [18, Proposition 5.2], with Lemma 2.1 and Theorem
+= 1qc7r1j21 | This is the proof of [19, Proposition 5.2], with Lemma 2.1 and Theorem
 Two ingredients | The limit law of the counts and the master formula. | The first makes the column converge, the second reads off the sign. | plan@master:1
 = fjmtq0v | block 4. The angle as a random variable
 The angle is random | The sign depends on the angle of the highest point. A random column has a random angle. This section studies it. | At the end, a large multiple of the angle behaves like the pointer of a wheel of fortune. | plan@angle:0
@@ -533,7 +606,7 @@ One function | From here to the end of the section only one random function appe
 Shifted numbers | $a_k$ is the random number minus its mean. So the coefficients have the mean 0. | If $\Gamma_k=1.4$, then $a_k=0.4$. | landscape@5
 = dm7ii12a | Almost surely there is a number  q_*  such that for every integer  q\g
 From some ratio on | The bound $q_*$ depends on the function. For most functions a moderate ratio is enough. | In our 200 samples, 162 had a good path at $q=5$. | passes@6
-= 101tl0yq | For  c=1  this is [18, Proposition 7.2].
+= 1ehvbp7q | For c=1 this is [19, Proposition 7.2].
 One colour | This case is a theorem of the earlier paper. | | passes@6
 = 1egprzq1t | The proof uses the following properties of the variables  X_k  in plac
 What the old proof uses | It never uses the exponential law itself, only a few of its properties. | | gamma@1,1
@@ -551,7 +624,7 @@ The event | $\mathcal E_q$ is the event that a good path exists for the ratio $q
 The saddle point | On this event we look at the highest point of the path in the upper half. | | passes@4
 = z24kfa3w | To fix the choice we take the one of least modulus, which exists becau
 One fixed choice | If there should be several paths, take the point closest to 0. So the point is a definite function of the random numbers. | Closest is unique except in a case of probability 0. | passes@4
-= 90p2j04c | (In fact all admissible paths for  (h,q)  have the same saddle point,
+= qo8onj4c | (In fact all admissible paths for (h,q) have the same saddle point, si
 There is only one | In fact all good paths have the same highest point. The brackets explain why, and then two more names are introduced. | Two different points of equal height would be a coincidence of probability 0. | passes@4
 = 1lvnn3dz | \theta=\arg w,\qquad\beta=w^2h''(w)+q=\sum_{k\ge1}ka_kw^k .
 Angle and beta | $\theta$ is the angle of the point. $\beta$ measures how the slope changes there. | In terms of the coefficients: $\beta=\sum k\,a_kw^k$. | drift@40,5
@@ -658,7 +731,7 @@ The second sign | With the switch at 1 the second sign is that of $\sin(N\theta)
 The share of minus signs | The pointer is evenly spread, so the two signs differ with the chance $\Psi(b)$. | | dial@250,1
 = 7py30d2s | Here the error  O(1/N)  in the argument may be neglected, because  N\t
 A tiny error | The error of size $1/N$ in the pointer matters only if a sine is almost 0, and that is rare. | | spin@60
-= 1035nn82t | By the proof of [18, Lemma 8.1],  C^{(3)}_{N-3}(\cos\theta)  and  \sin
+= 3ue1r92t | By the proof of [19, Lemma 8.1], C^{(3)}_{N-3}(\cos\theta) and \sin(N\
 The switch | With six lines the polynomial has the opposite sign, unless the sine is close to 0. | The reason: $C^{(3)}$ is an eighth of the second derivative of $C^{(1)}$, and a wave curves against itself. | two@30,50
 + The second derivative of a wave has the opposite sign of the wave: $(\sin Nx)''=-N^2\sin Nx$. The polynomial $C^{(3)}$ is such a second derivative, up to a positive factor and small terms.
 = 1jz1vvz1a | The probability that this fails on  \mathcal{E}_q  tends to  0 .
@@ -730,7 +803,7 @@ Very few split | Only types with distinct odd parts split, and these are rare. |
 So the shares agree | A vanishing share of the columns cannot change the limit. | Here the second part of Theorem 1.1 is used: the shares on even columns. | split@100
 = 1t5j9xd1p | The partitions in Theorem 1.1 have  o(\sqrt n)  parts and are not self
 Our rows are allowed | The rows have few lines and are very wide, so they differ from their mirror images. | About $n^{1/4}$ lines, each with about $n^{3/4}$ boxes. | row@4,3,0
-= 15fgqvb23 | For zeros let  \lambda  be a partition with  p_0(\mathsf{L}^\lambda)\t
+= 1fpfzum23 | For zeros let \lambda be a partition with p_0(\mathsf{L}^\lambda)\to1 
 Zeros | For the top corner take a row that is almost all zero. | | core4@14
 = 5z1k9k1m | If  \lambda=\lambda' , we use one of the two constituents of the restr
 A diagram that is its own mirror image | Then the row splits into two rows of $\mathfrak A_n$. Take one of them. | | core4@14
@@ -738,7 +811,7 @@ A diagram that is its own mirror image | Then the row splits into two rows of $\
 Zero stays zero | On most columns both halves have half of the old value. | Half of 0 is 0. | core4@14
 = 7kqwbs10 | Let  c  be the number of conjugacy classes of  G .
 The colours | One colour for each class of $G$. | For a group with two elements: two colours. | colours@18,2
-= 5x8gpo57 | The classes of  G\wr\mathfrak{S}_n  are indexed by the  c -tuples of p
+= 1g122ta58 | The classes of G\wr\mathfrak{S}_n are indexed by the c -tuples of part
 Classes of the wreath product | A class is a tuple of partitions. Forget the elements of $G$, and the cycle type is the mixture of all parts. | | signed@3
 = 1lvjjr01m | So for a uniformly chosen class  \mu  is a random partition with  c  c
 So we know this partition | It is a random partition with $c$ colours, studied in Section 2. | That is why the section was needed. | colours@18,3
@@ -746,7 +819,7 @@ So we know this partition | It is a random partition with $c$ colours, studied i
 Carry the row over | Every row of the table of $\mathfrak S_n$ gives a row for the larger group: just ignore the colours. | This is called inflation. | signed@3
 = 1ymjpgl1e | Hence the first claim follows from Proposition 5.1 for this  c .
 The shares | Proposition 5.1 holds for each number of colours. | | dial@150,1
-= 3mgx882n | If  \lambda  is a  4 -core of  n , which exists by [5], then  \chi^\la
+= geh7tl2n | If \lambda is a 4 -core of n , which exists by [6], then \chi^\lambda(
 Zeros | A 4-core has only zeros in columns with a part 4. Almost every random partition has a part 4. | For $n=14$ the row $(5,2,2,2,1,1,1)$ has no hook of length 4. | core4@14
 = m39icy2o | The group  W(D_n)  is the subgroup of index two in  W(B_n)  that consi
 Half of type B | Type $D$ keeps only elements with an even number of negative cycles. | A cycle is negative if the product of its signs is $-1$. | signed@3
@@ -812,7 +885,7 @@ The identity | Product of the single cycles, plus a finite correction. | $\Sigma
 The correction is smaller | All correction terms have a weight that is smaller by at least one half. | So they are smaller by the factor $\sqrt n$. | weight@3,0
 = 2u7yh53y | By induction on  |\rho|+\ell(\rho)  it suffices to show that  \Sigma_k
 One cycle at a time | It is enough to multiply with one more cycle. | Then repeat until all cycles are used. | overlap
-= 1romhza5v | By the multiplication rule for partial permutations of Ivanov and Kero
+= qmoxz5v | By the multiplication rule for partial permutations of Ivanov and Kero
 The rule for products | Ivanov and Kerov multiply permutations that remember their set of points. Each way to identify points gives one term. | For two swaps: 1 way without a common point, 4 with one, 2 with two. | overlap
 = bfape03u | Here  \tau  is the cycle type of the product of the two permutations o
 The type of a term | Multiply the two permutations on the joined set of points and read off the cycles. | | overlap
@@ -1116,59 +1189,442 @@ Two equal cycles | Then the product is a square. | A square is never negative. |
 Slow convergence | The relative corrections shrink like $n^{-1/4}$. | For $n=10^{4}$ this is one tenth, for $n=10^{8}$ one hundredth. | slow
 = p1mzs35m | In samples of random partitions the products  \Sigma_4\Sigma_2  were n
 A test by sampling | Random partitions were drawn and the signs counted. The shares rise slowly towards the limit, and the correlation already fits well. | This is a check of the theorem, not a part of the proof. | slow
-= 179wkxo1b | The corner  (0,1,0)  is also a limit of columns of either parity.
-The top corner for columns | There are also columns that are almost entirely zero, even ones and odd ones. | | hooks@8
+= qnoa4p17 | The corner (0,1,0) is a limit of columns of either parity.
+The top corner for columns | There are columns that are almost entirely zero, even ones and odd ones. | The column of one $n$-cycle is an example. | hooks@8
 = 1je3ghg2v | By the Murnaghan–Nakayama rule  \chi^\lambda((n))\ne0  only if  \lambd
 Two examples | A single long cycle gives a nonzero entry only for hooks, diagrams with one row and one column. With one more fixed point there are still few nonzero entries. | For $n=8$ only 8 of the 22 entries of column $(8)$ are not 0. | hooks@8
-= j272hy1e | block 8. The whole table, numerical values and open questions
+= bgm8yxt | block 8. Columns with one long cycle
+One long cycle | This section proves the theorem on columns with one long cycle. | The proof has five steps. | plan@long8:0
+= 19yjdaut | In this section we prove Theorem 1.4.
+The aim | Everything here leads to Theorem 1.4. | | plan@long8:0
+= 60uksh1y | We write s=s_n=\sqrt n/\alpha , and \lambda is a uniformly distributed
+The setting | $s$ is the unit of length. A diagram with $n$ boxes is chosen at random, and all diagrams have the same chance. | A share of all rows is the same as a probability for a random row. | limitshape@400
+> $\alpha=\pi/\sqrt6$ | the constant of the limit curve
+> $\sqrt n/\alpha=\sqrt{6n}/\pi$ | so this is the same $s_n$ as before
+= f0herq36 | The letters C and c denote positive constants that do not depend on n 
+Two ways of speaking | $C$ and $c$ are fixed positive numbers whose value does not matter. "With high probability" means that the exceptions become rarer and rarer as $n$ grows. | $o(1)$ is anything that tends to 0. | plan@long8:0
+= a4h6fj22 | From the asymptotic formula for p(n) and \sqrt{n-m}\le\sqrt n-\frac m{
+Take boxes away | How many partitions are left if $m$ boxes are removed? The famous formula of Hardy and Ramanujan for $p(n)$ and a bound for the square root answer this. | $p(n)\approx\frac{1}{4n\sqrt3}e^{\pi\sqrt{2n/3}}$. | gamma@1,1
+= 1u2imwn1w | \frac{p(n-m)}{p(n)}\le Ce^{-m/s}\ (0\le m\le n),\quad\frac{p(n-m)}{p(n
+Each unit $s$ costs a factor $e$ | The quotient falls like $e^{-m/s}$. The bound holds always, the exact limit as long as $m$ is not too large. | $m=s$ gives about 0.37, $m=2s$ about 0.14. | gamma@1,1
+= 1t8pvtmp | block 8.1. Beads, holes and hooks
+A new picture of a diagram | A diagram becomes a row of places, some with a bead and some empty. | Removing a hook is then one simple move. | beads@0,3,0
+= 1unq6r1n | Let \mathbb{Z}'=\mathbb{Z}+\frac12 .
+The places | The places are the half-integers $\pm\tfrac12,\pm\tfrac32,\dots$ | The halves make the picture symmetric around 0. | beads@0,3,0
+= 1n3ysn2f | We encode \lambda by the set \mathcal{B}=\{\lambda_i-i+\frac12:i\ge1\}
+One bead for each line | Line $i$ of the diagram gives a bead at $\lambda_i-i+\tfrac12$. Empty lines count as well, so far to the left every place has a bead. | $(4,3,1)$ has beads at $3.5,\ 1.5,\ -1.5,\ -3.5,\ -4.5,\dots$ | beads@0,3,0
+> $4-1+\tfrac12=3.5$ | first line
+> $3-2+\tfrac12=1.5$ | second line
+> $1-3+\tfrac12=-1.5$ | third line
+> $0-4+\tfrac12=-3.5$ | first empty line
+= 1401gnj27 | The elements of \mathcal{B} are called beads and the elements of \math
+Beads and holes | A place with a bead is occupied. A place without one is a hole. | For $(4,3,1)$ the holes on the left are $-0.5$ and $-2.5$. | beads@0,3,0
+= 7vqrox19 | There are as many positive beads as negative holes, and
+They balance | On the right side there are as many beads as there are holes on the left side. | $(4,3,1)$ has two of each. This is the size of the largest square in the diagram. | beads@0,3,0
+= 67iivd17 | n=\sum_{x\in\mathcal{B},\,x>0}x+\sum_{y\notin\mathcal{B},\,y<0}¦y¦ .\t
+The number of boxes | Add the positions of the beads on the right and the distances of the holes on the left. The sum is $n$. | $3.5+1.5+0.5+2.5=8$. | beads@0,3,0
+> $3.5+1.5=5$ | the beads on the right
+> $0.5+2.5=3$ | the holes on the left
+> $5+3=8$ | the boxes of $(4,3,1)$
+= 1tavwi31t | In particular all positive beads and all negative holes have modulus a
+Nothing beyond $n$ | A sum of positive numbers equal to $n$ has no term above $n$. | For $n=8$ no bead lies beyond 7.5. | beads@0,3,0
+= f8pouy1o | Conjugation of \lambda replaces \mathcal{B} by -(\mathbb{Z}'\setminus\
+The mirror image | Flip the diagram. Then beads and holes change their roles, and right and left are exchanged. | So whatever is proved for the right end holds for the left end too. | mirror@5,1,1
+= 1e3gb8o1j | The hooks of length k correspond to the beads x for which x-k is a hol
+Hooks are jumps | A hook of length $k$ is a bead with a free place exactly $k$ steps to its left. | $(4,3,1)$ has one hook of length 3: from 3.5 to 0.5. | beads@0,3,0
+= e2ipsj13 | The rim hook is removed by moving the bead x to x-k .
+Do the jump | Removing the hook from the edge of the diagram means that the bead moves $k$ steps to the left. | The number of boxes falls by $k$. | beads@0,4,0
+= uvyhlm15 | Let \lambda\setminus x be the resulting partition.
+Name of the rest | $\lambda\setminus x$ is the diagram that is left after the bead at $x$ has jumped. | $(4,3,1)$ with $k=3$ leaves $(2,2,1)$. | beads@0,3,0
+= 1uyrmgu1e | The leg length is the number of beads in the open interval (x-k,x) .
+Count what is passed | The leg length is the number of beads that the jump passes. An odd number gives a minus sign. | From 3.5 to 0.5 one bead is passed, the one at 1.5. So the sign is minus. | beads@0,3,0
+= 15v9ryjq | By the Murnaghan–Nakayama rule
+The classical rule | It calculates an entry of the table by taking hooks away. | After the hook only fixed points are left. | beads@0,3,0
+= 1xnx0gk2m | \chi^\lambda(k,1^{n-k})=\sum_{x\in\mathcal{B},\ x-k\notin\mathcal{B}}(
+The sum over jumps | The entry has one term for each hook of length $k$: a sign times the dimension of the rest. | $f^\nu$ is the entry of the row $\nu$ in the column of the identity. It is positive. | beads@1,3,0
+= iay84wg | For z\in\mathbb{Z}' put
+A height for each place | Every place $z$ gets a number. The number of a hook will be a difference of two of them. | It works like a voltage: only differences count. | heavy@1,3
+= 1tuffui39 | U_\lambda(z)=\operatorname{sgn}(z)\log\bigl((¦z¦-\tfrac12)!\bigr)-\sum
+The height | A factorial, minus the logarithms of the distances to the beads on the right, plus those to the holes on the left. | Beads push in one direction, holes in the other. | heavy@1,3
+= qwbe3x16 | For every hook of length k , given by the bead x , we have
+What the lemma says | Take one hook. The lemma gives the size of its term exactly. | | plan@long8:1
+= ghr9r1q | \log\frac{n(n-1)\cdots(n-k+1)f^{\lambda\setminus x}}{f^\lambda}=U_\lam
+Size as a difference | The logarithm of the relative size is the height at the start of the jump minus the height at the end, minus $\log k$. | $\lambda=(2,1)$ and $k=3$: the left side is $\log3$. | heavy@2,2.5
+> $3\cdot2\cdot1=6$ | the product for $n=k=3$
+> $f^{(2,1)}=2$ and nothing is left | the two dimensions
+> $6\cdot1/2=3$ | the quotient whose logarithm is taken
+= 2h1n82w | Let r be larger than \ell(\lambda) and than \ell(\lambda\setminus x) ,
+Whole numbers instead of halves | Shift all positions by $r-\tfrac12$. Then the beads that matter sit at $l_y=0,1,2,\dots$ | $r$ only has to be large enough for both diagrams. | beads@0,3,0
+= 19p95nh1x | Then f^\lambda=n!\prod_{y>y'}(l_y-l_{y'})/\prod_yl_y! , and the same f
+A formula of Frobenius | It gives the dimension from the shifted bead positions: products of differences divided by factorials. | $(2,1)$ with $r=2$: positions 3 and 1. | beads@0,3,0
+> $l=(3,1)$ | shifted beads of $(2,1)$
+> $3!\cdot\frac{3-1}{3!\cdot1!}=2$ | the dimension
+= a863af12 | So the quotient on the left side of the claim is
+Divide | In the quotient of the two dimensions almost everything cancels. | Only the bead that jumps has changed its place. | beads@0,3,0
+= 1dwt91v1c | \frac{l_x!}{(l_x-k)!}\prod_{y\ne x}\frac{¦x-k-y¦}{¦x-y¦}=\exp\bigl(U^{
+What is left | A quotient of two factorials, and for each other bead the quotient of the new and the old distance. | Taking logarithms turns the product into a difference. | heavy@1,3
+= 1m97r5e1k | U^{(r)}(z)=\log\bigl((z+r-\tfrac12)!\bigr)-\sum_{\substack{y\in\mathca
+A height for finitely many beads | The same as before, but only the first $r$ beads are used. | Later $r$ disappears. | heavy@1,3
+= l3hb4i22 | The term -\log k appears because the sum in U^{(r)}(x-k) contains the 
+Where $\log k$ comes from | The sum at the new place also contains the old place of the bead itself. It is $k$ steps away, so it must be taken out once. | | heavy@1,3
+= 1ctswed3t | If all positions y with -r<y<0 were occupied and the positive ones emp
+The empty diagram | With all places on the left filled and all on the right free, the sum is a factorial and can be calculated. | $\operatorname{sgn}$ is 1 for positive and $-1$ for negative numbers. | heavy@1,3
+= 95bhzo1k | The positive beads and the negative holes give the other terms in (8.4
+Add the changes | A real diagram differs from this by the beads on the right and the holes on the left. Each adds one logarithm. | These are the two sums in (8.4). | beads@1,3,0
+= 1v3au80l | Hence U^{(r)}(z)=U_\lambda(z) for ¦z¦<r .
+$r$ has disappeared | The two heights agree, as long as the place $z$ is not too far to the left. | So Lemma 8.1 is proved. | plan@long8:1
+= 1r8fzpcw | block 8.2. Concentration of the weights
+Nearly fixed sizes | The heights depend on the random diagram, but only a little. | This makes the largest hook easy to find. | plan@conc8:0
+= mi6rja15 | Let q=e^{-1/s} and p_y=q^y/(1+q^y) for y\in\mathbb{Z}' , so that 1-p_{
+The chance of a bead | In the model a place $y$ has a bead with the chance $p_y$. It is one half in the middle and falls fast on the right. | $y=s$ gives $1/(1+e)\approx26.9\%$. | logistic@0
+> $q^s=e^{-1}\approx0.368$ | at the place $y=s$
+> $0.368/1.368\approx0.269$ | the chance of a bead
+= 1qs2mho2m | Define \bar U(z) by (8.4) with the indicator functions of y\in\mathcal
+The mean height | Replace "is there a bead?" by the chance that there is one. This gives a fixed function. | | heavy@1,3
+= 1fp6vdy1l | Then \bar U is an odd function on \mathbb{Z}' that does not depend on 
+It is odd | At $-z$ it has the opposite value of the one at $z$. It is the same for all diagrams. | This is the symmetry between beads and holes. | heavy@1,3
+= 61vsbk1u | With high probability ¦U_\lambda(z)-\bar U(z)¦\le n^{1/4}(\log n)^2 fo
+All heights at once | For almost all diagrams, every height is close to its mean value. | For $n=10^6$ the bound is about 6000, which is still large. It wins only for much larger $n$. | plan@conc8:3
+> $(10^6)^{1/4}\approx31.6$ | the first factor
+> $(\log10^6)^2\approx191$ | the second factor
+> $31.6\cdot191\approx6040$ | the bound
+= rs9ty2t | Let \mathbb{P}^\circ be the law of a random subset \mathcal{B} of \mat
+Independent beads | In the model each place decides on its own whether it has a bead. | Independent choices are easy to handle. | plan@conc8:0
+= mz1ofw2z | The probability of a set with finitely many positive beads and negativ
+The chance depends on the energy only | Two sets with the same number $E$ have the same chance. | $E$ is the number of boxes from (8.2). | plan@conc8:0
+= 1bpc42941 | So, conditionally on the event \mathcal{N}_n that there are as many po
+Back to random diagrams | Keep only the cases with the right balance and exactly $n$ boxes. Among these, all diagrams have the same chance. | The same trick was used in Section 7. | boltzmann@100
+= 1ve3tw0u | By Jacobi's triple product identity
+A classical identity | Jacobi's formula turns the product over all places into a sum. | It is needed to find the chance of the condition. | plan@conc8:1
+= 1ctpi5a28 | \mathbb{P}^\circ(\mathcal{N}_n)=p(n)q^n\prod_{y\in\mathbb{Z}',\,y>0}(1
+The chance of the condition | It is the number of partitions times $q^n$, divided by a product that belongs to the model. | The next sentence shows that it is not too small. | plan@conc8:2
+= fr5tlt2m | Since -\sum_m\log(1-q^m)\le\frac{\pi^2}6s=\alpha\sqrt n , q^n=e^{-\alp
+Not too rare | The large exponentials cancel. A power of $n$ is left. | $n=10^4$: about one case in 100,000, up to a constant. | plan@conc8:2
+> $p(n)\ge c\,n^{-1}e^{2\alpha\sqrt n}$ | the formula for $p(n)$
+> $e^{2\alpha\sqrt n}\cdot e^{-\alpha\sqrt n}\cdot e^{-\alpha\sqrt n}=1$ | the exponentials cancel
+> $n^{-1}\cdot n^{-1/4}=n^{-5/4}$ | because $\sqrt s$ grows like $n^{1/4}$
+= 58ofssh | On \mathcal{N}_n we have
+Now the difference | Look at the height minus its mean value, in the cases that are kept. | | plan@conc8:3
+= 18439xz1h | U_\lambda(z)-\bar U(z)=-\sum_{y\ne z,\,¦y¦\le n}\bigl(1\{y\in\mathcal{
+A sum of small errors | Each place contributes "bead or not" minus its chance, times a logarithm. | Each term has the mean 0. | plan@conc8:3
+= iljceq19 | because the positions with ¦y¦>n are trivial and p_{¦y¦}\le e^{-¦y¦/s}
+Far places do not matter | Beyond $n$ nothing can happen, and the chance of a bead there is tiny. | $e^{-n/s}$ is $e^{-1282}$ for $n=10^6$. | plan@conc8:3
+= 14l3xab33 | The summands are independent under \mathbb{P}^\circ , are bounded by \
+Two facts about the terms | They are independent and at most $\log(2n)$. Only about $s$ places are really random. | So the typical size of the sum is about $\sqrt s\,\log n$. | plan@conc8:3
+= d2dzqs2d | By Bernstein's inequality the probability that the sum exceeds \frac12
+A bound for large errors | Bernstein's inequality says: a sum of small independent errors is very rarely much larger than its typical size. | The chance is smaller than every power of $n$. | plan@conc8:3
+= 1yrjp342c | This remains o(1) after multiplication with the number of the z and di
+It survives the condition | There are about $2n$ places, and the condition costs a factor $n^{5/4}$. Both are powers of $n$, and the chance of an error is smaller than all of them. | | plan@conc8:3
+= dz6n612w | Let h(u)=\mathbb{E}\log¦u-\xi¦ , where \xi is a random variable with t
+The mean of a logarithm | $h(u)$ is the average of $\log|u-\xi|$ for a random number $\xi$ with a bell-shaped density. $V$ is the area under $h$. | $h(0)\approx-0.126$, and for large $u$ it grows like $\log u$. | logistic@0
+= 96qsxwj | By the proof of Lemma 7.3,
+Known already | This average was calculated for the limit shape. | It is the same bell. | plan@positive:0
+= 12ozlad1n | h(u)=\operatorname{Re}\psi\Bigl(\frac12+\frac{\mathrm i u}{2\pi}\Bigr)
+A formula for the mean | It is the real part of the digamma function on the line with real part one half. | $u=0$: $\psi(\tfrac12)+\log2\pi\approx-1.964+1.838=-0.126$. | strip@0.5,0.5
+= b39xsw1d | Lemma 8.3. (i) We have \bar U(z)=sV(z/s)+z\log s+O(\log n) uniformly f
+The mean height is smooth | Up to a small error the mean height is $s$ times a fixed function $V$, plus a term that is proportional to $z$. | Lengths are measured in the unit $s$. | heavy@1,3
+= 1wx3bp21i | (ii) The function h is even, and h(u)-h(v)\ge c\,(u-v)\min(u,\frac1u) 
+$h$ keeps growing | The slope of $h$ is at least a constant times $u$ for small $u$ and times $1/u$ for large $u$. | This is what makes hooks at the ends heavier. | heavy@1,3
+= 1u5s8gns | Proof. (i) Both sides are odd, so let z>0 .
+One side is enough | Both functions change only their sign when $z$ changes its sign. | So only $z>0$ has to be treated. | heavy@1,3
+= n91v61g | \bar U(z)=\log\bigl((z-\tfrac12)!\bigr)+\sum_{y>0}p_y\log(z+y)-\sum_{y
+Written out | A factorial and two sums over all places on the right side. | $p_y$ is the chance of a bead at $y$, and also of a hole at $-y$. | heavy@1,3
+= 7tkjpi1f | The first term is \int_0^z\log v\,\mathrm d v+O(1) by Stirling's formu
+Factorial and integral | Stirling's formula: the logarithm of a factorial is an integral over logarithms, up to a bounded error. | $\log 100!\approx363.7$ and $\int_0^{100.5}\log v\,\mathrm dv\approx362.8$. | plan@long8:1
+= 1w7yw0l3s | For a function g of bounded variation, the sum of g over the half-inte
+Sums and integrals | A sum over the middle points of unit intervals is close to the integral. The error is at most the total up and down of the function. | Total variation: the length of the way when you walk along the graph up and down. | plan@long8:1
+= tlwtob4a | For z\le n the total variations of v\mapsto\log(z+v)/(1+e^{v/s}) on (0
+The up and down is small | Both functions have a total variation of the size $\log n$. The one place where the logarithm becomes infinite is left out and costs only a constant. | $\int_0^{1/2}\log v\,\mathrm dv\approx-0.85$ is finite. | plan@long8:1
+= ba4pgbm | So \bar U(z) equals, up to O(\log n) ,
+Put together | The mean height is a sum of integrals, up to an error like $\log n$. | | plan@long8:1
+= 1slfg4s24 | \int_0^z\log v\,\mathrm d v+\int_0^\infty\frac1{1+e^{v/s}}\log\Bigl¦\f
+Change the unit | Measure all lengths in units of $s$. Then $z\log s$ appears, and the rest depends on $z/s$ only. | Substitute $v=sw$. | heavy@1,3
+= 1ek2cy41l | \tilde V(u)=u\log u-u+\int_0^\infty\frac1{1+e^v}\log\Bigl¦\frac{u+v}{u
+The function that is left | It no longer contains $n$. | The next lines show that it is $V$. | heavy@1,3
+= ysaxobe | We have \tilde V(0)=0 .
+Same start | The function is 0 at 0, like $V$. | $u\log u$ tends to 0 for $u\to0$. | heavy@1,3
+= 19l5z713h | Differentiating and integrating by parts, where the boundary terms at 
+Same slope | Its derivative is $h$. Two functions with the same start and the same slope are equal. | So $\tilde V=V$, and part (i) is proved. | heavy@1,3
+= ea4jnm1c | (ii) By (8.5) and the partial fractions of \psi we have, with t=u/2\pi
+Partial fractions | The digamma function is a sum of simple fractions. This gives a sum for $h$ as well. | $t$ is just $u$ in another unit. | strip@0.5,1
+= 6tc92t23 | h(u)=h(0)+\sum_{j\ge0}\frac{t^2}{a_j(a_j^2+t^2)},\qquad a_j=j+\tfrac12
+$h$ and its slope | Both are sums of positive terms. So $h$ grows for $u>0$. | The first term has $a_0=\tfrac12$. | heavy@1,3
+= g6n6d010 | For t\le1 the first summand of h' is at least ct .
+Small $u$ | One term is enough for a bound of the size $t$. | $t=1$: the term is $2\cdot\tfrac12/(\tfrac14+1)^2=0.64$. | heavy@1,3
+= mjqnqk1a | For t\ge1 the summands with a_j\le t have a sum of at least c/t .
+Large $u$ | About $t$ terms are each at least a constant times $t\,a_j/t^4$. Their sum is at least $c/t$. | The sum of the $a_j\le t$ is about $t^2/2$. | heavy@1,3
+= 109fktum | So h'(u)\ge c\min(u,\frac1u) for u>0 .
+Both together | The slope is at least a constant times the smaller one of $u$ and $1/u$. | | heavy@1,3
+= m1c3eb2f | Integrating over the upper half of [v,u] , where the minimum is at lea
+From the slope to the growth | Add the slope over the upper half of the interval. | This proves part (ii). | heavy@1,3
+= vja91zo | For k\ge1 let D_k(z)=\bar U(z)-\bar U(z-k) .
+The mean size of a hook | $D_k(z)$ is the mean height at the start minus the mean height at the end of the jump. | By Lemma 8.1 it is the logarithm of the size, up to a fixed amount. | heavy@1,3
+= 1xr8swzl | Since \bar U is odd, D_k(k-z)=D_k(z) .
+A symmetry | A jump that starts at $z$ and one that starts at $k-z$ have the same mean size. | This is the mirror image of the diagram. | heavy@1,3
+= zanem0p | Therefore D_k(z) depends only on
+One number is enough | So one may replace $z$ by the larger one of $z$ and $k-z$. | | heavy@1,3
+= 8c74j0j | m=m_k(z)=\max(z,k-z)\ge\tfrac k2 .
+How far out | $m$ is the larger one of two distances: from the middle to the start, and from the middle to the end of the jump. | $k=5$ and $z=1.5$: the distances are 1.5 and 3.5, so $m=3.5$. | heavy@1,3
+= wmp7wu15 | By Lemma 8.3, with \kappa=k/s and for \frac k2\le m'\le m\le n ,
+Compare two hooks | Now take two hooks, the first one further out. | $\kappa$ is the length of the hook in units of $s$. | heavy@1,3
+= 11rk55f1x | D_k(m)-D_k(m')\ge cs\int_{m'/s}^{m/s}\min(\kappa,2u-\kappa)\min\bigl(u
+The outer hook is heavier | The difference of the logarithms is at least $s$ times an integral of a positive function. | $s$ grows like $\sqrt n$, so the difference becomes huge. | heavy@1,4
+= kpdua31v | because the derivative of V(u)-V(u-\kappa) is h(u)-h(¦u-\kappa¦) and u
+Why the integral | Its derivative is a difference of two values of $h$, and Lemma 8.3 bounds this from below. | $u=3$ and $\kappa=1$: the smaller one of 1 and 5 is 1. | heavy@1,3
+= 11h4e2b37 | So among the hooks of a given length the ones with the largest value o
+The ends win | The further out a hook reaches, the heavier it is. The heaviest hooks sit at the two ends of the diagram. | In the picture the curve rises on both sides. | heavy@1,4
+= 128ovbrt | block 8.3. The two ends of the diagram
+Look at the ends | Where are the largest beads and the lowest holes of a random diagram? | They behave like random points. | plan@ends8:0
+= 1vttr7tk | The two point processes
+Two families of random points | One comes from the beads on the right, one from the holes on the left. | | ends@1
+= igxzoj22 | \Xi=\Bigl\{\frac xs-\log s:x\in\mathcal{B},\,x>0\Bigr\},\qquad\Xi'=\Bi
+Move and rescale | Measure in units of $s$ and move the origin to $\log s$. | $n=10^6$: a bead at 5191 becomes the point 0. | ends@1
+> $s\approx779.7,\ \log s\approx6.66$ | for $n=10^6$
+> $779.7\cdot6.66\approx5191$ | the new origin
+= 1hrmxot2v | converge jointly in distribution, on [-T,\infty] for every T , to two 
+Independent random points | In the limit the points are scattered independently. Their density is $e^{-\xi}$: many on the left, few on the right. | The mean number of points above 0 is 1, above 1 it is 0.37. | ends@1
+= 1iey45r2f | Moreover, for distinct positive x_1,\dots,x_a and distinct positive y_
+A bound for given places | Now fix some places near the two ends. | $T$ says how far inside they may lie. | ends@1
+= 1o90gp02f | \mathbb{P}\bigl(x_i\in\mathcal{B}\ (i\le a),\ -y_j\notin\mathcal{B}\ (
+The bound | The chance that all these places are beads (or holes) is at most a constant times a product of exponentials. | Each place at $x$ costs a factor $e^{-x/s}$. | ends@1
+= 4i1aa1w | Give a set \mathcal{B} with u positive beads and v negative holes the 
+Weights with two letters | $\zeta$ keeps track of the balance between beads and holes, $t$ keeps track of the number of boxes. | A set that belongs to a diagram with $n$ boxes has the weight $t^n$. | plan@ends8:0
+= 1b3r8x01q | The sum of all weights is \prod_{y>0}(1+\zeta t^y)(1+\zeta^{-1}t^y)=\s
+All sets together | The sum is a product over all places. Jacobi's identity turns it into a sum with the numbers $p(m)$. | $\zeta^0$ belongs to the balanced sets, the real diagrams. | plan@ends8:0
+= 1k5ud771y | If a position x>0 is required to be a bead, then the factor 1+\zeta t^
+Ask for a bead | Without a condition a place gives $1$ (free) or $\zeta t^x$ (bead). If a bead is required, the 1 is dropped. | | plan@ends8:0
+= u0kd41e | This amounts to a multiplication with \sum_{i\ge1}(-1)^{i-1}\zeta^it^{
+A geometric series | Replacing $1+a$ by $a$ means multiplying by $a/(1+a)=a-a^2+a^3-\dots$ | $a=0.1$: $0.1-0.01+0.001-\dots=0.0909\ldots$ | plan@ends8:1
+= 1b5gxuo13 | The holes are treated in the same way with \zeta^{-1} .
+Holes in the same way | For a hole one uses $1/\zeta$ instead of $\zeta$. | | plan@ends8:1
+= m74ybi1m | Taking the coefficient of \zeta^0t^n we see that the probability in (8
+Read off the coefficient | The number of diagrams with these beads and holes is the coefficient of $\zeta^0t^n$. Divide it by $p(n)$. | | plan@ends8:1
+= 1e32llk2x | \sum_{\mathbf i\in\mathbb{N}^a,\ \mathbf j\in\mathbb{N}^b}(-1)^{\sum(i
+An exact formula | The chance is an alternating sum of quotients $p(n-\dots)/p(n)$. | For one bead the first term is $p(n-x-\tfrac12)/p(n)$. | plan@ends8:1
+> $a=1,\ b=0,\ i=1$ | one bead at $x$, first term
+> $n-x-\tfrac12\cdot1^2$ | the number that is left
+= 1v1xrxdt | where \mathbb{N}=\{1,2,\dots\} and p(m)=0 for m<0 .
+Small print | The indices run from 1. There are no partitions of a negative number. | | plan@ends8:1
+= 1nfwefs19 | By (8.1) the summand is at most C\exp(-(\sum i_\nu x_\nu+\sum j_\nu y_
+Each term is small | The bound (8.1) turns each quotient into an exponential. | | plan@ends8:2
+= x0bzab2s | As e^{-x_\nu/s}\le e^T/s , the terms other than \mathbf i=\mathbf j=(1
+Only the first term counts | Near the end each factor $e^{-x/s}$ is at most $e^T/s$. A second power is smaller again by this factor. | $s=780$ and $T=0$: a factor 780. | plan@ends8:2
+= 1ey0l5q30 | If all x_\nu and y_\nu are O(s\log s) , then the main term is (1+o(1))
+The first term exactly | If the places are not too far out, the bound is also the right value. | | plan@ends8:2
+= 11cns0a5z | Since \sum_{x\in s(\log s+I)}e^{-x/s}\to\int_Ie^{-\xi}\,\mathrm d\xi f
+From places to intervals | Add the chances over all places in an interval. The sum tends to the area under $e^{-\xi}$. This gives the factorial moments of a Poisson variable. | Factorial moment: the mean of $N(N-1)(N-2)\cdots$ | gamma@1,1
+= 12t8rjr13 | This implies the convergence of the processes.
+Moments decide | A Poisson variable is determined by its moments. So the random points converge as claimed. | | plan@ends8:3
+= 3s7udp18 | block 8.4. An odd cycle of length proportional to \sqrt n
+The first part of the theorem | Now $k$ is odd and has the size $\kappa s$. | | plan@odd8:0
+= ci3740h | Proof of Theorem 1.4(i).
+What is proved here | The limit for odd cycles. | | plan@odd8:0
+= 1ppkvlmp | Let k=k_n be odd with k/s\to\kappa>0 .
+The setting | $k$ is odd, and $k/s$ tends to $\kappa$. | | endlaw@0,1
+= 1xrzg4t2l | Let x_1>x_2 be the two largest beads, -y_1<-y_2 the two smallest holes
+The two outermost places | Take the two largest beads and the two lowest holes. Among the four distances choose the largest and the second largest. | | ends@1
+= 1v8tyre3k | By Lemma 8.4 the numbers M_i/s-\log s converge jointly in distribution
+They converge | After rescaling, these two numbers behave like the two largest points of both random families together. | | ends@1
+= 11pnf7c11 | In particular M_1\ne M_2 with high probability.
+No tie | The largest and the second largest are different, except in rare cases. | Two independent random points almost never coincide. | ends@1
+= msru47p | We use the following two facts.
+Two facts | One says that the outermost place belongs to a hook. The other says that this hook wins. | | plan@odd8:1
+= 2x4ci1z | (a) The extreme bead or hole belongs to a hook.
+First fact | The jump from the outermost bead must end on a free place. | | plan@odd8:1
+= 1olrcdv23 | By (8.7) the expected number of beads x\ge s(\log s-T) for which x-k i
+Two beads at the distance $k$ are rare | Both $x$ and $x-k$ would have to be beads. Each costs a factor of about $1/s$, and there are about $s$ places. | $s\cdot\tfrac1s\cdot\tfrac1s=\tfrac1s$. | ends@1
+= miake1g | So, if M_1=x_1 , then with high probability x_1 gives a hook of length
+So the bead can jump | If the outermost place is a bead, it has a hook of length $k$. | | ends@1
+= 1j4v83v1t | By conjugation, if M_1=y_1 , then with high probability k-y_1 is a bea
+The mirror case | If the outermost place is a hole, then a bead can jump into it. | Flip the diagram and use the same argument. | ends@1
+= 1vtzr1wi | (b) This hook dominates.
+Second fact | The term of this hook is larger than all others together. | | plan@odd8:2
+= 13z7b581j | For any hook, given by a bead x and the hole x-k , we have x\le x_1 an
+No jump goes further | No jump starts beyond the largest bead, and none ends beyond the lowest hole. | | ends@1
+= 189ica41v | So m_k(x)\le M_1 , and for all hooks other than the one in (a) m_k(x)\
+All others are further inside | Every other hook reaches at most to the second largest place. | | ends@1
+= 1soirk742 | Since M_1/s=\log s+O_P(1) and (M_1-M_2)/s converges in distribution to
+The gap is large enough | The two outermost places differ by a fixed part of $s$. By (8.6) this gives a gap of at least $s/(\log s)^2$ between the logarithms. | The integral runs over a short piece where the function is about $1/\log s$. | heavy@1,4
+= 1h6s8kw3a | By Lemmas 8.1 and 8.2 each of the corresponding numbers f^{\lambda\set
+From means to real sizes | Lemma 8.2 allows an error of $n^{1/4}(\log n)^2$ on both sides. The gap grows like $\sqrt n$, up to logarithms, and wins. | $\sqrt n$ beats $n^{1/4}$. | plan@odd8:2
+= apq0g5k | There are at most n hooks.
+Few competitors | A diagram with $n$ boxes has at most $n$ hooks. | Each is smaller by a factor that beats every power of $n$. | plan@odd8:2
+= hbifqi1l | Hence the sign of (8.3) is the sign of the term that belongs to the ho
+One term decides | The sign of the entry is the sign of the winning term. | It remains to count. | plan@odd8:3
+= zvjqz1c | If M_1=x_1 , the sign is (-1)^N , where N is the number of beads in (x
+If a bead wins | Count the beads that it passes. | $N=2$ gives plus, $N=3$ gives minus. | ends@1
+= c16aev2j | If M_1=y_1 , the leg length is the number of beads in (-y_1,k-y_1) , w
+If a hole wins | Between the two ends there are $k-1$ places. $N$ of them are holes and the rest are beads. | $k=7$ and $N=2$: $6-2=4$ beads are passed. | ends@1
+= 17le09ar | Since k is odd, the sign is again (-1)^N .
+The same sign | $k-1$ is even. So $k-1-N$ and $N$ are both even or both odd. | Here one needs that $k$ is odd. | ends@1
+= riqa1w3m | By Lemma 8.4 the variable N converges in distribution to the number of
+The count converges | In the limit $N$ is the number of random points of the same family that lie within the distance $\kappa$ of the largest one. | | ends@1
+= 11nyeoix | The union has intensity 2e^{-\xi}\,\mathrm d\xi .
+Both families together | Two independent families with the density $e^{-\xi}$ give one family with twice the density. | | ends@1
+= 1lyqb0623 | Hence \mathbb{P}(\zeta_1\le t)=\exp(-2e^{-t}) , and Y=e^{-\zeta_1} is 
+The largest point | It lies below $t$ if there is no point above $t$. The mean number of points above $t$ is $2e^{-t}$. | $t=0$: $e^{-2}\approx13.5\%$. | gumbel@0
+= 1cmsteq3z | Given \zeta_1 , the points below \zeta_1 still form independent Poisso
+The points below | Knowing the largest point does not change the points below it. Their number in a piece of length $\kappa$ is a Poisson variable. | Its mean is the area under $e^{-\xi}$ over the piece. | ends@1
+> $\int_{\zeta_1-\kappa}^{\zeta_1}e^{-\xi}\,\mathrm d\xi=e^{\kappa-\zeta_1}-e^{-\zeta_1}$ | the area
+> $=(e^\kappa-1)\,e^{-\zeta_1}$ | this is $(e^\kappa-1)Y$
+= 1jrklpj1o | \mathbb{E}(-1)^N\longrightarrow\mathbb{E} e^{-2(e^\kappa-1)Y}=\frac2{2
+The mean sign | For a Poisson variable with mean $m$ the mean of $(-1)^N$ is $e^{-2m}$. Then average over $Y$. The result is $e^{-\kappa}$. | $\kappa=1$: the mean sign is 0.368. | ends@1
+> $\mathbb E(-1)^N=e^{-2m}$ | for a Poisson variable with mean $m$
+> $m=(e^\kappa-1)Y$ | from the last sentence
+> $\int_0^\infty2e^{-2y}e^{-2(e^\kappa-1)y}\,\mathrm dy=\frac{2}{2e^\kappa}$ | average over $Y$
+= 1ltsnda2a | and the proportions of positive and of negative entries tend to \frac1
+From the mean sign to the shares | The shares of plus and minus add up to 1, and their difference is $e^{-\kappa}$. | $\kappa=1$: $(1+0.368)/2=0.684$ and $0.316$. | endlaw@0,1
+= cjroau1a | block 8.5. An even cycle of the length of the largest parts
+The second part of the theorem | Now $k$ is even and so long that many diagrams have no hook of this length. | | plan@even8:0
+= 166vw23i | Proof of Theorem 1.4(ii).
+What is proved here | The limit for even cycles. | | plan@even8:0
+= h8h2zp1m | Let k=k_n be even with k/s-\log s-\log\log s\to b , and put X=q^k=e^{-
+A small number $X$ | $X$ is the chance that belongs to one place at the distance $k$. | $n=10^6$ and $b=0$: $X\approx1/5200$, up to a small factor. | gumbel@0
+= 19hyv23a | Then kX\to e^{-b} .
+About $e^{-b}$ hooks | A hook can lie at about $k$ places, each with the chance $X$. The mean number of hooks tends to $e^{-b}$. | $b=0$: one hook on average. | gumbel@0
+= 1gglvmk1z | As the class is odd, we have p_+=p_- by Theorem 1.3(i), and it suffice
+Only the zeros are needed | An even cycle makes the column odd, so plus and minus agree exactly. | $p_0=0.4$ would give 0.3 for each sign. | mirror@5,1,1
+= 11drjlcv | Partitions without a hook of length k .
+First case | Without a hook of length $k$ the entry is 0. How often does this happen? | | plan@even8:1
+= 10mtwa31d | A partition has no hook of length k if and only if it is a k -core.
+Cores | A partition without a hook of length $k$ is called a $k$-core. | The 2-cores are the staircases 1, 21, 321 and so on. | core4@14
+= 17snaxm1r | The numbers c_k(n) of k -cores have the generating function \prod_{j\g
+How many cores there are | Their numbers have a known generating function. | Garvan, Kim and Stanton proved it in 1990. | cores@120,24
+= 11t20kx14 | Let \prod_j(1-x^j)^k=\sum_ia_ix^i and \prod_j(1+x^j)^k=\sum_ia_i^*x^i 
+Two series | The first one is the numerator with $x=t^k$. The second one has plus signs everywhere and is larger. | $a_1=-k$ and $a_1^*=k$. | cores@120,24
+= 16p6h0ad | Then ¦a_i¦\le a_i^* and
+A comparison | The absolute values are at most those of the second series. | $a_2=\tfrac12k(k-3)$ and $a_2^*=\tfrac12k(k+1)$. | cores@120,24
+= 1lnh643s | \frac{c_k(n)}{p(n)}=\sum_{i\ge0}a_i\frac{p(n-ik)}{p(n)} .
+The share of cores | It is a sum of quotients of partition numbers with the coefficients $a_i$. | $n=120$ and $k=24$: 8.6% exactly. | cores@120,24
+= uwpmhf1i | For fixed i the number a_i is a polynomial in k with leading term (-k)
+The size of the coefficients | For large $k$ the coefficient is close to $(-k)^i/i!$. | $a_2=\tfrac12k(k-3)$ is close to $\tfrac12k^2$. | cores@200,33
+= 1gsd6ocu | So the i -th summand tends to (-e^{-b})^i/i! by (8.1).
+Each term has a limit | The factor $k^i$ and the factor $X^i$ together give $(kX)^i$, and $kX$ tends to $e^{-b}$. | | gumbel@0
+= 1hrmotrz | It is at most Ca_i^*X^i\le C2^{-i}\prod_j(1+(2X)^j)^k\le C'2^{-i} .
+The tail is small | The terms are bounded by a geometric series. So the sum of the limits is the limit of the sum. | $2^{-10}$ is below 0.001. | gumbel@0
+= 2at03ph | Hence c_k(n)/p(n)\to\exp(-e^{-b}) .
+The share of zeros from cores | The series of the exponential function appears. | $1-1+\tfrac12-\tfrac16+\dots=e^{-1}$ for $b=0$. | gumbel@0
+> $\sum_i\frac{(-e^{-b})^i}{i!}$ | the sum of the limits
+> $=\exp(-e^{-b})$ | the exponential series
+= h26r0cx | (This also follows from [15, Proposition 2].)
+Known before | The share of cores was found by Peluse and Soundararajan in another way. | New here is the use for the sign law of a column. | gumbel@0
+= 11s747os | Partitions with a hook of length k .
+Second case | Now there is at least one hook of length $k$. | | plan@even8:3
+= 142xp8t21 | We show that with high probability the entry is not zero if there is a
+No zeros here | In almost all of these cases the entry is not 0. | Then the zeros are exactly the cores. | plan@even8:3
+= o3wc5h2h | If x is a bead and x-k a hole, then \lambda\setminus x is a partition 
+A diagram with this hook | Do the jump. The rest is a partition of $n-k$, and the place $x$ tells how to go back. | So there are at most $p(n-k)$ such diagrams for each $x$. | beads@2,4,0
+= i360y914 | So this event has probability at most p(n-k)/p(n)\le CX .
+The chance for one place | It is at most a constant times $X$. | | gumbel@0
+= fz4two2r | If x\ne x' are two beads such that x-k and x'-k are holes, then both c
+Two hooks | Two different beads can both jump. The rest has $n-2k$ boxes. | $X$ times $X$. | beads@2,2,1
+= 1mtk0ph19 | With high probability the following statements hold.
+Three statements | They exclude unpleasant positions of the hooks. | Each of them fails only rarely. | plan@even8:3
+= 17ubf3rs | (1) All hooks of length k satisfy 0<x<k .
+First statement | No jump starts beyond $k$, and none ends below $-k$. | So every jump crosses the middle. | ends@1
+= b7kbij2o | Indeed, by (8.7) the expected number of beads x>k is at most C\sum_{x>
+Why | A bead beyond $k$ is rare. The mean number of them is about $1/\log s$. | $n=10^6$: about 0.15. | ends@1
+> $\sum_{x>k}e^{-x/s}\approx s\,e^{-k/s}=sX$ | a geometric series
+> $sX\approx\frac{e^{-b}}{\log s}$ | it tends to 0, but slowly
+= 6vqx21q | (2) No hook satisfies ¦x-\frac k2¦\le s .
+Second statement | No jump lies almost symmetrically around the middle. | There the curve is flat, and hooks have nearly the same size. | heavy@6,3
+= 8hki6t1c | The expected number of these hooks is at most C(2s+1)X=O(1/\log s) .
+Why | There are about $2s$ such places, each with the chance $X$. | Again about $1/\log s$. | heavy@6,3
+= 18r06e81a | (3) For two different hooks, given by x and x' , we have ¦m_k(x)-m_k(x
+Third statement | Two hooks never reach almost equally far out. | | heavy@6,5
+= 1hc35kq2n | The number of pairs (x,x') that violate this is at most Cks , and the 
+Why | There are about $ks$ pairs of places that are too close, each with the chance $X^2$. | $(kX)\cdot(sX)$: the first tends to $e^{-b}$, the second to 0. | heavy@6,5
+= 1ugqs2o10 | Suppose that (1)–(3) hold and that there is a hook.
+The good case | All three statements hold and there is a hook. | | plan@even8:3
+= 1mlsdflz | Let x be the one with the largest value m=m_k(x) .
+The hook that reaches out most | Compare it with every other hook. | | heavy@6,5
+= 1xs0rhi1b | For any other hook x' and m'=m_k(x') we have m'\ge\frac k2+s and m\ge 
+Two gaps | The other hook is at least $s$ away from the flat part, and the first hook is further out by at least $s$. | | heavy@6,5
+= 3w94q21h | On the interval [m'/s,m/s] the integrand in (8.6) is at least 2\cdot\f
+A bound under the integral | The first factor is at least 2, the second at least $s/k$. | $k/s$ is about $\log s$. | heavy@6,5
+> $2u-\kappa\ge2$ | because $u\ge\tfrac\kappa2+1$
+> $\tfrac1u\ge\tfrac sk$ | because $u\le\tfrac ks$
+= qv5guh2o | So D_k(m)-D_k(m')\ge cs/\log s , and by Lemmas 8.1 and 8.2 the term of
+One term wins again | The gap between the logarithms is at least $cs/\log s$. The random errors are much smaller. | | plan@even8:3
+= 1mj8pd9x | Hence \chi^\lambda(k,1^{n-k})\ne0 , and p_0\to\exp(-e^{-b}) .
+Not zero | One term is larger than all others together, so the sum is not 0. The zeros come from the cores alone. | Together with the balance of plus and minus this proves the theorem. | endlaw@1,0
+= 8p3b63i | Proof of Corollary 1.5.
+The corollary | It collects the limits. | | endlaw@0,1
+= cajpvb15 | The set of limits is closed by a diagonal argument.
+Limits of limits | If limits come closer and closer to a point, this point is a limit too. | Take from the $j$-th sequence one term that is late enough. | limits@1
+= 47e5pc31 | By Theorem 1.4 it contains the points (1-a,0,a) for 0<a<\frac12 and (\
+Two open segments and their ends | The theorem gives all inner points. The end points follow by the last sentence. | $a=\tfrac12(1-e^{-\kappa})$ runs from 0 to $\tfrac12$. | limits@1
+= yhf40a16 | block 8.6. Numerical values and several long cycles
+A test with numbers | The limits are compared with random diagrams, and more than one long cycle is considered. | | plan@long8:5
+= 1hx7i1u2p | Table 2 compares the limits with samples of random partitions of n=10^
+How the table was made | For each of the seven columns random diagrams with a million boxes were drawn and the signs calculated. | 1800 diagrams, and Lemma 8.1 gives the sizes. | gumbel@0
+= 1320lw91j | For the odd cycles the values differ from the limits by at most 0.021 
+Odd cycles agree well | The largest difference is at $\kappa=2$ and $\kappa=0.25$. | $0.432-0.411=0.021$. | ends@2
+= jey79128 | In the second case the convergence is slow, as the relative error of k
+Even cycles converge slowly | The error falls only like $\log\log s/\log s$. | $n=10^6$: $1.90/6.66\approx0.28$. | gumbel@0
+= 1pdkfcn1s | The value of \exp(-kX) for the given k describes the samples better th
+A better value for this $n$ | Do not replace $kX$ by its limit. Then the formula is close to the samples. | $b=0$: 0.277 against 0.268 in the samples. The limit is 0.368. | gumbel@0
+= l7xt8x20 | For several cycles with lengths \kappa_is the same picture suggests th
+Several long cycles | What happens with two or three long cycles? The same picture suggests an answer. | It is a rule, not a theorem. | ends@1
+= 1ph0ipl64 | The cycles are distributed over the beads and holes at the two ends su
+The best way to place the cycles | Each cycle is used for a jump at one of the ends. The heaviest way of placing all of them decides the sign. | With two cycles one bead can jump twice, or two beads jump once. | ends@1
+= xvai1qj | We have not proved this.
+Not proved | This remark is only a guess with numbers. | | plan@long8:5
+= 156thl033 | We simulated the resulting limits for about 4300 random choices of two
+What was simulated | The limit model was calculated for many random choices of cycle lengths. | 4300 choices, 4000 samples each. | ends@1
+= bbsjyu24 | The largest observed proportion of negative entries was 0.521 , with a
+The most negative one | The highest share of minus signs was 52.1%. The error of one such number is about 0.8%. | $\sqrt{0.25/4000}\approx0.008$. | ends@3
+= 2bdmnm28 | In view of the number of trials this is consistent with a proportion o
+No sign of more than one half | Among 4300 numbers the largest one is expected to lie above its true value by a few errors. | $(0.521-0.5)/0.008\approx2.6$ errors. | ends@3
+= 1fgdaa91e | block 9. The whole table, numerical values and open questions
 The rest of the story | The whole table, the size of $n$, and the open questions. | Nothing in this section is claimed as solved. | plan@whole8:0
-= a2jsw9k | block 8.1. The whole table
+= 1hx8up6k | block 9.1. The whole table
 All entries at once | One sign law for each $n$. | | whole@9,1
 = 18platf1p | Let  \mathsf{L}(n)=(p_+(n),p_0(n),p_-(n))  be the sign law of the char
 Three numbers | The shares of plus, zero and minus among all $p(n)^2$ entries. | $n=10$: $42^2=1764$ entries. | table@6,2,-1
 = gl1jp51g | In the present language the known conjectures read as follows.
 Known conjectures | The two conjectures are now written in the language of this paper. | | plan@whole8:0
-= vvq44m1y | Conjecture 8.1 (open). (a)  p_0(n)\sim2/\log n  (Miller and Scheinerma
+= fevbk31y | Conjecture 9.1 (open). (a) p_0(n)\sim2/\log n (Miller and Scheinerman,
 Zeros and signs | (a) The share of zeros is about $2/\log n$. (b) The other entries split evenly. | | whole@9,0
 = 1smaqydz | In particular  \mathsf{L}(n)\to(\frac12,0,\frac12) .
 Together | The point of the table would move to the middle of the bottom edge. | Slowly: at $n=10^{6}$ there would still be about 14% zeros. | triangle@9,0,4
-= 1qq9gn621 | Statement (b) is suggested by computations of Miller, which are report
-Why people believe (b) | Computations by Miller and those in Table 2. | From $n=10$ to $n=28$ the share of minus signs rises from 44.6% to 49.5%. | whole@9,1
+= nz8rq21 | Statement (b) is suggested by computations of Miller, which are report
+Why people believe (b) | Computations by Miller and those in Table 3. | From $n=10$ to $n=28$ the share of minus signs rises from 44.6% to 49.5%. | whole@9,1
 = icaxwb3n | By Theorem 1.3(i) it is equivalent to the same statement for the even
 Only the even half counts | The odd columns are balanced exactly. So the question is only about even columns, as long as not almost all nonzero entries sit in one half. | | whole@9,1
 = 1kkzjrr1y | The best known lower bound for  p_0(n)  comes from zeros that are dete
 Zeros that are easy to see | Some zeros can be read off from the hooks of the diagram. | No hook of the length of a part: the entry is 0. | avoid@2
-= t390ed2l | Peluse and Soundararajan [14] show that each of three such classes of
+= 7fcfag2l | Peluse and Soundararajan [15] show that each of three such classes of 
 A recent theorem | Three classes of such zeros are known, each with the share $2/\log n$. | The classes are named and counted in the paper by Peluse and Soundararajan. | plan@whole8:0
 = mysqn6k | We do not improve on this.
 No progress here | This paper adds nothing to the count of zeros. | | plan@whole8:0
-= 1jzdrtg3j | Theorems 1.1 and 1.3 do not have direct consequences for  \mathsf{L}(n
-Why the new theorems do not help | They describe special rows and special columns. These are a tiny part of the table. | A statement about few rows says nothing about the average row. | limits@0
+= 1f27lpl3l | Theorems 1.1, 1.3 and 1.4 do not have direct consequences for \mathsf{
+No conclusion for the whole table | The rows and columns of the theorems are special. Their share of the whole table tends to 0. | | whole@9,1
 = mv2f6y26 | A typical row has about  \frac{\sqrt6}{2\pi}\sqrt n\log n  parts, wher
 Typical rows are very different | A typical diagram has many rows. The method needs diagrams with few rows. | For $n=10^{4}$: a typical one has about 359 rows, while $n^{1/4}=10$. | limitshape@1500
-= 100ibj924 | The values in Table 2 were computed with the Murnaghan–Nakayama rule i
+= 1ousdu824 | The values in Table 3 were computed with the Murnaghan–Nakayama rule i
 How they were computed | By the rule of Murnaghan and Nakayama with whole numbers, so without rounding. | | table@6,3,-1
-= fp8hub1f | The numbers of zeros agree with the table in [11] for all  n  listed.
+= 1szzxlw1f | The numbers of zeros agree with the table in [12] for all n listed.
 A comparison | The numbers of zeros agree with a published table by Miller. | | whole@5,0
 = jbkhb61d | For  n=16  all entries were also checked with a second program.
 A second program | One complete table was computed in another way, too. | | whole@3,0
 = c7j1hd1k | In all rows of the table the maximal row is that of the sign character
 The sign row wins | In these small tables no row beats the sign row. | The new rows only win for enormous $n$. | table@5,6,-1
-= 1q5km8zh | block 8.2. The size of  n
+= 1re8bjah | block 9.2. The size of n
 How large must n be? | The theorem says: for large $n$. It does not say how large. | | size@160
 = 1od2b0u1i | The proof of Theorem 1.1 gives no bound for the rate of convergence.
 No bound | The proof uses several limits without control of their speed. | | size@160
-= 8i2a5g3j | We do not know the least  n  for which some row has more than  90  per
+= 1ma1ysf3j | We do not know the least n for which some row has more than 90 percent
 The example of 90 percent | We do not know the first $n$ with a row that is more than 90% negative. It is far beyond all complete tables. | | size@160
 = 1b0n2bu17 | Some information can be obtained from the limit law.
 What can be said | The limit itself can be studied by computer. | | dial@400,3
-= 6pesw932 | For the rows of [18], which correspond to the clusters  (q+\frac1j,1,L
+= grh7yq32 | For the rows of [19], which correspond to the clusters (q+\frac1j,1,L-
 The rows of the earlier paper | Two clusters, with two and six lines. The share of minus signs is a chance for two polynomials. | | two@20,50
-= 1a20bkl18 | \mathbb{P}\bigl(U_{L-1}(\cos\theta)\,C^{(3)}_{L-3}(\cos\theta)<0\bigr
+= 1b61vug18 | \mathbb{P}\bigl(U_{L-1}(\cos\theta)\,C^{(3)}_{L-3}(\cos\theta)<0\bigr)
 The formula | The chance that two polynomials at the same random angle have opposite signs. | $U_{L-1}(\cos\theta)$ is $\sin L\theta/\sin\theta$. | two@20,50
 = 1ljophep | where  \theta  is the angle for  (h,q) .
 The angle | It is the random angle of Section 4. | | passes@5
-= t9r5d81m | We estimated (8.1) with  520  samples of the series, truncated at degr
+= 1nv1kx71m | We estimated (9.1) with 520 samples of the series, truncated at degree
 A simulation | 520 random functions were drawn, each cut off after 240 terms. | So the numbers carry a statistical error. | landscape@5
 = 12tglwt12 | For  q=5  the value stays below  0.87  for all  L\le400 .
 The ratio 5 | With this ratio 90% is not reached. | Some functions have no good path at $q=5$, and these are lost. | passes@5
@@ -1185,7 +1641,7 @@ The size of n | With $L=160$ the number $n$ must be far larger than $10^{17}$. |
 > $1.64\cdot4.3\cdot10^{17}\approx7\cdot10^{17}$ | the size of $n$
 = cxy78c1x | This is a heuristic remark on one family of rows and not a lower bound
 Only a rule of thumb | Other rows might do it earlier. Nobody has shown that they do not. | | size@160
-= drqbw4k | block 8.3. Open questions
+= 1it80jzk | block 9.3. Open questions
 What remains | Three groups of questions. | | plan@whole8:5
 = 11c1zqx1c | Which points  (p_+,p_0,p_-)  with  0<p_0<1  are limits of sign laws of
 The inside of the triangle | Which mixtures with a real share of zeros can occur for rows? | For example one third plus, one third zero, one third minus. | limits@0
@@ -1201,21 +1657,49 @@ The hard half | In the other columns one must know the signs, and one must exclu
 + The master formula is the only tool so far that gives signs for almost all columns, and it needs rows with many hook lengths. Rows with a missing length are of a different kind.
 = 14pyk5y1u | The formula (3.3) is of no use here, since its right side vanishes wit
 The formula does not help | In the limit it gives a zero only at isolated angles, which have chance 0. | A new idea is needed. | gegenbauer@1,7,70
+= lklbl52c | There is one family of rows with a different source of zeros, for whic
+A row with many zeros | For one family of rows there is a good guess for the limit. | | middle@21
+= 1wuaija17 | Let n=2j+1 and let \eta_n=(j+1,1^j) be the self-conjugate hook.
+The symmetric hook | One line and one column of the same length, sharing the corner. | $n=7$: $j=3$ and $\eta_7=(4,1,1,1)$. | middle@7
+= 1yaso6k1m | Its row vanishes on all odd classes, so that p_0(\mathsf{L}^{\eta_n})\
+Half of the row is zero | The diagram is its own mirror image. So in an odd column the entry is equal to its negative, hence 0. | About one half of all columns are odd. | middle@21
+= 12hozfn2c | From the generating function \sum_j\chi^{(n-j,1^j)}(\mu)t^j=(1+t)^{-1}
+A generating function | The entries of all hook rows together form one simple product. The middle one is the coefficient of $t^j$. | $\mu=(3)$: $(1+t^3)/(1+t)=1-t+t^2$, and the middle entry is $-1$. | middle@7
+= 1vtotk72g | \chi^{\eta_n}(\mu)=(-1)^j(-4)^{(\ell-1)/2}\,\frac1{2\pi}\int_0^{2\pi}\
+The entry as an integral | The coefficient is written as an average over a circle. A sign and a power of 4 stand in front of a product of sine functions. | $\mu=(3)$: the average of $\sin(3\vartheta/2)/\sin(\vartheta/2)$ is 1, and the entry is $-1$. | middle@7
+= 1yxvlew2v | The factor (-4)^{(\ell-1)/2} alternates in sign when \ell changes by 2
+Why an even split is likely | The sign changes when the number of parts changes by 2. Nothing seems to connect this with the sign of the integral. | $(-4)^1$ is negative, $(-4)^2$ is positive. | middle@21
+= a7stm34y | In exact computations with random even classes \mu the proportions of 
+Exact numbers for samples | Random even columns were drawn and their entries calculated exactly. | $n=2001$: 47% plus and 53% minus in 300 samples. The error is about 3%. | middle@21
+= 1yul1cn19 | \mathsf{L}^{\eta_n}\to(\frac14,\frac12,\frac14) for odd n\to\infty .
+The conjecture | One quarter plus, one half zero, one quarter minus. | Nobody has proved it. | middle@21
+= 1u46qt31i | A proof would give the first limit of rows in the interior of \Delta .
+What it would show | It would be the first point inside the triangle for rows. | | limits@0
+= 129doty3p | What is missing is a proof that the integral in (9.2) is different fro
+What is missing | One has to exclude that the integral is often 0, and that its sign follows the number of parts. | Numbers support both, but numbers are not a proof. | middle@21
 = 1a9xehq1p | How fast does the largest proportion of negative entries in a row tend
 How fast? | A theorem with a speed would also say how large $n$ must be. | | size@160
-= 653fe17 | Is  \limsup_{n\to\infty}\max_{\mu\vdash n}p_-(\mathsf{L}_\mu)=\frac12
-At most one half in the limit? | Is there a sequence of columns that stays above 50% minus signs? | In small tables a few columns are slightly above, for example 51.5% for $n=16$. | limits@1
+= 1xt9nol16 | What is the set of all limits of sign laws of columns?
+The full set | Two segments are known, and the points of Theorem 1.3 lie on the first one. What else can occur? | | limits@1
+= 1jjl5pe1t | In particular, is it true that \limsup_{n\to\infty}\max_{\mu\vdash n}p
+At most one half in the limit? | Is there a sequence of columns that stays above 50% minus signs? | In small tables a few columns are slightly above, for example 51.5% for $n=16$. | plan@whole8:5
 = 1teq4jcq | Is  \nu(\rho)\le\frac12  for every  \rho ?
 And for fixed types? | This is a question about products of Gaussian numbers with a given covariance. | | nu@4,3
 = 1wvp5wk47 | For the first  15  even indices all correlations  \kappa_{ab}  are pos
 What was tested | 15 even lengths, all pairs, and many products with up to six factors. | No counterexample was found. | nu@6,4
-= 1as1l67u | We have no proof of either statement.
-No proof | Tests are not a proof. | | nu@6,4
-= 1pxg6mf29 | Finally, Conjecture 8.1 remains the central open problem on signs and
+= 154jn66y | The same holds for the limits in Remark 8.5.
+The same for long cycles | The simulations with several long cycles do not go clearly above one half either. | The highest value was 52.1%, with an error of 0.8%. | ends@3
+= xbb1h8u | We have no proof of these statements.
+No proof | These are observations. | | plan@whole8:5
+= 15f7o4k3n | If the answer to the second question is yes, then the limits of column
+What a yes would mean | All limits of columns would lie in the left half of the triangle. This half has three sides, and two of them are reached. | The third side goes from "all plus" to "all zero". | limits@1
+= 1gmavcv13 | We do not know a limit of columns in its interior.
+Nothing inside is known | No sequence of columns is known with a limit strictly inside this half. | Rows have the same gap. | limits@1
+= 1fp03we29 | Finally, Conjecture 9.1 remains the central open problem on signs and 
 The main open problem | The whole table: how many zeros, and are the signs even? | | whole@9,0
-= 1f15pa1o | block 9. Formal verification
+= 4ckfivp | block 10. Formal verification
 What the computer has checked | This section says exactly which statements Lean has checked. | | plan@lean:0
-= 3usfnd27 | The proof assistant Lean 4 [13] with the library mathlib [10] has chec
+= 1308xbh27 | The proof assistant Lean 4 [14] with the library mathlib [11] has chec
 Lean and Mathlib | Lean checks each logical step. Mathlib is its library of known mathematics. | | plan@lean:0
 = ut8ngz3x | (1) For every odd permutation  g\in\mathfrak{S}_n  there are as many i
 First statement | For each odd permutation: as many characters with a negative value as with a positive one. | Re is the real part. The values are real anyway. | mirror@5,1,1
@@ -1235,11 +1719,11 @@ What it says | For all large $n$ there is a row whose share of minus signs is as
 Where it stands | A part of the theorem on rows. | | plan@lean:2
 = s4zualt | The first statement is elementary.
 The easy one | Its proof is the mirror argument. | | mirror@5,1,1
-= 1v7yufn3l | The second statement is derived from the corresponding result for  \ma
+= olrq9g3l | The second statement is derived from the corresponding result for \mat
 The second one | It takes a result for $\mathfrak S_n$ that was checked before and restricts it to the even permutations. | | split@30
-= 1x8u3u81b | The third statement uses the rows of [17] without clusters.
+= 1t66rcf1b | The third statement uses the rows of [18] without clusters.
 The third one | It uses the block rows, where the sign depends only on the number of ones. | With the ratio $\gamma$ the share is $1-e^{-\gamma}$. | bracket@0.5,0.4
-= 14gu5tq23 | The case  a=1  and the corner  (0,1,0)  of Theorem 1.1 are already con
+= 14qtrip23 | The case a=1 and the corner (0,1,0) of Theorem 1.1 are already contain
 Checked before | Two more statements were part of an earlier Lean project. | | history
 = 1qhp90z2w | The proofs use no axioms besides the three standard ones of Lean, and
 Axioms and second check | Lean rests on three basic assumptions, and nothing else was assumed. A second run checked the complete proofs again. | | plan@lean:3
@@ -1247,8 +1731,8 @@ Axioms and second check | Lean rests on three basic assumptions, and nothing els
 The code | The files are public, and anyone can run the check. | | plan@lean:3
 = 1g3llfpv | The other results are not formalised.
 The rest | Everything else was checked by people and AI tools only. | | plan@lean:4
-= zxdqod3k | This concerns Theorem 1.1 for  1-1/e\le a<1 , Theorem 1.2 for the alte
-A list | Shares from 63.2% up, the other groups, the master formula, and the limit laws for columns. | | plan@lean:4
+= 5glde83t | This concerns Theorem 1.1 for 1-1/e\le a<1 , Theorem 1.2 for the alter
+A list | Shares from 63.2% up, the other groups, the master formula, and the limit laws for columns with fixed or long cycles. | | plan@lean:4
 = 1lrtsv224 | For these there are only the proofs in this paper, which have not been
 No outside check | Nobody outside this project has checked these proofs yet. | Read them critically. | plan@lean:4
 = 1afr1u014 | The numerical values are not formalised either.

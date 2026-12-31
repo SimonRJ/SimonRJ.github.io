@@ -15,7 +15,7 @@ Other problems · Characters of Sₙ
 
 ## Status
 
-Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Rows with some but not all zeros, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked only a part of them.
+Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Rows with some but not all zeros, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked only a part of them.
 
 Sources: [mathoverflow.net](https://mathoverflow.net/questions/420865) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/) · [arXiv 2603.28510](https://arxiv.org/abs/2603.28510) · [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583)
 

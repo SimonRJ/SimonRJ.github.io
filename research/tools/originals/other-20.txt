@@ -1,7 +1,7 @@
 @title Which mixes of plus, zero and minus can occur?
 @tile Rows, columns and the whole character table in one triangle
 @kicker Other Problem 20 · Partial solution · Characters of symmetric groups
-@lede Take a row, a column or the whole character table of the symmetric group, and count the share of positive, zero and negative entries. Which mixes are possible when $n$ is large? For rows, every split between plus and minus occurs. For columns, a class of limits can be computed. Much of the triangle is still open. This page holds the whole paper, with an explanation for every sentence and formula.
+@lede Take a row, a column or the whole character table of the symmetric group, and count the share of positive, zero and negative entries. Which mixes are possible when $n$ is large? For rows, every split between plus and minus occurs. For columns, one long cycle gives every split with at most one half minus, and every share of zeros with an even split of the rest. Much of the triangle is still open. This page holds the whole paper, with an explanation for every sentence and formula.
 @by Simon Watts
 @date 31 December 2026
 @paper Simon Watts, “Sign laws in the character tables of the symmetric groups: a partial answer”, 31 December 2026 (not refereed; some of the theorems are checked in Lean 4)
@@ -9,7 +9,7 @@
 @pdf https://github.com/SimonRJ/simonrj.github.io/blob/main/research/other-20/paper.pdf
 @own yes
 @full yes
-@scope **What this page proves.** This is a partial solution. The theorems on rows, on other groups and on columns are proved in the paper, with estimates from two companion papers that have [their](../read/other-04.html) [own pages](../read/other-03.html). Lean 4 has checked only a part of them, listed in Section 9. Rows with some zeros, the speed, the most negative columns and the whole table are open. The paper has not been refereed.
+@scope **What this page proves.** This is a partial solution. The theorems on rows, on other groups and on columns are proved in the paper. The part on rows uses estimates from two companion papers that have [their](../read/other-04.html) [own pages](../read/other-03.html). Lean 4 has checked only a part of them, listed in Section 10. Rows with some zeros, the speed, the most negative columns and the whole table are open. The new theorem on columns with one long cycle has not been checked in Lean. The paper has not been refereed.
 @video other-20-problem
 @sym \mathsf{L}^\lambda | The sign law of the row $\lambda$: its shares of plus, zero and minus.
 @sym \mathsf{L}_\mu | The sign law of the column $\mu$.
@@ -22,8 +22,10 @@
 @sym \Sigma_\rho | An entry of a column with few moved points, divided by the dimension and rescaled.
 @sym R_j | The free cumulants of the limit shape: $R_2=1$, $R_4=2.7$, and so on.
 @sym \mathcal{G}_k | A Gaussian random number, the limit of $\Sigma_k$ for even $k$.
+@sym \mathcal{B} | The beads of a diagram: one place $\lambda_i-i+\tfrac12$ for each line.
+@sym U_\lambda(z) | The height of the place $z$. Differences of heights give the sizes of the hooks.
 @sym \nu(\rho) | The limiting share of negative entries in the column with the cycles $\rho$ and many fixed points.
-@abstract The *sign law* of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\mathfrak{S}_n$ as $n\to\infty$, and we give a partial answer. *Rows:* for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\mathfrak{S}_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. *Columns:* columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. *What remains open:* rows with a proportion of zeros strictly between $0$ and $1$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the latter two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
+@abstract The *sign law* of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\mathfrak{S}_n$ as $n\to\infty$, and we give a partial answer. *Rows:* for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\mathfrak{S}_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. *Columns:* columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. For a single long cycle completed by fixed points we find two further laws: an odd cycle of length $\kappa\sqrt{6n}/\pi$ gives the limit $(\frac{1+e^{-\kappa}}2,0,\frac{1-e^{-\kappa}}2)$, and for even cycles whose length is close to that of the largest parts of a random partition the proportion of zeros follows a Gumbel law. Consequently every point $(1-a,0,a)$ with $a\le\frac12$ and every point with $p_+=p_-$ is a limit of columns. *What remains open:* rows with a proportion of zeros strictly between $0$ and $1$, where we have a candidate for the limit $(\frac14,\frac12,\frac14)$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the whole table two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
 
 # 1. Introduction | The question and the results
 ? The question and the results | This section poses the problem, states the theorems and says what is known already. | You can stop after it and still know what the paper does.
@@ -45,7 +47,7 @@ Write $\mathsf{L}^\lambda$ for the sign law of the row $\lambda$, that is, of th
 Determine the set of all limits of sequences $\mathsf{L}^{\lambda_n}$ with $\lambda_n\vdash n\to\infty$, the corresponding set for the columns, and the behaviour of $\mathsf{L}(n)$.
 ? Limits only | For one fixed $n$ the sign laws are a finite list. The question is about the points that can be approached when $n$ grows. | A point counts as a limit if some sequence of rows comes closer and closer to it.
 ::
-The problem contains several questions that have been studied separately. The largest proportion of negative entries in a row was the subject of a question of Hopkins [6, 7]. The preprints [16, 17, 18] show that this proportion exceeds $1-1/e-\varepsilon$ for explicit rows made of blocks, and that its maximum tends to $1$. The maximal proportion of zeros in a row tends to $1$ as well. In the language of sign laws, the corners $(0,0,1)$ and $(0,1,0)$ of $\Delta$ are limits of rows. The corner $(1,0,0)$ is the trivial row. For the whole table, Miller and Scheinerman [12] carried out large simulations, which led to the conjecture that $p_0(\mathsf{L}(n))$ is asymptotic to $2/\log n$, see [14, Conjecture 1]. Peluse and Soundararajan [14] proved that three natural types of zeros each have this density, and they point out that the asymptotic count of all zeros is open. Computations of Miller, as reported by Hopkins [7], and ours suggest that the nonzero entries split evenly between the two signs.
+The problem contains several questions that have been studied separately. The largest proportion of negative entries in a row was the subject of a question of Hopkins [7, 8]. The preprints [17, 18, 19] show that this proportion exceeds $1-1/e-\varepsilon$ for explicit rows made of blocks, and that its maximum tends to $1$. The maximal proportion of zeros in a row tends to $1$ as well. In the language of sign laws, the corners $(0,0,1)$ and $(0,1,0)$ of $\Delta$ are limits of rows. The corner $(1,0,0)$ is the trivial row. For the whole table, Miller and Scheinerman [13] carried out large simulations, which led to the conjecture that $p_0(\mathsf{L}(n))$ is asymptotic to $2/\log n$, see [15, Conjecture 1]. Peluse and Soundararajan [15] proved that three natural types of zeros each have this density, and they point out that the asymptotic count of all zeros is open. Computations of Miller, as reported by Hopkins [8], and ours suggest that the nonzero entries split evenly between the two signs.
 ? Several questions in one | Most negative, most zero, evenly split: each of these asks for one special point or edge of the triangle. | Drawing all of them in one picture shows what is missing.
 !history | How the question grew.
 ? One edge in three steps | The gold part of the edge was known first, then the corner, now the whole edge.
@@ -57,7 +59,7 @@ The problem contains several questions that have been studied separately. The la
 For every $a\in[0,1]$ there are partitions $\lambda_n\vdash n$ such that $\mathsf{L}^{\lambda_n}\to(1-a,0,a)$. They can be chosen such that the sign laws of the two families $(\chi^{\lambda_n}(\mu))_{\mu\text{ even}}$ and $(\chi^{\lambda_n}(\mu))_{\mu\text{ odd}}$ have the same limit.
 ? Every split occurs | Name any share $a$ between 0 and 1. There are rows, one for each large $n$, whose sign laws approach $1-a$ plus, 0 zeros, $a$ minus. | $a=0$ is the trivial row, $a=1/2$ is reached by the sign row, and all the others are new or known from the earlier papers.
 ::
-Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. We do not know a single limit in the interior of $\Delta$ that comes from rows, see Question 8.2. The rows in Theorem 1.1 have about $n^{1/4}$ parts, up to a constant factor.
+Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. We cannot prove that a single point in the interior of $\Delta$ is a limit of rows, but we have a candidate, see Question 9.2 and Conjecture 9.3. The rows in Theorem 1.1 have about $n^{1/4}$ parts, up to a constant factor.
 ? Even and odd | A cycle of length $k$ can be built from $k-1$ swaps. A column is even if the total number of swaps is even. | $(3,2)$ needs $2+1=3$ swaps, so it is odd.
 :: Theorem 1.2 | status: full
 ? The second theorem | The same splits occur in other families of groups. | Three families are listed.
@@ -82,18 +84,18 @@ The rows consist of a *core* $H$ of about $\sqrt{\gamma s_n}$ parts, where $s_n=
 ? What the row looks like | A long core, then a few groups of nearly equal short lines, and perhaps one last line with a single box. | Each group is called a cluster.
 $$(X_1-\gamma)^{\epsilon}\prod_jC^{(m_j)}_{g_j}(\cos\theta_j),\tag{1.2}$$
 ? The product of signs | One factor for each cluster and one factor for the extra part 1, if it is there. | If two factors are negative and the others positive, the product is positive.
-where $C^{(m)}_g$ is a Gegenbauer polynomial and $\epsilon=1$ or $0$ according to whether the part $1$ is present. The rows of [16, 17] are those without clusters, and there (1.2) reduces to $X_1-\gamma$, which is negative with probability $1-e^{-\gamma}$. The rows of [18] have two clusters and no part $1$.
+where $C^{(m)}_g$ is a Gegenbauer polynomial and $\epsilon=1$ or $0$ according to whether the part $1$ is present. The rows of [17, 18] are those without clusters, and there (1.2) reduces to $X_1-\gamma$, which is negative with probability $1-e^{-\gamma}$. The rows of [19] have two clusters and no part $1$.
 ? The polynomials | The Gegenbauer polynomials are classical. For $m=1$ the value at $\cos\theta$ is $\sin((g+1)\theta)/\sin\theta$. | $\epsilon$ is a switch: 1 if the row ends with a part 1, else 0.
 !passes | The function behind one column.
 ? Where the sign comes from | The angle of the two highest points decides the sign.
 
 ## 1.3. Results on columns
-? Columns | Now the same question is asked for the columns of the table. | The answers look different: no edge, only single points so far.
+? Columns | Now the same question is asked for the columns of the table. | The answers look different: half of the bottom edge and the middle line, and nothing beyond.
 Multiplication by the sign character permutes the rows of the table and changes the sign of the entries in the odd columns. This proves the first statement of the next theorem. Let
 ? Flip the diagram | Exchange rows and columns of a diagram. In the table this swaps two rows and changes the sign of every entry in an odd column. | Row $(4,1)$ becomes row $(2,1,1,1)$.
 $$e^{-\alpha x}+e^{-\alpha y}=1,\qquad\alpha=\frac\pi{\sqrt6},\tag{1.3}$$
 ? The limit curve | Draw a random diagram with many boxes and shrink it to area 1. Its border is almost always close to this curve. | On the diagonal, $x=y$ gives $e^{-\alpha x}=1/2$, so $x\approx0.54$.
-be the limit shape of the Young diagram of a uniformly distributed random partition [15], let $R_2,R_3,\dots$ be the free cumulants of its transition measure (Section 7), and let $\psi$ be the logarithmic derivative of the Gamma function.
+be the limit shape of the Young diagram of a uniformly distributed random partition [16], let $R_2,R_3,\dots$ be the free cumulants of its transition measure (Section 7), and let $\psi$ be the logarithmic derivative of the Gamma function.
 ? Three actors | The curve, a list of numbers $R_2,R_3,\dots$ made from it, and the digamma function $\psi$. | The numbers $R_j$ are called free cumulants.
 :: Theorem 1.3 | status: full
 ? The theorem on columns | Three statements: odd columns, columns of a fixed type, and the numbers $R_j$. | Part (ii) is the main one.
@@ -112,26 +114,53 @@ In particular, $\nu(\rho)=0$ if all parts of $\rho$ are odd, and $\nu(\rho)=\fra
 ::
 !mirror | A diagram and its mirror image.
 ? Why odd columns are balanced | The two entries are equal in even columns and opposite in odd ones.
-Thus the column of a $3$-cycle is positive in almost all rows, and so is that of every even class with a bounded number of moved points and only odd cycles. For $\rho=(4,2)$ the limit is $\nu(\rho)\approx0.2510$. All correlations $\kappa_{ab}$ that we computed are positive, so that $\nu(\rho)<\frac12$ for two even parts. In contrast to the rows, we found no family of columns with a limit $p_->\frac12$. For small $n$ there are columns that are slightly more than half negative, see Table 2, and we ask in Question 8.4 whether $\frac12$ is the asymptotic maximum.
+Thus the column of a $3$-cycle is positive in almost all rows, and so is that of every even class with a bounded number of moved points and only odd cycles. For $\rho=(4,2)$ the limit is $\nu(\rho)\approx0.2510$. All correlations $\kappa_{ab}$ that we computed are positive, so that $\nu(\rho)<\frac12$ for two even parts.
+? A cycle of length 3 | The column of a 3-cycle is positive in almost every row, when $n$ is large. | The same holds for any fixed collection of odd cycles.
+Columns with a single long cycle give two segments of limits.
+? Another kind of column | So far the moved cycles were fixed. Now one cycle grows together with $n$. The limits fill two segments. | The first is half of the bottom edge, the second is the middle line.
+:: Theorem 1.4 | status: full
+? Two families of columns | Part (i) is for odd cycles, part (ii) for even ones.
+Let $s_n=\sqrt{6n}/\pi$ and $\mu_n=(k_n,1^{n-k_n})$.
+? One long cycle, the rest fixed | $s_n$ is the natural unit of length. The column has one cycle of length $k_n$, and all other points stay fixed. | $n=10^6$ gives $s_n\approx780$.
+(i) If $k_n$ is odd and $k_n/s_n\to\kappa\in(0,\infty)$, then
+? Odd cycles | The length is odd and grows like a fixed multiple $\kappa$ of $s_n$. | $n=10^6$ and $\kappa=1$: $k_n=779$.
+$$\mathsf{L}_{\mu_n}\longrightarrow\Bigl(\frac{1+e^{-\kappa}}2,\,0,\,\frac{1-e^{-\kappa}}2\Bigr).$$
+? The first limit | No zeros are left. The share of minus signs is $\tfrac12(1-e^{-\kappa})$. | Small $\kappa$: almost all plus. Large $\kappa$: close to an even split.
+(ii) If $k_n$ is even and $k_n/s_n-\log s_n-\log\log s_n\to b\in\mathbb{R}$, then
+? Even cycles | The length is even and a little larger than $s_n\log s_n$. The number $b$ says where exactly. | $n=10^6$ and $b=0$: $k_n\approx6670$.
+$$\mathsf{L}_{\mu_n}\longrightarrow\Bigl(\frac{1-p}2,\,p,\,\frac{1-p}2\Bigr),\qquad p=\exp(-e^{-b}).$$
+? The second limit | A share $p$ is zero, and the rest is split evenly. | $b=0$: $p=e^{-1}\approx36.8\%$, and 31.6% for each sign.
+::
+:: Corollary 1.5 | status: full
+? Two segments | All limits from the theorem together with their end points.
+The set of limits of sign laws of columns contains all points $(1-a,0,a)$ with $0\le a\le\frac12$ and all points $(\frac{1-p}2,p,\frac{1-p}2)$ with $0\le p\le1$.
+? Two segments of limits | Every split $1-a$, 0, $a$ with at most one half minus occurs, and so does every share of zeros with an even split of the rest. | They meet in the point one half, zero, one half.
+::
+!endlaw | One long cycle.
+? Move along the two segments | The upper slider moves along the bottom edge, the lower one along the middle line. | $\kappa=1$: 68.4% plus and 31.6% minus.
+The number $s_n$ is the typical size of a part of a random partition up to logarithms, and $s_n\log s_n$ is the order of magnitude of its largest part. The proof is given in Section 8. It uses that in the Murnaghan–Nakayama rule for one long cycle a single hook dominates all others. This hook belongs to the longest row or to the longest column of the diagram. The sign in (i) is the parity of the number of the next rows (or columns) whose length differs by less than $k_n$ from the longest one, and near the end of the diagram these lengths form a Poisson process.
+? Why one hook decides | Among all hooks of length $k$ one is far heavier than the others. It sits at the edge of the diagram, and its sign is a count of nearby lines. | $n=10^6$: typical lines have 780 boxes, the longest about 5200.
+In contrast to the rows, we found no family of columns with a limit $p_->\frac12$. For small $n$ there are columns that are slightly more than half negative, see Table 3, and we ask in Question 9.5 whether $\frac12$ is the asymptotic maximum.
+? Never above one half? | In no computed family of columns the limit has more minus than plus signs. | For $n=16$ one column has 51.5% minus signs.
 ? A cycle of length 3 | The column of a 3-cycle is positive in almost every row, when $n$ is large. | The same holds for any fixed collection of odd cycles.
 !cloud | Two random numbers that are not independent.
 ? Where 25.1% comes from | Red points have opposite signs. Change the correlation and see how their share changes.
-!limits | Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the two corners and isolated points on the left half of the bottom edge from Theorem 1.3(ii), shown for $\rho=(4,2),(6,2),(8,2)$. The sign laws of the odd columns lie on the dashed axis of symmetry. Question marks indicate the regions that remain open.
+!limits | Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the left half of the bottom edge and the axis of symmetry (Corollary 1.5). The sign laws of all odd columns lie on this axis. Question marks indicate the regions that remain open.
 ? What is known, in one picture | Left the rows, right the columns. A question mark stands where nobody knows. | Thick marks are proved limits.
 
 ## 1.4. The whole table
 ? The table as a whole | Here all entries are counted at once. | This part is about conjectures.
-By Theorem 1.3(i) the two signs are exactly balanced in the odd half of the table. We have nothing to add to the known results on the even half and on the zeros, but in Section 8 we state the two conjectures in the present language and give the values of $\mathsf{L}(n)$ for $n\le28$. Section 8 also discusses the size of $n$ in Theorem 1.1, for which we have only numerical information, and collects the open questions.
+By Theorem 1.3(i) the two signs are exactly balanced in the odd half of the table. We have nothing to add to the known results on the even half and on the zeros, but in Section 9 we state the two conjectures in the present language and give the values of $\mathsf{L}(n)$ for $n\le28$. Section 9 also discusses the size of $n$ in Theorem 1.1, for which we have only numerical information, and collects the open questions.
 ? Half of the table is settled | In all odd columns together the two signs are equally frequent, exactly. | About half of all columns are odd.
 
 ## 1.5. Formal verification and status
 ? What is checked and what is not | Before you trust a new proof, you want to know who has checked it. | This part answers that.
-Theorems 1.1, 1.2 and 1.3 are proved in this paper with the help of the estimates of [17, 18]. Only some of the statements have been verified in Lean, and Section 9 says exactly which. The paper has not been refereed.
-? Proved here | The three theorems have complete proofs that use estimates from two earlier papers. | Those papers are preprints by the same author, and Lean has checked their main theorems.
+Theorems 1.1, 1.2, 1.3 and 1.4 are proved in this paper, the first two with the help of the estimates of [18, 19]. Only some of the statements have been verified in Lean, and Section 10 says exactly which. The paper has not been refereed.
+? Proved here | The four theorems have complete proofs. The first two use estimates from two earlier papers. | Those papers are preprints by the same author, and Lean has checked their main theorems.
 
 ## 1.6. Conventions
 ? Notation | A short list of symbols for later. | Skip it and come back when you need it.
-The notation follows [18]. We write $f_k=f_k(\mu)$ for the number of parts of $\mu$ equal to $k$, $x^{[m]}$ for $m$ copies of $x$ in a list, $\operatorname{CT}$ for the constant term of a Laurent polynomial, and $C^{(m)}_g$ for the Gegenbauer polynomials with $\sum_gC^{(m)}_g(x)t^g=(1-2xt+t^2)^{-m}$. In particular $C^{(1)}_{N-1}(\cos\theta)=\sin(N\theta)/\sin\theta$. A sequence of random variables is $O_P(b_n)$ if its quotients by $b_n$ are tight. The number $\alpha$ is always $\pi/\sqrt6$.
+The notation follows [19]. We write $f_k=f_k(\mu)$ for the number of parts of $\mu$ equal to $k$, $x^{[m]}$ for $m$ copies of $x$ in a list, $\operatorname{CT}$ for the constant term of a Laurent polynomial, and $C^{(m)}_g$ for the Gegenbauer polynomials with $\sum_gC^{(m)}_g(x)t^g=(1-2xt+t^2)^{-m}$. In particular $C^{(1)}_{N-1}(\cos\theta)=\sin(N\theta)/\sin\theta$. A sequence of random variables is $O_P(b_n)$ if its quotients by $b_n$ are tight. The number $\alpha$ is always $\pi/\sqrt6$.
 ? Same letters as before | The symbols agree with those of the earlier paper on rows. | You can read the two side by side.
 
 # 2. Coloured random partitions and the core | The random column
@@ -152,56 +181,56 @@ Let $\mu$ be a random partition of $n$ with $c$ colours, and let $\Gamma_1,\Gamm
 ::
 :: Proof | status: full
 ? The proof | Count, remove, divide. | Three short steps.
-By Meinardus’ theorem [2, Theorem 6.2], applied to $\prod_k(1-x^k)^{-c}$, we have $p_c(n)\sim C_c\,n^{-(c+3)/4}e^{2\alpha\sqrt{cn}}$. Hence $p_c(n-j_n)/p_c(n)\to e^{-x}$ if $j_n/(\sqrt n/\sqrt c)\to x/\alpha$. Deleting prescribed numbers $i_k^{(i)}$ of parts equal to $k$ from the $i$-th component is a bijection onto the tuples of smaller size. So the probability that $f_k(\mu^{(i)})\ge i_k^{(i)}$ for all $k\le m$ and all $i$ is $p_c(n-\sum ki_k^{(i)})/p_c(n)$. With $i^{(i)}_k=\lceil x_k^{(i)}s_n/(ck)\rceil$ and $s_n/c=\sqrt{n/c}/\alpha$ this tends to $\exp(-\sum x_k^{(i)})$. Therefore the variables $ckf_k(\mu^{(i)})/s_n$ converge jointly to independent exponential variables, and the finite-dimensional distributions converge as claimed. The tightness in $c_0$ follows as in [18, Lemma 5.1].
+By Meinardus’ theorem [2, Theorem 6.2], applied to $\prod_k(1-x^k)^{-c}$, we have $p_c(n)\sim C_c\,n^{-(c+3)/4}e^{2\alpha\sqrt{cn}}$. Hence $p_c(n-j_n)/p_c(n)\to e^{-x}$ if $j_n/(\sqrt n/\sqrt c)\to x/\alpha$. Deleting prescribed numbers $i_k^{(i)}$ of parts equal to $k$ from the $i$-th component is a bijection onto the tuples of smaller size. So the probability that $f_k(\mu^{(i)})\ge i_k^{(i)}$ for all $k\le m$ and all $i$ is $p_c(n-\sum ki_k^{(i)})/p_c(n)$. With $i^{(i)}_k=\lceil x_k^{(i)}s_n/(ck)\rceil$ and $s_n/c=\sqrt{n/c}/\alpha$ this tends to $\exp(-\sum x_k^{(i)})$. Therefore the variables $ckf_k(\mu^{(i)})/s_n$ converge jointly to independent exponential variables, and the finite-dimensional distributions converge as claimed. The tightness in $c_0$ follows as in [19, Lemma 5.1].
 ? An old formula | Meinardus proved how products like this one grow. Here it gives the growth of $p_c(n)$. | For $c=1$ it is the formula of Hardy and Ramanujan.
 ::
 
 ## 2.2. The core
 ? The core | The core is the long part of the row. It was built in an earlier paper. | Here one has to check that it still works for more colours.
-Let $0<\gamma<1$. In [17, Construction 2.1] a partition $(H,1)$ of $n$ is defined for all large $n$, where $H=(H_0^{N_0},\dots,H_L^{N_L})$ consists of blocks of equal parts. It depends on $\gamma$ and on the number $s=\sqrt n/\alpha$. The number $r$ of parts of $H$ satisfies $r^2/s\to\gamma$. We need the construction with $s$ replaced by $s_n$ from (2.1). All other quantities, in particular $M=\sqrt n$, $T=\log M$ and $K=\lfloor M^{17/20}\rfloor$, remain unchanged.
+Let $0<\gamma<1$. In [18, Construction 2.1] a partition $(H,1)$ of $n$ is defined for all large $n$, where $H=(H_0^{N_0},\dots,H_L^{N_L})$ consists of blocks of equal parts. It depends on $\gamma$ and on the number $s=\sqrt n/\alpha$. The number $r$ of parts of $H$ satisfies $r^2/s\to\gamma$. We need the construction with $s$ replaced by $s_n$ from (2.1). All other quantities, in particular $M=\sqrt n$, $T=\log M$ and $K=\lfloor M^{17/20}\rfloor$, remain unchanged.
 ? Where the core comes from | The construction gives a diagram with blocks of equal lines and one last box. $H$ is the diagram without the box. | $H_0^{N_0}$ means $N_0$ lines of length $H_0$.
 :: Proposition 2.2 | status: full
 ? The core still works | The proposition carries the estimates of the core over to several colours. | It is the bridge from the earlier papers to this one.
-Let $c\ge1$ and use $s=s_n$ in [17, Construction 2.1]. Then there are sets $\mathcal{H}_n$ of partitions of $n$ that contain a random partition with $c$ colours with probability $1-o(1)$, and all statements of [18, Theorem 2.1] on the core hold uniformly for $\mu\in\mathcal{H}_n$.
-? The assumption | Any fixed number of colours, and the new unit. | | plan@core2:2
+Let $c\ge1$ and use $s=s_n$ in [18, Construction 2.1]. Then there are sets $\mathcal{H}_n$ of partitions of $n$ that contain a random partition with $c$ colours with probability $1-o(1)$, and all statements of [19, Theorem 2.1] on the core hold uniformly for $\mu\in\mathcal{H}_n$.
+? The assumption | Any fixed number of colours, and the new unit.
 ::
 :: Proof | status: full
-? The proof | Nothing new has to be calculated. One has to see which facts the old proof used. | | plan@core2:0
-For $c=1$ this is [18, Theorem 2.1]. In general we have to check two points.
-? One colour | This case is an earlier theorem. | | plan@core2:0
-*The analytic part.* The estimates of [17, Sections 3–12] are proved for every fixed partition $\mu$ that satisfies the conclusions of [17, Lemma 3.1]. These are the bounds $f_1\ge1$, $b_k=0$ for $k>CMT$ and $kb_k\le CMT$, the estimate
-? First point | The analysis deals with one column at a time. | | plan@core2:1
+? The proof | Nothing new has to be calculated. One has to see which facts the old proof used.
+For $c=1$ this is [19, Theorem 2.1]. In general we have to check two points.
+? One colour | This case is an earlier theorem.
+*The analytic part.* The estimates of [18, Sections 3–12] are proved for every fixed partition $\mu$ that satisfies the conclusions of [18, Lemma 3.1]. These are the bounds $f_1\ge1$, $b_k=0$ for $k>CMT$ and $kb_k\le CMT$, the estimate
+? First point | The analysis deals with one column at a time.
 $$\Bigl|\sum_{k\le j}(kb_k-s)\Bigr|\le C(MT\sqrt j+j^2)\qquad(j\le K),\tag{2.2}$$
 ? The average is right | Add up how far $k\,b_k$ is from its expected value $s$. The sum over the first $j$ sizes stays small. | A sum of $j$ random errors grows only like $\sqrt j$.
 bounds of the correct order for the moments $\sum_{k>K}k^2b_k$ and $\sum_{k>K}k^4b_k$, and lower bounds for the sums $\sum b_k(1-\cos ku)$ over $k>K$, over the dyadic bands and, with the weight $e^{-kt}$, over $k\le K$. Here $b_1=f_1-1$ and $b_k=f_k$ for $k\ge2$. No other property of $\mu$ is used, and the constant $\alpha$ enters only through $s\asymp M$. So these estimates hold for $s=s_n$ as soon as $\mu$ has the listed properties.
 ? The rest of the list | The large sizes have the right total weight, and the counts are spread well enough. | Spread means: no single rhythm $k u$ is hit by all parts at once.
-*The probabilistic part.* We repeat the proof of [17, Lemma 3.1]. Put $s'=s_n/c$. Let $f_k$ be the sum of $c$ independent variables with $\mathbb{P}(f^{(i)}_k\ge m)=e^{-km/s'}$, all independent. Conditionally on $\sum kf_k=n$ this gives the random partition with $c$ colours, and the condition has probability $p_c(n)e^{-n/s'}\prod_k(1-e^{-k/s'})^c$. We have $n/s'=\alpha\sqrt{cn}$ and $-c\sum_k\log(1-e^{-k/s'})\le c\alpha^2s'=\alpha\sqrt{cn}$, so that the condition has probability at least $n^{-C}$ by the asymptotic formula for $p_c(n)$. The variables $Y_k=kf_k/s_n$ are means of $c$ independent copies of the variables in [17], with $s'$ in place of $s$. Hence $\mathbb{E} Y_k=1+O(k/s_n)$, $\mathbb{P}(Y_k>x)\le ce^{-x}$, and the exponential moments near $0$ satisfy the same bounds. The estimates in [17] are applications of the exponential Markov inequality on meshes with polynomially many points. For every $A$ the constants can be chosen such that the failure probabilities are $O(n^{-A})$, and this survives the conditioning.
-? Second point | Now one shows that almost all random columns satisfy the list. | | plan@core2:3
+*The probabilistic part.* We repeat the proof of [18, Lemma 3.1]. Put $s'=s_n/c$. Let $f_k$ be the sum of $c$ independent variables with $\mathbb{P}(f^{(i)}_k\ge m)=e^{-km/s'}$, all independent. Conditionally on $\sum kf_k=n$ this gives the random partition with $c$ colours, and the condition has probability $p_c(n)e^{-n/s'}\prod_k(1-e^{-k/s'})^c$. We have $n/s'=\alpha\sqrt{cn}$ and $-c\sum_k\log(1-e^{-k/s'})\le c\alpha^2s'=\alpha\sqrt{cn}$, so that the condition has probability at least $n^{-C}$ by the asymptotic formula for $p_c(n)$. The variables $Y_k=kf_k/s_n$ are means of $c$ independent copies of the variables in [18], with $s'$ in place of $s$. Hence $\mathbb{E} Y_k=1+O(k/s_n)$, $\mathbb{P}(Y_k>x)\le ce^{-x}$, and the exponential moments near $0$ satisfy the same bounds. The estimates in [18] are applications of the exponential Markov inequality on meshes with polynomially many points. For every $A$ the constants can be chosen such that the failure probabilities are $O(n^{-A})$, and this survives the conditioning.
+? Second point | Now one shows that almost all random columns satisfy the list.
 ::
 
 # 3. The master formula | The master formula
 ? The master formula | This section states and proves the formula that gives the size and the sign. | It is the centre of the paper.
 
 ## 3.1. The rows
-? Which rows | First the family of rows is described exactly. | | row@4,3,1
+? Which rows | First the family of rows is described exactly.
 Fix $c\ge1$, $0<\gamma<1$, real numbers $q_1>\dots>q_p>0$ with $p\ge0$, integers $m_j\ge1$ and $g_j\ge0$ for $j\le p$, and $\epsilon\in\{0,1\}$. Put $r_*=\sqrt{\gamma s_n}$,
 ? All the dials | The number of colours, the ratio of the core, and for each cluster a ratio, a size and a shift. The switch $\epsilon$ says whether a part 1 is added. | $p=0$ means no cluster at all.
 $$t_j=\lfloor q_jr_*\rfloor,\qquad a_j=2m_j,\qquad d=\epsilon+\sum_j(a_jt_j+g_j).$$
 ? Lengths and total | The lines of cluster $j$ have the length $t_j$, there are $a_j$ of them, and $d$ is the number of boxes outside the core. | One cluster with $q=2$, $r_*=50$, $m=1$, $g=4$: two lines, together $2\cdot100+4=204$ boxes.
 Let $H$ be the core of degree $n-d$, and let
-? The core gets the rest | The core has $n-d$ boxes, so that the whole row has $n$. | | row@4,3,1
+? The core gets the rest | The core has $n-d$ boxes, so that the whole row has $n$.
 $$\Lambda_n=\bigl(H,\ t_1+g_1,t_1^{a_1-1},\ \dots,\ t_p+g_p,t_p^{a_p-1},\ 1^\epsilon\bigr).\tag{3.1}$$
 ? The row | Core first, then the clusters. In each cluster one line is longer by $g_j$. A part 1 closes the list if $\epsilon=1$. | $t^{a-1}$ means $a-1$ lines of length $t$.
-Since the parts of $H$ are much larger than $r_*$, this is a partition of $n$ for large $n$. For $\epsilon=0$ these are the partitions of [18, (3.2)]. For $p=0$ and $\epsilon=1$ they are those of [17]. If $f_1(\mu)\ge d$, let $\mu^-$ be the partition of $n-d$ that arises from $\mu$ by deleting $d$ parts equal to $1$. We compare $\chi^{\Lambda_n}(\mu)$ with $\chi^H(\mu^-)$.
+Since the parts of $H$ are much larger than $r_*$, this is a partition of $n$ for large $n$. For $\epsilon=0$ these are the partitions of [19, (3.2)]. For $p=0$ and $\epsilon=1$ they are those of [18]. If $f_1(\mu)\ge d$, let $\mu^-$ be the partition of $n-d$ that arises from $\mu$ by deleting $d$ parts equal to $1$. We compare $\chi^{\Lambda_n}(\mu)$ with $\chi^H(\mu^-)$.
 ? The order is right | The lines of the core are much longer than those of the clusters. So the list is decreasing and really is a partition. | The core lines have about $n^{3/4}$ boxes, the cluster lines about $n^{1/4}$.
 !row | The shape of a row.
 ? Core and clusters | Change the group sizes and switch the last part on and off.
 A partition $\mu$ of $n$ is called *admissible* if $f_1\ge2d$ and if the partition of $n-d+1$ obtained by deleting $d-1$ parts equal to $1$ lies in $\mathcal{H}_{n-d+1}$. (For $d=0$ there is nothing to compare.) By Lemma 2.1 and the bijection given by deleting parts $1$ from the first component, a random partition with $c$ colours is admissible with probability $1-o(1)$, because $d=O(n^{1/4})$.
 ? Admissible columns | The column must have plenty of ones, and after the removal it must belong to the good set. | Twice as many ones as needed.
-Let $\mathcal{A}$ be the space of holomorphic functions on the unit disc with real Taylor coefficients. For $h\in\mathcal{A}$ and $q>0$ let $\mathsf{u}_{h,q}(w)=\operatorname{Re}h(w)-q\log|w|$. We recall from [18, Definition 3.3] that an *admissible path* for $(h,q)$ is a closed curve in the punctured disc that is symmetric under conjugation, winds once around $0$ and on which $\mathsf{u}_{h,q}$ attains its maximum exactly at two points $w_*,\bar w_*$ with $\operatorname{Im}w_*>0$. These are nondegenerate maxima along the curve, and $w_*h'(w_*)=q$. We call $w_*$ the *saddle point*, $\theta=\arg w_*\in(0,\pi)$ the angle and $\mathsf{h}=\mathsf{u}_{h,q}(w_*)$ the height of the path. By [18, Lemma 3.4] the existence of an admissible path is stable under small changes of $(h,q)$, and the saddle point depends continuously on $(h,q)$ along such changes.
+Let $\mathcal{A}$ be the space of holomorphic functions on the unit disc with real Taylor coefficients. For $h\in\mathcal{A}$ and $q>0$ let $\mathsf{u}_{h,q}(w)=\operatorname{Re}h(w)-q\log|w|$. We recall from [19, Definition 3.3] that an *admissible path* for $(h,q)$ is a closed curve in the punctured disc that is symmetric under conjugation, winds once around $0$ and on which $\mathsf{u}_{h,q}$ attains its maximum exactly at two points $w_*,\bar w_*$ with $\operatorname{Im}w_*>0$. These are nondegenerate maxima along the curve, and $w_*h'(w_*)=q$. We call $w_*$ the *saddle point*, $\theta=\arg w_*\in(0,\pi)$ the angle and $\mathsf{h}=\mathsf{u}_{h,q}(w_*)$ the height of the path. By [19, Lemma 3.4] the existence of an admissible path is stable under small changes of $(h,q)$, and the saddle point depends continuously on $(h,q)$ along such changes.
 ? The space of landscapes | $\mathcal A$ contains all functions given by a power series with real coefficients that converges inside the unit circle. | Real coefficients make the landscape symmetric about the real line.
 :: Theorem 3.1 = Theorem 3.1 (Master formula) | status: full
-? The main theorem | Box by box: the assumptions, then the sign, then the size. | | plan@master:4
+? The main theorem | Box by box: the assumptions, then the sign, then the size.
 Consider admissible partitions $\mu=\mu_n$ of $n$, for $n$ in some sequence tending to infinity, and suppose that for real numbers $x_k$
 ? The columns | A sequence of admissible columns, one for each $n$. Their counts, divided by the unit, converge. | $x_k=1$ for all $k$ would be a perfectly average column.
 $$\frac{f_k}{s_n}\to\frac{x_k}k\quad(k\ge1),\qquad\sup_{n,k}\frac{f_k}{s_n}<\infty .\tag{3.2}$$
@@ -211,88 +240,88 @@ Put $h_\infty(w)=\sum_k(x_k/\gamma-1)w^k/k$. Suppose that for every $j\le p$ the
 $$\operatorname{sgn}\chi^{\Lambda_n}(\mu)=\bigl(\operatorname{sgn}(x_1-\gamma)\bigr)^\epsilon\prod_{j=1}^p\operatorname{sgn} C^{(m_j)}_{g_j}(\cos\theta_j)\tag{3.3}$$
 ? The sign | Multiply one sign for the extra part 1 and one sign for each cluster. | Example: $x_1<\gamma$ with $\epsilon=1$, and one cluster with a negative polynomial: minus times minus is plus.
 for all large $n$, and
-? From some n on | The formula need not hold for small $n$. | | -
+? From some n on | The formula need not hold for small $n$.
 $$\frac1{r_*}\log\frac{|\chi^{\Lambda_n}(\mu)|}{r_*^{\,d}\,\chi^H(\mu^-)}\longrightarrow2\sum_{j=1}^pm_j\mathsf{h}_j .\tag{3.4}$$
 ? The size | Take the logarithm of the quotient, divide by the number of lines. The limit is twice the sum of $m_j$ times the height. | With one pair of lines, height $0.5$ and $r_*=100$ the factor is about $e^{100}$.
 ::
 !gegenbauer | The sign as a function of the angle.
 ? Green is plus, red is minus | For large $g$ the colours change quickly, so a tiny change of the angle matters.
 :: Proof | status: full
-? The proof | First without the extra part 1, then with it. | | plan@proof3:0
-*The case $\epsilon=0$.* The proof of [18, Theorem 3.5] uses the core only through [18, Theorem 2.1]. By Proposition 2.2 it applies for every $c$. Its last formula says that
-? First case | No part 1 at the end. | | plan@proof3:0
+? The proof | First without the extra part 1, then with it.
+*The case $\epsilon=0$.* The proof of [19, Theorem 3.5] uses the core only through [19, Theorem 2.1]. By Proposition 2.2 it applies for every $c$. Its last formula says that
+? First case | No part 1 at the end.
 $$\Bigl(\prod_lN_l!\Bigr)\chi^{\Lambda_n}(\mu)=(1+o(1))\,\mathcal{M} V_n ,\tag{3.5}$$
 ? The entry | The entry times a harmless factor is nearly a product: the mass of the core times the contribution of the clusters. | $o(1)$ is an error that tends to 0.
 where $\mathcal{M}>0$ is the mass of the central region of the core and
 ? A positive mass | $\mathcal M$ is the value of the core integral near its centre. | It cancels in a moment.
 $$V_n=r^d\,\mathsf C(w_*)e^{B_n(w_*)}\prod_j\mathcal{L}_j$$
-? The contribution of the clusters | A power of $r$, a bounded positive factor and one factor for each cluster. | | plan@proof3:1
-is given by [18, (4.9) and (4.10)]. The factor $\mathsf C(w_*)e^{B_n(w_*)}$ is positive and bounded from above and below. The factor $\mathcal{L}_j$ is a positive number, which up to factors of polynomial order in $r$ is equal to $\exp(2m_jr(\mathsf{h}_j+o(1)))$, times $C^{(m_j)}_{g_j}(\cos\vartheta_j)$ with $\vartheta_j\to\theta_j$. On the other hand let $F$ be the function in [18, (2.2)] with the exponents $b_1=f_1-d$ and $b_k=f_k$ for $k\ge2$. These are the multiplicities of $\mu^-$. By the Frobenius formula and the symmetrisation inside the blocks, as in [17, Lemma 2.3] but without the last part $1$,
-? Where it is computed | The formula comes from the earlier paper. | | -
+? The contribution of the clusters | A power of $r$, a bounded positive factor and one factor for each cluster.
+is given by [19, (4.9) and (4.10)]. The factor $\mathsf C(w_*)e^{B_n(w_*)}$ is positive and bounded from above and below. The factor $\mathcal{L}_j$ is a positive number, which up to factors of polynomial order in $r$ is equal to $\exp(2m_jr(\mathsf{h}_j+o(1)))$, times $C^{(m_j)}_{g_j}(\cos\vartheta_j)$ with $\vartheta_j\to\theta_j$. On the other hand let $F$ be the function in [19, (2.2)] with the exponents $b_1=f_1-d$ and $b_k=f_k$ for $k\ge2$. These are the multiplicities of $\mu^-$. By the Frobenius formula and the symmetrisation inside the blocks, as in [18, Lemma 2.3] but without the last part $1$,
+? Where it is computed | The formula comes from the earlier paper.
 $$\Bigl(\prod_lN_l!\Bigr)\chi^H(\mu^-)=\operatorname{CT} F=(1+o(1))\mathcal{M} .\tag{3.6}$$
-? The core entry | The entry of the core, times the same factor, is nearly the mass $\mathcal M$. | | plan@proof3:1
-The last equation is the comparison of the central and the exterior region in [18, Theorem 2.1]. We divide (3.5) by (3.6). Since $r/r_*\to1$, more precisely $r=r_*(1+O(T^{-1/3}))$ by construction, and $d=O(r_*)$, the quotient $(r/r_*)^d$ is $e^{o(r_*)}$. This gives (3.3) and (3.4).
+? The core entry | The entry of the core, times the same factor, is nearly the mass $\mathcal M$.
+The last equation is the comparison of the central and the exterior region in [19, Theorem 2.1]. We divide (3.5) by (3.6). Since $r/r_*\to1$, more precisely $r=r_*(1+O(T^{-1/3}))$ by construction, and $d=O(r_*)$, the quotient $(r/r_*)^d$ is $e^{o(r_*)}$. This gives (3.3) and (3.4).
 ? Why | The centre of the integral dominates everything outside. | This is the estimate for the core that was quoted above.
 *The case $\epsilon=1$.* There is one more variable $w_0$, which belongs to the part $1$. Let $z_i$ be the variables of the core and $w_v$ those of the clusters, and put $S_k=\sum_iz_i^k$, $P_k=\sum_vw_v^k$ for $k\in\mathbb{Z}$. In the Frobenius formula we need the coefficient of $w_0$ in
-? Second case | Now the row ends with a part 1. | | plan@proof3:3
+? Second case | Now the row ends with a part 1.
 $$\prod_i\Bigl(1-\frac{w_0}{z_i}\Bigr)\prod_v\Bigl(1-\frac{w_0}{w_v}\Bigr)\prod_k(S_k+P_k+w_0^k)^{f_k},$$
-? The part with the new variable | Each comparison with another line gives a factor $1-w_0/z$, and each part of the column gives a sum of powers. | | plan@proof3:3
+? The part with the new variable | Each comparison with another line gives a factor $1-w_0/z$, and each part of the column gives a sum of powers.
 which is
 ? A short step | This line only connects two formulas.
 $$\prod_k(S_k+P_k)^{f_k}\,\Bigl[\frac{f_1}{S_1+P_1}-S_{-1}-P_{-1}\Bigr].\tag{3.7}$$
 ? The bracket | Collect the terms with one $w_0$. The products give minus the sums of inverse variables, and the ones of the column give $f_1/(S_1+P_1)$. | Only the parts equal to 1 can supply a single $w_0$.
-So the integrand of the case $\epsilon=0$ is multiplied by the expression in brackets, and $\prod_k(S_k+P_k)^{f_k}=S_1^d\prod_kS_k^{b_k}\prod_k(1+P_k/S_k)^{f_k}$ as before with the new value of $d$. We use the notation of [18, Section 4]. After the substitution $w_v\to\bar zw_v$ with $\bar z=S_1/r$, the clusters contribute the factor $\bar z^{-(d-1)}$ and the bracket becomes $\bar z^{-1}D(w)$ with
+So the integrand of the case $\epsilon=0$ is multiplied by the expression in brackets, and $\prod_k(S_k+P_k)^{f_k}=S_1^d\prod_kS_k^{b_k}\prod_k(1+P_k/S_k)^{f_k}$ as before with the new value of $d$. We use the notation of [19, Section 4]. After the substitution $w_v\to\bar zw_v$ with $\bar z=S_1/r$, the clusters contribute the factor $\bar z^{-(d-1)}$ and the bracket becomes $\bar z^{-1}D(w)$ with
 ? One extra factor | So everything is as before, times the bracket. | The task is to understand this one factor.
 $$D(w)=\frac{f_1}{r+P_1(w)}-R_{-1}-P_{-1}(w),\qquad R_{-1}=\bar zS_{-1}.$$
 ? The factor D | The number of ones divided by about $r$, minus about $r$. | With $f_1=6000$ and $r=70$: $6000/70-70\approx15.7$.
-Thus $S_1^d\bar z^{-d}=r^d$, as before. If the number $\nu$ of exceptional labels is at most $N_{\min}/10$, then $R_{-1}=r(1+O(M^{-2/3}+\nu/r))$ by [18, Lemma 4.1], and on the paths of integration $P_{\pm1}=O(1)$. Since $f_1/r^2\to x_1/\gamma$ we obtain
-? The powers fit | The powers of the mean cancel and leave $r^d$. | | plan@proof3:4
+Thus $S_1^d\bar z^{-d}=r^d$, as before. If the number $\nu$ of exceptional labels is at most $N_{\min}/10$, then $R_{-1}=r(1+O(M^{-2/3}+\nu/r))$ by [19, Lemma 4.1], and on the paths of integration $P_{\pm1}=O(1)$. Since $f_1/r^2\to x_1/\gamma$ we obtain
+? The powers fit | The powers of the mean cancel and leave $r^d$.
 $$D(w)=r\Bigl(\frac{x_1}\gamma-1+o(1)\Bigr)\quad\text{for }\nu=0,\qquad|D(w)|\le Cr\quad\text{for }\nu\le N_{\min}/10 .$$
 ? Two facts about D | In the main region it is close to $r(x_1/\gamma-1)$. In the rest it is at most a constant times $r$. | It is positive for many ones and negative for few ones.
-The factor $D$ is therefore constant up to a factor $1+o(1)$ in the central region and at most a constant multiple of this value elsewhere, and the estimates of [18, Section 4.4] remain valid with $V_n$ multiplied by $r(x_1/\gamma-1)$. For $\nu>N_{\min}/10$ we expand (3.7) in powers of the $P_k$ as in [18, Section 4.1]. Only terms of degree at most $d$ in $w$ contribute. In the term with $f_1/(S_1+P_1)$ the exponent of $S_1+P_1$ is $f_1-1$. So the exponents of $S_1$ are at least $f_1-1-(d-1)=b_1\ge0$, and the other terms are of the same form as before. The additional factors are at most $n$ and $O(r)$, and they do not affect the estimate [18, (4.2)]. Hence (3.5) holds with the additional factor $r(x_1/\gamma-1)$ in $V_n$. It has the sign of $x_1-\gamma$, and its logarithm is $o(r)$.
-? The old estimates survive | A factor that is almost constant, and never much larger elsewhere, cannot upset the balance between centre and rest. | | plan@proof3:5
+The factor $D$ is therefore constant up to a factor $1+o(1)$ in the central region and at most a constant multiple of this value elsewhere, and the estimates of [19, Section 4.4] remain valid with $V_n$ multiplied by $r(x_1/\gamma-1)$. For $\nu>N_{\min}/10$ we expand (3.7) in powers of the $P_k$ as in [19, Section 4.1]. Only terms of degree at most $d$ in $w$ contribute. In the term with $f_1/(S_1+P_1)$ the exponent of $S_1+P_1$ is $f_1-1$. So the exponents of $S_1$ are at least $f_1-1-(d-1)=b_1\ge0$, and the other terms are of the same form as before. The additional factors are at most $n$ and $O(r)$, and they do not affect the estimate [19, (4.2)]. Hence (3.5) holds with the additional factor $r(x_1/\gamma-1)$ in $V_n$. It has the sign of $x_1-\gamma$, and its logarithm is $o(r)$.
+? The old estimates survive | A factor that is almost constant, and never much larger elsewhere, cannot upset the balance between centre and rest.
 ::
-If there are no clusters, then $\mathcal A$, the paths and the angles do not occur, and the theorem says that $\chi^{\Lambda_n}(\mu)$ has the sign of $x_1-\gamma$. This is the main result of [17]. If $\epsilon=0$, then (3.3) is [18, Theorem 3.5].
+If there are no clusters, then $\mathcal A$, the paths and the angles do not occur, and the theorem says that $\chi^{\Lambda_n}(\mu)$ has the sign of $x_1-\gamma$. This is the main result of [18]. If $\epsilon=0$, then (3.3) is [19, Theorem 3.5].
 ? The simplest rows | Without clusters the sign is just the sign of $x_1-\gamma$. | Count the ones, compare with $\gamma$, done.
 
 ## 3.2. The limit law
-? From one column to many | The formula deals with one sequence of columns. Now we ask for the share of all columns. | | landscape@3
+? From one column to many | The formula deals with one sequence of columns. Now we ask for the share of all columns.
 Let $\Gamma_k$ be the variables of Lemma 2.1, and put
-? The random landscape | Put the limit variables of Lemma 2.1 into the formula. | | landscape@3
+? The random landscape | Put the limit variables of Lemma 2.1 into the formula.
 $$h_\gamma(w)=\sum_{k\ge1}\Bigl(\frac{\Gamma_k}\gamma-1\Bigr)\frac{w^k}k,\qquad h=h_1 .\tag{3.8}$$
 ? The function | The random power series for the ratio $\gamma$. $h$ without index is the case $\gamma=1$. | For $\gamma=1$ each coefficient has the mean 0.
 For fixed data as above let $\mathcal{N}^+$ and $\mathcal{N}^-$ be the sets of all $g\in\mathcal{A}$ for which there are admissible paths for $(g,q_1),\dots,(g,q_p)$ such that $\prod_jC^{(m_j)}_{g_j}(\cos\theta_j)$ is positive and negative, respectively. These sets are open, and they are disjoint as a consequence of (3.3).
 ? Two sets of functions | $\mathcal N^-$ contains the landscapes for which the formula predicts a minus, $\mathcal N^+$ those with a plus. | The rest has no good path or a polynomial that is 0.
 :: Corollary 3.2 | status: full
-? The shares | The share of negative entries is at least the chance that the random landscape predicts a minus. | | dial@200,1
+? The shares | The share of negative entries is at least the chance that the random landscape predicts a minus.
 Let $\epsilon=0$, and let $\mu$ be a random partition of $n$ with $c$ colours. Then
-? The assumption | No part 1, and a random column with $c$ colours. | | colours@18,2
+? The assumption | No part 1, and a random column with $c$ colours.
 $$\liminf_{n\to\infty}\mathbb{P}\bigl(\pm\chi^{\Lambda_n}(\mu)>0\bigr)\ge\mathbb{P}(h_\gamma\in\mathcal{N}^\pm).$$
 ? Both signs at once | The statement holds for plus with $\mathcal N^+$ and for minus with $\mathcal N^-$. | If the two chances add up to almost 1, the sign law is known almost exactly.
 More precisely, by Skorokhod’s theorem the random partitions and the variables $\Gamma_k$ can be defined on one probability space such that almost surely, if $h_\gamma\in\mathcal{N}^\pm$, then for all large $n$ either $\pm\chi^{\Lambda_n}(\mu)>0$ or $\mu$ is not admissible.
 ? The same on one stage | One can build all random columns together with the limit variables, so that the counts really converge. Then the formula applies to each single outcome. | This trick is due to Skorokhod.
 ::
 :: Proof | status: full
-? The proof | Short, because the work is done. | | plan@master:4
-This is the proof of [18, Proposition 5.2], with Lemma 2.1 and Theorem 3.1 as the two ingredients.
+? The proof | Short, because the work is done.
+This is the proof of [19, Proposition 5.2], with Lemma 2.1 and Theorem 3.1 as the two ingredients.
 ? Two ingredients | The limit law of the counts and the master formula. | The first makes the column converge, the second reads off the sign.
 ::
 
 # 4. The angle as a random variable | The angle is random
 ? The angle is random | The sign depends on the angle of the highest point. A random column has a random angle. This section studies it. | At the end, a large multiple of the angle behaves like the pointer of a wheel of fortune.
 In this section $h=h_1$ is the random series (3.8), for a fixed number $c$ of colours. We write $a_k=\Gamma_k-1$, so that $wh'(w)=\sum_ka_kw^k$.
-? One function | From here to the end of the section only one random function appears. | | landscape@5
+? One function | From here to the end of the section only one random function appears.
 :: Proposition 4.1 | status: full
-? Good paths exist | For almost every random function every large enough ratio $q$ has a good path. | | passes@6
+? Good paths exist | For almost every random function every large enough ratio $q$ has a good path.
 Almost surely there is a number $q_*$ such that for every integer $q\ge q_*$ there is an admissible path for $(h,q)$.
 ? From some ratio on | The bound $q_*$ depends on the function. For most functions a moderate ratio is enough. | In our 200 samples, 162 had a good path at $q=5$.
 ::
 :: Proof | status: full
-? The proof | It is an old proof. One has to check that its assumptions hold. | | passes@6
-For $c=1$ this is [18, Proposition 7.2]. The proof uses the following properties of the variables $X_k$ in place of $\Gamma_k$. They are independent and identically distributed with mean $1$ and a density, they have positive variance and a finite fourth moment, $\log\mathbb{E} e^{u(X_k-1)}\le u^2$ for $|u|\le\frac12$, and $|\mathbb{E} e^{\mathrm i uX_k}|\le(1+c'u^2)^{-1/2}$ for some $c'>0$. The variable $\Gamma_k$ is the mean of $c$ independent exponential variables. Hence $\log\mathbb{E} e^{u(\Gamma_k-1)}=c(-\frac uc-\log(1-\frac uc))\le\frac{u^2}c$ for $|u|\le\frac12$ and $|\mathbb{E} e^{\mathrm i u\Gamma_k}|=(1+u^2/c^2)^{-c/2}\le(1+u^2/c^2)^{-1/2}$. The other properties are clear.
-? One colour | This case is a theorem of the earlier paper. | | passes@6
+? The proof | It is an old proof. One has to check that its assumptions hold.
+For $c=1$ this is [19, Proposition 7.2]. The proof uses the following properties of the variables $X_k$ in place of $\Gamma_k$. They are independent and identically distributed with mean $1$ and a density, they have positive variance and a finite fourth moment, $\log\mathbb{E} e^{u(X_k-1)}\le u^2$ for $|u|\le\frac12$, and $|\mathbb{E} e^{\mathrm i uX_k}|\le(1+c'u^2)^{-1/2}$ for some $c'>0$. The variable $\Gamma_k$ is the mean of $c$ independent exponential variables. Hence $\log\mathbb{E} e^{u(\Gamma_k-1)}=c(-\frac uc-\log(1-\frac uc))\le\frac{u^2}c$ for $|u|\le\frac12$ and $|\mathbb{E} e^{\mathrm i u\Gamma_k}|=(1+u^2/c^2)^{-c/2}\le(1+u^2/c^2)^{-1/2}$. The other properties are clear.
+? One colour | This case is a theorem of the earlier paper.
 ::
-Fix an integer $q\ge1$ and let $\mathcal{E}_q$ be the event that there is an admissible path for $(h,q)$. On $\mathcal{E}_q$ let $w=w(h)$ be a saddle point of such a path. To fix the choice we take the one of least modulus, which exists because the solutions of $wh'(w)=q$ have no accumulation point in the open disc and which is unique almost surely. (In fact all admissible paths for $(h,q)$ have the same saddle point, since (3.4) determines the height and by [18, Lemma 7.1] almost surely no two saddle points in the upper half-plane have the same height.) Put
+Fix an integer $q\ge1$ and let $\mathcal{E}_q$ be the event that there is an admissible path for $(h,q)$. On $\mathcal{E}_q$ let $w=w(h)$ be a saddle point of such a path. To fix the choice we take the one of least modulus, which exists because the solutions of $wh'(w)=q$ have no accumulation point in the open disc and which is unique almost surely. (In fact all admissible paths for $(h,q)$ have the same saddle point, since (3.4) determines the height and by [19, Lemma 7.1] almost surely no two saddle points in the upper half-plane have the same height.) Put
 ? The event | $\mathcal E_q$ is the event that a good path exists for the ratio $q$. | An event is a set of outcomes. Here: a set of random functions.
 $$\theta=\arg w,\qquad\beta=w^2h''(w)+q=\sum_{k\ge1}ka_kw^k .$$
 ? Angle and beta | $\theta$ is the angle of the point. $\beta$ measures how the slope changes there. | In terms of the coefficients: $\beta=\sum k\,a_kw^k$.
@@ -306,11 +335,11 @@ Conditionally on $(a_k)_{k\ge3}$, the law of $w$ on the event $\mathcal{E}_q$ is
 ? A density in the half-disc | Fix all random numbers except the first two. The position of the point then still has a law with a density. | So a curve or a single point is hit with chance 0.
 ::
 :: Proof | status: full
-? The proof | The trick is to turn the question around: which numbers put the point at a given place? | | solve@0.7,60
+? The proof | The trick is to turn the question around: which numbers put the point at a given place?
 Fix $(a_k)_{k\ge3}$ and put $R(w)=\sum_{k\ge3}a_kw^k$. For $w\in D^+$ the numbers $w$ and $w^2$ are linearly independent over $\mathbb{R}$. So there is exactly one pair $(a_1,a_2)=A(w)\in\mathbb{R}^2$ with $a_1w+a_2w^2=q-R(w)$, and $A$ is a real analytic map on $D^+$. If $N\subset D^+$ is a null set, then $A(N)$ is a null set, and $w(h)\in N$ implies $(a_1,a_2)\in A(N)$. Since $(a_1,a_2)$ has a density and is independent of $(a_k)_{k\ge3}$, this proves the first claim.
-? Freeze the rest | All numbers from the third on are fixed. They only add a known function $R$. | | solve@0.6,80
+? Freeze the rest | All numbers from the third on are fixed. They only add a known function $R$.
 Dividing the equation by $w$ and taking imaginary parts, we find $a_2=\operatorname{Im}((q-R(w))/w)/\operatorname{Im}w$. With this value of $a_2$ let
-? The second number | Divide the equation by $w$ and take imaginary parts. The first number drops out because it is real. | | solve@0.6,120
+? The second number | Divide the equation by $w$ and take imaginary parts. The first number drops out because it is real.
 $$\hat\beta(w)=q+a_2w^2+\sum_{k\ge3}(k-1)a_kw^k .$$
 ? The formula | Now $\hat\beta(w)$ depends only on the place $w$ and the frozen numbers. | The first number does not appear at all.
 It is a real analytic function on $D^+$, and $\beta=\hat\beta(w(h))$. For $w=\varrho e^{\mathrm i\theta}\to0$ we have $\operatorname{Im}(q/w)/\operatorname{Im}w=-q/\varrho^2$ and $\operatorname{Im}(R(w)/w)/\operatorname{Im}w=O(\varrho)$. Hence $\hat\beta(w)=q(1-e^{2\mathrm i\theta})+O(\varrho^3)$ and $\operatorname{Im}\hat\beta(w)=-q\sin2\theta+O(\varrho^3)$. So $\operatorname{Im}\hat\beta$ does not vanish identically. As $D^+$ is connected, its zero set is a null set, and the second claim follows from the first one and (4.1). Note that $\beta\ne0$ by the nondegeneracy of the maximum.
@@ -321,60 +350,60 @@ It is a real analytic function on $D^+$, and $\beta=\hat\beta(w(h))$. For $w=\va
 Let $g(\varphi,h)$ be bounded, measurable, $2\pi$-periodic and Riemann integrable in $\varphi$. Then
 ? The test function | $g$ may depend on the pointer $\varphi$ and on the whole function $h$. | For us $g$ will be 1 if a product of two sines is negative and 0 otherwise.
 $$\mathbb{E}\bigl[1_{\mathcal{E}_q}g(N\theta,h)\bigr]\longrightarrow\mathbb{E}\Bigl[1_{\mathcal{E}_q}\frac1{2\pi}\int_0^{2\pi}g(\varphi,h)\,\mathrm d\varphi\Bigr]\qquad(N\to\infty).$$
-? The limit | In the limit the pointer is replaced by an average over the whole circle. | | spin@60
+? The limit | In the limit the pointer is replaced by an average over the whole circle.
 ::
 !spin | A large multiple of an angle is evenly spread.
 ? The wheel | Increase $N$ and watch the bars level out.
 :: Proof | status: full
-? The proof | It is a classical lemma about fast waves. | | spin@25
+? The proof | It is a classical lemma about fast waves.
 Condition on $(a_k)_{k\ge3}$. On $\mathcal{E}_q$ the function $h$ is determined by $w$, because $(a_1,a_2)=A(w)$, and $w$ has a density by Lemma 4.2. For $g=e^{\mathrm i\ell\varphi}G(h)$ with $G$ bounded and an integer $\ell\ne0$ the claim is therefore the Riemann–Lebesgue lemma in the variable $\theta$, followed by dominated convergence. The general case follows by approximation. For each $h$ there are trigonometric polynomials below and above $g(\cdot,h)$ whose integrals differ by less than a given $\eta$, and they can be chosen measurably, for instance as Fejér means of step functions, up to an event of small probability on which the degrees are not bounded.
-? Freeze again | All numbers from the third on are fixed once more. | | solve@0.7,60
+? Freeze again | All numbers from the third on are fixed once more.
 ::
 
 # 5. Rows with prescribed sign laws | Building the rows
 ? Building the rows | Now rows with a chosen share of minus signs are built. | This proves the first two theorems.
 :: Proposition 5.1 | status: full
-? Up to a small error | The proposition reaches each share with an error as small as you like. | | dial@100,1
+? Up to a small error | The proposition reaches each share with an error as small as you like.
 Let $c\ge1$ and $a\in[0,1]$. For every $\eta>0$ there are data as in Section 3 with $\epsilon=0$ and $p=2$ such that, for a random partition $\mu$ of $n$ with $c$ colours,
-? Any number of colours | The statement holds for each $c$. That will be used for the other groups. | | dial@100,1
+? Any number of colours | The statement holds for each $c$. That will be used for the other groups.
 $$\liminf_{n\to\infty}\mathbb{P}(\chi^{\Lambda_n}(\mu)<0)\ge a-\eta,\qquad\liminf_{n\to\infty}\mathbb{P}(\chi^{\Lambda_n}(\mu)>0)\ge1-a-\eta .$$
 ? Both shares | At least $a$ minus signs and at least $1-a$ plus signs, up to the error. | The two shares add up to 1. So there is no room left for zeros.
 ::
 :: Proof | status: full
-? The proof | The dial $b$ sets the share, the switch $m$ exchanges the signs. | | plan@rows5:0
+? The proof | The dial $b$ sets the share, the switch $m$ exchanges the signs.
 Let $0<\eta'<1$. By Proposition 4.1 we can fix an integer $q$ with $\mathbb{P}(\mathcal{E}_q)>1-\eta'$. For $x\in\mathbb{R}$ let $t(x)=\frac1\pi\operatorname{dist}(x,2\pi\mathbb{Z})$. If $U$ is uniformly distributed modulo $2\pi$, then
-? A good path for most columns | Fix a ratio $q$ for which a good path exists with a chance very close to 1. | | passes@6
+? A good path for most columns | Fix a ratio $q$ for which a good path exists with a chance very close to 1.
 $$\mathbb{P}\bigl(\sin U\sin(U+x)<0\bigr)=t(x).\tag{5.1}$$
 ? How often two sines differ | Two sines with the shift $x$ have opposite signs with the chance $t(x)$. | A shift of $60^\circ$ gives one third.
 Put $\Psi(b)=\mathbb{E}[1_{\mathcal{E}_q}t(b\theta')]$ for $b\ge0$. This is a continuous function with $\Psi(0)=0$. Since $\theta'\ne0$ almost surely on $\mathcal{E}_q$, the mean of $t(b\theta')$ over $0\le b\le B$ tends to $\frac12$ for $B\to\infty$. By dominated convergence the means of $\Psi$ tend to $\frac12\mathbb{P}(\mathcal{E}_q)$. Hence $\Psi$ takes every value in $[0,\frac12\mathbb{P}(\mathcal{E}_q))$.
 ? The mean over all columns | $\Psi(b)$ is the average of the tent function at $b\theta'$. | Each column has its own speed $\theta'$.
 For $b>0$, $m\in\{1,3\}$ and large integers $N$ we consider the two clusters
-? Choose three things | A dial $b$, a switch $m$ that is 1 or 3, and a large whole number $N$. | | dial@250,3
+? Choose three things | A dial $b$, a switch $m$ that is 1 or 3, and a large whole number $N$.
 $$(q_1,m_1,g_1)=\Bigl(q+\frac bN,\,1,\,N-1\Bigr),\qquad(q_2,m_2,g_2)=(q,\,m,\,N-m).\tag{5.2}$$
 ? The two clusters | The first has a ratio that is larger by the tiny amount $b/N$, with two lines and the shift $N-1$. The second has $2m$ lines and the shift $N-m$. | With $b=50$ and $N=1000$ the ratios differ by $0.05$.
 On $\mathcal{E}_q$ there is an admissible path for $(h,q)$ with angle $\theta$. By stability, for almost every sample in $\mathcal{E}_q$ and all large $N$ there is also one for $(h,q+b/N)$, with an angle $\theta_N=\theta+b\theta'/N+O(N^{-2})$, where the constant depends on the sample. The first cluster contributes the sign of $\sin(N\theta_N)=\sin(N\theta+b\theta'+O(1/N))$.
-? First angle | For the ratio $q$ there is a good path with the angle $\theta$. | | drift@40,20
+? First angle | For the ratio $q$ there is a good path with the angle $\theta$.
 *The case $m=1$.* The second cluster contributes the sign of $\sin(N\theta)$. By Lemma 4.3 and (5.1) the probability that both paths exist and that the product of the two signs is negative tends to $\Psi(b)$ for $N\to\infty$, and the probability that it is positive tends to $\mathbb{P}(\mathcal{E}_q)-\Psi(b)$. Here the error $O(1/N)$ in the argument may be neglected, because $N\theta+b\theta'$ is asymptotically equidistributed modulo $\pi$.
-? The second sign | With the switch at 1 the second sign is that of $\sin(N\theta)$. | | drift@100,40
-*The case $m=3$.* By the proof of [18, Lemma 8.1], $C^{(3)}_{N-3}(\cos\theta)$ and $\sin(N\theta)$ have opposite signs if $N\sin\theta>\sqrt6$ and $|\sin N\theta|>6/(N\sin^2\theta)$. The probability that this fails on $\mathcal{E}_q$ tends to $0$. So the roles of the signs are interchanged. The product is negative with probability $\mathbb{P}(\mathcal{E}_q)-\Psi(b)+o(1)$ and positive with probability $\Psi(b)+o(1)$.
+? The second sign | With the switch at 1 the second sign is that of $\sin(N\theta)$.
+*The case $m=3$.* By the proof of [19, Lemma 8.1], $C^{(3)}_{N-3}(\cos\theta)$ and $\sin(N\theta)$ have opposite signs if $N\sin\theta>\sqrt6$ and $|\sin N\theta|>6/(N\sin^2\theta)$. The probability that this fails on $\mathcal{E}_q$ tends to $0$. So the roles of the signs are interchanged. The product is negative with probability $\mathbb{P}(\mathcal{E}_q)-\Psi(b)+o(1)$ and positive with probability $\Psi(b)+o(1)$.
 ? The switch | With six lines the polynomial has the opposite sign, unless the sine is close to 0. | The reason: $C^{(3)}$ is an eighth of the second derivative of $C^{(1)}$, and a wave curves against itself.
 Choose $m=1$ if $a\le\frac12$ and $m=3$ if $a>\frac12$, then $b>0$ such that $\Psi(b)$ differs from $\min(a,1-a)$ by less than $\eta'$, and finally $N$. For the sets $\mathcal{N}^\pm$ that belong to these data we obtain
 ? Set the machine | For shares up to one half leave the switch at 1. For larger ones set it to 3. Then turn the dial, and at last choose $N$. | For $a=0.8$: $m=3$ and $\Psi(b)=0.2$.
 $$\mathbb{P}(h\in\mathcal{N}^-)>a-4\eta',\qquad\mathbb{P}(h\in\mathcal{N}^+)>1-a-4\eta' .$$
 ? Both chances | At least $a$ minus $4\eta'$ and at least $1-a$ minus $4\eta'$. | The errors come from missing paths, from the dial and from finite $N$.
 The sets $\mathcal{N}^\pm$ are open and $h_\gamma\to h$ in $\mathcal{A}$ almost surely for $\gamma\to1$. By Fatou’s lemma both inequalities remain true with $h_\gamma$ in place of $h$, if $\gamma<1$ is close enough to $1$. We fix such a $\gamma$. Corollary 3.2 completes the proof with $\eta=4\eta'$.
-? From ratio 1 to a ratio below 1 | The core needs a ratio $\gamma$ below 1. For $\gamma$ close to 1 the landscapes are almost the same, and the sets are open. | | landscape@5
+? From ratio 1 to a ratio below 1 | The core needs a ratio $\gamma$ below 1. For $\gamma$ close to 1 the landscapes are almost the same, and the sets are open.
 ::
 !drift | Two ratios, two pointers.
 ? A tiny difference becomes visible | The multiplication by $N$ turns a small shift into a fixed one.
 :: Proof = Proof of Theorem 1.1 | status: full
-? Proof of the first theorem | Two parts: the shares, then even and odd columns. | | plan@rows5:4
+? Proof of the first theorem | Two parts: the shares, then even and odd columns.
 The first statement follows from Proposition 5.1 for $c=1$ and a sequence $\eta\to0$ by a diagonal argument. For the second statement we show that for the rows of Proposition 5.1
 ? Remove the error | Take smaller and smaller errors, and change from one recipe to the next slowly enough. | For $n$ up to some size use the error 10%, then 5%, and so on.
 $$\mathbb{E}\bigl[\operatorname{sgn}(\mu)\,\phi(\mu)\bigr]\longrightarrow0,\qquad\phi(\mu)=1\{\chi^{\Lambda_n}(\mu)<0\},\tag{5.3}$$
 ? What has to be shown | The sign of the column and the event of a minus entry are nearly independent. | $\phi$ is 1 if the entry is negative, and 0 otherwise.
 up to an error $O(\eta)$. Since almost exactly half of the classes are even, this means that the proportion of negative entries is the same for both parities up to $O(\eta)$. The same argument applies to the positive entries.
-? Up to a small error | As always, the error can be made as small as you like. | | -
+? Up to a small error | As always, the error can be made as small as you like.
 By Corollary 3.2 the variable $\phi(\mu)$ differs from $1\{h_\gamma\in\mathcal{N}^-\}$ with probability at most $O(\eta)+o(1)$ under a suitable coupling, and the latter can be approximated in $L^1$ by $G(\Gamma_1,\dots,\Gamma_\ell)$ with a bounded continuous function $G$. So it suffices to consider $\phi(\mu)=G(f_1/s_n,\dots,\ell f_\ell/s_n)$. Let $j>\ell$ be fixed. Condition on all multiplicities except $f_j$ and $f_{2j}$. Then $f_j+2f_{2j}=m$ is fixed as well, and the pair is uniformly distributed on the $\lfloor m/2\rfloor+1$ solutions, with $f_{2j}\in\{0,\dots,\lfloor m/2\rfloor\}$. If $f_{2j}$ increases by $1$, then $f_j$ decreases by $2$, and $\operatorname{sgn}(\mu)=(-1)^{\sum(k-1)f_k}$ changes. Therefore the conditional expectation of $\operatorname{sgn}(\mu)$ is at most $1/(\lfloor m/2\rfloor+1)$ in absolute value. This tends to $0$ in probability, since $f_j\to\infty$ in probability, while $\phi(\mu)$ is fixed by the condition.
 ? Only a few sizes matter | Up to a small error, the event depends on the counts of finitely many small sizes. | A power series is nearly determined by its first coefficients.
 ::
@@ -382,32 +411,32 @@ By Corollary 3.2 the variable $\phi(\mu)$ differs from $1\{h_\gamma\in\mathcal{N
 ? Alternating signs | Each step exchanges two parts for one of double size.
 
 # 6. Other groups | Other groups
-? Other groups | The rows of the symmetric group are carried over to other groups. | | plan@groups6:0
+? Other groups | The rows of the symmetric group are carried over to other groups.
 :: Proof = Proof of Theorem 1.2 | status: full
-? Proof of the second theorem | Three families, one paragraph for each. | | plan@groups6:0
-*Alternating groups.* Let $\lambda\vdash n$ be different from its conjugate. Then the restriction of $\chi^\lambda$ to $\mathfrak{A}_n$ is irreducible. The classes of $\mathfrak{A}_n$ are the even classes of $\mathfrak{S}_n$, except that the classes whose cycle type has distinct odd parts split into two. The number of these is at most the number of partitions into distinct parts, which is $e^{O(\sqrt n)}$ with a smaller constant in the exponent than $p(n)$. Hence it is $o(p(n))$, and the sign law of the restriction is $o(1)$ away from the sign law of $(\chi^\lambda(\mu))_{\mu\text{ even}}$. The partitions in Theorem 1.1 have $o(\sqrt n)$ parts and are not self-conjugate. For zeros let $\lambda$ be a partition with $p_0(\mathsf{L}^\lambda)\to1$, which exists by [18, Theorem 1.2]. If $\lambda=\lambda'$, we use one of the two constituents of the restriction. On classes that do not split both have the value $\frac12\chi^\lambda(\mu)$.
+? Proof of the second theorem | Three families, one paragraph for each.
+*Alternating groups.* Let $\lambda\vdash n$ be different from its conjugate. Then the restriction of $\chi^\lambda$ to $\mathfrak{A}_n$ is irreducible. The classes of $\mathfrak{A}_n$ are the even classes of $\mathfrak{S}_n$, except that the classes whose cycle type has distinct odd parts split into two. The number of these is at most the number of partitions into distinct parts, which is $e^{O(\sqrt n)}$ with a smaller constant in the exponent than $p(n)$. Hence it is $o(p(n))$, and the sign law of the restriction is $o(1)$ away from the sign law of $(\chi^\lambda(\mu))_{\mu\text{ even}}$. The partitions in Theorem 1.1 have $o(\sqrt n)$ parts and are not self-conjugate. For zeros let $\lambda$ be a partition with $p_0(\mathsf{L}^\lambda)\to1$, which exists by [19, Theorem 1.2]. If $\lambda=\lambda'$, we use one of the two constituents of the restriction. On classes that do not split both have the value $\frac12\chi^\lambda(\mu)$.
 ? A diagram that is not its own mirror image | The mirror image of a diagram exchanges rows and columns. | $(4,1)$ and $(2,1,1,1)$ are mirror images. $(3,1,1)$ is its own.
-*Wreath products.* Let $c$ be the number of conjugacy classes of $G$. The classes of $G\wr\mathfrak{S}_n$ are indexed by the $c$-tuples of partitions of total size $n$, see [9, Section 4.2], and the image in $\mathfrak{S}_n$ of an element of the class $(\mu^{(1)},\dots,\mu^{(c)})$ has the cycle type $\mu$ that is composed of the parts of all $\mu^{(i)}$. So for a uniformly chosen class $\mu$ is a random partition with $c$ colours. The inflation of $\chi^\lambda$ along the surjection $G\wr\mathfrak{S}_n\to\mathfrak{S}_n$ is irreducible, and its value on this class is $\chi^\lambda(\mu)$. Hence the first claim follows from Proposition 5.1 for this $c$. If $\lambda$ is a $4$-core of $n$, which exists by [5], then $\chi^\lambda(\mu)=0$ whenever $f_4(\mu)>0$, and this has probability $1-o(1)$ by Lemma 2.1.
+*Wreath products.* Let $c$ be the number of conjugacy classes of $G$. The classes of $G\wr\mathfrak{S}_n$ are indexed by the $c$-tuples of partitions of total size $n$, see [10, Section 4.2], and the image in $\mathfrak{S}_n$ of an element of the class $(\mu^{(1)},\dots,\mu^{(c)})$ has the cycle type $\mu$ that is composed of the parts of all $\mu^{(i)}$. So for a uniformly chosen class $\mu$ is a random partition with $c$ colours. The inflation of $\chi^\lambda$ along the surjection $G\wr\mathfrak{S}_n\to\mathfrak{S}_n$ is irreducible, and its value on this class is $\chi^\lambda(\mu)$. Hence the first claim follows from Proposition 5.1 for this $c$. If $\lambda$ is a $4$-core of $n$, which exists by [6], then $\chi^\lambda(\mu)=0$ whenever $f_4(\mu)>0$, and this has probability $1-o(1)$ by Lemma 2.1.
 ? The colours | One colour for each class of $G$. | For a group with two elements: two colours.
 *Type $D$.* The group $W(D_n)$ is the subgroup of index two in $W(B_n)$ that consists of the elements with an even number of negative cycles. It maps onto $\mathfrak{S}_n$, so the inflations are irreducible. The classes of $W(B_n)$ are indexed by pairs $(\mu^+,\mu^-)$, where $\mu^-$ contains the lengths of the negative cycles. The classes of $W(D_n)$ are those with an even number $\ell(\mu^-)$ of negative cycles, except that the classes with $\mu^-=\emptyset$ and only even parts in $\mu^+$ split into two [4]. There are at most $p(n)=o(p_2(n))$ such classes. For a uniform pair let $\mu$ be the union. Conditionally on $\mu$ the numbers $f_k(\mu^-)$ are independent and uniformly distributed on $\{0,\dots,f_k(\mu)\}$, because all pairs with union $\mu$ are equally likely. Consequently
 ? Half of type B | Type $D$ keeps only elements with an even number of negative cycles. | A cycle is negative if the product of its signs is $-1$.
 $$\bigl|\mathbb{E}\bigl[(-1)^{\ell(\mu^-)}\,\big|\,\mu\bigr]\bigr|=\prod_k\frac{1\{f_k(\mu)\text{ even}\}}{f_k(\mu)+1}\le\frac1{f_1(\mu)+1},$$
 ? The mean sign | For each length the alternating signs add up to 0 or 1. So the mean is a product of small fractions. | $f_1=4$ and $f_2=2$: $\tfrac15\cdot\tfrac13=\tfrac1{15}$.
 which tends to $0$ in probability. So the parity of $\ell(\mu^-)$ is asymptotically independent of $\mu$, and the sign law of the inflation is the same on $W(D_n)$ and on $W(B_n)$ up to $o(1)$.
-? It vanishes | A random column has many ones. | | halves@12,3
+? It vanishes | A random column has many ones.
 ::
 !halves | Positive and negative cycles.
 ? A chessboard of signs | The plus and minus fields nearly cancel.
 
 # 7. Columns | The columns
-? The columns | Now the columns of the symmetric groups. | | plan@cols7:0
+? The columns | Now the columns of the symmetric groups.
 Part (i) of Theorem 1.3 follows from $\chi^{\lambda'}(\mu)=\operatorname{sgn}(\mu)\chi^\lambda(\mu)$. Indeed, if $\mu$ is odd, the involution $\lambda\mapsto\lambda'$ exchanges the positive and the negative entries of the column. The rest of this section is devoted to the parts (ii) and (iii).
-? Part one | Mirror the diagram: the entry is multiplied by the sign of the column. | | mirror@5,1,1
+? Part one | Mirror the diagram: the entry is multiplied by the sign of the column.
 
 ## 7.1. Normalised characters
-? A better scale | The entries themselves are astronomically large. After division by the first entry of the row they can be handled. | | contents@7,4
+? A better scale | The entries themselves are astronomically large. After division by the first entry of the row they can be handled.
 For partitions $\lambda\vdash n$ and $\rho$ with $|\rho|\le n$ let
-? The definition begins | $\lambda$ is a row, $\rho$ a few cycles. | | contents@7,4
+? The definition begins | $\lambda$ is a row, $\rho$ a few cycles.
 $$\Sigma_\rho(\lambda)=n(n-1)\cdots(n-|\rho|+1)\,\frac{\chi^\lambda(\rho,1^{n-|\rho|})}{\chi^\lambda(1^n)}$$
 ? The normalised entry | Divide the entry by the dimension and multiply by the number of ways to place $\lvert\rho\rvert$ points in order. | $n=7$, $\rho=(2)$: the factor is $7\cdot6=42$.
 and $\Sigma_k=\Sigma_{(k)}$. The partition $\rho$ may have parts equal to $1$. In particular $\Sigma_1(\lambda)=n$. The signs of $\Sigma_\rho(\lambda)$ and $\chi^\lambda(\rho,1^{n-|\rho|})$ agree. Define the weight
@@ -417,9 +446,9 @@ $$\operatorname{wt}(\rho)=\frac{|\rho|+\ell(\rho)}2-\frac{e(\rho)}4,\tag{7.1}$$
 where $e(\rho)$ is the number of even parts of $\rho$. We will see that $\Sigma_\rho$ has the order of magnitude $n^{\operatorname{wt}(\rho)}$ for a typical $\lambda$.
 ? Even parts | $e(\rho)$ counts the even cycles. | $e(4,3,2)=2$.
 :: Lemma 7.1 | status: full
-? Products instead of types | The number for several cycles is almost the product of the numbers for the single cycles. | | overlap
+? Products instead of types | The number for several cycles is almost the product of the numbers for the single cycles.
 For every $\rho=(\rho_1,\dots,\rho_l)$ there is an identity
-? For every type | $\rho$ is any list of cycle lengths. | | overlap
+? For every type | $\rho$ is any list of cycle lengths.
 $$\Sigma_\rho=\prod_i\Sigma_{\rho_i}+\sum_\tau c_\tau\prod_i\Sigma_{\tau_i}$$
 ? The identity | Product of the single cycles, plus a finite correction. | $\Sigma_{2,2}=\Sigma_2^2-4\Sigma_3-2\Sigma_{1,1}$.
 on the set of all partitions, with finitely many partitions $\tau$ and integers $c_\tau$ that depend only on $\rho$, and with $\operatorname{wt}(\tau)\le\operatorname{wt}(\rho)-\frac12$ for all $\tau$.
@@ -428,17 +457,17 @@ on the set of all partitions, with finitely many partitions $\tau$ and integers 
 !overlap | What happens when two cycles meet.
 ? The product rule | Only the first case has the full weight.
 :: Proof | status: full
-? The proof | Multiply two cycles and look at the points they share. | | overlap
-By induction on $|\rho|+\ell(\rho)$ it suffices to show that $\Sigma_k\Sigma_\sigma=\Sigma_{(k)\cup\sigma}+\sum_\tau c_\tau\Sigma_\tau$ with $\operatorname{wt}(\tau)\le\operatorname{wt}((k)\cup\sigma)-\frac12$. By the multiplication rule for partial permutations of Ivanov and Kerov [8], the product $\Sigma_k\Sigma_\sigma$ is the sum of the functions $\Sigma_\tau$ over all partial bijections between the support of a $k$-cycle and the support of a permutation of cycle type $\sigma$. Here $\tau$ is the cycle type of the product of the two permutations on the union of the supports after identification, and fixed points in this union are counted as parts $1$. The empty bijection gives $\Sigma_{(k)\cup\sigma}$.
+? The proof | Multiply two cycles and look at the points they share.
+By induction on $|\rho|+\ell(\rho)$ it suffices to show that $\Sigma_k\Sigma_\sigma=\Sigma_{(k)\cup\sigma}+\sum_\tau c_\tau\Sigma_\tau$ with $\operatorname{wt}(\tau)\le\operatorname{wt}((k)\cup\sigma)-\frac12$. By the multiplication rule for partial permutations of Ivanov and Kerov [9], the product $\Sigma_k\Sigma_\sigma$ is the sum of the functions $\Sigma_\tau$ over all partial bijections between the support of a $k$-cycle and the support of a permutation of cycle type $\sigma$. Here $\tau$ is the cycle type of the product of the two permutations on the union of the supports after identification, and fixed points in this union are counted as parts $1$. The empty bijection gives $\Sigma_{(k)\cup\sigma}$.
 ? One cycle at a time | It is enough to multiply with one more cycle. | Then repeat until all cycles are used.
 Suppose that $m\ge1$ points are identified and that they meet exactly $c\ge1$ cycles of $\sigma$, of total length $B$. The other cycles are not changed. The $k$-cycle and these $c$ cycles act transitively on $N=k+B-m$ points. They have $1+(N-k)$ and $c+(N-B)$ cycles on this set. Let $u$ be the number of cycles of the product. The Riemann–Hurwitz inequality for transitive factorisations says that $(1+N-k)+(c+N-B)+u\le N+2$, and hence $u\le1+m-c$. The number $|\rho|+\ell(\rho)$ for the part that changes was $k+B+1+c$ and becomes $N+u\le k+B+1-c$. So it drops by at least $2c$. The number of even cycles drops by at most $1+c$. The weight therefore drops by at least $c-\frac{1+c}4\ge\frac12$.
-? Something shared | $m$ points are identified. They lie on $c$ cycles of the second permutation, with $B$ points in all. | | overlap
+? Something shared | $m$ points are identified. They lie on $c$ cycles of the second permutation, with $B$ points in all.
 ::
 
 ## 7.2. Moments of the diagram
-? From diagrams to moments | The next numbers describe the shape of the diagram. | | sides@3
+? From diagrams to moments | The next numbers describe the shape of the diagram.
 We regard the Young diagram of $\lambda$ as the region $D_\lambda=\{(x,y):0\le y<\ell(\lambda),\ 0\le x\le\lambda_{\lfloor y\rfloor+1}\}$ and put
-? The diagram as a region | Draw the diagram in the plane, with one unit square for each box. | | sides@3
+? The diagram as a region | Draw the diagram in the plane, with one unit square for each box.
 $$P_j(\lambda)=(j-1)\iint_{D_\lambda}(x-y)^{j-2}\,\mathrm d x\,\mathrm d y\qquad(j\ge2).\tag{7.2}$$
 ? The moments | Integrate a power of $x-y$ over the region. Points to the right of the diagonal count positive, points below it negative for odd powers. | $P_3$ is twice the integral of $x-y$.
 So $P_2=n$. Conjugation of $\lambda$ changes the sign of $P_j$ for odd $j$ and leaves $P_j$ unchanged for even $j$. The Cauchy transform $G_\lambda$ of Kerov’s transition measure of $\lambda$ is given by $\log(zG_\lambda(z))=\sum_{j\ge2}P_jz^{-j}$, and its free cumulants are
@@ -450,126 +479,126 @@ where $[z^{-i}]$ denotes the coefficient of $z^{-i}$. By a theorem of Kerov and 
 Let $y(t)=-\alpha^{-1}\log(1-e^{-\alpha t})$ for $t>0$, which describes the limit shape (1.3), and let
 ? The limit shape again | Now the same is done for the limit curve. | $y(t)$ is the height of the curve at $t$.
 $$\pi_j=(j-1)\int_0^\infty\int_0^{y(t)}(t-u)^{j-2}\,\mathrm d u\,\mathrm d t .\tag{7.4}$$
-? Moments of the curve | The same integral as before, with the region under the curve. | | logistic@0
+? Moments of the curve | The same integral as before, with the region under the curve.
 Then $\pi_2=1$, and $\pi_j=0$ for odd $j$ by symmetry. Let $G$ be the Cauchy transform of the transition measure of the limit shape, so that $\log(zG(z))$ has the asymptotic expansion $\sum_j\pi_jz^{-j}$, and let $R_j$ be its free cumulants. For $k\ge1$ let $Q_k$ be the polynomial part of the asymptotic expansion of $G(z)^{-k}$ at infinity. It is an even or odd polynomial of degree $k$ according to the parity of $k$. Put
-? The first values | The area is 1, and odd moments vanish because the curve is symmetric. | | logistic@0
+? The first values | The area is 1, and odd moments vanish because the curve is symmetric.
 !limitshape | A random diagram looks like the limit curve.
 ? Order from chance | Draw several diagrams with 1500 boxes.
 $$\phi_k(t)=\int_0^tQ_k'(v-y(v))\,\mathrm d v,\qquad\operatorname{Cov}(\mathcal{G}_k,\mathcal{G}_l)=\int_0^\infty\phi_k(t)\phi_l(t)\frac{e^{-\alpha t}}{(1-e^{-\alpha t})^2}\,\mathrm d t\tag{7.5}$$
 ? The covariance | $\phi_k$ is an integral along the curve. The covariance is an integral of a product of two such functions with a weight. | The weight is the variance of the number of parts of size $t\sqrt n$, suitably scaled.
 for even $k,l$. The integral converges because $\phi_k(t)=O(t(1+|\log t|)^{k-1})$ for $t\to0$. It defines a positive semidefinite form, and the variance of $\mathcal{G}_k$ is positive because $\phi_k$ does not vanish identically.
-? The integral is finite | Near 0 the weight is large like $1/t^2$, but $\phi_k\phi_l$ is small like $t^2$ times logarithms. | | -
+? The integral is finite | Near 0 the weight is large like $1/t^2$, but $\phi_k\phi_l$ is small like $t^2$ times logarithms.
 :: Proposition 7.2 | status: full
-? The limit law for single cycles | This proposition contains the whole randomness of the columns. | | plan@moments:0
+? The limit law for single cycles | This proposition contains the whole randomness of the columns.
 Let $\lambda$ be uniformly distributed on the partitions of $n$. For odd $k$ we have $n^{-(k+1)/2}\Sigma_k(\lambda)\to R_{k+1}$ in probability. For even $k$ the variables $n^{-(k+1)/2+1/4}\Sigma_k(\lambda)$ converge jointly in distribution to the Gaussian variables $\mathcal{G}_k$ with the covariance (7.5).
-? A random row | Every partition of $n$ is equally likely. | | limitshape@1000
+? A random row | Every partition of $n$ is equally likely.
 ::
 :: Proof | status: full
-? The proof | Three steps. | | plan@moments:0
+? The proof | Three steps.
 *Step 1: reduction to the moments.* Suppose we know that
-? First step | Replace cycle numbers by moments of the diagram. | | plan@moments:0
+? First step | Replace cycle numbers by moments of the diagram.
 $$n^{-j/2}P_j\to\pi_j\ (j\text{ even}),\qquad\bigl(n^{-j/2+1/4}P_j\bigr)_{j\text{ odd}}\Rightarrow(\hat{\mathcal{G}}_j)_{j\text{ odd}},\tag{7.6}$$
-? What we need | Even moments converge to fixed numbers, odd ones to a Gaussian vector on a smaller scale. | | sides@3
+? What we need | Even moments converge to fixed numbers, odd ones to a Gaussian vector on a smaller scale.
 in probability and in distribution, respectively, with a centred Gaussian sequence $\hat{\mathcal{G}}_j$. By (7.3) and homogeneity $n^{-(k+1)/2}R_{k+1}(\lambda)\to R_{k+1}$ for odd $k$. For even $k$ every monomial in (7.3) contains an odd number of factors $P_j$ with odd $j$. Those with at least three such factors are smaller than the others by a factor $O_P(n^{-1/2})$. The terms with one such factor give
-? Two kinds of convergence | In probability means: close to a number. In distribution means: with nearly the same law. | | -
+? Two kinds of convergence | In probability means: close to a number. In distribution means: with nearly the same law.
 $$n^{-(k+1)/2+1/4}R_{k+1}(\lambda)=\sum_{j\text{ odd}}e_{k,k+1-j}\,n^{-j/2+1/4}P_j+o_P(1),$$
 ? A linear formula | So the cumulant is a fixed combination of odd moments, up to a small error. | A linear combination of Gaussian numbers is Gaussian.
 where $e_{k,i}$ is the coefficient of $z^{k-i}$ in the expansion of $G(z)^{-k}$. Finally, a monomial of degree $i\le k-1$ in the remaining part of $\Sigma_k$ is $O_P(n^{i/2})$, and $O_P(n^{i/2-1/4})$ if $k$ is even, since then it contains a cumulant of odd index. So $\Sigma_k$ may be replaced by $R_{k+1}(\lambda)$.
-? The coefficients | They are coefficients of the power of $G$ from above. | | -
+? The coefficients | They are coefficients of the power of $G$ from above.
 *Step 2: independent multiplicities.* Let $q=e^{-\alpha/\sqrt n}$ and let $f_1,f_2,\dots$ be independent with $\mathbb{P}(f_i\ge m)=q^{im}$. Denote this probability measure on the set of all partitions by $\mathbb{P}^*$. It gives each partition $\lambda$ a probability proportional to $q^{|\lambda|}$. Conditionally on $|\lambda|=n$ it is the uniform measure, and it is invariant under conjugation. For $x\ge0$ let $N(x)=\sum_{i>x}f_i$ be the length of the column of the diagram above $x$, let $\bar N(x)=\mathbb{E}^*N(x)$ and $\delta(x)=N(x)-\bar N(x)$. For every $l\ge1$ there are constants such that, for $x\ge0$,
-? Second step | Study the diagram without fixing its size. | | boltzmann@100
+? Second step | Study the diagram without fixing its size.
 $$\bar N(x)\le C\sqrt n\,\log(n+2)\,e^{-cx/\sqrt n},\qquad\mathbb{E}^*\delta(x)^{2l}\le C_l\Bigl(\frac n{x+1}\Bigr)^le^{-cx/\sqrt n}.\tag{7.7}$$
 ? Mean and deviation | The mean height is at most $\sqrt n$ times a logarithm, and the deviation is about $\sqrt{n/x}$. Both fall off exponentially. | At $x=\sqrt n$ the deviation is about $n^{1/4}$.
 The first bound follows from $\mathbb{E}^*f_i=q^i/(1-q^i)$. For the second we use Rosenthal’s inequality and $\mathbb{E}^*|f_i-\mathbb{E}^*f_i|^{2l}\le C_l(\sqrt n/i)^{2l}e^{-ci/\sqrt n}$ for $i\le\sqrt n$, with a corresponding bound for larger $i$.
 ? The first bound | Add the means of all counts beyond $x$. | $\mathbb E f_i=q^i/(1-q^i)$ is the mean of a geometric law.
 We have $P_j=(j-1)\int_0^\infty\int_0^{N(x)}(x-u)^{j-2}\,\mathrm d u\,\mathrm d x$. Taylor expansion of the inner integral at $N(x)=\bar N(x)$ yields
-? The moments again | The moment is an integral over the columns of the diagram. | | sides@3
+? The moments again | The moment is an integral over the columns of the diagram.
 $$P_j=\mathrm{const}+L_j+E_j,\qquad L_j=(j-1)\int_0^\infty(x-\bar N(x))^{j-2}\delta(x)\,\mathrm d x=\sum_{i\ge1}(f_i-\mathbb{E}^*f_i)A_j(i),\tag{7.8}$$
 ? Main term and error | A constant, a term that is linear in the deviations, and an error. The linear term is a sum of independent numbers. | Sums of independent numbers are nearly Gaussian.
 with $A_j(i)=(j-1)\int_0^i(x-\bar N(x))^{j-2}\,\mathrm d x$ and $|E_j|\le C\int(x+N(x)+\bar N(x))^{j-3}\delta(x)^2\,\mathrm d x$. (For $j=2$ we have $E_j=0$.) By (7.7) and Minkowski’s inequality,
-? The coefficients | $A_j(i)$ says how strongly the parts of size $i$ influence the moment. The error contains the square of the deviation. | | plan@moments:3
+? The coefficients | $A_j(i)$ says how strongly the parts of size $i$ influence the moment. The error contains the square of the deviation.
 $$\bigl(\mathbb{E}^*|E_j|^l\bigr)^{1/l}\le C_{l}\,n^{(j-3)/2}(\log n)^{C}\int_0^\infty\frac n{x+1}e^{-cx/\sqrt n}\,\mathrm d x\le C_l'\,n^{j/2-1/2}(\log n)^{C'} .\tag{7.9}$$
 ? The answer | The error has the size $n^{j/2-1/2}$ up to logarithms. The main term has $n^{j/2-1/4}$. | For $n=10^{8}$ the main term is larger by the factor 100, up to logarithms.
 For odd $j$ we have $\mathbb{E}^*P_j=0$ by symmetry, so that the constant in (7.8) is $O(n^{j/2-1/2}(\log n)^{C'})$ as well. For even $j$ it is $(1+o(1))\pi_jn^{j/2}$, because $n^{-1/2}\bar N(t\sqrt n)\to y(t)$ with an integrable majorant for the corresponding integrals.
-? Odd moments | By symmetry their mean is 0, so the constant is as small as the error. | | sides@3
+? Odd moments | By symmetry their mean is 0, so the constant is as small as the error.
 For $i=t\sqrt n$ and bounded $t$ we have $A_j(i)=O(n^{(j-1)/2}\,t(1+|\log t|)^{j-2})$, and $\operatorname{Var}^*f_i=q^i/(1-q^i)^2$. By Riemann sums the covariance matrix of the variables $n^{-j/2+1/4}L_j$ with odd $j$ converges to
-? Sizes | Write $i=t\sqrt n$. Then the coefficient and the variance have simple sizes. | | -
+? Sizes | Write $i=t\sqrt n$. Then the coefficient and the variance have simple sizes.
 $$(j-1)(j'-1)\int_0^\infty\int_0^t(v-y(v))^{j-2}\,\mathrm d v\int_0^t(v'-y(v'))^{j'-2}\,\mathrm d v'\,\frac{e^{-\alpha t}}{(1-e^{-\alpha t})^2}\,\mathrm d t .$$
-? The limit | The covariance of two odd moments is an integral with the same weight as in (7.5). | | cloud@0.705
+? The limit | The covariance of two odd moments is an integral with the same weight as in (7.5).
 *Step 3: conditioning.* Let $\mathsf T=\sum_iif_i=|\lambda|$. Then $\mathbb{E}^*\mathsf T=n+O(\sqrt n)$ and $\operatorname{Var}^*\mathsf T\sim\sigma^2n^{3/2}$ with $\sigma>0$. Let $\hat L=\sum_j\xi_jn^{-j/2+1/4}L_j$ be a linear combination over finitely many odd $j$. We claim that, conditionally on $\mathsf T=n$, $\hat L$ converges in distribution to a centred Gaussian variable whose variance is the limit $V$ of the unconditional variance. We have
-? The total | $\mathsf T$ is the number of boxes. In the model it is random. | | boltzmann@100
+? The total | $\mathsf T$ is the number of boxes. In the model it is random.
 $$\mathbb{E}^*\bigl[e^{\mathrm i\hat L};\mathsf T=n\bigr]=\frac1{2\pi}\int_{-\pi}^\pi\mathbb{E}^*e^{\mathrm i\hat L+\mathrm i v(\mathsf T-n)}\,\mathrm d v,\qquad\bigl|\mathbb{E}^*e^{\mathrm i\hat L+\mathrm i v\mathsf T}\bigr|=\prod_i\Bigl(1+\frac{4q^i\sin^2(\varphi_i/2)}{(1-q^i)^2}\Bigr)^{-1/2},$$
 ? An integral that picks out n | The average of $e^{\mathrm iv(\mathsf T-n)}$ over $v$ is 1 if $\mathsf T=n$ and 0 otherwise. The second formula bounds the integrand by a product. | A full turn averages to 0, no turn averages to 1.
 with $\varphi_i=iv+\hat A(i)$ and $\hat A(i)=\sum_j\xi_jn^{-j/2+1/4}A_j(i)$. For $\sqrt n\le i\le2\sqrt n$ we have $\hat A(i)=O(n^{-1/4})$, and the factors $q^i/(1-q^i)^2$ lie between positive constants. Let $c_1>0$ be small. If $|v|\le c_1/\sqrt n$, then these $i$ show that the product is at most $\exp(C-cn^{3/2}v^2)$. If $c_1/\sqrt n\le|v|\le\pi$, then for at least $c\sqrt n$ of these indices the distance of $\varphi_i$ to $2\pi\mathbb{Z}$ exceeds a positive constant, and the product is at most $e^{-c\sqrt n}$. We substitute $v=n^{-3/4}\tau$. For fixed $\tau$ the vector $(\hat L,n^{-3/4}(\mathsf T-n))$ converges in distribution to a Gaussian vector by Lyapunov’s condition, since the individual summands have moments that are smaller than the total by a power of $n$ up to logarithms. The two components are uncorrelated in the limit. Indeed, $\operatorname{Cov}^*(P_j,\mathsf T)=0$ for odd $j$, because $P_j$ is odd and $\mathsf T$ is even under conjugation, and $E_j$ is negligible in $L^2$ by (7.9). By dominated convergence $n^{3/4}$ times the integral converges to $(2\pi\sigma^2)^{-1/2}e^{-V/2}$. The same with $\xi=0$ gives the asymptotics of $\mathbb{P}^*(\mathsf T=n)$, and the claim follows by division.
-? The phases | $\varphi_i$ collects what the part size $i$ contributes. | | plan@fourier:2
+? The phases | $\varphi_i$ collects what the part size $i$ contributes.
 It remains to transfer the bounds for the errors. As $\mathbb{P}^*(\mathsf T=n)\ge cn^{-3/4}$, an event whose probability under $\mathbb{P}^*$ is $O(n^{-1})$ has conditional probability $o(1)$. By (7.9) with a large $l$ this applies to the event $|E_j|>n^{j/2-1/4-1/8}$. For even $j$ the same is true for $|L_j|>n^{j/2-1/8}$, because $L_j$ has moments of all orders of size $O(n^{(j/2-1/4)l}(\log n)^C)$ by Rosenthal’s inequality. This proves (7.6). The covariance of $\mathcal{G}_k=\sum_je_{k,k+1-j}\hat{\mathcal{G}}_j$ is (7.5), since $\sum_{j\text{ odd}}(j-1)e_{k,k+1-j}u^{j-2}=Q_k'(u)$ for even $k$.
-? The errors | They were small in the model. They must also be small after fixing the total. | | plan@moments:4
+? The errors | They were small in the model. They must also be small after fixing the total.
 ::
 !boltzmann | Random size first, fixed size later.
 ? The gold bars | The condition selects partitions of the right size.
 
 ## 7.3. Positivity of the free cumulants
-? Why the cumulants are positive | The sign of a column depends on the signs of the cumulants of the limit curve. This part shows that the even ones are positive. | | plan@positive:0
+? Why the cumulants are positive | The sign of a column depends on the signs of the cumulants of the limit curve. This part shows that the even ones are positive.
 :: Lemma 7.3 | status: full
-? A formula for the curve | The transform $G$ of the limit shape can be written with the digamma function $\psi$. | | logistic@0
+? A formula for the curve | The transform $G$ of the limit shape can be written with the digamma function $\psi$.
 For $\operatorname{Im}z>0$ the Cauchy transform of the transition measure of the limit shape is
-? Upper half-plane | $\operatorname{Im}z\gt0$ means that $z$ lies above the real line. | | plan@positive:0
+? Upper half-plane | $\operatorname{Im}z\gt0$ means that $z$ lies above the real line.
 $$G(z)=\frac\alpha{2\pi\mathrm i}\exp\Bigl(-\psi\Bigl(\frac12+\frac{\alpha z}{2\pi\mathrm i}\Bigr)\Bigr).$$
 ? The formula | $\psi$ is the logarithmic derivative of the Gamma function. It behaves like a logarithm. | $\psi(1)\approx-0.577$ and $\psi(10)\approx2.25$, while $\log10\approx2.30$.
 ::
 :: Proof | status: full
-? The proof | Turn the curve by $45^\circ$, read off its bend, and add up a series. | | logistic@0
+? The proof | Turn the curve by $45^\circ$, read off its bend, and add up a series.
 In the coordinates $u=x-y$ and $v=x+y$ the limit shape is the graph of $v=\omega(u)=\frac2\alpha\log(2\cosh\frac{\alpha u}2)$, and by Kerov’s formula $\log G(z)=-\frac12\int\log(z-u)\,\omega''(u)\,\mathrm d u$. Here $\frac12\omega''(u)=\frac\alpha4\cosh^{-2}(\frac{\alpha u}2)$ is the density of a logistic distribution. The partial fraction expansion $\cosh^{-2}x=-\sum_{k\in\mathbb{Z}}(x-\mathrm i\pi(k+\frac12))^{-2}$ and the residue theorem give for $\operatorname{Im}z>0$
 ? The curve in new coordinates | In the coordinates $u=x-y$ and $v=x+y$ the curve is a smooth valley. Kerov’s formula computes $G$ from its bend. | At $u=0$ the height is $\tfrac2\alpha\log2\approx1.08$.
 $$-\frac{G'(z)}{G(z)}=\int_{-\infty}^\infty\frac{\omega''(u)}{2(z-u)}\,\mathrm d u=2\pi\mathrm i\alpha\sum_{k\ge0}\frac1{(\alpha z+\mathrm i\pi(2k+1))^2}=\frac\alpha{2\pi\mathrm i}\,\psi'\Bigl(\frac12+\frac{\alpha z}{2\pi\mathrm i}\Bigr).$$
 ? The derivative | The sum of the inverse squares is the derivative of $\psi$. | $\psi'(x)=\sum_{k\ge0}1/(x+k)^2$. For $x=1$ this is $\pi^2/6$.
 Hence the two sides of the claim agree up to a constant factor. This factor is $1$, since $\psi(\frac12+w)=\log w+O(w^{-2})$ for $w\to+\infty$ and $zG(z)\to1$ for $z=\mathrm i t$, $t\to\infty$.
-? Integrate | Two functions with the same logarithmic derivative differ by a constant factor. | | -
+? Integrate | Two functions with the same logarithmic derivative differ by a constant factor.
 ::
 :: Proposition 7.4 | status: full
-? The result | All even cumulants are positive and all odd ones are 0. | | cumulants@4
+? The result | All even cumulants are positive and all odd ones are 0.
 The free cumulants of the limit shape satisfy $R_{2j}>0$ and $R_{2j+1}=0$ for all $j\ge1$.
-? The values | $R_2=1$, $R_4=2.7$, and they grow fast. | | cumulants@8
+? The values | $R_2=1$, $R_4=2.7$, and they grow fast.
 ::
 :: Proof | status: full
-? The proof | A function whose imaginary part has one sign is an integral of simple fractions. The cumulants are then moments. | | plan@positive:0
+? The proof | A function whose imaginary part has one sign is an integral of simple fractions. The cumulants are then moments.
 The measure is symmetric, and hence the cumulants of odd index vanish. For the even ones we show that the function $\varphi(\zeta)=(1/G)^{-1}(\zeta)-\zeta$, which has the asymptotic expansion $\sum_{j\ge2}R_j\zeta^{1-j}$, extends to the upper half-plane and has a nonpositive imaginary part there.
-? Odd ones | The curve is symmetric, so odd cumulants vanish. | | cumulants@5
+? Odd ones | The curve is symmetric, so odd cumulants vanish.
 *The inverse of $\psi$.* Let $S=\{|\operatorname{Im}v|<\frac\pi2\}$. For $y>0$ and $x\ge0$ we have
-? First part | Turn the function $\psi$ around. | | plan@positive:1
+? First part | Turn the function $\psi$ around.
 $$\operatorname{Im}\psi(x+\mathrm i y)=\sum_{k\ge0}\frac y{(x+k)^2+y^2},$$
 ? The imaginary part of psi | It is a sum of positive terms. | For $x=0$, $y=1$ the first term is 1.
 which is strictly decreasing in $x$ and tends to $0$ for $x\to\infty$. For $x=0$ its value is $\frac1{2y}+\frac\pi2\coth\pi y>\frac\pi2$, and for $x=\frac12$ it is $\frac\pi2\tanh\pi y<\frac\pi2$. So for each $y>0$ there is a unique $\xi(y)\in(0,\frac12)$ with $\operatorname{Im}\psi(\xi(y)+\mathrm i y)=\frac\pi2$. Let $D^+=\{x+\mathrm i y:y>0,\ x>\xi(y)\}$. Then $\psi$ maps $D^+$ into $S^+=\{0<\operatorname{Im}v<\frac\pi2\}$. If a sequence in $D^+$ tends to the boundary of $D^+$ or to infinity, its image tends to the boundary of $S^+$ or to infinity. This is clear at the curve and on the positive real axis, and it holds at $0$ because of the pole of $\psi$ and at infinity because $\psi(\omega)\sim\log\omega$. So $\psi\colon D^+\to S^+$ is a proper holomorphic map. It extends to a homeomorphism from $(0,\infty)$ onto $\mathbb{R}$ with $\psi'>0$, and points of $S^+$ near a real point $v_0$ have only preimages near the real point $\psi^{-1}(v_0)$. Therefore the degree is $1$, and $\psi$ is a conformal map from $D^+$ onto $S^+$. By reflection it has a holomorphic inverse $\psi^{-1}\colon S\to\mathbb{C}$, which is real on $\mathbb{R}$ and whose values have boundary points with real part at most $\frac12$ along $\partial S$.
-? It falls | If $x$ grows, each term gets smaller. | | strip@1.4,0.5
+? It falls | If $x$ grows, each term gets smaller.
 *The imaginary part.* For $\operatorname{Re}y>0$ put $W(y)=\psi^{-1}(\log y)-\frac12$. By Lemma 7.3 the equation $1/G(z)=\zeta$ becomes $\exp\psi(\frac12+W)=y$ with $\zeta=2\pi\mathrm i y/\alpha$ and $z=2\pi\mathrm i W/\alpha$. Hence
-? Second part | Now the imaginary part of $\varphi$. | | plan@positive:2
+? Second part | Now the imaginary part of $\varphi$.
 $$\varphi(\zeta)=\frac{2\pi\mathrm i}\alpha(W(y)-y),\qquad\operatorname{Im}\varphi(\zeta)=\frac{2\pi}\alpha\operatorname{Re}(W(y)-y),$$
 ? What has to be shown | The imaginary part of $\varphi$ is a positive multiple of the real part of $W(y)-y$. | Multiplying by $\mathrm i$ turns real parts into imaginary parts.
 and $\operatorname{Im}\zeta>0$ if and only if $\operatorname{Re}y>0$. The harmonic function $\operatorname{Re}(W(y)-y)$ on the right half-plane tends to $0$ for $y\to\infty$, since $\exp\psi(\frac12+W)=W+O(W^{-1})$ uniformly for $W+\frac12\in D^+\cup\overline{D^+}$. At a point of the imaginary axis different from $0$ its upper limit is at most $\frac12-\frac12-0=0$, and at $0$ its limit is $-\frac12$. By the maximum principle it is nonpositive.
-? Half-planes match | The upper half-plane for $\zeta$ is the right half-plane for $y$. | | plan@positive:2
+? Half-planes match | The upper half-plane for $\zeta$ is the right half-plane for $y$.
 *Conclusion.* The function $-\varphi$ maps the upper half-plane into its closure, and $\mathrm i t\,\varphi(\mathrm i t)\to R_2=1$ for $t\to\infty$. By the theorem of Nevanlinna there is a finite positive measure $\varrho$ on $\mathbb{R}$ with $\varphi(\zeta)=\int\frac{\varrho(\,\mathrm d t)}{\zeta-t}$, and since $\varphi$ has an asymptotic expansion of every order along the imaginary axis, all moments of $\varrho$ are finite and $R_{j+2}=\int t^j\varrho(\,\mathrm d t)$ [1, Section 3.2]. In particular $R_{2j}\ge0$. If $R_{2j}$ were $0$ for some $j\ge2$, then $\varrho$ would be concentrated at $0$, and $\varphi(\zeta)=1/\zeta$. This is not the case, because $R_4=\frac{27}{10}$ by the expansion in Remark 7.5.
-? A special class of functions | $-\varphi$ maps the upper half-plane to itself, and at infinity it is like $-1/\zeta$. | | plan@positive:4
+? A special class of functions | $-\varphi$ maps the upper half-plane to itself, and at infinity it is like $-1/\zeta$.
 ::
 !strip | The digamma function as a map.
 ? Move the point | The red curve goes to the red edge of the strip.
 In the terminology of free probability we have shown that the transition measure of the limit shape is freely infinitely divisible.
 ? In other words | In free probability this property has a name: freely infinitely divisible. | The measure can be written as a free sum of any number of equal pieces.
 :: Remark 7.5
-? The first values | A remark with numbers. | | cumulants@6
+? The first values | A remark with numbers.
 From $\exp\psi(\frac12+w)=w+\frac1{24w}-\frac{37}{5760w^3}+\cdots$ one obtains $W=y-\frac1{24y}+\frac3{640y^3}-\cdots$ and hence $R_2=\frac{4\pi^2}{\alpha^2}\cdot\frac1{24}=1$ and $R_4=\frac{(2\pi)^4}{\alpha^4}\cdot\frac3{640}=\frac{27}{10}$. The next values are $R_6=36.309\ldots$ and $R_8=1026.4\ldots$.
 ? How to compute them | Expand, turn the series around, read off the coefficients. | $\alpha^2=\pi^2/6$, so $\tfrac{4\pi^2}{\alpha^2}=24$ and $24\cdot\tfrac1{24}=1$. Also $24^2\cdot\tfrac3{640}=2.7$.
 ::
 
 ## 7.4. Conclusion
-? The end of the column part | All pieces are put together. | | plan@cols7:5
+? The end of the column part | All pieces are put together.
 :: Proof = Proof of Theorem 1.3 | status: full
-? Proof of the column theorem | Part (i) is already done. | | plan@cols7:5
+? Proof of the column theorem | Part (i) is already done.
 Part (iii) is contained in Lemma 7.3 and Proposition 7.4. For part (ii) let $\rho$ have no parts equal to $1$. By Proposition 7.2 the product $\prod_i\Sigma_{\tau_i}$ is $O_P(n^{\operatorname{wt}(\tau)})$ for every $\tau$. Lemma 7.1 therefore gives
-? Part three | The formula and the positivity were just proved. | | cumulants@4
+? Part three | The formula and the positivity were just proved.
 $$n^{-\operatorname{wt}(\rho)}\Sigma_\rho(\lambda)=n^{-\operatorname{wt}(\rho)}\prod_i\Sigma_{\rho_i}(\lambda)+O_P(n^{-1/2})\Longrightarrow\prod_{\rho_i\text{ odd}}R_{\rho_i+1}\prod_{\rho_i\text{ even}}\mathcal{G}_{\rho_i}.$$
 ? The limit | The scaled entry tends to a product: fixed numbers for the odd cycles, Gaussian numbers for the even ones. | $\rho=(4,3,2)$: the limit is $R_4\,\mathcal G_4\,\mathcal G_2$.
 The first product is positive by Proposition 7.4. The second one is almost surely different from $0$, since each $\mathcal{G}_k$ has a positive variance. So the probabilities of a positive and of a negative value converge to $1-\nu(\rho)$ and $\nu(\rho)$. For two jointly Gaussian centred variables with correlation $\kappa$ the probability of opposite signs is $\frac12-\frac1\pi\arcsin\kappa$. If the number of even parts is odd, then $\nu(\rho)=\frac12$ by symmetry, in accordance with part (i).
-? Positive factors | The fixed numbers do not influence the sign. | | cumulants@4
+? Positive factors | The fixed numbers do not influence the sign.
 ::
 !nu | The limits for two even cycles.
 ? Never above one half | All computed shares lie below the red line.
@@ -581,25 +610,223 @@ The first product is positive by Proposition 7.4. The second one is almost surel
 ? The table of limits | Each entry is the limiting share of minus signs for a column with two even cycles $a$ and $b$. | The more the lengths differ, the closer the share is to one half.
 If $a=b$, then $\nu=0$. The convergence is slow, because the relative size of the corrections is $n^{-1/4}$ up to logarithms. In samples of random partitions the products $\Sigma_4\Sigma_2$ were negative with frequency $0.15$ for $n=10^3$ and $n=10^4$, $0.20$ for $n=10^5$ and $0.22$ for $n=10^6$, while the sample correlation of $\Sigma_2$ and $\Sigma_4$ for $n=10^6$ was $0.707$, compared with the limit $\kappa_{24}=0.705$.
 ? Two equal cycles | Then the product is a square. | A square is never negative.
-The corner $(0,1,0)$ is also a limit of columns of either parity. By the Murnaghan–Nakayama rule $\chi^\lambda((n))\ne0$ only if $\lambda$ is a hook, and $\chi^\lambda((n-1,1))\ne0$ for at most $O(n)$ partitions $\lambda$.
-? The top corner for columns | There are also columns that are almost entirely zero, even ones and odd ones. | | hooks@8
+The corner $(0,1,0)$ is a limit of columns of either parity. By the Murnaghan–Nakayama rule $\chi^\lambda((n))\ne0$ only if $\lambda$ is a hook, and $\chi^\lambda((n-1,1))\ne0$ for at most $O(n)$ partitions $\lambda$.
+? The top corner for columns | There are also columns that are almost entirely zero, even ones and odd ones.
 
-# 8. The whole table, numerical values and open questions | The rest of the story
+# 8. Columns with one long cycle | One long cycle
+? One long cycle | This section proves the theorem on columns with one long cycle. | It has five steps.
+In this section we prove Theorem 1.4. We write $s=s_n=\sqrt n/\alpha$, and $\lambda$ is a uniformly distributed random partition of $n$. The letters $C$ and $c$ denote positive constants that do not depend on $n$, and the expression *with high probability* means with probability $1-o(1)$. From the asymptotic formula for $p(n)$ and $\sqrt{n-m}\le\sqrt n-\frac m{2\sqrt n}-\frac{m^2}{8n^{3/2}}$ we obtain
+? The setting | A random diagram, the unit of length $s$, and a formula for the number of partitions with a few boxes less. | $n=10^6$: $s\approx780$.
+$$\frac{p(n-m)}{p(n)}\le Ce^{-m/s}\ (0\le m\le n),\quad\frac{p(n-m)}{p(n)}=(1+o(1))e^{-m/s}\ \text{ uniformly for }m\le n^{2/3}.\tag{8.1}$$
+? Each unit $s$ costs a factor $e$ | The quotient falls like $e^{-m/s}$. The bound holds always, the exact limit as long as $m$ is not too large. | $m=s$ gives about 0.37, $m=2s$ about 0.14.
+## 8.1. Beads, holes and hooks
+? Beads and holes | Diagrams are redrawn so that a hook becomes a jump.
+Let $\mathbb{Z}'=\mathbb{Z}+\frac12$. We encode $\lambda$ by the set $\mathcal{B}=\{\lambda_i-i+\frac12:i\ge1\}\subset\mathbb{Z}'$, where $\lambda_i=0$ for $i>\ell(\lambda)$. The elements of $\mathcal{B}$ are called beads and the elements of $\mathbb{Z}'\setminus\mathcal{B}$ holes. There are as many positive beads as negative holes, and
+? Draw the diagram as beads | Each line of the diagram gives one bead on a row of places. | $(4,3,1)$: beads at 3.5, 1.5, $-1.5$, $-3.5$ and so on.
+$$n=\sum_{x\in\mathcal{B},\,x>0}x+\sum_{y\notin\mathcal{B},\,y<0}|y| .\tag{8.2}$$
+? The number of boxes | Add the positions of the beads on the right and the distances of the holes on the left. The sum is $n$. | $3.5+1.5+0.5+2.5=8$.
+In particular all positive beads and all negative holes have modulus at most $n$. Conjugation of $\lambda$ replaces $\mathcal{B}$ by $-(\mathbb{Z}'\setminus\mathcal{B})$. The hooks of length $k$ correspond to the beads $x$ for which $x-k$ is a hole. The rim hook is removed by moving the bead $x$ to $x-k$. Let $\lambda\setminus x$ be the resulting partition. The leg length is the number of beads in the open interval $(x-k,x)$. By the Murnaghan–Nakayama rule
+? Hooks are jumps | A hook of length $k$ is a bead that can jump $k$ places to the left. The beads that it passes give the sign. | One bead passed: minus. Two beads passed: plus.
+$$\chi^\lambda(k,1^{n-k})=\sum_{x\in\mathcal{B},\ x-k\notin\mathcal{B}}(-1)^{|\mathcal{B}\cap(x-k,x)|}f^{\lambda\setminus x},\qquad f^\nu=\chi^\nu(1^{|\nu|}).\tag{8.3}$$
+? The sum over jumps | The entry has one term for each hook of length $k$: a sign times the dimension of the rest. | $f^\nu$ is the entry of the row $\nu$ in the column of the identity. It is positive.
+!beads | Beads, holes and one hook.
+? Choose a jump | The bead jumps along the red arc. The gold boxes are the hook. | $(4,3,1)$ has one hook of length 3.
+For $z\in\mathbb{Z}'$ put
+? A height for each place | Every place $z$ gets a number. The number of a hook will be a difference of two of them. | It works like a voltage: only differences count.
+$$U_\lambda(z)=\operatorname{sgn}(z)\log\bigl((|z|-\tfrac12)!\bigr)-\sum_{\substack{y\in\mathcal{B},\,y>0\\y\ne z}}\log|z-y|+\sum_{\substack{y\notin\mathcal{B},\,y<0\\y\ne z}}\log|z-y| .\tag{8.4}$$
+? The height | A factorial, minus the logarithms of the distances to the beads on the right, plus those to the holes on the left. | Beads push in one direction, holes in the other.
+:: Lemma 8.1 | status: full
+? The exact size of one term | A formula without any error.
+For every hook of length $k$, given by the bead $x$, we have
+? What the lemma says | Take one hook. The lemma gives the size of its term exactly.
+$$\log\frac{n(n-1)\cdots(n-k+1)f^{\lambda\setminus x}}{f^\lambda}=U_\lambda(x)-U_\lambda(x-k)-\log k .$$
+? Size as a difference | The logarithm of the relative size is the height at the start of the jump minus the height at the end, minus $\log k$. | $\lambda=(2,1)$ and $k=3$: the left side is $\log3$.
+::
+:: Proof | status: full
+? Proof of the size formula | Compare the dimensions before and after the jump.
+Let $r$ be larger than $\ell(\lambda)$ and than $\ell(\lambda\setminus x)$, and let $l_y=y+r-\frac12$ for the $r$ largest beads $y$, which are the beads $y>-r$. Then $f^\lambda=n!\prod_{y>y'}(l_y-l_{y'})/\prod_yl_y!$, and the same formula holds for $\lambda\setminus x$. So the quotient on the left side of the claim is
+? The formula of Frobenius | Write both dimensions with the bead positions and divide. | Only one bead has moved, so almost everything cancels.
+$$\frac{l_x!}{(l_x-k)!}\prod_{y\ne x}\frac{|x-k-y|}{|x-y|}=\exp\bigl(U^{(r)}(x)-U^{(r)}(x-k)-\log k\bigr)$$
+? What is left | A quotient of two factorials, and for each other bead the quotient of the new and the old distance. | Taking logarithms turns the product into a difference.
+with
+? The height used here | The next formula is the height of a place, calculated with finitely many beads.
+$$U^{(r)}(z)=\log\bigl((z+r-\tfrac12)!\bigr)-\sum_{\substack{y\in\mathcal{B},\,y>-r\\y\ne z}}\log|z-y| .$$
+? A height for finitely many beads | The same as before, but only the first $r$ beads are used. | Later $r$ disappears.
+The term $-\log k$ appears because the sum in $U^{(r)}(x-k)$ contains the bead $y=x$ and the product does not. If all positions $y$ with $-r<y<0$ were occupied and the positive ones empty, the value of $U^{(r)}(z)$ would be $\operatorname{sgn}(z)\log((|z|-\frac12)!)$ by a direct computation with factorials. The positive beads and the negative holes give the other terms in (8.4). Hence $U^{(r)}(z)=U_\lambda(z)$ for $|z|<r$.
+? Clean up | One term is counted too often, and the number $r$ of beads can be dropped.
+::
+## 8.2. Concentration of the weights
+? The weights hardly vary | The size of a hook is random, but close to a fixed value.
+Let $q=e^{-1/s}$ and $p_y=q^y/(1+q^y)$ for $y\in\mathbb{Z}'$, so that $1-p_{-y}=p_y$. Define $\bar U(z)$ by (8.4) with the indicator functions of $y\in\mathcal{B}$ for $y>0$ and of $y\notin\mathcal{B}$ for $y<0$ replaced by $p_{|y|}$. Then $\bar U$ is an odd function on $\mathbb{Z}'$ that does not depend on $\lambda$.
+? The model | Each place gets its own chance of a bead. The mean height is calculated with these chances. | At $y=s$ the chance is 26.9%.
+:: Lemma 8.2 | status: full
+? All heights at once | The random heights are close to their mean values.
+With high probability $|U_\lambda(z)-\bar U(z)|\le n^{1/4}(\log n)^2$ for all $z\in\mathbb{Z}'$ with $|z|\le n$.
+? All heights at once | For almost all diagrams, every height is close to its mean value. | For $n=10^6$ the bound is about 6000, which is still large. It wins only for much larger $n$.
+::
+:: Proof | status: full
+? Proof that the heights hardly vary | Four steps, from independent beads to a bound for large errors.
+Let $\mathbb{P}^\circ$ be the law of a random subset $\mathcal{B}$ of $\mathbb{Z}'$ that contains each $y$ independently with probability $p_y$. The probability of a set with finitely many positive beads and negative holes is proportional to $q^E$, where $E$ is the right side of (8.2). So, conditionally on the event $\mathcal{N}_n$ that there are as many positive beads as negative holes and that $E=n$, the set $\mathcal{B}$ belongs to a uniformly distributed partition of $n$. By Jacobi's triple product identity
+? Independent beads | In the model the places are independent. Under the condition "balanced, and $n$ boxes" it gives exactly the random diagrams.
+$$\mathbb{P}^\circ(\mathcal{N}_n)=p(n)q^n\prod_{y\in\mathbb{Z}',\,y>0}(1+q^y)^{-2}=p(n)q^n\,\frac{\prod_{m\ge1}(1-q^m)}{\sum_{j\in\mathbb{Z}}q^{j^2/2}} .$$
+? The chance of the condition | It is the number of partitions times $q^n$, divided by a product that belongs to the model. | The next sentence shows that it is not too small.
+Since $-\sum_m\log(1-q^m)\le\frac{\pi^2}6s=\alpha\sqrt n$, $q^n=e^{-\alpha\sqrt n}$ and $\sum_jq^{j^2/2}=O(\sqrt s)$, this probability is at least $cn^{-5/4}$. On $\mathcal{N}_n$ we have
+? The condition is not too rare | Its chance is at least a constant times $n^{-5/4}$.
+$$U_\lambda(z)-\bar U(z)=-\sum_{y\ne z,\,|y|\le n}\bigl(1\{y\in\mathcal{B}\}-p_y\bigr)\log|z-y|+O(1),$$
+? A sum of small errors | Each place contributes "bead or not" minus its chance, times a logarithm. | Each term has the mean 0.
+because the positions with $|y|>n$ are trivial and $p_{|y|}\le e^{-|y|/s}$. The summands are independent under $\mathbb{P}^\circ$, are bounded by $\log(2n)$ and have a total variance of at most $\log(2n)^2\sum_yp_y(1-p_y)\le Cs(\log n)^2$. By Bernstein's inequality the probability that the sum exceeds $\frac12n^{1/4}(\log n)^2$ is at most $2\exp(-c(\log n)^2)$. This remains $o(1)$ after multiplication with the number of the $z$ and division by $\mathbb{P}^\circ(\mathcal{N}_n)$.
+? Large errors are rarer still | The difference is a sum of small independent errors. Bernstein's inequality bounds it.
+::
+Let $h(u)=\mathbb{E}\log|u-\xi|$, where $\xi$ is a random variable with the logistic density $\frac14\cosh^{-2}(\frac v2)$, and let $V(u)=\int_0^uh(v)\,\mathrm d v$. By the proof of Lemma 7.3,
+? Two fixed functions | $h$ is the mean of a logarithm, $V$ is the area under $h$. | $h(0)\approx-0.126$.
+$$h(u)=\operatorname{Re}\psi\Bigl(\frac12+\frac{\mathrm i u}{2\pi}\Bigr)+\log2\pi .\tag{8.5}$$
+? A formula for the mean | It is the real part of the digamma function on the line with real part one half. | $u=0$: $\psi(\tfrac12)+\log2\pi\approx-1.964+1.838=-0.126$.
+:: Lemma 8.3 | status: full
+? The mean height | Part (i) calculates it, part (ii) says that hooks further out are heavier.
+(i) We have $\bar U(z)=sV(z/s)+z\log s+O(\log n)$ uniformly for $|z|\le n$.
+? The mean height is smooth | Up to a small error it is $s$ times a fixed function plus a term proportional to $z$.
+(ii) The function $h$ is even, and $h(u)-h(v)\ge c\,(u-v)\min(u,\frac1u)$ for $0\le v\le u$, $u>0$.
+? $h$ keeps growing | The slope of $h$ is at least a constant times $u$ for small $u$ and times $1/u$ for large $u$. | This is what makes hooks at the ends heavier.
+::
+:: Proof | status: full
+? Proof for the mean height | First the formula, then the growth of $h$.
+(i) Both sides are odd, so let $z>0$. By definition
+? Only positive places | The function is odd, so one side is enough.
+$$\bar U(z)=\log\bigl((z-\tfrac12)!\bigr)+\sum_{y>0}p_y\log(z+y)-\sum_{y>0,\,y\ne z}p_y\log|z-y| .$$
+? Written out | A factorial and two sums over all places on the right side. | $p_y$ is the chance of a bead at $y$, and also of a hole at $-y$.
+The first term is $\int_0^z\log v\,\mathrm d v+O(1)$ by Stirling's formula. For a function $g$ of bounded variation, the sum of $g$ over the half-integers in an interval between integers differs from the integral by at most the total variation of $g$. For $z\le n$ the total variations of $v\mapsto\log(z+v)/(1+e^{v/s})$ on $(0,\infty)$ and of $v\mapsto\log|z-v|/(1+e^{v/s})$ outside $(z-\frac12,z+\frac12)$ are $O(\log n)$, and the integral of the latter function over this interval is $O(1)$. So $\bar U(z)$ equals, up to $O(\log n)$,
+? Sums become integrals | Stirling's formula and a comparison of sums with integrals. The errors are like $\log n$.
+$$\int_0^z\log v\,\mathrm d v+\int_0^\infty\frac1{1+e^{v/s}}\log\Bigl|\frac{z+v}{z-v}\Bigr|\,\mathrm d v=z\log s+s\tilde V(z/s)$$
+? Change the unit | Measure all lengths in units of $s$. Then $z\log s$ appears, and the rest depends on $z/s$ only. | Substitute $v=sw$.
+with
+? The function in this formula | The next line defines it.
+$$\tilde V(u)=u\log u-u+\int_0^\infty\frac1{1+e^v}\log\Bigl|\frac{u+v}{u-v}\Bigr|\,\mathrm d v .$$
+? The function that is left | It no longer contains $n$. | The next lines show that it is $V$.
+We have $\tilde V(0)=0$. Differentiating and integrating by parts, where the boundary terms at $v=0$ cancel $\log u$, we find $\tilde V'(u)=\int_0^\infty\frac{\log|u+v|+\log|u-v|}{4\cosh^2(v/2)}\,\mathrm d v=h(u)$.
+? It is $V$ | Same value at 0 and same slope, so it is the same function.
+(ii) By (8.5) and the partial fractions of $\psi$ we have, with $t=u/2\pi$,
+? Partial fractions | The digamma function is a sum of simple fractions. This gives a sum for $h$ as well. | $t$ is just $u$ in another unit.
+$$h(u)=h(0)+\sum_{j\ge0}\frac{t^2}{a_j(a_j^2+t^2)},\qquad a_j=j+\tfrac12,\qquad h'(u)=\frac1{2\pi}\sum_{j\ge0}\frac{2a_jt}{(a_j^2+t^2)^2} .$$
+? $h$ and its slope | Both are sums of positive terms. So $h$ grows for $u>0$. | The first term has $a_0=\tfrac12$.
+For $t\le1$ the first summand of $h'$ is at least $ct$. For $t\ge1$ the summands with $a_j\le t$ have a sum of at least $c/t$. So $h'(u)\ge c\min(u,\frac1u)$ for $u>0$. Integrating over the upper half of $[v,u]$, where the minimum is at least $\frac12\min(u,\frac1u)$, we obtain the claim.
+? The slope of $h$ | One term is enough for small $t$, about $t$ terms for large $t$.
+::
+For $k\ge1$ let $D_k(z)=\bar U(z)-\bar U(z-k)$. Since $\bar U$ is odd, $D_k(k-z)=D_k(z)$. Therefore $D_k(z)$ depends only on
+? The mean size of a hook | Mean height at the start of the jump minus mean height at its end.
+$$m=m_k(z)=\max(z,k-z)\ge\tfrac k2 .$$
+? How far out | $m$ is the larger one of two distances: from the middle to the start, and from the middle to the end of the jump. | $k=5$ and $z=1.5$: the distances are 1.5 and 3.5, so $m=3.5$.
+By Lemma 8.3, with $\kappa=k/s$ and for $\frac k2\le m'\le m\le n$,
+? Compare two hooks | Now take two hooks, the first one further out. | $\kappa$ is the length of the hook in units of $s$.
+$$D_k(m)-D_k(m')\ge cs\int_{m'/s}^{m/s}\min(\kappa,2u-\kappa)\min\bigl(u,\tfrac1u\bigr)\,\mathrm d u-O(\log n) ,\tag{8.6}$$
+? The outer hook is heavier | The difference of the logarithms is at least $s$ times an integral of a positive function. | $s$ grows like $\sqrt n$, so the difference becomes huge.
+because the derivative of $V(u)-V(u-\kappa)$ is $h(u)-h(|u-\kappa|)$ and $u-|u-\kappa|=\min(\kappa,2u-\kappa)$. So among the hooks of a given length the ones with the largest value of $m$ are the heaviest, and these are the hooks at the two ends of the diagram.
+? The ends win | The further out a hook reaches, the heavier it is.
+## 8.3. The two ends of the diagram
+? Look at the ends | The largest beads and the lowest holes behave like random points.
+:: Lemma 8.4 | status: full
+? Random points at both ends | The limit of the largest beads and lowest holes.
+The two point processes
+? Two families of random points | One comes from the beads on the right, one from the holes on the left.
+$$\Xi=\Bigl\{\frac xs-\log s:x\in\mathcal{B},\,x>0\Bigr\},\qquad\Xi'=\Bigl\{\frac{|y|}s-\log s:y\notin\mathcal{B},\,y<0\Bigr\}$$
+? Move and rescale | Measure in units of $s$ and move the origin to $\log s$. | $n=10^6$: a bead at 5191 becomes the point 0.
+converge jointly in distribution, on $[-T,\infty]$ for every $T$, to two independent Poisson processes with intensity $e^{-\xi}\,\mathrm d\xi$. Moreover, for distinct positive $x_1,\dots,x_a$ and distinct positive $y_1,\dots,y_b$ in $\mathbb{Z}'$, all at least $s(\log s-T)$,
+? Independent random points | The points have the density $e^{-\xi}$. The bound that follows holds for any fixed places near the ends. | About one point above 0 on average.
+$$\mathbb{P}\bigl(x_i\in\mathcal{B}\ (i\le a),\ -y_j\notin\mathcal{B}\ (j\le b)\bigr)\le C_{T,a,b}\exp\Bigl(-\frac{\sum x_i+\sum y_j}s\Bigr) .\tag{8.7}$$
+? The bound | The chance that all these places are beads (or holes) is at most a constant times a product of exponentials. | Each place at $x$ costs a factor $e^{-x/s}$.
+::
+:: Proof | status: full
+? Proof for the random points | Generating functions give the chance that given places are occupied.
+Give a set $\mathcal{B}$ with $u$ positive beads and $v$ negative holes the weight $\zeta^{u-v}t^E$. The sum of all weights is $\prod_{y>0}(1+\zeta t^y)(1+\zeta^{-1}t^y)=\sum_j\zeta^jt^{j^2/2}\sum_mp(m)t^m$. If a position $x>0$ is required to be a bead, then the factor $1+\zeta t^x$ is replaced by $\zeta t^x$. This amounts to a multiplication with $\sum_{i\ge1}(-1)^{i-1}\zeta^it^{ix}$. The holes are treated in the same way with $\zeta^{-1}$. Taking the coefficient of $\zeta^0t^n$ we see that the probability in (8.7) is
+? Generating functions | Each set of beads gets a weight. A required bead changes one factor of a product.
+$$\sum_{\mathbf i\in\mathbb{N}^a,\ \mathbf j\in\mathbb{N}^b}(-1)^{\sum(i_\nu-1)+\sum(j_\nu-1)}\,\frac{p\bigl(n-\sum i_\nu x_\nu-\sum j_\nu y_\nu-\frac12(\sum i_\nu-\sum j_\nu)^2\bigr)}{p(n)},$$
+? An exact formula | The chance is an alternating sum of quotients $p(n-\dots)/p(n)$. | For one bead the first term is $p(n-x-\tfrac12)/p(n)$.
+where $\mathbb{N}=\{1,2,\dots\}$ and $p(m)=0$ for $m<0$. By (8.1) the summand is at most $C\exp(-(\sum i_\nu x_\nu+\sum j_\nu y_\nu)/s)$. As $e^{-x_\nu/s}\le e^T/s$, the terms other than $\mathbf i=\mathbf j=(1,\dots,1)$ contribute at most a multiple $O(1/s)$ of the bound, which proves (8.7). If all $x_\nu$ and $y_\nu$ are $O(s\log s)$, then the main term is $(1+o(1))\exp(-(\sum x_\nu+\sum y_\nu)/s)$, uniformly for $|x_\nu/s-\log s|$ and $|y_\nu/s-\log s|$ bounded by a constant. Since $\sum_{x\in s(\log s+I)}e^{-x/s}\to\int_Ie^{-\xi}\,\mathrm d\xi$ for every interval $I\subset[-T,\infty)$, the joint factorial moments of the numbers of points in finitely many intervals converge to those of independent Poisson variables, and by (8.7) this includes unbounded intervals. This implies the convergence of the processes.
+? Only the first term counts | All other terms are smaller by a factor like $1/s$. The first one gives the density $e^{-\xi}$.
+::
+!ends | The two ends of a random diagram.
+? Draw random points | The red point is the outermost one. The sand coloured strip is the jump. | $\kappa=1$: about 68.4% plus.
+## 8.4. An odd cycle of length proportional to $\sqrt n$
+? Odd cycles | Proof of the first part of the theorem.
+:: Proof = Proof of Theorem 1.4(i) | status: full
+? Proof for odd cycles | Four steps.
+Let $k=k_n$ be odd with $k/s\to\kappa>0$. Let $x_1>x_2$ be the two largest beads, $-y_1<-y_2$ the two smallest holes, and let $M_1>M_2$ be the two largest elements of $\{x_1,x_2,y_1,y_2\}$. By Lemma 8.4 the numbers $M_i/s-\log s$ converge jointly in distribution to the two largest points $\zeta_1>\zeta_2$ of the union of two independent Poisson processes. In particular $M_1\ne M_2$ with high probability. We use the following two facts.
+? The two outermost places | Compare the largest beads and the lowest holes.
+*(a) The extreme bead or hole belongs to a hook.* By (8.7) the expected number of beads $x\ge s(\log s-T)$ for which $x-k$ is a bead is at most $C\sum_xe^{-(2x-k)/s}=O(1/s)$. So, if $M_1=x_1$, then with high probability $x_1$ gives a hook of length $k$. By conjugation, if $M_1=y_1$, then with high probability $k-y_1$ is a bead and gives a hook.
+? First fact | The outermost place belongs to a hook of length $k$.
+*(b) This hook dominates.* For any hook, given by a bead $x$ and the hole $x-k$, we have $x\le x_1$ and $k-x\le y_1$. So $m_k(x)\le M_1$, and for all hooks other than the one in (a) $m_k(x)\le M_2$ with high probability. Since $M_1/s=\log s+O_P(1)$ and $(M_1-M_2)/s$ converges in distribution to $\zeta_1-\zeta_2>0$, inequality (8.6) shows that $D_k(M_1)-D_k(m_k(x))\ge s/(\log s)^2$ with high probability, simultaneously for all these hooks. By Lemmas 8.1 and 8.2 each of the corresponding numbers $f^{\lambda\setminus x}$ is smaller than that of the hook in (a) by a factor $\exp(-s/(\log s)^2+2n^{1/4}(\log n)^2+O(1))$. There are at most $n$ hooks. Hence the sign of (8.3) is the sign of the term that belongs to the hook in (a).
+? Second fact | Every other hook reaches less far and is much lighter.
+*The sign.* If $M_1=x_1$, the sign is $(-1)^N$, where $N$ is the number of beads in $(x_1-k,x_1)$. If $M_1=y_1$, the leg length is the number of beads in $(-y_1,k-y_1)$, which is $k-1-N$, where $N$ is the number of holes in this interval. Since $k$ is odd, the sign is again $(-1)^N$. By Lemma 8.4 the variable $N$ converges in distribution to the number of points in $(\zeta_1-\kappa,\zeta_1)$ of that one of the two Poisson processes that contains $\zeta_1$. The union has intensity $2e^{-\xi}\,\mathrm d\xi$. Hence $\mathbb{P}(\zeta_1\le t)=\exp(-2e^{-t})$, and $Y=e^{-\zeta_1}$ is an exponential variable with $\mathbb{P}(Y>y)=e^{-2y}$. Given $\zeta_1$, the points below $\zeta_1$ still form independent Poisson processes, and the limit of $N$ is a Poisson variable with mean $\int_{\zeta_1-\kappa}^{\zeta_1}e^{-\xi}\,\mathrm d\xi=(e^\kappa-1)Y$. Therefore
+? Count and average | The sign is the parity of a Poisson variable whose mean is itself random.
+$$\mathbb{E}(-1)^N\longrightarrow\mathbb{E} e^{-2(e^\kappa-1)Y}=\frac2{2+2(e^\kappa-1)}=e^{-\kappa},$$
+? The mean sign | For a Poisson variable with mean $m$ the mean of $(-1)^N$ is $e^{-2m}$. Then average over $Y$. The result is $e^{-\kappa}$. | $\kappa=1$: the mean sign is 0.368.
+and the proportions of positive and of negative entries tend to $\frac12(1+e^{-\kappa})$ and $\frac12(1-e^{-\kappa})$.
+? From the mean sign to the shares | The shares of plus and minus add up to 1, and their difference is $e^{-\kappa}$. | $\kappa=1$: $(1+0.368)/2=0.684$ and $0.316$.
+::
+## 8.5. An even cycle of the length of the largest parts
+? Even cycles | Proof of the second part of the theorem.
+:: Proof = Proof of Theorem 1.4(ii) | status: full
+? Proof for even cycles | Count the diagrams without a hook, then show that all others give non-zero entries.
+Let $k=k_n$ be even with $k/s-\log s-\log\log s\to b$, and put $X=q^k=e^{-k/s}=(1+o(1))\frac{e^{-b}}{s\log s}$. Then $kX\to e^{-b}$. As the class is odd, we have $p_+=p_-$ by Theorem 1.3(i), and it suffices to determine the limit of $p_0$.
+? The setting | On average there are about $e^{-b}$ hooks of length $k$, and plus and minus balance exactly. | $b=0$: one hook on average.
+*Partitions without a hook of length $k$.* A partition has no hook of length $k$ if and only if it is a $k$-core. The numbers $c_k(n)$ of $k$-cores have the generating function $\prod_{j\ge1}(1-t^{kj})^k/(1-t^j)$ [5]. Let $\prod_j(1-x^j)^k=\sum_ia_ix^i$ and $\prod_j(1+x^j)^k=\sum_ia_i^*x^i$. Then $|a_i|\le a_i^*$ and
+? Count the cores | Partitions without a hook of length $k$ have a known generating function. | $n=120$, $k=24$: 8.6%.
+$$\frac{c_k(n)}{p(n)}=\sum_{i\ge0}a_i\frac{p(n-ik)}{p(n)} .$$
+? The share of cores | It is a sum of quotients of partition numbers with the coefficients $a_i$. | $n=120$ and $k=24$: 8.6% exactly.
+For fixed $i$ the number $a_i$ is a polynomial in $k$ with leading term $(-k)^i/i!$. So the $i$-th summand tends to $(-e^{-b})^i/i!$ by (8.1). It is at most $Ca_i^*X^i\le C2^{-i}\prod_j(1+(2X)^j)^k\le C'2^{-i}$. Hence $c_k(n)/p(n)\to\exp(-e^{-b})$. (This also follows from [15, Proposition 2].)
+? The exponential series | Each term has a limit, and together they give $\exp(-e^{-b})$. | $b=0$: 36.8%.
+*Partitions with a hook of length $k$.* We show that with high probability the entry is not zero if there is at least one such hook. If $x$ is a bead and $x-k$ a hole, then $\lambda\setminus x$ is a partition of $n-k$, which together with $x$ determines $\lambda$. So this event has probability at most $p(n-k)/p(n)\le CX$. If $x\ne x'$ are two beads such that $x-k$ and $x'-k$ are holes, then both can be moved, and the joint probability is at most $p(n-2k)/p(n)\le CX^2$. With high probability the following statements hold.
+? And with a hook? | Then the entry is almost never zero. The chance of one or two given hooks is needed.
+(1) All hooks of length $k$ satisfy $0<x<k$. Indeed, by (8.7) the expected number of beads $x>k$ is at most $C\sum_{x>k}e^{-x/s}\le CsX=O(1/\log s)$, and the same holds for the holes below $-k$.
+? First statement | Every jump crosses the middle.
+(2) No hook satisfies $|x-\frac k2|\le s$. The expected number of these hooks is at most $C(2s+1)X=O(1/\log s)$.
+? Second statement | No jump lies almost symmetrically around the middle.
+(3) For two different hooks, given by $x$ and $x'$, we have $|m_k(x)-m_k(x')|>s$. The number of pairs $(x,x')$ that violate this is at most $Cks$, and the expected number of such pairs of hooks is $O(ksX^2)=O(1/\log s)$.
+? Third statement | Two hooks never reach almost equally far out.
+Suppose that (1)–(3) hold and that there is a hook. Let $x$ be the one with the largest value $m=m_k(x)$. For any other hook $x'$ and $m'=m_k(x')$ we have $m'\ge\frac k2+s$ and $m\ge m'+s$. On the interval $[m'/s,m/s]$ the integrand in (8.6) is at least $2\cdot\frac sk$. So $D_k(m)-D_k(m')\ge cs/\log s$, and by Lemmas 8.1 and 8.2 the term of $x$ in (8.3) is larger than the sum of the absolute values of all others. Hence $\chi^\lambda(k,1^{n-k})\ne0$, and $p_0\to\exp(-e^{-b})$.
+? One hook wins | The hook that reaches out most is far heavier than the others. So the entry is not 0.
+::
+!gumbel | How often no hook of length k exists.
+? The limit and the samples | The green curve is the limit. The gold points are samples with a million boxes. | $b=1$: limit 69.2%, samples 59.0%.
+:: Proof = Proof of Corollary 1.5 | status: full
+? The end points | One more step from the theorem to the closed segments.
+The set of limits is closed by a diagonal argument. By Theorem 1.4 it contains the points $(1-a,0,a)$ for $0<a<\frac12$ and $(\frac{1-p}2,p,\frac{1-p}2)$ for $0<p<1$, and hence also the end points of the two segments.
+? Add the end points | A limit of limits is a limit.
+::
+## 8.6. Numerical values and several long cycles
+? A test with numbers | Limits against samples, and a look at several long cycles.
+Table 2 compares the limits with samples of random partitions of $n=10^6$, for which the sum (8.3) was evaluated with Lemma 8.1. For the odd cycles the values differ from the limits by at most $0.021$. In the second case the convergence is slow, as the relative error of $kX$ is of the order $\log\log s/\log s$. The value of $\exp(-kX)$ for the given $k$ describes the samples better than the limit.
+? Limits and samples | Odd cycles agree well. Even cycles converge slowly, and a formula for finite $n$ fits better.
+|   | $k$ | $p_+$ | $p_0$ | $p_-$ | limit | finite $n$ |
+| $\kappa=0.25$ | 195 | 0.869 | 0.000 | 0.131 | $p_-=0.111$ |   |
+| $\kappa=0.5$ | 389 | 0.796 | 0.000 | 0.204 | $p_-=0.197$ |   |
+| $\kappa=1$ | 779 | 0.697 | 0.000 | 0.303 | $p_-=0.316$ |   |
+| $\kappa=2$ | 1559 | 0.589 | 0.000 | 0.411 | $p_-=0.432$ |   |
+| $b=-1$ | 5890 | 0.483 | 0.036 | 0.481 | $p_0=0.066$ | 0.046 |
+| $b=0$ | 6670 | 0.367 | 0.268 | 0.365 | $p_0=0.368$ | 0.277 |
+| $b=1$ | 7450 | 0.197 | 0.590 | 0.213 | $p_0=0.692$ | 0.590 |
+? The table | Seven columns with a million boxes. The first four have an odd long cycle, the last three an even one. | $\kappa=1$: 30.3% minus in the samples, 31.6% in the limit.
+:: Remark 8.5
+? Several long cycles | A rule without proof.
+For several cycles with lengths $\kappa_is$ the same picture suggests the following rule. The cycles are distributed over the beads and holes at the two ends such that the total weight is as large as possible, which leads to a finite optimisation problem for the two limiting Poisson processes, and the sign of the entry is the sign of the optimal distribution. We have not proved this. We simulated the resulting limits for about $4300$ random choices of two, three or four cycles, with the same $4000$ samples for all choices. The largest observed proportion of negative entries was $0.521$, with a standard error of $0.008$. In view of the number of trials this is consistent with a proportion of at most $\frac12$ in all cases.
+? More than one long cycle | A rule that is suggested by the proof, and a simulation of it. Nothing in this remark is proved. | The highest share of minus signs was 52.1% with an error of 0.8%.
+::
+
+# 9. The whole table, numerical values and open questions | The rest of the story
 ? The rest of the story | The whole table, the size of $n$, and the open questions. | Nothing in this section is claimed as solved.
 
-## 8.1. The whole table
-? All entries at once | One sign law for each $n$. | | whole@9,1
+## 9.1. The whole table
+? All entries at once | One sign law for each $n$.
 Let $\mathsf{L}(n)=(p_+(n),p_0(n),p_-(n))$ be the sign law of the character table of $\mathfrak{S}_n$. In the present language the known conjectures read as follows.
 ? Three numbers | The shares of plus, zero and minus among all $p(n)^2$ entries. | $n=10$: $42^2=1764$ entries.
-:: Conjecture 8.1 | status: open
+:: Conjecture 9.1 | status: open
 ? Not a theorem | This box contains conjectures of other people. | They are marked as conjectures, because nobody has proved them.
-(a) $p_0(n)\sim2/\log n$ (Miller and Scheinerman, see [12, 14]). (b) $p_-(n)/(p_+(n)+p_-(n))\to\frac12$. In particular $\mathsf{L}(n)\to(\frac12,0,\frac12)$.
-? Zeros and signs | (a) The share of zeros is about $2/\log n$. (b) The other entries split evenly. | | whole@9,0
+(a) $p_0(n)\sim2/\log n$ (Miller and Scheinerman, see [13, 15]). (b) $p_-(n)/(p_+(n)+p_-(n))\to\frac12$. In particular $\mathsf{L}(n)\to(\frac12,0,\frac12)$.
+? Zeros and signs | (a) The share of zeros is about $2/\log n$. (b) The other entries split evenly.
 ::
 !whole | The whole table up to n = 28.
 ? Two conjectures, ten tables | Switch between the zeros and the signs.
-Statement (b) is suggested by computations of Miller, which are reported in [7], and by Table 2. By Theorem 1.3(i) it is equivalent to the same statement for the even columns alone, provided that the proportion of zeros does not tend to $1$ in one half of the table. The best known lower bound for $p_0(n)$ comes from zeros that are detected by single hooks. Peluse and Soundararajan [14] show that each of three such classes of zeros has the density $2/\log n$ asymptotically. We do not improve on this. Theorems 1.1 and 1.3 do not have direct consequences for $\mathsf{L}(n)$, because the rows and columns that they describe form a vanishing proportion of the table. A typical row has about $\frac{\sqrt6}{2\pi}\sqrt n\log n$ parts, whereas our method requires $O(n^{1/4})$ parts.
-? Why people believe (b) | Computations by Miller and those in Table 2. | From $n=10$ to $n=28$ the share of minus signs rises from 44.6% to 49.5%.
+Statement (b) is suggested by computations of Miller, which are reported in [8], and by Table 3. By Theorem 1.3(i) it is equivalent to the same statement for the even columns alone, provided that the proportion of zeros does not tend to $1$ in one half of the table. The best known lower bound for $p_0(n)$ comes from zeros that are detected by single hooks. Peluse and Soundararajan [15] show that each of three such classes of zeros has the density $2/\log n$ asymptotically. We do not improve on this. Theorems 1.1, 1.3 and 1.4 do not have direct consequences for $\mathsf{L}(n)$, because the rows and columns that they describe form a vanishing proportion of the table. A typical row has about $\frac{\sqrt6}{2\pi}\sqrt n\log n$ parts, whereas our method requires $O(n^{1/4})$ parts.
+? Why people believe (b) | Computations by Miller and those in Table 3. | From $n=10$ to $n=28$ the share of minus signs rises from 44.6% to 49.5%.
 | $n$ | $p(n)$ | zeros | neg./nonzero | even columns | max. row | max. column | type |
 | 10 | 42 | 0.3333 | 0.4456 | 0.3947 | 0.4762 | 0.4286 | $4\,2^3$ |
 | 12 | 77 | 0.3761 | 0.4539 | 0.4142 | 0.4805 | 0.4416 | $2^6$ |
@@ -612,24 +839,24 @@ Statement (b) is suggested by computations of Miller, which are reported in [7],
 | 26 | 2436 | 0.3915 | 0.4936 | 0.4874 | 0.4975 | 0.5025 | $3^3\,2^8\,1$ |
 | 28 | 3718 | 0.3870 | 0.4952 | 0.4905 | 0.4978 | 0.5051 | $3^4\,2^8$ |
 ? Exact values | Ten tables were computed completely, up to $n=28$ with 3718 rows and columns. A second count for this page gives the same table. | The last table has almost 14 million entries.
-The values in Table 2 were computed with the Murnaghan–Nakayama rule in integer arithmetic. The numbers of zeros agree with the table in [11] for all $n$ listed. For $n=16$ all entries were also checked with a second program. In all rows of the table the maximal row is that of the sign character.
-? How they were computed | By the rule of Murnaghan and Nakayama with whole numbers, so without rounding. | | table@6,3,-1
+The values in Table 3 were computed with the Murnaghan–Nakayama rule in integer arithmetic. The numbers of zeros agree with the table in [12] for all $n$ listed. For $n=16$ all entries were also checked with a second program. In all rows of the table the maximal row is that of the sign character.
+? How they were computed | By the rule of Murnaghan and Nakayama with whole numbers, so without rounding.
 
-## 8.2. The size of $n$
-? How large must n be? | The theorem says: for large $n$. It does not say how large. | | size@160
-The proof of Theorem 1.1 gives no bound for the rate of convergence. We do not know the least $n$ for which some row has more than $90$ percent negative entries, and by Table 2 the effect is invisible in the range of complete tables. Some information can be obtained from the limit law. For the rows of [18], which correspond to the clusters $(q+\frac1j,1,L-1)$ and $(q,3,L-3)$, the limiting proportion of negative entries for $j\to\infty$ is
-? No bound | The proof uses several limits without control of their speed. | | size@160
-$$\mathbb{P}\bigl(U_{L-1}(\cos\theta)\,C^{(3)}_{L-3}(\cos\theta)<0\bigr),\tag{8.1}$$
+## 9.2. The size of $n$
+? How large must n be? | The theorem says: for large $n$. It does not say how large.
+The proof of Theorem 1.1 gives no bound for the rate of convergence. We do not know the least $n$ for which some row has more than $90$ percent negative entries, and by Table 3 the effect is invisible in the range of complete tables. Some information can be obtained from the limit law. For the rows of [19], which correspond to the clusters $(q+\frac1j,1,L-1)$ and $(q,3,L-3)$, the limiting proportion of negative entries for $j\to\infty$ is
+? No bound | The proof uses several limits without control of their speed.
+$$\mathbb{P}\bigl(U_{L-1}(\cos\theta)\,C^{(3)}_{L-3}(\cos\theta)<0\bigr),\tag{9.1}$$
 ? The formula | The chance that two polynomials at the same random angle have opposite signs. | $U_{L-1}(\cos\theta)$ is $\sin L\theta/\sin\theta$.
-where $\theta$ is the angle for $(h,q)$. We estimated (8.1) with $520$ samples of the series, truncated at degree $240$. For $q=5$ the value stays below $0.87$ for all $L\le400$. For $q=12$ it is about $0.85$ at $L=100$, it first exceeds $0.9$ near $L=160$, and it is about $0.93$ at $L=399$. The statistical error is about $0.015$. The approximation by saddle points requires that the number $r\approx\sqrt{s_n}$ of parts of the core is large compared with $L^2$. For $L=160$ this means $r\gg2.5\cdot10^4$ and, since $n\approx\frac{\pi^2}6r^4$, $n\gg10^{17}$. This is a heuristic remark on one family of rows and not a lower bound for the problem.
-? The angle | It is the random angle of Section 4. | | passes@5
+where $\theta$ is the angle for $(h,q)$. We estimated (9.1) with $520$ samples of the series, truncated at degree $240$. For $q=5$ the value stays below $0.87$ for all $L\le400$. For $q=12$ it is about $0.85$ at $L=100$, it first exceeds $0.9$ near $L=160$, and it is about $0.93$ at $L=399$. The statistical error is about $0.015$. The approximation by saddle points requires that the number $r\approx\sqrt{s_n}$ of parts of the core is large compared with $L^2$. For $L=160$ this means $r\gg2.5\cdot10^4$ and, since $n\approx\frac{\pi^2}6r^4$, $n\gg10^{17}$. This is a heuristic remark on one family of rows and not a lower bound for the problem.
+? The angle | It is the random angle of Section 4.
 !size | How large n would have to be.
 ? A rough estimate | The numbers grow with the eighth power of $L$.
 
-## 8.3. Open questions
-? What remains | Three groups of questions. | | plan@whole8:5
-:: Question 8.2 | status: open
-? Rows with some zeros | The first question. | | limits@0
+## 9.3. Open questions
+? What remains | Three groups of questions.
+:: Question 9.2 | status: open
+? Rows with some zeros | The first question.
 Which points $(p_+,p_0,p_-)$ with $0<p_0<1$ are limits of sign laws of rows? Is every point of $\Delta$ such a limit?
 ? The inside of the triangle | Which mixtures with a real share of zeros can occur for rows? | For example one third plus, one third zero, one third minus.
 ::
@@ -637,38 +864,53 @@ A row $\lambda$ without a hook of length $k$ vanishes on all classes with a part
 ? Zeros are easy to make | Take a row without a hook of a certain length $k$. It is 0 in every column with a part $k$. Choose $k$ to get any share of zeros. | $\kappa=0.7$: about half of all columns have such a part.
 !avoid | A share of zeros is easy to reach.
 ? The easy half of the question | The signs of the other entries are the hard half.
-:: Question 8.3 | status: open
-? Speed | The second question. | | size@160
-How fast does the largest proportion of negative entries in a row tend to $1$?
-? How fast? | A theorem with a speed would also say how large $n$ must be. | | size@160
+There is one family of rows with a different source of zeros, for which we have a candidate for the limit. Let $n=2j+1$ and let $\eta_n=(j+1,1^j)$ be the self-conjugate hook. Its row vanishes on all odd classes, so that $p_0(\mathsf{L}^{\eta_n})\ge\frac12-o(1)$. From the generating function $\sum_j\chi^{(n-j,1^j)}(\mu)t^j=(1+t)^{-1}\prod_m(1-(-t)^m)^{f_m}$ one obtains for even $\mu$ with $\ell$ parts
+? A row with many zeros | The symmetric hook is zero in every odd column. The other entries are given by a formula. | $n=7$: the hook $(4,1,1,1)$.
+$$\chi^{\eta_n}(\mu)=(-1)^j(-4)^{(\ell-1)/2}\,\frac1{2\pi}\int_0^{2\pi}\frac{\prod_m\sin(m\vartheta/2)^{f_m}}{\sin(\vartheta/2)}\,\mathrm d\vartheta .\tag{9.2}$$
+? The entry as an integral | The coefficient is written as an average over a circle. A sign and a power of 4 stand in front of a product of sine functions. | $\mu=(3)$: the average of $\sin(3\vartheta/2)/\sin(\vartheta/2)$ is 1, and the entry is $-1$.
+The factor $(-4)^{(\ell-1)/2}$ alternates in sign when $\ell$ changes by $2$, and we see no reason for a correlation with the sign of the integral. In exact computations with random even classes $\mu$ the proportions of positive, zero and negative values were $0.497$, $0.027$, $0.477$ for $n=101$ ($4000$ samples), $0.524$, $0$, $0.476$ for $n=501$ ($1000$ samples) and $0.470$, $0$, $0.530$ for $n=2001$ ($300$ samples).
+? Numbers for the even columns | In samples the signs split almost evenly and the zeros disappear. | $n=501$: 52.4% plus and 47.6% minus among 1000 samples.
+!middle | A row with exactly one half zeros.
+? All columns, exactly | The bars show the shares for small $n$. The dashed lines show the conjecture. | $n=27$: 19.6%, 61.5% and 18.9%.
+:: Conjecture 9.3 | status: open
+? A conjecture of this paper | It is not proved. The numbers support it.
+$\mathsf{L}^{\eta_n}\to(\frac14,\frac12,\frac14)$ for odd $n\to\infty$.
+? The conjecture | One quarter plus, one half zero, one quarter minus. | Nobody has proved it.
 ::
-:: Question 8.4 | status: open
-? The extreme column | The third question. | | plan@whole8:5
-Is $\limsup_{n\to\infty}\max_{\mu\vdash n}p_-(\mathsf{L}_\mu)=\frac12$? Is $\nu(\rho)\le\frac12$ for every $\rho$?
+A proof would give the first limit of rows in the interior of $\Delta$. What is missing is a proof that the integral in (9.2) is different from $0$ for almost all even $\mu$ and that its sign is asymptotically independent of $\frac{\ell-1}2$ modulo $2$.
+? What is missing | The integral must be non-zero for almost all columns, and its sign must not follow the number of parts.
+:: Question 9.4 | status: open
+? Speed | The second question.
+How fast does the largest proportion of negative entries in a row tend to $1$?
+? How fast? | A theorem with a speed would also say how large $n$ must be.
+::
+:: Question 9.5 | status: open
+? The extreme column | The third question.
+What is the set of all limits of sign laws of columns? In particular, is it true that $\limsup_{n\to\infty}\max_{\mu\vdash n}p_-(\mathsf{L}_\mu)=\frac12$? Is $\nu(\rho)\le\frac12$ for every $\rho$?
 ? At most one half in the limit? | Is there a sequence of columns that stays above 50% minus signs? | In small tables a few columns are slightly above, for example 51.5% for $n=16$.
 ::
-For the first $15$ even indices all correlations $\kappa_{ab}$ are positive, and in simulations with up to six even cycles no value of $\nu(\rho)$ exceeded $\frac12$ by more than the statistical error. We have no proof of either statement. Finally, Conjecture 8.1 remains the central open problem on signs and zeros in the character table.
+For the first $15$ even indices all correlations $\kappa_{ab}$ are positive, and in simulations with up to six even cycles no value of $\nu(\rho)$ exceeded $\frac12$ by more than the statistical error. The same holds for the limits in Remark 8.5. We have no proof of these statements. If the answer to the second question is yes, then the limits of columns lie in the left half $p_-\le p_+$ of $\Delta$, and Corollary 1.5 gives two of the three sides of this half. We do not know a limit of columns in its interior. Finally, Conjecture 9.1 remains the central open problem on signs and zeros in the character table.
 ? What was tested | 15 even lengths, all pairs, and many products with up to six factors. | No counterexample was found.
 
-# 9. Formal verification | What the computer has checked
-? What the computer has checked | This section says exactly which statements Lean has checked. | | plan@lean:0
-The proof assistant Lean 4 [13] with the library mathlib [10] has checked the following statements.
-? Lean and Mathlib | Lean checks each logical step. Mathlib is its library of known mathematics. | | plan@lean:0
+# 10. Formal verification | What the computer has checked
+? What the computer has checked | This section says exactly which statements Lean has checked.
+The proof assistant Lean 4 [14] with the library mathlib [11] has checked the following statements.
+? Lean and Mathlib | Lean checks each logical step. Mathlib is its library of known mathematics.
 (1) For every odd permutation $g\in\mathfrak{S}_n$ there are as many irreducible complex characters $\chi$ of $\mathfrak{S}_n$ with $\operatorname{Re}\chi(g)<0$ as with $\operatorname{Re}\chi(g)>0$. This is Theorem 1.3(i). Its name in the code is odd_column.
 ? First statement | For each odd permutation: as many characters with a negative value as with a positive one. | Re is the real part. The values are real anyway.
 (2) For every $\varepsilon>0$ and all large $n$ the group $\mathfrak{A}_n$ has an irreducible complex representation whose trace is negative on more than the proportion $1-\varepsilon$ of the conjugacy classes, and another one whose trace vanishes on more than this proportion. These are the case $a=1$ and the corner $(0,1,0)$ of Theorem 1.2 for the alternating groups (alternating_negative and alternating_vanishing).
 ? Second statement | For the alternating groups there are rows that are almost entirely negative and rows that are almost entirely zero. | For $\varepsilon=0.01$: more than 99% of the classes.
 (3) Let $0<a<1-1/e$ and $\varepsilon>0$. For all large $n$ the group $\mathfrak{S}_n$ has an irreducible complex representation with real traces such that the proportion of negative traces differs from $a$ by less than $\varepsilon$ and the proportion of zero traces is less than $\varepsilon$. This is a part of Theorem 1.1 (edge).
 ? Third statement | You choose a share below 63.2% and an allowed error. | $1-1/e\approx0.632$.
-The first statement is elementary. The second statement is derived from the corresponding result for $\mathfrak{S}_n$, whose formal proof accompanies [18], by restriction to a subgroup of index two. The third statement uses the rows of [17] without clusters. The case $a=1$ and the corner $(0,1,0)$ of Theorem 1.1 are already contained in the formal proofs of [18]. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20).
-? The easy one | Its proof is the mirror argument. | | mirror@5,1,1
-The other results are not formalised. This concerns Theorem 1.1 for $1-1/e\le a<1$, Theorem 1.2 for the alternating groups with $a<1$ and for the other groups, Theorem 3.1, and the parts (ii) and (iii) of Theorem 1.3. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
-? The rest | Everything else was checked by people and AI tools only. | | plan@lean:4
+The first statement is elementary. The second statement is derived from the corresponding result for $\mathfrak{S}_n$, whose formal proof accompanies [19], by restriction to a subgroup of index two. The third statement uses the rows of [18] without clusters. The case $a=1$ and the corner $(0,1,0)$ of Theorem 1.1 are already contained in the formal proofs of [19]. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20).
+? The easy one | Its proof is the mirror argument.
+The other results are not formalised. This concerns Theorem 1.1 for $1-1/e\le a<1$, Theorem 1.2 for the alternating groups with $a<1$ and for the other groups, Theorem 3.1, the parts (ii) and (iii) of Theorem 1.3, and Theorem 1.4. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
+? The rest | Everything else was checked by people and AI tools only.
 
 ## Acknowledgements and use of AI tools
-? Credits | Who did what, and which tools were used. | | plan@credit:0
+? Credits | Who did what, and which tools were used.
 The author selected the problem and directed the research. Generative AI tools were used extensively: in the search for the statements and their proofs, in the computations, in writing the Lean code, and in drafting this text. The questions treated here go back to Sam Hopkins, Alexander Miller and Danny Scheinerman, and the author’s work on them started from Hopkins’ posts.
-? The author | Simon Watts chose the problem and led the work. | | plan@credit:2
+? The author | Simon Watts chose the problem and led the work.
 
 # References | The sources
 ? The sources | The list of books and papers that are cited. | A number in square brackets points to this list.
@@ -676,17 +918,18 @@ The author selected the problem and directed the research. Generative AI tools w
 [[2]] G. E. Andrews, *The theory of partitions*, Encyclopedia of Mathematics and its Applications, vol. 2, Addison-Wesley, Reading, MA, 1976.
 [[3]] P. Biane, *Characters of symmetric groups and free cumulants*, in: Asymptotic Combinatorics with Applications to Mathematical Physics (St. Petersburg, 2001), Lecture Notes in Mathematics, vol. 1815, Springer, Berlin, 2003, pp. 185–200.
 [[4]] R. W. Carter, *Conjugacy classes in the Weyl group*, Compositio Math. **25** (1972), 1–59.
-[[5]] A. Granville and K. Ono, *Defect zero $p$-blocks for finite simple groups*, Trans. Amer. Math. Soc. **348** (1996), no. 1, 331–347.
-[[6]] S. Hopkins, *Row of the character table of symmetric group with most negative entries*, MathOverflow, question 420865, April 2022. [https://mathoverflow.net/questions/420865](https://mathoverflow.net/questions/420865)
-[[7]] S. Hopkins, *Maximizing negative entries in symmetric group character tables*, Open Problems in Algebraic Combinatorics, OPAC-038, 2 May 2025. [https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/](https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/)
-[[8]] V. Ivanov and S. Kerov, *The algebra of conjugacy classes in symmetric groups and partial permutations*, J. Math. Sci. (New York) **107** (2001), no. 5, 4212–4230.
-[[9]] G. James and A. Kerber, *The representation theory of the symmetric group*, Encyclopedia of Mathematics and its Applications, vol. 16, Addison-Wesley, Reading, MA, 1981.
-[[10]] The mathlib Community, *The Lean mathematical library*, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp. 367–381.
-[[11]] A. R. Miller, *On parity and characters of symmetric groups*, J. Combin. Theory Ser. A **162** (2019), 231–240.
-[[12]] A. R. Miller and D. Scheinerman, *Large-scale Monte Carlo simulations for zeros in character tables of symmetric groups*, Math. Comp. **94** (2025), 505–515.
-[[13]] L. de Moura and S. Ullrich, *The Lean 4 theorem prover and programming language*, in: Automated Deduction – CADE 28, Lecture Notes in Computer Science, vol. 12699, Springer, Cham, 2021, pp. 625–635.
-[[14]] S. Peluse and K. Soundararajan, *Zeros in the character table of the symmetric group*, preprint, 2026. [arXiv:2603.28510](https://arxiv.org/abs/2603.28510).
-[[15]] A. M. Vershik, *Statistical mechanics of combinatorial partitions, and their limit configurations*, Funct. Anal. Appl. **30** (1996), no. 2, 90–105.
-[[16]] S. Watts, *A disproof of OPAC-038 by blocks of equal parts*, preprint, 2026. Zenodo, [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583); Hexagon, [hexagon:2612.06810v1](https://hexagonmath.org/2612.06810v1).
-[[17]] S. Watts, *Block partitions and negative character values of the symmetric group*, preprint, 2026. [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04)
-[[18]] S. Watts, *Rows of the character table of the symmetric group with almost all entries negative*, preprint, 2026. [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03)
+[[5]] F. Garvan, D. Kim, and D. Stanton, *Cranks and $t$-cores*, Invent. Math. **101** (1990), 1–17.
+[[6]] A. Granville and K. Ono, *Defect zero $p$-blocks for finite simple groups*, Trans. Amer. Math. Soc. **348** (1996), no. 1, 331–347.
+[[7]] S. Hopkins, *Row of the character table of symmetric group with most negative entries*, MathOverflow, question 420865, April 2022. [https://mathoverflow.net/questions/420865](https://mathoverflow.net/questions/420865)
+[[8]] S. Hopkins, *Maximizing negative entries in symmetric group character tables*, Open Problems in Algebraic Combinatorics, OPAC-038, 2 May 2025. [https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/](https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/)
+[[9]] V. Ivanov and S. Kerov, *The algebra of conjugacy classes in symmetric groups and partial permutations*, J. Math. Sci. (New York) **107** (2001), no. 5, 4212–4230.
+[[10]] G. James and A. Kerber, *The representation theory of the symmetric group*, Encyclopedia of Mathematics and its Applications, vol. 16, Addison-Wesley, Reading, MA, 1981.
+[[11]] The mathlib Community, *The Lean mathematical library*, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp. 367–381.
+[[12]] A. R. Miller, *On parity and characters of symmetric groups*, J. Combin. Theory Ser. A **162** (2019), 231–240.
+[[13]] A. R. Miller and D. Scheinerman, *Large-scale Monte Carlo simulations for zeros in character tables of symmetric groups*, Math. Comp. **94** (2025), 505–515.
+[[14]] L. de Moura and S. Ullrich, *The Lean 4 theorem prover and programming language*, in: Automated Deduction – CADE 28, Lecture Notes in Computer Science, vol. 12699, Springer, Cham, 2021, pp. 625–635.
+[[15]] S. Peluse and K. Soundararajan, *Zeros in the character table of the symmetric group*, preprint, 2026. [arXiv:2603.28510](https://arxiv.org/abs/2603.28510).
+[[16]] A. M. Vershik, *Statistical mechanics of combinatorial partitions, and their limit configurations*, Funct. Anal. Appl. **30** (1996), no. 2, 90–105.
+[[17]] S. Watts, *A disproof of OPAC-038 by blocks of equal parts*, preprint, 2026. Zenodo, [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583); Hexagon, [hexagon:2612.06810v1](https://hexagonmath.org/2612.06810v1).
+[[18]] S. Watts, *Block partitions and negative character values of the symmetric group*, preprint, 2026. [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04)
+[[19]] S. Watts, *Rows of the character table of the symmetric group with almost all entries negative*, preprint, 2026. [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03)

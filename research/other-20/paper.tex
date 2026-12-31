@@ -46,6 +46,8 @@
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\cM}{\mathcal{M}}
 \newcommand{\cN}{\mathcal{N}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\N}{\mathbb{N}}
 \newcommand{\cJ}{\mathcal{J}}
 \newcommand{\cH}{\mathcal{H}}
 \newcommand{\Gg}{C}
@@ -70,7 +72,7 @@
 \begin{document}
 
 \begin{abstract}
-The \emph{sign law} of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\Sn_n$ as $n\to\infty$, and we give a partial answer. \emph{Rows:} for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\Sn_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. \emph{Columns:} columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. \emph{What remains open:} rows with a proportion of zeros strictly between $0$ and $1$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the latter two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
+The \emph{sign law} of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\Sn_n$ as $n\to\infty$, and we give a partial answer. \emph{Rows:} for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\Sn_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. \emph{Columns:} columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. For a single long cycle completed by fixed points we find two further laws: an odd cycle of length $\kappa\sqrt{6n}/\pi$ gives the limit $(\frac{1+e^{-\kappa}}2,0,\frac{1-e^{-\kappa}}2)$, and for even cycles whose length is close to that of the largest parts of a random partition the proportion of zeros follows a Gumbel law. Consequently every point $(1-a,0,a)$ with $a\le\frac12$ and every point with $p_+=p_-$ is a limit of columns. \emph{What remains open:} rows with a proportion of zeros strictly between $0$ and $1$, where we have a candidate for the limit $(\frac14,\frac12,\frac14)$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the whole table two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
 \end{abstract}
 
 \maketitle
@@ -96,7 +98,7 @@ The problem contains several questions that have been studied separately. The la
 For every $a\in[0,1]$ there are partitions $\lambda_n\vdash n$ such that $\law^{\lambda_n}\to(1-a,0,a)$. They can be chosen such that the sign laws of the two families $(\chi^{\lambda_n}(\mu))_{\mu\text{ even}}$ and $(\chi^{\lambda_n}(\mu))_{\mu\text{ odd}}$ have the same limit.
 \end{theorem}
 
-Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. We do not know a single limit in the interior of $\Delta$ that comes from rows, see Question~\ref{q:interior}. The rows in Theorem~\ref{thm:rows} have about $n^{1/4}$ parts, up to a constant factor.
+Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. We cannot prove that a single point in the interior of $\Delta$ is a limit of rows, but we have a candidate, see Question~\ref{q:interior} and Conjecture~\ref{conj:hook}. The rows in Theorem~\ref{thm:rows} have about $n^{1/4}$ parts, up to a constant factor.
 
 \begin{theorem}\label{thm:groups}
 Let $G$ be a fixed finite group. For every $a\in[0,1]$ the following groups have irreducible characters whose sign laws tend to $(1-a,0,a)$, and also irreducible characters whose sign laws tend to $(0,1,0)$, as $n\to\infty$:
@@ -138,7 +140,31 @@ where $(\cG_2,\cG_4,\cG_6,\dots)$ is a centred Gaussian sequence with the explic
 In particular, $\nu(\rho)=0$ if all parts of $\rho$ are odd, and $\nu(\rho)=\frac12-\frac1\pi\arcsin\kappa_{ab}$ if the even parts of $\rho$ are $a$ and $b$, where $\kappa_{ab}$ is the correlation of $\cG_a$ and $\cG_b$.
 \end{theorem}
 
-Thus the column of a $3$-cycle is positive in almost all rows, and so is that of every even class with a bounded number of moved points and only odd cycles. For $\rho=(4,2)$ the limit is $\nu(\rho)\approx0.2510$. All correlations $\kappa_{ab}$ that we computed are positive, so that $\nu(\rho)<\frac12$ for two even parts. In contrast to the rows, we found no family of columns with a limit $p_->\frac12$. For small $n$ there are columns that are slightly more than half negative, see Table~\ref{tab:small}, and we ask in Question~\ref{q:columns} whether $\frac12$ is the asymptotic maximum.
+Thus the column of a $3$-cycle is positive in almost all rows, and so is that of every even class with a bounded number of moved points and only odd cycles. For $\rho=(4,2)$ the limit is $\nu(\rho)\approx0.2510$. All correlations $\kappa_{ab}$ that we computed are positive, so that $\nu(\rho)<\frac12$ for two even parts. 
+
+Columns with a single long cycle give two segments of limits.
+
+\begin{theorem}\label{thm:long}
+Let $s_n=\sqrt{6n}/\pi$ and $\mu_n=(k_n,1^{n-k_n})$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:oddlong} If $k_n$ is odd and $k_n/s_n\to\kappa\in(0,\infty)$, then
+\[
+ \law_{\mu_n}\longrightarrow\Bigl(\frac{1+e^{-\kappa}}2,\,0,\,\frac{1-e^{-\kappa}}2\Bigr).
+\]
+\item\label{it:evenlong} If $k_n$ is even and $k_n/s_n-\log s_n-\log\log s_n\to b\in\R$, then
+\[
+ \law_{\mu_n}\longrightarrow\Bigl(\frac{1-p}2,\,p,\,\frac{1-p}2\Bigr),\qquad p=\exp(-e^{-b}).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:columns}
+The set of limits of sign laws of columns contains all points $(1-a,0,a)$ with $0\le a\le\frac12$ and all points $(\frac{1-p}2,p,\frac{1-p}2)$ with $0\le p\le1$.
+\end{corollary}
+
+The number $s_n$ is the typical size of a part of a random partition up to logarithms, and $s_n\log s_n$ is the order of magnitude of its largest part. The proof is given in Section~\ref{sec:long}. It uses that in the Murnaghan--Nakayama rule for one long cycle a single hook dominates all others. This hook belongs to the longest row or to the longest column of the diagram. The sign in (i) is the parity of the number of the next rows (or columns) whose length differs by less than $k_n$ from the longest one, and near the end of the diagram these lengths form a Poisson process.
+
+In contrast to the rows, we found no family of columns with a limit $p_->\frac12$. For small $n$ there are columns that are slightly more than half negative, see Table~\ref{tab:small}, and we ask in Question~\ref{q:columns} whether $\frac12$ is the asymptotic maximum.
 
 \begin{figure}[ht]
 \centering
@@ -155,15 +181,15 @@ Thus the column of a $3$-cycle is positive in almost all rows, and so is that of
  \begin{scope}[xshift=1.75cm]
   \coordinate (P) at (0,0); \coordinate (N) at (1,0); \coordinate (Z) at (.5,.866);
   \draw[black!35] (P)--(Z)--(N)--cycle;
-  \draw[line width=2.2pt,densely dotted] (P)--(.5,0);
-  \draw[black!60,dashed] (.5,0)--(Z);
-  \fill (Z) circle (.032) (P) circle (.032) (.251,0) circle (.026) (.379,0) circle (.026) (.447,0) circle (.026);
+  \draw[line width=2.2pt] (P)--(.5,0);
+  \draw[line width=2.2pt] (.5,0)--(Z);
+  \fill (Z) circle (.032) (P) circle (.032) (.5,0) circle (.032);
   \node[below,font=\small] at (0,-.04) {all $+$}; \node[below,font=\small] at (1,-.04) {all $-$}; \node[above,font=\small] at (.5,.9) {all $0$};
-  \node[font=\small] at (.72,.2) {?};
+  \node[font=\small] at (.72,.2) {?}; \node[font=\small] at (.33,.2) {?};
   \node[font=\small] at (.5,-.32) {columns};
  \end{scope}
 \end{tikzpicture}
-\caption{Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the two corners and isolated points on the left half of the bottom edge from Theorem~\ref{thm:columns}\ref{it:even}, shown for $\rho=(4,2),(6,2),(8,2)$. The sign laws of the odd columns lie on the dashed axis of symmetry. Question marks indicate the regions that remain open.}
+\caption{Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the left half of the bottom edge and the axis of symmetry (Corollary~\ref{cor:columns}). The sign laws of all odd columns lie on this axis. Question marks indicate the regions that remain open.}
 \label{fig:triangle}
 \end{figure}
 
@@ -171,7 +197,7 @@ Thus the column of a $3$-cycle is positive in almost all rows, and so is that of
 By Theorem~\ref{thm:columns}\ref{it:odd} the two signs are exactly balanced in the odd half of the table. We have nothing to add to the known results on the even half and on the zeros, but in Section~\ref{sec:open} we state the two conjectures in the present language and give the values of $\law(n)$ for $n\le28$. Section~\ref{sec:open} also discusses the size of $n$ in Theorem~\ref{thm:rows}, for which we have only numerical information, and collects the open questions.
 
 \subsection{Formal verification and status}
-Theorems \ref{thm:rows}, \ref{thm:groups} and~\ref{thm:columns} are proved in this paper with the help of the estimates of \cite{WattsBlockRows,WattsRows}. Only some of the statements have been verified in Lean, and Section~\ref{sec:lean} says exactly which. The paper has not been refereed.
+Theorems \ref{thm:rows}, \ref{thm:groups}, \ref{thm:columns} and~\ref{thm:long} are proved in this paper, the first two with the help of the estimates of \cite{WattsBlockRows,WattsRows}. Only some of the statements have been verified in Lean, and Section~\ref{sec:lean} says exactly which. The paper has not been refereed.
 
 \subsection{Conventions}
 The notation follows \cite{WattsRows}. We write $f_k=f_k(\mu)$ for the number of parts of $\mu$ equal to $k$, $x^{[m]}$ for $m$ copies of $x$ in a list, $\CT$ for the constant term of a Laurent polynomial, and $\Gg^{(m)}_g$ for the Gegenbauer polynomials with $\sum_g\Gg^{(m)}_g(x)t^g=(1-2xt+t^2)^{-m}$. In particular $\Gg^{(1)}_{N-1}(\cos\theta)=\sin(N\theta)/\sin\theta$. A sequence of random variables is $O_P(b_n)$ if its quotients by $b_n$ are tight. The number $\alpha$ is always $\pi/\sqrt6$.
@@ -570,7 +596,199 @@ $a=8$ & & & & 0.144 & 0.263 & 0.352\\
 
 If $a=b$, then $\nu=0$. The convergence is slow, because the relative size of the corrections is $n^{-1/4}$ up to logarithms. In samples of random partitions the products $\Sigma_4\Sigma_2$ were negative with frequency $0.15$ for $n=10^3$ and $n=10^4$, $0.20$ for $n=10^5$ and $0.22$ for $n=10^6$, while the sample correlation of $\Sigma_2$ and $\Sigma_4$ for $n=10^6$ was $0.707$, compared with the limit $\kappa_{24}=0.705$.
 
-The corner $(0,1,0)$ is also a limit of columns of either parity. By the Murnaghan--Nakayama rule $\chi^\lambda((n))\ne0$ only if $\lambda$ is a hook, and $\chi^\lambda((n-1,1))\ne0$ for at most $O(n)$ partitions $\lambda$.
+The corner $(0,1,0)$ is a limit of columns of either parity. By the Murnaghan--Nakayama rule $\chi^\lambda((n))\ne0$ only if $\lambda$ is a hook, and $\chi^\lambda((n-1,1))\ne0$ for at most $O(n)$ partitions $\lambda$.
+
+\section{Columns with one long cycle}\label{sec:long}
+
+In this section we prove Theorem~\ref{thm:long}. We write $s=s_n=\sqrt n/\alpha$, and $\lambda$ is a uniformly distributed random partition of $n$. The letters $C$ and $c$ denote positive constants that do not depend on $n$, and the expression \emph{with high probability} means with probability $1-o(1)$. From the asymptotic formula for $p(n)$ and $\sqrt{n-m}\le\sqrt n-\frac m{2\sqrt n}-\frac{m^2}{8n^{3/2}}$ we obtain
+\begin{equation}\label{eq:pratio}
+ \frac{p(n-m)}{p(n)}\le Ce^{-m/s}\ (0\le m\le n),\quad\frac{p(n-m)}{p(n)}=(1+o(1))e^{-m/s}\ \text{ uniformly for }m\le n^{2/3}.
+\end{equation}
+
+\subsection{Beads, holes and hooks}
+Let $\Z'=\Z+\frac12$. We encode $\lambda$ by the set $\cB=\{\lambda_i-i+\frac12:i\ge1\}\subset\Z'$, where $\lambda_i=0$ for $i>\ell(\lambda)$. The elements of $\cB$ are called beads and the elements of $\Z'\setminus\cB$ holes. There are as many positive beads as negative holes, and
+\begin{equation}\label{eq:energy}
+ n=\sum_{x\in\cB,\,x>0}x+\sum_{y\notin\cB,\,y<0}|y| .
+\end{equation}
+In particular all positive beads and all negative holes have modulus at most $n$. Conjugation of $\lambda$ replaces $\cB$ by $-(\Z'\setminus\cB)$. The hooks of length $k$ correspond to the beads $x$ for which $x-k$ is a hole. The rim hook is removed by moving the bead $x$ to $x-k$. Let $\lambda\setminus x$ be the resulting partition. The leg length is the number of beads in the open interval $(x-k,x)$. By the Murnaghan--Nakayama rule
+\begin{equation}\label{eq:MN}
+ \chi^\lambda(k,1^{n-k})=\sum_{x\in\cB,\ x-k\notin\cB}(-1)^{|\cB\cap(x-k,x)|}f^{\lambda\setminus x},\qquad f^\nu=\chi^\nu(1^{|\nu|}).
+\end{equation}
+For $z\in\Z'$ put
+\begin{equation}\label{eq:U}
+ U_\lambda(z)=\sgn(z)\log\bigl((|z|-\tfrac12)!\bigr)-\sum_{\substack{y\in\cB,\,y>0\\y\ne z}}\log|z-y|+\sum_{\substack{y\notin\cB,\,y<0\\y\ne z}}\log|z-y| .
+\end{equation}
+
+\begin{lemma}\label{lem:weight}
+For every hook of length $k$, given by the bead $x$, we have
+\[
+ \log\frac{n(n-1)\cdots(n-k+1)f^{\lambda\setminus x}}{f^\lambda}=U_\lambda(x)-U_\lambda(x-k)-\log k .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $r$ be larger than $\ell(\lambda)$ and than $\ell(\lambda\setminus x)$, and let $l_y=y+r-\frac12$ for the $r$ largest beads $y$, which are the beads $y>-r$. Then $f^\lambda=n!\prod_{y>y'}(l_y-l_{y'})/\prod_yl_y!$, and the same formula holds for $\lambda\setminus x$. So the quotient on the left side of the claim is
+\[
+ \frac{l_x!}{(l_x-k)!}\prod_{y\ne x}\frac{|x-k-y|}{|x-y|}=\exp\bigl(U^{(r)}(x)-U^{(r)}(x-k)-\log k\bigr)
+\]
+with
+\[
+ U^{(r)}(z)=\log\bigl((z+r-\tfrac12)!\bigr)-\sum_{\substack{y\in\cB,\,y>-r\\y\ne z}}\log|z-y| .
+\]
+The term $-\log k$ appears because the sum in $U^{(r)}(x-k)$ contains the bead $y=x$ and the product does not. If all positions $y$ with $-r<y<0$ were occupied and the positive ones empty, the value of $U^{(r)}(z)$ would be $\sgn(z)\log((|z|-\frac12)!)$ by a direct computation with factorials. The positive beads and the negative holes give the other terms in \eqref{eq:U}. Hence $U^{(r)}(z)=U_\lambda(z)$ for $|z|<r$.
+\end{proof}
+
+\subsection{Concentration of the weights}
+Let $q=e^{-1/s}$ and $p_y=q^y/(1+q^y)$ for $y\in\Z'$, so that $1-p_{-y}=p_y$. Define $\bar U(z)$ by \eqref{eq:U} with the indicator functions of $y\in\cB$ for $y>0$ and of $y\notin\cB$ for $y<0$ replaced by $p_{|y|}$. Then $\bar U$ is an odd function on $\Z'$ that does not depend on $\lambda$.
+
+\begin{lemma}\label{lem:conc}
+With high probability $|U_\lambda(z)-\bar U(z)|\le n^{1/4}(\log n)^2$ for all $z\in\Z'$ with $|z|\le n$.
+\end{lemma}
+
+\begin{proof}
+Let $\Prb^\circ$ be the law of a random subset $\cB$ of $\Z'$ that contains each $y$ independently with probability $p_y$. The probability of a set with finitely many positive beads and negative holes is proportional to $q^E$, where $E$ is the right side of \eqref{eq:energy}. So, conditionally on the event $\cN_n$ that there are as many positive beads as negative holes and that $E=n$, the set $\cB$ belongs to a uniformly distributed partition of $n$. By Jacobi's triple product identity
+\[
+ \Prb^\circ(\cN_n)=p(n)q^n\prod_{y\in\Z',\,y>0}(1+q^y)^{-2}=p(n)q^n\,\frac{\prod_{m\ge1}(1-q^m)}{\sum_{j\in\Z}q^{j^2/2}} .
+\]
+Since $-\sum_m\log(1-q^m)\le\frac{\pi^2}6s=\alpha\sqrt n$, $q^n=e^{-\alpha\sqrt n}$ and $\sum_jq^{j^2/2}=O(\sqrt s)$, this probability is at least $cn^{-5/4}$. On $\cN_n$ we have
+\[
+ U_\lambda(z)-\bar U(z)=-\sum_{y\ne z,\,|y|\le n}\bigl(1\{y\in\cB\}-p_y\bigr)\log|z-y|+O(1),
+\]
+because the positions with $|y|>n$ are trivial and $p_{|y|}\le e^{-|y|/s}$. The summands are independent under $\Prb^\circ$, are bounded by $\log(2n)$ and have a total variance of at most $\log(2n)^2\sum_yp_y(1-p_y)\le Cs(\log n)^2$. By Bernstein's inequality the probability that the sum exceeds $\frac12n^{1/4}(\log n)^2$ is at most $2\exp(-c(\log n)^2)$. This remains $o(1)$ after multiplication with the number of the $z$ and division by $\Prb^\circ(\cN_n)$.
+\end{proof}
+
+Let $h(u)=\E\log|u-\xi|$, where $\xi$ is a random variable with the logistic density $\frac14\cosh^{-2}(\frac v2)$, and let $V(u)=\int_0^uh(v)\dd v$. By the proof of Lemma~\ref{lem:G},
+\begin{equation}\label{eq:hpsi}
+ h(u)=\operatorname{Re}\psi\Bigl(\frac12+\frac{\ii u}{2\pi}\Bigr)+\log2\pi .
+\end{equation}
+
+\begin{lemma}\label{lem:potential}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item We have $\bar U(z)=sV(z/s)+z\log s+O(\log n)$ uniformly for $|z|\le n$.
+\item The function $h$ is even, and $h(u)-h(v)\ge c\,(u-v)\min(u,\frac1u)$ for $0\le v\le u$, $u>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Both sides are odd, so let $z>0$. By definition
+\[
+ \bar U(z)=\log\bigl((z-\tfrac12)!\bigr)+\sum_{y>0}p_y\log(z+y)-\sum_{y>0,\,y\ne z}p_y\log|z-y| .
+\]
+The first term is $\int_0^z\log v\dd v+O(1)$ by Stirling's formula. For a function $g$ of bounded variation, the sum of $g$ over the half-integers in an interval between integers differs from the integral by at most the total variation of $g$. For $z\le n$ the total variations of $v\mapsto\log(z+v)/(1+e^{v/s})$ on $(0,\infty)$ and of $v\mapsto\log|z-v|/(1+e^{v/s})$ outside $(z-\frac12,z+\frac12)$ are $O(\log n)$, and the integral of the latter function over this interval is $O(1)$. So $\bar U(z)$ equals, up to $O(\log n)$,
+\[
+ \int_0^z\log v\dd v+\int_0^\infty\frac1{1+e^{v/s}}\log\Bigl|\frac{z+v}{z-v}\Bigr|\dd v=z\log s+s\tilde V(z/s)
+\]
+with
+\[
+ \tilde V(u)=u\log u-u+\int_0^\infty\frac1{1+e^v}\log\Bigl|\frac{u+v}{u-v}\Bigr|\dd v .
+\]
+We have $\tilde V(0)=0$. Differentiating and integrating by parts, where the boundary terms at $v=0$ cancel $\log u$, we find $\tilde V'(u)=\int_0^\infty\frac{\log|u+v|+\log|u-v|}{4\cosh^2(v/2)}\dd v=h(u)$.
+
+(ii) By \eqref{eq:hpsi} and the partial fractions of $\psi$ we have, with $t=u/2\pi$,
+\[
+ h(u)=h(0)+\sum_{j\ge0}\frac{t^2}{a_j(a_j^2+t^2)},\qquad a_j=j+\tfrac12,\qquad h'(u)=\frac1{2\pi}\sum_{j\ge0}\frac{2a_jt}{(a_j^2+t^2)^2} .
+\]
+For $t\le1$ the first summand of $h'$ is at least $ct$. For $t\ge1$ the summands with $a_j\le t$ have a sum of at least $c/t$. So $h'(u)\ge c\min(u,\frac1u)$ for $u>0$. Integrating over the upper half of $[v,u]$, where the minimum is at least $\frac12\min(u,\frac1u)$, we obtain the claim.
+\end{proof}
+
+For $k\ge1$ let $D_k(z)=\bar U(z)-\bar U(z-k)$. Since $\bar U$ is odd, $D_k(k-z)=D_k(z)$. Therefore $D_k(z)$ depends only on
+\[
+ m=m_k(z)=\max(z,k-z)\ge\tfrac k2 .
+\]
+By Lemma~\ref{lem:potential}, with $\kappa=k/s$ and for $\frac k2\le m'\le m\le n$,
+\begin{equation}\label{eq:gap}
+ D_k(m)-D_k(m')\ge cs\int_{m'/s}^{m/s}\min(\kappa,2u-\kappa)\min\bigl(u,\tfrac1u\bigr)\dd u-O(\log n) ,
+\end{equation}
+because the derivative of $V(u)-V(u-\kappa)$ is $h(u)-h(|u-\kappa|)$ and $u-|u-\kappa|=\min(\kappa,2u-\kappa)$. So among the hooks of a given length the ones with the largest value of $m$ are the heaviest, and these are the hooks at the two ends of the diagram.
+
+\subsection{The two ends of the diagram}
+
+\begin{lemma}\label{lem:ends}
+The two point processes
+\[
+ \Xi=\Bigl\{\frac xs-\log s:x\in\cB,\,x>0\Bigr\},\qquad\Xi'=\Bigl\{\frac{|y|}s-\log s:y\notin\cB,\,y<0\Bigr\}
+\]
+converge jointly in distribution, on $[-T,\infty]$ for every $T$, to two independent Poisson processes with intensity $e^{-\xi}\dd\xi$. Moreover, for distinct positive $x_1,\dots,x_a$ and distinct positive $y_1,\dots,y_b$ in $\Z'$, all at least $s(\log s-T)$,
+\begin{equation}\label{eq:corr}
+ \Prb\bigl(x_i\in\cB\ (i\le a),\ -y_j\notin\cB\ (j\le b)\bigr)\le C_{T,a,b}\exp\Bigl(-\frac{\sum x_i+\sum y_j}s\Bigr) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Give a set $\cB$ with $u$ positive beads and $v$ negative holes the weight $\zeta^{u-v}t^E$. The sum of all weights is $\prod_{y>0}(1+\zeta t^y)(1+\zeta^{-1}t^y)=\sum_j\zeta^jt^{j^2/2}\sum_mp(m)t^m$. If a position $x>0$ is required to be a bead, then the factor $1+\zeta t^x$ is replaced by $\zeta t^x$. This amounts to a multiplication with $\sum_{i\ge1}(-1)^{i-1}\zeta^it^{ix}$. The holes are treated in the same way with $\zeta^{-1}$. Taking the coefficient of $\zeta^0t^n$ we see that the probability in \eqref{eq:corr} is
+\[
+ \sum_{\mathbf i\in\N^a,\ \mathbf j\in\N^b}(-1)^{\sum(i_\nu-1)+\sum(j_\nu-1)}\,\frac{p\bigl(n-\sum i_\nu x_\nu-\sum j_\nu y_\nu-\frac12(\sum i_\nu-\sum j_\nu)^2\bigr)}{p(n)},
+\]
+where $\N=\{1,2,\dots\}$ and $p(m)=0$ for $m<0$. By \eqref{eq:pratio} the summand is at most $C\exp(-(\sum i_\nu x_\nu+\sum j_\nu y_\nu)/s)$. As $e^{-x_\nu/s}\le e^T/s$, the terms other than $\mathbf i=\mathbf j=(1,\dots,1)$ contribute at most a multiple $O(1/s)$ of the bound, which proves \eqref{eq:corr}. If all $x_\nu$ and $y_\nu$ are $O(s\log s)$, then the main term is $(1+o(1))\exp(-(\sum x_\nu+\sum y_\nu)/s)$, uniformly for $|x_\nu/s-\log s|$ and $|y_\nu/s-\log s|$ bounded by a constant. Since $\sum_{x\in s(\log s+I)}e^{-x/s}\to\int_Ie^{-\xi}\dd\xi$ for every interval $I\subset[-T,\infty)$, the joint factorial moments of the numbers of points in finitely many intervals converge to those of independent Poisson variables, and by \eqref{eq:corr} this includes unbounded intervals. This implies the convergence of the processes.
+\end{proof}
+
+\subsection{An odd cycle of length proportional to \texorpdfstring{$\sqrt n$}{sqrt n}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:long}\ref{it:oddlong}]
+Let $k=k_n$ be odd with $k/s\to\kappa>0$. Let $x_1>x_2$ be the two largest beads, $-y_1<-y_2$ the two smallest holes, and let $M_1>M_2$ be the two largest elements of $\{x_1,x_2,y_1,y_2\}$. By Lemma~\ref{lem:ends} the numbers $M_i/s-\log s$ converge jointly in distribution to the two largest points $\zeta_1>\zeta_2$ of the union of two independent Poisson processes. In particular $M_1\ne M_2$ with high probability. We use the following two facts.
+
+\emph{(a) The extreme bead or hole belongs to a hook.} By \eqref{eq:corr} the expected number of beads $x\ge s(\log s-T)$ for which $x-k$ is a bead is at most $C\sum_xe^{-(2x-k)/s}=O(1/s)$. So, if $M_1=x_1$, then with high probability $x_1$ gives a hook of length $k$. By conjugation, if $M_1=y_1$, then with high probability $k-y_1$ is a bead and gives a hook.
+
+\emph{(b) This hook dominates.} For any hook, given by a bead $x$ and the hole $x-k$, we have $x\le x_1$ and $k-x\le y_1$. So $m_k(x)\le M_1$, and for all hooks other than the one in (a) $m_k(x)\le M_2$ with high probability. Since $M_1/s=\log s+O_P(1)$ and $(M_1-M_2)/s$ converges in distribution to $\zeta_1-\zeta_2>0$, inequality \eqref{eq:gap} shows that $D_k(M_1)-D_k(m_k(x))\ge s/(\log s)^2$ with high probability, simultaneously for all these hooks. By Lemmas~\ref{lem:weight} and~\ref{lem:conc} each of the corresponding numbers $f^{\lambda\setminus x}$ is smaller than that of the hook in (a) by a factor $\exp(-s/(\log s)^2+2n^{1/4}(\log n)^2+O(1))$. There are at most $n$ hooks. Hence the sign of \eqref{eq:MN} is the sign of the term that belongs to the hook in (a).
+
+\emph{The sign.} If $M_1=x_1$, the sign is $(-1)^N$, where $N$ is the number of beads in $(x_1-k,x_1)$. If $M_1=y_1$, the leg length is the number of beads in $(-y_1,k-y_1)$, which is $k-1-N$, where $N$ is the number of holes in this interval. Since $k$ is odd, the sign is again $(-1)^N$. By Lemma~\ref{lem:ends} the variable $N$ converges in distribution to the number of points in $(\zeta_1-\kappa,\zeta_1)$ of that one of the two Poisson processes that contains $\zeta_1$. The union has intensity $2e^{-\xi}\dd\xi$. Hence $\Prb(\zeta_1\le t)=\exp(-2e^{-t})$, and $Y=e^{-\zeta_1}$ is an exponential variable with $\Prb(Y>y)=e^{-2y}$. Given $\zeta_1$, the points below $\zeta_1$ still form independent Poisson processes, and the limit of $N$ is a Poisson variable with mean $\int_{\zeta_1-\kappa}^{\zeta_1}e^{-\xi}\dd\xi=(e^\kappa-1)Y$. Therefore
+\[
+ \E(-1)^N\longrightarrow\E e^{-2(e^\kappa-1)Y}=\frac2{2+2(e^\kappa-1)}=e^{-\kappa},
+\]
+and the proportions of positive and of negative entries tend to $\frac12(1+e^{-\kappa})$ and $\frac12(1-e^{-\kappa})$.
+\end{proof}
+
+\subsection{An even cycle of the length of the largest parts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:long}\ref{it:evenlong}]
+Let $k=k_n$ be even with $k/s-\log s-\log\log s\to b$, and put $X=q^k=e^{-k/s}=(1+o(1))\frac{e^{-b}}{s\log s}$. Then $kX\to e^{-b}$. As the class is odd, we have $p_+=p_-$ by Theorem~\ref{thm:columns}\ref{it:odd}, and it suffices to determine the limit of $p_0$.
+
+\emph{Partitions without a hook of length $k$.} A partition has no hook of length $k$ if and only if it is a $k$-core. The numbers $c_k(n)$ of $k$-cores have the generating function $\prod_{j\ge1}(1-t^{kj})^k/(1-t^j)$ \cite{GKS}. Let $\prod_j(1-x^j)^k=\sum_ia_ix^i$ and $\prod_j(1+x^j)^k=\sum_ia_i^*x^i$. Then $|a_i|\le a_i^*$ and
+\[
+ \frac{c_k(n)}{p(n)}=\sum_{i\ge0}a_i\frac{p(n-ik)}{p(n)} .
+\]
+For fixed $i$ the number $a_i$ is a polynomial in $k$ with leading term $(-k)^i/i!$. So the $i$-th summand tends to $(-e^{-b})^i/i!$ by \eqref{eq:pratio}. It is at most $Ca_i^*X^i\le C2^{-i}\prod_j(1+(2X)^j)^k\le C'2^{-i}$. Hence $c_k(n)/p(n)\to\exp(-e^{-b})$. (This also follows from \cite[Proposition~2]{PSzeros}.)
+
+\emph{Partitions with a hook of length $k$.} We show that with high probability the entry is not zero if there is at least one such hook. If $x$ is a bead and $x-k$ a hole, then $\lambda\setminus x$ is a partition of $n-k$, which together with $x$ determines $\lambda$. So this event has probability at most $p(n-k)/p(n)\le CX$. If $x\ne x'$ are two beads such that $x-k$ and $x'-k$ are holes, then both can be moved, and the joint probability is at most $p(n-2k)/p(n)\le CX^2$. With high probability the following statements hold.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item All hooks of length $k$ satisfy $0<x<k$. Indeed, by \eqref{eq:corr} the expected number of beads $x>k$ is at most $C\sum_{x>k}e^{-x/s}\le CsX=O(1/\log s)$, and the same holds for the holes below $-k$.
+\item No hook satisfies $|x-\frac k2|\le s$. The expected number of these hooks is at most $C(2s+1)X=O(1/\log s)$.
+\item For two different hooks, given by $x$ and $x'$, we have $|m_k(x)-m_k(x')|>s$. The number of pairs $(x,x')$ that violate this is at most $Cks$, and the expected number of such pairs of hooks is $O(ksX^2)=O(1/\log s)$.
+\end{enumerate}
+Suppose that (1)--(3) hold and that there is a hook. Let $x$ be the one with the largest value $m=m_k(x)$. For any other hook $x'$ and $m'=m_k(x')$ we have $m'\ge\frac k2+s$ and $m\ge m'+s$. On the interval $[m'/s,m/s]$ the integrand in \eqref{eq:gap} is at least $2\cdot\frac sk$. So $D_k(m)-D_k(m')\ge cs/\log s$, and by Lemmas~\ref{lem:weight} and~\ref{lem:conc} the term of $x$ in \eqref{eq:MN} is larger than the sum of the absolute values of all others. Hence $\chi^\lambda(k,1^{n-k})\ne0$, and $p_0\to\exp(-e^{-b})$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:columns}]
+The set of limits is closed by a diagonal argument. By Theorem~\ref{thm:long} it contains the points $(1-a,0,a)$ for $0<a<\frac12$ and $(\frac{1-p}2,p,\frac{1-p}2)$ for $0<p<1$, and hence also the end points of the two segments.
+\end{proof}
+
+\subsection{Numerical values and several long cycles}
+Table~\ref{tab:long} compares the limits with samples of random partitions of $n=10^6$, for which the sum \eqref{eq:MN} was evaluated with Lemma~\ref{lem:weight}. For the odd cycles the values differ from the limits by at most $0.021$. In the second case the convergence is slow, as the relative error of $kX$ is of the order $\log\log s/\log s$. The value of $\exp(-kX)$ for the given $k$ describes the samples better than the limit.
+
+\begin{table}[ht]
+\centering
+\caption{Sign laws of the columns $(k,1^{n-k})$ for $n=10^6$, estimated from $1800$ random partitions $\lambda$, and the limits from Theorem~\ref{thm:long}. The standard errors are at most $0.012$. The last column is $\exp(-ke^{-k/s_n})$.}
+\label{tab:long}
+\small
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+ & $k$ & $p_+$ & $p_0$ & $p_-$ & limit & finite $n$\\
+\midrule
+$\kappa=0.25$ & 195 & 0.869 & 0.000 & 0.131 & $p_-=0.111$ & \\
+$\kappa=0.5$ & 389 & 0.796 & 0.000 & 0.204 & $p_-=0.197$ & \\
+$\kappa=1$ & 779 & 0.697 & 0.000 & 0.303 & $p_-=0.316$ & \\
+$\kappa=2$ & 1559 & 0.589 & 0.000 & 0.411 & $p_-=0.432$ & \\
+\midrule
+$b=-1$ & 5890 & 0.483 & 0.036 & 0.481 & $p_0=0.066$ & 0.046\\
+$b=0$ & 6670 & 0.367 & 0.268 & 0.365 & $p_0=0.368$ & 0.277\\
+$b=1$ & 7450 & 0.197 & 0.590 & 0.213 & $p_0=0.692$ & 0.590\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}\label{rem:several}
+For several cycles with lengths $\kappa_is$ the same picture suggests the following rule. The cycles are distributed over the beads and holes at the two ends such that the total weight is as large as possible, which leads to a finite optimisation problem for the two limiting Poisson processes, and the sign of the entry is the sign of the optimal distribution. We have not proved this. We simulated the resulting limits for about $4300$ random choices of two, three or four cycles, with the same $4000$ samples for all choices. The largest observed proportion of negative entries was $0.521$, with a standard error of $0.008$. In view of the number of trials this is consistent with a proportion of at most $\frac12$ in all cases.
+\end{remark}
 
 \section{The whole table, numerical values and open questions}\label{sec:open}
 
@@ -581,7 +799,7 @@ Let $\law(n)=(p_+(n),p_0(n),p_-(n))$ be the sign law of the character table of $
 \textup{(a)} $p_0(n)\sim2/\log n$ \textup{(Miller and Scheinerman, see \cite{MillerScheinerman,PSzeros})}. \textup{(b)} $p_-(n)/(p_+(n)+p_-(n))\to\frac12$. In particular $\law(n)\to(\frac12,0,\frac12)$.
 \end{conjecture}
 
-Statement (b) is suggested by computations of Miller, which are reported in \cite{HopkinsOPAC}, and by Table~\ref{tab:small}. By Theorem~\ref{thm:columns}\ref{it:odd} it is equivalent to the same statement for the even columns alone, provided that the proportion of zeros does not tend to $1$ in one half of the table. The best known lower bound for $p_0(n)$ comes from zeros that are detected by single hooks. Peluse and Soundararajan \cite{PSzeros} show that each of three such classes of zeros has the density $2/\log n$ asymptotically. We do not improve on this. Theorems \ref{thm:rows} and~\ref{thm:columns} do not have direct consequences for $\law(n)$, because the rows and columns that they describe form a vanishing proportion of the table. A typical row has about $\frac{\sqrt6}{2\pi}\sqrt n\log n$ parts, whereas our method requires $O(n^{1/4})$ parts.
+Statement (b) is suggested by computations of Miller, which are reported in \cite{HopkinsOPAC}, and by Table~\ref{tab:small}. By Theorem~\ref{thm:columns}\ref{it:odd} it is equivalent to the same statement for the even columns alone, provided that the proportion of zeros does not tend to $1$ in one half of the table. The best known lower bound for $p_0(n)$ comes from zeros that are detected by single hooks. Peluse and Soundararajan \cite{PSzeros} show that each of three such classes of zeros has the density $2/\log n$ asymptotically. We do not improve on this. Theorems \ref{thm:rows}, \ref{thm:columns} and~\ref{thm:long} do not have direct consequences for $\law(n)$, because the rows and columns that they describe form a vanishing proportion of the table. A typical row has about $\frac{\sqrt6}{2\pi}\sqrt n\log n$ parts, whereas our method requires $O(n^{1/4})$ parts.
 
 \begin{table}[ht]
 \centering
@@ -623,15 +841,27 @@ Which points $(p_+,p_0,p_-)$ with $0<p_0<1$ are limits of sign laws of rows? Is 
 
 A row $\lambda$ without a hook of length $k$ vanishes on all classes with a part equal to $k$, and for $k\sim\kappa s_n$ these classes have the proportion $e^{-\kappa}$. So lower bounds for $p_0$ of every size are easy to obtain, even with $O(n^{1/4})$ parts: take a partition for which the numbers $\lambda_i+\ell(\lambda)-i$ form an arithmetic progression with difference $k$ and last term less than $k$. What is missing is the sign of the remaining entries. The formula \eqref{eq:mastersgn} is of no use here, since its right side vanishes with probability $0$.
 
+There is one family of rows with a different source of zeros, for which we have a candidate for the limit. Let $n=2j+1$ and let $\eta_n=(j+1,1^j)$ be the self-conjugate hook. Its row vanishes on all odd classes, so that $p_0(\law^{\eta_n})\ge\frac12-o(1)$. From the generating function $\sum_j\chi^{(n-j,1^j)}(\mu)t^j=(1+t)^{-1}\prod_m(1-(-t)^m)^{f_m}$ one obtains for even $\mu$ with $\ell$ parts
+\begin{equation}\label{eq:hook}
+ \chi^{\eta_n}(\mu)=(-1)^j(-4)^{(\ell-1)/2}\,\frac1{2\pi}\int_0^{2\pi}\frac{\prod_m\sin(m\vartheta/2)^{f_m}}{\sin(\vartheta/2)}\dd\vartheta .
+\end{equation}
+The factor $(-4)^{(\ell-1)/2}$ alternates in sign when $\ell$ changes by $2$, and we see no reason for a correlation with the sign of the integral. In exact computations with random even classes $\mu$ the proportions of positive, zero and negative values were $0.497$, $0.027$, $0.477$ for $n=101$ ($4000$ samples), $0.524$, $0$, $0.476$ for $n=501$ ($1000$ samples) and $0.470$, $0$, $0.530$ for $n=2001$ ($300$ samples).
+
+\begin{conjecture}\label{conj:hook}
+$\law^{\eta_n}\to(\frac14,\frac12,\frac14)$ for odd $n\to\infty$.
+\end{conjecture}
+
+A proof would give the first limit of rows in the interior of $\Delta$. What is missing is a proof that the integral in \eqref{eq:hook} is different from $0$ for almost all even $\mu$ and that its sign is asymptotically independent of $\frac{\ell-1}2$ modulo $2$.
+
 \begin{question}\label{q:rate}
 How fast does the largest proportion of negative entries in a row tend to $1$?
 \end{question}
 
 \begin{question}\label{q:columns}
-Is $\limsup_{n\to\infty}\max_{\mu\vdash n}p_-(\law_\mu)=\frac12$? Is $\nu(\rho)\le\frac12$ for every $\rho$?
+What is the set of all limits of sign laws of columns? In particular, is it true that $\limsup_{n\to\infty}\max_{\mu\vdash n}p_-(\law_\mu)=\frac12$? Is $\nu(\rho)\le\frac12$ for every $\rho$?
 \end{question}
 
-For the first $15$ even indices all correlations $\kappa_{ab}$ are positive, and in simulations with up to six even cycles no value of $\nu(\rho)$ exceeded $\frac12$ by more than the statistical error. We have no proof of either statement. Finally, Conjecture~\ref{conj:table} remains the central open problem on signs and zeros in the character table.
+For the first $15$ even indices all correlations $\kappa_{ab}$ are positive, and in simulations with up to six even cycles no value of $\nu(\rho)$ exceeded $\frac12$ by more than the statistical error. The same holds for the limits in Remark~\ref{rem:several}. We have no proof of these statements. If the answer to the second question is yes, then the limits of columns lie in the left half $p_-\le p_+$ of $\Delta$, and Corollary~\ref{cor:columns} gives two of the three sides of this half. We do not know a limit of columns in its interior. Finally, Conjecture~\ref{conj:table} remains the central open problem on signs and zeros in the character table.
 
 \section{Formal verification}\label{sec:lean}
 
@@ -643,7 +873,7 @@ The proof assistant Lean~4 \cite{Lean4} with the library mathlib \cite{Mathlib} 
 \end{enumerate}
 The first statement is elementary. The second statement is derived from the corresponding result for $\Sn_n$, whose formal proof accompanies \cite{WattsRows}, by restriction to a subgroup of index two. The third statement uses the rows of \cite{WattsBlockRows} without clusters. The case $a=1$ and the corner $(0,1,0)$ of Theorem~\ref{thm:rows} are already contained in the formal proofs of \cite{WattsRows}. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20}.
 
-The other results are not formalised. This concerns Theorem~\ref{thm:rows} for $1-1/e\le a<1$, Theorem~\ref{thm:groups} for the alternating groups with $a<1$ and for the other groups, Theorem~\ref{thm:master}, and the parts \ref{it:even} and~\ref{it:cumulants} of Theorem~\ref{thm:columns}. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
+The other results are not formalised. This concerns Theorem~\ref{thm:rows} for $1-1/e\le a<1$, Theorem~\ref{thm:groups} for the alternating groups with $a<1$ and for the other groups, Theorem~\ref{thm:master}, the parts \ref{it:even} and~\ref{it:cumulants} of Theorem~\ref{thm:columns}, and Theorem~\ref{thm:long}. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
 
 \subsection*{Acknowledgements and use of AI tools}
 The author selected the problem and directed the research. Generative AI tools were used extensively: in the search for the statements and their proofs, in the computations, in writing the Lean code, and in drafting this text. The questions treated here go back to Sam Hopkins, Alexander Miller and Danny Scheinerman, and the author's work on them started from Hopkins' posts.
@@ -661,6 +891,9 @@ P.~Biane, \emph{Characters of symmetric groups and free cumulants}, in: Asymptot
 
 \bibitem{Carter}
 R.~W.~Carter, \emph{Conjugacy classes in the Weyl group}, Compositio Math. \textbf{25} (1972), 1--59.
+
+\bibitem{GKS}
+F.~Garvan, D.~Kim, and D.~Stanton, \emph{Cranks and $t$-cores}, Invent. Math. \textbf{101} (1990), 1--17.
 
 \bibitem{GranvilleOno}
 A.~Granville and K.~Ono, \emph{Defect zero $p$-blocks for finite simple groups}, Trans. Amer. Math. Soc. \textbf{348} (1996), no.~1, 331--347.

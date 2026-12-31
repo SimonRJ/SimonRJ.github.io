@@ -26,16 +26,18 @@ None of them has a further hypothesis. The last three statements use only notion
 * The other wreath products, the Weyl groups of types B and D, and the alternating groups for shares below 1.
 * The master formula for the size and the sign of the entries.
 * The limits for columns with a fixed cycle type, and the free cumulants.
+* The limits for columns with one long cycle (Theorem 1.4 and Corollary 1.5 of the paper).
 
 For these there are only the proofs in the paper. The numerical values are not verified either.
+The limit (1/4, 1/2, 1/4) for the rows of the self-conjugate hooks is a conjecture. Nobody has proved it.
 
 The rows come from [other-03](../other-03) and [other-04](../other-04), which use [opac-038](../opac-038).
 
 ## The paper
 
 *Sign laws in the character tables of the symmetric groups: a partial answer*, Simon Watts, 31 December 2026 ([PDF](paper.pdf),
-[TeX source](paper.tex); 16 pages). The TeX source is one file with the references inside. It compiles with pdfLaTeX and
-needs no other file. Section 9 says which statements are checked in Lean and which are not.
+[TeX source](paper.tex); 22 pages). The TeX source is one file with the references inside. It compiles with pdfLaTeX and
+needs no other file. Section 10 says which statements are checked in Lean and which are not.
 
 ## Check it yourself
 
