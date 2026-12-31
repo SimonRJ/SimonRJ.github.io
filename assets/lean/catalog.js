@@ -2055,7 +2055,7 @@ window.LEAN_CATALOG = [
 "slug": "other-06",
 "repo": "tadamcz/dittert",
 "commit": "24f99443fb899c486fe3eca36c4bf2c55a93569a",
-"problemStatus": "Solved",
+"problemStatus": "Solved, with a gap in the proof",
 "repoUrl": "https://github.com/tadamcz/dittert",
 "toolchain": "",
 "mathlib": "",
