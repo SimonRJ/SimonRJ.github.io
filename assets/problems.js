@@ -9451,7 +9451,7 @@ window.PROBLEMS = [
 "solution": {
 "long": {
 "id": "other-03-solution",
-"src": "/assets/long/other-03-solution.js?v=16d205600899",
+"src": "/assets/long/other-03-solution.js?v=45ca244a75fc",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9607,7 +9607,7 @@ window.PROBLEMS = [
 "solution": {
 "long": {
 "id": "other-04-solution",
-"src": "/assets/long/other-04-solution.js?v=44aede86108d",
+"src": "/assets/long/other-04-solution.js?v=50f042c86807",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
