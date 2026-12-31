@@ -6,7 +6,7 @@ Other problems · Matrices and permanents
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 20 December 2026) |
+| Mathematical status | Solved, with a gap in the proof (reviewed 31 December 2026) |
 | Year recorded | 1983 |
 | Year solved/disproved | 2026 (preprint) |
 | Lean 4 in this project | External source linked with the paper |
@@ -19,7 +19,7 @@ Other problems · Matrices and permanents
 
 ## Status
 
-The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.
+The uniform matrix is the unique maximiser. Dai and co-authors published a proof for all dimensions in 2026. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two zeros, and the lemma it cites does not give one if every best matrix has more zeros. For n = 5 and n = 6 the paper has no second proof. The authors have not confirmed the gap. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case for every dimension by another route. This library has not rebuilt it.
 
 Tom Adamczewski’s project covers the inequality and equality case in every dimension, independently of Dai and co-authors.
 
