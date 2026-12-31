@@ -571,6 +571,16 @@ window.LEAN_SUMMARIES = {
 "theorem": "edge",
 "also": [
 {
+"name": "alternating_edge",
+"file": "SignLaws/AltEdge.lean",
+"line": 356
+},
+{
+"name": "some_zeros",
+"file": "SignLaws/HookZeros.lean",
+"line": 313
+},
+{
 "name": "odd_column",
 "file": "SignLaws/Balance.lean",
 "line": 82
@@ -587,7 +597,7 @@ window.LEAN_SUMMARIES = {
 }
 ],
 "file": "SignLaws/Edge.lean",
-"label": "A part of Theorems 1.1, 1.2 and 1.3 of the paper",
+"label": "Theorem 1.6 and a part of Theorems 1.1, 1.2 and 1.3 of the paper",
 "setup": [
 "Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and those on which it is zero, and divide by the number of all classes."
 ],
@@ -595,7 +605,8 @@ window.LEAN_SUMMARIES = {
 "proved": [
 "Rows with every share of negative entries below 1 − 1/e, about 63.2%, and almost no zeros.",
 "Every odd column has as many positive as negative entries.",
-"For the alternating groups, a row that is almost entirely negative and a row that is almost entirely zero, for every large n."
+"For the alternating groups the same shares, a row that is almost entirely negative and a row that is almost entirely zero, for every large n.",
+"Rows with some zeros: for every large N some row with n between N and 2N has a share of zeros between any two bounds that are more than one half apart, for example between 24% and 75%."
 ],
 "outside": [
 "The problem is open, and this project proves only a part of the paper.",

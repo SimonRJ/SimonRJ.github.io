@@ -326,10 +326,12 @@
   };
 
   T['other-20'] = {
-    lead: 'A part of the answer: rows with every share of negative entries below 63.2%, balanced odd columns, and two kinds of rows for the alternating groups. The problem itself is open.',
+    lead: 'A part of the answer: rows with every share of negative entries below 63.2%, for the symmetric and the alternating groups, rows with some zeros, balanced odd columns, and two extreme kinds of rows for the alternating groups. The problem itself is open.',
     start: 'edge',
     notes: {
       edge: { title: 'Every share below 1 − 1/e', text: 'Choose a share a and an allowed error ε. For every large n some irreducible representation of the symmetric group has a negative trace on a share of the classes that differs from a by less than ε. Almost no trace is zero. The rows are the block rows of Other-04.' },
+      alternating_edge: { title: 'The same for even permutations', text: 'The rows of the last theorem are restricted to the alternating group. About half of all classes are odd, so the proof first shows that the even classes alone have the same shares.' },
+      some_zeros: { title: 'Rows with some zeros', text: 'Take β from 1/2 to 1 and any α below β − 1/2. For every large N there is a row with N to 2N boxes whose share of zeros lies strictly between α and β. The proof starts at the symmetric hook and walks to the single line, which has no zeros. It does not say which row it is.' },
       odd_column: { title: 'Odd columns are balanced', text: 'Multiply every character by the sign character. This matches the characters that are negative at an odd permutation with those that are positive there. <code>Irr</code> is the set of irreducible complex characters.' },
       alternating_negative: { title: 'Almost only negative, for even permutations', text: 'The row comes from the symmetric group (Other-03). Restricted to the alternating group it stays irreducible, because some odd trace is not zero.' },
       alternating_vanishing: { title: 'Almost only zero, for even permutations', text: 'If the restricted representation splits into two parts, one part is taken. On almost all classes both parts have half of the old trace, and half of zero is zero.' }

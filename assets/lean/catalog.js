@@ -1284,16 +1284,16 @@ window.LEAN_CATALOG = [
 "title": "Which mixes of plus, zero and minus can a character table have?",
 "problemStatus": "Partial",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/7cca5498d587665878d574798938cb38ee7c4550/research/other-20",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/333938e998bcc9bd8f29ac7b2bfbe26e71375ade/research/other-20",
 "base": "../research/other-20/",
-"commit": "7cca5498d587665878d574798938cb38ee7c4550",
+"commit": "333938e998bcc9bd8f29ac7b2bfbe26e71375ade",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 36,
-"defs": 23
+"theorems": 93,
+"defs": 34
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1318,12 +1318,22 @@ window.LEAN_CATALOG = [
 "name": "SignLaws.edge",
 "file": "SignLaws/Edge.lean",
 "line": 20
+},
+{
+"name": "SignLaws.alternating_edge",
+"file": "SignLaws/AltEdge.lean",
+"line": 356
+},
+{
+"name": "SignLaws.Hook.some_zeros",
+"file": "SignLaws/HookZeros.lean",
+"line": 313
 }
 ],
-"zip": "zips/other-20-7cca549.zip",
-"zipBytes": 2881348,
-"fileCount": 8,
-"lineCount": 912,
+"zip": "zips/other-20-333938e.zip",
+"zipBytes": 2896389,
+"fileCount": 11,
+"lineCount": 1970,
 "flagged": []
 },
 {

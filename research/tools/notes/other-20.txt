@@ -94,6 +94,9 @@
 @s \mathsf{L}_{\mu_n} | The sign law of the column $\mu_n$.
 @s \mathsf{L}^{\eta_n} | The sign law of the row $\eta_n$.
 @s \ell(\lambda) | The number of lines of the diagram $\lambda$.
+@s \chi_{n,i} | The row of the hook with $n$ boxes, $i$ of them below the corner.
+@s M_{n,i} | The number of non-zero entries in the row of this hook.
+@s \alpha_0 | The lower bound for the share of zeros.
 @l \lambda | A partition that names a row.
 @l \mu | A partition that names a column.
 @l \rho | A list of cycle lengths.
@@ -136,8 +139,10 @@ Columns with one long cycle | Two new families have a limit that can be written 
 + A Gumbel law is the law $\exp(-e^{-b})$. It describes the largest of many random numbers.
 = m5qeba23 | Consequently every point (1-a,0,a) with a\le\frac12 and every point wi
 Two full segments | The limits of columns fill the left half of the bottom edge and the whole middle line of the triangle. | $a=\tfrac14$ is reached with $\kappa=\log 2\approx0.69$. | limits@1
-= 1wac1pi78 | What remains open: rows with a proportion of zeros strictly between 0 
-What is still open | Four things are not settled: rows with some zeros, the speed, the most negative columns, and the whole table. For the first there is now a candidate. | One quarter plus, one half zero, one quarter minus. | plan@whole8:5
+= 1u5gujf3f | Zeros in rows: there are rows of hook shape whose proportion of zeros 
+Rows with some zeros | Hooks are diagrams with one line and one column. Among them there are rows with a real share of zeros and a real share of other entries. | Between one quarter and three quarters zeros in the limit. | hookrow@27,13
+= 4w4amc6c | What remains open: the exact limits for such rows, where we have a can
+What is still open | Four things are not settled: the exact mix for rows with some zeros, the speed, the most negative columns, and the whole table. For the first there is a candidate. | One quarter plus, one half zero, one quarter minus. | plan@whole8:5
 = jga0kw2t | For the whole table two known conjectures predict an even split of the
 Two old conjectures | Other people predicted an even split of the signs and a share of zeros of about $2/\log n$ for the whole table. | For $n=10^6$ the second number is 14.5%. | whole@9,0
 = 86tmwse | We prove neither.
@@ -190,7 +195,9 @@ Even and odd columns agree | The split is the same if you look only at even colu
 = qa4owb1z | Here  \mu  is called even or odd according to the sign of the permutat
 Even and odd | A cycle of length $k$ can be built from $k-1$ swaps. A column is even if the total number of swaps is even. | $(3,2)$ needs $2+1=3$ swaps, so it is odd. | table@5,-1,2
 = 1y67r8g2n | Together with the zeros this shows that the set of row limits contains
-Edge and corner | Rows without zeros in the limit fill the bottom edge. The row that is almost all zero gives the top corner. | The two together are everything that is known for rows. | limits@0
+Edge and corner | Rows without zeros in the limit fill the bottom edge. The row that is almost all zero gives the top corner. | Theorem 1.6 adds rows with some zeros, but not their exact place. | limits@0
+= eyt6jf18 | There are also limits of rows with 0<p_0<1 , see Theorem 1.6.
+Some zeros, but not only zeros | Theorem 1.6 gives rows between the two extremes. It fixes the share of zeros only roughly. | Between 25% and 75% in the limit. | hookrow@27,13
 = a1eqr132 | We cannot prove that a single point in the interior of \Delta is a lim
 The inside is unknown | No sequence of rows is proved to have a limit inside the triangle. For one sequence there is a good guess. | The guess is one quarter, one half, one quarter. | middle@21
 = ctmn581i | The rows in Theorem 1.1 have about  n^{1/4}  parts, up to a constant f
@@ -306,7 +313,29 @@ The sign is a count | Count the next lines that are shorter by less than $k_n$. 
 No very negative column | Rows can be almost all negative. For columns nothing similar was found. | A column holds the values of all characters at one permutation, and the first character is always 1. | limits@1
 = 12iovoi3f | For small n there are columns that are slightly more than half negativ
 Small exceptions | For $n=16$ one column has 51.5% negative entries. | Whether such columns exist for every large $n$ is an open question. | plan@whole8:4
-= no43mrk | block 1.4. The whole table
+= 1fp2r8to | block 1.4. Rows with some zeros
+Between the extremes | Rows that have a real share of zeros and also a real share of other entries. | | hookrow@27,13
+= 15olizg1v | The rows in Theorem 1.1 and the corner (0,1,0) have almost no zeros or
+The two extremes | All rows found so far have a share of zeros near 0 or near 1. | The trivial row has no zeros at all. | limits@0
+= yyugac17 | The next theorem gives rows between these extremes.
+Between them | Now follow rows that have some zeros and some other entries. | | hookrow@27,13
+= qgar0a11 | Let \frac12\le\beta\le1 and \alpha_0<\beta-\frac12 .
+The two bounds | You choose an upper bound $\beta$ and a lower bound $\alpha_0$. They must be more than one half apart. | $\beta=0.75$ allows every $\alpha_0$ below 0.25. | hookrow@27,13
+= 1kja7il1n | For all large N there are n with N\le n\le2N and a hook \lambda=(n-i,1
+A hook in every window | However large $N$ is, some hook with $N$ to $2N$ boxes has the property. | $N=1000$: a hook with 1000 to 2000 boxes, if 1000 is already large enough. | hookwalk@3
+= qe6esjp | \alpha_0<p_0(\mathsf{L}^\lambda)<\beta .
+Neither few nor nearly all | The share of zeros lies strictly between the two bounds. | For $n=27$ the middle hook has 61.5% zeros. | hookrow@27,13
+= 1kritp82e | For every \beta\in[\frac12,1] some sequence of hooks has a limit of it
+One limit for each upper bound | The shares of these hooks have a limit whose share of zeros lies in an interval of length one half. | $\beta=1$: between one half and 1. | limits@0
+= 1ugjwv91h | In particular, there is a limit of rows with \frac14\le p_0\le\frac34 
+An example | With $\beta=\frac34$ the interval runs from one quarter to three quarters. | So neither the edge without zeros nor the top corner is reached. | limits@0
+= eas5dg21 | Apply the theorem to a sequence \alpha_0\uparrow\beta-\frac12 and use 
+From rows to a limit | Let the lower bound approach $\beta-\frac12$. The triangle is closed and bounded, so some of the points converge. | Compact means exactly this. | triangle@9,0,4
+= 1rtcdc01g | The proof is elementary and occupies half a page, see Section 9.4.
+A short proof | It needs one rule for hooks and one mirror symmetry. No random functions appear. | Section 9.4 contains all of it. | plan@hooks9:0
+= of4nmm26 | It is a proof by contradiction and does not say which hook has the pro
+It gives no name | The proof shows that not all hooks can fail. So one of them has the property, but we do not learn which one. | The signs of its entries stay unknown, too. | plan@hooks9:4
+= 4udpkuk | block 1.5. The whole table
 The table as a whole | Here all entries are counted at once. | This part is about conjectures. | whole@9,1
 = 1arzy2e1r | By Theorem 1.3(i) the two signs are exactly balanced in the odd half o
 Half of the table is settled | In all odd columns together the two signs are equally frequent, exactly. | About half of all columns are odd. | swap@9,2
@@ -314,15 +343,15 @@ Half of the table is settled | In all odd columns together the two signs are equ
 What Section 9 does | It states the two conjectures in the language of sign laws and lists exact values up to $n=28$. | It adds data, not a proof. | whole@9,0
 = 6ft1z62z | Section 9 also discusses the size of n in Theorem 1.1, for which we ha
 How large is large? | The theorems speak of large $n$. Section 9 says what is known about the size, which is little, and lists the questions. | Only an estimate from numbers is available. | size@160
-= vu6v1vy | block 1.5. Formal verification and status
+= zznivsy | block 1.6. Formal verification and status
 What is checked and what is not | Before you trust a new proof, you want to know who has checked it. | This part answers that. | plan@lean:0
-= 9oi5jw29 | Theorems 1.1, 1.2, 1.3 and 1.4 are proved in this paper, the first two
-Four theorems | All four have complete proofs here. The first two use estimates from two earlier papers. The other two stand on their own. | The earlier papers are preprints by the same author. | plan@abstract:3
+= zs4yzx2b | Theorems 1.1, 1.2, 1.3, 1.4 and 1.6 are proved in this paper, the firs
+Five theorems | All five have complete proofs here. The first two use estimates from two earlier papers. The other three stand on their own. | The earlier papers are preprints by the same author. | plan@abstract:3
 = 18vu7k421 | Only some of the statements have been verified in Lean, and Section 10
 Partly checked by computer | Lean is a program that checks proofs line by line. It has checked a part of the statements. | Section 10 lists them one by one. | plan@lean:0
 = 40jhv9q | The paper has not been refereed.
 Not refereed | No journal has reviewed the text yet. | So read it with that in mind. | plan@credit:4
-= dfhm17i | block 1.6. Conventions
+= 1xenbiii | block 1.7. Conventions
 Notation | A short list of symbols for later. | Skip it and come back when you need it. | plan@abstract:0
 = 6btcr2k | The notation follows [19].
 Same letters as before | The symbols agree with those of the earlier paper on rows. | You can read the two side by side. | row@4,3,0
@@ -1647,6 +1676,10 @@ What remains | Three groups of questions. | | plan@whole8:5
 The inside of the triangle | Which mixtures with a real share of zeros can occur for rows? | For example one third plus, one third zero, one third minus. | limits@0
 = 176dzuqt | Is every point of  \Delta  such a limit?
 Perhaps all | It could be that every point of the triangle occurs. | | limits@0
+= 1xqyzt9v | By Corollary 1.7 there are such points.
+There are such limits | The corollary gives at least one limit with a share of zeros between 0 and 1. | | hookrow@27,13
+= ksxge21v | We do not know one of them exactly, and we cannot exclude that p_+=0 o
+What stays unknown | Its place in the triangle is not known. It could even lie on one of the two slanted sides, where one sign is missing. | On the left side there are only plus signs and zeros. | limits@0
 = ou95603c | A row  \lambda  without a hook of length  k  vanishes on all classes w
 Zeros are easy to make | Take a row without a hook of a certain length $k$. It is 0 in every column with a part $k$. Choose $k$ to get any share of zeros. | $\kappa=0.7$: about half of all columns have such a part. | avoid@0.7
 > $e^{-0.7}\approx0.497$ | the share of columns with a part $k$
@@ -1697,6 +1730,86 @@ What a yes would mean | All limits of columns would lie in the left half of the 
 Nothing inside is known | No sequence of columns is known with a limit strictly inside this half. | Rows have the same gap. | limits@1
 = 1fp03we29 | Finally, Conjecture 9.1 remains the central open problem on signs and 
 The main open problem | The whole table: how many zeros, and are the signs even? | | whole@9,0
+= 1c45z2fs | block 9.4. Hooks: proof of Theorem 1.6
+The proof for the hooks | It starts in the middle and walks to the edge. | One rule and one mirror symmetry are enough. | hookwalk@2
+= v09v1334 | For 0\le i<n let \chi_{n,i} be the character of the hook (n-i,1^i) and
+Count the non-zero entries | $M_{n,i}$ is the number of non-zero entries in the row of the hook with $i$ boxes below the corner. | $n=3$, $i=1$: the row $2,0,-1$ has two of them, so $M_{3,1}=2$. | hookrow@27,13
+= 11hnl3q1z | Let o(n) be the number of odd \mu\vdash n , and write \mu\cup1 for \mu
+Two abbreviations | $o(n)$ counts the odd columns. $\mu\cup1$ is the same column with one more fixed point. | $\mu=(3,2)$ gives $\mu\cup1=(3,2,1)$. | table@5,-1,2
+= oxzxa51k | The map \mu\mapsto\mu\cup1 is injective and does not change the parity
+Nothing gets lost | Different columns stay different, and a fixed point needs no swap, so even stays even. | | table@5,-1,2
+= 1maegmm | (b) M_{n,i-1}\le M_{n+1,i}+M_{n,i} for 1\le i<n .
+Three neighbours | If two neighbouring rows have few non-zero entries, then the third row has few as well. | At most the sum of the two numbers. | hookwalk@2
+= 1845a9q10 | (e) o(n)\le\frac12p(n) , o(n)/p(n)\to\frac12 and p(n+1)/p(n)\to1 .
+Two limits | About half of all columns are odd. One more box hardly changes the number of columns. | $p(100)=190{,}569{,}292$ and $p(101)=214{,}481{,}126$. The quotient 1.13 falls slowly to 1. | removal@400,20,1
+= 1t1glhq11 | The character \chi_{n,0} is trivial, which gives (a).
+The single line | A hook without boxes below the corner is one line. All its entries are 1. | So all $p(n)$ entries are not zero. | hookrow@27,0
+= 14npxh3i | By the branching rule
+One rule | It says what happens when a fixed point is added. | | hookwalk@2
+= 9flvss16 | \chi_{n+1,i}(\mu\cup1)=\chi_{n,i}(\mu)+\chi_{n,i-1}(\mu)\qquad(1\le i<
+Two smaller hooks | The entry for $n+1$ boxes is a sum of two entries for $n$ boxes. | $n=2$, $i=1$, $\mu=(2)$: $\chi_{3,1}(2,1)=-1+1=0$. | hookwalk@2
+> $\chi_{2,1}(2)=-1$ | two boxes in a column
+> $\chi_{2,0}(2)=1$ | two boxes in a line
+> $\chi_{3,1}(2,1)=0$ | their sum
+= 1w45apz18 | If \chi_{n,i-1}(\mu)\ne0 , then \chi_{n,i}(\mu)\ne0 or \chi_{n+1,i}(\m
+A sum with one zero | If the sum and one summand are 0, then the other summand is 0 as well. | From $a+b=0$ and $a=0$ follows $b=0$. | hookwalk@2
+= y3sdvj1q | The transpose of (n-i,1^i) is (i+1,1^{n-1-i}) , hence \chi_{n,n-1-i}=\
+The mirror image | Swap lines and columns. The entries stay the same in even columns and change their sign in odd columns. | $(4,1,1)$ becomes $(3,1,1,1)$. | mirror@5,1,1
+= pfnyxv1k | For n=2i+1 it follows that \chi_{n,i} vanishes on all odd classes, whi
+The symmetric hook | It is its own mirror image. So in an odd column the entry equals its negative, and it is 0. | $n=7$: the hook $(4,1,1,1)$. | middle@7
+= 1jvoqih25 | For n=2i+2 we get \chi_{n,i+1}(\mu)=\chi_{n,i}(\mu) for even \mu , and
+The neighbour of the middle | For even $n$ the two middle hooks are mirror images of each other. In even columns they agree, and their sum is twice the entry. | So a non-zero entry stays non-zero in the bigger hook. | hookwalk@1
+= 1teg90s3n | In (e), the number of even minus the number of odd \mu\vdash n is the 
+Nearly half are odd | The difference between even and odd columns has a known count, and it is small. | $n=10$: 42 columns, and only $(9,1)$ and $(7,3)$ have distinct odd parts. So 22 columns are even and 20 are odd. | swap@9,2
+= s5d48z1f | The last statement follows from the Hardy–Ramanujan formula.
+A famous formula | Hardy and Ramanujan found how fast the number of partitions grows. | $p(n)\approx e^{2\alpha\sqrt n}/(4\sqrt3\,n)$. | removal@400,20,1
+= tkkwebg | Proof of Theorem 1.6.
+The proof begins | It assumes the opposite and finds a contradiction. | | plan@hooks9:0
+= ybyuv02t | Choose \delta>0 with 2\delta<\beta-\frac12-\alpha_0 , and let N be so 
+Room for small errors | $\delta$ is a small number. From $N$ on, the two limits in (e) hold up to this error. | $\beta=0.75$ and $\alpha_0=0.24$: $\delta=0.004$ is small enough. | plan@hooks9:0
+= 1oegdum1t | Suppose that no hook with N\le n\le2N satisfies the inequalities of th
+Assume the opposite | Suppose that every hook in the window misses the gap. | | hookrow@27,13
+= sj58rko | Then for all these n and all i<n
+What follows | The next line is true for every hook in the window. | | plan@hooks9:0
+= 3zlio51c | M_{n,i}<(1-\alpha_0)p(n)\quad\text{implies}\quad M_{n,i}\le(1-\beta)p(
+Low or high, nothing between | A row that is not above the gap must be below it. | $\alpha_0=0.24$ and $\beta=0.75$: fewer than 76% non-zero entries means at most 25%. | hookrow@27,13
+= 4awdc21l | We claim that M_{n,i}\le(1-\beta)p(n) whenever n=2i+t+1 with t\ge0 , n
+The claim | All these hooks have few non-zero entries. The number $t$ measures the distance from the middle. | $n=2i+1$ is the middle, so $t=0$. | hookwalk@3
+= srw29mh | We use induction on t .
+Step by step | First the middle, then its neighbours, and so on. | | hookwalk@2
+= 1bxhcp610 | By (9.4) it suffices to show that M_{n,i}<(1-\alpha_0)p(n) .
+Less is enough | It suffices to get below the upper end of the gap. The gap does the rest. | From below 76% it falls to at most 25%. | plan@hooks9:2
+= 1pteud121 | For t=0 we have M_{n,i}\le p(n)-o(n)\le(\frac12+\delta)p(n) by (c), an
+The middle | The symmetric hook has at most about one half non-zero entries. That is below the upper end of the gap. | $0.5+\delta<0.76$. | hookwalk@0
+= soatn419 | For t=1 we use (d) and the claim for (n+1,i+1) , which belongs to t=0 
+One step from the middle | Fact (d) compares this hook with a middle hook. | | hookwalk@1
+= 9nckc10 | M_{n,i}\le(1-\beta)(1+\delta)p(n)+\tfrac12p(n)<(1-\alpha_0)p(n).
+Small plus one half | The sum is still below the upper end of the gap. | About $0.25+0.5=0.75$, and this is below $0.76$. | plan@hooks9:2
+= gg9xv51l | For t\ge2 we use (b) and the claim for (n+1,i+1) and (n,i+1) , which b
+All other steps | Fact (b) uses two hooks that are closer to the middle. For them the claim is known. | | hookwalk@4
+= 5rdb9ay | M_{n,i}\le(1-\beta)(1+\delta)p(n)+(1-\beta)p(n)<(1-\alpha_0)p(n),
+Small plus small | Two small shares add up to less than the upper end of the gap. | About $0.25+0.25=0.5$. | plan@hooks9:2
++ This is the heart of the proof. Without the gap the bound would double at each step and soon be useless. The gap pushes it back to $1-\beta$ every time.
+= exgr2ex | where the last step uses 1-\beta\le\frac12 .
+Where the bound on $\beta$ is used | $\beta$ is at least one half, so $1-\beta$ is at most one half. | | plan@hooks9:2
+= 13c4mpri | This proves the claim.
+The walk works | The claim holds at every distance that fits into the window. | | hookwalk@7
+= y5wmuw1j | For n=N , i=0 and t=N-1 it says that M_{N,0}\le(1-\beta)p(N)<p(N) , in
+The contradiction | At the edge stands the single line with $N$ boxes. The claim says that most of its entries are 0, but none of them is. | So the assumption was wrong. | hookwalk@8
+= 1wlto242h | If a sequence of rows \lambda_n has a limit with 0<p_0<\frac12 , then 
+Fewer zeros would be enough | A limit with some zeros, but fewer than one half, leads to a point inside the triangle. | | limits@0
+= o42gv38 | After passing to a subsequence let a_\pm and b_\pm be the limits of th
+Four shares | Count plus and minus separately in the even columns and in the odd columns. | $a$ belongs to the even columns, $b$ to the odd ones. | swap@9,2
+= 1q153jl1x | Then p_+=a_++b_+ and p_-=a_-+b_- for \lambda_n , and for the transpose
+The row and its mirror image | For the mirror image the signs in the odd columns are swapped. | So $b_+$ and $b_-$ change places. | mirror@5,1,1
+= 1ivf3rb2r | If neither of the two limits lies in the interior, then one of the fir
+Both on the boundary | On a slanted side of the triangle one sign is missing. So one sum is 0 for the row, and one for its mirror image. | | limits@0
+= 1uiktrg1q | In each of the four cases only one of the numbers a_+,a_-,b_+,b_- can 
+Only one share is left | The two sums contain three of the four numbers, and these three are 0. | $a_-+b_-=0$ and $a_-+b_+=0$ leave only $a_+$. | swap@9,2
+= 1rxhsb1w | It is at most \frac12 , so that p_0\ge\frac12 .
+Half of the row is zero | One share belongs to one half of the columns, so it is at most one half. Everything else is 0. | | middle@21
+= 40m0mk13 | Theorem 1.6 does not give a limit with 0<p_0<\frac12 .
+This is still missing | The theorem allows a gap only if its bounds are more than one half apart. Fewer than one half zeros cannot be forced in this way. | $\beta=\frac12$ gives an interval from 0 to $\frac12$, and the limit could be at one of its ends. | hookrow@27,13
 = 4ckfivp | block 10. Formal verification
 What the computer has checked | This section says exactly which statements Lean has checked. | | plan@lean:0
 = 1308xbh27 | The proof assistant Lean 4 [14] with the library mathlib [11] has chec
@@ -1717,26 +1830,38 @@ Third statement | You choose a share below 63.2% and an allowed error. | $1-1/e\
 What it says | For all large $n$ there is a row whose share of minus signs is as close to $a$ as you want, and which has almost no zeros. | | bracket@0.75,0.4
 = 9u8u93q | This is a part of Theorem 1.1 (edge).
 Where it stands | A part of the theorem on rows. | | plan@lean:2
+= 1bdwzwf19 | (4) The same as in (3) for the alternating group \mathfrak{A}_n .
+Fourth statement | The third statement holds for the even permutations, too. | Every share below 63.2%. | plan@lean:2
+= 164lfvh11 | This is a part of Theorem 1.2 (alternating_edge).
+Which theorem | For shares from 63.2% up there is only the proof on paper. | | plan@lean:5
+= nbv0s05f | (5) Theorem 1.6: for all large N there are n with N\le n\le2N and an i
+Fifth statement | The theorem about rows with some zeros, complete. | Lean has checked every step of the proof. | plan@lean:3
 = s4zualt | The first statement is elementary.
 The easy one | Its proof is the mirror argument. | | mirror@5,1,1
 = olrq9g3l | The second statement is derived from the corresponding result for \mat
 The second one | It takes a result for $\mathfrak S_n$ that was checked before and restricts it to the even permutations. | | split@30
-= 1t66rcf1b | The third statement uses the rows of [18] without clusters.
-The third one | It uses the block rows, where the sign depends only on the number of ones. | With the ratio $\gamma$ the share is $1-e^{-\gamma}$. | bracket@0.5,0.4
+= 1rmjzy01m | The third and the fourth statement use the rows of [18] without cluste
+The simple block rows | The third and the fourth statement use rows made of blocks, without clusters. | Their negative share is $1-e^{-\gamma}$. | bracket@.75,.4
+= 1qz793s1a | The proof of the fifth statement is the one in Section 9.4.
+The same proof | Lean follows the walk from the middle to the edge. | | hookwalk@4
+= 1xjs0cb33 | The hook characters are defined there by the Frobenius formula, and th
+Nothing is taken for granted | The formula of Frobenius defines the entries. Lean also proves the rule for hooks and that the rows belong to irreducible characters. | | plan@lean:3
+= dvlldn10 | The final statement does not mention hooks.
+A plain statement | It speaks only of irreducible representations and their traces. | So one can read it without knowing hooks. | plan@lean:3
 = 14qtrip23 | The case a=1 and the corner (0,1,0) of Theorem 1.1 are already contain
 Checked before | Two more statements were part of an earlier Lean project. | | history
 = 1qhp90z2w | The proofs use no axioms besides the three standard ones of Lean, and
-Axioms and second check | Lean rests on three basic assumptions, and nothing else was assumed. A second run checked the complete proofs again. | | plan@lean:3
+Axioms and second check | Lean rests on three basic assumptions, and nothing else was assumed. A second run checked the complete proofs again. | | plan@lean:4
 = rr5zvz27 | The code is available at https://github.com/SimonRJ/simonrj.github.io
-The code | The files are public, and anyone can run the check. | | plan@lean:3
+The code | The files are public, and anyone can run the check. | | plan@lean:4
 = 1g3llfpv | The other results are not formalised.
-The rest | Everything else was checked by people and AI tools only. | | plan@lean:4
-= 5glde83t | This concerns Theorem 1.1 for 1-1/e\le a<1 , Theorem 1.2 for the alter
-A list | Shares from 63.2% up, the other groups, the master formula, and the limit laws for columns with fixed or long cycles. | | plan@lean:4
+The rest | Everything else was checked by people and AI tools only. | | plan@lean:5
+= 1x5vtg3y | This concerns Theorem 1.1 for 1-1/e\le a<1 , Theorem 1.2 for the alter
+What is missing in Lean | Shares from 63.2% up, the other groups, the master formula, and the limit laws for columns with fixed or long cycles. | | plan@lean:5
 = 1lrtsv224 | For these there are only the proofs in this paper, which have not been
-No outside check | Nobody outside this project has checked these proofs yet. | Read them critically. | plan@lean:4
+No outside check | Nobody outside this project has checked these proofs yet. | Read them critically. | plan@lean:5
 = 1afr1u014 | The numerical values are not formalised either.
-Numbers | The tables and simulations come from ordinary programs. | | plan@lean:4
+Numbers | The tables and simulations come from ordinary programs. | | plan@lean:5
 = 196pqtf10 | block Acknowledgements and use of AI tools
 Credits | Who did what, and which tools were used. | | plan@credit:0
 = 1hqv2vt1d | The author selected the problem and directed the research.

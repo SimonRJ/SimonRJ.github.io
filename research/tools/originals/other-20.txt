@@ -25,7 +25,7 @@
 @sym \mathcal{B} | The beads of a diagram: one place $\lambda_i-i+\tfrac12$ for each line.
 @sym U_\lambda(z) | The height of the place $z$. Differences of heights give the sizes of the hooks.
 @sym \nu(\rho) | The limiting share of negative entries in the column with the cycles $\rho$ and many fixed points.
-@abstract The *sign law* of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\mathfrak{S}_n$ as $n\to\infty$, and we give a partial answer. *Rows:* for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\mathfrak{S}_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. *Columns:* columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. For a single long cycle completed by fixed points we find two further laws: an odd cycle of length $\kappa\sqrt{6n}/\pi$ gives the limit $(\frac{1+e^{-\kappa}}2,0,\frac{1-e^{-\kappa}}2)$, and for even cycles whose length is close to that of the largest parts of a random partition the proportion of zeros follows a Gumbel law. Consequently every point $(1-a,0,a)$ with $a\le\frac12$ and every point with $p_+=p_-$ is a limit of columns. *What remains open:* rows with a proportion of zeros strictly between $0$ and $1$, where we have a candidate for the limit $(\frac14,\frac12,\frac14)$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the whole table two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
+@abstract The *sign law* of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\mathfrak{S}_n$ as $n\to\infty$, and we give a partial answer. *Rows:* for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\mathfrak{S}_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. *Columns:* columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. For a single long cycle completed by fixed points we find two further laws: an odd cycle of length $\kappa\sqrt{6n}/\pi$ gives the limit $(\frac{1+e^{-\kappa}}2,0,\frac{1-e^{-\kappa}}2)$, and for even cycles whose length is close to that of the largest parts of a random partition the proportion of zeros follows a Gumbel law. Consequently every point $(1-a,0,a)$ with $a\le\frac12$ and every point with $p_+=p_-$ is a limit of columns. *Zeros in rows:* there are rows of hook shape whose proportion of zeros stays strictly between $0$ and $1$, for example between $\frac14$ and $\frac34$ in the limit. *What remains open:* the exact limits for such rows, where we have a candidate $(\frac14,\frac12,\frac14)$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the whole table two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
 
 # 1. Introduction | The question and the results
 ? The question and the results | This section poses the problem, states the theorems and says what is known already. | You can stop after it and still know what the paper does.
@@ -59,7 +59,7 @@ The problem contains several questions that have been studied separately. The la
 For every $a\in[0,1]$ there are partitions $\lambda_n\vdash n$ such that $\mathsf{L}^{\lambda_n}\to(1-a,0,a)$. They can be chosen such that the sign laws of the two families $(\chi^{\lambda_n}(\mu))_{\mu\text{ even}}$ and $(\chi^{\lambda_n}(\mu))_{\mu\text{ odd}}$ have the same limit.
 ? Every split occurs | Name any share $a$ between 0 and 1. There are rows, one for each large $n$, whose sign laws approach $1-a$ plus, 0 zeros, $a$ minus. | $a=0$ is the trivial row, $a=1/2$ is reached by the sign row, and all the others are new or known from the earlier papers.
 ::
-Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. We cannot prove that a single point in the interior of $\Delta$ is a limit of rows, but we have a candidate, see Question 9.2 and Conjecture 9.3. The rows in Theorem 1.1 have about $n^{1/4}$ parts, up to a constant factor.
+Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. There are also limits of rows with $0<p_0<1$, see Theorem 1.6. We cannot prove that a single point in the interior of $\Delta$ is a limit of rows, but we have a candidate, see Question 9.2 and Conjecture 9.3. The rows in Theorem 1.1 have about $n^{1/4}$ parts, up to a constant factor.
 ? Even and odd | A cycle of length $k$ can be built from $k-1$ swaps. A column is even if the total number of swaps is even. | $(3,2)$ needs $2+1=3$ swaps, so it is odd.
 :: Theorem 1.2 | status: full
 ? The second theorem | The same splits occur in other families of groups. | Three families are listed.
@@ -145,20 +145,46 @@ In contrast to the rows, we found no family of columns with a limit $p_->\frac12
 ? A cycle of length 3 | The column of a 3-cycle is positive in almost every row, when $n$ is large. | The same holds for any fixed collection of odd cycles.
 !cloud | Two random numbers that are not independent.
 ? Where 25.1% comes from | Red points have opposite signs. Change the correlation and see how their share changes.
-!limits | Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the left half of the bottom edge and the axis of symmetry (Corollary 1.5). The sign laws of all odd columns lie on this axis. Question marks indicate the regions that remain open.
+!limits | Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the left half of the bottom edge and the axis of symmetry (Corollary 1.5). The sign laws of all odd columns lie on this axis. Question marks indicate the regions that remain open. In the left triangle at least one limit has $\frac14\le p_0\le\frac34$ by Theorem 1.6, but its position is not known.
 ? What is known, in one picture | Left the rows, right the columns. A question mark stands where nobody knows. | Thick marks are proved limits.
 
-## 1.4. The whole table
+## 1.4. Rows with some zeros
+? Between the extremes | Rows that have a real share of zeros and also a real share of other entries.
+The rows in Theorem 1.1 and the corner $(0,1,0)$ have almost no zeros or almost only zeros. The next theorem gives rows between these extremes.
+? The gap | So far there were only two kinds of rows: hardly any zeros, or almost nothing else.
+:: Theorem 1.6 | status: full
+? Neither few zeros nor only zeros | Lean has checked this theorem, too.
+Let $\frac12\le\beta\le1$ and $\alpha_0<\beta-\frac12$. For all large $N$ there are $n$ with $N\le n\le2N$ and a hook $\lambda=(n-i,1^i)$ such that
+? The two bounds | You choose a lower bound and an upper bound that are more than one half apart. | $\alpha_0=0.24$ and $\beta=0.75$.
+$$\alpha_0<p_0(\mathsf{L}^\lambda)<\beta .$$
+? The share of zeros | It lies strictly between the two bounds. | Between 24% and 75% zeros.
+::
+:: Corollary 1.7 | status: full
+? What it means in the limit | One limit for each upper bound.
+For every $\beta\in[\frac12,1]$ some sequence of hooks has a limit of its sign laws with $\beta-\frac12\le p_0\le\beta$. In particular, there is a limit of rows with $\frac14\le p_0\le\frac34$.
+? A limit with some zeros | The first limit of rows that is neither on the bottom edge nor in the top corner.
+::
+!hookrow | The zeros of all hooks with n boxes.
+? Every hook of one size | Each bar is one hook. Its height is the share of zeros. | $n=27$: the middle hook has 61.5% zeros.
+:: Proof | status: full
+? Proof of the corollary | One step with compactness.
+Apply the theorem to a sequence $\alpha_0\uparrow\beta-\frac12$ and use that $\Delta$ is compact.
+? From rows to a limit | The triangle is bounded and contains its edges, so every sequence of points in it has a part that converges.
+::
+The proof is elementary and occupies half a page, see Section 9.4. It is a proof by contradiction and does not say which hook has the property or what its signs are.
+? A short proof | It shows that such a hook exists, without naming it.
+
+## 1.5. The whole table
 ? The table as a whole | Here all entries are counted at once. | This part is about conjectures.
 By Theorem 1.3(i) the two signs are exactly balanced in the odd half of the table. We have nothing to add to the known results on the even half and on the zeros, but in Section 9 we state the two conjectures in the present language and give the values of $\mathsf{L}(n)$ for $n\le28$. Section 9 also discusses the size of $n$ in Theorem 1.1, for which we have only numerical information, and collects the open questions.
 ? Half of the table is settled | In all odd columns together the two signs are equally frequent, exactly. | About half of all columns are odd.
 
-## 1.5. Formal verification and status
+## 1.6. Formal verification and status
 ? What is checked and what is not | Before you trust a new proof, you want to know who has checked it. | This part answers that.
-Theorems 1.1, 1.2, 1.3 and 1.4 are proved in this paper, the first two with the help of the estimates of [18, 19]. Only some of the statements have been verified in Lean, and Section 10 says exactly which. The paper has not been refereed.
-? Proved here | The four theorems have complete proofs. The first two use estimates from two earlier papers. | Those papers are preprints by the same author, and Lean has checked their main theorems.
+Theorems 1.1, 1.2, 1.3, 1.4 and 1.6 are proved in this paper, the first two with the help of the estimates of [18, 19]. Only some of the statements have been verified in Lean, and Section 10 says exactly which. The paper has not been refereed.
+? Proved here | The five theorems have complete proofs. The first two use estimates from two earlier papers. | Those papers are preprints by the same author, and Lean has checked their main theorems.
 
-## 1.6. Conventions
+## 1.7. Conventions
 ? Notation | A short list of symbols for later. | Skip it and come back when you need it.
 The notation follows [19]. We write $f_k=f_k(\mu)$ for the number of parts of $\mu$ equal to $k$, $x^{[m]}$ for $m$ copies of $x$ in a list, $\operatorname{CT}$ for the constant term of a Laurent polynomial, and $C^{(m)}_g$ for the Gegenbauer polynomials with $\sum_gC^{(m)}_g(x)t^g=(1-2xt+t^2)^{-m}$. In particular $C^{(1)}_{N-1}(\cos\theta)=\sin(N\theta)/\sin\theta$. A sequence of random variables is $O_P(b_n)$ if its quotients by $b_n$ are tight. The number $\alpha$ is always $\pi/\sqrt6$.
 ? Same letters as before | The symbols agree with those of the earlier paper on rows. | You can read the two side by side.
@@ -860,6 +886,8 @@ where $\theta$ is the angle for $(h,q)$. We estimated (9.1) with $520$ samples o
 Which points $(p_+,p_0,p_-)$ with $0<p_0<1$ are limits of sign laws of rows? Is every point of $\Delta$ such a limit?
 ? The inside of the triangle | Which mixtures with a real share of zeros can occur for rows? | For example one third plus, one third zero, one third minus.
 ::
+By Corollary 1.7 there are such points. We do not know one of them exactly, and we cannot exclude that $p_+=0$ or $p_-=0$ for all of them.
+? What the new theorem leaves open | There is a limit with some zeros, but its signs are not known.
 A row $\lambda$ without a hook of length $k$ vanishes on all classes with a part equal to $k$, and for $k\sim\kappa s_n$ these classes have the proportion $e^{-\kappa}$. So lower bounds for $p_0$ of every size are easy to obtain, even with $O(n^{1/4})$ parts: take a partition for which the numbers $\lambda_i+\ell(\lambda)-i$ form an arithmetic progression with difference $k$ and last term less than $k$. What is missing is the sign of the remaining entries. The formula (3.3) is of no use here, since its right side vanishes with probability $0$.
 ? Zeros are easy to make | Take a row without a hook of a certain length $k$. It is 0 in every column with a part $k$. Choose $k$ to get any share of zeros. | $\kappa=0.7$: about half of all columns have such a part.
 !avoid | A share of zeros is easy to reach.
@@ -892,6 +920,59 @@ What is the set of all limits of sign laws of columns? In particular, is it true
 For the first $15$ even indices all correlations $\kappa_{ab}$ are positive, and in simulations with up to six even cycles no value of $\nu(\rho)$ exceeded $\frac12$ by more than the statistical error. The same holds for the limits in Remark 8.5. We have no proof of these statements. If the answer to the second question is yes, then the limits of columns lie in the left half $p_-\le p_+$ of $\Delta$, and Corollary 1.5 gives two of the three sides of this half. We do not know a limit of columns in its interior. Finally, Conjecture 9.1 remains the central open problem on signs and zeros in the character table.
 ? What was tested | 15 even lengths, all pairs, and many products with up to six factors. | No counterexample was found.
 
+## 9.4. Hooks: proof of Theorem 1.6
+? The proof for the hooks | It starts in the middle and walks to the edge.
+For $0\le i<n$ let $\chi_{n,i}$ be the character of the hook $(n-i,1^i)$ and let $M_{n,i}$ be the number of $\mu\vdash n$ with $\chi_{n,i}(\mu)\ne0$, so that $p_0(\mathsf{L}^{(n-i,1^i)})=1-M_{n,i}/p(n)$. Let $o(n)$ be the number of odd $\mu\vdash n$, and write $\mu\cup1$ for $\mu$ with one more part equal to $1$. The map $\mu\mapsto\mu\cup1$ is injective and does not change the parity.
+? Count the entries that are not zero | $M_{n,i}$ is the number of non-zero entries in the row of the hook with $i$ boxes below the corner.
+:: Lemma 9.6 | status: full
+? Five simple facts | They are all that the proof needs.
+(a) $M_{n,0}=p(n)$.
+? One line | The hook without boxes below the corner is a single line. Its row has no zeros.
+(b) $M_{n,i-1}\le M_{n+1,i}+M_{n,i}$ for $1\le i<n$.
+? Three neighbours | If two neighbouring rows have few non-zero entries, then so does the third.
+(c) $M_{n,i}\le p(n)-o(n)$ for $n=2i+1$.
+? The middle, odd size | The symmetric hook is zero in all odd columns.
+(d) $M_{n,i}\le M_{n+1,i+1}+o(n)$ for $n=2i+2$.
+? Next to the middle, even size | Compare with the symmetric hook that has one box more.
+(e) $o(n)\le\frac12p(n)$, $o(n)/p(n)\to\frac12$ and $p(n+1)/p(n)\to1$.
+? Two limits | About half of all columns are odd, and one more box hardly changes the number of columns.
+::
+:: Proof | status: full
+? Why the five facts hold | One rule for hooks and one mirror symmetry.
+The character $\chi_{n,0}$ is trivial, which gives (a). By the branching rule
+? The rule | Add one fixed point to the column. The entry is then a sum of two entries.
+$$\chi_{n+1,i}(\mu\cup1)=\chi_{n,i}(\mu)+\chi_{n,i-1}(\mu)\qquad(1\le i<n).\tag{9.3}$$
+? Branching for hooks | A hook with $n+1$ boxes comes from two hooks with $n$ boxes: remove the last box of the line or of the column. | $(3,1)$ comes from $(2,1)$ and from $(3)$.
+If $\chi_{n,i-1}(\mu)\ne0$, then $\chi_{n,i}(\mu)\ne0$ or $\chi_{n+1,i}(\mu\cup1)\ne0$. This is (b). The transpose of $(n-i,1^i)$ is $(i+1,1^{n-1-i})$, hence $\chi_{n,n-1-i}=\operatorname{sgn}\cdot\chi_{n,i}$. For $n=2i+1$ it follows that $\chi_{n,i}$ vanishes on all odd classes, which is (c). For $n=2i+2$ we get $\chi_{n,i+1}(\mu)=\chi_{n,i}(\mu)$ for even $\mu$, and (9.3) gives $\chi_{n+1,i+1}(\mu\cup1)=2\chi_{n,i}(\mu)$ for these $\mu$. This proves (d). In (e), the number of even minus the number of odd $\mu\vdash n$ is the number of partitions of $n$ into distinct odd parts, which is nonnegative and small compared with $p(n)$. The last statement follows from the Hardy–Ramanujan formula.
+? The facts one by one | Each one follows from the rule, from the mirror image of the hook, or from known counts.
+::
+:: Proof = Proof of Theorem 1.6 | status: full
+? The walk | Assume that no hook has the property, and walk from the middle to the edge.
+Choose $\delta>0$ with $2\delta<\beta-\frac12-\alpha_0$, and let $N$ be so large that $o(n)\ge(\frac12-\delta)p(n)$ and $p(n+1)\le(1+\delta)p(n)$ for all $n\ge N$. Suppose that no hook with $N\le n\le2N$ satisfies the inequalities of the theorem. Then for all these $n$ and all $i<n$
+? The assumption | It will lead to a contradiction.
+$$M_{n,i}<(1-\alpha_0)p(n)\quad\text{implies}\quad M_{n,i}\le(1-\beta)p(n).\tag{9.4}$$
+? A forbidden gap | No share of zeros lies between the two bounds. So a row that is not above the gap must be below it. | $\alpha_0=0.24$, $\beta=0.75$: less than 76% non-zero means at most 25% non-zero.
+We claim that $M_{n,i}\le(1-\beta)p(n)$ whenever $n=2i+t+1$ with $t\ge0$, $n\ge N$ and $n+t\le2N$. We use induction on $t$. By (9.4) it suffices to show that $M_{n,i}<(1-\alpha_0)p(n)$.
+? The claim | All these hooks have few non-zero entries. The number $t$ is the distance from the middle.
+For $t=0$ we have $M_{n,i}\le p(n)-o(n)\le(\frac12+\delta)p(n)$ by (c), and $\frac12+\delta<1-\alpha_0$ because $\beta\le1$. For $t=1$ we use (d) and the claim for $(n+1,i+1)$, which belongs to $t=0$. So
+? The start | The middle hook and its neighbour.
+$$M_{n,i}\le(1-\beta)(1+\delta)p(n)+\tfrac12p(n)<(1-\alpha_0)p(n).$$
+? The step next to the middle | A small number plus one half stays below the gap. | $\beta=0.75$: about $0.25+0.5=0.75$, below $0.76$.
+For $t\ge2$ we use (b) and the claim for $(n+1,i+1)$ and $(n,i+1)$, which belong to $t-1$ and $t-2$. So
+? The general step | Use the two neighbours that are closer to the middle.
+$$M_{n,i}\le(1-\beta)(1+\delta)p(n)+(1-\beta)p(n)<(1-\alpha_0)p(n),$$
+? Small plus small | Two small numbers add up to less than the gap, so the new number is small again. | $\beta=0.75$: about $0.25+0.25=0.5$, below $0.76$.
+where the last step uses $1-\beta\le\frac12$. This proves the claim. For $n=N$, $i=0$ and $t=N-1$ it says that $M_{N,0}\le(1-\beta)p(N)<p(N)$, in contradiction to (a).
+? The contradiction | At the edge stands the single line, which has no zeros at all.
+!hookwalk | The walk from the middle to the edge.
+? Step by step | Coloured cells are already known to have few non-zero entries.
+::
+:: Remark 9.7
+? What is missing for the inside | A smaller share of zeros would be enough.
+If a sequence of rows $\lambda_n$ has a limit with $0<p_0<\frac12$, then there is a limit of rows in the interior of $\Delta$. After passing to a subsequence let $a_\pm$ and $b_\pm$ be the limits of the proportions of the even and of the odd classes with a value of the given sign. Then $p_+=a_++b_+$ and $p_-=a_-+b_-$ for $\lambda_n$, and for the transposes the two proportions are $a_++b_-$ and $a_-+b_+$. If neither of the two limits lies in the interior, then one of the first two and one of the last two of these four sums vanish. In each of the four cases only one of the numbers $a_+,a_-,b_+,b_-$ can be different from $0$. It is at most $\frac12$, so that $p_0\ge\frac12$. Theorem 1.6 does not give a limit with $0<p_0<\frac12$.
+? The inside of the triangle | With fewer than one half zeros, the row or its mirror image would have both signs in the limit.
+::
+
 # 10. Formal verification | What the computer has checked
 ? What the computer has checked | This section says exactly which statements Lean has checked.
 The proof assistant Lean 4 [14] with the library mathlib [11] has checked the following statements.
@@ -902,9 +983,13 @@ The proof assistant Lean 4 [14] with the library mathlib [11] has checked the fo
 ? Second statement | For the alternating groups there are rows that are almost entirely negative and rows that are almost entirely zero. | For $\varepsilon=0.01$: more than 99% of the classes.
 (3) Let $0<a<1-1/e$ and $\varepsilon>0$. For all large $n$ the group $\mathfrak{S}_n$ has an irreducible complex representation with real traces such that the proportion of negative traces differs from $a$ by less than $\varepsilon$ and the proportion of zero traces is less than $\varepsilon$. This is a part of Theorem 1.1 (edge).
 ? Third statement | You choose a share below 63.2% and an allowed error. | $1-1/e\approx0.632$.
-The first statement is elementary. The second statement is derived from the corresponding result for $\mathfrak{S}_n$, whose formal proof accompanies [19], by restriction to a subgroup of index two. The third statement uses the rows of [18] without clusters. The case $a=1$ and the corner $(0,1,0)$ of Theorem 1.1 are already contained in the formal proofs of [19]. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20).
+(4) The same as in (3) for the alternating group $\mathfrak{A}_n$. This is a part of Theorem 1.2 (alternating_edge).
+? Fourth statement | The third statement again, now for the even permutations.
+(5) Theorem 1.6: for all large $N$ there are $n$ with $N\le n\le2N$ and an irreducible complex representation of $\mathfrak{S}_n$ with real traces whose trace vanishes on a proportion of the conjugacy classes strictly between $\alpha_0$ and $\beta$ (some_zeros).
+? Fifth statement | The theorem about rows with some zeros, with its complete proof.
+The first statement is elementary. The second statement is derived from the corresponding result for $\mathfrak{S}_n$, whose formal proof accompanies [19], by restriction to a subgroup of index two. The third and the fourth statement use the rows of [18] without clusters. The proof of the fifth statement is the one in Section 9.4. The hook characters are defined there by the Frobenius formula, and the recursion and the irreducibility are part of the formal proof. The final statement does not mention hooks. The case $a=1$ and the corner $(0,1,0)$ of Theorem 1.1 are already contained in the formal proofs of [19]. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at [https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20](https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20).
 ? The easy one | Its proof is the mirror argument.
-The other results are not formalised. This concerns Theorem 1.1 for $1-1/e\le a<1$, Theorem 1.2 for the alternating groups with $a<1$ and for the other groups, Theorem 3.1, the parts (ii) and (iii) of Theorem 1.3, and Theorem 1.4. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
+The other results are not formalised. This concerns Theorem 1.1 for $1-1/e\le a<1$, Theorem 1.2 for the alternating groups with $1-1/e\le a<1$ and for the other groups, Theorem 3.1, the parts (ii) and (iii) of Theorem 1.3, and Theorem 1.4. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
 ? The rest | Everything else was checked by people and AI tools only.
 
 ## Acknowledgements and use of AI tools
