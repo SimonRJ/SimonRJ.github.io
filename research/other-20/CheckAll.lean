@@ -18,3 +18,7 @@ import SignLaws
 #print axioms SignLaws.every_alternating_share
 #check @SignLaws.Interior.inside
 #print axioms SignLaws.Interior.inside
+#check @SignLaws.wreath_zeros
+#print axioms SignLaws.wreath_zeros
+#check @SignLaws.even_signed_zeros
+#print axioms SignLaws.even_signed_zeros

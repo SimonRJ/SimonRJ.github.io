@@ -4,3 +4,4 @@ import SignLaws.AltEdge
 import SignLaws.HookZeros
 import SignLaws.Full
 import SignLaws.Interior
+import SignLaws.WreathZero
