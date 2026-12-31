@@ -730,7 +730,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-05-problem",
-"src": "/assets/long/ss-05-problem.js?v=766cc7af83e1",
+"src": "/assets/long/ss-05-problem.js?v=242968ebe1c0",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
