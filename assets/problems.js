@@ -9292,7 +9292,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Almost every entry can be negative",
-"meta": "How negative, and how zero, a row of the character table can be · The full paper with a note for every sentence and formula, and 13 pictures and activities",
+"meta": "How negative, and how zero, a row of the character table can be · The full paper with a note for every sentence and formula, and 46 pictures and activities",
 "href": "read/other-03.html",
 "state": "available",
 "badge": "Interactive",
