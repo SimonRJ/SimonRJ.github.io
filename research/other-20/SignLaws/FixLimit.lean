@@ -544,7 +544,7 @@ theorem single_limit (g : Good F p N L K) (ρ : List ℕ) (h0 : ∀ k ∈ ρ, 0 
 
 /-- **The value on several cycles.** -/
 theorem pol_limit (ρ : List ℕ) (h0 : ∀ k ∈ ρ, 0 < k) : ∃ L₀ : ℕ, ∀ (α : Type) (F : Filter α)
-    (p : α → ℕ → ℝ) (N : α → ℝ) (L : ℕ) (K : ℝ), L₀ ≤ L → Good F p N L K → (∀ a, p a 0 = 0) →
+    (p : α → ℕ → ℝ) (N : α → ℝ) (L : ℕ) (K : ℝ), L₀ ≤ L → Good F p N L K → (∀ᶠ a in F, p a 0 = 0) →
     Tendsto (fun a => ev (p a) (pol ρ)/N a^(wr ρ) -
       (ρ.map (fac fun l => p a l/N a^(2*l+1))).prod) F (𝓝 0) := by
   classical
@@ -566,8 +566,8 @@ theorem pol_limit (ρ : List ℕ) (h0 : ∀ k ∈ ρ, 0 < k) : ∃ L₀ : ℕ, �
       rw [w]
       by_cases l0 : l = 0
       · subst l0
-        filter_upwards [g.pos] with a ha
-        rw [hp a,abs_zero]; positivity
+        filter_upwards [g.pos,hp] with a ha hz
+        rw [hz,abs_zero]; positivity
       · filter_upwards [g.pos,g.even l (by omega) e l0] with a ha hb
         have : 0 < N a^(2*l+1) := by positivity
         rw [abs_div,abs_of_pos this,div_le_iff₀ this] at hb
