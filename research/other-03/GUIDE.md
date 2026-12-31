@@ -20,7 +20,7 @@ M₀(n) the largest share of zeros. Every conjugacy class counts once. Sam Hopki
 | `Hopkins.trace_limit` | M₋(n) → 1, as a maximum over all irreducible complex representations of Sₙ | `Hopkins/ContourPattern.lean` |
 | `Hopkins.trace_supremum` | 1 is the least upper bound for n ≥ 1 and it is not reached | `Hopkins/ContourPattern.lean` |
 | `Hopkins.trace_exceeds` | M₋(n) > 1 − 1/e for all large n | `Hopkins/ContourPattern.lean` |
-| `Hopkins.cluster_sign` | the sign of the values at a cluster of short parts, for both signs. Other-20 uses it | `Hopkins/ContourPattern.lean` |
+| `Hopkins.cluster_sign` | the sign of the values at a cluster of short parts, for both signs and for partitions with any number of colours (`Hopkins/Palette.lean`; one colour is the case of the paper). Other-20 uses it | `Hopkins/ContourPattern.lean` |
 | `Hopkins.pattern_estimate` | the estimate for the long parts on which the limit rests | `Hopkins/ContourPattern.lean` |
 | `Hopkins.Zeros.maximum_limit` | M₀(n) → 1 | `ZTrace.lean` |
 
