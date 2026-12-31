@@ -198,17 +198,19 @@ add('other-04', theorem='comparison_every_ratio', also=['negative_limit', 'zero_
     outside=['The proof gives no number n from which the rows beat the sign row.',
              'The columns that are left out are those of Lemma 3 of the preprint and two more sets, whose shares also tend to 0.'])
 
-add('other-20', theorem='every_row_share', also=['every_alternating_share', 'some_zeros', 'odd_column', 'alternating_negative', 'alternating_vanishing', 'edge', 'alternating_edge'], file='SignLaws/Full.lean', label='Theorems 1.1 and 1.6 and parts of Theorems 1.2 and 1.3 of the paper',
+add('other-20', theorem='every_row_share', also=['every_alternating_share', 'some_zeros', 'inside', 'odd_column', 'alternating_negative', 'alternating_vanishing', 'edge', 'alternating_edge'], file='SignLaws/Full.lean', label='Theorems 1.1, 1.6 and 1.8 and parts of Theorems 1.2 and 1.3 of the paper',
     setup=[r'Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and those on which it is zero, and divide by the number of all classes.'],
     maths=r'Let $0\le a\le1$ and $\varepsilon>0$. For every large $n$ some $V$ has real traces, a share of negative traces with $$|\,\text{share}-a\,|<\varepsilon,$$ and a share of zeros below $\varepsilon$. The same $V$ has these properties among all classes, among the even classes and among the odd classes.',
     proved=['Rows with every share of negative entries from 0 to 1 and almost no zeros, for every large n.',
             'The same shares if only the even classes or only the odd classes are counted.',
             'Every odd column has as many positive as negative entries.',
             'For the alternating groups the same shares, a row that is almost entirely negative and a row that is almost entirely zero, for every large n.',
-            'Rows with some zeros: for every large N some row with n between N and 2N has a share of zeros between any two bounds that are more than one half apart, for example between 24% and 75%.'],
+            'Rows with some zeros: for every large N some row with n between N and 2N has a share of zeros between any two bounds that are more than one half apart, for example between 24% and 75%.',
+            'A limit inside the triangle: for infinitely many n some row has at least 25% zeros, and its shares of positive and of negative entries both stay above one fixed number.'],
     outside=['The problem is open, and this project proves only a part of the paper.',
-             'The Weyl groups, the wreath products, the formula for size and sign, the limits for columns and the theorem on a limit inside the triangle are proved in the paper only.',
-             'The proof gives no number n from which a given share is reached.'])
+             'The Weyl groups, the wreath products, the formula for size and sign and the limits for columns are proved in the paper only.',
+             'The proof gives no number n from which a given share is reached.',
+             'It does not say where the limit inside the triangle lies.'])
 
 add('other-05', hypothesis=True, theorem='conjecture', file='native/NativeTheorem.lean', label='The balanced-pair conclusion',
     setup=[r'Take a finite partially ordered set that is not already a single chain, and look at every ordering that respects it. Let $p(x,y)$ be the fraction of these orderings with $x$ before $y$.'],

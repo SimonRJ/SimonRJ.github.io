@@ -161,3 +161,30 @@ SignLaws.every_alternating_share : ∀ (a : ℝ),
                             ↑(Nat.card (ConjClasses ↥(alternatingGroup (Fin n)))) <
                           ε
 'SignLaws.every_alternating_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.Interior.inside : ∃ δ,
+  0 < δ ∧
+    ∀ (N : ℕ),
+      ∃ n ≥ N,
+        ∃ V x x_1,
+          ∃ (_ : Module.Finite ℂ V),
+            ∃ ρ,
+              IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+                (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                  1 / 4 ≤
+                      ↑(Nat.card
+                            { C //
+                              ∀ (g : Equiv.Perm (Fin n)), ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 }) /
+                        ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n)))) ∧
+                    δ ≤
+                        ↑(Nat.card
+                              { C //
+                                ∀ (g : Equiv.Perm (Fin n)),
+                                  ConjClasses.mk g = C → 0 < ((LinearMap.trace ℂ V) (ρ g)).re }) /
+                          ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n)))) ∧
+                      δ ≤
+                        ↑(Nat.card
+                              { C //
+                                ∀ (g : Equiv.Perm (Fin n)),
+                                  ConjClasses.mk g = C → ((LinearMap.trace ℂ V) (ρ g)).re < 0 }) /
+                          ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n))))
+'SignLaws.Interior.inside' depends on axioms: [propext, Classical.choice, Quot.sound]

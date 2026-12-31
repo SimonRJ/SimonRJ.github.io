@@ -20,6 +20,7 @@ negative entries. Every conjugacy class counts once. Which triples of shares are
 | `SignLaws.edge` | an earlier step: the first statement for all classes and 0 < a < 1 − 1/e, with the rows of other-04 | `SignLaws/Edge.lean` |
 | `SignLaws.alternating_edge` | the same for the alternating group | `SignLaws/AltEdge.lean` |
 | `SignLaws.Hook.some_zeros` | for 1/2 ≤ β ≤ 1, α < β − 1/2 and all large N there are n between N and 2N and an irreducible representation of Sₙ with real traces that vanish on a share of the classes strictly between α and β | `SignLaws/HookZeros.lean` |
+| `SignLaws.Interior.inside` | there is a δ > 0 such that for infinitely many n some irreducible representation of Sₙ has real traces that vanish on at least 1/4 of the classes, are positive on at least the share δ and negative on at least the share δ | `SignLaws/Interior.lean` |
 
 None of them has a further hypothesis. All statements except the first one use only notions of Mathlib. The first one also uses
 `SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`.
@@ -33,9 +34,21 @@ The formal proof for the second kind of rows is not the one in the paper. The fi
 `some_zeros` is Theorem 1.6 of the paper, with its complete proof. `SignLaws/HookCoeff.lean` treats the hook characters: their
 recursion, their mirror symmetry and the fact that each of them belongs to an irreducible representation.
 
+`inside` is Theorem 1.8 of the paper: some limit of rows lies inside the triangle of all sign laws. The formal proof is not the one in
+Section 9.5. It is shorter and uses the following files.
+
+| File | Content |
+| --- | --- |
+| `DivisorRate`, `BarrierStep`, `Line` | p(N) ≤ C exp(α(N − n)/√n) p(n) for all N and all large n |
+| `Block` | the numbers of parts of different sizes in a random partition, compared with independent variables |
+| `Denominators`, `Cosum` | a bounded sum over the multiples of a real number, and a one-sided bound for a double cosine sum |
+| `Sup` | for almost all partitions the product of all \|1 − y^m\|, m a part, is at most exp(C√n) for every y on the unit circle |
+| `HookGen` | the generating function of the hooks, and a formula for their values after adding parts 1 and 2 |
+| `Blaschke`, `Alternate` | a bounded function on a half-plane with many zeros is small, and so is a sum with a regular sign pattern |
+| `Interior` | the choice of the hooks, the counting argument and the final theorem |
+
 ## What Lean has not checked
 
-* The theorem that some limit of rows lies inside the triangle of all sign laws (Theorem 1.8 of the paper).
 * The wreath products and the Weyl groups of types B and D (parts (ii) and (iii) of Theorem 1.2).
 * The master formula for the size and the sign of the entries.
 * The limits for columns with a fixed cycle type, and the free cumulants.
@@ -43,7 +56,7 @@ recursion, their mirror symmetry and the fact that each of them belongs to an ir
 
 For these there are only the proofs in the paper. The numerical values are not verified either.
 The limit (1/4, 1/2, 1/4) for the rows of the self-conjugate hooks is a conjecture. Nobody has proved it.
-Theorem 1.8 gives a limit inside the triangle, with at least 1/4 zeros and a positive share of both signs, but not its place.
+`inside` gives a limit inside the triangle, with at least 1/4 zeros and a positive share of both signs, but not its place.
 
 The rows come from [other-03](../other-03) and [other-04](../other-04), which use [opac-038](../opac-038).
 

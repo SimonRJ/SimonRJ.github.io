@@ -12923,7 +12923,7 @@ window.PROBLEMS = [
 "topic": "Characters of Sₙ",
 "status": "partial",
 "label": "Partial",
-"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros, and some limit of rows has a real share of plus, zero and minus. The exact limits of such rows, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked the rows without zeros for the symmetric and the alternating groups, the rows with some zeros and the odd columns, but not the rest.",
+"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros, and some limit of rows has a real share of plus, zero and minus. The exact limits of such rows, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked the rows without zeros for the symmetric and the alternating groups, the rows with some zeros, a limit with a real share of all three and the odd columns, but not the rest.",
 "reviewed": "2026-12-31",
 "lean": false,
 "leanStatus": "progress",
@@ -13076,7 +13076,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "other-20-partial",
-"src": "/assets/long/other-20-partial.js?v=146fe4f8c98e",
+"src": "/assets/long/other-20-partial.js?v=92b3c1521ef0",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
