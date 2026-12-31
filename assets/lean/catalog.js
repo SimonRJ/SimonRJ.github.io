@@ -1289,6 +1289,61 @@ window.LEAN_CATALOG = [
 "flagged": []
 },
 {
+"id": "Other-20",
+"repo": "SimonRJ/lean-proofs",
+"folder": "other-20",
+"root": "other-20",
+"headline": "SignLaws/Edge.lean",
+"check": "CheckAll.lean",
+"status": "progress",
+"dependsOn": "Other-03",
+"slug": "other-20",
+"title": "Which mixes of plus, zero and minus can a character table have?",
+"problemStatus": "Partial",
+"repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"browse": "https://github.com/SimonRJ/lean-proofs/tree/cc8384679a7517ceec5505f6903599525211f237/other-20",
+"base": "src/other-20/",
+"commit": "cc8384679a7517ceec5505f6903599525211f237",
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 36,
+"defs": 23
+},
+"toolchain": "leanprover/lean4:v4.19.0",
+"mathlib": "v4.19.0",
+"usesMathlib": true,
+"mains": [
+{
+"name": "SignLaws.odd_column",
+"file": "SignLaws/Balance.lean",
+"line": 82
+},
+{
+"name": "SignLaws.alternating_negative",
+"file": "SignLaws/Alternating.lean",
+"line": 64
+},
+{
+"name": "SignLaws.alternating_vanishing",
+"file": "SignLaws/Alternating.lean",
+"line": 107
+},
+{
+"name": "SignLaws.edge",
+"file": "SignLaws/Edge.lean",
+"line": 20
+}
+],
+"zip": "zips/other-20-cc83846.zip",
+"zipBytes": 2881356,
+"fileCount": 8,
+"lineCount": 912,
+"flagged": []
+},
+{
 "id": "OPAC-012",
 "repo": "pseudoeffective/opac012",
 "root": "",

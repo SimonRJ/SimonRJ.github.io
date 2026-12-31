@@ -2,9 +2,9 @@
 
 # Research folders
 
-The register holds 82 of the site’s 88 problems, in 82 listings. The other six are [Simon’s Six](../simons-six/). The register includes 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 19 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
+The register holds 83 of the site’s 89 problems, in 83 listings. The other six are [Simon’s Six](../simons-six/). The register includes 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 20 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
-**Mathematical status:** 34 solved · 5 disproved · 1 announced · 2 proof proposed · 22 open with partial results · 18 open (from [`problems/register.csv`](../problems/register.csv)).
+**Mathematical status:** 34 solved · 5 disproved · 1 announced · 2 proof proposed · 23 open with partial results · 18 open (from [`problems/register.csv`](../problems/register.csv)).
 
 **Folders with project files:** [OPAC-002](opac/opac-002/), [OPAC-005](opac/opac-005/), [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/), [Stanley-24](stanley/stanley-24/).
 
@@ -104,6 +104,7 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | [Other-17](other/other-17/) | Ramsey numbers and their growth | Graph theory & Ramsey theory | Open | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-17-problem.mp4) |
 | [Other-18](other/other-18/) | Van der Waerden numbers | Arithmetic progressions & Ramsey theory | Open · partial | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-18-problem.mp4) |
 | [Other-19](other/other-19/) | Counting self-avoiding walks | Lattice paths & enumeration | Open | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-19-problem.mp4) |
+| [Other-20](other/other-20/) | Which mixes of plus, zero and minus can a character table have? | Characters of Sₙ | Open · partial | Partial Lean formalisation | [Film](https://simonrj.github.io/problems/other-20.html#video) |
 
 ## Folder layout
 

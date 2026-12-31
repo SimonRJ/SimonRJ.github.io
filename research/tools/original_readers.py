@@ -34,7 +34,7 @@ STATUS = {'full': 'Proved in full below', 'outline': 'Main steps only', 'quoted'
 CREDIT = re.compile(r"’s? |, \d{4}| and [A-Z]|^(Berlekamp|McNulty|Bencs|Jacobi|Volume)$|[Tt]heorem|formula|rule for|binomial")
 SHORT = {'quoted': 'quoted without proof', 'outline': 'proof sketched', 'later': 'proved in a later section', 'open': 'open'}
 PLAIN = re.compile(r'^(A formula|The formula|The product|The middle|Splitting|Cutting|Main theorem|Garvan’s equal|Haglund’s sum|Kostant’s sums|Brylawski|McMullen’s|Pieri rule for)')
-KINDS = 'Construction|Theorem|Lemma|Proposition|Corollary|Definition|Example|Remark|Conjecture|Question|Proof|Algorithm|Fact|Claim'
+KINDS = 'Construction|Problem|Theorem|Lemma|Proposition|Corollary|Definition|Example|Remark|Conjecture|Question|Proof|Algorithm|Fact|Claim'
 MATH = re.compile(r'(?<!\\)\$((?:[^$\\]|\\.)+)\$')
 
 

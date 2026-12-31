@@ -325,6 +325,17 @@
     }
   };
 
+  T['other-20'] = {
+    lead: 'A part of the answer: rows with every share of negative entries below 63.2%, balanced odd columns, and two kinds of rows for the alternating groups. The problem itself is open.',
+    start: 'edge',
+    notes: {
+      edge: { title: 'Every share below 1 − 1/e', text: 'Choose a share a and an allowed error ε. For every large n some irreducible representation of the symmetric group has a negative trace on a share of the classes that differs from a by less than ε. Almost no trace is zero. The rows are the block rows of Other-04.' },
+      odd_column: { title: 'Odd columns are balanced', text: 'Multiply every character by the sign character. This matches the characters that are negative at an odd permutation with those that are positive there. <code>Irr</code> is the set of irreducible complex characters.' },
+      alternating_negative: { title: 'Almost only negative, for even permutations', text: 'The row comes from the symmetric group (Other-03). Restricted to the alternating group it stays irreducible, because some odd trace is not zero.' },
+      alternating_vanishing: { title: 'Almost only zero, for even permutations', text: 'If the restricted representation splits into two parts, one part is taken. On almost all classes both parts have half of the old trace, and half of zero is zero.' }
+    }
+  };
+
   T['stanley-05'] = {
     lead: 'A counterexample: a complex Ω₃ that is 2-fold acyclic over every ring but cannot be cut into rank-two Boolean intervals.',
     start: 'disproof',

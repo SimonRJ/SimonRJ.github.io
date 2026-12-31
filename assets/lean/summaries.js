@@ -567,6 +567,44 @@ window.LEAN_SUMMARIES = {
 "line": 13,
 "code": "theorem comparison_every_ratio {γ : ℝ} (hg : 0 < γ) (hu : γ < 1) {e : ℕ → List ℕ}\n    (spec : SectionTwo γ e) : UniformComparison e\n\ntheorem negative_limit {γ : ℝ} (hg : 0 < γ) (hu : γ < 1) {e : ℕ → List ℕ}\n    (spec : SectionTwo γ e) :\n    Tendsto (fun n => rawShare n (e n)) atTop (𝓝 (1-exp (-γ)))\n\ntheorem maximum_bound :\n    1-exp (-1) ≤ liminf rawMax atTop ∧ 1-exp (-1) ≤ liminf nonzeroMax atTop"
 },
+"other-20": {
+"theorem": "edge",
+"also": [
+{
+"name": "odd_column",
+"file": "SignLaws/Balance.lean",
+"line": 82
+},
+{
+"name": "alternating_negative",
+"file": "SignLaws/Alternating.lean",
+"line": 64
+},
+{
+"name": "alternating_vanishing",
+"file": "SignLaws/Alternating.lean",
+"line": 107
+}
+],
+"file": "SignLaws/Edge.lean",
+"label": "A part of Theorems 1.1, 1.2 and 1.3 of the paper",
+"setup": [
+"Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and those on which it is zero, and divide by the number of all classes."
+],
+"maths": "Let $0<a<1-1/e$ and $\\varepsilon>0$. For every large $n$ some $V$ has real traces, a share of negative traces with $$|\\,\\text{share}-a\\,|<\\varepsilon,$$ and a share of zeros below $\\varepsilon$.",
+"proved": [
+"Rows with every share of negative entries below 1 − 1/e, about 63.2%, and almost no zeros.",
+"Every odd column has as many positive as negative entries.",
+"For the alternating groups, a row that is almost entirely negative and a row that is almost entirely zero, for every large n."
+],
+"outside": [
+"The problem is open, and this project proves only a part of the paper.",
+"Shares from 63.2% up, the Weyl groups, the wreath products, the formula for size and sign and the limits for columns are proved in the paper only.",
+"The proof gives no number n from which a given share is reached."
+],
+"line": 20,
+"code": "theorem edge (a : ℝ) (h0 : 0 < a) (h1 : a < 1 - exp (-1)) (ε : ℝ) (hε : 0 < ε) :\n    ∀ᶠ n : ℕ in atTop, ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V)\n        (_ : Module.Finite ℂ V) (ρ : Representation ℂ (Perm (Fin n)) V),\n      IsSimpleModule (MonoidAlgebra ℂ (Perm (Fin n))) ρ.asModule ∧\n      (∀ g, (LinearMap.trace ℂ V (ρ g)).im = 0) ∧\n      |(Nat.card {C : ConjClasses (Perm (Fin n)) // ∀ g, ConjClasses.mk g = C →\n          (LinearMap.trace ℂ V (ρ g)).re < 0} : ℝ) /\n        Nat.card (ConjClasses (Perm (Fin n))) - a| < ε ∧\n      (Nat.card {C : ConjClasses (Perm (Fin n)) // ∀ g, ConjClasses.mk g = C →\n          LinearMap.trace ℂ V (ρ g) = 0} : ℝ) /\n        Nat.card (ConjClasses (Perm (Fin n))) < ε"
+},
 "other-05": {
 "hypothesis": true,
 "theorem": "conjecture",

@@ -198,6 +198,16 @@ add('other-04', theorem='comparison_every_ratio', also=['negative_limit', 'zero_
     outside=['The proof gives no number n from which the rows beat the sign row.',
              'The columns that are left out are those of Lemma 3 of the preprint and two more sets, whose shares also tend to 0.'])
 
+add('other-20', theorem='edge', also=['odd_column', 'alternating_negative', 'alternating_vanishing'], file='SignLaws/Edge.lean', label='A part of Theorems 1.1, 1.2 and 1.3 of the paper',
+    setup=[r'Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and those on which it is zero, and divide by the number of all classes.'],
+    maths=r'Let $0<a<1-1/e$ and $\varepsilon>0$. For every large $n$ some $V$ has real traces, a share of negative traces with $$|\,\text{share}-a\,|<\varepsilon,$$ and a share of zeros below $\varepsilon$.',
+    proved=['Rows with every share of negative entries below 1 − 1/e, about 63.2%, and almost no zeros.',
+            'Every odd column has as many positive as negative entries.',
+            'For the alternating groups, a row that is almost entirely negative and a row that is almost entirely zero, for every large n.'],
+    outside=['The problem is open, and this project proves only a part of the paper.',
+             'Shares from 63.2% up, the Weyl groups, the wreath products, the formula for size and sign and the limits for columns are proved in the paper only.',
+             'The proof gives no number n from which a given share is reached.'])
+
 add('other-05', hypothesis=True, theorem='conjecture', file='native/NativeTheorem.lean', label='The balanced-pair conclusion',
     setup=[r'Take a finite partially ordered set that is not already a single chain, and look at every ordering that respects it. Let $p(x,y)$ be the fraction of these orderings with $x$ before $y$.'],
     maths=r'If the Kahn–Saks inequality holds, there are two elements $x\ne y$ with $$\frac13\le p(x,y)\le\frac23.$$',

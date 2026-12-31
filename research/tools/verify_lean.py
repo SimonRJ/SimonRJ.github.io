@@ -88,7 +88,7 @@ def validate(data, cat):
                     slug + ' theorem changed: ' + target['name'])
             deps = {x.strip() for x in (m[2] or '').split(',') if x.strip()}
             require(deps <= ALLOWED, slug + ' extra axiom')
-        if slug in ('stanley-22', 'opac-038', 'other-03', 'other-04'):
+        if slug in ('stanley-22', 'opac-038', 'other-03', 'other-04', 'other-20'):
             require(q['replay'].endswith('PASS. All listed safe declarations replayed. No project axiom or sorryAx.'),
                     slug + ' replay evidence changed')
 
@@ -117,7 +117,7 @@ def snapshot(run, jobs, cat):
         if p.get('dependsOn'):
             q['dependsOn'] = p['dependsOn']
         q.update(extract(api(f"actions/jobs/{job['id']}/logs", True), p))
-        if slug in ('stanley-22', 'opac-038', 'other-03', 'other-04'):
+        if slug in ('stanley-22', 'opac-038', 'other-03', 'other-04', 'other-20'):
             import base64
             payload = api(f"contents/{p['root']}/kernel-replay.txt?ref={sha}")
             q['replay'] = base64.b64decode(payload['content']).decode('utf-8').strip()

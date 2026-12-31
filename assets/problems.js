@@ -12914,5 +12914,174 @@ window.PROBLEMS = [
 },
 "solutions": []
 }
+},
+{
+"id": "Other-20",
+"set": "other",
+"num": "20",
+"title": "Which mixes of plus, zero and minus can a character table have?",
+"topic": "Characters of Sₙ",
+"status": "partial",
+"label": "Partial",
+"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Rows with some but not all zeros, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked only a part of them.",
+"reviewed": "2026-12-31",
+"lean": false,
+"leanStatus": "progress",
+"leanLabel": "In progress",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Watts, 31 December 2026, published with the Lean source. It solves a part of the problem. Not peer reviewed.",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20"
+},
+"sources": [
+"https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"https://mathoverflow.net/questions/420865",
+"https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/",
+"https://arxiv.org/abs/2603.28510",
+"https://doi.org/10.5281/zenodo.25224583"
+],
+"page": "/problems/other-20.html",
+"original": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"history": {
+"posed_by": "Simon Watts",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Posed on 31 December 2026. It joins earlier questions by Sam Hopkins, Alexander Miller and Danny Scheinerman into one. The same preprint answers a part of it"
+},
+"slots": [
+{
+"title": "Parts of the paper in Lean 4",
+"meta": "8 Lean files · In progress · Uses Other-03",
+"href": "lean/#other-20",
+"state": "available",
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20"
+}
+],
+"kind": "lean"
+},
+{
+"title": "Sign laws in the character tables of the symmetric groups: a partial answer",
+"meta": "Simon Watts · paper with the Lean source · not peer reviewed",
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-20/paper.pdf",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Rows with almost all entries negative (Watts, Other-03)",
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf"
+},
+{
+"title": "Zeros in the character table (Peluse and Soundararajan, preprint)",
+"href": "https://arxiv.org/abs/2603.28510"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Which mixes of plus, zero and minus can occur?",
+"meta": "Rows, columns and the whole character table in one triangle · The full paper with a note for every sentence and formula, and 23 pictures and activities",
+"href": "read/other-20.html",
+"state": "available",
+"badge": "Partial result",
+"kind": "explained",
+"also": []
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"The character table of $\\mathfrak S_n$ has one row for each irreducible character $\\chi^\\lambda$ and one column for each cycle type $\\mu$, where $\\lambda$ and $\\mu$ run through the partitions of $n$. Each row and each column counts once.",
+"The sign law of a finite list of real numbers is the triple $(p_+,p_0,p_-)$ of its shares of positive, zero and negative members. It is a point of the triangle $$\\Delta=\\{(p_+,p_0,p_-)\\in[0,1]^3:\\ p_++p_0+p_-=1\\}.$$",
+"Write $\\mathsf L^\\lambda$ for the sign law of the row $\\lambda$, $\\mathsf L_\\mu$ for that of the column $\\mu$, and $\\mathsf L(n)$ for that of the whole table."
+],
+"statement": "Problem. Determine the set of all limits of sign laws $\\mathsf L^{\\lambda_n}$ of rows with $\\lambda_n\\vdash n\\to\\infty$, the corresponding set for the columns, and the behaviour of $\\mathsf L(n)$ as $n\\to\\infty$.",
+"known": [
+"Rows. For every $a\\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The corner $(0,1,0)$ is a limit too. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for $G\\wr\\mathfrak S_n$ with a fixed finite group $G$. No limit with $0\\lt p_0\\lt1$ is known for rows.",
+"Columns. If $\\mu$ is odd, then $p_+=p_-$ exactly. If $\\mu$ consists of fixed cycles $\\rho$ and many fixed points, then $\\mathsf L_\\mu\\to(1-\\nu(\\rho),0,\\nu(\\rho))$. Here $\\nu(\\rho)$ is the chance that a product of correlated Gaussian numbers is negative, one for each even cycle of $\\rho$. If all cycles of $\\rho$ are odd, then $\\nu(\\rho)=0$. For a 4-cycle and a 2-cycle it is about $0.251$.",
+"The whole table. Miller and Scheinerman conjectured $p_0\\sim2/\\log n$. Peluse and Soundararajan proved that three natural classes of zeros each have this density. Computations suggest that the nonzero entries split evenly between the signs. Both statements are open."
+],
+"source": "Simon Watts, 31 December 2026, after questions by Hopkins, Miller and Scheinerman",
+"checked": true,
+"caveat": "The results on rows and columns are in a preprint that has not been peer reviewed. Lean 4 has checked the statement on odd columns, rows with every share of negative entries below 63.2%, and two rows of the alternating groups."
+},
+"partial": {
+"open": [
+[
+"Rows with some zeros but not only zeros. Not a single limit is known.",
+""
+],
+[
+"How large n must be, for example for a row that is 90% negative.",
+""
+],
+[
+"Whether a column can stay more than half negative for large n.",
+""
+],
+[
+"The whole table: an even split of the signs, and zeros like 2/log n.",
+"Conjectures; the second by Miller and Scheinerman"
+]
+],
+"solved": [
+[
+"Rows can have every split between plus and minus, with no zeros in the limit.",
+"Watts, 2026, preprint"
+],
+[
+"The same for alternating groups, the Weyl groups of types B and D, and wreath products.",
+"Watts, 2026, preprint"
+],
+[
+"One formula for the size and the sign of the entries in these rows.",
+"Watts, 2026, preprint"
+],
+[
+"Odd columns are exactly balanced. Fixed cycle types have a limit, 25.1% negative for a 4-cycle and a 2-cycle.",
+"Watts, 2026, preprint"
+]
+]
+}
+},
+"videos": {
+"problem": {
+"long": {
+"id": "other-20-problem",
+"src": "/assets/long/other-20-problem.js?v=bec9224ba133",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "other-20-partial",
+"src": "/assets/long/other-20-partial.js?v=30e55f7f0bed",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+}
+},
+"cite": {
+"original": {
+"text": "S. Watts, Sign laws in the character tables of the symmetric groups: a partial answer, preprint with Lean 4 source, GitHub (31 December 2026), Section 1.1. https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"bibtex": "@misc{Watts2026signlaws,\n  author = {Watts, Simon},\n  title = {Sign laws in the character tables of the symmetric groups: a partial answer},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-20},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-20}\n}",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"checked": true,
+"note": "The problem is stated in Section 1.1 of this preprint, which also answers a part of it. Not peer reviewed."
+},
+"solutions": []
+}
 }
 ];

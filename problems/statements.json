@@ -4044,5 +4044,23 @@
    "checked": true,
    "caveat": "The question concerns the square lattice. Changing the permitted steps or the lattice changes the counting sequence."
   }
+ },
+ "Other-20": {
+  "formal": {
+   "definitions": [
+    "The character table of $\\mathfrak S_n$ has one row for each irreducible character $\\chi^\\lambda$ and one column for each cycle type $\\mu$, where $\\lambda$ and $\\mu$ run through the partitions of $n$. Each row and each column counts once.",
+    "The sign law of a finite list of real numbers is the triple $(p_+,p_0,p_-)$ of its shares of positive, zero and negative members. It is a point of the triangle $$\\Delta=\\{(p_+,p_0,p_-)\\in[0,1]^3:\\ p_++p_0+p_-=1\\}.$$",
+    "Write $\\mathsf L^\\lambda$ for the sign law of the row $\\lambda$, $\\mathsf L_\\mu$ for that of the column $\\mu$, and $\\mathsf L(n)$ for that of the whole table."
+   ],
+   "statement": "Problem. Determine the set of all limits of sign laws $\\mathsf L^{\\lambda_n}$ of rows with $\\lambda_n\\vdash n\\to\\infty$, the corresponding set for the columns, and the behaviour of $\\mathsf L(n)$ as $n\\to\\infty$.",
+   "known": [
+    "Rows. For every $a\\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The corner $(0,1,0)$ is a limit too. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for $G\\wr\\mathfrak S_n$ with a fixed finite group $G$. No limit with $0\\lt p_0\\lt1$ is known for rows.",
+    "Columns. If $\\mu$ is odd, then $p_+=p_-$ exactly. If $\\mu$ consists of fixed cycles $\\rho$ and many fixed points, then $\\mathsf L_\\mu\\to(1-\\nu(\\rho),0,\\nu(\\rho))$. Here $\\nu(\\rho)$ is the chance that a product of correlated Gaussian numbers is negative, one for each even cycle of $\\rho$. If all cycles of $\\rho$ are odd, then $\\nu(\\rho)=0$. For a 4-cycle and a 2-cycle it is about $0.251$.",
+    "The whole table. Miller and Scheinerman conjectured $p_0\\sim2/\\log n$. Peluse and Soundararajan proved that three natural classes of zeros each have this density. Computations suggest that the nonzero entries split evenly between the signs. Both statements are open."
+   ],
+   "source": "Simon Watts, 31 December 2026, after questions by Hopkins, Miller and Scheinerman",
+   "checked": true,
+   "caveat": "The results on rows and columns are in a preprint that has not been peer reviewed. Lean 4 has checked the statement on odd columns, rows with every share of negative entries below 63.2%, and two rows of the alternating groups."
+  }
  }
 }

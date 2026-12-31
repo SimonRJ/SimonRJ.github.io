@@ -1,0 +1,10 @@
+import SignLaws
+
+#check @SignLaws.odd_column
+#print axioms SignLaws.odd_column
+#check @SignLaws.alternating_negative
+#print axioms SignLaws.alternating_negative
+#check @SignLaws.alternating_vanishing
+#print axioms SignLaws.alternating_vanishing
+#check @SignLaws.edge
+#print axioms SignLaws.edge

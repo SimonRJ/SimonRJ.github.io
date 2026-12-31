@@ -226,6 +226,14 @@ def _(f):
         if _k == 2: assert sum(abs(w[3][0])+abs(w[3][1]) == 1 for w in walks) == f['loops'] == 8
     assert n == f['counts'] and f['four'] == 100 and len({tuple(p) for p in f['long']}) == len(f['long']) == 21 and all(abs(a[0]-b[0])+abs(a[1]-b[1]) == 1 for a, b in zip(f['long'], f['long'][1:]))
 
+@check('other-20')
+def _(f):
+    P = list(parts(4)); assert f['table'] == [[chi(l, tuple(m)) for m in f['cols']] for l in P] and sorted(map(tuple, f['cols'])) == sorted(P)
+    law = lambda r: [sum(v > 0 for v in r), sum(v == 0 for v in r), sum(v < 0 for v in r)]
+    assert f['rows4'] == [law(r) for r in f['table']] and f['rows4'][1] == [2, 1, 2]
+    Q = list(parts(6)); T = [[chi(l, m) for m in Q] for l in Q]; assert f['rows6'] == [law(r) for r in T] and f['cols6'] == [law(c) for c in zip(*T)] and len(Q) == 11
+    assert f['odd6'] == [sum(k-1 for k in m) % 2 == 1 for m in Q] and all(a == c for (a, _, c), o in zip(f['cols6'], f['odd6']) if o)
+
 # ---------------------------------------------------------------- scores of partitions
 def rank(l): return l[0]-len(l)
 def crank(l):

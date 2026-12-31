@@ -6,7 +6,7 @@ GitHub Pages serves the root of main. The generated HTML and JavaScript are comm
 
 ## Research programme
 
-The catalogue covers 88 distinct problems. It has 38 OPAC entries, 25 from Richard Stanley’s list, 19 in [Other problems](https://simonrj.github.io/problems/?set=other) and the six conjectures of [Simon’s Six](https://simonrj.github.io/simons-six/), which are listed as open. All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
+The catalogue covers 89 distinct problems. It has 38 OPAC entries, 25 from Richard Stanley’s list, 20 in [Other problems](https://simonrj.github.io/problems/?set=other) and the six conjectures of [Simon’s Six](https://simonrj.github.io/simons-six/), which are listed as open. All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
 
 The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/`, `research/stanley/stanley-01/` to `stanley-25/` and `research/other/other-01/` to `other-19/`. Each folder has a status card, plus a `project/` folder once work exists.
 
@@ -47,7 +47,7 @@ The Explained Papers tab opens the first explained paper beside the list of the 
 
 ## Annotated papers and reuse
 
-[Rights and credits](rights/index.html) records the edition or guide for all 64 reader routes, and source and licence details for the Lean projects. The catalogue build preserves reviewed editions. To add an edition, verify the rights for that exact version and any third-party figures, include author, source, licence and change notices, and update the register. The native reader only imports reviewed arXiv versions. Otherwise publish original commentary with an ordinary source link. Do not regenerate local transcripts from unlicensed sources.
+[Rights and credits](rights/index.html) records the edition or guide for all reader routes, and source and licence details for the Lean projects. The catalogue build preserves reviewed editions. To add an edition, verify the rights for that exact version and any third-party figures, include author, source, licence and change notices, and update the register. The native reader only imports reviewed arXiv versions. Otherwise publish original commentary with an ordinary source link. Do not regenerate local transcripts from unlicensed sources.
 
 `python3 research/tools/full_editions.py` rebuilds the full-text readers listed in that file. Papers with a local transcript were converted from the published LaTeX or set from the published PDF, and every word was compared with the PDF. Their numbered notes are in `research/tools/annotations/`. Other-15 and Other-16 are ShareAlike editions, and Other-16 is limited to non-commercial use.
 
@@ -120,7 +120,7 @@ The site build also runs discovery.py and share_cards.py. Install Pillow and the
 
 ### Simon’s Six
 
-[Simon’s Six](https://simonrj.github.io/simons-six/) has its own index and literature review. Its problems count towards the 88 in the catalogue and are listed there as open, but they are not in problems/register.csv. Update research/tools/six_text.py and simons-six/lab.js, then run the following from the repository root with Python 3 and Node.js.
+[Simon’s Six](https://simonrj.github.io/simons-six/) has its own index and literature review. Its problems count towards the 89 in the catalogue and are listed there as open, but they are not in problems/register.csv. Update research/tools/six_text.py and simons-six/lab.js, then run the following from the repository root with Python 3 and Node.js.
 
 ```sh
 node research/tools/test_six.js
