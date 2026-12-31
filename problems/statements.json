@@ -3788,10 +3788,10 @@
   "solution": {
    "formal": {
     "definitions": [],
-    "statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors rule out maximisers with zero entries. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
+    "statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors argue that no maximiser has a zero entry. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
     "source": "Dai et al. (2026), introduction and main theorem",
     "checked": true,
-    "caveat": "A check for this library could not confirm one step of the preprint by Dai and co-authors. For $n\\ge5$ it needs a best matrix with exactly two zeros, and the lemma it cites does not give this if every best matrix has more zeros. For $n=5$ and $n=6$ that paper has no second proof. The external Lean proof covers every size and takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
+    "caveat": "A check for this library found a gap in one step of the preprint by Dai and co-authors. For $n\\ge5$ it needs a best matrix with exactly two zeros, and the lemma it cites does not give this if every best matrix has more zeros. For $n=5$ and $n=6$ that paper has no second proof. The authors have not confirmed the gap. The external Lean proof covers every size and takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
    }
   }
  },

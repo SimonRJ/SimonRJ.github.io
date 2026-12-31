@@ -9839,9 +9839,9 @@ window.PROBLEMS = [
 "title": "The Dittert conjecture",
 "topic": "Matrices and permanents",
 "status": "solved",
-"label": "Solved",
-"explain": "The uniform matrix is the unique maximiser. Dai and co-authors give a proof for all dimensions. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case.",
-"reviewed": "2026-12-20",
+"label": "Solved, with a gap in the proof",
+"explain": "The uniform matrix is the unique maximiser. Dai and co-authors published a proof for all dimensions in 2026. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two zeros, and the lemma it cites does not give one if every best matrix has more zeros. For n = 5 and n = 6 the paper has no second proof. The authors have not confirmed the gap. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case for every dimension by another route. This library has not rebuilt it.",
+"reviewed": "2026-12-31",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -9871,7 +9871,7 @@ window.PROBLEMS = [
 "solved_by": "Dai et al.",
 "solved_year": 2026,
 "checked": true,
-"note": "Minc recorded Conjecture 28 in 1983. He credited E. T. H. Wang for communicating the question and described its attribution to Eric Dittert as tentative. Bruce Hajek’s generalisation includes the same inequality. Pedro Paulo Marques do Nascimento also assembled a proof in 2026.",
+"note": "Minc recorded Conjecture 28 in 1983. He credited E. T. H. Wang for communicating the question and described its attribution to Eric Dittert as tentative. Bruce Hajek’s generalisation includes the same inequality. Pedro Paulo Marques do Nascimento also assembled a proof in 2026. One step of the paper by Dai and co-authors has a gap. A separate Lean proof by others covers every size.",
 "origin_label": "Recorded by"
 },
 "slots": [
@@ -9953,10 +9953,10 @@ window.PROBLEMS = [
 "solution": {
 "formal": {
 "definitions": [],
-"statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors rule out maximisers with zero entries. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
+"statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors argue that no maximiser has a zero entry. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
 "source": "Dai et al. (2026), introduction and main theorem",
 "checked": true,
-"caveat": "A check for this library could not confirm one step of the preprint by Dai and co-authors. For $n\\ge5$ it needs a best matrix with exactly two zeros, and the lemma it cites does not give this if every best matrix has more zeros. For $n=5$ and $n=6$ that paper has no second proof. The external Lean proof covers every size and takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
+"caveat": "A check for this library found a gap in one step of the preprint by Dai and co-authors. For $n\\ge5$ it needs a best matrix with exactly two zeros, and the lemma it cites does not give this if every best matrix has more zeros. For $n=5$ and $n=6$ that paper has no second proof. The authors have not confirmed the gap. The external Lean proof covers every size and takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
 }
 }
 },
@@ -9966,7 +9966,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-06-problem.jpg",
 "long": {
 "id": "other-06-problem",
-"src": "/assets/long/other-06-problem.js?v=7dd59e574d8c",
+"src": "/assets/long/other-06-problem.js?v=78c825594927",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10017,7 +10017,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-06-solution.jpg",
 "long": {
 "id": "other-06-solution",
-"src": "/assets/long/other-06-solution.js?v=3adc72633472",
+"src": "/assets/long/other-06-solution.js?v=450f501b5d1c",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -13053,7 +13053,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "other-20-problem",
-"src": "/assets/long/other-20-problem.js?v=0dc57ef832d4",
+"src": "/assets/long/other-20-problem.js?v=dbce22743ed4",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
