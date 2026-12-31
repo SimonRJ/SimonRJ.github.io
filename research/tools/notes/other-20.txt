@@ -2303,6 +2303,16 @@ Which theorem | The first of the three families in Theorem 1.2 is now checked co
 Fifth statement | The theorem about rows with some zeros, complete. | Lean has checked every step of the proof. | plan@lean:3
 = ajllkf76 | (6) Theorem 1.8: there is a \delta>0 such that for infinitely many n t
 Sixth statement | The theorem about a limit inside the triangle, complete. | One number $\delta$ serves for all these $n$. | plan@lean:3
+= h8fgrex | (7) Let G be a finite group and \varepsilon>0 .
+Seventh statement | Take any finite group $G$ and an allowed error. | $G=\{\pm1\}$ gives the signed permutations. | plan@lean:1
+= yra1ck4i | For all large n the group G\wr\mathfrak{S}_n has an irreducible comple
+What it says | For all large $n$ the wreath product has a row that is almost entirely zero, and so has the group of type $D$. |  | plan@lean:1
+= 6x8ou20 | This is the corner (0,1,0) of Theorem 1.2 for these groups (wreath_zer
+One corner only | The other shares for these groups are proved on paper only. |  | plan@lean:1
+= 17mk3fz25 | (8) Theorem 1.4: both limits for the columns of one long cycle (odd_lo
+Eighth statement | The theorem about one long cycle, complete. | Odd and even lengths are two separate Lean theorems. | plan@lean:0
+= 1tcqhna5h | (9) Corollary 1.5: for every point of the two segments, every \varepsi
+Ninth statement | Choose a point of one of the two segments and an allowed error. For all large $n$ some column comes that close. | $a=0.3$: columns with nearly 70% plus and 30% minus. | plan@lean:0
 = s4zualt | The first statement is elementary.
 The easy one | Its proof is the mirror argument. | | mirror@5,1,1
 = 17h3u7r3l | The second statement is derived from the corresponding result for \mat
@@ -2345,8 +2355,14 @@ Zeros make it small | Each zero pushes the function down a little. Very many zer
 The contradiction | A whole number that is not 0 has size at least 1. So it cannot be that small. |  | plan@lean:3
 = 14ehuew3b | The size of the c_j is controlled by a bound e^{C\sqrt n} for the prod
 The hard estimate | The numbers $c_j$ must not be too large. This holds for almost all columns, and most of the new Lean files prove it. |  | plan@lean:3
-= 1q0ddgz2s | This concerns Theorem 1.2 for the groups other than \mathfrak{A}_n , T
-What is missing in Lean | Wreath products and type $D$, the master formula, and the limit laws for columns. |  | plan@lean:5
+= 1fbsjtw2k | The formal proof of the eighth statement compares the beads of a rando
+Beads and coins | A partition is a row of beads. Lean replaces it by positions that are filled independently, and controls the error. |  | beads@0,3,0
+= 1yrswnr31 | Hence the sums over the positions near the two ends give the probabili
+A shorter way | The probability of each sign is a sum over the outermost beads and holes. A limit of random point sets is not needed. |  | plan@lean:0
+= v5vkky2f | For even cycles the number of the hooks of length k is counted by movi
+Move the beads | Moving $j$ beads down by $k$ places turns a partition of $n$ into one of $n-jk$, and the way back is unique. | For $n=10$, $k=4$, $j=1$ one gets partitions of 6. | beads@0,3,0
+= 1y7jta30 | This concerns the proportions a in Theorem 1.2 for the groups other th
+What is missing in Lean | The other shares for wreath products and type $D$, the master formula, and the columns with a fixed cycle type. |  | plan@lean:5
 = 1lrtsv224 | For these there are only the proofs in this paper, which have not been
 No outside check | Nobody outside this project has checked these proofs yet. | Read them critically. | plan@lean:5
 = 1afr1u014 | The numerical values are not formalised either.

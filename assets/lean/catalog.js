@@ -1284,16 +1284,16 @@ window.LEAN_CATALOG = [
 "title": "Which mixes of plus, zero and minus can a character table have?",
 "problemStatus": "Partial",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/f73977ce7772a713b1badcdc1e5d6765a62409de/research/other-20",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/051e33a050bfd57ad711888da53c48304b82155c/research/other-20",
 "base": "../research/other-20/",
-"commit": "f73977ce7772a713b1badcdc1e5d6765a62409de",
+"commit": "051e33a050bfd57ad711888da53c48304b82155c",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 331,
-"defs": 78
+"theorems": 683,
+"defs": 183
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1343,12 +1343,42 @@ window.LEAN_CATALOG = [
 "name": "SignLaws.Interior.inside",
 "file": "SignLaws/Interior.lean",
 "line": 468
+},
+{
+"name": "SignLaws.wreath_zeros",
+"file": "SignLaws/WreathZero.lean",
+"line": 195
+},
+{
+"name": "SignLaws.even_signed_zeros",
+"file": "SignLaws/WreathZero.lean",
+"line": 207
+},
+{
+"name": "SignLaws.odd_long_column",
+"file": "SignLaws/LongColumn.lean",
+"line": 230
+},
+{
+"name": "SignLaws.even_long_column",
+"file": "SignLaws/LongEven.lean",
+"line": 179
+},
+{
+"name": "SignLaws.column_segment",
+"file": "SignLaws/ColumnLimits.lean",
+"line": 71
+},
+{
+"name": "SignLaws.column_zero_segment",
+"file": "SignLaws/ColumnLimits.lean",
+"line": 122
 }
 ],
-"zip": "zips/other-20-f73977c.zip",
-"zipBytes": 3001165,
-"fileCount": 33,
-"lineCount": 8900,
+"zip": "zips/other-20-051e33a.zip",
+"zipBytes": 3110513,
+"fileCount": 64,
+"lineCount": 16360,
 "flagged": []
 },
 {

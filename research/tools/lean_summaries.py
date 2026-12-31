@@ -206,9 +206,12 @@ add('other-20', theorem='every_row_share', also=['every_alternating_share', 'som
             'Every odd column has as many positive as negative entries.',
             'For the alternating groups the same shares, a row that is almost entirely negative and a row that is almost entirely zero, for every large n.',
             'Rows with some zeros: for every large N some row with n between N and 2N has a share of zeros between any two bounds that are more than one half apart, for example between 24% and 75%.',
-            'A limit inside the triangle: for infinitely many n some row has at least 25% zeros, and its shares of positive and of negative entries both stay above one fixed number.'],
+            'A limit inside the triangle: for infinitely many n some row has at least 25% zeros, and its shares of positive and of negative entries both stay above one fixed number.',
+            'Columns with one long cycle of odd length: the limits of the shares of positive and negative entries, with almost no zeros. They give every share of negative entries from 0 to one half.',
+            'Columns with one long cycle of even length: the limit of the share of zeros, which can be every number from 0 to 1. The two signs are balanced.',
+            'Wreath products and the Weyl groups of types B and D: for every large n a row that is almost entirely zero.'],
     outside=['The problem is open, and this project proves only a part of the paper.',
-             'The Weyl groups, the wreath products, the formula for size and sign and the limits for columns are proved in the paper only.',
+             'The other shares for wreath products and for the Weyl groups, the formula for size and sign and the limits for columns with a fixed cycle type are proved in the paper only.',
              'The proof gives no number n from which a given share is reached.',
              'It does not say where the limit inside the triangle lies.'])
 
