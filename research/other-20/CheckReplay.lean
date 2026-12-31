@@ -183,7 +183,7 @@ def main (args : List String) : IO Unit := do
     for ref in ci.type.getUsedConstants do
       unless env.contains ref do throw (IO.userError s!"Project symbol {ref} in type of {key}")
     IO.println s!"Statement of {key} uses only upstream symbols."
-  for key in [`SignLaws.odd_column, `SignLaws.odd_long_column, `SignLaws.alternating_negative, `SignLaws.alternating_vanishing, `SignLaws.edge, `SignLaws.alternating_edge, `SignLaws.Hook.some_zeros, `SignLaws.Interior.inside, `SignLaws.wreath_zeros, `SignLaws.even_signed_zeros, `SignLaws.every_row_share, `SignLaws.every_alternating_share] do
+  for key in [`SignLaws.odd_column, `SignLaws.odd_long_column, `SignLaws.even_long_column, `SignLaws.column_segment, `SignLaws.column_zero_segment, `SignLaws.alternating_negative, `SignLaws.alternating_vanishing, `SignLaws.edge, `SignLaws.alternating_edge, `SignLaws.Hook.some_zeros, `SignLaws.Interior.inside, `SignLaws.wreath_zeros, `SignLaws.even_signed_zeros, `SignLaws.every_row_share, `SignLaws.every_alternating_share] do
     unless cs.contains key do throw (IO.userError s!"No declaration {key}")
     IO.println s!"Final theorem {key} is part of the replay."
   IO.println "Replaying all safe declarations through the Lean kernel."

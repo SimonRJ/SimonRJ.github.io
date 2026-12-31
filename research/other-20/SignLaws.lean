@@ -5,4 +5,4 @@ import SignLaws.HookZeros
 import SignLaws.Full
 import SignLaws.Interior
 import SignLaws.WreathZero
-import SignLaws.LongColumn
+import SignLaws.ColumnLimits

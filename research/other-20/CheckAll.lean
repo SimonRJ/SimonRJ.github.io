@@ -24,3 +24,9 @@ import SignLaws
 #print axioms SignLaws.even_signed_zeros
 #check @SignLaws.odd_long_column
 #print axioms SignLaws.odd_long_column
+#check @SignLaws.even_long_column
+#print axioms SignLaws.even_long_column
+#check @SignLaws.column_segment
+#print axioms SignLaws.column_segment
+#check @SignLaws.column_zero_segment
+#print axioms SignLaws.column_zero_segment
