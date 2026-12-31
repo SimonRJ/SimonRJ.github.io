@@ -15,20 +15,19 @@ namespace Hopkins
 open Filter Topology Set MeasureTheory OPAC038 OPAC038.Singletons
 
 private theorem tc_local_numeric {y p : ℂ} {A B C S d : ℝ}
-    (hS : 0 < S) (hC : 1 ≤ C) (hB : (B+1)/(-d/2) ≤ C)
-    (hd : d < 0) (hp : p.re ≤ d/2)
-    (hn : ‖y/(S:ℂ) - (p.re:ℂ)‖ ≤ -d/16) (ha : A/S ≤ B+1) :
-    A ≤ C * (-(S*p.re)) ∧ ‖y - ((-(-(S*p.re)):ℝ):ℂ)‖ ≤ -(S*p.re)/8 := by
+    (hS : 0 < S) (hC : 1 ≤ C) (hB : (B+1)/(|d|/2) ≤ C)
+    (hd : 0 < |d|) (hp : |d|/2 ≤ |p.re|) (he : d/|d| * |p.re| = p.re)
+    (hn : ‖y/(S:ℂ) - (p.re:ℂ)‖ ≤ |d|/16) (ha : A/S ≤ B+1) :
+    A ≤ C * (S*|p.re|) ∧ ‖y - ((d/|d| * (S*|p.re|):ℝ):ℂ)‖ ≤ S*|p.re|/8 := by
   have hS' := Complex.ofReal_ne_zero.mpr hS.ne'
-  have hdp : 0 < -d/2 := by linarith only [hd]
+  have hdp : 0 < |d|/2 := by linarith only [hd]
   constructor
   · have hh := (div_le_iff₀ hdp).mp hB
-    have hh' := mul_le_mul_of_nonneg_left (neg_le_neg hp) (zero_le_one.trans hC)
+    have hh' := mul_le_mul_of_nonneg_left hp (zero_le_one.trans hC)
     refine ((div_le_iff₀ hS).mp ha).trans ?_
-    rw [neg_div] at hh
     have hbc := hh.trans hh'
     exact (mul_le_mul_of_nonneg_right hbc hS.le).trans_eq (by ring)
-  rw [neg_neg,Complex.ofReal_mul,show y - (S:ℂ) * (p.re:ℂ) =
+  rw [show d/|d| * (S*|p.re|) = S*p.re by rw [mul_left_comm,he],Complex.ofReal_mul,show y - (S:ℂ) * (p.re:ℂ) =
     (S:ℂ) * (y/(S:ℂ) - (p.re:ℂ)) by rw [mul_sub,mul_div_cancel₀ _ hS'],norm_mul,
     Complex.norm_real,Real.norm_of_nonneg hS.le]
   refine (mul_le_mul_of_nonneg_left hn hS.le).trans ?_
@@ -81,18 +80,26 @@ theorem tail_estimate_of_local (hlocal : LocalTailEstimate) : TailEstimate := by
       (Complex.continuous_re.tendsto _).comp h.limit
   have hsub := (hall.sub hp.ofReal).norm
   rw [sub_self,norm_zero] at hsub
-  have hd := h.negative
-  let C := max 1 ((B+1)/(-d/2))
+  have hd := abs_pos.mpr h.ne_zero
+  let C := max 1 ((B+1)/(|d|/2))
   have hC : 1 ≤ C := le_max_left _ _
   refine ⟨ρ,C,hρ.le,hρ',hC,?_⟩
   filter_upwards [hS,hreg,habs,hoff.eventually_lt_const zero_lt_one,
-    hp.eventually_lt_const (show d < d/2 by linarith only [hd]),
-    hsub.eventually_lt_const (show 0 < -d/16 by linarith only [hd])] with i hi hr' ha' ho hpi hni
+    hp.abs.eventually_const_lt (show |d|/2 < |d| by linarith only [hd]),h.eventual,
+    hsub.eventually_lt_const (show 0 < |d|/16 by linarith only [hd])] with i hi hr' ha' ho hpi hev hni
   have hnorm : (∫ y, ‖h.integrand i y‖ ∂cubeMeasure 7) / h.scale i ≤ B+1 := by
     rw [← integral_add_compl hE hr'.2.2.norm,add_div]
     exact add_le_add ha' ho.le
+  have hre : d/|d| * |(p i).re| = (p i).re := by
+    have := hev.2
+    change 0 < d * (p i).re at this
+    rcases lt_or_gt_of_ne h.ne_zero with h0 | h0
+    · have h1 : (p i).re < 0 := neg_of_mul_pos_right this h0.le
+      rw [abs_of_neg h0,abs_of_neg h1,div_neg,div_self h0.ne]; ring
+    · have h1 : 0 < (p i).re := pos_of_mul_pos_right this h0.le
+      rw [abs_of_pos h0,abs_of_pos h1,div_self h0.ne',one_mul]
   have htest := tc_local_numeric (p := p i) (y := ∫ y, h.integrand i y ∂cubeMeasure 7)
-    hi hC (le_max_right _ _) hd hpi.le hni.le hnorm
+    hi hC (le_max_right _ _) hd hpi.le hre hni.le hnorm
   exact ⟨contourNodes (h.contours i),contourJacobian (h.contours i),hr'.1,hr'.2.1,hr'.2.2,
     htest.1,htest.2⟩
 

@@ -72,21 +72,21 @@ variable {g g' : ℂ → ℂ} {q q' u v : ℝ} {s s' : ℂ} {a b C F : ℝ}
 
 theorem tc_separate (ha : 0 ≤ a) (hb : 1 < b) (hab : a*b^2 < 1) (hF : 0 ≤ F)
     (hC : 1 ≤ C) :
-    ∃ ε > 0, ∃ η > 0, ∃ B > 0, ∀ {A : Layout} {L n : ℕ} {f : ℕ → ℕ} {P D : ℝ}
+    ∃ ε > 0, ∃ η > 0, ∃ B > 0, ∀ {A : Layout} {L n : ℕ} {f : ℕ → ℕ} {e P D : ℝ}
       {W : (Fin 8 → ℝ) → Fin 8 → ℂˣ} {K : (Fin 8 → ℝ) → ℂ}
       (hs : PeakWitness g q u s) (hs' : PeakWitness g' q' v s'),
       3 ≤ L → 0 < n → tailDegree A.first A.second L ≤ f 1 →
       32 ≤ (A.H.length:ℝ) → A.H.length ≤ n → 1/(A.H.length:ℝ) ≤ η →
       (∀ k, n < k → f k = 0) → (∑ k ∈ Finset.range n, f (k+1)) ≤ n →
       (∀ k, 1 ≤ k → (f k:ℝ) ≤ F*(A.H.length:ℝ)^2) →
-      Real.exp (-D * A.H.length) ≤ P → TailTest A L f a C P W K →
-      CoreTest A L n f ε η B D → MarginAt hs hs' A L n f P := by
+      Real.exp (-D * A.H.length) ≤ P → TailTest A L f a C e P W K →
+      CoreTest A L n f ε η B D → MarginAt hs hs' A L n f e P := by
   let Q := tcCost a b F
   have hQ : 0 ≤ Q := tcCost_nonneg ha hb.le hF
   obtain ⟨ε,hε,hε'⟩ := tc_near_core hb
   obtain ⟨η,hη,hη'⟩ := tc_small_threshold hC hQ
   refine ⟨ε,hε,η,hη,C+Q,by linarith,?_⟩
-  intro A L n f P D W K hs hs' hL hn hD hd hdn hsmall hfn hsum hf hp htail hcore
+  intro A L n f e P D W K hs hs' hL hn hD hd hdn hsmall hfn hsum hf hp htail hcore
   have hr : 1 ≤ A.H.length := Nat.one_le_cast.mp (by linarith : (1:ℝ) ≤ A.H.length)
   have hP := (Real.exp_pos _).trans_le hp
   obtain ⟨Z,J,S,G,H,R,hz,hS,hG,hsub,hM,hmain,hgood,hcenter,hα,hmid,hi,h₁,hR,hint,hfar⟩ :=

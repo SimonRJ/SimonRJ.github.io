@@ -72,7 +72,7 @@
 \begin{document}
 
 \begin{abstract}
-The \emph{sign law} of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\Sn_n$ as $n\to\infty$, and we give a partial answer. \emph{Rows:} for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\Sn_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. \emph{Columns:} columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. For a single long cycle completed by fixed points we find two further laws: an odd cycle of length $\kappa\sqrt{6n}/\pi$ gives the limit $(\frac{1+e^{-\kappa}}2,0,\frac{1-e^{-\kappa}}2)$, and for even cycles whose length is close to that of the largest parts of a random partition the proportion of zeros follows a Gumbel law. Consequently every point $(1-a,0,a)$ with $a\le\frac12$ and every point with $p_+=p_-$ is a limit of columns. \emph{Zeros in rows:} there are rows of hook shape whose proportion of zeros stays strictly between $0$ and $1$, for example between $\frac14$ and $\frac34$ in the limit. \emph{What remains open:} the exact limits for such rows, where we have a candidate $(\frac14,\frac12,\frac14)$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the whole table two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
+The \emph{sign law} of a row or column of a character table is the triple of its proportions of positive, zero and negative entries, where every conjugacy class counts once. We ask which sign laws occur for the rows, the columns and the whole character table of the symmetric group $\Sn_n$ as $n\to\infty$, and we give a partial answer. \emph{Rows:} for every $a\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for all wreath products $G\wr\Sn_n$ with a fixed finite group $G$. It follows from an asymptotic formula for the size and the sign of the character values in a large family of rows. \emph{Columns:} columns of odd classes are exactly balanced. For a fixed cycle type completed by fixed points we compute the limit of the sign law. It is governed by the free cumulants of the limit shape of random partitions, all of which are positive in even degree, and by a Gaussian vector. For a single long cycle completed by fixed points we find two further laws: an odd cycle of length $\kappa\sqrt{6n}/\pi$ gives the limit $(\frac{1+e^{-\kappa}}2,0,\frac{1-e^{-\kappa}}2)$, and for even cycles whose length is close to that of the largest parts of a random partition the proportion of zeros follows a Gumbel law. Consequently every point $(1-a,0,a)$ with $a\le\frac12$ and every point with $p_+=p_-$ is a limit of columns. \emph{Zeros in rows:} there are rows of hook shape whose proportion of zeros stays strictly between $0$ and $1$, for example between $\frac14$ and $\frac34$ in the limit, and there are rows of hook shape for which all three proportions stay away from $0$. So the limits of rows do not only lie on the boundary of the triangle of all sign laws. \emph{What remains open:} the exact limits for such rows, where we have a candidate $(\frac14,\frac12,\frac14)$, the rate of convergence, the largest possible proportion of negative entries in a column, which our computations suggest to be asymptotically $\frac12$, and the law of the whole table. For the whole table two known conjectures predict an even split of the signs and a proportion of zeros asymptotic to $2/\log n$. We prove neither.
 \end{abstract}
 
 \maketitle
@@ -98,7 +98,7 @@ The problem contains several questions that have been studied separately. The la
 For every $a\in[0,1]$ there are partitions $\lambda_n\vdash n$ such that $\law^{\lambda_n}\to(1-a,0,a)$. They can be chosen such that the sign laws of the two families $(\chi^{\lambda_n}(\mu))_{\mu\text{ even}}$ and $(\chi^{\lambda_n}(\mu))_{\mu\text{ odd}}$ have the same limit.
 \end{theorem}
 
-Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. There are also limits of rows with $0<p_0<1$, see Theorem~\ref{thm:hooks}. We cannot prove that a single point in the interior of $\Delta$ is a limit of rows, but we have a candidate, see Question~\ref{q:interior} and Conjecture~\ref{conj:hook}. The rows in Theorem~\ref{thm:rows} have about $n^{1/4}$ parts, up to a constant factor.
+Here $\mu$ is called even or odd according to the sign of the permutations of cycle type $\mu$. Together with the zeros this shows that the set of row limits contains the edge $p_0=0$ of $\Delta$ and the opposite corner. There are also limits of rows with $0<p_0<1$, and even in the interior of $\Delta$, see Theorems~\ref{thm:hooks} and~\ref{thm:interior}. We do not know the exact position of such a limit, but we have a candidate, see Question~\ref{q:interior} and Conjecture~\ref{conj:hook}. The rows in Theorem~\ref{thm:rows} have about $n^{1/4}$ parts, up to a constant factor.
 
 \begin{theorem}\label{thm:groups}
 Let $G$ be a fixed finite group. For every $a\in[0,1]$ the following groups have irreducible characters whose sign laws tend to $(1-a,0,a)$, and also irreducible characters whose sign laws tend to $(0,1,0)$, as $n\to\infty$:
@@ -189,7 +189,7 @@ In contrast to the rows, we found no family of columns with a limit $p_->\frac12
   \node[font=\small] at (.5,-.32) {columns};
  \end{scope}
 \end{tikzpicture}
-\caption{Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the left half of the bottom edge and the axis of symmetry (Corollary~\ref{cor:columns}). The sign laws of all odd columns lie on this axis. Question marks indicate the regions that remain open. In the left triangle at least one limit has $\frac14\le p_0\le\frac34$ by Theorem~\ref{thm:hooks}, but its position is not known.}
+\caption{Sign laws that occur as limits. Left: for rows, the bottom edge and the top corner. Right: for columns, the left half of the bottom edge and the axis of symmetry (Corollary~\ref{cor:columns}). The sign laws of all odd columns lie on this axis. Question marks indicate the regions that remain open. In the left triangle at least one limit lies in the interior by Theorem~\ref{thm:interior}, but its position is not known.}
 \label{fig:triangle}
 \end{figure}
 
@@ -211,13 +211,23 @@ For every $\beta\in[\frac12,1]$ some sequence of hooks has a limit of its sign l
 Apply the theorem to a sequence $\alpha_0\uparrow\beta-\frac12$ and use that $\Delta$ is compact.
 \end{proof}
 
-The proof is elementary and occupies half a page, see Section~\ref{sec:hooks}. It is a proof by contradiction and does not say which hook has the property or what its signs are.
+The proof is elementary and occupies half a page, see Section~\ref{sec:hooks}. It is a proof by contradiction and does not say which hook has the property or what its signs are. The next theorem includes the signs. Its proof is also indirect.
+
+\begin{theorem}\label{thm:interior}
+There are a number $\delta>0$ and hooks $\lambda$ of infinitely many sizes $n$ with
+\[
+ p_0(\law^\lambda)\ge\tfrac14,\qquad p_+(\law^\lambda)\ge\delta,\qquad p_-(\law^\lambda)\ge\delta .
+\]
+In particular, some limit of sign laws of rows lies in the interior of $\Delta$.
+\end{theorem}
+
+The proof is given in Section~\ref{sec:interior}. If a hook takes only one sign on almost all classes, then certain analytic functions have so many sign changes that they would have to be exponentially small. But the values of these functions at integers are integers up to a known factor.
 
 \subsection{The whole table}
 By Theorem~\ref{thm:columns}\ref{it:odd} the two signs are exactly balanced in the odd half of the table. We have nothing to add to the known results on the even half and on the zeros, but in Section~\ref{sec:open} we state the two conjectures in the present language and give the values of $\law(n)$ for $n\le28$. Section~\ref{sec:open} also discusses the size of $n$ in Theorem~\ref{thm:rows}, for which we have only numerical information, and collects the open questions.
 
 \subsection{Formal verification and status}
-Theorems \ref{thm:rows}, \ref{thm:groups}, \ref{thm:columns}, \ref{thm:long} and~\ref{thm:hooks} are proved in this paper, the first two with the help of the estimates of \cite{WattsBlockRows,WattsRows}. Only some of the statements have been verified in Lean, and Section~\ref{sec:lean} says exactly which. The paper has not been refereed.
+Theorems \ref{thm:rows}, \ref{thm:groups}, \ref{thm:columns}, \ref{thm:long}, \ref{thm:hooks} and~\ref{thm:interior} are proved in this paper, the first two with the help of the estimates of \cite{WattsBlockRows,WattsRows}. Only some of the statements have been verified in Lean, and Section~\ref{sec:lean} says exactly which. The paper has not been refereed.
 
 \subsection{Conventions}
 The notation follows \cite{WattsRows}. We write $f_k=f_k(\mu)$ for the number of parts of $\mu$ equal to $k$, $x^{[m]}$ for $m$ copies of $x$ in a list, $\CT$ for the constant term of a Laurent polynomial, and $\Gg^{(m)}_g$ for the Gegenbauer polynomials with $\sum_g\Gg^{(m)}_g(x)t^g=(1-2xt+t^2)^{-m}$. In particular $\Gg^{(1)}_{N-1}(\cos\theta)=\sin(N\theta)/\sin\theta$. A sequence of random variables is $O_P(b_n)$ if its quotients by $b_n$ are tight. The number $\alpha$ is always $\pi/\sqrt6$.
@@ -859,7 +869,7 @@ where $\theta$ is the angle for $(h,q)$. We estimated \eqref{eq:qL} with $520$ s
 Which points $(p_+,p_0,p_-)$ with $0<p_0<1$ are limits of sign laws of rows? Is every point of $\Delta$ such a limit?
 \end{question}
 
-By Corollary~\ref{cor:hooks} there are such points. We do not know one of them exactly, and we cannot exclude that $p_+=0$ or $p_-=0$ for all of them.
+By Theorem~\ref{thm:interior} there are such points, and one of them has $p_+,p_->0$. We do not know any of them exactly.
 
 A row $\lambda$ without a hook of length $k$ vanishes on all classes with a part equal to $k$, and for $k\sim\kappa s_n$ these classes have the proportion $e^{-\kappa}$. So lower bounds for $p_0$ of every size are easy to obtain, even with $O(n^{1/4})$ parts: take a partition for which the numbers $\lambda_i+\ell(\lambda)-i$ form an arithmetic progression with difference $k$ and last term less than $k$. What is missing is the sign of the remaining entries. The formula \eqref{eq:mastersgn} is of no use here, since its right side vanishes with probability $0$.
 
@@ -873,7 +883,7 @@ The factor $(-4)^{(\ell-1)/2}$ alternates in sign when $\ell$ changes by $2$, an
 $\law^{\eta_n}\to(\frac14,\frac12,\frac14)$ for odd $n\to\infty$.
 \end{conjecture}
 
-A proof would give the first limit of rows in the interior of $\Delta$. What is missing is a proof that the integral in \eqref{eq:hook} is different from $0$ for almost all even $\mu$ and that its sign is asymptotically independent of $\frac{\ell-1}2$ modulo $2$.
+A proof would give the first explicit limit of rows in the interior of $\Delta$. What is missing is a proof that the integral in \eqref{eq:hook} is different from $0$ for almost all even $\mu$ and that its sign is asymptotically independent of $\frac{\ell-1}2$ modulo $2$.
 
 \begin{question}\label{q:rate}
 How fast does the largest proportion of negative entries in a row tend to $1$?
@@ -925,7 +935,134 @@ where the last step uses $1-\beta\le\frac12$. This proves the claim. For $n=N$, 
 \end{proof}
 
 \begin{remark}\label{rem:hooks}
-If a sequence of rows $\lambda_n$ has a limit with $0<p_0<\frac12$, then there is a limit of rows in the interior of $\Delta$. After passing to a subsequence let $a_\pm$ and $b_\pm$ be the limits of the proportions of the even and of the odd classes with a value of the given sign. Then $p_+=a_++b_+$ and $p_-=a_-+b_-$ for $\lambda_n$, and for the transposes the two proportions are $a_++b_-$ and $a_-+b_+$. If neither of the two limits lies in the interior, then one of the first two and one of the last two of these four sums vanish. In each of the four cases only one of the numbers $a_+,a_-,b_+,b_-$ can be different from $0$. It is at most $\frac12$, so that $p_0\ge\frac12$. Theorem~\ref{thm:hooks} does not give a limit with $0<p_0<\frac12$.
+If a sequence of rows $\lambda_n$ has a limit with $0<p_0<\frac12$, then there is a limit of rows in the interior of $\Delta$. After passing to a subsequence let $a_\pm$ and $b_\pm$ be the limits of the proportions of the even and of the odd classes with a value of the given sign. Then $p_+=a_++b_+$ and $p_-=a_-+b_-$ for $\lambda_n$, and for the transposes the two proportions are $a_++b_-$ and $a_-+b_+$. If neither of the two limits lies in the interior, then one of the first two and one of the last two of these four sums vanish. In each of the four cases only one of the numbers $a_+,a_-,b_+,b_-$ can be different from $0$. It is at most $\frac12$, so that $p_0\ge\frac12$. Theorem~\ref{thm:hooks} does not give a limit with $0<p_0<\frac12$, and the proof of Theorem~\ref{thm:interior} in the next section is different.
+\end{remark}
+
+\subsection{Rows in the interior: proof of Theorem \texorpdfstring{\ref{thm:interior}}{1.8}}\label{sec:interior}
+We write $s=s_n=\sqrt n/\alpha$. For $0\le t<n$ with $t\equiv n+1$ modulo $2$ let $\eta_{n,t}=(n-i,1^i)$ with $i=\frac{n-1-t}2$, so that $\eta_{n,0}$ is self-conjugate and $\eta_{n,n-1}=(n)$. Let $M_t(n)$ be the number of $\mu\vdash n$ with $\chi^{\eta_{n,t}}(\mu)\ne0$. If two parts $1$ are added to $\mu$ and $i$ is replaced by $i+1$, then $t$ does not change. The same holds if two parts $2$ are added and $i$ is replaced by $i+2$. The idea is to compare the classes that arise from $\mu$ by adding four parts $1$ and by adding two parts $2$. We show that they often have values of opposite sign. We need two analytic lemmas.
+
+\begin{lemma}\label{lem:sup}
+For every $\eta>0$ there is a $C$ such that for all large $n$ a random partition $\mu\vdash n$ satisfies with probability at least $1-\eta$
+\[
+ \max_{|y|=1}\prod_m|1-y^m|^{f_m(\mu)}\le e^{Cs_n}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{A trigonometric sum.} Let $\beta\in\R$, let $\|\beta\|$ be its distance from the nearest integer, let $q\ge1$ be an integer and $1\ge v_q\ge v_{q+1}\ge\dots\ge0$. There are absolute constants $C$ and $c_1>0$ such that
+\begin{equation}\label{eq:cossum}
+ -\sum_{k\ge q}v_k\frac{\cos2\pi k\beta}k\le\frac{C}{q\|\beta\|}\quad\text{if }q\|\beta\|\ge c_1,\qquad
+ -\sum_{k\ge q}v_k\frac{\cos2\pi k\beta}k\le0\quad\text{if }q\|\beta\|<c_1 .
+\end{equation}
+By partial summation it suffices to treat the sums over $q\le k\le Y$ with $v_k=1$. The first bound is standard. In the second case all terms with $k\le1/(4\|\beta\|)$ have a nonnegative cosine. If $Y$ is larger, then the terms with $k\le1/(8\|\beta\|)$ contribute at least $\frac7{10}\log\frac1{8q\|\beta\|}-1$ to the sum of the cosines and those with $k>1/(4\|\beta\|)$ at least $-C$, so that the sum is positive for small $c_1$. Next we claim that
+\begin{equation}\label{eq:denominators}
+ \sum_{q\ge1,\ q\|q\beta\|\ge c_1}\frac1q\min\Bigl(1,\frac1{q\|q\beta\|}\Bigr)\le C
+\end{equation}
+for all $\beta$ and every fixed $c_1>0$, where $C$ depends on $c_1$. Let $Q_1<Q_2<\cdots$ be the denominators of the convergents $p_j/Q_j$ of $\beta$. Consider $Q_j\le q<Q_{j+1}$ and put $Q=Q_j$. We have $|\beta-p_j/Q|\le1/(QQ_{j+1})$. The multiples $q=bQ$ satisfy $q\|q\beta\|=b^2w$ with $w=Q\|Q\beta\|$, except possibly if $Q=1$ and $q>Q_{j+1}/2$, and $\sum_b\frac1{bQ}\min(1,\frac1{b^2w})$ over $b^2w\ge c_1$ is at most $C/Q$. If $q$ is not a multiple of $Q$ and $qp_j\equiv r$ modulo $Q$ with $1\le|r|\le Q/2$, then $\|q\beta\|\ge|r|/(2Q)$, except possibly if $|r|=1$ and $q>Q_{j+1}/2$. The regular terms contribute at most $C\sum_{b\ge1}(bQ)^{-2}Q\log(Q+1)\le CQ^{-1}\log(Q+1)$. There are at most $C\,Q_{j+1}/Q$ exceptional $q$ of both kinds, and each contributes at most $2/Q_{j+1}$. Since $Q_j$ grows at least like the Fibonacci numbers, the sum over $j$ is bounded.
+
+\emph{The mean.} The polynomial $\prod_m(1-y^m)^{f_m}$ has degree $n$. By the maximum principle its maximum on $|y|=1$ is at most $\rho^{-n}$ times its maximum on $|y|=\rho$. We take $\rho=e^{-1/s}$, so that $\rho^{-n}=e^{\alpha^2s}$. For $2^j\le m<2^{j+1}$ let $r_m=\min(\rho^m,1-4^{-j-1})$ and $L_m(\vartheta)=\log|1-r_me^{\ii m\vartheta}|$. From $|1-ue^{\ii x}|\le(u/r)^{1/2}|1-re^{\ii x}|$ for $0<r\le u\le1$ we get $\log|1-\rho^me^{\ii m\vartheta}|\le L_m(\vartheta)+Cm^{-2}$, and $\sum_mf_mm^{-2}\le Cs$ with high probability. Let $e_m=(e^{m/s}-1)^{-1}$, so that $m\,e_m/s\le1$ decreases in $m$. We claim that
+\begin{equation}\label{eq:meanbound}
+ \sum_{m<s}e_mL_m(\vartheta)\le Cs\qquad\text{for all }\vartheta .
+\end{equation}
+Write $\vartheta=2\pi\beta$ and $L_m=-\sum_{k\ge1}r_m^k\cos(2\pi km\beta)/k$. For fixed $m$ the terms with $k>m$ have decreasing weights $r_m^k$. For $k\le m$ we may replace $r_m^k$ by $\rho^{mk}$, because $|\rho^{mk}-r_m^k|\le Ck/m^2$ and $\sum_ms\,m^{-1}\sum_{k\le m}m^{-2}\le Cs$. For fixed $k$ the terms with $k\le m<s$ then have the weights $\frac{me_m}s\rho^{mk}$, which decrease in $m$. So \eqref{eq:cossum} applies to both parts, first with $m\beta$ instead of $\beta$ and $q=m+1$, then with $k\beta$ and $q=k$, and \eqref{eq:meanbound} follows from \eqref{eq:denominators}.
+
+\emph{The fluctuations.} Let first $f_m$ be independent with $\Prb(f_m\ge a)=e^{-am/s}$, so that $\E f_m=e_m\le s/m$. For $2^j\le m<2^{j+1}\le 2s$ we have $|L_m|\le C(j+1)$ and $|L_m'|\le C8^j$. Bernstein's inequality with the parameter $\lambda=c2^{j/2}/s$ gives for fixed $\vartheta$ and large $j$
+\[
+ \Prb\Bigl(\sum_{2^j\le m<2^{j+1}}(f_m-e_m)L_m(\vartheta)>2^{-j/4}s\Bigr)\le\exp\bigl(-c2^{j/4}+Cj^2\bigr).
+\]
+We apply this to $C\,32^j$ equidistant points $\vartheta$. Between these points the sum changes by at most $C4^{-j}\sum(f_m+e_m)$, which is at most $C2^{-j}s$ outside an event of probability $O(2^{-j})$. So for a large constant $j_0$ all sums with $j\ge j_0$ are at most $C2^{-j/4}s$ for all $\vartheta$ simultaneously, with probability at least $1-\eta/4$. For $m<2^{j_0}$ we use $L_m\le\log2$ and the tightness of $f_m/s$. The number of parts $m\ge s$ is at most $Cs$ with high probability, and they contribute at most $Cs\log2$. This proves the lemma for independent $f_m$. A uniformly distributed partition arises from them by the condition $\sum mf_m=n$, which has probability at least $cn^{-3/4}$. For $2^j\ge(\log n)^5$ the exceptional probabilities are smaller than any power of $n$, if the event for $\sum(f_m+e_m)$ is replaced by $\sum(f_m+e_m)\le Cs\log n$, and so they survive the conditioning. The joint distribution of the $f_m$ with $m\le(\log n)^6$ under the uniform distribution differs from that of the independent variables by $o(1)$ in total variation \cite{Pittel}. The tightness of the number of parts $m\ge s$ divided by $s$ is well known, see \cite{Fristedt}.
+\end{proof}
+
+Let $\mathbb H$ be the half-plane $\Re\zeta>0$. For a function $h$ on $\mathbb H$ and $R>0$ let $h_R(\zeta)=h(R\zeta)/R$.
+
+\begin{lemma}\label{lem:scales}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:sa} For every $C_0$ there is a $C_0'$ with the following property. Let $\delta>0$, let $K\subset\mathbb H$ be compact and let $A$ be sufficiently large, depending on $C_0$, $\delta$ and $K$. Then there is an $N_0$ such that the following holds. Let $h\ge0$ be superharmonic on $\mathbb H$ with $h(x)\le C_0x$ for some $x>0$, and let $R_l=A^{2l}R_0$. For all but at most $N_0$ of the indices $l$ with $R_l\ge Ax$ there is a $c\in[0,C_0']$ with $\|h_{R_l}-c\Re\zeta\|_{L^1(K)}\le\delta$.
+\item\label{it:sb} Let $T_j\to\infty$ and let $F_j$ be holomorphic on $\mathbb H$, real on the positive axis and $|F_j|\le1$. Suppose that $-\frac1{T_j}\log|F_j(T_j\zeta)|\to c\Re\zeta$ in $L^1_{loc}(\mathbb H)$. Then, uniformly for all but $o(T_j)$ of the integers $m\in[T_j,2T_j]$,
+\[
+ \frac{F_j(m+1)}{F_j(m)}=e^{-c}+o(1),\qquad \frac1{T_j}\log|F_j(m)|=-\frac{cm}{T_j}+o(1),
+\]
+and $\frac1{T_j}\log|F_j(m)|\le-\frac{cm}{T_j}+o(1)$ holds for all integers $m\in[T_j,2T_j+1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{it:sa} By scaling we may assume $x=1$. By the Riesz decomposition and the Herglotz representation there are $c'\ge0$ and positive measures $\nu$ on $\R$ and $\sigma$ on $\mathbb H$ with
+\[
+ h(\zeta)=c'\Re\zeta+\int\frac{\Re\zeta}{|\zeta-\ii y|^2}\dd\nu(y)+\int\log\Bigl|\frac{\zeta+\bar w}{\zeta-w}\Bigr|\dd\sigma(w).
+\]
+For $\zeta=1$ all three terms are at most $C_0$. The second and the third kernel are then at least $(1+y^2)^{-1}$ and $c\Re w/(1+|w|^2)$. Hence the measure $\dd\tau=(1+y^2)^{-1}\dd\nu+\Re w(1+|w|^2)^{-1}\dd\sigma$ has total mass at most $CC_0$. The annuli $R_l/A\le|w|\le R_lA$ are essentially disjoint. So for any $\delta'>0$ all but $CC_0/\delta'$ of them have $\tau$-mass at most $\delta'$. Let $R\ge A$ be such an $R_l$ and let $\zeta\in K$. The masses with $|w|<R/A$ contribute at most $C_K R^{-2}\cdot C_0(1+R^2/A^2)\le2C_KC_0A^{-2}$ to $h_R(\zeta)$. The masses with $|w|>RA$ contribute $\Re\zeta\,(\int y^{-2}\dd\nu+\int2\Re w|w|^{-2}\dd\sigma)(1+O_K(1/A))$, where the integrals are over this region and bounded by $CC_0$. The masses in the annulus contribute at most $C_{K,A}\delta'$ in $L^1(K)$. We choose first $A$ large and then $\delta'$ small.
+
+\ref{it:sb} Let $u_j(\zeta)=\frac1{T_j}\log|F_j(T_j\zeta)|$ and let $D$ be the disc with centre $\frac32$ and radius $\frac54$. The subharmonic functions $u_j$ converge in $L^1_{loc}$ to the harmonic function $-c\Re\zeta$. The last statement of \ref{it:sb} is Hartogs' lemma. The Riesz masses of $u_j$ on $D$ tend to $0$, so that the number $N_j$ of zeros $z_i$ of $F_j$ in $T_jD$ is $o(T_j)$. On $D$ we have $u_j=g_j+\frac1{T_j}\sum_i\log|\zeta-z_i/T_j|$ with $g_j$ harmonic. The sum tends to $0$ in $L^1(D)$, hence $g_j\to-c\Re\zeta$ with the first derivatives, uniformly on the disc with centre $\frac32$ and radius $1$. This gives
+\[
+ \log\Bigl|\frac{F_j(m+1)}{F_j(m)}\Bigr|=-c+o(1)+\int_m^{m+1}Q(x)\dd x,\qquad Q(x)=\sum_i\Re\frac1{x-z_i}.
+\]
+Let $K_j\to\infty$ slowly, so that $K_jN_j=o(T_j)$. We exclude all $m$ with a zero $z_i$ at distance less than $2K_j$. For the other $m$ the quotient $F_j(m+1)/F_j(m)$ is positive. The function $\Re\frac1{x-a-\ii b}$ of $x\in\R$ is the Hilbert transform of a Poisson kernel with integral $\pi$, up to the sign. By Kolmogorov's inequality the set of $x$ with $|Q(x)|>\lambda$ has measure at most $CN_j/\lambda$, and this is $o(T_j)$ for some $\lambda=\lambda_j\to0$. The sum of $\sup_{[m,m+1]}|Q'|\le4\sum_i|m-z_i|^{-2}$ over the remaining $m$ is at most $CN_j/K_j$. So for all but $o(T_j)$ of the $m$ we have $\sup_{[m,m+1]}|Q|=o(1)$. This proves the first formula. For the second one we note that the average of $\frac1{T_j}\sum_i\bigl|\log|\frac{m-z_i}{T_j}|\bigr|$ over the remaining $m$ is at most $CN_j/T_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interior}]
+Suppose that the statement is false. For $\delta>0$ and large $n$ no hook $\lambda\vdash n$ with $p_0(\law^\lambda)\ge\frac14$ then satisfies $p_+(\law^\lambda)\ge\delta$ and $p_-(\law^\lambda)\ge\delta$. Hence there is a sequence $\varepsilon(n)$ that decreases to $0$ such that
+\begin{equation}\label{eq:onesigned}
+ p_0(\law^{\lambda})\ge\tfrac14\quad\text{implies}\quad\min\bigl(p_+(\law^{\lambda}),p_-(\law^{\lambda})\bigr)\le\varepsilon(n)\qquad(\lambda\vdash n\text{ a hook}).
+\end{equation}
+Let $L_n\to\infty$ be a sequence of integers that grows so slowly that $e^{A'L_n}\varepsilon(n)\to0$ for every constant $A'$, and let $W_n=\lceil10L_ns_n\rceil$.
+
+\emph{Step 1: the choice of the hook.} For every large $N$ there are $n\ge N$ and $t$ such that
+\begin{equation}\label{eq:choice}
+ M_t(n)>\tfrac15p(n),\qquad M_t(n')\le\tfrac34p(n')\quad\text{for all }n\le n'<n+W_n,\ n'\equiv n\ (2).
+\end{equation}
+For $n\ge N$ let $t^*(n)$ be the least $t$ for which some $n'$ with $n\le n'\le n+W_n$ satisfies $M_t(n')>\frac15p(n')$. It exists, because $M_{n-1}(n)=p(n)$. Let $n_1$ be such an $n'$ for $t=t^*(n)$. Then $t^*(n_1)\le t^*(n)$. If the inequality is strict, we replace $n$ by $n_1$ and repeat the argument. This ends after finitely many steps, and then $t=t^*(n)=t^*(n_1)$. We claim that \eqref{eq:choice} holds for $n_1$. The first inequality is clear. Let $n_1\le n'<n_1+W_{n_1}$. For $t=0$ we have $M_0(n')\le(\frac12+o(1))p(n')$ by Lemma~\ref{lem:hooks}\ref{it:hc}. For $t=1$ Lemma~\ref{lem:hooks}\ref{it:hd} gives $M_1(n')\le M_0(n'+1)+o(n')\le(\frac15+\frac12+o(1))p(n')$, since $t$ is minimal. For $t\ge2$ Lemma~\ref{lem:hooks}\ref{it:hb} gives $M_t(n')\le M_{t-1}(n'+1)+M_{t-2}(n')\le(\frac25+o(1))p(n')$.
+
+We fix $n$ and $t$ with \eqref{eq:choice}. All further statements are asymptotic for a sequence of such $n\to\infty$. By \eqref{eq:choice} the assumption of \eqref{eq:onesigned} holds for the hooks $\eta_{n',t}$ with $n\le n'<n+W_n$. Let $i_0=\frac{n-1-t}2$.
+
+\emph{Step 2: the choice of the class.} Let $\kappa>0$ be small and $t_0=\lceil\kappa s_n\rceil$. We have $\Prb(f_2(\mu)\ge2t_0)\to e^{-4\kappa}$. For $\mu\vdash n$ with $f_1\ge1$ and $f_2\ge2t_0$ let $\nu$ be the partition that arises from $\mu$ if $2t_0$ parts $2$ are deleted, and put
+\[
+ P(y)=\frac1{1-y}\prod_m(1-y^m)^{f_m(\nu)} .
+\]
+The map $\mu\mapsto\nu$ is injective, and the same is true if one part $1$ is deleted as well. So by Lemma~\ref{lem:sup} there are $\kappa$ and $C$ such that for large $n$ all but $\frac1{10}p(n)$ of the $\mu\vdash n$ have the properties $f_1\ge1$, $f_2\ge2t_0$ and $\max_{|y|=1}|P(y)|\le e^{Cs_n}$. Together with \eqref{eq:choice} this leaves at least $\frac1{10}p(n)$ classes $\mu$ for which in addition $\chi^{\eta_{n,t}}(\mu)\ne0$. For $0\le k\le3$ and $t_0\le m\le L_ns_n$ consider the two partitions
+\[
+ \nu\cup1^{2k+4}\cup2^{2m},\qquad \nu\cup1^{2k}\cup2^{2m+2}
+\]
+of the same number $n'<n+W_n$. We call $(\mu,k,m)$ bad if $\chi^{\eta_{n',t}}$ takes values of opposite sign on them. Then one of the two values has the sign that is rare by \eqref{eq:onesigned}. For fixed $k$ and $m$ the maps to the two partitions are injective, so that there are at most $2\varepsilon(n)p(n')\le e^{CL_n}\varepsilon(n)p(n)$ bad $\mu$. Consequently we can choose one $\mu$ with all properties above such that for each $k$ all but $o(s_n)$ of the integers $m\in[t_0,L_ns_n]$ are not bad. From now on $\mu$ and $\nu$ are fixed.
+
+\emph{Step 3: analytic functions.} Let $y=e^{\ii\vartheta}$, $u=4\sin^2\frac\vartheta2$ and $g=4\sin^2\vartheta$, so that $(1-y)^2=-yu$, $(1-y^2)^2=-y^2g$ and
+\begin{equation}\label{eq:quadratic}
+ g=4u-u^2 .
+\end{equation}
+For $0\le k\le5$ and $\Re z>0$ put
+\[
+ F_k(z)=\frac1{2\pi}\int_0^{2\pi}y^{2t_0-i_0}P(y)\,u^k\Bigl(\frac g4\Bigr)^z\dd\vartheta .
+\]
+These functions are holomorphic, and they are real for $z>0$ because $P$ has real coefficients. The generating function of the hook characters, see \eqref{eq:hook}, gives for integers $k\ge0$ and $m\ge t_0$, with $n'=|\nu|+2k+4m$,
+\begin{equation}\label{eq:signs}
+ \chi^{\eta_{n',t}}(\nu\cup1^{2k}\cup2^{2m})=(-1)^{i_0+m}4^mF_k(m).
+\end{equation}
+In fact the hook has $i_0-2t_0+k+2m$ parts below the first row, and the left side is $(-1)^{i_0+k}$ times the coefficient of $y^{i_0-2t_0+k+2m}$ in $P(y)(1-y)^{2k}(1-y^2)^{2m}=(-1)^{k+m}y^{k+2m}P(y)u^kg^m$. By \eqref{eq:quadratic}
+\begin{equation}\label{eq:Frec}
+ 4F_k(z+1)=4F_{k+1}(z)-F_{k+2}(z)\qquad(0\le k\le3).
+\end{equation}
+By \eqref{eq:signs}, with $(k+2,m)$ and with $(k,m+1)$,
+\begin{equation}\label{eq:notbad}
+ F_{k+2}(m)\,F_k(m+1)\le0\qquad\text{if $m$ is not bad for $k$}\quad(0\le k\le3).
+\end{equation}
+We have $|F_k(z)|\le4^5e^{Cs_n}$, and $|F_0(t_0)|\ge4^{-t_0}$ because the character value of $\mu$ is a nonzero integer.
+
+\emph{Step 4: a good scale.} The functions $h_k(\zeta)=C+\frac{\log 4^5}{s_n}-\frac1{s_n}\log|F_k(s_n\zeta)|$ are superharmonic (or identically $\infty$, if $F_k=0$) and nonnegative on $\mathbb H$, and $h_0(x)\le C_0x$ for $x=t_0/s_n$ and a constant $C_0$. Let $C_0'$ be the constant in Lemma~\ref{lem:scales}\ref{it:sa} for this $C_0$, and let $C_1=C_0'+1$. Consider scales $R_l=A^{2l}\kappa$ with $A\ge3$ and $R_l\le L_n/4$. We call $k$ visible at the scale $R$ if $h_k(x)\le C_1x$ for some $x\in[R,3R]$. If $k$ is visible at $R_{l'}$, then Lemma~\ref{lem:scales}\ref{it:sa}, applied with $C_1$ instead of $C_0$, shows that for all but a bounded number of the indices $l>l'$ the function $(h_k)_{R_l}$ is close to a multiple of $\Re\zeta$. For $k=0$ the same holds for all but a bounded number of the $l$, with a factor at most $C_0'$. Since $L_n\to\infty$, there are more scales than exceptions. If $A\to\infty$ slowly, we therefore find scales $R=R(n)\in[\kappa,L_n/4]$ and, after passing to a subsequence, a set $V\subset\{0,\dots,5\}$ with $0\in V$ such that
+\begin{itemize}
+\item for $k\in V$ we have $(h_k)_R\to c_k\Re\zeta$ in $L^1_{loc}(\mathbb H)$ with constants $c_k\ge0$, and $c_0\le C_0'$,
+\item for $k\notin V$ we have $h_k(x)>C_1x$ for all $x\in[R,3R]$.
+\end{itemize}
+Put $T=Rs_n$ and $c=\min_{k\in V}c_k\le C_0'<C_1$. We apply Lemma~\ref{lem:scales}\ref{it:sb} to $F_k/(4^5e^{Cs_n})$ for $k\in V$. For all but $o(T)$ of the integers $m\in[T,2T]$ the following holds. If $c_k=c$, then $F_k(m+1)=(e^{-c}+o(1))F_k(m)$. For all other $k$, in $V$ or not, both $|F_k(m)|$ and $|F_k(m+1)|$ are smaller than $\max_l|F_l(m)|$ by an exponential factor. Since $T\ge\kappa s_n$, some of these $m$ are not bad for any $k\le3$. We choose such an $m=m(n)$ and divide the vector $(F_0(m),\dots,F_5(m))$ by its largest absolute value. After passing to a subsequence it converges to a vector $(X_0,\dots,X_5)\ne0$, and $F_k(m+1)$, divided by the same number, converges to $e^{-c}X_k$.
+
+\emph{Step 5: the contradiction.} With $G=4e^{-c}\in(0,4]$ the equations \eqref{eq:Frec} and \eqref{eq:notbad} give
+\begin{equation}\label{eq:limitrec}
+ X_{k+2}=4X_{k+1}-GX_k,\qquad X_kX_{k+2}\le0\qquad(0\le k\le3).
+\end{equation}
+The polynomial $X^2-4X+G$ has two positive zeros $\sigma'\le\sigma$. So $X_k=\sigma'^kZ_k$ with $Z_k=a+b(\sigma/\sigma')^k$ or, for $G=4$, $Z_k=a+bk$. The sequence $Z_k$ is constant or strictly monotone, and it has the same signs as $X_k$. It is not constant because $X_0X_2\le0$ and $X\ne0$. We may assume that it increases. From $Z_0Z_2\le0$ and $Z_2Z_4\le0$ we get $Z_2=0$, since $Z_0<Z_2<Z_4$. In the same way $Z_1Z_3\le0$ and $Z_3Z_5\le0$ give $Z_3=0$. This contradicts $Z_2<Z_3$.
+\end{proof}
+
+\begin{remark}\label{rem:interior}
+The proof is indirect. It gives no bound for $\delta$, no information on the position of the limit and none on the length of the first row of the hook. It uses the zeros only through the bounds $\frac15$ and $\frac34$ in \eqref{eq:choice}. For the self-conjugate hooks we do not know whether the proportion of zeros stays away from $1$. If it does along some sequence of $n$, then the proof applies to these hooks, with $t=0$, and shows that both signs have positive proportions for infinitely many $n$. This is a weak form of Conjecture~\ref{conj:hook}.
 \end{remark}
 
 \section{Formal verification}\label{sec:lean}
@@ -934,13 +1071,13 @@ The proof assistant Lean~4 \cite{Lean4} with the library mathlib \cite{Mathlib} 
 \begin{enumerate}[label=\textup{(\arabic*)}]
 \item For every odd permutation $g\in\Sn_n$ there are as many irreducible complex characters $\chi$ of $\Sn_n$ with $\operatorname{Re}\chi(g)<0$ as with $\operatorname{Re}\chi(g)>0$. This is Theorem~\ref{thm:columns}\ref{it:odd}. Its name in the code is \lean{odd\_column}.
 \item For every $\varepsilon>0$ and all large $n$ the group $\An_n$ has an irreducible complex representation whose trace is negative on more than the proportion $1-\varepsilon$ of the conjugacy classes, and another one whose trace vanishes on more than this proportion. These are the case $a=1$ and the corner $(0,1,0)$ of Theorem~\ref{thm:groups} for the alternating groups (\lean{alternating\_negative} and \lean{alternating\_vanishing}).
-\item Let $0<a<1-1/e$ and $\varepsilon>0$. For all large $n$ the group $\Sn_n$ has an irreducible complex representation with real traces such that the proportion of negative traces differs from $a$ by less than $\varepsilon$ and the proportion of zero traces is less than $\varepsilon$. This is a part of Theorem~\ref{thm:rows} (\lean{edge}).
-\item The same as in (3) for the alternating group $\An_n$. This is a part of Theorem~\ref{thm:groups} (\lean{alternating\_edge}).
+\item Let $0\le a\le1$ and $\varepsilon>0$. For all large $n$ the group $\Sn_n$ has an irreducible complex representation with real traces such that the following holds among all conjugacy classes, among the even classes alone and among the odd classes alone: the proportion of negative traces differs from $a$ by less than $\varepsilon$, and the proportion of zero traces is less than $\varepsilon$. This is Theorem~\ref{thm:rows} (\lean{every\_row\_share}).
+\item Let $0\le a\le1$ and $\varepsilon>0$. For all large $n$ the alternating group $\An_n$ has an irreducible complex representation with real traces such that the proportion of negative traces differs from $a$ by less than $\varepsilon$ and the proportion of zero traces is less than $\varepsilon$. Together with (2) this is Theorem~\ref{thm:groups} for the alternating groups (\lean{every\_alternating\_share}).
 \item Theorem~\ref{thm:hooks}: for all large $N$ there are $n$ with $N\le n\le2N$ and an irreducible complex representation of $\Sn_n$ with real traces whose trace vanishes on a proportion of the conjugacy classes strictly between $\alpha_0$ and $\beta$ (\lean{some\_zeros}).
 \end{enumerate}
-The first statement is elementary. The second statement is derived from the corresponding result for $\Sn_n$, whose formal proof accompanies \cite{WattsRows}, by restriction to a subgroup of index two. The third and the fourth statement use the rows of \cite{WattsBlockRows} without clusters. The proof of the fifth statement is the one in Section~\ref{sec:hooks}. The hook characters are defined there by the Frobenius formula, and the recursion and the irreducibility are part of the formal proof. The final statement does not mention hooks. The case $a=1$ and the corner $(0,1,0)$ of Theorem~\ref{thm:rows} are already contained in the formal proofs of \cite{WattsRows}. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20}.
+The first statement is elementary. The second statement is derived from the corresponding result for $\Sn_n$, whose formal proof accompanies \cite{WattsRows}, by restriction to a subgroup of index two. The third and the fourth statement use the rows of \cite{WattsBlockRows} without clusters for $a<1-1/e$ and the rows of \cite{WattsRows} with two clusters for $a>\frac12$. For the second family the formal proof differs from the one in Section~\ref{sec:rows}. The formal estimates of \cite{WattsRows} hold for all clusters $(q+\frac1j,1,L-1)$ and $(q,3,L-3)$ and give the sign of the entry, not only the case where it is negative. If the first random coefficient of $h$ is shifted by a small multiple of $1/L$, the two angles move by known amounts, and the signs of the two factors turn over. An average over these shifts shows that some of the clusters have a proportion of negative signs of at most about $\frac12$ and others one near $1$, that nearby parameters have nearly the same proportion, and hence that every value between $\frac12$ and $1$ is approximated. The proof of the fifth statement is the one in Section~\ref{sec:hooks}. The hook characters are defined there by the Frobenius formula, and the recursion and the irreducibility are part of the formal proof. The final statement does not mention hooks. The corner $(0,1,0)$ for $\Sn_n$ is contained in the formal proofs of \cite{WattsRows}. The proofs use no axioms besides the three standard ones of Lean, and all declarations were checked a second time by the kernel. The code is available at \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20}.
 
-The other results are not formalised. This concerns Theorem~\ref{thm:rows} for $1-1/e\le a<1$, Theorem~\ref{thm:groups} for the alternating groups with $1-1/e\le a<1$ and for the other groups, Theorem~\ref{thm:master}, the parts \ref{it:even} and~\ref{it:cumulants} of Theorem~\ref{thm:columns}, and Theorem~\ref{thm:long}. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
+The other results are not formalised. This concerns Theorem~\ref{thm:groups} for the groups other than $\An_n$, Theorem~\ref{thm:master}, the parts \ref{it:even} and~\ref{it:cumulants} of Theorem~\ref{thm:columns}, and Theorems~\ref{thm:long} and~\ref{thm:interior}. For these there are only the proofs in this paper, which have not been checked independently. The numerical values are not formalised either.
 
 \subsection*{Acknowledgements and use of AI tools}
 The author selected the problem and directed the research. Generative AI tools were used extensively: in the search for the statements and their proofs, in the computations, in writing the Lean code, and in drafting this text. The questions treated here go back to Sam Hopkins, Alexander Miller and Danny Scheinerman, and the author's work on them started from Hopkins' posts.
@@ -958,6 +1095,9 @@ P.~Biane, \emph{Characters of symmetric groups and free cumulants}, in: Asymptot
 
 \bibitem{Carter}
 R.~W.~Carter, \emph{Conjugacy classes in the Weyl group}, Compositio Math. \textbf{25} (1972), 1--59.
+
+\bibitem{Fristedt}
+B.~Fristedt, \emph{The structure of random partitions of large integers}, Trans. Amer. Math. Soc. \textbf{337} (1993), no.~2, 703--735.
 
 \bibitem{GKS}
 F.~Garvan, D.~Kim, and D.~Stanton, \emph{Cranks and $t$-cores}, Invent. Math. \textbf{101} (1990), 1--17.
@@ -991,6 +1131,9 @@ L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming lang
 
 \bibitem{PSzeros}
 S.~Peluse and K.~Soundararajan, \emph{Zeros in the character table of the symmetric group}, preprint, 2026. \href{https://arxiv.org/abs/2603.28510}{arXiv:2603.28510}.
+
+\bibitem{Pittel}
+B.~Pittel, \emph{On a likely shape of the random Ferrers diagram}, Adv. in Appl. Math. \textbf{18} (1997), no.~4, 432--488.
 
 \bibitem{Vershik}
 A.~M.~Vershik, \emph{Statistical mechanics of combinatorial partitions, and their limit configurations}, Funct. Anal. Appl. \textbf{30} (1996), no.~2, 90--105.

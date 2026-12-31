@@ -12,19 +12,19 @@ namespace Hopkins
 open MeasureTheory
 
 theorem tc_abstract {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {U V : Ω → ℂ}
-    {S G : Set Ω} {P : ℝ} {α : Ω → ℝ}
+    {S G : Set Ω} {e P : ℝ} {α : Ω → ℝ}
     (hu : Integrable U μ) (hv : Integrable V μ) (hs : MeasurableSet S)
     (hg : MeasurableSet G) (hsub : S ⊆ G) (hp : 0 < P)
     (hM : 0 < ∫ x in S, ‖U x‖ ∂μ)
     (hmain : (∫ x in S, ‖U x‖ ∂μ)/2 ≤ ∫ x in S, (U x).re ∂μ)
     (hα : IntegrableOn (fun x => α x * ‖U x‖) (G \ S) μ)
-    (hc : ∀ x ∈ S, ‖V x - ((-P:ℝ):ℂ)*U x‖ ≤ P/4*‖U x‖)
+    (hc : ∀ x ∈ S, ‖V x - ((e*P:ℝ):ℂ)*U x‖ ≤ P/4*‖U x‖)
     (hm : ∀ x ∈ G \ S, ‖V x‖ ≤ P * α x * ‖U x‖)
     (hmid : (∫ x in G \ S, α x*‖U x‖ ∂μ) ≤ (∫ x in S, ‖U x‖ ∂μ)/16)
     (htail : (∫ x in Gᶜ, ‖V x‖ ∂μ) ≤ P*(∫ x in S, ‖U x‖ ∂μ)/16) :
-    Margin μ U V S P := by
+    Margin μ U V S e P := by
   refine ⟨hs,hM,hmain,?_,?_⟩
-  · have he : Integrable (fun x => ‖V x - ((-P:ℝ):ℂ)*U x‖) μ :=
+  · have he : Integrable (fun x => ‖V x - ((e*P:ℝ):ℂ)*U x‖) μ :=
       (hv.sub (hu.const_mul _)).norm
     have h := setIntegral_mono_on he.integrableOn (hu.norm.const_mul (P/4)).integrableOn hs hc
     rw [integral_const_mul] at h

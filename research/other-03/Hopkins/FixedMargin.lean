@@ -17,98 +17,97 @@ attribute [local instance] circleMeasure circleProb
 
 def MarginAt {g g' : ℂ → ℂ} {p p' u v : ℝ} {a b : ℂ}
     (ha : PeakWitness g p u a) (hb : PeakWitness g' p' v b)
-    (A : Layout) (L n : ℕ) (f : ℕ → ℕ) (P : ℝ) : Prop :=
+    (A : Layout) (L n : ℕ) (f : ℕ → ℕ) (e P : ℝ) : Prop :=
   let μ := coreMeasure A.H.length
   ∃ (Z : CoreTorus A.H.length → Fin A.H.length → ℂˣ)
     (J : CoreTorus A.H.length → ℂ) (S : Set (CoreTorus A.H.length)),
     CoreMoments μ Z J ∧ Margin μ (fun s => J s * symCore A L n f (Z s))
-      (fun s => J s * symPeak ha hb A L n f (Z s)) S P
+      (fun s => J s * symPeak ha hb A L n f (Z s)) S e P
 
 theorem margin_at_sign {g g' : ℂ → ℂ} {p p' u v : ℝ} {a b : ℂ}
     {ha : PeakWitness g p u a} {hb : PeakWitness g' p' v b}
-    {A : Layout} {L n : ℕ} {f : ℕ → ℕ} {P : ℝ}
-    (hn : 0 < n) (hp : 0 < P) (h : MarginAt ha hb A L n f P) :
-    Character.value n (A.row L) f < 0 := by
+    {A : Layout} {L n : ℕ} {f : ℕ → ℕ} {e P : ℝ} (e1 : e = 1 ∨ e = -1)
+    (hn : 0 < n) (hp : 0 < P) (h : MarginAt ha hb A L n f e P) :
+    0 < e * (Character.value n (A.row L) f : ℝ) := by
   obtain ⟨Z,J,S,hz,hm⟩ := h
-  have he := margin_negative (symCore_integrable A L n hn f hz)
+  have he := margin_sign e1 (symCore_integrable A L n hn f hz)
     (sym_extraction ha hb A L n hn f hz).1 hp hm
   rw [(sym_extraction_real ha hb A L n hn f hz).2] at he
-  exact_mod_cast he
+  exact he
 
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
   {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
 
 def FrequentMargin (h : MovingSignData x q L j u v m f a b z w d) : Prop :=
   ∃ᶠ i in atTop, MarginAt h.left h.right (atLayout q L j (m i)) L (m i) (f i)
-    (-(leadingScale q L j (m i) (f i) (z i) (w i) *
-       (columnMultiplier (f i) q L j (m i) (z i) (w i)).re))
+    (d/|d|) (leadingScale q L j (m i) (f i) (z i) (w i) *
+       |(columnMultiplier (f i) q L j (m i) (z i) (w i)).re|)
+
+theorem unit_sign {d : ℝ} (h : d ≠ 0) : d/|d| = 1 ∨ d/|d| = -1 := by
+  rcases lt_or_gt_of_ne h with h | h
+  · right; rw [abs_of_neg h,div_neg,div_self h.ne]
+  · left; rw [abs_of_pos h,div_self h.ne']
 
 /-- OPEN. A sufficient fixed accuracy estimate for the actual averaged integrands. -/
 def FixedMargin : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ᵐ ω ∂model, ∀ u v,
-    PairAt (exponentialX ω) q j u v → chebU u (L-1) * chebCube v (L-3) < 0 →
+    PairAt (exponentialX ω) q j u v → chebU u (L-1) * chebCube v (L-3) ≠ 0 →
     ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
       (∀ i, f i ∈ columns (m i)) → TypicalSequence q L j m f →
       ProfileLimit (rootScale Limit.alpha) (exponentialX ω) m f →
       ∃ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ),
         ∃ h : MovingSignData (exponentialX ω) q L j u v m f a b z w d, FrequentMargin h
 
-theorem frequent_margin_of_comparison (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    (hm : StrictMono m) (h : MovingSignData x q L j u v m f a b z w d)
-    (hc : AlongPeaks h) : FrequentMargin h := by
-  obtain ⟨Z,J,hc⟩ := hc
-  have hd := h.negative
-  have ht : Tendsto (fun i => (columnMultiplier (f i) q L j (m i) (z i) (w i)).re)
-      atTop (𝓝 d) := by
-    simpa only [Function.comp_def,Complex.ofReal_re] using
-      (Complex.continuous_re.continuousAt.tendsto.comp h.limit)
-  have hr := (paper_layout_rank_grows q hq L hL j hj).comp hm.tendsto_atTop
-  apply Eventually.frequently
-  filter_upwards [hc (-d/8) (by linarith only [hd]),ht.eventually_lt_const
-    (show d < d/2 by linarith only [hd]),hr.eventually (eventually_gt_atTop 0)] with i hi hB hr'
-  obtain ⟨hz,hM,hmain,herr⟩ := hi
-  have ht' := leadingScale_pos hr' (f i) (z i) (w i)
-  refine ⟨Z i,J i,Set.univ,hz,MeasurableSet.univ,?_,?_,?_,?_⟩
-  · rwa [setIntegral_univ]
-  · rwa [setIntegral_univ,setIntegral_univ]
-  · simp only [neg_neg,setIntegral_univ]
-    apply herr.trans
-    linarith only [mul_le_mul_of_nonneg_left hB.le (mul_pos ht' hM).le]
-  · rw [Set.compl_univ,setIntegral_empty,setIntegral_univ]
-    exact (div_pos (mul_pos (neg_pos.mpr (mul_neg_of_pos_of_neg ht'
-      (hB.trans (by linarith only [hd])))) hM) (by norm_num)).le
+/-- The sign of the actual coefficient is the sign of the two polynomials. -/
+def ClusterSign : Prop :=
+  ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ᵐ ω ∂model, ∀ u v,
+    PairAt (exponentialX ω) q j u v → chebU u (L-1) * chebCube v (L-3) ≠ 0 →
+    ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
+      (∀ i, f i ∈ columns (m i)) → TypicalSequence q L j m f →
+      ProfileLimit (rootScale Limit.alpha) (exponentialX ω) m f →
+      ∀ᶠ i in atTop, 0 < chebU u (L-1) * chebCube v (L-3) *
+        (Character.value (m i) (actualRow q L j (m i)) (f i) : ℝ)
 
-theorem fixed_margin_of_comparison (e : IntegralComparison) : FixedMargin := by
-  intro q hq L hL j hj
-  filter_upwards [e q hq L hL j hj] with ω he
-  intro u v h hneg m hm f hf ht hl
-  obtain ⟨a,b,z,w,d,hs⟩ := moving_signed_multiplier hq hL hj h hneg hm hl
-  exact ⟨a,b,z,w,d,hs,frequent_margin_of_comparison hq hL hj hm hs
-    (he u v h hneg m hm f hf ht hl a b z w d hs)⟩
-
-theorem cluster_sign_of_margin (hc : FixedMargin) : ClusterSignStatement := by
+theorem sign_of_margin (hc : FixedMargin) : ClusterSign := by
   intro q hq L hL j hj
   filter_upwards [hc q hq L hL j hj] with ω he
-  intro u v h hneg m hm f hf ht hl
+  intro u v h hne m hm f hf ht hl
   by_contra hbad
-  have hfreq : ∃ᶠ i in atTop, ¬ Character.value (m i) (actualRow q L j (m i)) (f i) < 0 := by
-    intro hevent
-    exact hbad (hevent.mono (fun _ hi => not_not.mp hi))
-  obtain ⟨φ,hφ,hn⟩ := extraction_of_frequently_atTop hfreq
+  obtain ⟨φ,hφ,hn⟩ := extraction_of_frequently_atTop (not_eventually.mp hbad)
   have htyp : TypicalSequence q L j (m ∘ φ) (f ∘ φ) :=
     ⟨fun i => ht.1 (φ i),fun ε hε hε' => hφ.tendsto_atTop.eventually (ht.2 ε hε hε')⟩
   obtain ⟨B,hB⟩ := hl.2
   have hlim : ProfileLimit (rootScale Limit.alpha) (exponentialX ω) (m ∘ φ) (f ∘ φ) :=
     ⟨fun k hk => (hl.1 k hk).comp hφ.tendsto_atTop, B,fun i k => hB (φ i) k⟩
   obtain ⟨a,b,z,w,d,hs,hgood⟩ :=
-    he u v h hneg (m ∘ φ) (hm.comp hφ) (f ∘ φ) (fun i => hf (φ i)) htyp hlim
+    he u v h hne (m ∘ φ) (hm.comp hφ) (f ∘ φ) (fun i => hf (φ i)) htyp hlim
   have hdeg := (hm.comp hφ).tendsto_atTop
   have hr := (paper_layout_rank_grows q hq L hL j hj).comp hdeg
   unfold FrequentMargin at hgood
-  obtain ⟨i,hi,⟨_,hneg'⟩,hn',hr'⟩ := (hgood.and_eventually (hs.eventual.and
+  obtain ⟨i,hi,⟨_,hre⟩,hn',hr'⟩ := (hgood.and_eventually (hs.eventual.and
     ((hdeg.eventually (eventually_gt_atTop 0)).and (hr.eventually (eventually_gt_atTop 0))))).exists
-  exact hn i (margin_at_sign hn' (neg_pos.mpr (mul_neg_of_pos_of_neg
-    (leadingScale_pos hr' _ _ _) hneg')) hi)
+  have key := margin_at_sign (unit_sign hs.ne_zero) hn' (mul_pos (leadingScale_pos hr' _ _ _)
+    (abs_pos.mpr (right_ne_zero_of_mul hre.ne'))) hi
+  refine hn i ?_
+  have a0 := abs_pos.mpr hs.ne_zero
+  have k2 : 0 < d * (Character.value (m (φ i)) (actualRow q L j (m (φ i))) (f (φ i)) : ℝ) := by
+    have := mul_pos a0 key
+    rwa [← mul_assoc,mul_div_cancel₀ _ a0.ne'] at this
+  have := mul_pos hs.sign k2
+  have d2 := mul_self_pos.mpr hs.ne_zero
+  have e : d * (chebU u (L-1) * chebCube v (L-3)) *
+      (d * (Character.value (m (φ i)) (actualRow q L j (m (φ i))) (f (φ i)) : ℝ)) =
+      d*d * (chebU u (L-1) * chebCube v (L-3) *
+        (Character.value (m (φ i)) (actualRow q L j (m (φ i))) (f (φ i)) : ℝ)) := by ring
+  rw [e] at this
+  exact pos_of_mul_pos_right this d2.le
+
+theorem cluster_sign_of_margin (hc : FixedMargin) : ClusterSignStatement := by
+  intro q hq L hL j hj
+  filter_upwards [sign_of_margin hc q hq L hL j hj] with ω he
+  intro u v h hneg m hm f hf ht hl
+  filter_upwards [he u v h hneg.ne m hm f hf ht hl] with i hi
+  exact_mod_cast neg_of_mul_pos_right hi hneg.le
 
 theorem rows_of_margin (he : FixedMargin) (b : ℝ) (hb : b < 1) :
     ∃ q ≥ 1, ∃ L ≥ 3, ∃ j ≥ 2, ∀ᶠ n in atTop,

@@ -534,6 +534,11 @@ theorem pattern_estimate : PatternEstimate := by
   exact pattern_of_contour A L n u (f i) g P so (by omega) (by omega) (fun k hk => pg.2.1 k hk)
     wi.2.1 hd hK rel (by change d < f i 1; omega)
 
+/-- For every choice of the parameters the sign of the coefficient is the sign of the
+product of the two polynomials, for both signs. -/
+theorem cluster_sign : ClusterSign :=
+  sign_of_margin (fixed_margin_of_separate (core_estimate_of_patterns pattern_estimate) tail_estimate)
+
 /-- The normalised trace maximum tends to one. -/
 theorem trace_limit : Tendsto traceMaximum atTop (nhds 1) :=
   trace_limit_of_pattern_estimate pattern_estimate

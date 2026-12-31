@@ -6,7 +6,7 @@ namespace Hopkins
 open MeasureTheory Filter
 
 variable {g g' : ℂ → ℂ} {q q' u v : ℝ} {s s' : ℂ}
-    {A : Layout} {L n : ℕ} {f : ℕ → ℕ} {a b C P F H : ℝ}
+    {A : Layout} {L n : ℕ} {f : ℕ → ℕ} {a b C e P F H : ℝ}
     {z : Fin A.H.length → ℂˣ}
     {W : (Fin 8 → ℝ) → Fin 8 → ℂˣ} {K : (Fin 8 → ℝ) → ℂ}
 
@@ -20,12 +20,12 @@ theorem tc_near (hs : PeakWitness g q u s) (hs' : PeakWitness g' q' v s')
     (ha : 0 ≤ a) (hb : 1 ≤ b) (hab : a*b^2 < 1) (hP : 0 < P) (hF : 0 ≤ F)
     (hd : 32 ≤ (A.H.length:ℝ)) (hfn : ∀ k, n < k → f k = 0)
     (hf : ∀ k, 1 ≤ k → (f k:ℝ) ≤ F*(A.H.length:ℝ)^2)
-    (ht : TailTest A L f a C P W K) (hz : TraceReady n f b H z) (J : ℂ) :
+    (ht : TailTest A L f a C e P W K) (hz : TraceReady n f b H z) (J : ℂ) :
     let U := J * symCore A L n f z
     let V := J * symPeak hs hs' A L n f z
     let R := tcLoss a b F H A.H.length
     ‖V‖ ≤ P * (C * Real.exp R) * ‖U‖ ∧
-      (R ≤ 1 → 16*R*C ≤ 1 → ‖V - ((-P:ℝ):ℂ)*U‖ ≤ P/4 * ‖U‖) := by
+      (R ≤ 1 → 16*R*C ≤ 1 → ‖V - ((e*P:ℝ):ℂ)*U‖ ≤ P/4 * ‖U‖) := by
   obtain ⟨c,hm,hy,hy',hV,hr,h₀⟩ := hz
   let y := scaled c⁻¹ z
   let d := A.H.length
@@ -55,7 +55,7 @@ theorem tc_near (hs : PeakWitness g q u s) (hs' : PeakWitness g' q' v s')
     unfold d D x y
     ring
   change ‖J * symPeak hs hs' A L n f z‖ ≤ P*(C*Real.exp R)*‖x‖ ∧
-    (R ≤ 1 → 16*R*C ≤ 1 → ‖J * symPeak hs hs' A L n f z - ((-P:ℝ):ℂ)*x‖ ≤ P/4*‖x‖)
+    (R ≤ 1 → 16*R*C ≤ 1 → ‖J * symPeak hs hs' A L n f z - ((e*P:ℝ):ℂ)*x‖ ≤ P/4*‖x‖)
   rw [heq, norm_mul _ x, ← sub_mul, norm_mul _ x]
   exact ⟨mul_le_mul_of_nonneg_right (hT.1.trans_eq (mul_comm _ _)) (norm_nonneg _),
     fun h₁ h₂ => mul_le_mul_of_nonneg_right (hT.2 h₁ h₂) (norm_nonneg _)⟩

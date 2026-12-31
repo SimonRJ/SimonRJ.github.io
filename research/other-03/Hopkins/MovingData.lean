@@ -25,10 +25,16 @@ structure MovingSignData (x : ℕ → ℝ) (q L j : ℕ) (u v : ℝ)
     ((z i).re / ‖z i‖) (z i)
   rightPeak : ∀ᶠ i in atTop, PeakWitness (movingPhase q L j m f i) (movingSecond q L j m i)
     ((w i).re / ‖w i‖) (w i)
-  negative : d < 0
+  sign : 0 < d * (chebU u (L-1) * chebCube v (L-3))
   value : limitingMultiplier x q L j a b = (d:ℂ)
   limit : Tendsto (fun i => columnMultiplier (f i) q L j (m i) (z i) (w i)) atTop (𝓝 (d:ℂ))
   eventual : ∀ᶠ i in atTop, (columnMultiplier (f i) q L j (m i) (z i) (w i)).im = 0 ∧
-    (columnMultiplier (f i) q L j (m i) (z i) (w i)).re < 0
+    0 < d * (columnMultiplier (f i) q L j (m i) (z i) (w i)).re
+
+theorem MovingSignData.ne_zero {x : ℕ → ℝ} {q L j : ℕ} {u v : ℝ}
+    {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
+    (h : MovingSignData x q L j u v m f a b z w d) : d ≠ 0 := by
+  rintro rfl
+  simpa using h.sign
 
 end Hopkins

@@ -17,13 +17,13 @@ def tcIdeal (A : Layout) (L : ℕ) (f : ℕ → ℕ) (w : Fin 8 → ℂˣ) :=
     (tailAverage A.first A.second L w * tcMain f A.H.length w)
 
 /-- A fixed-dimensional signed estimate and absolute norm bound. -/
-structure TailTest (A : Layout) (L : ℕ) (f : ℕ → ℕ) (a C P : ℝ)
+structure TailTest (A : Layout) (L : ℕ) (f : ℕ → ℕ) (a C e P : ℝ)
     (W : (Fin 8 → ℝ) → Fin 8 → ℂˣ) (K : (Fin 8 → ℝ) → ℂ) : Prop where
   moments : MonomialMoments (cubeMeasure 7) W K
   disk : ∀ᵐ t ∂cubeMeasure 7, ∀ i, ‖(W t i : ℂ)‖ ≤ a
   integrable : Integrable (fun t => K t * tcIdeal A L f (W t)) (cubeMeasure 7)
   absolute : (∫ t, ‖K t * tcIdeal A L f (W t)‖ ∂cubeMeasure 7) ≤ C*P
-  signed : ‖(∫ t, K t * tcIdeal A L f (W t) ∂cubeMeasure 7) - ((-P:ℝ):ℂ)‖ ≤ P/8
+  signed : ‖(∫ t, K t * tcIdeal A L f (W t) ∂cubeMeasure 7) - ((e*P:ℝ):ℂ)‖ ≤ P/8
 
 /-- This is a geometric condition on unscaled nodes, including the
 exception count, without any estimate on an integral. -/
@@ -52,13 +52,13 @@ theorem tc_near_core {b : ℝ} (hb : 1 < b) :
   exact ⟨c,hm,hb₁,hb₂,hV.trans hH,hr,hn⟩
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-  {I T : Ω → ℂ} {P C H : ℝ}
+  {I T : Ω → ℂ} {e P C H : ℝ}
 
 theorem tc_integral_error (hi : Integrable I μ) (ht : Integrable T μ)
-    (ha : (∫ t, ‖I t‖ ∂μ) ≤ C*P) (hs : ‖(∫ t, I t ∂μ) - ((-P:ℝ):ℂ)‖ ≤ P/8)
+    (ha : (∫ t, ‖I t‖ ∂μ) ≤ C*P) (hs : ‖(∫ t, I t ∂μ) - ((e*P:ℝ):ℂ)‖ ≤ P/8)
     (hp : 0 < P) (hH : 0 ≤ H) (he : ∀ᵐ t ∂μ, ∃ E : ℂ, T t = I t * Complex.exp E ∧ ‖E‖ ≤ H) :
     ‖∫ t, T t ∂μ‖ ≤ (C*Real.exp H)*P ∧
-    (H ≤ 1 → 16*H*C ≤ 1 → ‖(∫ t, T t ∂μ) - ((-P:ℝ):ℂ)‖ ≤ P/4) := by
+    (H ≤ 1 → 16*H*C ≤ 1 → ‖(∫ t, T t ∂μ) - ((e*P:ℝ):ℂ)‖ ≤ P/4) := by
   constructor
   · have hb : ∀ᵐ t ∂μ, ‖T t‖ ≤ Real.exp H * ‖I t‖ := by
       filter_upwards [he] with t h

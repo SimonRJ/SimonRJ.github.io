@@ -79,10 +79,10 @@ def saddleTailFactor (A : ℕ → ℝ) (L : ℕ) (z w : ℂ) :=
   balancedInteraction A z w * oppositeSaddles z * oppositeSaddles w ^ 9 *
     (twoCoeff z⁻¹ (conj z)⁻¹ (L-1) * sixCoeff w⁻¹ (conj w)⁻¹ (L-3))
 
-theorem saddle_tail_negative (A : ℕ → ℝ) {L : ℕ} {z w : ℂ}
+theorem saddle_tail_sign (A : ℕ → ℝ) {L : ℕ} {z w : ℂ}
     (hz : 0 < z.im) (hw : 0 < w.im) (hne : z ≠ w)
-    (hneg : chebU (z.re / ‖z‖) (L-1) * chebCube (w.re / ‖w‖) (L-3) < 0) :
-    ∃ c : ℝ, c < 0 ∧ saddleTailFactor A L z w = (c : ℂ) := by
+    (hs : chebU (z.re / ‖z‖) (L-1) * chebCube (w.re / ‖w‖) (L-3) ≠ 0) :
+    ∃ c : ℝ, 0 < c * (chebU (z.re / ‖z‖) (L-1) * chebCube (w.re / ‖w‖) (L-3)) ∧ saddleTailFactor A L z w = (c : ℂ) := by
   have hz' : z ≠ 0 := by
     rintro rfl
     simp at hz
@@ -96,7 +96,9 @@ theorem saddle_tail_negative (A : ℕ → ℝ) {L : ℕ} {z w : ℂ}
   have hq := norm_pos_iff.mpr hw'
   refine ⟨a * b * c^9 * (‖z‖⁻¹ ^ (L-1) * ‖w‖⁻¹ ^ (L-3)) *
     (chebU (z.re / ‖z‖) (L-1) * chebCube (w.re / ‖w‖) (L-3)),
-    mul_neg_of_pos_of_neg (by positivity) hneg,?_⟩
+    ?_,?_⟩
+  · rw [mul_assoc]
+    exact mul_pos (by positivity) (mul_self_pos.mpr hs)
   rw [saddleTailFactor, ea, eb, ec, (inverse_schur_values hz' L).1, (inverse_schur_values hw' L).2]
   simp only [Complex.ofReal_mul, Complex.ofReal_pow]
   ring
@@ -165,18 +167,18 @@ theorem PeakWitness.data {g : ℂ → ℂ} {q u : ℝ} {z : ℂ} (h : PeakWitnes
   obtain ⟨c,hc,_,_,t,ht,rfl,hi,hu,hp,_⟩ := h
   exact ⟨(hc.disk t ⟨ht.1.le,ht.2.le⟩).2,hi,hu,hp.2.2.1⟩
 
-theorem pairAt_tail_negative {q j L : ℕ} (hj : 2 ≤ j) {u v : ℝ} (h : PairAt x q j u v)
-    (hneg : chebU u (L-1) * chebCube v (L-3) < 0) :
+theorem pairAt_tail_sign {q j L : ℕ} (hj : 2 ≤ j) {u v : ℝ} (h : PairAt x q j u v)
+    (hs : chebU u (L-1) * chebCube v (L-3) ≠ 0) :
     ∃ a b : ℂ, PeakWitness (limitPhase x (1 - 1/(j:ℝ))) (q + 1/(j:ℝ)) u a ∧
       PeakWitness (limitPhase x (1 - 1/(j:ℝ))) q v b ∧ a ≠ b ∧
-      ∃ c : ℝ, c < 0 ∧ saddleTailFactor (limitCouplingCoeff x (1 - 1/(j:ℝ))) L a b = (c : ℂ) := by
+      ∃ c : ℝ, 0 < c * (chebU u (L-1) * chebCube v (L-3)) ∧ saddleTailFactor (limitCouplingCoeff x (1 - 1/(j:ℝ))) L a b = (c : ℂ) := by
   obtain ⟨a,ha⟩ := h.1.witness
   obtain ⟨b,hb⟩ := h.2.witness
   obtain ⟨_,ha',hu,hea⟩ := ha.data
   obtain ⟨_,hb',hv,heb⟩ := hb.data
   rw [Complex.ofReal_natCast] at heb
   have hne := cluster_saddles_distinct hj hea heb
-  refine ⟨a,b,ha,hb,hne,saddle_tail_negative _ ha' hb' hne ?_⟩
-  rwa [← hu,← hv]
+  subst hu hv
+  exact ⟨a,b,ha,hb,hne,saddle_tail_sign _ ha' hb' hne hs⟩
 
 end Hopkins

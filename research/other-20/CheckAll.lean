@@ -12,3 +12,7 @@ import SignLaws
 #print axioms SignLaws.alternating_edge
 #check @SignLaws.Hook.some_zeros
 #print axioms SignLaws.Hook.some_zeros
+#check @SignLaws.every_row_share
+#print axioms SignLaws.every_row_share
+#check @SignLaws.every_alternating_share
+#print axioms SignLaws.every_alternating_share

@@ -105,3 +105,59 @@ SignLaws.Hook.some_zeros : ∀ (α β : ℝ),
                                 ↑(Nat.card (ConjClasses (Equiv.Perm (Fin n)))) <
                               β
 'SignLaws.Hook.some_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.every_row_share : ∀ (a : ℝ),
+  0 ≤ a →
+    a ≤ 1 →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ V x x_1,
+              ∃ (_ : Module.Finite ℂ V),
+                ∃ ρ,
+                  IsSimpleModule (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) ρ.asModule ∧
+                    (∀ (g : Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                      ∀ (S : ConjClasses (Equiv.Perm (Fin n)) → Prop),
+                        ((S = fun x => True) ∨
+                            (S = fun C => ∀ (g : Equiv.Perm (Fin n)), ConjClasses.mk g = C → Equiv.Perm.sign g = 1) ∨
+                              S = fun C => ∀ (g : Equiv.Perm (Fin n)), ConjClasses.mk g = C → Equiv.Perm.sign g = -1) →
+                          |↑(Nat.card
+                                        { C //
+                                          S C ∧
+                                            ∀ (g : Equiv.Perm (Fin n)),
+                                              ConjClasses.mk g = C → ((LinearMap.trace ℂ V) (ρ g)).re < 0 }) /
+                                    ↑(Nat.card { C // S C }) -
+                                  a| <
+                              ε ∧
+                            ↑(Nat.card
+                                    { C //
+                                      S C ∧
+                                        ∀ (g : Equiv.Perm (Fin n)),
+                                          ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 }) /
+                                ↑(Nat.card { C // S C }) <
+                              ε
+'SignLaws.every_row_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.every_alternating_share : ∀ (a : ℝ),
+  0 ≤ a →
+    a ≤ 1 →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ V x x_1,
+              ∃ (_ : Module.Finite ℂ V),
+                ∃ ρ,
+                  IsSimpleModule (MonoidAlgebra ℂ ↥(alternatingGroup (Fin n))) ρ.asModule ∧
+                    (∀ (g : ↥(alternatingGroup (Fin n))), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                      |↑(Nat.card
+                                    { C //
+                                      ∀ (g : ↥(alternatingGroup (Fin n))),
+                                        ConjClasses.mk g = C → ((LinearMap.trace ℂ V) (ρ g)).re < 0 }) /
+                                ↑(Nat.card (ConjClasses ↥(alternatingGroup (Fin n)))) -
+                              a| <
+                          ε ∧
+                        ↑(Nat.card
+                                { C //
+                                  ∀ (g : ↥(alternatingGroup (Fin n))),
+                                    ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 }) /
+                            ↑(Nat.card (ConjClasses ↥(alternatingGroup (Fin n)))) <
+                          ε
+'SignLaws.every_alternating_share' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -14,7 +14,7 @@ variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : 
   {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
 
 def tcTarget (q L j n : ℕ) (f : ℕ → ℕ) (z w : ℂ) : ℝ :=
-  -(leadingScale q L j n f z w * (columnMultiplier f q L j n z w).re)
+  leadingScale q L j n f z w * |(columnMultiplier f q L j n z w).re|
 
 theorem tc_target_lower (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     (hm : StrictMono m) (hl : ProfileLimit (rootScale Limit.alpha) x m f)
@@ -22,21 +22,21 @@ theorem tc_target_lower (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     ∃ D > 0, ∀ᶠ i in atTop, Real.exp (-D * paperRank q L j (m i)) ≤
       tcTarget q L j (m i) (f i) (z i) (w i) := by
   obtain ⟨X,hX,hx⟩ := leadingScale_lower hq hL hj hm hl h
-  have hd := h.negative
-  have ht : Tendsto (fun i => (columnMultiplier (f i) q L j (m i) (z i) (w i)).re)
-      atTop (𝓝 d) := by
+  have hd := abs_pos.mpr h.ne_zero
+  have ht : Tendsto (fun i => |(columnMultiplier (f i) q L j (m i) (z i) (w i)).re|)
+      atTop (𝓝 |d|) := by
     simpa only [Function.comp_def,Complex.ofReal_re] using
-      (Complex.continuous_re.continuousAt.tendsto.comp h.limit)
+      (Complex.continuous_re.continuousAt.tendsto.comp h.limit).abs
   have hr := (paper_layout_rank_grows q hq L hL j hj).comp hm.tendsto_atTop
   have he : Tendsto (fun i => Real.exp (-(paperRank q L j (m i):ℝ))) atTop (𝓝 0) :=
     Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_natCast_atTop_atTop.comp hr)
   refine ⟨X+1,by positivity,?_⟩
-  filter_upwards [hx,ht.eventually_lt_const (show d < d/2 by linarith),
-    he.eventually_lt_const (show (0:ℝ) < -d/2 by linarith)] with i hi hbi hei
+  filter_upwards [hx,ht.eventually_const_lt (show |d|/2 < |d| by linarith),
+    he.eventually_lt_const (show (0:ℝ) < |d|/2 by linarith)] with i hi hbi hei
   rw [show -(X+1)*(paperRank q L j (m i):ℝ) =
     -X*paperRank q L j (m i) + -(paperRank q L j (m i):ℝ) by ring,
-    Real.exp_add,tcTarget,← mul_neg]
-  exact mul_le_mul hi (hei.le.trans (by linarith only [hbi])) (Real.exp_pos _).le
+    Real.exp_add,tcTarget]
+  exact mul_le_mul hi (hei.le.trans hbi.le) (Real.exp_pos _).le
     ((Real.exp_pos _).le.trans hi)
 
 theorem tc_column_cap (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)

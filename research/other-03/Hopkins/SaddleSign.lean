@@ -114,15 +114,15 @@ theorem paper_multiplier_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
 /-- This theorem covers the balanced multiplier, not the integral itself.
 The degrees and nodes in the last conclusion are allowed to vary. -/
 theorem pairAt_signed_multiplier {q j L : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    {u v : ℝ} (h : PairAt x q j u v) (hneg : chebU u (L-1) * chebCube v (L-3) < 0) :
+    {u v : ℝ} (h : PairAt x q j u v) (hs : chebU u (L-1) * chebCube v (L-3) ≠ 0) :
     ∃ a b : ℂ, PeakWitness (limitPhase x (1 - 1/(j:ℝ))) (q + 1/(j:ℝ)) u a ∧
       PeakWitness (limitPhase x (1 - 1/(j:ℝ))) q v b ∧ a ≠ b ∧
-      ∃ c : ℝ, c < 0 ∧ limitingMultiplier x q L j a b = (c : ℂ) ∧
+      ∃ c : ℝ, 0 < c * (chebU u (L-1) * chebCube v (L-3)) ∧ limitingMultiplier x q L j a b = (c : ℂ) ∧
       ∀ {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}, StrictMono m →
         ProfileLimit (rootScale OPAC038.Limit.alpha) x m f →
         ∀ {z w : ℕ → ℂ}, Tendsto z atTop (𝓝 a) → Tendsto w atTop (𝓝 b) →
         Tendsto (fun i => columnMultiplier (f i) q L j (m i) (z i) (w i)) atTop (𝓝 (c : ℂ)) := by
-  obtain ⟨a,b,ha,hb,hne,c,hc,he⟩ := pairAt_tail_negative hj h hneg
+  obtain ⟨a,b,ha,hb,hne,c,hc,he⟩ := pairAt_tail_sign hj h hs
   let g := limitPhase x (1-1/(j:ℝ))
   let d := ‖saddleBeta g (q+1/(j:ℝ)) a‖⁻¹ * ‖saddleBeta g q b‖⁻¹ ^ 9
   have hd : 0 < d :=
@@ -130,7 +130,7 @@ theorem pairAt_signed_multiplier {q j L : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj
       (pow_pos (inv_pos.mpr (norm_pos_iff.mpr (hb.beta_ne h.2.1))) 9)
   have hval : limitingMultiplier x q L j a b = ((d*c : ℝ) : ℂ) := by
     rw [limitingMultiplier, signedMultiplier, he, Complex.ofReal_mul d c]
-  refine ⟨a,b,ha,hb,hne,d*c,mul_neg_of_pos_of_neg hd hc,hval,?_⟩
+  refine ⟨a,b,ha,hb,hne,d*c,by rw [mul_assoc]; exact mul_pos hd hc,hval,?_⟩
   intro m f hm hf z w hz hw
   rw [← hval]
   exact paper_multiplier_limit q hq L hL j hj hm hf h ha hb hz hw

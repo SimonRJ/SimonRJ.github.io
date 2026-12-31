@@ -20,7 +20,7 @@ def TailEstimate : Prop :=
       ∀ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ),
         MovingSignData x q L j u v m f a b z w d →
         ∃ ρ C : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ 1 ≤ C ∧ ∀ᶠ i in atTop,
-          ∃ W K, TailTest (atLayout q L j (m i)) L (f i) ρ C
+          ∃ W K, TailTest (atLayout q L j (m i)) L (f i) ρ C (d/|d|)
             (tcTarget q L j (m i) (f i) (z i) (w i)) W K
 
 theorem frequent_margin_of_separate (hc : CoreEstimate) (ht : TailEstimate)
@@ -58,8 +58,8 @@ theorem frequent_margin_of_separate (hc : CoreEstimate) (ht : TailEstimate)
 theorem fixed_margin_of_separate (hc : CoreEstimate) (ht : TailEstimate) : FixedMargin := by
   intro q hq L hL j hj
   refine Eventually.of_forall ?_
-  intro ω u v h hneg m hm f hf hp hl
-  obtain ⟨a,b,z,w,d,hs⟩ := moving_signed_multiplier hq hL hj h hneg hm hl
+  intro ω u v h hne m hm f hf hp hl
+  obtain ⟨a,b,z,w,d,hs⟩ := moving_signed_multiplier hq hL hj h hne hm hl
   exact ⟨a,b,z,w,d,hs,frequent_margin_of_separate hc ht hq hL hj hm hf hp hl hs⟩
 
 theorem trace_limit_of_separate (hc : CoreEstimate) (ht : TailEstimate) :

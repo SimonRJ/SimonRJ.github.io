@@ -32,28 +32,29 @@ theorem signed_multiplier_real (A : ℕ → ℝ) (g : ℂ → ℂ) (p q : ℝ)
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}
 
 theorem moving_signed_multiplier {q j L : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    {u v : ℝ} (h : PairAt x q j u v) (hneg : chebU u (L-1) * chebCube v (L-3) < 0)
+    {u v : ℝ} (h : PairAt x q j u v) (hs : chebU u (L-1) * chebCube v (L-3) ≠ 0)
     (hm : StrictMono m) (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f) :
     ∃ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ), MovingSignData x q L j u v m f a b z w d := by
-  obtain ⟨a,b,ha,hb,hne,d,hd,he,ht⟩ := pairAt_signed_multiplier hq hL hj h hneg
+  obtain ⟨a,b,ha,hb,hne,d,hd,he,ht⟩ := pairAt_signed_multiplier hq hL hj h hs
   have hq' : 0 < (q:ℝ) := Nat.cast_pos.mpr hq
   have hj' : (1:ℝ) < j := Nat.one_lt_cast.mpr hj
   have hγ := sub_pos.mpr ((div_lt_one (zero_lt_one.trans hj')).mpr hj')
   have hp := phase_analytic (r := fun i => (paperRank q L j (m i) : ℝ)) hf hγ
     ((paper_layout_scale q hq L hL j hj).comp hm.tendsto_atTop)
   have hu := paper_phase_limit q hq L hL j hj hm hf
-  have hs : ∀ᶠ i in atTop, ∀ y ∈ Metric.ball (0:ℂ) 1,
+  have hsy : ∀ᶠ i in atTop, ∀ y ∈ Metric.ball (0:ℂ) 1,
       movingPhase q L j m f i (conj y) = conj (movingPhase q L j m f i y) :=
     Eventually.of_forall fun _ _ _ => phaseSeries_conj _ _
   obtain ⟨hr,hr'⟩ := paper_layout_ratios q hq L hL j hj
   obtain ⟨z,hz,hzp⟩ := ha.persist (Q := movingFirst q L j m) (G := movingPhase q L j m f)
-    (by positivity) hp.1 hp.2 hu hs (hr.comp hm.tendsto_atTop)
+    (by positivity) hp.1 hp.2 hu hsy (hr.comp hm.tendsto_atTop)
   obtain ⟨w,hw,hwp⟩ := hb.persist (Q := movingSecond q L j m) (G := movingPhase q L j m f)
-    hq' hp.1 hp.2 hu hs (hr'.comp hm.tendsto_atTop)
+    hq' hp.1 hp.2 hu hsy (hr'.comp hm.tendsto_atTop)
   have hlim := ht hm hf hz hw
   refine ⟨a,b,z,w,d,ha,hb,hne,hz,hw,hzp,hwp,hd,he,hlim,?_⟩
-  have hd' : (d : ℂ).re < 0 := by rwa [Complex.ofReal_re]
-  have hv := ((Complex.continuous_re.tendsto (d : ℂ)).comp hlim).eventually_lt_const hd'
+  have d0 : d ≠ 0 := by rintro rfl; simp at hd
+  have hv := (((Complex.continuous_re.tendsto (d : ℂ)).comp hlim).const_mul d).eventually_const_lt
+    (show 0 < d * (d : ℂ).re from mul_self_pos.mpr d0)
   have hne' := (hz.sub hw).norm.eventually_const_lt (norm_pos_iff.mpr (sub_ne_zero.mpr hne))
   filter_upwards [hzp,hwp,hv,hne'] with i hi hi' hrn hn
   exact ⟨signed_multiplier_real _ _ _ _ _ hi.data.2.1 hi'.data.2.1

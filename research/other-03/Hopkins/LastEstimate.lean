@@ -57,10 +57,9 @@ def IntegralComparison : Prop :=
 
 theorem sign_from_comparison (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     (hm : StrictMono m) (h : MovingSignData x q L j u v m f a b z w d)
-    (hc : AlongPeaks h) :
+    (hc : AlongPeaks h) (hd : d < 0) :
     ∀ᶠ i in atTop, Character.value (m i) (actualRow q L j (m i)) (f i) < 0 := by
   obtain ⟨Z,J,hc⟩ := hc
-  have hd := h.negative
   let ε := -d / 8
   have hp : 0 < ε := by unfold ε; linarith
   have ht : Tendsto (fun i => (columnMultiplier (f i) q L j (m i) (z i) (w i)).re)
@@ -81,8 +80,9 @@ theorem cluster_sign_of_comparison (hc : IntegralComparison) : ClusterSignStatem
   intro q hq L hL j hj
   filter_upwards [hc q hq L hL j hj] with ω he
   intro u v h hneg m hm f hf ht hl
-  obtain ⟨a,b,z,w,d,hs⟩ := moving_signed_multiplier hq hL hj h hneg hm hl
+  obtain ⟨a,b,z,w,d,hs⟩ := moving_signed_multiplier hq hL hj h hneg.ne hm hl
   exact sign_from_comparison hq hL hj hm hs (he u v h hneg m hm f hf ht hl a b z w d hs)
+    (neg_of_mul_pos_left hs.sign hneg.le)
 
 /-- A conditional statement for one deterministic triple and all large degrees. -/
 theorem rows_from_estimates (ho : PathOscillation) (hj : JoinContours)
