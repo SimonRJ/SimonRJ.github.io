@@ -3,13 +3,15 @@
   'use strict';
   const evidence = /* verification-data */
 {
-  "commit": "62e2683d7517cef15dda3003cea635534ccd4fc5",
+  "run": 52924296469,
+  "commit": "7cca5498d587665878d574798938cb38ee7c4550",
   "projects": {
     "opac-005": {
-      "completed": "2026-12-20T02:47:27Z",
-      "viewer": "77daa703825ec9fd41316283e2bdf7387158e022",
-      "root": "opac-005",
-      "tree": "aedf5b52ec53eb97d0a2067ef29c680dd9dea2f3",
+      "job": 163851581141,
+      "completed": "2026-12-31T07:35:41Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-005",
+      "tree": "634f857e6a9bf4d5b92a26e2947fcd2ef4e63ca5",
       "count": 2,
       "output": [
         "'Opac005.opac005_fixed_bg_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -17,10 +19,11 @@
       ]
     },
     "opac-006": {
-      "completed": "2026-12-20T02:46:55Z",
-      "viewer": "25a5d9595ae1d2b7fcd430bea167d3c4af4592ae",
-      "root": "opac-006",
-      "tree": "d674a0bf0f1b13214efc6e5ef46e0f61eb52919c",
+      "job": 163851581192,
+      "completed": "2026-12-31T07:35:23Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-006",
+      "tree": "f5d2ab362c0cce2d1a0291f644e2ad402c4dbea2",
       "count": 2,
       "output": [
         "'ChipFiring.opac006' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -28,10 +31,11 @@
       ]
     },
     "opac-007": {
-      "completed": "2026-12-20T02:46:17Z",
-      "viewer": "677f8036b953042d848d342a24dc589c292e18c5",
-      "root": "opac-007",
-      "tree": "b124c773b8abb8194967fa5d5ce9fbff5bc59e84",
+      "job": 163851581173,
+      "completed": "2026-12-31T07:35:30Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-007",
+      "tree": "8ece503ce8d75dee9d47755c9047cdd3bd9de31b",
       "count": 2,
       "output": [
         "'ChipFiring.opac007' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -39,10 +43,11 @@
       ]
     },
     "opac-009": {
-      "completed": "2026-12-20T02:46:41Z",
-      "viewer": "a567eb66c8bd37bdc0638f8b085c1a39935466af",
-      "root": "opac-009",
-      "tree": "fc5506e8245308642dd106672b7efd98de59a4e1",
+      "job": 163851580691,
+      "completed": "2026-12-31T07:35:17Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-009",
+      "tree": "0b87f614e0a7c9ffe97e7d1f3acfed634ed79bab",
       "count": 2,
       "output": [
         "'SchurCone.opac009' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -50,24 +55,23 @@
       ]
     },
     "opac-021": {
-      "completed": "2026-12-23T23:56:52Z",
-      "viewer": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
-      "root": "opac-021",
-      "tree": "a4af6fe0b90e98051278664dca2738f1f6c8b284",
+      "job": 163851581021,
+      "completed": "2026-12-31T07:35:32Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-021",
+      "tree": "640f61f10caee45eaeed9e365c63fa5d07033b2a",
       "dependsOn": "OPAC-022",
-      "run": 51467916217,
-      "job": 159049429326,
-      "commit": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
       "count": 1,
       "output": [
         "'opac021_localized_greene' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     "opac-022": {
-      "completed": "2026-12-20T02:46:36Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
-      "root": "opac-022",
-      "tree": "14d2ed1eebfa1b1bf6307981bd82d60f0086dc85",
+      "job": 163851581086,
+      "completed": "2026-12-31T07:35:22Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-022",
+      "tree": "08c0a5428c664707220ebdc50c8dc12f1390f84b",
       "count": 3,
       "output": [
         "'GreeneKleitman.opac022' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -76,10 +80,11 @@
       ]
     },
     "opac-034": {
-      "completed": "2026-12-20T02:47:04Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
-      "root": "opac-034",
-      "tree": "cbc088ee827b95350c6e7220e10a0b55917a50f0",
+      "job": 163851581053,
+      "completed": "2026-12-31T07:35:34Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-034",
+      "tree": "4a88b9b87512fc92e8f3ccb1f4766e884f2bc30e",
       "count": 2,
       "output": [
         "'Banff.banff_eq_banff'' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -87,24 +92,23 @@
       ]
     },
     "opac-035": {
-      "completed": "2026-12-23T23:56:35Z",
-      "viewer": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
-      "root": "opac-035",
-      "tree": "10423a974985e55738bc8e56b40834098a8f514b",
+      "job": 163851581050,
+      "completed": "2026-12-31T07:35:21Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-035",
+      "tree": "8a78f9980e898dca965648a70055a4910525fc86",
       "dependsOn": "OPAC-034",
-      "run": 51467916217,
-      "job": 159049429176,
-      "commit": "9720727bdec9300e8b10dc3da68acc434be9a0ca",
       "count": 1,
       "output": [
         "'opac035_banff_subset_classP' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     "opac-038": {
-      "completed": "2026-12-20T03:11:54Z",
-      "viewer": "0280928e8dd6e94cc49794157d8a4ac0c5061610",
-      "root": "opac-038/lean",
-      "tree": "0e9d379b8bc710e785e09afc6f4eb804593a711d",
+      "job": 163851581093,
+      "completed": "2026-12-31T07:59:59Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/opac-038/lean",
+      "tree": "761263a37734b309318ca2b2a4ae048b13e199a6",
       "count": 43,
       "output": [
         "'OPAC038.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -154,20 +158,22 @@
       "replay": "Project modules 726, safe constants 17574, theorem entries 13664, skipped partial or unsafe declarations 2226\nStatement of OPAC038.unbounded_irreducible uses only upstream symbols.\nStatement of OPAC038.unbounded_margin uses only upstream symbols.\nStatement of OPAC038.unbounded_miller uses only upstream symbols.\nStatement of OPAC038.unbounded_parity_standard uses only upstream symbols.\nStatement of OPAC038.eventual_raw_and_miller uses only upstream symbols.\nStatement of OPAC038.eventual_nonlinear_parity uses only upstream symbols.\nStatement of OPAC038.eventual_trace_limits uses only upstream symbols.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "stanley-05": {
-      "completed": "2026-12-20T02:54:42Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
-      "root": "stanley-05/project",
-      "tree": "2d4f1c09961126dc079ed334ed927c7931644e2f",
+      "job": 163851581236,
+      "completed": "2026-12-31T07:44:48Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/stanley-05/project",
+      "tree": "05c5920d4a8e7340d70a82da72026503c0b0f37c",
       "count": 1,
       "output": [
         "'Stanley05.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     "stanley-06": {
-      "completed": "2026-12-20T02:49:35Z",
-      "viewer": "9fee8259b346e217e450aeed337204815e97b9d4",
-      "root": "stanley-06",
-      "tree": "8a6d260349790c79823b3a1341be2dc96553f0fe",
+      "job": 163851581112,
+      "completed": "2026-12-31T07:38:05Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/stanley-06",
+      "tree": "51794174a0d5ed80e992bb03114c70fab78b1dad",
       "count": 4,
       "output": [
         "'Stanley06.stanley06' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -177,20 +183,22 @@
       ]
     },
     "stanley-20": {
-      "completed": "2026-12-20T02:47:25Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
-      "root": "stanley-20/project",
-      "tree": "97d05f90f90fcd378cd301c7abf1706de6edcfa7",
+      "job": 163851580963,
+      "completed": "2026-12-31T07:38:31Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/stanley-20/project",
+      "tree": "3ad55443ac4cf94ebf194a08ba35e87a3635daf8",
       "count": 1,
       "output": [
         "'Stanley20.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
     "stanley-22": {
-      "completed": "2026-12-20T02:46:05Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
-      "root": "stanley-22/lean",
-      "tree": "25d9e21ca47533a2dd18d1a8891fd871350dad8c",
+      "job": 163851581282,
+      "completed": "2026-12-31T07:37:36Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/stanley-22/lean",
+      "tree": "3a6624dffa42b8d9ad454d95de7f58052f5dc166",
       "count": 18,
       "output": [
         "'Stanley22.line_simple' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -215,10 +223,11 @@
       "replay": "Project modules 9, safe constants 164, theorem entries 103, skipped partial or unsafe declarations 212\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "stanley-24": {
-      "completed": "2026-12-20T02:48:23Z",
-      "viewer": "b3f32f37d6d9c642b4768502a5db3cf4b24e6961",
-      "root": "stanley-24",
-      "tree": "f76f7035b78a025b674e073d7f7c6e9472ff4638",
+      "job": 163851580980,
+      "completed": "2026-12-31T07:37:27Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/stanley-24",
+      "tree": "b7fedd460b1b04d4e2cba429e7786c03f0c11d12",
       "count": 3,
       "output": [
         "'Stanley24.stableOn_columnPoly_of_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -227,10 +236,11 @@
       ]
     },
     "other-01": {
-      "completed": "2026-12-20T02:48:34Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
-      "root": "other-01/lean",
-      "tree": "d66315d2f18624db8f1f03bc493740c4fc7dcde3",
+      "job": 163851581143,
+      "completed": "2026-12-31T07:35:36Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/other-01/lean",
+      "tree": "4846ad0e9c0a77ae6747f4b92fe60c3b66108490",
       "count": 12,
       "output": [
         "'Miura.diam_flipGraph' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -248,13 +258,11 @@
       ]
     },
     "other-02": {
-      "completed": "2026-12-30T12:00:40Z",
-      "viewer": "21111b76e0bdea6a86f7ff6a81c2b8e998c055cf",
-      "root": "other-02/lean",
-      "tree": "f2b09108fdf52cd76b1114e84012d993b36634f9",
-      "run": 52744250190,
-      "job": 163244886336,
-      "commit": "21111b76e0bdea6a86f7ff6a81c2b8e998c055cf",
+      "job": 163851581095,
+      "completed": "2026-12-31T07:43:53Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/other-02/lean",
+      "tree": "35fb9b84b49b46ea9b85bdeeae2473dd69e206a9",
       "count": 16,
       "output": [
         "'Miura8.degree_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -276,13 +284,11 @@
       ]
     },
     "other-03": {
-      "job": 163656964492,
-      "run": 52865323432,
-      "commit": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
-      "completed": "2026-12-31T00:19:33Z",
-      "viewer": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
-      "root": "other-03",
-      "tree": "576fbf6be4c280a055197d95cfee40040034ba98",
+      "job": 163851581073,
+      "completed": "2026-12-31T08:14:17Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/other-03",
+      "tree": "004b0940c7895399957996a514ddd663d324ba39",
       "dependsOn": "Other-04",
       "count": 7,
       "output": [
@@ -297,13 +303,11 @@
       "replay": "Project modules 1312, safe constants 20837, theorem entries 16030, skipped partial or unsafe declarations 3336\nStatement of Hopkins.Standard.negative uses only upstream symbols.\nStatement of Hopkins.Standard.vanishing uses only upstream symbols.\nFinal theorem Hopkins.Standard.negative is part of the replay.\nFinal theorem Hopkins.Standard.vanishing is part of the replay.\nFinal theorem Hopkins.trace_limit is part of the replay.\nFinal theorem Hopkins.trace_supremum is part of the replay.\nFinal theorem Hopkins.trace_exceeds is part of the replay.\nFinal theorem Hopkins.pattern_estimate is part of the replay.\nFinal theorem Hopkins.Zeros.maximum_limit is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "other-04": {
-      "job": 163656964928,
-      "run": 52865323432,
-      "commit": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
-      "completed": "2026-12-31T00:18:26Z",
-      "viewer": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
-      "root": "other-04",
-      "tree": "ffc396b5cfb4dbb2bb27b3735cbaac8dc47c5b05",
+      "job": 163851581038,
+      "completed": "2026-12-31T08:16:51Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/other-04",
+      "tree": "51643151ab2f0dac5721d39dd248ac09c8e83a59",
       "dependsOn": "OPAC-038",
       "count": 5,
       "output": [
@@ -316,15 +320,12 @@
       "replay": "Project modules 1076, safe constants 18198, theorem entries 13888, skipped partial or unsafe declarations 2921\nFinal theorem Contour.AllRatios.proposition_two is part of the replay.\nFinal theorem OPAC038.Limit.comparison_every_ratio is part of the replay.\nFinal theorem OPAC038.Limit.negative_limit is part of the replay.\nFinal theorem OPAC038.Limit.zero_limit is part of the replay.\nFinal theorem OPAC038.Limit.maximum_bound is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "other-20": {
-      "job": 163804466269,
-      "run": 52909872246,
-      "commit": "cc8384679a7517ceec5505f6903599525211f237",
-      "completed": "2026-12-31T06:23:18Z",
-      "viewer": "cc8384679a7517ceec5505f6903599525211f237",
-      "root": "other-20",
-      "tree": "59a4adbfdc7d95fc8c387277bdbff92f353171f6",
+      "job": 163851581225,
+      "completed": "2026-12-31T08:13:03Z",
+      "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
+      "root": "research/other-20",
+      "tree": "9d2307c4c6a91e4236a05204e96bd726dd71a0c5",
       "dependsOn": "Other-03",
-      "dependsTree": "35dcfeae37aa311fe1fd5851c2d9d1d33e67714a",
       "count": 4,
       "output": [
         "'SignLaws.odd_column' depends on axioms: [propext, Classical.choice, Quot.sound]",

@@ -100,7 +100,7 @@ def validate(data, cat):
 
 def snapshot(run, jobs, cat):
     require(run['path'] == '.github/workflows/lean.yml' and run['event'] == 'push'
-            and run['head_branch'] == 'main' and run['head_repository']['full_name'] == REPO
+            and run['head_branch'] == 'main' and run['head_repository']['full_name'].lower() == REPO.lower()
             and run['conclusion'] == 'success', 'Expected successful proof workflow on main')
     sha = run['head_sha']
     subprocess.check_call(['git', '-C', str(ROOT), 'cat-file', '-e', sha + '^{commit}'])
