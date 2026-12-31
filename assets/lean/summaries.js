@@ -492,7 +492,7 @@ window.LEAN_SUMMARIES = {
 {
 "name": "trace_supremum",
 "file": "Hopkins/ContourPattern.lean",
-"line": 549
+"line": 568
 },
 {
 "name": "maximum_limit",
@@ -502,7 +502,7 @@ window.LEAN_SUMMARIES = {
 {
 "name": "pattern_estimate",
 "file": "Hopkins/ContourPattern.lean",
-"line": 486
+"line": 502
 }
 ],
 "file": "Hopkins/ContourPattern.lean",
@@ -521,7 +521,7 @@ window.LEAN_SUMMARIES = {
 "The proof gives no number n from which a share such as 60% is reached.",
 "It does not say which row is the most negative one for a given n."
 ],
-"line": 543,
+"line": 560,
 "code": "theorem trace_limit : Tendsto traceMaximum atTop (nhds 1)\n\ntheorem trace_supremum :\n    IsLUB degreeMaxima 1 ∧ sSup degreeMaxima = 1 ∧ 1 ∉ degreeMaxima"
 },
 "other-04": {
@@ -545,7 +545,7 @@ window.LEAN_SUMMARIES = {
 {
 "name": "proposition_two",
 "file": "Contour/AllRatios.lean",
-"line": 281
+"line": 420
 }
 ],
 "file": "Contour/Consequences.lean",
@@ -573,7 +573,17 @@ window.LEAN_SUMMARIES = {
 {
 "name": "every_alternating_share",
 "file": "SignLaws/Full.lean",
-"line": 367
+"line": 368
+},
+{
+"name": "every_wreath_share",
+"file": "SignLaws/EvenSigned.lean",
+"line": 402
+},
+{
+"name": "every_even_signed_share",
+"file": "SignLaws/EvenSigned.lean",
+"line": 422
 },
 {
 "name": "some_zeros",
@@ -612,7 +622,7 @@ window.LEAN_SUMMARIES = {
 }
 ],
 "file": "SignLaws/Full.lean",
-"label": "Theorems 1.1, 1.6 and 1.8 and parts of Theorems 1.2 and 1.3 of the paper",
+"label": "Theorems 1.1 to 1.4, 1.6 and 1.8 and Corollary 1.5 of the paper",
 "setup": [
 "Let $V$ run through the irreducible complex representations of the symmetric group $S_n$. Count the conjugacy classes on which the trace of $V$ is negative, and those on which it is zero, and divide by the number of all classes."
 ],
@@ -628,15 +638,15 @@ window.LEAN_SUMMARIES = {
 "Columns with one long cycle of even length: the limit of the share of zeros, which can be every number from 0 to 1. The two signs are balanced.",
 "Columns with a fixed list of cycles and many fixed points: the limits of the shares of positive and negative entries, with almost no zeros. If all these cycles are odd, almost every entry is positive.",
 "The free cumulants of the limit shape: zero for odd index, positive for even index, with their generating function.",
-"Wreath products and the Weyl groups of types B and D: for every large n a row that is almost entirely zero."
+"Wreath products and the Weyl groups of types B and D: again every share of negative entries from 0 to 1 with almost no zeros, and a row that is almost entirely zero, for every large n."
 ],
 "outside": [
 "The problem is open, and this project proves only a part of the paper.",
-"The other shares for wreath products and for the Weyl groups and the formula for size and sign are proved in the paper only.",
+"The general formula for size and sign (Theorem 3.1) is proved in the paper only.",
 "The proof gives no number n from which a given share is reached.",
 "It does not say where the limit inside the triangle lies."
 ],
-"line": 352,
+"line": 353,
 "code": "theorem every_row_share (a : ℝ) (h0 : 0 ≤ a) (h1 : a ≤ 1) (ε : ℝ) (hε : 0 < ε) :\n    ∀ᶠ n : ℕ in atTop, ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V)\n        (_ : Module.Finite ℂ V) (ρ : Representation ℂ (Perm (Fin n)) V),\n      IsSimpleModule (MonoidAlgebra ℂ (Perm (Fin n))) ρ.asModule ∧\n      (∀ g, (LinearMap.trace ℂ V (ρ g)).im = 0) ∧\n      ∀ S : ConjClasses (Perm (Fin n)) → Prop,\n        S = (fun _ => True) ∨ S = (fun C => ∀ g, ConjClasses.mk g = C → sign g = 1) ∨\n          S = (fun C => ∀ g, ConjClasses.mk g = C → sign g = -1) →\n        |(Nat.card {C // S C ∧ ∀ g, ConjClasses.mk g = C →\n            (LinearMap.trace ℂ V (ρ g)).re < 0} : ℝ)/Nat.card {C // S C} - a| < ε ∧\n        (Nat.card {C // S C ∧ ∀ g, ConjClasses.mk g = C →\n            LinearMap.trace ℂ V (ρ g) = 0} : ℝ)/Nat.card {C // S C} < ε"
 },
 "other-05": {

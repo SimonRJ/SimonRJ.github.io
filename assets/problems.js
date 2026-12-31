@@ -9250,7 +9250,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Both limits in Lean 4",
-"meta": "250 Lean files · Complete · Uses Other-04",
+"meta": "251 Lean files · Complete · Uses Other-04",
 "href": "lean/#other-03",
 "state": "available",
 "also": [
@@ -12923,7 +12923,7 @@ window.PROBLEMS = [
 "topic": "Characters of Sₙ",
 "status": "partial",
 "label": "Partial",
-"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros, and some limit of rows has a real share of plus, zero and minus. The exact limits of such rows, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked the rows without zeros for the symmetric and the alternating groups, the rows with some zeros, a limit with a real share of all three, the odd columns, the columns with one long cycle, the columns with a fixed cycle type and many fixed points, the free cumulants of the limit shape and the rows of almost only zeros for the other groups, but not the rest.",
+"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros, and some limit of rows has a real share of plus, zero and minus. The exact limits of such rows, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked all these limits for rows and columns and for the other groups, the odd columns and the free cumulants of the limit shape. It has not checked the general formula for size and sign.",
 "reviewed": "2026-12-31",
 "lean": false,
 "leanStatus": "progress",
@@ -12954,7 +12954,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Parts of the paper in Lean 4",
-"meta": "86 Lean files · In progress · Uses Other-03",
+"meta": "102 Lean files · In progress · Uses Other-03",
 "href": "lean/#other-20",
 "state": "available",
 "also": [
@@ -13008,7 +13008,7 @@ window.PROBLEMS = [
 ],
 "source": "Simon Watts, 31 December 2026, after questions by Hopkins, Miller and Scheinerman",
 "checked": true,
-"caveat": "The results on rows and columns are in a preprint that has not been peer reviewed. Lean 4 has checked the statement on odd columns, but not the limits for the other columns. It has also checked the whole theorem on rows without zeros for the symmetric and the alternating groups, with every share of negative entries from 0 to 1, and the theorem on rows with some zeros. It has not checked the theorem on a limit inside the triangle, the wreath products and the Weyl groups."
+"caveat": "The results on rows and columns are in a preprint that has not been peer reviewed. Lean 4 has checked the listed limits for the rows and the columns and for the other groups. The statements on the whole table are open."
 },
 "partial": {
 "open": [
@@ -13036,7 +13036,7 @@ window.PROBLEMS = [
 ],
 [
 "The same for alternating groups, the Weyl groups of types B and D, and wreath products.",
-"Watts, 2026, preprint; the alternating groups are checked in Lean"
+"Watts, 2026, preprint; checked in Lean"
 ],
 [
 "One formula for the size and the sign of the entries in these rows.",
@@ -13044,11 +13044,11 @@ window.PROBLEMS = [
 ],
 [
 "Odd columns are exactly balanced. Fixed cycle types have a limit, 25.1% negative for a 4-cycle and a 2-cycle.",
-"Watts, 2026, preprint"
+"Watts, 2026, preprint; checked in Lean"
 ],
 [
 "Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest.",
-"Watts, 2026, preprint"
+"Watts, 2026, preprint; checked in Lean"
 ],
 [
 "Some rows of hook shape keep between a quarter and three quarters zeros in the limit.",
@@ -13076,7 +13076,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "other-20-partial",
-"src": "/assets/long/other-20-partial.js?v=98d5ffbfc4fe",
+"src": "/assets/long/other-20-partial.js?v=d4fe8cc21de6",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",

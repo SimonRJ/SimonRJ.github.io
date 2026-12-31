@@ -2296,17 +2296,21 @@ Fourth statement | The same choice for the even permutations. |  | plan@lean:2
 = 1m7u65d5t | For all large n the alternating group \mathfrak{A}_n has an irreducibl
 What it says | For all large $n$ the alternating group has such a row, too. |  | split@30
 = 100n0cs20 | Together with (2) this is Theorem 1.2 for the alternating groups (ever
-Which theorem | The first of the three families in Theorem 1.2 is now checked completely. | The other two families are not. | plan@lean:2
+Which theorem | The first of the three families in Theorem 1.2 is now checked completely. | The other two families are in statement (7). | plan@lean:2
 = nbv0s05f | (5) Theorem 1.6: for all large N there are n with N\le n\le2N and an i
 Fifth statement | The theorem about rows with some zeros, complete. | Lean has checked every step of the proof. | plan@lean:3
 = ajllkf76 | (6) Theorem 1.8: there is a \delta>0 such that for infinitely many n t
 Sixth statement | The theorem about a limit inside the triangle, complete. | One number $\delta$ serves for all these $n$. | plan@lean:3
 = h8fgrex | (7) Let G be a finite group and \varepsilon>0 .
 Seventh statement | Take any finite group $G$ and an allowed error. | $G=\{\pm1\}$ gives the signed permutations. | plan@lean:1
-= yra1ck4i | For all large n the group G\wr\mathfrak{S}_n has an irreducible comple
-What it says | For all large $n$ the wreath product has a row that is almost entirely zero, and so has the group of type $D$. |  | plan@lean:1
-= 6x8ou20 | This is the corner (0,1,0) of Theorem 1.2 for these groups (wreath_zer
-One corner only | The other shares for these groups are proved on paper only. |  | plan@lean:1
+= 5kfcfe5b | For all large n the group G\wr\mathfrak{S}_n has an irreducible comple
+Almost only zeros | For all large $n$ the wreath product has a row that is almost entirely zero, and so has the group of type $D$. |  | plan@lean:1
+= 1egbs21i | Moreover let 0\le a\le1 .
+Any share | Now you also choose a share $a$ between 0 and 1. |  | plan@lean:1
+= 1k0396677 | For all large n the group G\wr\mathfrak{S}_n has an irreducible comple
+Every share of minus signs | Some row comes as close to the share $a$ as you like, and almost none of its entries is zero. | $a=0.3$: about 30% minus and 70% plus. | plan@lean:1
+= axq0pg11 | Together this is Theorem 1.2 for these groups.
+The whole theorem | With statements (2) and (4) all of Theorem 1.2 is checked. |  | plan@lean:1
 = 17mk3fz25 | (8) Theorem 1.4: both limits for the columns of one long cycle (odd_lo
 Eighth statement | The theorem about one long cycle, complete. | Odd and even lengths are two separate Lean theorems. | plan@lean:0
 = 1tcqhna5h | (9) Corollary 1.5: for every point of the two segments, every \varepsi
@@ -2339,8 +2343,6 @@ The corner | The row that is almost all zero was checked in an earlier Lean proj
 Axioms and second check | Lean rests on three basic assumptions, and nothing else was assumed. A second run checked the complete proofs again. | | plan@lean:4
 = rr5zvz27 | The code is available at https://github.com/SimonRJ/simonrj.github.io
 The code | The files are public, and anyone can run the check. | | plan@lean:4
-= 1g3llfpv | The other results are not formalised.
-The rest | Everything else was checked by people and AI tools only. | | plan@lean:5
 = 171yrp1r | The formal proof of the sixth statement is shorter than the one in Sec
 A shorter proof | The computer follows a second proof, not the one in Section 9.5. |  | plan@lean:3
 = ys13tj27 | We add 2k parts 1 and 2m parts 2 to a fixed cycle type and move the ho
@@ -2371,8 +2373,26 @@ The curve | At each height above the real axis there is exactly one such point. 
 Only upwards | Walk up the curve and watch this number. Its derivative is positive at every point. | | plan@lean:0
 = 1skfzau1z | It tends to 0 at the lower end of the curve and to a positive multiple
 From 0 to the cumulant | A function that starts at 0 and only grows has a positive limit. So $R_{2j+2}$ is positive. | For $j=1$ the limit is a positive multiple of $R_4=2.7$. | cumulants@4
-= 1lrtsv224 | For these there are only the proofs in this paper, which have not been
-No outside check | Nobody outside this project has checked these proofs yet. | Read them critically. | plan@lean:5
+= 1xpfef34 | The formal proof of the seventh statement uses the partitions with c c
+One colour for each class | A class of the wreath product is a list of $c$ partitions. Read together they are one partition with coloured parts. | $G=\{\pm1\}$ has $c=2$ classes, so there are two colours. | plan@lean:1
+= 4flld91g | The formal estimates of [20, 21] were extended to such partitions.
+More general estimates | The older Lean files treated one colour only. Now they allow any number of colours. |  | plan@lean:1
+= 1u726lk3a | The common law of the multiplicities of all colours is computed from a
+Count, then take the limit | How many lists have at least so many parts of each size and colour? There is an exact answer, and its limit is a product of exponentials. |  | plan@lean:1
+= 1hak7iq14 | For a>\frac12 the rows have two clusters as before.
+Many minus signs | Two clusters give the shares above one half. |  | plan@lean:2
+= la75b73s | For a<\frac12 they have none, and the proportion of negative entries t
+Fewer minus signs | Without clusters the sign depends only on the number of parts 1. It is negative if the mean of $c$ random waiting times is below $\gamma$. | $c=1$ gives the share $1-e^{-\gamma}$. | plan@lean:2
+= 1xs91oi2b | For \gamma\to1 this probability tends to a number that is at least \fr
+Why one half is reached | The mean of $c$ exponential variables lies below its expected value 1 in at least half of all cases. | $c=1$: the probability is $1-1/e\approx0.632$. | plan@lean:2
+= irbsy2i | For W(D_n) the parity of the number of negative cycles is changed by m
+From even to odd | Turn one fixed point from plus to minus. The number of negative cycles changes by one, and the permutation stays the same. So the even half shows the same shares. |  | plan@lean:1
+= 20nwnjx | Theorem 3.1 is not formalised in general.
+What is missing in Lean | The master formula in its full form. |  | plan@lean:5
+= b0z5s41h | Lean has only checked the sign (3.3) for the rows that are used above.
+A part of it | These are the rows without clusters and the two families with two clusters. |  | plan@lean:5
+= 125cr472w | For the general sign formula and for the size (3.4) there is only the 
+No outside check | Nobody outside this project has checked this proof yet. | Read it critically. | plan@lean:5
 = 1afr1u014 | The numerical values are not formalised either.
 Numbers | The tables and simulations come from ordinary programs. | | plan@lean:5
 = 196pqtf10 | block Acknowledgements and use of AI tools
@@ -2427,5 +2447,3 @@ From cycles to sums | Only the sign of the entry matters, so the positive number
 Free the beads | Independent beads are easy to handle. Two integrals put the two conditions back: the number of the beads and the number of the boxes. | | plan@fourier:4
 = 15ivfm52y | By dominated convergence it tends to the characteristic function of a 
 A bell curve in the limit | The integrals converge, so the sums over the beads become Gaussian numbers. | | cloud@0.705
-= 2cza229 | This concerns the proportions a in Theorem 1.2 for the groups other th
-What is missing in Lean | The other shares for wreath products and for the groups of type $B$ and $D$, and the master formula. | | plan@lean:5

@@ -1156,16 +1156,16 @@ window.LEAN_CATALOG = [
 "title": "How negative, or how zero, can a row of the character table be?",
 "problemStatus": "Solved",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/01b257dd8bb81997de4ce7b8e2a7f9d1b6754805/research/other-03",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/ec34999080da6050ab59b586241887ce12d6a87a/research/other-03",
 "base": "../research/other-03/",
-"commit": "01b257dd8bb81997de4ce7b8e2a7f9d1b6754805",
+"commit": "ec34999080da6050ab59b586241887ce12d6a87a",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 1339,
-"defs": 408
+"theorems": 1366,
+"defs": 420
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1184,22 +1184,22 @@ window.LEAN_CATALOG = [
 {
 "name": "Hopkins.trace_limit",
 "file": "Hopkins/ContourPattern.lean",
-"line": 543
+"line": 560
 },
 {
 "name": "Hopkins.trace_supremum",
 "file": "Hopkins/ContourPattern.lean",
-"line": 549
+"line": 568
 },
 {
 "name": "Hopkins.trace_exceeds",
 "file": "Hopkins/ContourPattern.lean",
-"line": 546
+"line": 564
 },
 {
 "name": "Hopkins.pattern_estimate",
 "file": "Hopkins/ContourPattern.lean",
-"line": 486
+"line": 502
 },
 {
 "name": "Hopkins.Zeros.maximum_limit",
@@ -1207,10 +1207,10 @@ window.LEAN_CATALOG = [
 "line": 80
 }
 ],
-"zip": "zips/other-03-01b257d.zip",
-"zipBytes": 2863220,
-"fileCount": 250,
-"lineCount": 25895,
+"zip": "zips/other-03-ec34999.zip",
+"zipBytes": 2875579,
+"fileCount": 251,
+"lineCount": 26221,
 "flagged": []
 },
 {
@@ -1225,16 +1225,16 @@ window.LEAN_CATALOG = [
 "title": "Do Watts’ block rows reach 1 − 1/e negative?",
 "problemStatus": "Solved",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-04",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/7cca5498d587665878d574798938cb38ee7c4550/research/other-04",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/ec34999080da6050ab59b586241887ce12d6a87a/research/other-04",
 "base": "../research/other-04/",
-"commit": "7cca5498d587665878d574798938cb38ee7c4550",
+"commit": "ec34999080da6050ab59b586241887ce12d6a87a",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 2467,
-"defs": 1028
+"theorems": 2498,
+"defs": 1035
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1243,7 +1243,7 @@ window.LEAN_CATALOG = [
 {
 "name": "Contour.AllRatios.proposition_two",
 "file": "Contour/AllRatios.lean",
-"line": 281
+"line": 420
 },
 {
 "name": "OPAC038.Limit.comparison_every_ratio",
@@ -1266,10 +1266,10 @@ window.LEAN_CATALOG = [
 "line": 30
 }
 ],
-"zip": "zips/other-04-7cca549.zip",
-"zipBytes": 2377142,
+"zip": "zips/other-04-ec34999.zip",
+"zipBytes": 2384298,
 "fileCount": 439,
-"lineCount": 48951,
+"lineCount": 49461,
 "flagged": []
 },
 {
@@ -1284,16 +1284,16 @@ window.LEAN_CATALOG = [
 "title": "Which mixes of plus, zero and minus can a character table have?",
 "problemStatus": "Partial",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/2531527f9018826a174cc9f56975c5ffda46d7e2/research/other-20",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/ec34999080da6050ab59b586241887ce12d6a87a/research/other-20",
 "base": "../research/other-20/",
-"commit": "2531527f9018826a174cc9f56975c5ffda46d7e2",
+"commit": "ec34999080da6050ab59b586241887ce12d6a87a",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 1047,
-"defs": 276
+"theorems": 1235,
+"defs": 322
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1332,12 +1332,12 @@ window.LEAN_CATALOG = [
 {
 "name": "SignLaws.every_row_share",
 "file": "SignLaws/Full.lean",
-"line": 352
+"line": 353
 },
 {
 "name": "SignLaws.every_alternating_share",
 "file": "SignLaws/Full.lean",
-"line": 367
+"line": 368
 },
 {
 "name": "SignLaws.shape_cumulants",
@@ -1363,6 +1363,16 @@ window.LEAN_CATALOG = [
 "name": "SignLaws.even_signed_zeros",
 "file": "SignLaws/WreathZero.lean",
 "line": 207
+},
+{
+"name": "SignLaws.every_wreath_share",
+"file": "SignLaws/EvenSigned.lean",
+"line": 402
+},
+{
+"name": "SignLaws.every_even_signed_share",
+"file": "SignLaws/EvenSigned.lean",
+"line": 422
 },
 {
 "name": "SignLaws.odd_long_column",
@@ -1405,10 +1415,10 @@ window.LEAN_CATALOG = [
 "line": 132
 }
 ],
-"zip": "zips/other-20-2531527.zip",
-"zipBytes": 3218060,
-"fileCount": 86,
-"lineCount": 23445,
+"zip": "zips/other-20-ec34999.zip",
+"zipBytes": 3295675,
+"fileCount": 102,
+"lineCount": 27569,
 "flagged": []
 },
 {
