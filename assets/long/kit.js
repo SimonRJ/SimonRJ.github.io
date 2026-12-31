@@ -56,6 +56,7 @@ const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStar
 function longPlayer(panel, f) {
   const total = sum(f.scenes.map(x => x[0])), starts = f.scenes.map((_, i) => sum(f.scenes.slice(0, i).map(x => x[0]))), names = [...new Set(f.scenes.map(x => x[1]))], at = names.map(n => starts[f.scenes.findIndex(x => x[1] === n)]);
   const root = node('div', {class: 'long'}, panel), stage = node('div', {class: 'long-stage'}, root), canvas = node('canvas', {role: 'img', 'aria-label': f.name + '. An animation of ' + Math.round(total / 60) + ' minutes. Its text is under “Read the script”.'}, stage), layer = node('div', {class: 'long-notes'}, stage);
+  if (f.night) root.classList.add('night');     // a dark stage: light text without boxes, see kit.css
   const big = node('button', {type: 'button', class: 'long-big', 'aria-label': 'Play ' + f.name}, stage); big.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 17v30l25-15z" fill="currentColor"/></svg>';
   const row = node('div', {class: 'long-row'}, root), button = (cls, label, text, act) => { const b = node('button', {type: 'button', class: cls, 'aria-label': label}, row, text); b.onclick = act; return b; };
   const play = button('long-go', 'Play', 'Play', () => run(!live)); button('', 'Back 10 seconds', '−10 s', () => seek(t - 10)); button('', 'Forward 10 seconds', '+10 s', () => seek(t + 10));

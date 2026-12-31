@@ -120,9 +120,9 @@ window.PROBLEMS = [
 "id": "ss-01-problem",
 "src": "/assets/long/ss-01-problem.js?v=935f5cfdfa17",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -263,9 +263,9 @@ window.PROBLEMS = [
 "id": "ss-02-problem",
 "src": "/assets/long/ss-02-problem.js?v=05eee56cd8e2",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -411,9 +411,9 @@ window.PROBLEMS = [
 "id": "ss-03-problem",
 "src": "/assets/long/ss-03-problem.js?v=abf4a3365666",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -574,9 +574,9 @@ window.PROBLEMS = [
 "id": "ss-04-problem",
 "src": "/assets/long/ss-04-problem.js?v=c2ee69519b1f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -732,9 +732,9 @@ window.PROBLEMS = [
 "id": "ss-05-problem",
 "src": "/assets/long/ss-05-problem.js?v=766cc7af83e1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -878,9 +878,9 @@ window.PROBLEMS = [
 "id": "ss-06-problem",
 "src": "/assets/long/ss-06-problem.js?v=7aa53b57f090",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -1117,9 +1117,9 @@ window.PROBLEMS = [
 "id": "opac-001-problem",
 "src": "/assets/long/opac-001-problem.js?v=6a84a252b7cc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -1130,9 +1130,9 @@ window.PROBLEMS = [
 "id": "opac-001-solution",
 "src": "/assets/long/opac-001-solution.js?v=b627d97c2d70",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -1312,9 +1312,9 @@ window.PROBLEMS = [
 "id": "opac-002-problem",
 "src": "/assets/long/opac-002-problem.js?v=25862cdb94ba",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -1325,9 +1325,9 @@ window.PROBLEMS = [
 "id": "opac-002-solution",
 "src": "/assets/long/opac-002-solution.js?v=1aa0c0e5b760",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -1436,9 +1436,9 @@ window.PROBLEMS = [
 "id": "opac-003-problem",
 "src": "/assets/long/opac-003-problem.js?v=ab12a4d2e77f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -1449,9 +1449,9 @@ window.PROBLEMS = [
 "id": "opac-003-solution",
 "src": "/assets/long/opac-003-solution.js?v=65e709fb8998",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -1560,9 +1560,9 @@ window.PROBLEMS = [
 "id": "opac-004-problem",
 "src": "/assets/long/opac-004-problem.js?v=406780ebeb19",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -1573,9 +1573,9 @@ window.PROBLEMS = [
 "id": "opac-004-solution",
 "src": "/assets/long/opac-004-solution.js?v=e25e9fc188e0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -1695,9 +1695,9 @@ window.PROBLEMS = [
 "id": "opac-005-problem",
 "src": "/assets/long/opac-005-problem.js?v=0339124ffbb5",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -1708,9 +1708,9 @@ window.PROBLEMS = [
 "id": "opac-005-solution",
 "src": "/assets/long/opac-005-solution.js?v=211aee3b06d0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -1833,9 +1833,9 @@ window.PROBLEMS = [
 "id": "opac-006-problem",
 "src": "/assets/long/opac-006-problem.js?v=4c47a403b374",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -1846,9 +1846,9 @@ window.PROBLEMS = [
 "id": "opac-006-solution",
 "src": "/assets/long/opac-006-solution.js?v=c70360bad8c4",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -1971,9 +1971,9 @@ window.PROBLEMS = [
 "id": "opac-007-problem",
 "src": "/assets/long/opac-007-problem.js?v=8fc90897b8bc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -1984,9 +1984,9 @@ window.PROBLEMS = [
 "id": "opac-007-solution",
 "src": "/assets/long/opac-007-solution.js?v=4e7bff5a6f50",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2090,9 +2090,9 @@ window.PROBLEMS = [
 "id": "opac-008-problem",
 "src": "/assets/long/opac-008-problem.js?v=475b22a7e9ce",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -2103,9 +2103,9 @@ window.PROBLEMS = [
 "id": "opac-008-solution",
 "src": "/assets/long/opac-008-solution.js?v=412233b7114e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2232,9 +2232,9 @@ window.PROBLEMS = [
 "id": "opac-009-problem",
 "src": "/assets/long/opac-009-problem.js?v=2235cef0a1f9",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -2245,9 +2245,9 @@ window.PROBLEMS = [
 "id": "opac-009-solution",
 "src": "/assets/long/opac-009-solution.js?v=f57bbccb8d92",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2326,9 +2326,9 @@ window.PROBLEMS = [
 "id": "opac-010-problem",
 "src": "/assets/long/opac-010-problem.js?v=4a136a126c70",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2441,9 +2441,9 @@ window.PROBLEMS = [
 "id": "opac-011-problem",
 "src": "/assets/long/opac-011-problem.js?v=d06d748332f8",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -2452,9 +2452,9 @@ window.PROBLEMS = [
 "id": "opac-011-partial",
 "src": "/assets/long/opac-011-partial.js?v=61d8b893d179",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2573,9 +2573,9 @@ window.PROBLEMS = [
 "id": "opac-012-problem",
 "src": "/assets/long/opac-012-problem.js?v=b30cc06b8e09",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -2586,9 +2586,9 @@ window.PROBLEMS = [
 "id": "opac-012-solution",
 "src": "/assets/long/opac-012-solution.js?v=e6f0cc9b1e4c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2666,9 +2666,9 @@ window.PROBLEMS = [
 "id": "opac-013-problem",
 "src": "/assets/long/opac-013-problem.js?v=0efa62c8c54e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2737,9 +2737,9 @@ window.PROBLEMS = [
 "id": "opac-014-problem",
 "src": "/assets/long/opac-014-problem.js?v=93b785421a53",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2809,9 +2809,9 @@ window.PROBLEMS = [
 "id": "opac-015-problem",
 "src": "/assets/long/opac-015-problem.js?v=6b2b946db36c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -2905,9 +2905,9 @@ window.PROBLEMS = [
 "id": "opac-016-problem",
 "src": "/assets/long/opac-016-problem.js?v=f5cddeefbeca",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -2916,9 +2916,9 @@ window.PROBLEMS = [
 "id": "opac-016-partial",
 "src": "/assets/long/opac-016-partial.js?v=32fffda5d2b6",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -3039,9 +3039,9 @@ window.PROBLEMS = [
 "id": "opac-017-problem",
 "src": "/assets/long/opac-017-problem.js?v=40bf6d779458",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -3052,9 +3052,9 @@ window.PROBLEMS = [
 "id": "opac-017-partial",
 "src": "/assets/long/opac-017-partial.js?v=56220289d7e6",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -3202,9 +3202,9 @@ window.PROBLEMS = [
 "id": "opac-018-problem",
 "src": "/assets/long/opac-018-problem.js?v=ff5a15b764c2",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -3215,9 +3215,9 @@ window.PROBLEMS = [
 "id": "opac-018-solution",
 "src": "/assets/long/opac-018-solution.js?v=6f55e19e130f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -3305,9 +3305,9 @@ window.PROBLEMS = [
 "id": "opac-019-problem",
 "src": "/assets/long/opac-019-problem.js?v=72d9f90c0c58",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -3428,9 +3428,9 @@ window.PROBLEMS = [
 "id": "opac-020-problem",
 "src": "/assets/long/opac-020-problem.js?v=7391c2b7cfca",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -3441,9 +3441,9 @@ window.PROBLEMS = [
 "id": "opac-020-partial",
 "src": "/assets/long/opac-020-partial.js?v=aea64229759a",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -3587,9 +3587,9 @@ window.PROBLEMS = [
 "id": "opac-021-problem",
 "src": "/assets/long/opac-021-problem.js?v=5786b371b8fd",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -3600,9 +3600,9 @@ window.PROBLEMS = [
 "id": "opac-021-solution",
 "src": "/assets/long/opac-021-solution.js?v=e6540c212438",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -3726,9 +3726,9 @@ window.PROBLEMS = [
 "id": "opac-022-problem",
 "src": "/assets/long/opac-022-problem.js?v=e6af4c905609",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -3739,9 +3739,9 @@ window.PROBLEMS = [
 "id": "opac-022-solution",
 "src": "/assets/long/opac-022-solution.js?v=13bdd50c46a7",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -3830,9 +3830,9 @@ window.PROBLEMS = [
 "id": "opac-023-problem",
 "src": "/assets/long/opac-023-problem.js?v=4a083303c17f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -3915,9 +3915,9 @@ window.PROBLEMS = [
 "id": "opac-024-problem",
 "src": "/assets/long/opac-024-problem.js?v=6bc5d2a481c2",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -4000,9 +4000,9 @@ window.PROBLEMS = [
 "id": "opac-025-problem",
 "src": "/assets/long/opac-025-problem.js?v=64342a81df30",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -4112,9 +4112,9 @@ window.PROBLEMS = [
 "id": "opac-026-problem",
 "src": "/assets/long/opac-026-problem.js?v=62ceab96a29d",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -4123,9 +4123,9 @@ window.PROBLEMS = [
 "id": "opac-026-partial",
 "src": "/assets/long/opac-026-partial.js?v=91f3f9cb765b",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -4195,9 +4195,9 @@ window.PROBLEMS = [
 "id": "opac-027-problem",
 "src": "/assets/long/opac-027-problem.js?v=c80ba9c7cd83",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -4277,9 +4277,9 @@ window.PROBLEMS = [
 "id": "opac-028-problem",
 "src": "/assets/long/opac-028-problem.js?v=78fb78f9cd1f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -4370,9 +4370,9 @@ window.PROBLEMS = [
 "id": "opac-029-problem",
 "src": "/assets/long/opac-029-problem.js?v=2ba4198af553",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -4480,9 +4480,9 @@ window.PROBLEMS = [
 "id": "opac-030-problem",
 "src": "/assets/long/opac-030-problem.js?v=301f360653a9",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -4493,9 +4493,9 @@ window.PROBLEMS = [
 "id": "opac-030-solution",
 "src": "/assets/long/opac-030-solution.js?v=076a51bcb3a1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -4644,9 +4644,9 @@ window.PROBLEMS = [
 "id": "opac-031-problem",
 "src": "/assets/long/opac-031-problem.js?v=f3279e1d26e0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -4657,9 +4657,9 @@ window.PROBLEMS = [
 "id": "opac-031-partial",
 "src": "/assets/long/opac-031-partial.js?v=550747cdc9ea",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -4778,9 +4778,9 @@ window.PROBLEMS = [
 "id": "opac-032-problem",
 "src": "/assets/long/opac-032-problem.js?v=aa00df988323",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -4897,9 +4897,9 @@ window.PROBLEMS = [
 "id": "opac-033-problem",
 "src": "/assets/long/opac-033-problem.js?v=8d05c749969f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -4910,9 +4910,9 @@ window.PROBLEMS = [
 "id": "opac-033-partial",
 "src": "/assets/long/opac-033-partial.js?v=79b0599bb0da",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -5060,9 +5060,9 @@ window.PROBLEMS = [
 "id": "opac-034-problem",
 "src": "/assets/long/opac-034-problem.js?v=bf16d5bb8d42",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -5073,9 +5073,9 @@ window.PROBLEMS = [
 "id": "opac-034-solution",
 "src": "/assets/long/opac-034-solution.js?v=f3d2680ee325",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -5199,9 +5199,9 @@ window.PROBLEMS = [
 "id": "opac-035-problem",
 "src": "/assets/long/opac-035-problem.js?v=a27280f12b78",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -5212,9 +5212,9 @@ window.PROBLEMS = [
 "id": "opac-035-solution",
 "src": "/assets/long/opac-035-solution.js?v=dc728424c35d",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -5324,9 +5324,9 @@ window.PROBLEMS = [
 "id": "opac-036-problem",
 "src": "/assets/long/opac-036-problem.js?v=f48316a272a1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -5404,9 +5404,9 @@ window.PROBLEMS = [
 "id": "opac-037-problem",
 "src": "/assets/long/opac-037-problem.js?v=09fe7b474305",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -5532,9 +5532,9 @@ window.PROBLEMS = [
 "id": "opac-038-problem",
 "src": "/assets/long/opac-038-problem.js?v=d3b89dced203",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -5545,9 +5545,9 @@ window.PROBLEMS = [
 "id": "opac-038-solution",
 "src": "/assets/long/opac-038-solution.js?v=33c25fd9eba3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -5663,9 +5663,9 @@ window.PROBLEMS = [
 "id": "stanley-01-problem",
 "src": "/assets/long/stanley-01-problem.js?v=d3d10584a239",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -5676,9 +5676,9 @@ window.PROBLEMS = [
 "id": "stanley-01-solution",
 "src": "/assets/long/stanley-01-solution.js?v=cd970f72fb2f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -5788,9 +5788,9 @@ window.PROBLEMS = [
 "id": "stanley-02-problem",
 "src": "/assets/long/stanley-02-problem.js?v=38e1b56b8a3f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -5801,9 +5801,9 @@ window.PROBLEMS = [
 "id": "stanley-02-solution",
 "src": "/assets/long/stanley-02-solution.js?v=1d75e1f1e1cf",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -5935,9 +5935,9 @@ window.PROBLEMS = [
 "id": "stanley-03-problem",
 "src": "/assets/long/stanley-03-problem.js?v=a6c66a9ba5e1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -5946,9 +5946,9 @@ window.PROBLEMS = [
 "id": "stanley-03-partial",
 "src": "/assets/long/stanley-03-partial.js?v=3f6d6615831e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -6059,9 +6059,9 @@ window.PROBLEMS = [
 "id": "stanley-04-problem",
 "src": "/assets/long/stanley-04-problem.js?v=6fc452a05307",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -6072,9 +6072,9 @@ window.PROBLEMS = [
 "id": "stanley-04-partial",
 "src": "/assets/long/stanley-04-partial.js?v=00bd49fd52eb",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -6222,9 +6222,9 @@ window.PROBLEMS = [
 "id": "stanley-05-problem",
 "src": "/assets/long/stanley-05-problem.js?v=35d32f934d77",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -6235,9 +6235,9 @@ window.PROBLEMS = [
 "id": "stanley-05-solution",
 "src": "/assets/long/stanley-05-solution.js?v=db1d0c52ddbc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -6362,9 +6362,9 @@ window.PROBLEMS = [
 "id": "stanley-06-problem",
 "src": "/assets/long/stanley-06-problem.js?v=69adca3738bc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -6375,9 +6375,9 @@ window.PROBLEMS = [
 "id": "stanley-06-solution",
 "src": "/assets/long/stanley-06-solution.js?v=c9c4f0c75f5f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -6487,9 +6487,9 @@ window.PROBLEMS = [
 "id": "stanley-07-problem",
 "src": "/assets/long/stanley-07-problem.js?v=9e19033c1b46",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -6500,9 +6500,9 @@ window.PROBLEMS = [
 "id": "stanley-07-solution",
 "src": "/assets/long/stanley-07-solution.js?v=ee8521590f77",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -6617,9 +6617,9 @@ window.PROBLEMS = [
 "id": "stanley-08-problem",
 "src": "/assets/long/stanley-08-problem.js?v=0cd3ca3c4e4e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -6628,9 +6628,9 @@ window.PROBLEMS = [
 "id": "stanley-08-partial",
 "src": "/assets/long/stanley-08-partial.js?v=98a2b7e11fe5",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -6741,9 +6741,9 @@ window.PROBLEMS = [
 "id": "stanley-09-problem",
 "src": "/assets/long/stanley-09-problem.js?v=fbd72ff07cd1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -6752,9 +6752,9 @@ window.PROBLEMS = [
 "id": "stanley-09-partial",
 "src": "/assets/long/stanley-09-partial.js?v=71b62522da33",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -6889,9 +6889,9 @@ window.PROBLEMS = [
 "id": "stanley-10-problem",
 "src": "/assets/long/stanley-10-problem.js?v=d433b3ce4143",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -6900,9 +6900,9 @@ window.PROBLEMS = [
 "id": "stanley-10-partial",
 "src": "/assets/long/stanley-10-partial.js?v=46af792ec147",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -7021,9 +7021,9 @@ window.PROBLEMS = [
 "id": "stanley-11-problem",
 "src": "/assets/long/stanley-11-problem.js?v=1c0185bcc447",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -7034,9 +7034,9 @@ window.PROBLEMS = [
 "id": "stanley-11-solution",
 "src": "/assets/long/stanley-11-solution.js?v=b88f7788bde9",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -7121,9 +7121,9 @@ window.PROBLEMS = [
 "id": "stanley-12-problem",
 "src": "/assets/long/stanley-12-problem.js?v=c8eaf3a5538a",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -7226,9 +7226,9 @@ window.PROBLEMS = [
 "id": "stanley-13-problem",
 "src": "/assets/long/stanley-13-problem.js?v=304654ce52b6",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -7239,9 +7239,9 @@ window.PROBLEMS = [
 "id": "stanley-13-solution",
 "src": "/assets/long/stanley-13-solution.js?v=59983ddae766",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -7357,9 +7357,9 @@ window.PROBLEMS = [
 "id": "stanley-14-problem",
 "src": "/assets/long/stanley-14-problem.js?v=4ac7f4cc02bf",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -7370,9 +7370,9 @@ window.PROBLEMS = [
 "id": "stanley-14-solution",
 "src": "/assets/long/stanley-14-solution.js?v=893387b7b6f3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -7482,9 +7482,9 @@ window.PROBLEMS = [
 "id": "stanley-15-problem",
 "src": "/assets/long/stanley-15-problem.js?v=766f5a259131",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -7495,9 +7495,9 @@ window.PROBLEMS = [
 "id": "stanley-15-solution",
 "src": "/assets/long/stanley-15-solution.js?v=2d0ce574a54b",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -7614,9 +7614,9 @@ window.PROBLEMS = [
 "id": "stanley-16-problem",
 "src": "/assets/long/stanley-16-problem.js?v=9179602d0b05",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -7625,9 +7625,9 @@ window.PROBLEMS = [
 "id": "stanley-16-partial",
 "src": "/assets/long/stanley-16-partial.js?v=21db9e145274",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -7737,9 +7737,9 @@ window.PROBLEMS = [
 "id": "stanley-17-problem",
 "src": "/assets/long/stanley-17-problem.js?v=0777a062e1f7",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -7877,9 +7877,9 @@ window.PROBLEMS = [
 "id": "stanley-18-problem",
 "src": "/assets/long/stanley-18-problem.js?v=7dfef9b52016",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -7890,9 +7890,9 @@ window.PROBLEMS = [
 "id": "stanley-18-partial",
 "src": "/assets/long/stanley-18-partial.js?v=e0220a05b7e3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -8043,9 +8043,9 @@ window.PROBLEMS = [
 "id": "stanley-19-problem",
 "src": "/assets/long/stanley-19-problem.js?v=bcd3b95545d3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -8056,9 +8056,9 @@ window.PROBLEMS = [
 "id": "stanley-19-partial",
 "src": "/assets/long/stanley-19-partial.js?v=e70e3745877f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -8209,9 +8209,9 @@ window.PROBLEMS = [
 "id": "stanley-20-problem",
 "src": "/assets/long/stanley-20-problem.js?v=ccbee67d78ba",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -8222,9 +8222,9 @@ window.PROBLEMS = [
 "id": "stanley-20-solution",
 "src": "/assets/long/stanley-20-solution.js?v=c38dfe6bed84",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -8334,9 +8334,9 @@ window.PROBLEMS = [
 "id": "stanley-21-problem",
 "src": "/assets/long/stanley-21-problem.js?v=2e0a36a654e1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -8347,9 +8347,9 @@ window.PROBLEMS = [
 "id": "stanley-21-solution",
 "src": "/assets/long/stanley-21-solution.js?v=fd5d41a39afd",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -8475,9 +8475,9 @@ window.PROBLEMS = [
 "id": "stanley-22-problem",
 "src": "/assets/long/stanley-22-problem.js?v=9aaa87c927f9",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -8488,9 +8488,9 @@ window.PROBLEMS = [
 "id": "stanley-22-solution",
 "src": "/assets/long/stanley-22-solution.js?v=20be77b17c63",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -8610,9 +8610,9 @@ window.PROBLEMS = [
 "id": "stanley-23-problem",
 "src": "/assets/long/stanley-23-problem.js?v=3dcde32f987e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -8623,9 +8623,9 @@ window.PROBLEMS = [
 "id": "stanley-23-solution",
 "src": "/assets/long/stanley-23-solution.js?v=4fcb3ce6dc86",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -8749,9 +8749,9 @@ window.PROBLEMS = [
 "id": "stanley-24-problem",
 "src": "/assets/long/stanley-24-problem.js?v=18098ce6ea56",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -8762,9 +8762,9 @@ window.PROBLEMS = [
 "id": "stanley-24-solution",
 "src": "/assets/long/stanley-24-solution.js?v=5fd5eb69904e",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -8885,9 +8885,9 @@ window.PROBLEMS = [
 "id": "stanley-25-problem",
 "src": "/assets/long/stanley-25-problem.js?v=648e0d18735d",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -8898,9 +8898,9 @@ window.PROBLEMS = [
 "id": "stanley-25-solution",
 "src": "/assets/long/stanley-25-solution.js?v=5e4f3cfeecf2",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -9033,9 +9033,9 @@ window.PROBLEMS = [
 "id": "other-01-problem",
 "src": "/assets/long/other-01-problem.js?v=9ba72f0a14b1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -9046,9 +9046,9 @@ window.PROBLEMS = [
 "id": "other-01-solution",
 "src": "/assets/long/other-01-solution.js?v=76a2fa54dc86",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -9171,9 +9171,9 @@ window.PROBLEMS = [
 "id": "other-02-problem",
 "src": "/assets/long/other-02-problem.js?v=60add476b74c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -9184,9 +9184,9 @@ window.PROBLEMS = [
 "id": "other-02-solution",
 "src": "/assets/long/other-02-solution.js?v=f9fb146f2002",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -9442,9 +9442,9 @@ window.PROBLEMS = [
 "id": "other-03-problem",
 "src": "/assets/long/other-03-problem.js?v=50e9e0de5a9f",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -9453,9 +9453,9 @@ window.PROBLEMS = [
 "id": "other-03-solution",
 "src": "/assets/long/other-03-solution.js?v=45ca244a75fc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -9598,9 +9598,9 @@ window.PROBLEMS = [
 "id": "other-04-problem",
 "src": "/assets/long/other-04-problem.js?v=ee86eb0142e5",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
@@ -9609,9 +9609,9 @@ window.PROBLEMS = [
 "id": "other-04-solution",
 "src": "/assets/long/other-04-solution.js?v=50f042c86807",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -9761,9 +9761,9 @@ window.PROBLEMS = [
 "id": "other-05-problem",
 "src": "/assets/long/other-05-problem.js?v=8cd2f828c032",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -9968,9 +9968,9 @@ window.PROBLEMS = [
 "id": "other-06-problem",
 "src": "/assets/long/other-06-problem.js?v=78c825594927",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -10019,9 +10019,9 @@ window.PROBLEMS = [
 "id": "other-06-solution",
 "src": "/assets/long/other-06-solution.js?v=450f501b5d1c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -10222,9 +10222,9 @@ window.PROBLEMS = [
 "id": "other-07-problem",
 "src": "/assets/long/other-07-problem.js?v=66e91ce33f08",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -10273,9 +10273,9 @@ window.PROBLEMS = [
 "id": "other-07-partial",
 "src": "/assets/long/other-07-partial.js?v=fbd867c2b470",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -10483,9 +10483,9 @@ window.PROBLEMS = [
 "id": "other-08-problem",
 "src": "/assets/long/other-08-problem.js?v=4f452b683a25",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -10534,9 +10534,9 @@ window.PROBLEMS = [
 "id": "other-08-partial",
 "src": "/assets/long/other-08-partial.js?v=594ddc6f494c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -10720,9 +10720,9 @@ window.PROBLEMS = [
 "id": "other-09-problem",
 "src": "/assets/long/other-09-problem.js?v=0cbd379015a5",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -10771,9 +10771,9 @@ window.PROBLEMS = [
 "id": "other-09-partial",
 "src": "/assets/long/other-09-partial.js?v=f44ef98fe9dc",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -10956,9 +10956,9 @@ window.PROBLEMS = [
 "id": "other-10-problem",
 "src": "/assets/long/other-10-problem.js?v=f723159c5f26",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11007,9 +11007,9 @@ window.PROBLEMS = [
 "id": "other-10-partial",
 "src": "/assets/long/other-10-partial.js?v=13f30f1c65c1",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11189,9 +11189,9 @@ window.PROBLEMS = [
 "id": "other-11-problem",
 "src": "/assets/long/other-11-problem.js?v=4433e76dceb8",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11240,9 +11240,9 @@ window.PROBLEMS = [
 "id": "other-11-partial",
 "src": "/assets/long/other-11-partial.js?v=f233ccc82c25",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11418,9 +11418,9 @@ window.PROBLEMS = [
 "id": "other-12-problem",
 "src": "/assets/long/other-12-problem.js?v=1512c0448d23",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11469,9 +11469,9 @@ window.PROBLEMS = [
 "id": "other-12-solution",
 "src": "/assets/long/other-12-solution.js?v=b27f9bc3450d",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11655,9 +11655,9 @@ window.PROBLEMS = [
 "id": "other-13-problem",
 "src": "/assets/long/other-13-problem.js?v=d0281f2ffaaf",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11706,9 +11706,9 @@ window.PROBLEMS = [
 "id": "other-13-solution",
 "src": "/assets/long/other-13-solution.js?v=50c0b82abde0",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11907,9 +11907,9 @@ window.PROBLEMS = [
 "id": "other-14-problem",
 "src": "/assets/long/other-14-problem.js?v=9e0c6fae32f3",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -11958,9 +11958,9 @@ window.PROBLEMS = [
 "id": "other-14-partial",
 "src": "/assets/long/other-14-partial.js?v=73dd834d3b4c",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -12130,9 +12130,9 @@ window.PROBLEMS = [
 "id": "other-15-problem",
 "src": "/assets/long/other-15-problem.js?v=20ae03d1cd50",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -12302,9 +12302,9 @@ window.PROBLEMS = [
 "id": "other-16-problem",
 "src": "/assets/long/other-16-problem.js?v=8cf2c444139a",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -12478,9 +12478,9 @@ window.PROBLEMS = [
 "id": "other-17-problem",
 "src": "/assets/long/other-17-problem.js?v=f2cebb5c4c5d",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -12672,9 +12672,9 @@ window.PROBLEMS = [
 "id": "other-18-problem",
 "src": "/assets/long/other-18-problem.js?v=7808e42c6ab5",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -12721,9 +12721,9 @@ window.PROBLEMS = [
 "id": "other-18-partial",
 "src": "/assets/long/other-18-partial.js?v=98ccfe763e75",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }
@@ -12855,9 +12855,9 @@ window.PROBLEMS = [
 "id": "other-19-problem",
 "src": "/assets/long/other-19-problem.js?v=da0114951df6",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 },
 "captions": [
@@ -13065,22 +13065,22 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "other-20-problem",
-"src": "/assets/long/other-20-problem.js?v=dbce22743ed4",
+"src": "/assets/long/other-20-problem.js?v=fbfeb616c462",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 },
 "partial": {
 "long": {
 "id": "other-20-partial",
-"src": "/assets/long/other-20-partial.js?v=5346b124adc0",
+"src": "/assets/long/other-20-partial.js?v=6dccdf1474c6",
 "kit": [
-"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
-"/assets/long/kit.js?v=e011449eb9d8"
+"/assets/long/kit.js?v=bc6d03d6d798"
 ]
 }
 }

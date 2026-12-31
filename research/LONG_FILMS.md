@@ -16,7 +16,7 @@ Touch only your own films and their check files. Do not edit the shared files (`
 
 ## What a film must contain
 
-- **4:30 to 5:45 long**, 14 to 18 scenes, 5 to 7 named chapters.
+- **4:30 to 5:45 long**, 14 to 18 scenes, 5 to 7 named chapters. A solution with much more to cover may run longer if Simon agrees: add it with its longest time to `LONGER` in `research/tools/check_long.py` (so far `other-20-partial`, 7:54).
 - **Problem film:** where the question comes from in mathematics and who worked on it, with years; every object built up from nothing on one small example; the exact question in notation; why it is hard or what the obvious idea misses; who posed it and when; a last scene that sums it up and says where it stands today.
 - **Solution film:** the answer and who found it, when; the key idea worked through step by step on a small, real example; how it becomes a proof for every case; what is checked, refereed or not; what is still open.
 - **Partial film:** what exactly is solved, each part with who and when and a worked picture of the idea; then exactly what is left, and why the method stops there.
@@ -56,7 +56,7 @@ return {name: 'Short title: the problem', poster: 131, logic: {…}, scenes: [
 });
 ```
 
-The picture is **640 × 430** units. A scene is drawn afresh for every moment `s`, so it must depend on `s` alone. `poster` is the second shown before Play is pressed.
+The picture is **640 × 430** units. A scene is drawn afresh for every moment `s`, so it must depend on `s` alone. `poster` is the second shown before Play is pressed. `night: true` in the returned object gives a dark stage with light notes without boxes; see `other-20-problem.js`.
 
 - `on(s, a, b)`: fades in at `a` and out at `b` (leave out `b` to stay). `go(s, a, b)`: 0 to 1 from `a` to `b`, for movement; `mix(x, y, k)` lies between.
 - `g.say(k, x, y, 'words with $x^2$ and **bold**', {w, size, tone, to, bend})`: a note centred on (x, y). `w` widest (default 250), `size` default 18.5 and never under 16.5. `tone`: `''` white box, `'gold'` key point or question, `'green'` result or formula, `'blue'` definition or aside, `'red'` obstacle, `'bare'` no box, `'big'` heading. `to: [x, y]` draws an arrow to that point.

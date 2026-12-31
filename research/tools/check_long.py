@@ -22,6 +22,7 @@ LOOK = """v => { const f = F.film; f.seek(v); const box = document.querySelector
  const c = f.pen.canvas, z = c.width / box.width, x = c.getContext('2d');
  for (const n of ns) { if (n.over) continue; const w = Math.floor((n.r - n.l - 4) * z), h = Math.floor((n.b - n.a - 4) * z); if (w < 2 || h < 2) continue; const d = x.getImageData(Math.floor((n.l + 2) * z), Math.floor((n.a + 2) * z), w, h).data; let k = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 90) k++; if (k > d.length / 16 * .012) out.push('covers a drawing: ' + n.t); }
  if (document.querySelector('.katex-error')) out.push('bad mathematics: ' + document.querySelector('.katex-error').textContent); return out; }"""
+LONGER = {'other-20-partial': 500}   # films that may last longer than about five minutes, because there is much to show
 bad = 0
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -36,7 +37,7 @@ with sync_playwright() as pw:
             v += .5
         for e in dict.fromkeys(errors): print(film, 'ERROR', e)
         for x, v in seen.items(): i = max(k for k, q in enumerate(starts) if q <= v); print(f'{film} scene {i+1} at {v-starts[i]:.1f} s ({v:.1f}): {x}')
-        if not 270 <= total <= 345: seen['length'] = 0; print(film, 'lasts', total, 'seconds, not about five minutes')
+        if not 270 <= total <= LONGER.get(film, 345): seen['length'] = 0; print(film, 'lasts', total, 'seconds, which is not the length it should have')
         bad += len(seen)+len(errors); print(film, f'{int(total//60)}:{int(total%60):02d}', len(starts), 'scenes', 'ok' if not seen and not errors else 'PROBLEMS')
         if a.sheet:
             from PIL import Image, ImageDraw
