@@ -194,7 +194,7 @@
     "statement": "Theorem. For $n\\ge39$ and $0\\le m\\le n-3$, $$N(m,n)\\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton's conjecture holds: for all $n\\ge0$, $$\\frac{\\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\\qquad\\text{and}\\qquad\\frac{\\operatorname{Mrank}_{7n+5}(z)}{1+z+\\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.",
     "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
     "checked": true,
-    "caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case, so the step needs a repair. The check found no counterexample to the theorem."
+    "caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case. This library then wrote its own repair of the step, with a new error bound checked by interval arithmetic (research/opac/opac-002/project in the library's repository). The repair is not the authors' and has not been refereed. The check found no counterexample to the theorem."
    },
    "illustrated": {
     "steps": [
@@ -740,9 +740,14 @@
     "The inversion diagram of $w\\in\\mathfrak S_n$ is $I_w=\\{(i,w_j):\\ i<j,\\ w_j<w_i\\}\\subseteq[n]\\times[n]$.",
     "$w$ is 321-avoiding if there are no $i<j<k$ with $w_i>w_j>w_k$. For every $w$, $M_r(I_w;q)$ is a polynomial in $q$ with integer coefficients, but in general some coefficients can be negative."
    ],
-   "statement": "Conjecture (Lewis–Morales). If $w\\in\\mathfrak S_n$ is 321-avoiding, then for every $r$ the reduced count $M_r(I_w;q)$ is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\\le14$.)",
-   "source": "OPAC post, 30 Sep 2019, OPAC-011 (Lewis–Morales Conj. 6.9)",
-   "checked": true
+   "statement": "Conjecture (Lewis–Morales). If $w\\in\\mathfrak S_n$ is 321-avoiding, then the reduced count $M_n(I_w;q)$ of invertible matrices is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\\le14$.)",
+   "source": "Lewis and Morales, arXiv:1707.08192, Conjecture 6.9. OPAC post, 30 Sep 2019, OPAC-011",
+   "checked": true,
+   "known": [
+    "Staircases. If the zeros $I_w$ form a Ferrers board after rows and columns are permuted, then $M_r(I_w;q)$ has nonnegative coefficients for every $r$ (Haglund, 1998). Among the 321-avoiding $w$ these are the ones that also avoid $2143$.",
+    "Pairs. For $w=2\\,1\\,4\\,3\\cdots(2k)(2k-1)$ the full-rank count $M_{2k}(I_w;q)$ has nonnegative coefficients. This is OPAC-012, proved in 2026.",
+    "Every rank is too much. The OPAC post asks for nonnegative coefficients of $M_r(I_w;q)$ for every $r$. That fails for $r=1$. For $w=2\\,1\\,4\\,3\\,6\\,5\\,8\\,7\\,10\\,9$ one finds $$M_1(I_w;q)=\\frac{(2q-1)^5q^{10}-2q^{10}+1}{(q-1)^2}=32q^{13}-16q^{12}+16q^{11}+\\cdots$$ This short calculation was made for this site in December 2026. It has not been refereed. The conjecture in the paper, for $r=n$, is not affected."
+   ]
   },
   "illustrated": {
    "steps": [
@@ -763,7 +768,7 @@
      "text": "Divide by $(q-1)$ once for each unit of rank. Rank $2$ gives $q$ and rank $1$ gives $2q+1$: polynomials with only positive coefficients."
     }
    ],
-   "question": "For permutations with no three numbers in decreasing order, do these tidied matrix counts always come out as polynomials with no negative coefficients?",
+   "question": "For permutations with no three numbers in decreasing order, do the tidied counts of matrices of the highest rank always come out as polynomials with no negative coefficients?",
    "svg": "<svg viewBox=\"0 0 480 260\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"240\" y=\"20\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">Permutation 21 forces a zero in the top-left corner</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"30\" y=\"45\" width=\"40\" height=\"40\" fill=\"#ffedd5\" stroke=\"#ea580c\"/></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"2\"><text x=\"50\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">0</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"1\"><rect x=\"70\" y=\"45\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"90\" y=\"70\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">b</text><rect x=\"30\" y=\"85\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"50\" y=\"110\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">c</text><rect x=\"70\" y=\"85\" width=\"40\" height=\"40\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"90\" y=\"110\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">d</text><text x=\"70\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">template</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"3\"><text x=\"330\" y=\"52\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">rank 2 over the field {0, 1} (q = 2):</text><rect x=\"250\" y=\"64\" width=\"34\" height=\"34\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"267\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">0</text><rect x=\"284\" y=\"64\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"301\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"250\" y=\"98\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"267\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"284\" y=\"98\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"301\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">0</text><rect x=\"340\" y=\"64\" width=\"34\" height=\"34\" fill=\"#ffedd5\" stroke=\"#ea580c\"/><text x=\"357\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\" font-weight=\"600\">0</text><rect x=\"374\" y=\"64\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"391\" y=\"86\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"340\" y=\"98\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"357\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><rect x=\"374\" y=\"98\" width=\"34\" height=\"34\" fill=\"#ffffff\" stroke=\"#111216\"/><text x=\"391\" y=\"120\" font-family=\"Inter, sans-serif\" font-size=\"15\" fill=\"#111216\">1</text><text x=\"330\" y=\"158\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">2 matrices = q(q − 1)²</text></g><g stroke-width=\"1.5\" stroke-linecap=\"round\" text-anchor=\"middle\" data-step=\"4\"><text x=\"240\" y=\"192\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\">rank 1: 5 matrices = (2q + 1)(q − 1)</text><text x=\"240\" y=\"222\" font-family=\"Inter, sans-serif\" font-size=\"14\" fill=\"#111216\" font-weight=\"600\">divide by (q − 1)ʳ:  rank 2 → q,  rank 1 → 2q + 1</text><text x=\"240\" y=\"246\" font-family=\"Inter, sans-serif\" font-size=\"13\" fill=\"#5f6670\">only plus signs: the pattern the conjecture predicts</text></g></svg>",
    "svg_alt": "A 2 by 2 matrix template with a forced zero top-left, the two rank-2 binary matrices of that form, and the counts q and 2q + 1 after dividing by powers of q − 1.",
    "takeaway": "Positive coefficients would suggest the counts secretly count something, linking matrix counting over finite fields to rook placements."
@@ -2222,7 +2227,7 @@
    "checked": true,
    "known": [
     "Dimension five, long proof. On 11 October 2026 Kenta Kitamura posted a long proposed proof on GitHub that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces. It was written with the help of AI tools, and its Lean version passed the author’s own public checks. The author says that no full independent check of the mathematics has been completed. It has not been refereed, and this site has not rerun the Lean proof.",
-   "Dimension five, short proof. A December 2026 preprint by De Loera, Fang, Guo, Lu, Morales, Yao and Zheng proves that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces, with equality exactly for Hanner polytopes. The authors used AI agents to formalise the proof in Lean. It has not been refereed, and this site has not rerun the Lean proof.",
+    "Dimension five, short proof. A December 2026 preprint by De Loera, Fang, Guo, Lu, Morales, Yao and Zheng proves that every centrally symmetric $5$-polytope has at least $3^5=243$ nonempty faces, with equality exactly for Hanner polytopes. The authors used AI agents to formalise the proof in Lean. It has not been refereed, and this site has not rerun the Lean proof.",
     "Every dimension, with a smaller base. A December 2026 preprint by Bondarenko and Poliakova gives at least $(3\\sqrt3\\,\\pi)^{d/4}$ nonempty faces. This is more than $2.01^d$, still far below $3^d$.",
     "Mirror symmetry. Chambers and Portnoy proved the bound for polytopes symmetric under reflection in every coordinate hyperplane. A December 2026 preprint by Sanyal extends this to a class of lattices and proves Stanley’s more general form of the conjecture there."
    ]
@@ -3498,10 +3503,10 @@
   "solution": {
    "formal": {
     "definitions": [],
-    "statement": "Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota's 1970 unimodality conjecture.",
+    "statement": "Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota's 1970 unimodality conjecture. Three weeks earlier, Larson had shown that these numbers need not be log-concave, even for a graph.",
     "source": "arXiv:1511.02888 (Ann. of Math. 188 (2018)), abstract; arXiv:2607.22515, abstract",
     "checked": true,
-    "caveat": "The flats counterexample (c) is an unrefereed 2026 preprint."
+    "caveat": "Both preprints on flats (c), by Larson and by Divoux, Lowen and Wang, are from July 2026 and not refereed."
    },
    "illustrated": {
     "steps": [
@@ -3584,7 +3589,7 @@
    ],
    "statement": "Question (Hopkins, 2026). Asymptotically, what is the largest fraction of a row of the character table of $\\mathfrak S_n$ that can be negative? That is, what are $\\liminf_{n\\to\\infty}M_-(n)$ and $\\limsup_{n\\to\\infty}M_-(n)$, and can they be close to $1$? Similarly, how large can the fraction of zero entries be: what is the asymptotic behaviour of $M_0(n)$?",
    "known": [
-    "Negative entries (open). Watts’s OPAC-038 preprint (2026, Theorem A, checked in Lean 4) gives rows with $N_-(\\lambda_n)/p(n)\\to1-e^{-16\\pi/(25\\sqrt6)}\\approx0.5599$, so $\\liminf_{n\\to\\infty}M_-(n)\\ge0.5599$. The same preprint shows that $1-1/e\\approx0.632$ would follow from its Proposition 2, which is not yet proved. No upper bound below $1$ is known to us.",
+    "Negative entries, before this solution. Watts’s OPAC-038 preprint (2026, Theorem A, checked in Lean 4) gives rows with $N_-(\\lambda_n)/p(n)\\to1-e^{-16\\pi/(25\\sqrt6)}\\approx0.5599$, so $\\liminf_{n\\to\\infty}M_-(n)\\ge0.5599$. The same preprint shows that $1-1/e\\approx0.632$ would follow from its Proposition 2, which was open at that time (see Other-04).",
     "More than half negative already at $n=112$. Watts’s October 2026 preprint (record 23100887) found hook rows $(n-a,1^a)$ with $a/n\\approx0.65$ beating the sign row at fifteen values of $n$, the first being $n=112$, and none among hooks for $n\\le111$. This site recomputed the row $(39,1^{73})$ of $\\mathfrak S_{112}$ exactly: it is negative on $380{,}871{,}566$ of the $761{,}002{,}156$ classes, which is $50.05\\%$, while the sign row has $380{,}498{,}578$. So $M_-(112)\\gt\\tfrac12$. The preprint’s sampling up to $n=601$ suggests that hook rows stay very close to one half, so they do not explain the $56\\%$ rows.",
     "Other preprints by Watts (2026, not peer reviewed) report that self-conjugate rows never beat the sign row (record 22112094), that rows close to the sign row never beat it for large $n$ (record 22704516), and that in Miller’s version, which counts negatives only among the nonzero entries, the row $(2,1^{n-2})$ beats the sign row for every large $n$ (record 22123664). That last row has the exact formula $\\chi(\\mu)=\\operatorname{sgn}(\\mu)\\,(m_1(\\mu)-1)$, and this site checked that it beats the sign row in Miller’s version for every $n$ from $27$ to $5000$ and not for $n=26$.",
     "Zero entries (answered by known results). If $\\lambda$ is a $t$-core (no hook length divisible by $t$), then $\\chi^\\lambda(\\mu)=0$ whenever $\\mu$ has a part divisible by $t$, a standard consequence of the Murnaghan–Nakayama rule (McSpirit and Ono 2023, Lemma 2.1; Barman and Mahatab 2025, Lemma 3.2; checked here for a $4$-core of every $n\\le44$). Every $n$ has a $4$-core (the $t$-core partition conjecture for $t\\ge4$; Granville and Ono 1996, with earlier work), and the share of partitions of $n$ with no part divisible by $4$ tends to $0$. Hence $M_0(n)\\to1$. For triangular $n$ the staircase $(k,k-1,\\dots,1)$ is a $2$-core and vanishes on every class with an even part. We did not find this short argument written down as an answer to Hopkins’s comment."
@@ -3696,6 +3701,17 @@
    "source": "Sam Hopkins, comment of 16 December 2026 on MathOverflow question 420865",
    "checked": true,
    "caveat": "The precise formulation with $M_-$ and $M_0$ is this site’s; Hopkins wrote: “asymptotically, what is the maximum fraction of a row of the character table that can be negative? … Similarly, we could ask about the zero fraction in place of positive/negative.”"
+  },
+  "solution": {
+   "formal": {
+    "definitions": [
+     "Let $\\lambda_n$ be the block row of Other-04 for a ratio $\\gamma$, without its last part. Under it stand eight more parts: $t_1+L-1$, $t_1$, then $t_2+L-3$ and five times $t_2$. Here $t_1$ and $t_2$ are about $q\\sqrt n/\\alpha$ and slightly less, for fixed integers $q$ and $L$."
+    ],
+    "statement": "Theorem. $$\\lim_{n\\to\\infty}M_-(n)=1\\qquad\\text{and}\\qquad\\lim_{n\\to\\infty}M_0(n)=1.$$ So $\\liminf M_-(n)=\\limsup M_-(n)=1$. For every $\\varepsilon\\gt0$ and every large $n$ some row of the character table of $\\mathfrak S_n$ is negative on more than $(1-\\varepsilon)\\,p(n)$ conjugacy classes. The value $1$ is never reached, because every row is positive on the class of the identity.",
+    "source": "SimonRJ/lean-proofs, folder other-03: theorems Hopkins.trace_limit, Hopkins.trace_supremum and Hopkins.Zeros.maximum_limit",
+    "checked": true,
+    "caveat": "Not peer reviewed. The proof is checked in Lean 4. The formal maximum runs over genuine irreducible complex representations, and each conjugacy class counts once. The proof gives no explicit $n$ from which a given share is reached."
+   }
   }
  },
  "Other-04": {
@@ -3708,14 +3724,25 @@
    ],
    "statement": "Conjecture (Watts 2026, Proposition 2 of the OPAC-038 preprint). Fix $0\\lt\\gamma\\lt1$ and let $\\lambda_n$ be the rows of Section 2. Uniformly on the columns of Lemma 3 there is a positive real number $\\mathcal M_f$ such that $$A=(1+o(1))\\,\\mathcal M_f,\\qquad B-r^2A=o(\\sqrt n)\\,\\mathcal M_f .$$ In words: on almost every column $A\\gt0$ and $B/A=r^2+o(\\sqrt n)$, so the entry $\\chi^{\\lambda_n}(\\mu)$ is negative when $\\mu$ has clearly fewer than $r^2\\approx\\gamma s$ ones and positive when it has clearly more.",
    "known": [
-    "What it would give. Since $\\mathbb P(f_1\\ge j)=p(n-j)/p(n)$ and $p(n-\\lceil xs\\rceil)/p(n)\\to e^{-x}$, the conjecture gives $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$ and a vanishing share of zeros (the paper’s Theorem 1). Letting $\\gamma\\to1$, some row of $\\mathfrak S_n$ would be negative on at least $1-1/e\\approx63.21\\%$ of the classes for every large $n$, and the same holds when zero entries are left out. This would improve the best known lower bound in Other-03 from $56.0\\%$. Lean 4 proves this implication (theorem full_consequences, with PropositionTwo as a hypothesis), and also that for the $1-1/e$ bound alone it is enough to prove the comparison for some families with $\\gamma\\to1$ (maxima_of_approach).",
-    "What is proved. Theorem A of the same preprint, checked in Lean 4, proves the comparison $A\\gt0$, $B/(A\\sqrt n)=16/25+o(1)$ off $o(p(n))$ columns for a related fitted family of rows with $r^2/\\sqrt n\\to16/25$, that is $\\gamma=16\\alpha/25\\approx0.8208$, which gives $1-e^{-16\\pi/(25\\sqrt6)}\\approx55.99\\%$. The paper says it does not identify those integer rows with the rows of Section 2, so this is a close cousin, not a case of the conjecture. Lean also proves the typical-column bounds of Lemma 3 for every $\\gamma$ (lemma_three) and that the rows of Section 2 exist, are unique and satisfy $r^2/\\sqrt n\\to\\gamma/\\alpha$.",
-    "Status of the argument. Sections 2 to 12 of the preprint give a written argument for every $0\\lt\\gamma\\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. The argument has not been checked in Lean or by referees. The Lean estimate behind Theorem A cannot simply be reused above $\\gamma=129\\alpha/200\\approx0.827$ (formal example at $\\gamma=9/10$), which the paper notes is no counterexample.",
+    "What it gives. Since $\\mathbb P(f_1\\ge j)=p(n-j)/p(n)$ and $p(n-\\lceil xs\\rceil)/p(n)\\to e^{-x}$, the comparison gives $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$ and a vanishing share of zeros (the paper’s Theorem 1). Letting $\\gamma\\to1$, the best row of $\\mathfrak S_n$ is negative on at least $1-1/e-o(1)$ of the classes, about $63.21\\%$, and the same holds when zero entries are left out. When this question was asked, the best known lower bound in Other-03 was $56.0\\%$. The Lean 4 code of that preprint already proved this implication (theorem full_consequences, with PropositionTwo as a hypothesis), and also that for the $1-1/e$ bound alone it is enough to prove the comparison for some families with $\\gamma\\to1$ (maxima_of_approach).",
+    "What was proved before the solution. Theorem A of the same preprint, checked in Lean 4, proves the comparison $A\\gt0$, $B/(A\\sqrt n)=16/25+o(1)$ off $o(p(n))$ columns for a related fitted family of rows with $r^2/\\sqrt n\\to16/25$, that is $\\gamma=16\\alpha/25\\approx0.8208$, which gives $1-e^{-16\\pi/(25\\sqrt6)}\\approx55.99\\%$. The paper says it does not identify those integer rows with the rows of Section 2, so this is a close cousin, not a case of the conjecture. The same Lean code also proves the typical-column bounds of Lemma 3 for every $\\gamma$ (lemma_three) and that the rows of Section 2 exist, are unique and satisfy $r^2/\\sqrt n\\to\\gamma/\\alpha$.",
+    "Status of the argument in the preprint, before the solution. Sections 2 to 12 of the preprint of 15 December 2026 give a written argument for every $0\\lt\\gamma\\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. That argument had not been checked in Lean or by referees. The Lean estimate behind Theorem A could not simply be reused above $\\gamma=129\\alpha/200\\approx0.827$ (formal example at $\\gamma=9/10$), which the paper notes is no counterexample. The later solution uses another estimate, and Lean has checked it for every $0\\lt\\gamma\\lt1$.",
     "Checked for this site. The identity $\\mathcal D\\,\\chi^\\lambda(\\mu)=f_1A-B$ was checked against the Murnaghan–Nakayama rule for every row $(H_0^{N_0},\\ldots,H_L^{N_L},1)$ and every column with $f_1\\ge1$ for $n\\le12$ ($1{,}815$ cases, all equal). For $\\lambda=(n-1,1)$ it reads $\\chi=f_1-1$. Small rows do not yet show the pattern ($A$ is often zero or negative), as expected for an asymptotic statement with no explicit threshold for $n$."
    ],
    "source": "Simon Watts, A disproof of OPAC-038 by blocks of equal parts, Zenodo preprint (15 December 2026), Proposition 2 with equations (1)–(3), Section 2 and Lemma 3",
    "checked": true,
-   "caveat": "The paper states this as Proposition 2 and gives a written argument for it; this site lists it as a conjecture because the paper says the improvement to 1 − 1/e depends on it and that it remains open in the full parameter range. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the paper. Preprint, not peer reviewed."
+   "caveat": "The preprint states this as Proposition 2 and gives a written argument for it, but says that it remains open in the full parameter range. So this site listed it as a conjecture until 30 December 2026. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the preprint."
+  },
+  "solution": {
+   "formal": {
+    "definitions": [
+     "The rows $\\lambda_n$, the constant terms $A$ and $B$ and the number $r$ of long parts are those of the question."
+    ],
+    "statement": "Theorem. Fix $0\\lt\\gamma\\lt1$. There are $\\varepsilon_n\\to0$ and a set of $(1-o(1))\\,p(n)$ columns such that for each of them a real number $\\mathcal M_f\\gt0$ satisfies $$|A-\\mathcal M_f|\\le\\varepsilon_n\\mathcal M_f,\\qquad|B-r^2A|\\le\\varepsilon_n\\sqrt n\\,\\mathcal M_f.$$ Hence $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$, the share of zeros tends to $0$, and $\\liminf_n M_-(n)\\ge1-1/e$.",
+    "source": "SimonRJ/lean-proofs, folder other-04: theorems Contour.AllRatios.proposition_two and OPAC038.Limit.negative_limit",
+    "checked": true,
+    "caveat": "Not peer reviewed. The proof is checked in Lean 4, for the exact rounding rules of Section 2. The columns left out are those of Lemma 3 and two more sets, whose shares also tend to $0$."
+   }
   }
  },
  "Other-05": {
@@ -3761,10 +3788,10 @@
   "solution": {
    "formal": {
     "definitions": [],
-    "statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors rule out maximisers with zero entries. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
+    "statement": "The maximum is $2-n!/n^n$ and the only maximiser has all entries $1/n$. Dai and co-authors argue that no maximiser has a zero entry. Their argument uses a certificate for $n=4$ and a common reduction for $n\\ge5$. Hwang’s result then identifies the maximiser.",
     "source": "Dai et al. (2026), introduction and main theorem",
     "checked": true,
-    "caveat": "A check for this library could not confirm one step of the preprint by Dai and co-authors. For $n\\ge5$ it needs a best matrix with exactly two zeros, and the lemma it cites does not give this if every best matrix has more zeros. For $n=5$ and $n=6$ that paper has no second proof. The external Lean proof covers every size and takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
+    "caveat": "A check for this library found a gap in one step of the preprint by Dai and co-authors. For $n\\ge5$ it needs a best matrix with exactly two zeros, and the lemma it cites does not give this if every best matrix has more zeros. For $n=5$ and $n=6$ that paper has no second proof. The authors have not confirmed the gap. The external Lean proof covers every size and takes a separate route. Its repository credits GPT-6 Astra and reports a kernel replay of the original submission. This library has not independently rebuilt the proof."
    }
   }
  },
@@ -4016,6 +4043,24 @@
    "source": "Orr (1947) for the early model, Nienhuis (1982) for the exponent prediction, and Lu (2026), Section 1, for the square-lattice formulation",
    "checked": true,
    "caveat": "The question concerns the square lattice. Changing the permitted steps or the lattice changes the counting sequence."
+  }
+ },
+ "Other-20": {
+  "formal": {
+   "definitions": [
+    "The character table of $\\mathfrak S_n$ has one row for each irreducible character $\\chi^\\lambda$ and one column for each cycle type $\\mu$, where $\\lambda$ and $\\mu$ run through the partitions of $n$. Each row and each column counts once.",
+    "The sign law of a finite list of real numbers is the triple $(p_+,p_0,p_-)$ of its shares of positive, zero and negative members. It is a point of the triangle $$\\Delta=\\{(p_+,p_0,p_-)\\in[0,1]^3:\\ p_++p_0+p_-=1\\}.$$",
+    "Write $\\mathsf L^\\lambda$ for the sign law of the row $\\lambda$, $\\mathsf L_\\mu$ for that of the column $\\mu$, and $\\mathsf L(n)$ for that of the whole table."
+   ],
+   "statement": "Problem. Determine the set of all limits of sign laws $\\mathsf L^{\\lambda_n}$ of rows with $\\lambda_n\\vdash n\\to\\infty$, the corresponding set for the columns, and the behaviour of $\\mathsf L(n)$ as $n\\to\\infty$.",
+   "known": [
+    "Rows. For every $a\\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The corner $(0,1,0)$ is a limit too. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for $G\\wr\\mathfrak S_n$ with a fixed finite group $G$. No limit with $0\\lt p_0\\lt1$ is known for rows.",
+    "Columns. If $\\mu$ is odd, then $p_+=p_-$ exactly. If $\\mu$ consists of fixed cycles $\\rho$ and many fixed points, then $\\mathsf L_\\mu\\to(1-\\nu(\\rho),0,\\nu(\\rho))$. Here $\\nu(\\rho)$ is the chance that a product of correlated Gaussian numbers is negative, one for each even cycle of $\\rho$. If all cycles of $\\rho$ are odd, then $\\nu(\\rho)=0$. For a 4-cycle and a 2-cycle it is about $0.251$.",
+    "The whole table. Miller and Scheinerman conjectured $p_0\\sim2/\\log n$. Peluse and Soundararajan proved that three natural classes of zeros each have this density. Computations suggest that the nonzero entries split evenly between the signs. Both statements are open."
+   ],
+   "source": "Simon Watts, 31 December 2026, after questions by Hopkins, Miller and Scheinerman",
+   "checked": true,
+   "caveat": "The results on rows and columns are in a preprint that has not been peer reviewed. Lean 4 has checked the statement on odd columns, rows with every share of negative entries below 63.2%, and two rows of the alternating groups."
   }
  }
 }

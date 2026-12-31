@@ -6,7 +6,7 @@ OPAC · Matrices & orders
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 17 December 2026) |
+| Mathematical status | Open · partial (reviewed 30 December 2026) |
 | Year posed (earliest) | 2017-07-25 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-011.html) · [Film](https://simonrj.github.io/problems/videos/opac-011-problem.mp4) |
@@ -15,7 +15,7 @@ OPAC · Matrices & orders
 
 ## Status
 
-The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question for all ranks and all 321-avoiding permutations remains open.
+The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. Haglund’s theorem gives nonnegativity at every rank when the forced zeros form a staircase. The conjecture of Lewis and Morales, for full rank and all 321-avoiding permutations, remains open. The wider wording on the OPAC list, for every rank, fails at rank 1 for some permutations of ten numbers.
 
 Sources: [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/09/30/matrix-counting-over-finite-fields/) · [arXiv 1707.08192](https://arxiv.org/abs/1707.08192) · [hexagonmath.org](https://hexagonmath.org/2609.00140v1)
 

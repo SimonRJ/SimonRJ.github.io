@@ -9,7 +9,7 @@ from library_pages import films_for
 from six_text import records as SIX
 ROOT = Path(__file__).resolve().parents[2]
 ref = lambda n: '/assets/'+n+'?v='+sha256((ROOT/'assets'/n).read_bytes()).hexdigest()[:12]
-KIND = {'Solved': 'Solved or disproved', 'Disproved': 'Solved or disproved', 'Open': 'Still open', 'Open · partial': 'Partly solved', 'Proof proposed': 'Proof not yet confirmed', 'Announced': 'Proof not yet confirmed'}
+KIND = {'Solved': 'Solved or disproved', 'Solved, with a gap in the proof': 'Solved or disproved', 'Disproved': 'Solved or disproved', 'Open': 'Still open', 'Open · partial': 'Partly solved', 'Proof proposed': 'Proof not yet confirmed', 'Announced': 'Proof not yet confirmed'}
 rows = []
 for r in csv.DictReader((ROOT/'problems/register.csv').open(encoding='utf-8')):
     i = r['Problem'].lower(); f = ROOT/'assets/films'/(i+'.js')

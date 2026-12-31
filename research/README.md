@@ -2,18 +2,18 @@
 
 # Research folders
 
-The register holds 82 of the site’s 88 problems, in 82 listings. The other six are [Simon’s Six](../simons-six/). The register includes 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 19 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
+The register holds 83 of the site’s 89 problems, in 83 listings. The other six are [Simon’s Six](../simons-six/). The register includes 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC) and 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), plus 20 other problems. Each problem has its own page on the [website](https://simonrj.github.io/). These folders hold the working material behind them.
 
-**Mathematical status:** 32 solved · 5 disproved · 1 announced · 2 proof proposed · 15 open with partial results · 27 open (from [`problems/register.csv`](../problems/register.csv)).
+**Mathematical status:** 34 solved · 5 disproved · 1 announced · 2 proof proposed · 23 open with partial results · 18 open (from [`problems/register.csv`](../problems/register.csv)).
 
-**Folders with project files:** [OPAC-005](opac/opac-005/), [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/), [Stanley-24](stanley/stanley-24/).
+**Folders with project files:** [OPAC-002](opac/opac-002/), [OPAC-005](opac/opac-005/), [OPAC-006](opac/opac-006/), [OPAC-007](opac/opac-007/), [OPAC-009](opac/opac-009/), [OPAC-021](opac/opac-021/), [OPAC-022](opac/opac-022/), [OPAC-034](opac/opac-034/), [OPAC-035](opac/opac-035/), [OPAC-038](opac/opac-038/), [Stanley-05](stanley/stanley-05/), [Stanley-06](stanley/stanley-06/), [Stanley-20](stanley/stanley-20/), [Stanley-22](stanley/stanley-22/), [Stanley-24](stanley/stanley-24/).
 
 ## OPAC problems
 
 | Problem | Question | Subject | Status | Lean 4 | Work |
 | --- | --- | --- | --- | --- | --- |
 | [OPAC-001](opac/opac-001/) | Ranks and cranks: the missing bijections | Partitions & q-series | Solved | Proof published with replay log |  |
-| [OPAC-002](opac/opac-002/) | Stanton’s modified rank is positive | Partitions & q-series | Solved | Planned |  |
+| [OPAC-002](opac/opac-002/) | Stanton’s modified rank is positive | Partitions & q-series | Solved | Planned | Project files |
 | [OPAC-003](opac/opac-003/) | The crank and a hidden factor | Partitions & q-series | Solved | Planned |  |
 | [OPAC-004](opac/opac-004/) | A modified crank for 5, 7 and 11 | Partitions & q-series | Solved | Planned |  |
 | [OPAC-005](opac/opac-005/) | The 5-core crank and the BG-rank | Partitions & q-series | Solved | Published Lean formalisation | Project files |
@@ -22,12 +22,12 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | [OPAC-008](opac/opac-008/) | Filtering the cohomology of the Grassmannian | Geometry & algebra | Solved | Planned |  |
 | [OPAC-009](opac/opac-009/) | The Schur cone: are nested collections extreme? | Symmetric functions | Solved | Published Lean formalisation | Project files |
 | [OPAC-010](opac/opac-010/) | The three-row Schur cone | Symmetric functions | Open | Planned |  |
-| [OPAC-011](opac/opac-011/) | Counting matrices over Fq with forced zeros | Matrices & orders | Open | Planned |  |
+| [OPAC-011](opac/opac-011/) | Counting matrices over Fq with forced zeros | Matrices & orders | Open · partial | Planned |  |
 | [OPAC-012](opac/opac-012/) | An alternating sum of q-factorials | Partitions & q-series | Solved | External Lean formalisation |  |
 | [OPAC-013](opac/opac-013/) | A cyclic Robinson–Schensted identity | Permutations & tableaux | Open | Planned |  |
 | [OPAC-014](opac/opac-014/) | A bijection for cyclic descents | Permutations & tableaux | Open | Planned |  |
 | [OPAC-015](opac/opac-015/) | Descents on a conjugacy class, bijectively | Permutations & tableaux | Open | Planned |  |
-| [OPAC-016](opac/opac-016/) | Unimodal hooks in higher Lie characters | Permutations & tableaux | Open | No complete formalisation listed |  |
+| [OPAC-016](opac/opac-016/) | Unimodal hooks in higher Lie characters | Permutations & tableaux | Open · partial | No complete formalisation listed |  |
 | [OPAC-017](opac/opac-017/) | Making cyclic descents on conjugacy classes explicit | Permutations & tableaux | Open · partial | Planned |  |
 | [OPAC-018](opac/opac-018/) | Squashed root polytopes never double | Geometry & algebra | Solved | External source linked with the paper |  |
 | [OPAC-019](opac/opac-019/) | What is the constant κ(Φ)? | Geometry & algebra | Open | Planned |  |
@@ -37,7 +37,7 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | [OPAC-023](opac/opac-023/) | Descent sets for tensor powers | Symmetric functions | Open | Planned |  |
 | [OPAC-024](opac/opac-024/) | From Pólya to tableaux: the subset | Permutations & tableaux | Open | Planned |  |
 | [OPAC-025](opac/opac-025/) | A Schensted correspondence for necklaces | Permutations & tableaux | Open | Planned |  |
-| [OPAC-026](opac/opac-026/) | Stanley’s Jack positivity conjecture | Symmetric functions | Open | Planned |  |
+| [OPAC-026](opac/opac-026/) | Stanley’s Jack positivity conjecture | Symmetric functions | Open · partial | Planned |  |
 | [OPAC-027](opac/opac-027/) | Positivity for shifted Jack functions | Symmetric functions | Open | Planned |  |
 | [OPAC-028](opac/opac-028/) | A tableau formula for shifted Jack coefficients | Symmetric functions | Open | Planned |  |
 | [OPAC-029](opac/opac-029/) | Swap dinv and area: the shuffle theorem’s symmetry | Symmetric functions | Open | Planned |  |
@@ -57,20 +57,20 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | --- | --- | --- | --- | --- | --- |
 | [Stanley-01](stanley/stanley-01/) | The g-theorem for spheres | Face numbers | Solved | Planned |  |
 | [Stanley-02](stanley/stanley-02/) | Toric h-vectors of all polytopes | Face numbers | Solved | Planned |  |
-| [Stanley-03](stanley/stanley-03/) | Kalai’s 3ᵈ conjecture | Face numbers | Open | Planned |  |
+| [Stanley-03](stanley/stanley-03/) | Kalai’s 3ᵈ conjecture | Face numbers | Open · partial | Planned |  |
 | [Stanley-04](stanley/stanley-04/) | The Charney–Davis conjecture | Face numbers | Open · partial | Planned |  |
 | [Stanley-05](stanley/stanley-05/) | Decomposing k-fold acyclic complexes | Face numbers | Disproved | Published Lean formalisation of a known counterexample | Project files |
 | [Stanley-06](stanley/stanley-06/) | Are Cohen–Macaulay complexes partitionable? | Face numbers | Disproved | Published Lean formalisation | Project files |
 | [Stanley-07](stanley/stanley-07/) | Nonnegativity of the cd-index | Face numbers | Solved | Planned |  |
-| [Stanley-08](stanley/stanley-08/) | Cubical h-vectors | Face numbers | Open | Planned |  |
-| [Stanley-09](stanley/stanley-09/) | Plethysm coefficients and Foulkes’ conjecture | Representations & symmetric functions | Open | Planned |  |
-| [Stanley-10](stanley/stanley-10/) | Kronecker coefficients | Representations & symmetric functions | Open | Planned |  |
+| [Stanley-08](stanley/stanley-08/) | Cubical h-vectors | Face numbers | Open · partial | Planned |  |
+| [Stanley-09](stanley/stanley-09/) | Plethysm coefficients and Foulkes’ conjecture | Representations & symmetric functions | Open · partial | Planned |  |
+| [Stanley-10](stanley/stanley-10/) | Kronecker coefficients | Representations & symmetric functions | Open · partial | Planned |  |
 | [Stanley-11](stanley/stanley-11/) | Schubert structure constants | Representations & symmetric functions | Solved | External source linked with the paper |  |
 | [Stanley-12](stanley/stanley-12/) | Row sums of the character table | Representations & symmetric functions | Open | Planned |  |
 | [Stanley-13](stanley/stanley-13/) | Macdonald positivity | Representations & symmetric functions | Solved | Planned |  |
 | [Stanley-14](stanley/stanley-14/) | LLT polynomials: symmetry and Schur positivity | Representations & symmetric functions | Solved | Planned |  |
 | [Stanley-15](stanley/stanley-15/) | Kazhdan–Lusztig positivity for every Coxeter group | Representations & symmetric functions | Solved | Planned |  |
-| [Stanley-16](stanley/stanley-16/) | What do Kazhdan–Lusztig coefficients count? | Representations & symmetric functions | Open | Planned |  |
+| [Stanley-16](stanley/stanley-16/) | What do Kazhdan–Lusztig coefficients count? | Representations & symmetric functions | Open · partial | Planned |  |
 | [Stanley-17](stanley/stanley-17/) | Monomial immanants of totally nonnegative matrices | Representations & symmetric functions | Proof proposed | Planned |  |
 | [Stanley-18](stanley/stanley-18/) | Immanants of Jacobi–Trudi matrices | Representations & symmetric functions | Open · partial | Planned |  |
 | [Stanley-19](stanley/stanley-19/) | Hecke monomial characters on the Kazhdan–Lusztig basis | Representations & symmetric functions | Open · partial | Planned |  |
@@ -86,9 +86,9 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | Problem | Question | Subject | Status | Lean 4 | Work |
 | --- | --- | --- | --- | --- | --- |
 | [Other-01](other/other-01/) | How far apart can two Miura-ori folds be? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-01) |
-| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published conditional Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
-| [Other-03](other/other-03/) | How negative, or how zero, can a row of the character table be? | Characters of Sₙ | Open · partial | Planned | [Exact counts for n ≤ 44](other/other-03/) |
-| [Other-04](other/other-04/) | Do Watts’ block rows reach 1 − 1/e negative? | Characters of Sₙ | Open · partial | Conditional Lean formalisation of the consequences | [Checks](other/other-04/) |
+| [Other-02](other/other-02/) | How many Miura-ori patterns allow exactly 8 flips? | Origami & flip graphs | Solved | Published Lean formalisation | [Lean repository](https://github.com/SimonRJ/lean-proofs/tree/main/other-02) |
+| [Other-03](other/other-03/) | How negative, or how zero, can a row of the character table be? | Characters of Sₙ | Solved | Published Lean formalisation | [Exact counts for n ≤ 44](other/other-03/) |
+| [Other-04](other/other-04/) | Do Watts’ block rows reach 1 − 1/e negative? | Characters of Sₙ | Solved | Published Lean formalisation | [Checks](other/other-04/) |
 | [Other-05](other/other-05/) | The 1/3–2/3 conjecture | Partially ordered sets | Proof proposed | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-05-problem.mp4) · [Explained paper](https://simonrj.github.io/read/other-05.html) |
 | [Other-06](other/other-06/) | The Dittert conjecture | Matrices and permanents | Solved | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-06-problem.mp4) · [Explained paper](https://simonrj.github.io/read/other-06.html) |
 | [Other-07](other/other-07/) | Problems in Latin squares | Latin squares and transversals | Open · partial | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-07-problem.mp4) |
@@ -102,8 +102,9 @@ The register holds 82 of the site’s 88 problems, in 82 listings. The other six
 | [Other-15](other/other-15/) | Property B and the smallest non-colourable families | Hypergraph colouring | Open | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-15-problem.mp4) · [Explained paper](https://simonrj.github.io/read/other-15.html) |
 | [Other-16](other/other-16/) | Dedekind numbers | Antichains & Boolean functions | Open | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-16-problem.mp4) · [Explained paper](https://simonrj.github.io/read/other-16.html) |
 | [Other-17](other/other-17/) | Ramsey numbers and their growth | Graph theory & Ramsey theory | Open | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-17-problem.mp4) |
-| [Other-18](other/other-18/) | Van der Waerden numbers | Arithmetic progressions & Ramsey theory | Open | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-18-problem.mp4) |
+| [Other-18](other/other-18/) | Van der Waerden numbers | Arithmetic progressions & Ramsey theory | Open · partial | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-18-problem.mp4) |
 | [Other-19](other/other-19/) | Counting self-avoiding walks | Lattice paths & enumeration | Open | External source linked with the paper | [Film](https://simonrj.github.io/problems/videos/other-19-problem.mp4) |
+| [Other-20](other/other-20/) | Which mixes of plus, zero and minus can a character table have? | Characters of Sₙ | Open · partial | Partial Lean formalisation | [Film](https://simonrj.github.io/problems/other-20.html#video) |
 
 ## Folder layout
 

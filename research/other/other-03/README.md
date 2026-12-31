@@ -6,18 +6,19 @@ Other problems · Characters of Sₙ
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 20 December 2026) |
+| Mathematical status | Solved (reviewed 30 December 2026) |
 | Year posed (earliest) | 2026-12 |
-| Lean 4 in this project | Planned |
+| Year solved/disproved | 2026-12 (preprint) |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-03.html) · [Film](https://simonrj.github.io/problems/videos/other-03-problem.mp4) |
 | Original question | [mathoverflow.net](https://mathoverflow.net/questions/420865/row-of-the-character-table-of-symmetric-group-with-most-negative-entries) |
-| Partial solution film | [What is solved and what is still open](https://simonrj.github.io/problems/videos/other-03-partial.mp4) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/other-03](https://github.com/SimonRJ/lean-proofs/tree/main/other-03) |
 
 ## Status
 
-The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in a row tends to 100%. The negative half is open: Simon Watts’s OPAC-038 preprint gives rows that are about 56% negative for every large n, no upper bound below 100% is known, for every n up to 44 the sign row has the most negative entries, and at n = 112 a hook row is already 50.05% negative (exact computations for this site).
+The largest share of negative entries in a row tends to 100%, and so does the largest share of zeros. The limit for zeros was known before from rows named by 4-cores. Rows made of the blocks of Other-04 and eight more short parts are negative on more than any fixed share below 100% of the conjugacy classes, for every large n. No row reaches 100%, because the class of the identity is always positive. The proof is checked in Lean 4 in this project. It has not been peer reviewed.
 
-Sources: [mathoverflow.net](https://mathoverflow.net/questions/420865) · [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [doi:10.4153/S0008439522000443](https://doi.org/10.4153/S0008439522000443) · [doi:10.1090/S0002-9947-96-01481-X](https://doi.org/10.1090/S0002-9947-96-01481-X) · [doi:10.5281/zenodo.23100887](https://doi.org/10.5281/zenodo.23100887)
+Sources: [github.com/SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs/tree/main/other-03) · [mathoverflow.net](https://mathoverflow.net/questions/420865) · [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [doi:10.4153/S0008439522000443](https://doi.org/10.4153/S0008439522000443) · [doi:10.1090/S0002-9947-96-01481-X](https://doi.org/10.1090/S0002-9947-96-01481-X) · [doi:10.5281/zenodo.23100887](https://doi.org/10.5281/zenodo.23100887)
 
 ## Work in this folder
 

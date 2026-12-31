@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stanley-25 · Log-concavity for graphs and matroids · Real zeros &amp; total positivity</title>
-<meta name="description" content="Solved · Real zeros &amp; total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.">
+<meta name="description" content="Solved · Real zeros &amp; total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that…">
 <link rel="canonical" href="https://simonrj.github.io/problems/stanley-25.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="Stanley-25 · Log-concavity for graphs and matroids · Real zeros &amp; total positivity"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-25.html">
-<meta property="og:description" content="Solved · Real zeros &amp; total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-25 · Log-concavity for graphs and matroids · Real zeros & total positivity", "url": "https://simonrj.github.io/problems/stanley-25.html", "description": "Solved · Real zeros & total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Solved · Real zeros &amp; total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-25 · Log-concavity for graphs and matroids · Real zeros & total positivity", "url": "https://simonrj.github.io/problems/stanley-25.html", "description": "Solved · Real zeros & total positivity. All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-25.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stanley-25 · Log-concavity for graphs and matroids · Real zeros &amp; total positivity"><meta name="twitter:card" content="summary_large_image">
@@ -18,18 +18,18 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=0ec16a2f4468">
+<link rel="stylesheet" href="/assets/workspace.css?v=58844ebbd20c">
 <link rel="stylesheet" href="/assets/welcome.css?v=70e8c4ded460">
 <link rel="stylesheet" href="/assets/library-nav.css?v=8992c4258c9c">
 <link rel="stylesheet" href="/assets/library.css?v=1d921f06dbba">
 <link rel="stylesheet" href="/assets/discovery.css?v=c46e39b019eb">
-<link rel="stylesheet" href="/assets/list.css?v=35a77f6bc5c9">
+<link rel="stylesheet" href="/assets/list.css?v=547fd014e95a">
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
-<script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=909814516fcf" defer></script>
-<script src="/assets/welcome.js?v=ccaaf1a95bc0" defer></script>
-<script src="/assets/workspace.js?v=f69d09e679b7" defer></script>
+<script src="/assets/lean/catalog.js?v=bfd476a3766b" defer></script>
+<script src="/assets/problems.js?v=b0d71bf94ea4" defer></script>
+<script src="/assets/welcome.js?v=4863a3f714a9" defer></script>
+<script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,18 +44,17 @@
 <h1>Stanley-25 · Log-concavity for graphs and matroids</h1><div class="paper-actions"><a href="/publications/stanley-25.html">Publication 1</a><a href="https://arxiv.org/pdf/1511.02888">PDF 1</a><a href="/publications/stanley-25-2.html">Publication 2</a><a href="https://arxiv.org/pdf/2607.22515">PDF 2</a></div>
 <p>Solved · Lean 4 — No project listed · Article + preprint</p>
 <p>Posed by · Read, Rota, Welsh and Mason (1968)</p>
-<p>Result by Adiprasito, Huh and Katz; Divoux, Lowen and Wang (2026)</p>
-<p>Historical attribution or date awaits confirmation.</p>
-<p>All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.</p>
-<p>Catalogue review · 2026-12-16</p>
+<p>Result by Adiprasito, Huh and Katz; Larson; Divoux, Lowen and Wang (2026)</p>
+<p>All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that log-concavity can fail, and Divoux, Lowen and Wang then showed that even unimodality can fail.</p>
+<p>Catalogue review · 2026-12-30</p>
 <h2 id="question">Question</h2>
 <p>A sequence $a_0,\dots,a_m$ of nonnegative numbers is unimodal if $a_0\le\cdots\le a_j\ge\cdots\ge a_m$ for some $j$, and log-concave if $a_i^2\ge a_{i-1}a_{i+1}$ for $0&lt;i&lt;m$.</p>
 <p>For a matroid $M$ on $E$ with rank function $r$, the characteristic polynomial is $\chi_M(t)=\sum_{A\subseteq E}(-1)^{|A|}t^{r(E)-r(A)}$; for the cycle matroid of a graph $G$ with $c$ components, $\chi_G(t)=t^{c}\chi_M(t)$ is the chromatic polynomial.</p>
 <p>$I_i$ is the number of $i$-element independent sets of $M$ (for a graph: $i$-edge spanning forests), and $W_i$ is the number of elements of rank $i$ in a geometric lattice (flats of rank $i$).</p>
 <p>Problem. Are the following sequences unimodal, or even log-concave? (a) The absolute values of the coefficients of the chromatic polynomial of a graph, or more generally of $\chi_M(t)$ for a matroid $M$. (b) The number of $i$-edge spanning forests of a graph, or more generally the numbers $I_i$ of $i$-element independent sets of a matroid. (c) The numbers $W_i$ of elements of rank $i$ in a geometric lattice.</p>
 <h2>Result</h2>
-<p>Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota&#x27;s 1970 unimodality conjecture.</p>
-<p>The flats counterexample (c) is an unrefereed 2026 preprint.</p>
+<p>Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota&#x27;s 1970 unimodality conjecture. Three weeks earlier, Larson had shown that these numbers need not be log-concave, even for a graph.</p>
+<p>Both preprints on flats (c), by Larson and by Divoux, Lowen and Wang, are from July 2026 and not refereed.</p>
 <h2>References and resources</h2>
 <p><a href="https://doi.org/10.1016/S0021-9800(68)80087-0">R. C. Read, An introduction to chromatic polynomials, J. Combin. Theory 4 (1968), 52–71.</a></p>
 <p><a href="https://doi.org/10.4007/annals.2018.188.2.1">K. Adiprasito, J. Huh and E. Katz, Hodge theory for combinatorial geometries, Ann. of Math. (2) 188 (2018), 381–452. arXiv:1511.02888.</a></p>

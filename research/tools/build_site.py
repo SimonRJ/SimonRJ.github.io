@@ -31,6 +31,7 @@ OUT = ROOT / "assets" / "problems.js"
 
 STATUS = {
     "Solved": ("solved", "Solved"),
+    "Solved, with a gap in the proof": ("solved", "Solved, with a gap in the proof"),
     "Disproved": ("disproved", "Disproved"),
     "Open": ("open", "Open"),
     "Open · partial": ("partial", "Partial"),
@@ -77,6 +78,8 @@ def main():
                     raise SystemExit("Missing poster for " + name)
                 found[kind] = {"src": "problems/videos/" + src.name,
                                "poster": "problems/videos/" + poster.name}
+            elif kind not in found and long_films.entry(name):   # drawn live only: there has never been a video
+                found[kind] = {}
             if kind in found:
                 found[kind] = {k: v for k, v in found[kind].items() if k not in ('captions', 'long')}
                 if long_films.entry(name):   # a long film, drawn live, takes the video's place
@@ -117,7 +120,7 @@ def main():
                 "title": "Explained paper coming", "meta": "A click-along reading of the solution paper, with every step explained",
                 "href": "", "state": "planned"}))
         project = projects.get(pid)
-        shared = pid == 'Other-04'
+        shared = False
         coverage = "conditional" if shared else project["status"] if project else "external" if linked else "none"
         lean = next((s for s in slots if s["kind"] == "lean"), None)
         if project and project.get("archiveOnly") and not lean:

@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OPAC-026 · Stanley’s Jack positivity conjecture · Symmetric functions</title>
-<meta name="description" content="Open · Symmetric functions. Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is…">
+<meta name="description" content="Partial · Symmetric functions. Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is…">
 <link rel="canonical" href="https://simonrj.github.io/problems/opac-026.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="OPAC-026 · Stanley’s Jack positivity conjecture · Symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/opac-026.html">
-<meta property="og:description" content="Open · Symmetric functions. Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is…">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-026 · Stanley’s Jack positivity conjecture · Symmetric functions", "url": "https://simonrj.github.io/problems/opac-026.html", "description": "Open · Symmetric functions. Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Partial · Symmetric functions. Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-026 · Stanley’s Jack positivity conjecture · Symmetric functions", "url": "https://simonrj.github.io/problems/opac-026.html", "description": "Partial · Symmetric functions. Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/opac-026.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OPAC-026 · Stanley’s Jack positivity conjecture · Symmetric functions"><meta name="twitter:card" content="summary_large_image">
@@ -18,18 +18,18 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <script src="/assets/katex/katex.min.js" defer></script>
 <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-<link rel="stylesheet" href="/assets/workspace.css?v=0ec16a2f4468">
+<link rel="stylesheet" href="/assets/workspace.css?v=58844ebbd20c">
 <link rel="stylesheet" href="/assets/welcome.css?v=70e8c4ded460">
 <link rel="stylesheet" href="/assets/library-nav.css?v=8992c4258c9c">
 <link rel="stylesheet" href="/assets/library.css?v=1d921f06dbba">
 <link rel="stylesheet" href="/assets/discovery.css?v=c46e39b019eb">
-<link rel="stylesheet" href="/assets/list.css?v=35a77f6bc5c9">
+<link rel="stylesheet" href="/assets/list.css?v=547fd014e95a">
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
-<script src="/assets/lean/catalog.js?v=6b9f27aef177" defer></script>
-<script src="/assets/problems.js?v=909814516fcf" defer></script>
-<script src="/assets/welcome.js?v=ccaaf1a95bc0" defer></script>
-<script src="/assets/workspace.js?v=f69d09e679b7" defer></script>
+<script src="/assets/lean/catalog.js?v=bfd476a3766b" defer></script>
+<script src="/assets/problems.js?v=b0d71bf94ea4" defer></script>
+<script src="/assets/welcome.js?v=4863a3f714a9" defer></script>
+<script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
 <body data-view="detail">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
 <h1>OPAC-026 · Stanley’s Jack positivity conjecture</h1>
-<p>Open · Lean 4 — No project listed · Partial results</p>
+<p>Partial · Lean 4 — No project listed · Partial results</p>
 <p>Posed by · Richard Stanley (1989)</p>
 <p>Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is 1. Stanley’s conjecture for all triples of partitions remains open.</p>
 <p>Catalogue review · 2026-12-30</p>
@@ -52,11 +52,15 @@
 <p>With $a_\lambda(s),l_\lambda(s)$ the arm and leg of a cell $s$: $H_\lambda=\prod_{s\in\lambda}(\alpha a_\lambda(s)+l_\lambda(s)+1)$ and $H&#x27;_\lambda=\prod_{s\in\lambda}(\alpha a_\lambda(s)+l_\lambda(s)+\alpha)$.</p>
 <p>Conjecture (Stanley 1989, Conj. 8.3). For all partitions $\lambda,\mu,\nu$ with $|\lambda|=|\mu|+|\nu|$, the rescaled structure constant $$\widetilde c^{\,\lambda}_{\mu\nu}(\alpha):=H&#x27;_\lambda H_\mu H_\nu\,c^\lambda_{\mu\nu}(\alpha)=\langle J_\mu J_\nu,J_\lambda\rangle_\alpha$$ is a polynomial in $\alpha$ with nonnegative integer coefficients. (Polynomiality and integrality are known; nonnegativity is open.)</p>
 <p>Triples with Littlewood–Richardson coefficient $1$. Stanley also conjectured (1989, Conj. 8.5) that $\langle J_\mu J_\nu,J_\lambda\rangle_\alpha$ is then a product of hook factors. Such a product has nonnegative coefficients. In December 2026 Nikita Safonkin announced a formula proving the more general Macdonald version. The note also mentions a Lean proof reported independently by Ryan Mickler. Neither has been refereed, and this site has not checked them.</p>
+<h2>Partial solution</h2>
+<h3>Solved so far</h3><ul><li>No minus sign if one factor is a shape with a single row. (Stanley, 1989)</li><li>No minus sign if the two shapes fill a rectangle. (Cai and Jing, 2013)</li><li>No minus sign for the union of any shape with a rectangle, with an explicit choice of one number for each box. (Alexandersson and Mickler, 2023 preprint)</li></ul>
+<h3>Still open</h3><ul><li>No minus sign for every choice of three shapes.</li><li>A formula announced in December 2026 covers all triples whose Littlewood–Richardson coefficient is 1. It still needs checking. (Safonkin)</li></ul>
 <h2>References and resources</h2>
 <p><a href="https://doi.org/10.1016/0001-8708(89)90015-7">R. P. Stanley, Some combinatorial properties of Jack symmetric functions, Adv. Math. 77 (1989), no. 1, 76–115.</a></p>
 <p><a href="https://arxiv.org/abs/2309.13870">Stanley’s Jack positivity conjecture</a> · The cited paper proves the conjecture for particular families of partitions.</p>
 <h2 id="video">Films</h2>
-<p><a href="/problems/videos/opac-026-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="/problems/opac-009.html">OPAC-009 · The Schur cone: are nested collections extreme?</a><a href="/problems/opac-010.html">OPAC-010 · The three-row Schur cone</a><a href="/problems/opac-020.html">OPAC-020 · The restriction problem</a></div><a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<p><a href="/problems/videos/opac-026-problem.mp4">Problem video</a></p>
+<p>Partial solution video · it is drawn live on this page</p><div class="paper-more"><strong>Related problems</strong><a href="/problems/opac-009.html">OPAC-009 · The Schur cone: are nested collections extreme?</a><a href="/problems/opac-010.html">OPAC-010 · The three-row Schur cone</a><a href="/problems/opac-020.html">OPAC-020 · The restriction problem</a></div><a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>

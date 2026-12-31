@@ -1,0 +1,18 @@
+name = "other04Verification"
+version = "1.0.0"
+defaultTargets = ["Contour"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+# The proof reuses the 726 modules of the OPAC-038 project in the sibling folder.
+[[require]]
+name = "opac038Verification"
+path = "../opac-038/lean"
+
+[[lean_lib]]
+name = "Contour"
+roots = ["Contour"]
+globs = ["Contour.+"]

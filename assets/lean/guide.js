@@ -302,6 +302,40 @@
     }
   };
 
+  T['other-03'] = {
+    lead: 'The largest share of negative entries in a row of the character table tends to 100%, and so does the largest share of zeros.',
+    start: 'trace_limit',
+    notes: {
+      trace_limit: { title: 'The limit for negative entries', text: '<code>traceMaximum n</code> is the largest share of conjugacy classes with a negative trace, over all irreducible complex representations of the symmetric group. It tends to 1. There is no hypothesis.' },
+      trace_supremum: { title: 'Never quite 100%', text: 'The number 1 is the least upper bound of these shares for n ≥ 1, and none of them is equal to 1. The trace at the identity is always positive.' },
+      pattern_estimate: { title: 'The estimate for the long parts', text: 'For every set of misplaced variables the core integral has its own bound. This is the input that was missing before. The proof takes it from the contour of Other-04.' },
+      maximum_limit: { title: 'The limit for zeros', text: 'A nearly square row vanishes on every class with a long cycle, and almost every class has one. So the largest share of zeros tends to 1.' }
+    }
+  };
+
+  T['other-04'] = {
+    lead: 'For every ratio between 0 and 1 the block rows behave as Proposition 2 of the OPAC-038 preprint says. Their share of negative entries tends to 1 − e^(−γ).',
+    start: 'comparison_every_ratio',
+    notes: {
+      comparison_every_ratio: { title: 'Proposition 2 for each ratio', text: 'Take any 0 < γ < 1 and any rows built by the rules of Section 2 (<code>SectionTwo γ e</code>). The two constant terms then compare as claimed, with one error rate for all columns outside a vanishing share.' },
+      negative_limit: { title: 'The share of negative entries', text: '<code>rawShare n (e n)</code> is the share of negative entries of the row, and zero entries do not count as negative. It tends to 1 − e^(−γ).' },
+      zero_limit: { title: 'Almost no zeros', text: 'The share of zero entries of the same row tends to 0.' },
+      maximum_bound: { title: 'The bound 1 − 1/e', text: 'Let γ approach 1. The largest share of negative entries in a row has lower limit at least 1 − 1/e, about 63.2%.' },
+      proposition_two: { title: 'The statement of the preprint', text: '<code>PropositionTwo</code> also says that admissible rows exist for every ratio. The theorem has no hypothesis. The estimates before it use a class <code>Setup</code> for the constants, and this proof supplies it.' }
+    }
+  };
+
+  T['other-20'] = {
+    lead: 'A part of the answer: rows with every share of negative entries below 63.2%, balanced odd columns, and two kinds of rows for the alternating groups. The problem itself is open.',
+    start: 'edge',
+    notes: {
+      edge: { title: 'Every share below 1 − 1/e', text: 'Choose a share a and an allowed error ε. For every large n some irreducible representation of the symmetric group has a negative trace on a share of the classes that differs from a by less than ε. Almost no trace is zero. The rows are the block rows of Other-04.' },
+      odd_column: { title: 'Odd columns are balanced', text: 'Multiply every character by the sign character. This matches the characters that are negative at an odd permutation with those that are positive there. <code>Irr</code> is the set of irreducible complex characters.' },
+      alternating_negative: { title: 'Almost only negative, for even permutations', text: 'The row comes from the symmetric group (Other-03). Restricted to the alternating group it stays irreducible, because some odd trace is not zero.' },
+      alternating_vanishing: { title: 'Almost only zero, for even permutations', text: 'If the restricted representation splits into two parts, one part is taken. On almost all classes both parts have half of the old trace, and half of zero is zero.' }
+    }
+  };
+
   T['stanley-05'] = {
     lead: 'A counterexample: a complex Ω₃ that is 2-fold acyclic over every ring but cannot be cut into rank-two Boolean intervals.',
     start: 'disproof',
@@ -393,15 +427,21 @@
   };
 
   T['other-02'] = {
-    lead: 'Assuming Gupta’s results and two computed tables, the degree-eight remainders have polynomial descriptions of total degree at most five.',
-    start: 'degree_eight_remainder_bound',
+    lead: 'For exactly eight flips, every leftover count is a polynomial of total degree at most five once both sides are at least 7.',
+    start: 'degree_eight',
     notes: {
-      GuptaInputs: { title: 'Hypotheses, not proofs', text: 'A <code>structure</code> listing facts from Gupta’s paper and the paper’s Theorem 3.1. Lean does <b>not</b> prove these here. Every theorem that takes <code>H : GuptaInputs</code> is true only if these facts are.' },
-      TransferTables: { title: 'The computed tables, assumed', text: 'Tables 1 and 2, computed by a separate program, are taken as given. Lean checks what follows from them, not the tables themselves.' },
-      degree_eight_remainder_bound: { title: 'Theorem 1.1, from stated inputs', parts: [
-        { at: 'theorem degree_eight_remainder_bound', text: 'Notice <code>(H : GuptaInputs) (T : TransferTables)</code>: the theorem needs both hypotheses. Then for every split a + b = 8 with 1 ≤ a ≤ b…' },
-        { at: '(∃ P : MvPolynomial', text: '…on m, n ≥ 7 the remainder R agrees with one polynomial P of total degree at most 5…' },
+      GuptaInputs: { title: 'The list of quoted results', text: 'A <code>structure</code> listing the facts that the paper takes from Gupta, and the paper’s Theorem 3.1. The project first used it as an assumption. <code>guptaInputs</code> in Final.lean now proves every item.' },
+      TransferTables: { title: 'The two tables', text: 'The numbers in Tables 1 and 2 of the paper. <code>transferTables</code> in Final.lean proves that every one is right.' },
+      guptaInputs: { title: 'Every quoted result, proved', text: 'Each line names one item of the list and gives its proof. Nothing is assumed.' },
+      transferTables: { title: 'Both tables, proved', text: 'Table 1 comes from the exact formula. Table 2 comes from counts that Lean’s kernel worked out itself with a program proved correct in Tree.lean.' },
+      degree_eight: { title: 'Theorem 1.1, the main result', parts: [
+        { at: 'theorem degree_eight', text: 'Take any split a + b = 8 with 1 ≤ a ≤ b. Those are the only conditions.' },
+        { at: '(∃ P : MvPolynomial', text: 'On m, n ≥ 7 the remainder R agrees with one polynomial P of total degree at most 5…' },
         { at: '(∀ m, 2 ≤ m', text: '…and on each boundary row and column it agrees with a polynomial of degree at most 5.' },
+        { at: 'degree_eight_remainder_bound', text: 'The proof feeds <code>guptaInputs</code> and <code>transferTables</code>, both proved above, into the paper’s own argument.' }
+      ] },
+      degree_eight_remainder_bound: { title: 'The paper’s argument, from its inputs', parts: [
+        { at: 'theorem degree_eight_remainder_bound', text: 'This earlier version takes <code>(H : GuptaInputs) (T : TransferTables)</code>. Final.lean proves both and removes them.' },
         { at: 'obtain', text: 'The proof takes the coefficient form, <code>remainder_bound</code>, and turns lists of coefficients into actual polynomials.' }
       ] }
     }

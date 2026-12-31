@@ -6,20 +6,20 @@ Other problems · Characters of Sₙ
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 20 December 2026) |
+| Mathematical status | Solved (reviewed 30 December 2026) |
 | Year posed (earliest) | 2026-12 |
-| Lean 4 in this project | Conditional Lean formalisation of the consequences |
+| Year solved/disproved | 2026-12 (preprint) |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-04.html) · [Film](https://simonrj.github.io/problems/videos/other-04-problem.mp4) |
 | Original question | [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) |
 | Preprint | [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) |
-| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/opac-038](https://github.com/SimonRJ/lean-proofs/tree/main/opac-038) |
-| Partial solution film | [What is solved and what is still open](https://simonrj.github.io/problems/videos/other-04-partial.mp4) |
+| Proof repository | [github.com/SimonRJ/lean-proofs/tree/main/other-04](https://github.com/SimonRJ/lean-proofs/tree/main/other-04) |
 
 ## Status
 
-For every fixed γ between 0 and 1, the required integral comparison for the prescribed block rows remains open. A proof would imply a lower bound of 1 − 1/e (about 63.2%) for the limit inferior of the maximum negative fraction. A related construction at a fixed parameter gives a limit of about 56.0%.
+For every fixed γ between 0 and 1 the comparison of the two constant terms holds for the block rows of Section 2, outside a vanishing share of the columns. So the share of negative entries of these rows tends to 1 − e^(−γ), and every share below 1 − 1/e (about 63.2%) is reached for all large n. The proof is checked in Lean 4 in this project. It has not been peer reviewed.
 
-Sources: [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [github.com/SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllParameters.lean)
+Sources: [github.com/SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs/tree/main/other-04) · [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583) · [github.com/SimonRJ/lean-proofs](https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllParameters.lean)
 
 ## Work in this folder
 

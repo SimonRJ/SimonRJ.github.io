@@ -248,12 +248,22 @@
       ]
     },
     "other-02": {
-      "completed": "2026-12-20T02:48:16Z",
-      "viewer": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
+      "completed": "2026-12-30T12:00:40Z",
+      "viewer": "21111b76e0bdea6a86f7ff6a81c2b8e998c055cf",
       "root": "other-02/lean",
-      "tree": "a642f630f608fae87e96d021211408585fab5124",
-      "count": 9,
+      "tree": "f2b09108fdf52cd76b1114e84012d993b36634f9",
+      "run": 52744250190,
+      "job": 163244886336,
+      "commit": "21111b76e0bdea6a86f7ff6a81c2b8e998c055cf",
+      "count": 16,
       "output": [
+        "'Miura8.degree_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Miura8.aggregate_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Miura8.E8_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Miura8.guptaInputs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Miura8.transferTables' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Miura8.Ecount_growth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Miura8.DP.v9_8' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'Miura8.degree_eight_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'Miura8.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'Miura8.aggregate_degree_five' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -264,6 +274,65 @@
         "'Miura8.Ecount_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'Miura8.Ecount_comm' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
+    },
+    "other-03": {
+      "job": 163656964492,
+      "run": 52865323432,
+      "commit": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
+      "completed": "2026-12-31T00:19:33Z",
+      "viewer": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
+      "root": "other-03",
+      "tree": "576fbf6be4c280a055197d95cfee40040034ba98",
+      "dependsOn": "Other-04",
+      "count": 7,
+      "output": [
+        "'Hopkins.Standard.negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Hopkins.Standard.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Hopkins.trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Hopkins.trace_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Hopkins.trace_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Hopkins.pattern_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Hopkins.Zeros.maximum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "replay": "Project modules 1312, safe constants 20837, theorem entries 16030, skipped partial or unsafe declarations 3336\nStatement of Hopkins.Standard.negative uses only upstream symbols.\nStatement of Hopkins.Standard.vanishing uses only upstream symbols.\nFinal theorem Hopkins.Standard.negative is part of the replay.\nFinal theorem Hopkins.Standard.vanishing is part of the replay.\nFinal theorem Hopkins.trace_limit is part of the replay.\nFinal theorem Hopkins.trace_supremum is part of the replay.\nFinal theorem Hopkins.trace_exceeds is part of the replay.\nFinal theorem Hopkins.pattern_estimate is part of the replay.\nFinal theorem Hopkins.Zeros.maximum_limit is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
+    },
+    "other-04": {
+      "job": 163656964928,
+      "run": 52865323432,
+      "commit": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
+      "completed": "2026-12-31T00:18:26Z",
+      "viewer": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
+      "root": "other-04",
+      "tree": "ffc396b5cfb4dbb2bb27b3735cbaac8dc47c5b05",
+      "dependsOn": "OPAC-038",
+      "count": 5,
+      "output": [
+        "'Contour.AllRatios.proposition_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OPAC038.Limit.comparison_every_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OPAC038.Limit.negative_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OPAC038.Limit.zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OPAC038.Limit.maximum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "replay": "Project modules 1076, safe constants 18198, theorem entries 13888, skipped partial or unsafe declarations 2921\nFinal theorem Contour.AllRatios.proposition_two is part of the replay.\nFinal theorem OPAC038.Limit.comparison_every_ratio is part of the replay.\nFinal theorem OPAC038.Limit.negative_limit is part of the replay.\nFinal theorem OPAC038.Limit.zero_limit is part of the replay.\nFinal theorem OPAC038.Limit.maximum_bound is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
+    },
+    "other-20": {
+      "job": 163804466269,
+      "run": 52909872246,
+      "commit": "cc8384679a7517ceec5505f6903599525211f237",
+      "completed": "2026-12-31T06:23:18Z",
+      "viewer": "cc8384679a7517ceec5505f6903599525211f237",
+      "root": "other-20",
+      "tree": "59a4adbfdc7d95fc8c387277bdbff92f353171f6",
+      "dependsOn": "Other-03",
+      "dependsTree": "35dcfeae37aa311fe1fd5851c2d9d1d33e67714a",
+      "count": 4,
+      "output": [
+        "'SignLaws.odd_column' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SignLaws.alternating_negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SignLaws.alternating_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SignLaws.edge' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "replay": "Project modules 1331, safe constants 21015, theorem entries 16186, skipped partial or unsafe declarations 3462\nStatement of SignLaws.alternating_negative uses only upstream symbols.\nStatement of SignLaws.alternating_vanishing uses only upstream symbols.\nStatement of SignLaws.edge uses only upstream symbols.\nFinal theorem SignLaws.odd_column is part of the replay.\nFinal theorem SignLaws.alternating_negative is part of the replay.\nFinal theorem SignLaws.alternating_vanishing is part of the replay.\nFinal theorem SignLaws.edge is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     }
   }
 }
@@ -357,27 +426,27 @@
     body.append(tag('p', q.summary ? 'The workflow prints a summary. The project also supplies its original reference log.' :
       'These lines come from the archived axiom check dated above. GitHub timestamps have been removed.'));
     body.append(tag('pre', q.summary || q.output.join('\n')));
-    if (q.summary) body.append(link('Open reference log', repo + '/blob/' + evidence.commit + '/' + q.root + '/lean.log'));
+    if (q.summary) body.append(link('Open reference log', repo + '/blob/' + built + '/' + q.root + '/lean.log'));
     body.append(tag('p', 'An axiom check lists logical dependencies. Read the theorem’s type to inspect its hypotheses and compare it with the paper.'));
     container.append(details((q.summary ? 'Axiom check summary' : 'Axiom output') + ' · ' + q.count +
       (q.count === 1 ? ' report' : ' reports'), body));
     if (q.replay) {
       const replay = tag('div');
       replay.append(tag('p', 'The authors recorded this separate replay through Lean’s kernel. The linked rebuild checks the build and axiom report.'),
-        tag('pre', q.replay), link('Source transcript', repo + '/blob/' + evidence.commit + '/' + q.root + '/kernel-replay.txt'));
+        tag('pre', q.replay), link('Source transcript', repo + '/blob/' + built + '/' + q.root + '/kernel-replay.txt'));
       container.append(details('Recorded kernel replay · passed for listed safe declarations', replay));
     } else {
       container.append(tag('p', 'No separate kernel replay transcript is attached.', 'le-muted'));
     }
     const meta = tag('div');
     const lines = [
-      'Source snapshot ' + evidence.commit,
+      'Source snapshot ' + built,
       'Viewer commit   ' + q.viewer,
       'Tree ' + p.slug + '   ' + q.tree
     ];
-    if (q.dependsOn) lines.push('Tree ' + q.dependsOn.toLowerCase() + '   ' + evidence.projects[q.dependsOn.toLowerCase()].tree);
+    if (q.dependsOn) lines.push('Tree ' + q.dependsOn.toLowerCase() + '   ' + (q.dependsTree || evidence.projects[q.dependsOn.toLowerCase()].tree));
     lines.push('Job completed   ' + q.completed);
-    meta.append(tag('pre', lines.join('\n')), link('Workflow after cleanup', repo + '/blob/' + evidence.commit + '/.github/workflows/lean.yml'),
+    meta.append(tag('pre', lines.join('\n')), link('Workflow after cleanup', repo + '/blob/' + built + '/.github/workflows/lean.yml'),
       ' · ', link('How records are collected', 'https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/tools/verify_lean.py'));
     container.append(details('Source hashes and workflow', meta));
   };

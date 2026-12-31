@@ -19,4 +19,11 @@ const pow = (b, e, m) => { let r = 1; b %= m; while (e) { if (e & 1) r = r * b %
 [[P.SMALL, P.TINY, 4, 3], [P.BIG, P.LONG, 7, 6]].forEach(([A, L, k, t]) => { const [p, n] = J(A), l = J(L); ok.ok(prime(p)); ok.equal(n, t * p + 1); ok.equal(l.length, n); l.forEach((v, x) => { if (x % p) ok.equal(v, pow(x, (p - 1) / 2, p) === 1 ? 1 : 0); }); ok.equal(runs(l, k), 0); }); same(P.squares(11), [1, 3, 4, 5, 9]); same([1, 4, 9, 16, 25].map(x => x % 11), [1, 4, 9, 5, 3]);
 /* big numbers */
 ok.equal(P.WAYS.length, 1116); ok.equal(BigInt(P.WAYS), 1n << 3704n); same(P.TOWER, [16, 65536, 19729]); ok.equal(Math.floor(65536 * Math.log10(2)) + 1, 19729); same(P.LOWER, [[4, 32], [5, 80], [6, 192], [7, 448]]); J(P.LOWER).slice(0, 3).forEach(([k, v]) => ok.ok(v < J(P.KNOWN).find(q => q[0] === k)[1])); ok.equal(P.DAYS, 253);
+/* the partial film */
+const Q = film('other-18-partial'), hist = (r, k) => grow(r, k, 60)[1].slice(0, -1), okay = (c, k, n) => { ok.equal(c.length, n); ok.equal(runs(c, k), 0); };
+same(Q.R3, hist(2, 3)); same(Q.R3, [2, 4, 6, 10, 14, 20, 16, 6]); same(Q.R4, hist(2, 4)); ok.equal(Q.R4.length, 34); ok.equal(Math.max(...Q.R4), 1948); ok.equal(Q.R4[17], 1948); ok.equal(Q.R4[33], 28); ok.equal(Q.R33.length, 26); ok.equal(Math.max(...Q.R33), 95520); ok.equal(Q.R33[25], 48);
+same([...J(Q.G34)].map(String).sort(), grow(2, 4, 34)[0].map(String).sort()); okay(J(Q.G26), 3, 26); ok.equal(new Set(J(Q.G26)).size, 3); same(span(9).map(d => J(Q.TREE).filter(t => t[0] === d && t[3]).length), [1, 2, 3, 5, 7, 10, 8, 3, 0]);
+okay(J(Q.W34), 4, 34); okay(J(Q.W177), 5, 177); okay(J(Q.W1131), 6, 1131); okay(J(Q.W3703), 7, 3703);
+J(Q.WHEELS).forEach(([k, p, n]) => { ok.equal(n, (k - 1) * p + 1); const c = J({34: Q.W34, 177: Q.W177, 1131: Q.W1131, 3703: Q.W3703}[n]); c.forEach((v, i) => { if (i % p && i + p < n) ok.equal(v, c[i + p]); }); });
+same(J(Q.KNOWN).map(q => q.slice(0, 2)), P.KNOWN); same(Q.DIGITS, [9, 35, 178, 1132, 3704].map(n => Math.floor(n * Math.log10(2)) + 1)); same(Q.LOW, [3, 4, 5, 6, 7].map(k => k * 2 ** (k - 1)));
 };

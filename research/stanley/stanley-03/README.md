@@ -6,7 +6,7 @@ Stanley’s list · Face numbers
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 30 December 2026) |
 | Year posed (earliest) | 1989 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-03.html) · [Film](https://simonrj.github.io/problems/videos/stanley-03-problem.mp4) |

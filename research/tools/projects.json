@@ -19,6 +19,13 @@
   "note": "SimonRJ/lean-proofs (one folder per problem) is now the home of this Lean project; the copy here is mirrored from it. repositoryCommit is the lean-proofs commit with the same files as the copy here.",
   "repositoryCommit": "d13bf0b28e496b7ef1d2b0435981fffa6b821b10"
  },
+ "OPAC-002": {
+  "summary": "A repair of the small-rank step of the 2022 proof by Bringmann, Man and Rolen (arXiv:2209.12239v1, Section 4), whose main constant is printed about ten times too large. A new error bound, checked by interval arithmetic, proves N(m,n) ≥ N(m+1,n) for all n ≥ 925276 and 0 ≤ m < 2√n, which is every m for which the paper uses its Theorem 4.1 (Theorem 5.1 takes over from 2√n). With the paper's Theorem 5.1 and its finite check, which was rerun here, the main theorem follows. This is the library's own work, not the authors', and it has not been refereed.",
+  "contents": "Write-up (README), Python checks with ball arithmetic (python-flint), a C program for the finite check, and run logs",
+  "source": "Written with Claude for this library, 30 December 2026",
+  "check": "verify_small_m.py passes on all 129 intervals of u = (m+1/2)β, with errors at most 12% of the main term; the finite check covers 1,251,880,217 pairs (n ≤ 925275) and finds no negative difference.",
+  "entry": "project/README.md"
+ },
  "OPAC-009": {
   "summary": "Lean 4 formalisation of White’s Conjecture 3, Theorem 1.1 of the Anderson manuscript: a product of Schur polynomials of partitions with at most two parts, of fixed total degree, spans an extreme ray of the two-row Schur cone if and only if its factors are nested in White’s sense, allowing repeated parts and repeated factors. The original OPAC question asked for the nested ⇒ extreme direction; the formalised equivalence is stronger.",
   "contents": "Lean 4 project (10 modules, ~6,800 lines, Mathlib v4.37.1), README, axiom check",
@@ -147,12 +154,12 @@
   "repositoryCommit": "0dcf58c69d06247850cf970b2a7949b0c70f4c34"
  },
  "Other-02": {
-  "summary": "Conditional Lean 4 verification of Watts’s paper on the degree-eight case of Gupta’s degree bound. The paper’s argument (Lemmas 5.1 and 7.2, Propositions 6.1 and 7.1, Theorem 1.1) is proved from two named premises: Gupta’s quoted results with the paper’s Theorem 3.1 (GuptaInputs), and the computed Tables 1 and 2 (TransferTables). Those premises are stated but not proved.",
-  "contents": "Lean 4 project (3 modules, about 950 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums",
-  "source": "Written with AI assistance, 20 December 2026",
+  "summary": "Lean 4 verification of Watts’s paper on the degree-eight case of Gupta’s degree bound. Theorem 1.1 and Propositions 6.1 and 7.1 are proved with no premises. The results the paper quotes from Gupta, its Theorem 3.1 and its Tables 1 and 2 are proved too, by a row-by-row argument and a counting program that Lean’s kernel runs. The theorems are about height functions. The step from folded paper to height functions is Gupta’s model and is not formalised.",
+  "contents": "Lean 4 project (17 modules, about 5,000 lines, Lean 4.19.0 and Mathlib v4.19.0), README, axiom check, checksums",
+  "source": "Written with AI assistance, 20 to 30 December 2026",
   "repository": "https://github.com/SimonRJ/lean-proofs/tree/main/other-02",
-  "check": "Clean `lake build` and axiom check run 20 December 2026: no `sorry` or `admit`, and the main theorems depend only on propext, Classical.choice and Quot.sound.",
+  "check": "Clean `lake build` and axiom check run 30 December 2026: no `sorry`, `admit` or `native_decide`, and the main theorems depend only on propext, Classical.choice and Quot.sound.",
   "website": "https://simonrj.github.io/#other-02",
-  "repositoryCommit": "07dc761e02dd586876ee902638ff974abf2f2664"
+  "repositoryCommit": "21111b76e0bdea6a86f7ff6a81c2b8e998c055cf"
  }
 }

@@ -314,9 +314,9 @@
       step('Compare the claim', [para('Compare the definitions, the wording and the assumptions with the <a href="/problems/' + id + '.html">problem</a>. An axiom report leaves out assumptions that a theorem takes as inputs.')])
     ];
     if (q.slug === 'opac-001') steps.push(step('Replay the kernel checks', [para('Use the Git checkout above. This script builds the files without Lake and replays every module with leanchecker.'), pre('bash verify.sh')]));
-    if (q.slug === 'opac-038' || q.slug === 'stanley-22') steps.push(step('Replay the kernel checks', [
+    if (['opac-038', 'stanley-22', 'other-03', 'other-04'].includes(q.slug)) steps.push(step('Replay the kernel checks', [
       para('Use the Git checkout above for <a href="' + esc(q.browse.replace('/tree/', '/blob/')) + '/modules.txt" target="_blank" rel="noopener">modules.txt</a>. Replay checks the listed modules against a fresh environment. Read how many declarations were replayed and how many were skipped.'),
-      pre(q.slug === 'opac-038' ? 'lake env lean ScanAll.lean\nlake env lean --run CheckReplay.lean modules.txt' : 'lake env lean -s131072 --run Replay.lean modules.txt')
+      pre(q.slug === 'stanley-22' ? 'lake env lean -s131072 --run Replay.lean modules.txt' : (q.slug === 'opac-038' ? 'lake env lean ScanAll.lean\n' : '') + 'lake env lean --run CheckReplay.lean modules.txt')
     ]));
     steps.push(step('Look at single steps', [para('Open a file in VS Code with the Lean 4 extension to see what is left to prove after each step. Independent checkers such as <a href="https://github.com/ammkrn/nanoda_lib" target="_blank" rel="noopener">nanoda</a> or <a href="https://arxiv.org/abs/2403.14064" target="_blank" rel="noopener">Lean4Lean</a> are another route for compatible exported proofs.')]));
     return el('ol', { class: 'ln-steps' }, steps);

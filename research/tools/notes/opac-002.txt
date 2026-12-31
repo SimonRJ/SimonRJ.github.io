@@ -1119,11 +1119,12 @@ The sum of the errors | Three parts: a constant, one with $m+\frac12$, and one w
 = 1veegbq24 | As m\geq 0 and (m+\frac{1}{2})\beta_{n}\leq 1 , we conclude that for \
 Use the range of m | $m+\frac12$ is at least $\frac12$, so $1\le2(m+\frac12)$. And $(m+\frac12)\beta_n\le1$. | So all three parts can be compared with $(m+\frac12)\beta_n^5$. | budget@0,.5
 = 4vmwx02s | \frac{\mathcal{D}_{a}}{\mathcal{M}_{1,0,0,0,1}^{[6]}}\leq\frac{2\cdot{
-Errors against the main term | With the printed factor the quotient is $0.748$, less than 1. | With the factor $0.01097$ that we get from (3.55), the quotient is about $7.39$. Then this comparison does not prove the case. The statement itself agrees with all values that we computed. A repair could take larger $n$ or more terms. | budget@2,.5
+Errors against the main term | With the printed factor the quotient is $0.748$, less than 1. | With the factor $0.01097$ that we get from (3.55), the quotient is about $7.39$. Then this comparison does not prove the case. The statement itself agrees with all values that we computed. Our own repair is described below. | budget@2,.5
 > $2\cdot0.0283988+0.0127573+0.0114515=0.0810065$ | the errors
 > $0.0810065/0.1082532=0.7483$ | with the printed factor
 > $0.0810065/0.0109683=7.3855$ | with the factor from (3.55)
 + This remark is our own check of the preprint, version 1. It concerns only $m+\frac12\le\frac1{\beta_n}$. The second case and Theorem 5.1 do not use this number.
++ In December 2026 this library wrote its own repair. It keeps the setup of the circle method, but bounds the errors in a different way, with the main term $\frac{\sqrt3}{2\pi^2}f_2(u)e^{-u}\beta_n^4e^{2\mathcal C_n}$ kept whole. Checked by interval arithmetic, the errors are at most $12\,\%$ of the main term for all $n\ge925276$ and $0\le m<2\sqrt n$, which is the whole range in which this theorem is used for the main result. (It does not cover the larger $m$ up to $\frac13\beta_n^{-3/2}$ that the theorem also states; Theorem 5.1 takes over from $2\sqrt n$.) We also reran the finite check of Section 5. The repair is our work, not the authors', and has not been refereed. The write-up and the programs are in the folder research/opac/opac-002/project of this library's repository.
 = 14jh7xl19 | Now suppose \frac{1}{\beta_{n}}\leq m+\frac{1}{2}\leq c{\beta_{n}^{-\f
 Case 2: middle m | Now $u=(m+\frac12)\beta_n$ is at least 1, and $m$ goes up to a multiple of $\beta_n^{-3/2}$. | The exponent $\frac32$ comes from step 4: there $(m+\frac12)\beta_n^{3/2}$ must stay small. | budget@1,.2
 = 13924ojj | Again pick x_{0}=\frac{1}{750} .

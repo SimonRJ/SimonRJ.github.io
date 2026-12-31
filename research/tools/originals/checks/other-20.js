@@ -1,0 +1,44 @@
+// Checks for the Other-20 page: node research/tools/originals/checks/other-20.js
+// The functions behind the pictures against a calculation of their own, and the numbers that the notes quote.
+const fs=require('fs'),path=require('path'),vm=require('vm'),A=path.join(__dirname,'../../../../assets/papers/');
+const el=()=>({textContent:'{"id":"other-20"}',setAttribute(){},appendChild(){},append(){}}),W={paperScenes:{},visualLessons:{},document:{querySelector:el,createElementNS:el,createElement:el},console,queueMicrotask,Math,JSON};W.window=W;vm.createContext(W);
+for(const f of ['written.js','other-20-viz.js'])vm.runInContext(fs.readFileSync(A+f,'utf8'),W,{filename:f});
+const O=W.O20,{parts,chi,conj,even,law,PC,dodd,hook,CORE4,Geg,tent,psi,xi,wt}=O,pi=Math.PI,al=pi/Math.sqrt(6),rg=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),sum=a=>a.reduce((x,y)=>x+y,0);let ok=0,bad=0;
+const T=(c,m)=>{c?ok++:(bad++,console.log('BAD',m))},near=(a,b,e,m)=>T(Math.abs(a-b)<=e,m+': '+a+' and '+b);
+const fact=n=>n<2?1:n*fact(n-1),mult=m=>{const c={};m.forEach(k=>c[k]=(c[k]||0)+1);return c},zee=m=>Object.entries(mult(m)).reduce((a,[k,v])=>a*k**v*fact(v),1);
+// ---- characters, mirror images, sign laws, the exact table
+for(const n of [4,5,6,7]){const P=parts(n);for(const l of P)for(const k of P)near(sum(P.map(m=>chi(l,m)*chi(k,m)/zee(m))),l===k?1:0,1e-9,'orthogonal '+n);for(const l of P)for(const m of P)T(chi(conj(l),m)===(even(m)?1:-1)*chi(l,m),'mirror')}
+for(const n of rg(3,9)){const P=parts(n);for(const m of P){const L=law(P.map(l=>chi(l,m)));near(sum(L),1,1e-12,'sum 1');if(!even(m))near(L[0],L[2],1e-12,'odd column')}}
+T(parts(5).map(l=>chi(l,[2,1,1,1])).sort((a,b)=>a-b).join()==='-2,-1,-1,0,1,1,2','column of a swap');
+for(const [n,,z,g,e] of O.T2.slice(0,3)){const P=parts(n),R=P.map(l=>P.map(m=>chi(l,m))),all=R.flat(),q=law(all),ev=law(R.flatMap(r=>r.filter((_,j)=>even(P[j]))));near(q[1],z,6e-5,'zeros '+n);near(q[2]/(q[0]+q[2]),g,6e-5,'signs '+n);near(ev[2]/(ev[0]+ev[2]),e,6e-5,'even '+n)}
+T(O.T2.every(r=>r[1]===PC(1,30)[r[0]]),'p(n)');near(2/Math.log(28),.6002,1e-4,'2/log 28');near(2/Math.log(1e6),.145,3e-4,'2/log 10^6');
+{const P=parts(8);T(P.length===22&&P.filter(l=>chi(l,[8])).length===8,'hooks');for(const n of rg(3,10))T(parts(n).filter(l=>chi(l,[n])).length===n,'hooks '+n)}
+near(Math.sqrt(6)/(2*pi)*100*Math.log(1e4),359,.1,'typical rows');
+// ---- colours and counting
+const direct=(c,n)=>{let o={0:1};for(let i=0;i<c;i++){const q={};for(const a in o)rg(0,n-a).forEach(k=>q[+a+k]=(q[+a+k]||0)+o[a]*parts(k).length);o=q}return o[n]};
+for(const c of [1,2,3])for(const n of rg(1,9))T(PC(c,n)[n]===direct(c,n),'p_c '+c+' '+n);T(PC(2,2)[2]===5&&PC(1,30)[30]===5604&&PC(2,30)[30]===589128,'counts');T(PC(1,7)[5]===7&&PC(1,7)[7]===15,'7/15');near(PC(1,1000)[996]/PC(1,1000)[1000],.8535,5e-4,'four boxes');
+for(const n of rg(2,24)){const P=parts(n),D=P.filter(m=>m.every((k,i)=>k%2&&k!==m[i-1]));T(D.length===dodd[n],'distinct odd '+n);T(P.filter(even).length===(P.length+D.length)/2,'even types '+n)}T((5604+dodd[30])/2===2811&&dodd[30]===18,'n = 30');
+for(const c of rg(1,6))for(const x of [.3,1,2.2])near(O.gcdf(c,x),sum(rg(0,19999).map(i=>O.gdens(c,(i+.5)*x/2e4)))*x/2e4,1e-6,'Gamma law');near(1e2/al,77.97,.01,'s_n');
+{const f=a=>sum(rg(0,a).map(i=>i%2?-1:1))/(a+1);near(f(4)*f(2),1/15,1e-12,'type D');near(f(4),.2,1e-12,'type D')}
+// ---- 4-cores
+T(CORE4(14).join()==='5,2,2,2,1,1,1','core 14');for(const n of rg(4,48)){const p=CORE4(n);T(p&&sum(p)===n&&p.every((v,i)=>rg(0,v-1).every(j=>hook(p,i,j)%4)),'core '+n);if(n<=11)parts(n).filter(m=>m.includes(4)).forEach(m=>T(chi(p,m)===0,'zero'))}
+// ---- the sign polynomials and the two sines
+for(const m of [1,2,3])for(const g of rg(0,9))for(const x of [-.7,.2,.9]){/* coefficient of t^g in (1-2xt+t^2)^(-m) */let s=[1,...Array(9).fill(0)];for(let k=0;k<m;k++){const u=Array(10).fill(0);rg(0,9).forEach(i=>u[i]=s[i]+(i>0?2*x*u[i-1]:0)-(i>1?u[i-2]:0));s=u}near(Geg(m,g,x),s[g],1e-6,'Gegenbauer')}
+for(const N of [2,5,12,40])for(const a of [.3,1.2,2.8])near(Geg(1,N-1,Math.cos(a)),Math.sin(N*a)/Math.sin(a),1e-8,'sine quotient');
+for(const N of [30,60,120])for(const a of rg(5,175)){const t=a*pi/180,s=Math.sin(N*t);if(N*Math.sin(t)>Math.sqrt(6)&&Math.abs(s)>6/(N*Math.sin(t)**2))T(Geg(3,N-3,Math.cos(t))*s<0,'opposite signs')}
+for(const x of [0,.7,pi/3,2,pi,4,7])near(tent(x),sum(rg(0,99999).map(i=>{const u=2*pi*(i+.5)/1e5;return Math.sin(u)*Math.sin(u+x)<0?1:0}))/1e5,3e-5,'(5.1)');near(tent(pi/3),1/3,1e-12,'60 degrees');
+T(O.SAD.length===162&&O.Psi(0)===0&&O.Psi(500)>.4&&O.Psi(500)<.5,'dial');for(const [m,s] of [[9,.2],[1001,1/501]])near(sum(rg(0,Math.floor(m/2)).map(i=>i%2?-1:1))/(Math.floor(m/2)+1),s,1e-12,'parity');
+// ---- the saddle points of random functions, and the speed of the angle
+{let good=0;for(let t=0;t<40;t++){O.fresh();const p=O.pass(5);if(!p.good)continue;good++;const [x,y]=p.z,v=O.F(x,y);near(v[0],5,1e-8,'saddle');near(v[1],0,1e-8,'saddle');const h=1e-5,a=O.newton(5+h,x,y),b=O.newton(5-h,x,y),d=(Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0]))/(2*h);near(d,-v[3]/(v[2]**2+v[3]**2),1e-6,'(4.1)')}T(good>20,'good paths '+good)}
+// ---- normalised characters: contents, the product rule, weights
+const Sig=(l,r)=>{const n=sum(l),k=sum(r);if(k>n)return 0;let f=1;rg(0,k-1).forEach(i=>f*=n-i);return f*chi(l,[...r,...Array(n-k).fill(1)].sort((a,b)=>b-a))/chi(l,Array(n).fill(1))};
+for(const n of rg(2,9))for(const l of parts(n)){near(Sig(l,[2]),2*sum(l.flatMap((v,r)=>rg(0,v-1).map(x=>x-r))),1e-7,'contents');near(Sig(l,[2])**2,Sig(l,[2,2])+4*Sig(l,[3])+2*Sig(l,[1,1]),1e-6,'product rule')}
+T(wt([4,2])===3.5&&wt([2,2])===2.5&&wt([3])===2&&wt([1,1])===2,'weights');
+// ---- the digamma function, the inverse function and the free cumulants
+near(psi([1,0])[0],-.5772156649,1e-9,'psi(1)');near(psi([10,0])[0],2.2517525891,1e-9,'psi(10)');near(psi([0,1])[1],.5+pi/2/Math.tanh(pi),1e-9,'x = 0');near(psi([.5,1])[1],pi/2*Math.tanh(pi),1e-9,'x = 1/2');
+for(const y of [.05,.3,1,2]){const x=xi(y);T(x>0&&x<.5,'red curve');near(psi([x,y])[1],pi/2,1e-9,'red curve')}
+{const inv=y=>{let a=0,b=y+1;for(let i=0;i<200;i++){const m=(a+b)/2;Math.exp(psi([.5+m,0])[0])<y?a=m:b=m}return a},c=[1/24,3/640,1525/580608,615881/199065600];for(const y of [6,8]){const d=inv(y)-y;near(d,-c[0]/y+c[1]/y**3-c[2]/y**5+c[3]/y**7,1e-9,'inverse')}
+ [2,4,6,8].forEach((k,i)=>near(O.RC[k],24**(k/2)*c[i],1e-9*O.RC[k],'R_'+k))}
+near(2/al*Math.log(2),1.081,1e-3,'middle of the shape');near(Math.log(2)/al,.5405,1e-4,'diagonal');
+near(.5-Math.asin(.705)/pi,O.NU[2][1],5e-4,'nu(4,2)');T(Object.values(O.NU).flat().filter(v=>v!==undefined).every(v=>v<.5),'below one half');near(.9**1000,2e-46,4e-47,'0.9^1000');near(-.5+Math.log(2),.193,1e-3,'moments');near(Math.sqrt(.09/520),.013,3e-4,'error');near(pi*pi/6*25600**4,7e17,1e16,'n');near(Math.sin(100)/100,-.005,1e-4,'fast wave');near(Math.exp(-.7),.497,5e-4,'part k');
+console.log(ok+' checks passed, '+bad+' failed');process.exit(bad?1:0);

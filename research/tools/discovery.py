@@ -69,7 +69,7 @@ def build(root,base,problems,write,paths):
         body=f'<small>{ids} &nbsp; / &nbsp; {e(p["publication"]["label"])}</small><h1>{e(title)}</h1><p>{authors} · {date}</p>'
         if is038:body+='<h2>Abstract</h2><p>'+e(ABSTRACT)+'</p>'
         body+='<div class="paper-actions">'+''.join(dict.fromkeys(actions))+'</div>'
-        if is038:body+='<p>Sam Hopkins asked whether the sign row eventually has the most negative entries. Theorem A gives a counterexample. The maximum possible proportion remains open.</p>'
+        if is038:body+='<p>Sam Hopkins asked whether the sign row eventually has the most negative entries. Theorem A gives a counterexample. The largest possible share tends to 100%, as Other-03 shows.</p>'
         body+='<h2>Problem context</h2>'+''.join('<p>'+anchor(a['page'],a['id']+' · '+a['title'])+'<br>'+e(a['explain'])+'</p>' for a in group)
         body+=f'<h2>Cite this work</h2><p>{e(c["text"])}</p><div class="paper-actions"><a download href="{download}">Download BibTeX</a><button hidden id="copy-bib">Copy BibTeX</button></div><pre id="bib">{e(bib)}</pre>'
         article=bool(names) and key!='opac-036'

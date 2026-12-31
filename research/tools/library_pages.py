@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = 'https://simonrj.github.io'
 NAME = 'Combinatorics Library'
 LEAN = {'full':'Complete', 'conditional':'Conditional', 'progress':'In progress', 'external':'External', 'none':'No project listed'}
+# Question videos (mp4) that still say "open" although the problem has been solved since; the live film is right.
+OLD_VIDEOS = {('Other-03','problem'), ('Other-04','problem')}
 
 
 def ref(name):
@@ -77,6 +79,7 @@ def render_record(p):
     out.append('<h2 id="video">Films</h2>')
     for kind, video in p['videos'].items():
         name={'partial':'Partial solution'}.get(kind,kind.title())+' video'
+        if (p['id'],kind) in OLD_VIDEOS: name+=' · older file, made before the solution; the film on this page is newer'
         out.append('<p>'+(link(video['src'],name) if video.get('src') else name+' · it is drawn live on this page')+'</p>')
         if video.get('captions'):
             out.append('<details><summary>Read the captions</summary>'+''.join(

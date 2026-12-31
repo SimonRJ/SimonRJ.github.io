@@ -1,0 +1,55 @@
+# Other-20: which mixes of plus, zero and minus can a character table have?
+
+Lean 4 proofs of a part of the results, and the paper
+([problem page](https://simonrj.github.io/problems/other-20.html),
+[explained version](https://simonrj.github.io/read/other-20.html), [paper](paper.pdf)).
+
+Take a row, a column or the whole character table of the symmetric group Sₙ, and count the shares of its positive, zero and
+negative entries. Every conjugacy class counts once. Which triples of shares are possible in the limit n → ∞? The problem is
+**open**. The paper solves a part of it, and Lean has checked a part of the paper.
+
+## What Lean has checked
+
+| Declaration | Meaning | File |
+| --- | --- | --- |
+| `SignLaws.odd_column` | at every odd permutation as many irreducible characters are negative as positive | `SignLaws/Balance.lean` |
+| `SignLaws.alternating_negative` | for every ε > 0 and all large n, some irreducible representation of the alternating group has a negative trace on more than the share 1 − ε of the classes | `SignLaws/Alternating.lean` |
+| `SignLaws.alternating_vanishing` | the same for the trace zero | `SignLaws/Alternating.lean` |
+| `SignLaws.edge` | for every 0 < a < 1 − 1/e, every ε > 0 and all large n, some irreducible representation of Sₙ has real traces, a share of negative traces within ε of a, and a share of zeros below ε | `SignLaws/Edge.lean` |
+
+None of them has a further hypothesis. The last three statements use only notions of Mathlib. The first one also uses
+`SignLaws.Irr`, the set of irreducible complex characters, defined at the top of `SignLaws/Balance.lean`.
+
+## What Lean has not checked
+
+* Rows with every share a of negative entries from 1 − 1/e up to 1. The case a = 1 itself is proved in [other-03](../other-03).
+* The other wreath products, the Weyl groups of types B and D, and the alternating groups for shares below 1.
+* The master formula for the size and the sign of the entries.
+* The limits for columns with a fixed cycle type, and the free cumulants.
+
+For these there are only the proofs in the paper. The numerical values are not verified either.
+
+The rows come from [other-03](../other-03) and [other-04](../other-04), which use [opac-038](../opac-038).
+
+## The paper
+
+*Sign laws in the character tables of the symmetric groups: a partial answer*, Simon Watts, 31 December 2026 ([PDF](paper.pdf),
+[TeX source](paper.tex); 16 pages). The TeX source is one file with the references inside. It compiles with pdfLaTeX and
+needs no other file. Section 9 says which statements are checked in Lean and which are not.
+
+## Check it yourself
+
+Lean 4.19.0 and Mathlib 4.19.0. Keep the folder next to `other-03`, `other-04` and `opac-038`, as in this repository.
+
+```sh
+lake exe cache get
+lake build
+lake env lean CheckAll.lean
+lake env lean --run CheckReplay.lean modules.txt
+```
+
+The last command sends every definition and proof between Mathlib and the four theorems through the Lean kernel again.
+Its result is saved in `kernel-replay.txt`, and the axiom report in `axioms.txt`. The theorems depend only on
+`propext`, `Classical.choice` and `Quot.sound`.
+
+**Status.** Checked by Lean on 31 December 2026. Not peer reviewed.

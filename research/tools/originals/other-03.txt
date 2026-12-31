@@ -1,0 +1,767 @@
+@title Almost every entry can be negative
+@tile How negative, and how zero, a row of the character table can be
+@kicker Other Problem 3 · Full solution · Characters of symmetric groups
+@lede The character table of the symmetric group has one row that is half negative: the sign row. Could another row be 60% negative? Or 99%? The answer is yes to both. For large $n$ there are rows that are negative almost everywhere. This page holds the whole paper, with an explanation for every sentence and formula.
+@by Simon Watts
+@date 31 December 2026
+@paper Simon Watts, “Rows of the character table of the symmetric group with almost all entries negative”, 31 December 2026 (not refereed; the main theorems are checked in Lean 4)
+@source https://github.com/SimonRJ/lean-proofs/tree/main/other-03
+@pdf https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf
+@own yes
+@full yes
+@scope **What this page proves.** This is the full text of the paper. The estimates for the core rows in Section 2 are quoted from the companion paper, which has [its own page](../read/other-04.html). Both main theorems are also checked in Lean 4. The paper has not been refereed.
+@video other-03-problem
+@sym p(n) | The number of partitions of $n$. The character table has $p(n)$ rows and $p(n)$ columns.
+@sym \chi^\lambda(\mu) | The entry in row $\lambda$ and column $\mu$.
+@sym M_-(n) | The largest share of negative entries in one row of the table for $n$.
+@sym M_0(n) | The largest share of zeros in one row.
+@sym f_k | How many parts of the column $\mu$ are equal to $k$.
+@sym X_k | Independent random numbers with mean 1 that follow the exponential law.
+@sym h(w) | The random function $h(w)=\sum_k(X_k-1)w^k/k$ on the disc $|w|\lt1$.
+@sym q | The ratio: how long the short parts are, measured by the number of long parts.
+@sym L | A whole number that sets the small steps between the short parts.
+@sym \gamma | The ratio $1-1/j$ of the block rows from Other-04.
+@sym \theta | The angle of a saddle point.
+@abstract Let $M_-(n)$ and $M_0(n)$ be the largest proportions of negative entries and of zeros in a row of the character table of the symmetric group $\mathfrak{S}_n$, where each conjugacy class is counted once. Hopkins asked how large these proportions can be asymptotically. We prove that both tend to $1$. For zeros this follows from known facts, and we include a short proof. For negative entries we take a partition made of blocks of equal parts and add eight further parts whose sizes are proportional to $n^{1/4}$. After a comparison with constant terms, the sign of the character value is decided by the saddle points of a random analytic function on the unit disc. We show that for a suitable ratio of the sizes the relevant saddle points are almost surely not real, and we choose the eight parts such that the resulting product of two orthogonal polynomials is negative with probability close to $1$. The theorem has been verified in the Lean 4 proof assistant.
+
+# 1. Introduction | What was asked
+? What was asked | This section states the results, explains the plan and fixes some notation. | You can stop after it and still know what the paper does.
+
+## 1.1. Results
+? The results | Here are the question, its history and the three theorems.
+Let $\chi^\lambda(\mu)$ be the value of the irreducible character of $\mathfrak{S}_n$ indexed by $\lambda\vdash n$ on the class of cycle type $\mu\vdash n$, and let $p(n)$ be the number of partitions of $n$. Put $N_-(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)<0\}$ and $N_0(\lambda)=\#\{\mu\vdash n:\chi^\lambda(\mu)=0\}$, and
+? The table | The rows and the columns of the table are both named by partitions of $n$. The number in row $\lambda$ and column $\mu$ is $\chi^\lambda(\mu)$. | For $n=4$ there are 5 partitions, so the table has 5 rows and 5 columns.
+!table | Look for the row with the most negative entries, or the most zeros.
+? Small tables mislead | For all $n\leq44$ the sign row has the most negative entries. Its share is always below one half.
+$$M_-(n)=\max_{\lambda\vdash n}\frac{N_-(\lambda)}{p(n)},\qquad M_0(n)=\max_{\lambda\vdash n}\frac{N_0(\lambda)}{p(n)} .$$
+? The best share | Divide by the number of columns and take the best row. | For $n=3$ the best row has one negative entry out of three, so $M_-(3)=1/3$.
+Every conjugacy class counts once, whatever its size. The sign character is negative on about half of the classes. Hopkins [4, 5] asked whether it maximises $N_-$ for large $n$. The preprint [12] showed that it does not and gave rows with a proportion of negative entries tending to $0.5599\ldots$. In a comment of 16 December 2026 on [4], Hopkins asked for the asymptotic behaviour of $M_-(n)$ and $M_0(n)$, and whether $M_-(n)$ can be close to $1$. The companion paper [13] proves $\liminf M_-(n)\ge1-1/e$. Here we show that the answer to the question is as large as possible.
+? Columns count once | Some columns stand for many permutations, others for few. Here this makes no difference. | Counting permutations instead would be a different question.
+!history | The best known share of negative entries over time.
+? Four numbers in one month | Half, then $56.0\%$, then $63.2\%$, then everything. The last two steps were made with the same tool.
+:: Theorem 1.1 | status: full
+? The main result | Choose any share below 100%, for example 99.9%. For every large enough $n$ some row has more negative entries than that. | The proof fills Sections 2 to 8.
+We have $\displaystyle\lim_{n\to\infty}M_-(n)=1$.
+? The limit | $M_-(n)$ settles down at 1. | A limit of 1 allows each single share to be a little smaller than 1.
+::
+:: Theorem 1.2 | status: full
+? The result for zeros | The same is true for zeros, but with a different row. | The same row cannot do both, because an entry is not negative and zero at once.
+We have $\displaystyle\lim_{n\to\infty}M_0(n)=1$.
+? The limit for zeros | $M_0(n)$ settles down at 1, too. | Section 9 proves it twice.
+::
+!box | A long strip does not fit into a nearly square shape.
+? Try it | Choose a strip and see whether it can be taken off the rim.
+!avoid | How often does a random partition have a very long part?
+? Long parts are common | A typical partition has many parts longer than $4\sqrt n$, because its longest part is of the order of $\sqrt n\log n$.
+The value $1$ is not attained in either case, because $\chi^\lambda(1^n)>0$ for every $\lambda$. If one counts the negative entries only among the nonzero ones, as A. Miller suggested (see [5]), the corresponding maximum also tends to $1$, since $N_-(\lambda)/(p(n)-N_0(\lambda))\ge N_-(\lambda)/p(n)$.
+? Never exactly 100% | The first column holds the size of the representation, and that is a positive whole number. So at least one entry in each row is neither negative nor zero. | For the row $(2,1)$ this entry is 2.
+The rows used for Theorem 1.1 are explicit up to the choice of three integers $q$, $L$ and $j$ which depend on the desired proportion but not on $n$. Put
+? Three dials | You say how good the row should be. This fixes three whole numbers $q$, $L$ and $j$. After that the same recipe works for every large $n$. Put means: here come some definitions.
+!chain | Follow the choices from $\varepsilon$ to the row.
+? What it does not say | The proof gives no useful size for $n$. The first $n$ at which some row beats, say, $60\%$ is unknown.
+$$\alpha=\frac\pi{\sqrt6},\qquad s_n=\frac{\sqrt n}\alpha,\qquad\gamma=1-\frac1j,\qquad r_*=\sqrt{\gamma s_n},\tag{1.1}$$
+? The basic lengths | $s_n$ is the natural unit for counting equal parts. $\gamma$ is a ratio just below 1. $r_*$ is about the number of long lines in the row. | For $j=10$ we have $\gamma=0.9$.
+!shape | The shape of the row: a core of blocks and eight short lines.
+? Not to scale | The long parts are far longer than the short ones, and there are far more of them.
+$$t_1=\Bigl\lfloor\Bigl(q+\frac1j\Bigr)r_*\Bigr\rfloor,\qquad t_2=\lfloor q\,r_*\rfloor .\tag{1.2}$$
+? The two short lengths | $t_1$ and $t_2$ are the lengths of the eight short lines, up to small steps. The first is a little more than $q$ times $r_*$, the second is $q$ times $r_*$, both rounded down. | The two ratios $q+1/j$ and $q$ are close when $j$ is large.
+The partition consists of the parts greater than $1$ of the block partition of [13] for the ratio $\gamma$, which we call the *core*, and of the eight parts
+? The two pieces | The row has a core and eight more lines. The core is the block partition of the companion paper without its last line of length 1.
+$$t_1+L-1,\quad t_1,\quad t_2+L-3,\quad t_2,\quad t_2,\quad t_2,\quad t_2,\quad t_2 .\tag{1.3}$$
+? The eight lines | Two lines belong to $t_1$ and six to $t_2$. The first line of each group is a little longer: by $L-1$ and by $L-3$. | These two small steps will decide the sign.
+The core has about $r_*$ parts and is chosen such that the total size is $n$.
+? The size fits | We remove enough boxes from the core so that the whole shape has exactly $n$ boxes.
+:: Theorem 1.3 | status: full
+? The recipe works | For each small $\varepsilon$ there are dials $q,L,j$ such that the row is negative on all but a share $\varepsilon$ of the columns. | This is stronger than Theorem 1.1, because it names the row.
+For every $\varepsilon>0$ there are integers $q\ge1$, $L\ge3$ and $j\ge2$ such that, for all large $n$, the partition just described is negative on more than $(1-\varepsilon)p(n)$ classes.
+? Reading the statement | First you choose $\varepsilon$, then the three dials are fixed, then $n$ may grow. The dials do not depend on $n$. | For $\varepsilon=0.01$ the row is negative on more than 99% of the columns.
+::
+Theorem 1.3 implies Theorem 1.1. The proof gives no explicit bound for the size of $n$ in terms of $\varepsilon$.
+? From the row to the limit | If one row has a share above $1-\varepsilon$, then the best row has it too.
+Zeros in the character table have been studied by many authors [8, 9, 7, 1, 10]. In particular, Theorem 1.2 is a direct consequence of known results on $4$-cores. We explain this in Section 9 and give a second proof that uses only the Murnaghan–Nakayama rule and the asymptotic formula for $p(n)$.
+? Zeros have a history | Many papers count zeros in the table.
+
+## 1.2. Outline
+? The plan of the proof | This part tells the whole story without details. | Each step returns later with a proof.
+For a partition $\mu$ of $n$ let $f_k$ be the number of parts equal to $k$. By the Frobenius formula, $\chi^\lambda(\mu)$ is a constant term in one variable for each part of $\lambda$. We separate the $r$ variables $z_i$ of the core from the eight variables $w_v$ of the added parts. The results of [13], which we collect in Section 2, show that the integral over the core variables is concentrated near points where all $z_i$ are close to a common value, and that the remaining region is exponentially small. If all $z_i$ were equal to $1$, the power sums would be
+? Reading a column | A column is a partition $\mu$. We only need to know how many ones, twos, threes and so on it has. | For $\mu=(3,1,1)$ we have $f_1=2$, $f_2=0$, $f_3=1$.
+!proofmap | How the parts of the proof depend on each other.
+? What is still open | How fast do the shares approach 1? Which row is the most negative one for a given $n$? The page has no answer to these questions.
+!function | Draw a random column and see its function.
+? A landscape | Colours show the real part of $h(w)-q\log w$. Click for a new column.
+!passes | Lower a loop until it rests on the passes.
+? A mirror | $h$ has real coefficients. So the landscape is symmetric under reflection in the real line.
+!price | What the patterns add up to, with the tail included.
+? The price wins | The smallest block has at least $\sqrt[4]n/(4T^6)$ variables, where $T=\frac12\log n$. So $e^{36-m}$ is tiny, and even after summing over all $2^r$ patterns little is left.
+$$\sum_iz_i^k+\sum_vw_v^k=r\Bigl(1+\frac{\sum_vw_v^k}r\Bigr).$$
+? Eight small changes | Each sum of $k$-th powers is $r$ from the core plus a small amount from the eight variables.
+The product over $k$ of the $f_k$-th powers and the factors $\prod_{i,v}(1-w_v/z_i)$ then become
+? Raise and multiply | The column asks us to raise the sum for $k$ to the power $f_k$.
+$$r^{\sum_kf_k}\exp\Bigl(r\sum_v h_n(w_v)+O(1)\Bigr),\qquad h_n(w)=\sum_{k\ge1}\Bigl(\frac{f_k}{r^2}-\frac1k\Bigr)w^k .$$
+? Small times many | Each factor is close to $r$, but there are very many factors. Together the eight variables get the weight $e^{rh_n(w)}$. | A change of 1% repeated 100 times is a factor of about 2.7.
+For a random partition $\mu$ the numbers $kf_k/s_n$ converge to independent exponential random variables $X_k$ of mean $1$. Hence $h_n$ converges to the random power series $\sum_k(X_k/\gamma-1)w^k/k$. For $\gamma$ close to $1$ this is close to
+? A random column | Choose a column at random. After scaling, the numbers of ones, twos, threes and so on behave like independent waiting times with mean 1. | Exponential means: the chance to exceed $x$ is $e^{-x}$.
+$$h(w)=\sum_{k\ge1}(X_k-1)\frac{w^k}k\qquad(|w|<1).\tag{1.4}$$
+? The random landscape | This is the function that decides everything. Its coefficients are independent random numbers with mean 0. | Every column has its own function $h$.
+A variable $w$ that belongs to a part of size about $qr$ contributes $\exp(r(h(w)-q\log w))$. For large $r$ its integral over a loop around $0$ is governed by saddle points, that is, by solutions of $wh'(w)=q$. If the loop passes over a single pair of conjugate saddle points $\varrho e^{\pm\mathrm{i}\theta}$ with $0<\theta<\pi$, then an even number $2m$ of variables distributes itself equally among the two points, because the factors $(1-w_a/w_b)(1-w_b/w_a)$ make every other distribution smaller by a power of $r$. The absolute values are positive, the phases cancel, and the sign comes only from the small differences $L-1$ and $L-3$ in (1.3). The sign of the character value turns out to be that of
+? Two forces | The random function gives hills and valleys. The term $-q\log w$ pushes the variable outwards.
+!balance | Move variables between the two mirror points.
+? Fair shares win | The even split $3+3$ beats all others by at least the factor $r$. For the first group it is $1+1$.
+!waves | The two polynomials for one angle. Red means that the product is negative.
+? Almost all red | Only near the zeros of the wave do both signs agree.
+$$U_{L-1}(\cos\theta_1)\;C^{(3)}_{L-3}(\cos\theta_2),$$
+? Two waves | The first factor belongs to the group of two lines, the second to the group of six. | Each is a wave in the angle of its pass.
+where $\theta_1$ and $\theta_2$ belong to the two ratios $q+1/j$ and $q$, $U_d$ is the Chebyshev polynomial of the second kind and $C^{(3)}_d$ is a Gegenbauer polynomial. Since $8\,C^{(3)}_{L-3}=U_{L-1}''$, and since an oscillating function and its second derivative have opposite signs most of the time, this product is negative for most $L$ if $\theta_1$ and $\theta_2$ are close.
+? The names | The angles come from the two passes. Both polynomials are classical. | $U_2(x)=4x^2-1$ is a small example of the first kind.
+Two points require proof. First, the integral over the core must be compared with its central part in the presence of the additional variables, although the power sums $S_k$ may vanish in the exterior region. This is done in Sections 3 and 4. Secondly, for large $q$ the dominant saddle points of the random function (1.4) must exist inside the disc and must not be real. This is shown in Sections 6 and 7 by a study of the boundary behaviour of $h$. The construction with eight short parts and the use of the inverse branch in Section 7 come from an earlier unpublished draft, *Hopkins-Limit-Review-v6*, of 17 December 2026.
+? What is hard | Two statements are not obvious.
+Theorems 1.1 and 1.2 have been verified in Lean 4 [11, 6]. We describe the formal statements in Section 10. The proofs given here are complete and do not depend on the formal ones.
+? A second check | Both main theorems were also checked by the proof assistant Lean.
+
+## 1.3. Conventions
+? Notation | A few signs that are used on every page.
+We write $x^{[m]}$ for $m$ copies of $x$ in a list, and $\operatorname{CT} G$ for the constant term of a Laurent polynomial $G$. For $m\ge1$ and $d\ge0$ let $C^{(m)}_d$ be the Gegenbauer polynomial defined by
+? Short forms | $5^{[3]}$ means $5,5,5$. $\operatorname{CT}$ picks the term without variables. | The constant term of $3x+7+2/x$ is 7.
+$$\sum_{d\ge0}C^{(m)}_d(x)\,t^d=\frac1{(1-2xt+t^2)^m},\tag{1.5}$$
+? The generating function | The coefficient of $t^d$ is the polynomial $C^{(m)}_d$. | For $m=1$ and $d=1$ it is $2x$. For $m=3$ and $d=1$ it is $6x$.
+so that $U_d=C^{(1)}_d$. The notation $X\ll Y$ means $X=O(Y)$.
+? Smaller up to a constant | $X\ll Y$ means that $X$ is at most a fixed number times $Y$. | For large $n$ we have $5n+3\ll n$.
+
+# 2. The core | The core, quoted
+? The core, quoted | This section lists what we use from the companion paper. | Nothing else from that paper is needed.
+We recall the results of [13] in the form in which they will be used. Let $0<\gamma<1$ be fixed. For large $n'$ let $\lambda_{n'}=(H,1)$ be the block partition of [13, Construction 2.1], where
+? A shopping list | The results are repeated in the form that suits this paper. | You can read on without opening the other paper.
+$$H=(H_0^{N_0},H_1^{N_1},\dots,H_{\ell}^{N_{\ell}})$$
+? Blocks | The exponent says how many lines have this length. | $7^3,4^2$ means three lines of length 7 and two of length 4.
+is a partition of $n'-1$ into $r=N_0+\dots+N_\ell$ parts. Put
+? How many lines | Altogether the core has $r$ lines. Then come four abbreviations.
+$$M=\sqrt{n'},\qquad T=\log M,\qquad N_{\min}=\min_lN_l,\qquad K=\lfloor M^{17/20}\rfloor .$$
+? Four sizes | $M$ is the square root of the degree, $T$ its logarithm, $N_{\min}$ the size of the smallest block. $K$ separates small powers from large ones. | For $n'=10^{12}$ we have $M=10^6$ and $T\approx13.8$.
+By [13, Lemma 2.2],
+? A short step | This line only connects two formulas.
+$$r^2\sim\frac{\gamma M}\alpha,\qquad\frac r{N_0}=O(T^5),\qquad N_{\min}\gg\frac{\sqrt M}{T^6},\qquad\frac{N_{\min}}r=O(T^{-5}),\qquad\frac{H_\ell}r\to\infty .\tag{2.1}$$
+? How the sizes compare | The number of lines is about $n^{1/4}$. The first block is smaller than $r$ only by a power of a logarithm, and every line is much longer than $r$. | Logarithms are harmless here, because every gain is exponential.
+Let $\mu'$ be a partition of $n'$ with multiplicities $f_k'$ and $f_1'\ge1$, and let $b_1=f_1'-1$ and $b_k=f_k'$ for $k\ge2$. Let $S_k=\sum_{i=1}^rz_i^k$, let $\mathsf c(i)$ be the index of the block of $i$, and let
+? The column without one 1 | We take one part of size 1 away from the column. The numbers $b_k$ count what is left.
+$$F=\prod_{i=1}^rz_i^{-H_{\mathsf c(i)}}\prod_{k\ge1}S_k^{b_k}\prod_{\mathsf c(i)<\mathsf c(i')}\Bigl(1-\frac{z_{i'}}{z_i}\Bigr)\prod_{\substack{i<i'\\\mathsf c(i)=\mathsf c(i')}}\Bigl(1-\frac{z_{i'}}{z_i}\Bigr)\Bigl(1-\frac{z_i}{z_{i'}}\Bigr).\tag{2.2}$$
+? The core integrand | The first factor comes from the lengths of the lines, the second from the column. The last two compare the variables with each other. | The same function $F$ is the main object of the companion paper.
+:: Theorem 2.1 ([13])
+? What the core does | Nearly all columns are good. For a good column the weight of the core sits near points where all variables agree, and the rest is exponentially small. | This is the only place where the companion paper enters.
+There are sets $\mathcal{G}_{n'}$ of $(1-o(1))p(n')$ partitions of $n'$ such that the following statements hold uniformly for $\mu'\in\mathcal{G}_{n'}$. We have $f_1'\ge1$, $b_k=0$ for $k>CMT$ and $kb_k\le CMT$. There are a probability measure $\mathrm d\omega$ on $\mathbb{T}^r$, functions $z_i=z_i(\theta)$ and $\mathcal{J}=\mathcal{J}(\theta)$ on $\mathbb{T}^r$, and a number $\mathcal{M}>0$, all depending on $\mu'$, with the following properties.
+? Good columns | The set $\mathcal G$ contains almost all partitions. All six statements hold with the same constants for all of them.
+(i) $\operatorname{CT} G=\int G(z)\,\mathcal{J}\,\mathrm d\omega$ for every Laurent polynomial $G$ in $z_1,\dots,z_r$.
+? A legal move | The constant term does not change when the circles are deformed. | It is like Cauchy’s theorem: a path may be moved as long as it crosses no pole.
+(ii) $\mathbb{T}^r$ is the disjoint union of measurable sets $\Omega_{\mathsf p}$, indexed by patterns $\mathsf p$. A pattern consists of a set $J\subset\{1,\dots,r\}$, the exceptional labels, and one of the words narrow and wide. If it is wide, then $|J|\ge N_0$. Let $\Omega$ be the set of the narrow pattern with $J=\emptyset$.
+? Sorting the points | Each point of the domain gets a label that says which variables are out of place.
+(iii) On $\Omega_{\mathsf p}$ we have $z_i=e^{\mathrm{i}\phi}(1+O(M^{-1/3}))$ for $i\notin J$, with an angle $\phi=\phi(\theta)$. For all $i$ we have $|z_i|\le e^{O(1/M)}$ and $|z_i|^{-1}\le1+O(M^{-1/3})$. If $b_k>0$, then $|z_i|^k\le1+o(1)$.
+? Good variables agree | All variables that are not misplaced point in nearly the same direction and have nearly length 1. | The common angle $\phi$ may be anything, because turning all variables together changes nothing.
+(iv) There are numbers $S_k^\circ=S_k^\circ(\theta)$ with $|S_k^\circ|\ge(1-o(1))N_0$ and $|S_k-S_k^\circ|\le3|J|$ for $1\le k\le K$ and for all $k$ with $b_k>0$.
+? A reference sum | The number $S_k^\circ$ is what the sum would be if all misplaced variables were moved back. It is never small, and the true sum differs by at most 3 for each misplaced variable. | The true sum may be zero. The reference sum cannot.
+(v) $\int_\Omega F\mathcal{J}\,\mathrm d\omega=(1+o(1))\mathcal{M}$ and $\int_\Omega|F\mathcal{J}|\,\mathrm d\omega=(1+o(1))\mathcal{M}$.
+? The main part | The integral over the good region is $\mathcal M$ up to a small error, and there is almost no cancellation. | Without cancellation we can multiply by other functions safely.
+(vi) There is a function $F^\mathrm{maj}\ge|F|$ on $\mathbb{T}^r$ such that for every pattern with $J\ne\emptyset$
+? A larger function | There is a function without zeros that lies above $|F|$ and is still small in total. | Such a function is called a majorant.
+$$\int_{\Omega_{\mathsf p}}F^\mathrm{maj}|\mathcal{J}|\,\mathrm d\omega\le e^{-N_{\min}|J|}\mathcal{M} .$$
+? The price of a misplaced variable | Each misplaced variable costs a factor of at most $e^{-N_{\min}}$. | If $N_{\min}=100$, this factor is about $10^{-44}$.
+If integers $0\le j_k\le b_k$ are given for $k\le K$, and if $S_k^{b_k}$ is replaced by $S_k^{b_k-j_k}$ in $F$ for $k\le K$, then the absolute value of the resulting function is at most $F^\mathrm{maj}\prod_{k\le K}(e^{1/2}/|S_k^\circ|)^{j_k}$.
+? Some powers may be removed | The bound survives if we take away some of the power sums. Each one that is removed only gives a small factor. | We need this because the eight new variables use up some of them.
+::
+:: Proof | status: full
+? Where each part is proved | This proof only points to the right places in the companion paper.
+All references are to [13]. The bounds for $b_k$ are in Lemma 3.1. Statement (i) is Lemma 7.1, the patterns are defined in Section 9.2, and $|J|\ge N_0$ in the wide case holds because then all labels of the first block are exceptional. The points $z_i$ are $\exp(-d_l+\varsigma_i+\mathrm{i}(\phi+\varphi_i))$ for $i$ in the $l$-th block, where $0=d_0<d_1<\dots<d_\ell\le M^{-1/3}$, $|\varsigma_i|=O(M^{-1})$ for $l=0$ and $|\varsigma_i|\le d_l/2$ for $l\ge1$, and $\varphi_i=O(M^{-1/3})$ for the retained labels. This gives the first two parts of (iii). The third part is trivial for $l\ge1$. For $l=0$ the sharper bound $\varsigma_i=O(M^{-1}T^{-10})$ and $k\le CMT$ suffice. The numbers $S_k^\circ$ are the power sums of the reference list, which differs from $z$ only in the exceptional points and has moduli bounded in the same way. The lower bounds are Lemma 11.1 for $k\le K$, where $D_k\ge N_0$, and formula (10.4) for $k>K$. Statement (v) is Proposition 8.1, and (vi) is Theorem 9.2 with Lemma 9.1, where $\mathcal{U}\ge N_{\min}|J|$.
+? The source | All numbers in this proof refer to the companion paper.
+::
+
+# 3. Added clusters of parts | The new lines
+? The new lines | We attach the short lines to the core and translate the entry into an integral. | At the end of the section stands the sign rule, Theorem 3.5.
+
+## 3.1. The partitions
+? Building the row | We allow several groups of short lines. A group is called a cluster.
+We add several clusters of nearly equal parts to the core. In the application there are two clusters, but the general case is not more difficult. Fix $0<\gamma<1$ and real numbers $q_1>\dots>q_p>0$. For $1\le j\le p$ fix integers $m_j\ge1$ and $g_j\ge0$, and put $a_j=2m_j$. The data $(q_j,m_j,g_j)_j$ do not depend on $n$, and implied constants may depend on them. With $s_n$ and $r_*=\sqrt{\gamma s_n}$ as in (1.1) let
+? Core plus clusters | A cluster is a group of lines that have almost the same length.
+$$t_j=\lfloor q_jr_*\rfloor,\qquad d=\sum_{j=1}^p(a_jt_j+g_j),\qquad n'=n-d+1,\tag{3.1}$$
+? Lengths and total size | $t_j$ is the basic length of cluster $j$. The number $d$ counts all boxes in the clusters. | For two lines of length 7 and an extra step of 2 a cluster has $16$ boxes.
+let $H$ be the core of degree $n'-1=n-d$ for the ratio $\gamma$, and let
+? The core shrinks | The core gets $n-d$ boxes, so that everything together has $n$ boxes.
+$$\Lambda_n=\bigl(H,\ t_1+g_1,\,t_1^{a_1-1},\ \dots,\ t_p+g_p,\,t_p^{a_p-1}\bigr).\tag{3.2}$$
+? The whole row | First the core, then one cluster after another. In each cluster only the first line has the extra step.
+Since $d=O(n^{1/4})$, we have $n'/n\to1$ and $r/r_*\to1$, and therefore $t_j/r\to q_j$. By the last relation in (2.1) and $q_j>q_{j+1}$, the list $\Lambda_n$ is a partition of $n$ for large $n$.
+? The clusters are small | The clusters have only about $n^{1/4}$ boxes. So the core is almost as large as before, and the lengths divided by $r$ tend to the ratios $q_j$. | For $n=10^{12}$ this means a few thousand boxes out of $10^{12}$.
+Let $\mu$ be a partition of $n$ with multiplicities $f_k$. We call $\mu$ *admissible* if $f_1\ge2d$ and if the partition $\mu'$ of $n'$ that arises from $\mu$ by deleting $d-1$ parts equal to $1$ belongs to $\mathcal{G}_{n'}$. The numbers $b_k$ for $\mu'$ are then
+? The column | Again $f_k$ counts the parts of size $k$.
+$$b_1=f_1-d\ge d,\qquad b_k=f_k\quad(k\ge2).\tag{3.3}$$
+? Only the ones change | We have removed $d-1$ ones, and one more is removed in the definition of $b_1$. | If $f_1=50$ and $d=20$, then $b_1=30$.
+:: Lemma 3.1 | status: full
+? Nothing is lost | Almost all columns are admissible. | So the other columns do not matter for the limit.
+The proportion of admissible partitions among all partitions of $n$ tends to $1$.
+? The statement | The share of admissible columns tends to 1.
+::
+:: Proof | status: full
+? Two small losses | We count the columns that fail the first condition and those that fail the second.
+Deleting $i$ parts equal to $1$ is a bijection from the partitions of $n$ with $f_1\ge i$ to the partitions of $n-i$. By the Hardy–Ramanujan formula
+? Remove the ones | Taking away $i$ ones can be undone: put them back. So the two sets have the same size. | Partitions of 5 with at least two ones correspond to the partitions of 3. There are 3 of each.
+$$p(n)\sim\frac{e^{2\alpha\sqrt n}}{4\sqrt3\,n}\tag{3.4}$$
+? The size of $p(n)$ | The number of partitions grows like $e^{2.565\sqrt n}$ divided by a multiple of $n$. | For $n=100$ the formula gives about 199 million. The exact number is 190,569,292.
+the proportion of partitions with $f_1\ge2d$ is $p(n-2d)/p(n)\to1$. The number of partitions of $n$ with $f_1\ge d-1$ whose reduction is not in $\mathcal{G}_{n'}$ is $o(p(n'))=o(p(n))$.
+? Enough ones | Since $d$ is much smaller than $\sqrt n$, removing $2d$ boxes hardly changes the number of partitions.
+::
+
+## 3.2. The integral formula
+? From the row to an integral | We write the entry as a constant term in two groups of variables.
+We use tail variables $w=(w^{(1)},\dots,w^{(p)})$ with $w^{(j)}=(w_{j,1},\dots,w_{j,a_j})$. Let $v$ run through all $a=\sum_ja_j$ indices. Put
+? New variables | Each new line gets a variable $w$. The upper index says to which cluster it belongs.
+$$\begin{gathered} P_k=\sum_vw_v^k,\qquad\mathsf C(w)=\prod_{j<j'}\prod_{u,u'}\Bigl(1-\frac{w_{j',u'}}{w_{j,u}}\Bigr),\\ W_j(w)=\frac1{a_j!}\prod_{u\ne u'}\Bigl(1-\frac{w_{j,u}}{w_{j,u'}}\Bigr)\,\mathsf h_{g_j}\bigl(w_{j,1}^{-1},\dots,w_{j,a_j}^{-1}\bigr), \end{gathered}\tag{3.5}$$
+? Three abbreviations | $P_k$ is the power sum of the new variables. $\mathsf C$ compares variables of different clusters. $W_j$ belongs to one cluster. | The polynomial $\mathsf h_g$ in $W_j$ carries the extra step $g_j$.
+where $\mathsf h_g$ is the complete homogeneous symmetric polynomial of degree $g$.
+? All products of one degree | $\mathsf h_g$ is the sum of all products of $g$ of the variables, where repetition is allowed. | For two variables and $g=2$ it is $a^2+ab+b^2$.
+:: Lemma 3.2 | status: full
+? The entry as a constant term | This lemma is the exact starting point. Nothing is estimated yet.
+If $f_1\ge d$, then
+? A condition on the ones | We need at least $d$ ones, because we split off the factor $S_1^d$.
+$$\Bigl(\prod_lN_l!\Bigr)\chi^{\Lambda_n}(\mu)=\operatorname{CT}_{z,w}\Bigl[F(z)\;S_1^d\prod_{k\ge1}\Bigl(1+\frac{P_k}{S_k}\Bigr)^{f_k}\prod_{i,v}\Bigl(1-\frac{w_v}{z_i}\Bigr)\,\mathsf C(w)\prod_{j=1}^pW_j(w)\prod_{u=1}^{a_j}w_{j,u}^{-t_j}\Bigr],\tag{3.6}$$
+? The exact formula | The core contributes $F$. Everything after it comes from the new lines. | The factor $\prod N_l!$ on the left is positive, so it does not change the sign.
+where $F$ is defined by (2.2) with the exponents (3.3). The expression in brackets is a Laurent polynomial.
+? The same F as before | Here $F$ is built with the reduced column.
+::
+:: Proof | status: full
+? Three steps | Write down the formula of Frobenius, split the variables, and average over their order.
+By the Frobenius formula [2, Theorem 5.15.1], $\chi^{\Lambda}(\mu)$ is the constant term of $\prod_ix_i^{-\Lambda_i}\prod_{i<i'}(1-x_{i'}/x_i)\prod_k(\sum_ix_i^k)^{f_k}$ in variables $x=(z,w)$. The power sums of $x$ are $S_k+P_k$, and by (3.3) $\prod_k(S_k+P_k)^{f_k}=S_1^d\prod_kS_k^{b_k}\prod_k(1+P_k/S_k)^{f_k}$. The constant term does not change if we average over permutations of the variables inside each block of the core and inside each cluster. For $a$ variables let $V(w)=\prod_{u<u'}(1-w_{u'}/w_u)=\det(w_u^{a-u'})/\prod_uw_u^{a-u}$. For the core the average replaces $V(z)$ by $V(z)V(z^{-1})/N_l!$ in each block, see [13, Lemma 2.3]. In a cluster the factors which are not symmetric are $V(w)w_1^{-g}$, and
+? The formula of Frobenius | One variable for each line, one comparison for each pair of lines, and one power sum for each part of the column. | This formula is more than a hundred years old.
+$$\sum_{\pi\in\mathfrak{S}_a}V(w_{\pi(1)},\dots,w_{\pi(a)})\,w_{\pi(1)}^{-g}=\det\bigl(w_u^{a-u'}\bigr)\det\bigl(w_u^{-(a-u')-g[u'=1]}\bigr)=V(w)V(w^{-1})\,\mathsf h_g(w^{-1})$$
+? Average over all orders | The sum over all orders is a product of two determinants. The second one carries the extra step $g$. | The bracket $[u'=1]$ is 1 in the first column and 0 otherwise.
+by the formula for a Schur polynomial as a quotient of alternants, applied to the partition $(g)$. Here $V(w)V(w^{-1})=\prod_{u\ne u'}(1-w_u/w_{u'})$.
+? A known quotient | The quotient of the two determinants is a Schur polynomial. For a single row it is $\mathsf h_g$.
+::
+
+## 3.3. Admissible phases
+? Good paths | Now we say exactly which paths over the landscape are allowed.
+Let $\mathcal{A}$ be the space of holomorphic functions on the open unit disc with real Taylor coefficients, with the topology of locally uniform convergence. For $h\in\mathcal{A}$, $q>0$ and $0<|w|<1$ put
+? The space of landscapes | $\mathcal A$ contains the functions that are smooth in the complex sense inside the unit circle and have real coefficients. Two functions are close if they are close on each smaller disc. | Random functions $h$ will be points of this space.
+$$\mathsf u_{h,q}(w)=\operatorname{Re}h(w)-q\log|w| .\tag{3.7}$$
+? Height of a point | The first term is the random landscape, the second one is a funnel that is infinitely high at 0. | At $w=1/2$ and $q=3$ the funnel has height $3\log2\approx2.08$.
+:: Definition 3.3
+? An admissible path | A good path goes once around 0 and has exactly two highest points, which are mirror images.
+Let $h\in\mathcal{A}$ and $q>0$. An *admissible path* for $(h,q)$ is a closed piecewise $C^2$ curve $\mathcal{C}$ in $\{0<|w|<1\}$ with winding number $1$ about $0$ and with the following properties.
+? The data | A landscape and a ratio.
+(a) Complex conjugation maps $\mathcal{C}$ to itself and reverses the orientation.
+? Mirror symmetry | The lower half of the path is the mirror image of the upper half.
+(b) The restriction of $\mathsf u_{h,q}$ to $\mathcal{C}$ attains its maximum at exactly two points $w_*$ and $\bar w_*$, with $\operatorname{Im}w_*>0$. The curve passes through each of them once and is regular there.
+? Two highest points | The highest points are $w_*$ and its mirror image. They do not lie on the real line.
+(c) We have $w_*h'(w_*)=q$, and the second derivative of $\mathsf u_{h,q}$ along $\mathcal{C}$ with respect to arc length is negative at $w_*$.
+? A true pass | At the highest point the ground is level, and the path goes down on both sides. | $w h'(w)=q$ says that the slope of the landscape balances the slope of the funnel.
+The number $\theta=\arg w_*\in(0,\pi)$ is called the *angle* of the path.
+? The angle | The direction of the upper highest point is the angle of the path. This one number decides the sign. | An angle of $\pi/2$ would mean straight up.
+::
+:: Lemma 3.4 | status: full
+? Good paths are stable | A small change of the landscape or of the ratio only moves the path a little. | We need this because the true landscape for a finite $n$ is only close to the limit.
+Let $\mathcal{C}$ be an admissible path for $(h,q)$ with angle $\theta$, and let $\varepsilon>0$. There is a neighbourhood of $(h,q)$ in $\mathcal{A}\times(0,\infty)$ such that every $(\tilde h,\tilde q)$ in it has an admissible path whose angle differs from $\theta$ by less than $\varepsilon$.
+? Start | Take a good path and a small tolerance $\varepsilon$.
+::
+:: Proof | status: full
+? Move the pass, keep the rest | We shift a short piece of the path so that it goes through the new pass.
+Put $\Phi(w)=h(w)-q\log w$ near $w_*$. Then $\Phi'(w_*)=0$. If $\tau$ is the unit tangent of $\mathcal{C}$ at $w_*$, then the second derivative in (c) is $\operatorname{Re}(\Phi''(w_*)\tau^2)$. Hence $\Phi''(w_*)\ne0$, and for $(\tilde h,\tilde q)$ close to $(h,q)$ there is a unique zero $\tilde w_*$ of $\tilde\Phi'$ close to $w_*$. We move a short arc of $\mathcal{C}$ about $w_*$ by the translation by $\tilde w_*-w_*$, multiplied by a smooth cutoff function, and the conjugate arc correspondingly. The new curve is close to $\mathcal{C}$ in $C^2$ on this arc and equal to $\mathcal{C}$ elsewhere. On a fixed neighbourhood of $w_*$ in the arc the second derivative of $\mathsf u$ remains bounded above by a negative constant. On the rest of the curve $\mathsf u_{h,q}$ is smaller than its maximum by a positive constant, and this persists. Hence the new curve is admissible for $(\tilde h,\tilde q)$.
+? At the pass | The function $\Phi$ combines landscape and funnel. Its derivative is zero at the pass.
+::
+
+## 3.4. The sign of a character value
+? The sign rule | Here is the main statement on single entries.
+Consider a sequence of integers $n\to\infty$ and for each $n$ an admissible partition $\mu$ of $n$. Suppose that for some real numbers $x_k$
+? One column for each n | We follow a sequence of columns, one for each $n$.
+$$\frac{f_k}{s_n}\to\frac{x_k}k\quad\text{for every }k\ge1,\qquad\sup_{n,k}\frac{f_k}{s_n}<\infty .\tag{3.8}$$
+? The numbers settle down | The number of parts of size $k$ is about $x_k s_n/k$. No size is used extremely often. | For a random column the limits $x_k$ are the waiting times from the outline.
+Then the functions
+? Two landscapes | One for the finite $n$ and one for the limit.
+$$h_n(w)=\sum_{k\ge1}\Bigl(\frac{f_k}{r^2}-\frac1k\Bigr)w^k,\qquad h_\infty(w)=\sum_{k\ge1}\Bigl(\frac{x_k}\gamma-1\Bigr)\frac{w^k}k\tag{3.9}$$
+? The landscapes | On the left $h_n$ is computed from the column. On the right is its limit.
+belong to $\mathcal{A}$, and $h_n\to h_\infty$ in $\mathcal{A}$, because $r^2/s_n\to\gamma$.
+? They come together | $h_n$ approaches $h_\infty$, because $r^2$ is about $\gamma s_n$.
+:: Theorem 3.5 | status: full
+? The sign of an entry | If the limit landscape has good paths, then the sign of the entry is the sign of a product of simple polynomials. | This turns a question about huge numbers into a question about a few angles.
+Suppose that (3.8) holds and that for every $j$ there is an admissible path $\mathcal{C}_j$ for $(h_\infty,q_j)$ with angle $\theta_j$. If $C^{(m_j)}_{g_j}(\cos\theta_j)\ne0$ for all $j$, then for all large $n$ in the sequence
+? Good paths for every cluster | For each ratio $q_j$ we need a good path. Its angle is $\theta_j$.
+$$\operatorname{sgn}\chi^{\Lambda_n}(\mu)=\prod_{j=1}^p\operatorname{sgn} C^{(m_j)}_{g_j}(\cos\theta_j).\tag{3.10}$$
+? The rule | The symbol sgn is $+1$ for positive and $-1$ for negative numbers. | Two factors with different signs give a negative entry.
+::
+The proof is given in the next section. Nothing is claimed if one of the values $C^{(m_j)}_{g_j}(\cos\theta_j)$ vanishes. The hypothesis on the paths concerns only the limit function $h_\infty$.
+? Next | Section 4 is the proof.
+
+# 4. Proof of Theorem 3.5 | The proof of the sign rule
+? The proof of the sign rule | We compare the integral over all variables with its main part. | The work is split by the number of misplaced core variables.
+We write $\nu=|J|$ for the number of exceptional labels of a pattern, $a=\sum_ja_j$ for the number of tail variables, and $T(z)$ for the constant term in $w$ of the expression in brackets in (3.6) without the factor $F(z)$. Thus $F(z)T(z)$ is a Laurent polynomial in $z$, and by Theorem 2.1(i)
+? Three short names | $\nu$ is the number of misplaced variables, $a$ the number of new variables. $T(z)$ is what the new variables contribute when the core variables stand at $z$.
+$$\Bigl(\prod_lN_l!\Bigr)\chi^{\Lambda_n}(\mu)=\int_{\mathbb{T}^r}F(z)\,T(z)\,\mathcal{J}\,\mathrm d\omega .\tag{4.1}$$
+? The entry as an average | The entry, times a positive number, is the average of core part times tail part. | From now on we only have to understand $T(z)$.
+
+## 4.1. Many exceptional labels
+? Case one | Here very many core variables are misplaced.
+Consider the patterns with $\nu>N_{\min}/10$. We expand
+? A tenth of the smallest block | If more than $N_{\min}/10$ variables are misplaced, the price is so high that a crude bound is enough.
+$$S_1^d\prod_kS_k^{b_k}\prod_k\Bigl(1+\frac{P_k}{S_k}\Bigr)^{f_k}=S_1^d\prod_k\sum_{0\le j_k\le f_k}\binom{f_k}{j_k}S_k^{b_k-j_k}P_k^{j_k}.$$
+? Expand everything | We multiply out, so that no power sum stands in a denominator. | This is needed because $S_k$ may be zero here.
+As functions of $w$ the factors $\mathsf C$, $W_j$ and $\prod_uw_{j,u}^{-t_j}$ are homogeneous of the degrees $0$, $-g_j$ and $-a_jt_j$, whose sum is $-d$. Hence only the terms of degree $d$ in $w$ of the product $\prod_kP_k^{j_k}\prod_{i,v}(1-w_v/z_i)$ contribute to the constant term. For these $\sum_kkj_k\le d$. In particular $j_1\le d\le b_1$, and $j_k\ne0$ only for $k\le d<K$, because $d=O(\sqrt M)$. Thus no negative powers of $S_k$ occur, and Theorem 2.1(vi) applies to every term. Since $|S_k^\circ|\ge N_0/2\ge e^{1/2}$ for large $n$, the replacement of $S_k^{b_k}$ by $S_k^{b_k-j_k}$ yields a function that is at most $F^\mathrm{maj}$ in absolute value.
+? Counting degrees | Every factor has a fixed total degree in the new variables. Together the factors without expansion have degree $-d$. | The degree of $w_1^2/w_2$ is 1.
+It remains to bound the coefficients. We take the constant term in $w$ on the torus $|w_v|=1$. There $|P_k|\le a$, and the coefficients of $\mathsf C\prod_jW_j$ are bounded in number and size. The binomial coefficients and the powers of $a$ contribute at most $(an)^d$, the number of sequences $(j_k)$ with $\sum kj_k\le d$ is at most $2^{d+1}$, the terms of degree at most $d$ of $\prod_{i,v}(1-w_v/z_i)$ have an absolute sum of at most $(1+2ar)^d$, and $|S_1|^d\le(2r)^d$. Together these factors are $\exp(O(d\log n))=\exp(O(rT))$. Hence $|FT|\le e^{O(rT)}F^\mathrm{maj}$ on these patterns. There are at most $2^{r+1}$ patterns, and Theorem 2.1(vi) gives
+? The rest is counting | We need a bound for the number and the size of all terms.
+$$\sum_{\nu>N_{\min}/10}\int_{\Omega_{\mathsf p}}|FT\mathcal{J}|\,\mathrm d\omega\le\mathcal{M}\exp\bigl(-N_{\min}^2/10+O(rT)\bigr).\tag{4.2}$$
+? The price wins | The gain has a square of $N_{\min}$ in the exponent. The loss has only $rT$.
+By (2.1) we have $N_{\min}^2\gg MT^{-12}$ and $r\ll\sqrt M$. So the right side is $\mathcal{M}\exp(-r\,\eta_n)$ with $\eta_n\to\infty$.
+? Compare the exponents | $N_{\min}^2$ is about $M$ divided by some logarithms, and $r$ is only about $\sqrt M$. | For $M=10^{40}$ this is $10^{40}$ against $10^{20}$, up to logarithms.
+
+## 4.2. The logarithm of the tail factors
+? Case two | Now only few core variables are misplaced. We take the logarithm of the tail factors.
+Now let $\nu\le N_{\min}/10$. These patterns are narrow, since $N_{\min}/10<N_0$. By (2.1) we have $\nu/r=O(T^{-5})$. Put
+? Few misplaced variables | At most a tenth of the smallest block.
+$$\bar z=\frac{S_1}r,\qquad y_i=\frac{z_i}{\bar z},\qquad R_k=\sum_iy_i^k=\frac{S_k}{\bar z^k}\quad(k\in\mathbb{Z}),\qquad\epsilon=M^{-2/3}+\frac\nu r .\tag{4.3}$$
+? Compare with the mean | $\bar z$ is the mean of the core variables, and $y_i$ is the variable divided by the mean. $\epsilon$ measures how much the $y_i$ spread. | If all variables are equal, all $y_i$ are 1.
+By Theorem 2.1(iii), $\bar z=e^{\mathrm{i}\phi}(1+O(M^{-1/3}+\nu/r))$. So $\bar z\ne0$, $|y_i|^{\pm1}\le1+O(M^{-1/3}+\nu/r)$ for all $i$, and $y_i-1=O(M^{-1/3}+\nu/r)$ for all but $\nu$ labels. Consequently
+? The mean is close to the common point | The good variables agree and the bad ones are few.
+$$\sum_i(y_i-1)=0,\qquad\frac1r\sum_i|y_i-1|^2=O(\epsilon).\tag{4.4}$$
+? First and second moment | The deviations add up to exactly 0. Their mean square is at most a constant times $\epsilon$. | That the first moment vanishes is the reason for dividing by the mean.
+:: Lemma 4.1 | status: full
+? Power sums of the core | For small powers the sum is close to $r$, and for all other powers it is at least not small.
+Let $C_1>0$ and $L_0=\lceil C_1\log M\rceil$. For large $n$ we have $|R_k|\ge r/2$ for $1\le k\le L_0$ and $|R_k|\ge N_0/3$ for all $k\ge1$ with $f_k>0$. For every $\mathsf b>1$, uniformly for $1\le k\le L_0$,
+? Small powers | Small means here: up to a multiple of the logarithm.
+$$\frac{R_{\pm k}}r=1+O_{\mathsf b}(k^2\mathsf b^k\epsilon).$$
+? Almost r | The error is the spread $\epsilon$ times a factor that grows slowly with $k$.
+::
+:: Proof | status: full
+? Three small steps | Two lower bounds and one Taylor expansion.
+For $k\le L_0$ the numbers $y_i^k$ are $1+o(1)$ for all but $\nu=o(r)$ labels, and they are bounded for all labels. This gives the first bound. If $f_k>0$ and $k\ge2$, then $b_k>0$. By Theorem 2.1(iv) we have $|S_k|\ge(1-o(1))N_0-3\nu\ge N_0/2$ if $k\le K$ or $b_k>0$. By part (iii) $|\bar z|^k\le\max_i|z_i|^k\le1+o(1)$ if $b_k>0$, and for $k=1$ this is trivial. This gives the second bound. Finally, $|y^k-1-k(y-1)|\le k^2\mathsf b^k|y-1|^2$ if $|y|\le\mathsf b$ and $k\ge1$. With $y=y_i$ and (4.4) we obtain the assertion for $R_k$. For $R_{-k}$ we take $y=y_i^{-1}$ and use $y_i^{-1}-1=-(y_i-1)+(y_i-1)^2/y_i$.
+? Good and bad terms | Almost all terms are close to 1. The few others are bounded.
+::
+Let $0<\varrho<1$ be fixed. For $|w_v|\le\varrho$ put
+? Stay inside | We keep a fixed distance from the unit circle.
+$$\Psi(w)=\sum_{k:f_k>0}f_k\log\Bigl(1+\frac{P_k}{R_k}\Bigr)+\sum_{i,v}\log\Bigl(1-\frac{w_v}{y_i}\Bigr),\qquad B_n(w)=-\frac1{2r^2}\sum_{k\ge1}f_kP_k^2 .\tag{4.5}$$
+? The exponent of the tail | $\Psi$ is the logarithm of all factors that contain both kinds of variables. $B_n$ is a small correction.
+Here $|P_k/R_k|\le3a\varrho^k/N_0$ is small and $|w_v/y_i|<1$ for large $n$, and we use the principal values.
+? No danger | The fractions are small, so the logarithms are well defined.
+:: Lemma 4.2 | status: full
+? The key expansion | The exponent is $r$ times the sum of the landscape heights, plus a bounded term. | This is where the random landscape comes in.
+Uniformly for $|w_v|\le\varrho$ and for all patterns with $\nu\le N_{\min}/10$,
+? Valid for all cases at hand | The statement holds for all allowed positions at the same time.
+$$\Psi(w)=r\sum_vh_n(w_v)+B_n(w)+O\Bigl(rM^{-2/3}+\nu+\frac1r\Bigr).\tag{4.6}$$
+? Main term, correction, error | For a good point the error tends to 0. For a point with $\nu$ misplaced variables it is at most a multiple of $\nu+1$.
+::
+:: Proof | status: full
+? Expand each logarithm | Small powers need care, and large powers are tiny.
+We have $\Psi=\sum f_k\log(1+P_k/R_k)-\sum_{k\ge1}P_kR_{-k}/k$. Choose $\mathsf b>1$ with $\mathsf b\varrho<1$ and then $C_1$ with $(\mathsf b\varrho)^{L_0}\le M^{-2}$. By (3.8), $f_k=O(r^2)$ uniformly in $k$, and $|P_k|\le a\varrho^k$.
+? Two series | The second product of $\Psi$ is written as a series in powers of the new variables. | $\log(1-x)=-x-x^2/2-\dots$
+Let $k\le L_0$. Taylor’s formula and Lemma 4.1 give
+? Small powers | We use $\log(1+x)=x-x^2/2+\dots$ and replace the power sums of the core by $r$.
+$$f_k\log\Bigl(1+\frac{P_k}{R_k}\Bigr)=f_k\frac{P_k}{R_k}-f_k\frac{P_k^2}{2R_k^2}+O\Bigl(\frac{\varrho^{3k}}r\Bigr) =f_k\frac{P_k}r-f_k\frac{P_k^2}{2r^2}+O\Bigl(r\,\epsilon\,k^2(\mathsf b\varrho)^k+\frac{\varrho^k}r\Bigr),$$
+? The first series | The linear term gives the landscape, the quadratic term gives the correction.
+and $P_kR_{-k}/k=rP_k/k+O(r\,\epsilon\,k^2(\mathsf b\varrho)^k)$. The sums of the error terms over $k$ are $O(r\epsilon+1/r)$, and $r\epsilon=rM^{-2/3}+\nu$.
+? The second series | Here only the linear term is needed.
+For $k>L_0$ the first sum is $O(\sum_{k>L_0}r^2\varrho^k/N_0)=O(rT^5M^{-2})$ by (2.1), the second sum is $O(r\sum_{k>L_0}(\mathsf b\varrho)^k)=O(rM^{-2})$, and the corresponding terms of $r\sum_vh_n(w_v)=\sum_k(f_k/r-r/k)P_k$ and of $B_n$ are $O(rM^{-2})$. All this is $O(1/r)$.
+? Large powers | Beyond $L_0$ every term has a factor smaller than $M^{-2}$.
+::
+By (3.8) the functions $B_n$ converge locally uniformly on $\{|w_v|<1\}$ to the function $-\sum_kx_kP_k^2/(2\gamma k)$. In particular, they are bounded on $|w_v|\le\varrho$.
+? The correction converges | The function $B_n$ has a limit, too.
+We now rewrite $T(z)$. In the constant term with respect to $w$ we may replace $w$ by $\bar zw$. By the degrees given in Section 4.1 this produces the factor $\bar z^{-d}$, and $S_1^d\bar z^{-d}=r^d$. Therefore
+? Use it | We put the expansion into the integral.
+$$T(z)=r^d\oint\cdots\oint e^{\Psi(w)}\,\mathsf C(w)\prod_{j=1}^p\Bigl(W_j(w)\prod_{u=1}^{a_j}w_{j,u}^{-t_j}\Bigr)\prod_v\frac{\,\mathrm d w_v}{2\pi\mathrm{i} w_v} .\tag{4.7}$$
+? The tail as an integral | Eight variables run around loops. The exponent is the one from the lemma.
+Since $R_k\ne0$ whenever $f_k>0$, the integrand is a Laurent polynomial in $w$. The variables of the $j$-th cluster can therefore be integrated over any closed curve in $\{0<|w|<\varrho\}$ with winding number $1$ about $0$.
+? A legal function again | All divisions cancel, so the function has only one singular point, namely 0.
+
+## 4.3. The saddle points
+? The passes | Now the integral over the new variables is computed for large $r$.
+Choose $\varrho<1$ such that the curves $\mathcal{C}_j$ lie in $|w|<\varrho$. We have $(h_n,t_j/r)\to(h_\infty,q_j)$. By Lemma 3.4 and its proof there are, for large $n$, admissible paths $\mathcal{C}_{j,n}$ for $(h_n,t_j/r)$ which arise from $\mathcal{C}_j$ by moving two short arcs. Let $w_j$ and $\bar w_j$ be the points of maximal height on $\mathcal{C}_{j,n}$, where $\operatorname{Im}w_j>0$ and the dependence on $n$ is suppressed. Put
+? Room for the paths | All good paths fit into a slightly smaller disc.
+$$\Phi_j(w)=h_n(w)-\frac{t_j}r\log w,\qquad E_j=\exp\bigl(2m_jr\operatorname{Re}\Phi_j(w_j)\bigr),\qquad\beta_j=w_j^2h_n''(w_j)+\frac{t_j}r .$$
+? Three numbers for each cluster | $\Phi_j$ is height plus phase, $E_j$ the size at the pass, and $\beta_j$ the curvature.
+The factor $e^{r\Phi_j}$ is single-valued because $t_j$ is an integer. Outside fixed neighbourhoods of the two points the height is smaller than its maximum by a constant that is independent of $n$.
+? A whole number | Since $t_j$ is a whole number, $w^{-t_j}$ has only one value at each point.
+We use the coordinate $x$ defined by $w=w_je^{\mathrm{i} x}$ near $w_j$. Then $\,\mathrm d w/(2\pi\mathrm{i} w)=\,\mathrm d x/(2\pi)$, and since $w_jh_n'(w_j)=t_j/r$,
+? A local coordinate | Near the pass we use the angle $x$ as a coordinate. It may be complex.
+$$\Phi_j(w_je^{\mathrm{i} x})=\Phi_j(w_j)-\tfrac12\beta_jx^2+O(|x|^3).$$
+? A parabola | Near the pass the exponent is a parabola with a small error.
+Let $\tau$ with $|\tau|=1$ be the tangent of the path at $x=0$. Condition (c) of Definition 3.3 says that $\operatorname{Re}(\beta_j\tau^2)>0$, and this quantity is bounded away from $0$ for large $n$. The number $\beta_j$ converges to a nonzero limit.
+? The direction | $\tau$ says in which direction the path crosses the pass.
+*The local integral.* Suppose that $b$ of the variables of the $j$-th cluster are integrated over a neighbourhood of $w_j$ in $\mathcal{C}_{j,n}$. The factors of $W_j$ that belong to a pair of them are
+? Near one pass | We compute the contribution of several variables near the same pass.
+$$\bigl(1-e^{\mathrm{i}(x-x')}\bigr)\bigl(1-e^{\mathrm{i}(x'-x)}\bigr)=(x-x')^2+O(|x-x'|^4).$$
+? Square of the distance | For two close points the pair factor is the square of their distance.
+We parametrise the path by the arc length $\sigma$ in the coordinate $x$ and put $\sigma=\varsigma/\sqrt r$. On a small fixed neighbourhood $r\operatorname{Re}(\Phi_j(w)-\Phi_j(w_j))\le-c\,\varsigma^2$ with $c>0$ independent of $n$. By dominated convergence the integral of the exponentials and these pair factors, divided by $e^{br\Phi_j(w_j)}$, is
+? Zoom in | The important part has size $1/\sqrt r$. We stretch it to size 1. | For $r=10{,}000$ the zoom factor is 100.
+$$(1+o(1))\,\mathsf g_b\,r^{-b^2/2}\,\tau^{b^2}(\beta_j\tau^2)^{-b^2/2},\qquad\mathsf g_b=\frac1{(2\pi)^b}\int_{\mathbb{R}^b}e^{-\frac12\sum x_i^2}\prod_{i<i'}(x_i-x_{i'})^2\,\mathrm d x>0,\tag{4.8}$$
+? The size of this part | The power of $r$ is $-b^2/2$. The number $\mathsf g_b$ is a positive constant. | For $b=1$ this is $r^{-1/2}$, for $b=2$ it is $r^{-2}$.
+with the principal value of the power. Indeed the $b$ measures give the factor $(\tau/\sqrt r)^b$ and the pairs give $(\tau^2/r)^{b(b-1)/2}$, and for a parameter $\kappa$ with $\operatorname{Re}\kappa>0$ the integral of $e^{-\kappa\sum x_i^2/2}\prod(x_i-x_{i'})^2$ is $\kappa^{-b^2/2}$ times its value at $\kappa=1$, first for $\kappa>0$ and then by analytic continuation. The integral of the absolute values is $O(r^{-b^2/2})$ in the same normalisation. All other factors of the integrand are continuous near the points $w_j$, $\bar w_j$ and may be replaced by their values there.
+? Which root | The power is taken with the usual logarithm.
+*Distribution of the variables.* If $b$ of the $2m_j$ variables of a cluster are near $w_j$ and $2m_j-b$ are near $\bar w_j$, the contribution has the order $r^{-(b^2+(2m_j-b)^2)/2}=r^{-m_j^2-(b-m_j)^2}$ relative to $E_j$. Hence only the $\binom{2m_j}{m_j}$ distributions with $b=m_j$ matter, and they contribute equally by symmetry. The path near $\bar w_j$ is the reflected path with the opposite orientation. In the coordinate $x$, reflection is the map $x\mapsto-\bar x$, so that the tangent at $\bar w_j$ is $\bar\tau$. The two factors (4.8) for $b=m_j$ are therefore complex conjugate to each other, and their product is $\mathsf g_{m_j}^2r^{-m_j^2}|\beta_j|^{-m_j^2}$. The product of the exponentials is $E_j>0$. Each of the $m_j^2$ pairs of variables at different points contributes
+? Who sits where | The variables of a cluster are shared between two passes.
+$$\bigl(1-e^{2\mathrm{i}\vartheta_j}\bigr)\bigl(1-e^{-2\mathrm{i}\vartheta_j}\bigr)=4\sin^2\vartheta_j,\qquad\vartheta_j=\arg w_j .$$
+? A positive number | This factor depends only on the angle. | For $\vartheta=\pi/2$ it is 4.
+By (1.5) and the generating function $\sum_g\mathsf h_g(x)t^g=\prod_u(1-x_ut)^{-1}$,
+? The extra step | Now we compute the factor that carries the extra length $g$.
+$$\mathsf h_g\bigl((w_j^{-1})^{[m]},(\bar w_j^{-1})^{[m]}\bigr)=|w_j|^{-g}\,C^{(m)}_g(\cos\vartheta_j).$$
+? The wave appears | At the two mirror points the polynomial $\mathsf h_g$ becomes a Gegenbauer polynomial in the cosine of the angle. | This is the only factor that can be negative.
+So the leading factor of the $j$-th cluster is
+? Collect everything | We multiply all factors of one cluster.
+$$\mathcal{L}_j=E_j\,r^{-m_j^2}\,\frac{\mathsf g_{m_j}^2\,(4\sin^2\vartheta_j)^{m_j^2}}{(m_j!)^2\,|\beta_j|^{m_j^2}}\,|w_j|^{-g_j}\,C^{(m_j)}_{g_j}(\cos\vartheta_j).\tag{4.9}$$
+? The leading factor | All factors are positive except possibly the last one.
+Since $\vartheta_j\to\theta_j$ and $C^{(m_j)}_{g_j}(\cos\theta_j)\ne0$, it has the sign of $C^{(m_j)}_{g_j}(\cos\theta_j)$ for large $n$.
+? Its sign | For large $n$ the polynomial has the same sign as in the limit.
+*All clusters.* Let $w_*$ be the list which contains $w_j$ and $\bar w_j$ with multiplicity $m_j$ for every $j$. It is invariant under conjugation, so that $B_n(w_*)$ is real. For $j<j'$ the factors of $\mathsf C(w_*)$ belonging to these clusters have the product
+? All passes together | The list $w_*$ contains the position of every new variable.
+$$\Bigl|1-\frac{w_{j'}}{w_j}\Bigr|^{2m_jm_{j'}}\Bigl|1-\frac{\bar w_{j'}}{w_j}\Bigr|^{2m_jm_{j'}} .$$
+? Positive again | The factors come in conjugate pairs, so their product is a square of lengths.
+The limits of $w_j$ and $w_{j'}$ are solutions of $wh_\infty'(w)=q_j$ and $wh_\infty'(w)=q_{j'}$ and hence neither equal nor conjugate. Therefore $\mathsf C(w_*)$ is positive and bounded away from $0$. Put
+? Never the same point | Two clusters have different ratios, and one point cannot satisfy both equations.
+$$V_n=r^d\,\mathsf C(w_*)\,e^{B_n(w_*)}\prod_{j=1}^p\mathcal{L}_j .\tag{4.10}$$
+? The main term | $V_n$ is the product of all leading factors. Its sign is the sign of the polynomials.
+
+## 4.4. Conclusion
+? Put it together | Main part, few misplaced variables, many misplaced variables.
+Without the error term in (4.6) the integral (4.7) is $(1+o(1))V_n$ by Section 4.3, and the integral of the absolute value is $O(|V_n|)$. By Lemma 4.2 we obtain
+? Without the error | If the expansion had no error, the tail would be $V_n$ up to a factor close to 1.
+$$T(z)=(1+o(1))V_n\quad\text{on }\Omega,\qquad|T(z)|\le e^{C(1+\nu)}|V_n|\quad\text{if }1\le\nu\le N_{\min}/10,$$
+? Two cases | In the good region the tail is $V_n$. Otherwise it is larger by at most $e^{C(1+\nu)}$.
+uniformly, because $rM^{-2/3}=o(1)$. By Theorem 2.1(v),
+? The error tends to zero | $r$ is about $\sqrt M$, so $rM^{-2/3}$ is about $M^{-1/6}$.
+$$\int_\Omega FT\mathcal{J}\,\mathrm d\omega=(1+o(1))\mathcal{M} V_n .$$
+? The good region | Core and tail are multiplied. This gives the main term.
+For the patterns with $1\le\nu\le N_{\min}/10$, Theorem 2.1(vi) shows that the sum of the integrals of $|FT\mathcal{J}|$ is at most
+? Few misplaced variables | Now we add the prices.
+$$\mathcal{M}|V_n|e^C\sum_{\nu\ge1}\binom r\nu e^{(C-N_{\min})\nu}\le\mathcal{M}|V_n|e^C\bigl((1+e^{C-N_{\min}})^r-1\bigr)=o(\mathcal{M}|V_n|).$$
+? The price beats the loss | A misplaced variable costs $e^{-N_{\min}}$ and gains at most $e^C$. All patterns together form a product. | $(1+10^{-40})^{1000}-1$ is about $10^{-37}$.
+Finally, $|V_n|\ge e^{-O(r)}$, since the heights are bounded and the remaining factors are bounded below by powers of $r$ with fixed exponents. So (4.2) is $o(\mathcal{M}|V_n|)$ as well. By (4.1)
+? The main term is not too small | It is at least $e^{-O(r)}$.
+$$\Bigl(\prod_lN_l!\Bigr)\chi^{\Lambda_n}(\mu)=(1+o(1))\,\mathcal{M}\,V_n ,$$
+? The result | The entry is the main term, up to a factor close to 1 and a positive constant.
+and the sign of $V_n$ is the right side of (3.10). This proves Theorem 3.5.
+? The sign | So the entry has the sign of the main term.
+
+# 5. Random partitions and random power series | From one column to a random column
+? From one column to a random column | So far the column was given. Now we choose it at random.
+Let $X_1,X_2,\dots$ be independent exponential random variables with mean $1$. For $0<\gamma\le1$ put
+? Random numbers | The $X_k$ are independent waiting times with mean 1. | The chance that $X_k$ is larger than 3 is $e^{-3}\approx5\%$.
+$$h_\gamma(w)=\sum_{k\ge1}\Bigl(\frac{X_k}\gamma-1\Bigr)\frac{w^k}k,\qquad h=h_1 .\tag{5.1}$$
+? The random landscape | For $\gamma=1$ the coefficients have mean 0.
+Almost surely $X_k=O(\log k)$ for $k\to\infty$. On this event all $h_\gamma$ belong to $\mathcal{A}$, and $h_\gamma\to h$ in $\mathcal{A}$ for $\gamma\to1$. They are random elements of the separable metric space $\mathcal{A}$. Let $c_0$ be the space of real sequences with limit $0$, with the supremum norm.
+? They grow slowly | Even the largest of the first $k$ numbers is only about $\log k$. | Among a million numbers the largest is about 14.
+:: Lemma 5.1 | status: full
+? A random column looks like waiting times | The scaled numbers of equal parts converge to $X_k/k$, for all sizes $k$ at once.
+Let $\mu$ be uniformly distributed on the partitions of $n$. For $n\to\infty$ the sequences $(f_k/s_n)_{k\ge1}$ converge in distribution in $c_0$ to $(X_k/k)_{k\ge1}$.
+? Uniform | Every partition of $n$ has the same chance.
+::
+:: Proof | status: full
+? Two parts | First finitely many sizes, then a bound for all other sizes.
+Deleting prescribed numbers $i_k$ of parts equal to $k$ gives $\mathbb{P}(f_k\ge i_k\text{ for }k\le m)=p(n-\sum ki_k)/p(n)$ if $\sum ki_k\le n$. For $i_k=\lceil s_nx_k/k\rceil$ with $x_k\ge0$ this converges to $e^{-\sum x_k}$ by (3.4). So the finite-dimensional distributions converge.
+? Remove the required parts | The chance to have at least $i_k$ parts of each size $k$ is a quotient of two partition numbers. | The chance of at least one part 1 is $p(n-1)/p(n)$.
+There are constants $C,c>0$ with $p(n-i)/p(n)\le Ce^{-ci/\sqrt n}$ for $0\le i\le n$. For $i\le n/2$ this follows from (3.4). For larger $i$ we have $p(n-i)\le p(\lfloor n/2\rfloor)$ and $i/\sqrt n\le\sqrt n$. Hence for $\eta>0$
+? A bound for all i | Removing $i$ boxes makes the number of partitions smaller by an exponential factor.
+$$\mathbb{P}(f_k/s_n>\eta)\le Ce^{-c'\eta k}\tag{5.2}$$
+? Large sizes are rare in bulk | The chance decreases exponentially in $k$.
+with $c'>0$ independent of $k$, $n$ and $\eta$, and $\mathbb{P}(\sup_{k>m}f_k/s_n>\eta)\to0$ for $m\to\infty$ uniformly in $n$. Together with the convergence of the finite-dimensional distributions this gives the claim.
+? All large sizes together | The sum over all $k>m$ is small if $m$ is large. This holds for all $n$ at once.
+::
+Fix data $(q_j,m_j,g_j)_{j\le p}$ and $0<\gamma<1$ as in Section 3. Let $\mathcal{N}$ be the set of all $g\in\mathcal{A}$ for which there are admissible paths for $(g,q_1),\dots,(g,q_p)$ with angles $\theta_1,\dots,\theta_p$ such that
+? Fix the clusters | Ratios, group sizes and extra steps are fixed from now on.
+$$\prod_{j=1}^pC^{(m_j)}_{g_j}(\cos\theta_j)<0 .\tag{5.3}$$
+? A negative prediction | There are good paths, and the product of the polynomials at their angles is negative.
+By Lemma 3.4 the set $\mathcal{N}$ is open in $\mathcal{A}$.
+? Stable | If a landscape predicts a negative entry, then all landscapes close to it do, too.
+:: Proposition 5.2 | status: full
+? From chance to share | The share of negative entries in the row is at least the chance that the random landscape is good. | This connects probability with counting.
+For the partitions $\Lambda_n$ of (3.2),
+? For the row with clusters | The row was built in Section 3.
+$$\liminf_{n\to\infty}\frac{N_-(\Lambda_n)}{p(n)}\ge\mathbb{P}(h_\gamma\in\mathcal{N}).$$
+? The bound | On the left is the share for large $n$, on the right a chance that does not depend on $n$.
+::
+!choose | One L for many random angles.
+? Slide L | Every dot is a column with its own angle. Look for a value of $L$ that suits almost all of them.
+:: Proof | status: full
+? One probability space | We put all $n$ into one random experiment.
+By Lemma 5.1 and Skorokhod’s representation theorem there is a probability space with random partitions $\mu^{(n)}$, uniformly distributed on the partitions of $n$, and with variables $X_k$ as above such that almost surely $(f_k(\mu^{(n)})/s_n)_k\to(X_k/k)_k$ in $c_0$. Consider a sample for which this convergence holds and $h_\gamma\in\mathcal{N}$. We claim that for all large $n$ either $\mu^{(n)}$ is not admissible or $\chi^{\Lambda_n}(\mu^{(n)})<0$. Otherwise there are infinitely many $n$ for which $\mu^{(n)}$ is admissible and the value is not negative. Along these $n$ condition (3.8) holds with $x_k=X_k$, and $h_\infty=h_\gamma$. Theorem 3.5 and (5.3) show that the values are eventually negative, a contradiction. By Fatou’s lemma
+? Skorokhod’s theorem | We may choose the random columns for all $n$ together, so that their scaled counts converge for sure and not only in distribution.
+$$\mathbb{P}(h_\gamma\in\mathcal{N})\le\liminf_{n\to\infty}\Bigl(\mathbb{P}\bigl(\chi^{\Lambda_n}(\mu^{(n)})<0\bigr)+\mathbb{P}\bigl(\mu^{(n)}\text{ is not admissible}\bigr)\Bigr),$$
+? The inequality | The chance of a good landscape is at most the chance of a negative entry plus the chance of a bad column.
+and the last probability tends to $0$ by Lemma 3.1.
+? The second term vanishes | Almost all columns are admissible.
+::
+
+# 6. Boundary behaviour of the random power series | The edge of the landscape
+? The edge of the landscape | We study the random function near the unit circle.
+In this section and the next one $h=h_1$ is the random power series (1.4). The following lemma will prevent a certain inverse function from reaching the unit circle. It says that $h$ varies noticeably along every path of a certain length near the boundary.
+? Ratio one | From here on $\gamma=1$.
+:: Lemma 6.1 | status: full
+? No flat path near the edge | The random function is continuous up to the edge, but it is rough there.
+Almost surely $h$ extends to a Hölder continuous function of exponent $\frac7{16}$ on the closed unit disc. Moreover, almost surely the following holds. For every $C>0$ there is $N_*$ such that for every power $N\ge N_*$ of $2$ and $\delta=1/N$ there is no continuous path $\Gamma$ in $\{|z-z_*|\le\delta/8\}$ from a point $z_*$ with $|z_*|=1-2\delta$ to a point $z$ with $|z-z_*|=\delta/8$ such that
+? Continuous up to the edge | If two points have distance $\eta$, the values differ by at most a constant times $\eta^{7/16}$. | For $\eta=10^{-4}$ this is about $0.018$.
+$$|h(z)-h(z_*)|\le C\delta\qquad(z\in\Gamma).$$
+? Almost constant | On such a path the function would change by at most $C\delta$. The lemma says that this never happens for small $\delta$. | A rough function changes by about $\sqrt\delta$, and this is much more than $\delta$.
+::
+:: Proof | status: full
+? Three steps | Continuity, then random increments, then an interpolation argument.
+*Continuity.* For a power $N$ of $2$ let $\mathcal{P}_N(z)=\sum_{N\le k<2N}(X_k-1)z^k/k$ and $B_N=\max_{|z|=1}|\mathcal{P}_N(z)|$. For $|u|\le\frac12$ we have $\log\mathbb{E} e^{u(X_k-1)}=-u-\log(1-u)\le u^2$. At a point $z$ with $|z|=1$ the real and the imaginary part of $\mathcal{P}_N(z)$ have the form $\sum a_k(X_k-1)$ with $|a_k|\le1/N$ and $\sum a_k^2\le1/N$. The exponential Markov inequality with parameter $Nv/4$ yields
+? One block of the series | We collect the terms from $N$ to $2N$. $B_N$ is the largest value of this block on the unit circle.
+$$\mathbb{P}(|\mathcal{P}_N(z)|>v)\le4e^{-Nv^2/16}\qquad(0<v\le2).$$
+? Large values are rare | The chance falls like a bell curve with width $1/\sqrt N$.
+Since $\mathcal{P}_N$ has degree less than $2N$, the maximum principle for $z^{2N}\overline{\mathcal{P}_N(1/\bar z)}$ gives $|\mathcal{P}_N(z)|\le eB_N$ for $|z|\le1+\frac1{2N}$, and Cauchy’s estimate gives $|\mathcal{P}_N'|\le2eNB_N$ on the closed unit disc. Hence the maximum of $|\mathcal{P}_N|$ over a set of $O(N)$ equally spaced points of the circle with spacing at most $1/(8eN)$ is at least $B_N/2$. With $v=N^{-7/16}$ we get
+? From points to the circle | A polynomial of degree below $2N$ cannot change fast. So few points are enough to control it.
+$$\mathbb{P}(B_N>2N^{-7/16})\ll Ne^{-N^{1/8}/16},$$
+? Almost never | The exponential factor beats the number $N$ of points.
+which is summable over the powers of $2$. By the Borel–Cantelli lemma $B_N=O(N^{-7/16})$ almost surely. So $\sum_N\mathcal{P}_N$ converges uniformly on the closed disc. If $|z-z'|=\eta$, then $|\mathcal{P}_N(z)-\mathcal{P}_N(z')|\ll N^{-7/16}\min(1,N\eta)$, and summation over $N$ gives $|h(z)-h(z')|\ll\eta^{7/16}$.
+? A finite sum | We only use $N=1,2,4,8,\dots$
+*Increments in radial directions.* Let $m=40$, $\alpha_j=2+\frac j{64m}$ for $0\le j\le m$, and $\zeta_j=(1-\alpha_j/N)e^{\mathrm{i}\theta}$. We claim that for large $N$ the random vector
+? Random increments | Now we look at differences along a radius.
+$$Y=\sqrt N\,\bigl(\operatorname{Re}(h(\zeta_j)-h(\zeta_0))\bigr)_{1\le j\le m}\in\mathbb{R}^m$$
+? The vector | The factor $\sqrt N$ brings the differences to size 1.
+has a density that is bounded by a constant independent of $N$ and $\theta$. Write $Y=\sum_k(X_k-1)y_k$ with $y_k\in\mathbb{R}^m$. For a unit vector $v\in\mathbb{R}^m$ let
+? No concentration | A bounded density means: the vector cannot be close to one fixed value with a large chance.
+$$A_v(x)=\frac1x\sum_{j=1}^mv_j\bigl(e^{-\alpha_jx}-e^{-\alpha_0x}\bigr)\qquad(x>0).$$
+? The profile | $A_v$ describes how strongly the size $k=xN$ contributes.
+Uniformly for $N\le k\le4N$ and all $v$ we have $\sqrt N\langle v,y_k\rangle=\cos(k\theta)A_v(k/N)+O(1/N)$. The function $A_v$ is real analytic and not identically zero, because exponential functions with distinct exponents are linearly independent. Hence for every $v$ there is an interval of positive length in $(1,2)$ on which $|A_v(x)|$ and $|A_v(2x)|$ have a positive lower bound. This remains true with half the bound for all $v'$ in a neighbourhood of $v$. By compactness the lengths and the bounds can be chosen from a finite set of positive numbers. For an integer $k$ we have $\max(|\cos k\theta|,|\cos2k\theta|)\ge\frac12$, since $\cos2k\theta=2\cos^2k\theta-1$. Choosing $k$ or $2k$ for every integer $k$ with $k/N$ in the interval, we find at least $c_1N$ different indices $l$ with $|\langle v,y_l\rangle|\ge c_2N^{-1/2}$, where $c_1,c_2>0$ do not depend on $v$, $\theta$ and $N$. Since $|\mathbb{E} e^{\mathrm{i} u(X_l-1)}|=(1+u^2)^{-1/2}$, we obtain for $t\in\mathbb{R}^m$
+? The contribution of k | It is a cosine times the profile.
+$$|\mathbb{E} e^{\mathrm{i}\langle t,Y\rangle}|\le\Bigl(1+\frac{c_2^2|t|^2}N\Bigr)^{-c_1N/2}.$$
+? It decays fast | Many good terms make the product small.
+The right side is decreasing in $N$ and integrable over $\mathbb{R}^m$ if $c_1N>m$. The claim follows by Fourier inversion.
+? Integrable | For large $N$ the bound can be integrated over the whole space.
+Now take $O(N)$ equally spaced angles $\theta$ with spacing at most $1/(64N)$. For each of them the probability that $|\operatorname{Re}(h(\zeta_j)-h(\zeta_0))|\le N^{-11/20}$ for all $j$ is $O((N^{1/2-11/20})^m)=O(N^{-2})$. The sum over the angles and over the powers $N$ of $2$ is finite. So almost surely, for all large $N$, there is no angle in the mesh for which all $m$ increments are this small.
+? A net of angles | We use this for about $N$ angles.
+*Interpolation.* Consider a sample for which this and the Hölder estimate hold, and suppose that $\Gamma$ is a path as in the lemma for some $C$ and a large $N$. Let $H(z)=h(z)-h(z_*)$ and $J=\lfloor\frac1{10}\log N\rfloor$. By continuity there are points $\xi_l\in\Gamma$ with $|\xi_l-z_*|=l\delta/(8J)$ for $1\le l\le J$. Then $|\xi_l-\xi_{l'}|\ge|l-l'|\delta/(8J)$. Let $P$ be the polynomial of degree less than $J$ with $P(\xi_l)=H(\xi_l)$ for all $l$. By Lagrange’s formula, for $|z-z_*|\le\delta/8$
+? Suppose there is a path | We fix a sample and assume that a forbidden path exists.
+$$|P(z)|\le C\delta\sum_{l=1}^J\frac{(2J)^{J-1}}{(l-1)!\,(J-l)!}=C\delta\,\frac{(4J)^{J-1}}{(J-1)!}\le C\delta\,(4e)^J .$$
+? The polynomial is small | The values are small on the path. So the polynomial is small on the whole disc, up to a factor $(4e)^J$.
+With $D(z)=\prod_l(z-\xi_l)$ the remainder is
+? The error | $D$ is the product of the distances to the points.
+$$H(z)-P(z)=\frac1{2\pi\mathrm{i}}\oint_{|\xi-z_*|=\delta}\frac{H(\xi)}{\xi-z}\,\frac{D(z)}{D(\xi)}\,\mathrm d\xi .$$
+? The error formula | The difference between function and polynomial is an integral over a larger circle. | This works only for functions that are smooth in the complex sense.
+The circle of integration lies in the open unit disc, and $H(\xi)=O(\delta^{7/16})$ there. Each of the $J$ factors of $D(z)/D(\xi)$ is at most $\frac{1/4}{7/8}=\frac27$ in absolute value. Hence for $|z-z_*|\le\delta/8$
+? The larger circle | It still lies inside the unit disc, and the function is not large there.
+$$|H(z)|\ll_CN^{-1}(4e)^J+N^{-7/16}\Bigl(\frac27\Bigr)^J=o(N^{-11/20}),$$
+? The function is small everywhere | So the function would be almost constant on the whole small disc, not only on the path.
+because $1-\frac1{10}\log(4e)>\frac{11}{20}$ and $\frac7{16}+\frac1{10}\log\frac72>\frac{11}{20}$. Choose an angle $\theta$ of the mesh with $|\theta-\arg z_*|\le1/(64N)$. The points $\zeta_j$ for this angle satisfy $|\zeta_j-z_*|\le\delta/32$. So for large $N$ all increments $|\operatorname{Re}(h(\zeta_j)-h(\zeta_0))|$ are smaller than $N^{-11/20}$, a contradiction.
+? Two comparisons | The number of points was chosen such that both terms are small enough. | $1-0.239=0.761$ and $0.4375+0.125=0.5628$. Both are larger than $0.55$.
+::
+By Lemma 6.1 the number
+? The highest value | We name the maximum of the real part.
+$$M_*=\max_{|z|\le1}\operatorname{Re}h(z)=\max_{|z|=1}\operatorname{Re}h(z)$$
+? It lies on the edge | The real part of such a function has its maximum on the boundary. | This is the maximum principle.
+is well defined almost surely.
+? A number for each sample | It exists because the function is continuous on the closed disc.
+:: Lemma 6.2 | status: full
+? The summit is not at 1 or -1 | The highest point of the edge is not real. | So the passes near it will not be real, either.
+Almost surely $M_*>\max(h(1),h(-1))$.
+? The statement | The maximum is larger than the values at the two real points of the edge.
+::
+:: Proof | status: full
+? Come from inside | We show that there are higher points on the real line inside the disc.
+Let $\eta\in\{1,-1\}$. For $\delta=2^{-i}$ consider
+? Two points | The proof is the same for $1$ and for $-1$.
+$$Y_\delta=\frac{h(\eta(1-\delta))-h(\eta)}{\sqrt\delta}=\sum_{k\ge1}y_k(X_k-1),\qquad y_k=\frac{\eta^k((1-\delta)^k-1)}{k\sqrt\delta} .$$
+? The scaled change | We divide by $\sqrt\delta$, the natural size of the change.
+The series converges in $L^2$, since $|y_k|\le\min(\sqrt\delta,1/(k\sqrt\delta))$. This bound also shows that $\mathbb{E} Y_\delta^2=\sum y_k^2$ is bounded. For $1/\delta\le k<2/\delta$ we have $1-(1-\delta)^k\ge1-e^{-1}$, so that $\mathbb{E} Y_\delta^2$ is bounded below by a positive constant. The fourth moment of $Y_\delta$ is at most a constant times $(\sum y_k^2)^2+\sum y_k^4$ and hence bounded. By Hölder’s inequality $\mathbb{E}|Y_\delta|\ge(\mathbb{E} Y_\delta^2)^{3/2}(\mathbb{E} Y_\delta^4)^{-1/2}\ge c$ with $c>0$. Since $\mathbb{E} Y_\delta=0$, the positive part of $Y_\delta$ has expectation at least $c/2$, and by the Cauchy–Schwarz inequality $\mathbb{P}(Y_\delta>c/4)$ is bounded below by a positive constant. So with positive probability $Y_\delta>c/4$ for infinitely many $\delta=2^{-i}$. A change of finitely many $X_k$ changes $Y_\delta$ by $o(1)$ for $\delta\to0$. Hence $\{\limsup Y_\delta\ge c/4\}$ is a tail event, and by Kolmogorov’s zero-one law its probability is $1$. In particular, almost surely there is a real $x$ with $|x|<1$ and $h(x)>h(\eta)$, and therefore $M_*>h(\eta)$.
+? The sum makes sense | The coefficients are small for small $k$ and for large $k$.
+::
+
+# 7. Saddle points for large ratios | Where the passes are
+? Where the passes are | We show that for large $q$ the best path crosses two mirror passes inside the disc.
+We write $\mathsf u_q=\mathsf u_{h,q}$ for the height (3.7). The solutions of $zh'(z)=q$ with $0<|z|<1$ are called the critical points for $q$.
+? Short name | $\mathsf u_q$ is the height for the ratio $q$.
+:: Lemma 7.1 | status: full
+? Nothing special happens | Three kinds of coincidence have probability 0.
+Almost surely the following holds for every integer $q\ge1$.
+? For all q at once | There are only countably many whole numbers $q$, so exceptions of probability 0 stay of probability 0.
+(i) All critical points for $q$ are simple zeros of $zh'(z)-q$.
+? Simple passes | Two passes never melt into one.
+(ii) If $z\ne z'$ are critical points for $q$ and $\mathsf u_q(z)=\mathsf u_q(z')$, then $z'=\bar z$.
+? No accidental ties | Two different passes have the same height only if they are mirror images.
+(iii) If $z$ is a critical point for $q$ with $\operatorname{Im}z>0$, then $\arg z$ is not a rational multiple of $\pi$.
+? A generic angle | The angle is never a simple fraction of $\pi$. | This will be needed for the waves. For $\theta=\pi/3$ the wave $\sin L\theta$ would repeat after 6 steps.
+::
+:: Proof | status: full
+? Move one or two random numbers | We fix all random numbers except the first one or two, and count the bad values of these.
+Fix $q$ and put $a_k=X_k-1$, so that $zh'(z)=\sum a_kz^k$. The three exceptional sets are countable unions of events which are given by closed conditions on $h$ and on points $z,z'$ in compact sets. So they are measurable.
+? The equation | The derivative turns the series into a simple power series with coefficients $a_k$.
+(i) Fix $a_k$ for $k\ge2$. A critical point satisfies $a_1=q/z-\sum_{k\ge2}a_kz^{k-1}$, and if it is not simple, then the derivative of the right side vanishes at $z$. The right side is not constant, because it has a pole at $0$. Hence there are only countably many such points and countably many exceptional values of $a_1$.
+? First kind | Only the first random number is free.
+(ii) Fix $a_k$ for $k\ge3$. By (i) we may assume that the critical points are simple. Locally they are smooth functions of $(a_1,a_2)$. Since the derivative of $h(z)-q\log z$ vanishes at a critical point, we have along such a function $z=z(a_1,a_2)$
+? Second kind | Now two random numbers are free.
+$$\nabla\mathsf u_q(z)=\bigl(\operatorname{Re}z,\tfrac12\operatorname{Re}z^2\bigr).$$
+? The change of the height | It depends only on the position of the pass.
+This vector determines $\operatorname{Re}z$ and $|\operatorname{Im}z|$. So if $z'\notin\{z,\bar z\}$ is another critical point, the gradient of $\mathsf u_q(z)-\mathsf u_q(z')$ is not zero, and the set where this difference vanishes is locally a smooth curve in the $(a_1,a_2)$-plane. Countably many pairs of local functions suffice. Hence the exceptional set has measure $0$ in the plane.
+? Position from the change | From the two numbers we get the point back, up to reflection. | $\operatorname{Re}z^2=2(\operatorname{Re}z)^2-|z|^2$.
+(iii) Fix $a_k$ for $k\ge3$ and $\theta\in(0,\pi)$. For $z=te^{\mathrm{i}\theta}$, $0<t<1$, the equation $a_1z+a_2z^2=q-\sum_{k\ge3}a_kz^k$ determines $(a_1,a_2)$ uniquely as a smooth function of $t$, since $z$ and $z^2$ are linearly independent over $\mathbb{R}$. The image is a countable union of smooth arcs and has measure $0$. The set of rational multiples of $\pi$ is countable.
+? Third kind | Again two numbers are free, and the angle is fixed.
+::
+:: Proposition 7.2 | status: full
+? Good paths exist | For every large $q$ the random landscape has a good path, and its angle is not a fraction of $\pi$.
+Almost surely there is a number $q_*$ such that for every integer $q\ge q_*$ there is an admissible path for $(h,q)$ whose angle is not a rational multiple of $\pi$.
+? The statement | How large $q$ must be depends on the sample. | Later we choose one $q$ that works with a chance close to 1.
+::
+:: Proof | status: full
+? Five steps | Follow an inverse function outwards until it stops. It stops exactly at the passes.
+Fix a sample for which the statements of Lemmas 6.1, 6.2 and 7.1 hold, and an integer $q\ge1$. Let
+? Change the picture | The height is the logarithm of a function $G$. So lines of equal height are preimages of circles.
+$$G(z)=G_q(z)=z\,e^{-h(z)/q}\qquad(|z|<1),\qquad\text{so that }\ \mathsf u_q(z)=-q\log|G(z)| .$$
+? The function G | Large height means small $|G|$.
+We have $G(0)=0$ and $G'(0)=1$. A point $z\ne0$ is a critical point for $q$ if and only if $G'(z)=0$. We construct the path as a level curve of $|G|$ with a small detour near the critical points of largest height.
+? Near the center | Close to 0 the function is almost $G(z)=z$.
+*Step 1: the inverse function.* Let $R$ be the supremum of all $t>0$ for which there is a holomorphic function $\psi$ on $\{|w|<t\}$ with values in the open unit disc, $\psi(0)=0$ and $G(\psi(w))=w$. By uniqueness these functions define a function $\psi$ on $\{|w|<R\}$. Schwarz’s lemma yields
+? Step one | We follow the inverse function as far as it goes.
+$$|\psi(w)|\le\frac{|w|}R\qquad(|w|<R),\tag{7.1}$$
+? The bound | The value is at most the relative distance from the center.
+and $R\le1$ since $\psi'(0)=1$.
+? Not larger than 1 | Near 0 the inverse is almost the identity, so the disc cannot be larger than the unit disc.
+*Step 2: the image stays away from the unit circle.* Suppose that $\sup|\psi|=1$. Let $\delta=1/N$ for a large power $N$ of $2$. There is a radius $[0,w_1]$ of the disc $\{|w|<R\}$ with $|\psi(w_1)|>1-\delta$. Choose $w_*$ on it with $|z_*|=1-2\delta$ for $z_*=\psi(w_*)$, and follow the radius from $w_*$ towards $w_1$ up to the first point $w$ with $|\psi(w)-z_*|=\delta/8$. For all $w$ on this segment (7.1) gives $1\le w/w_*<(1-2\delta)^{-1}$, and $G(\psi(w))=w$ gives with $z=\psi(w)$
+? Step two | We show that it never comes near the unit circle.
+$$h(z)-h(z_*)=q\Bigl(\log\frac z{z_*}-\log\frac w{w_*}\Bigr)=O(q\delta).$$
+? The function hardly changes | Both logarithms are of size $\delta$. So $h$ changes by at most a constant times $\delta$. | This is the forbidden path of Lemma 6.1.
+For large $N$ this contradicts Lemma 6.1, applied with a constant $C$ that depends on $q$. Hence $|\psi|\le\varrho_q$ for some $\varrho_q<1$.
+? Contradiction | By the lemma there is no such path.
+*Step 3: boundary values.* Let $|w_0|=R$. The set of limit points of $\psi(w)$ for $w\to w_0$ is the intersection of a decreasing sequence of compact connected sets and hence connected. It is contained in the finite set $\{|z|\le\varrho_q,\ G(z)=w_0\}$. So it consists of one point, and $\psi$ extends continuously to $\{|w|\le R\}$, with $G\circ\psi=\mathrm{id}$. In particular the extension is injective.
+? The boundary circle | Now let $w$ approach a point of the largest circle.
+If $G'(\psi(w_0))\ne0$, then $\psi$ continues analytically to a neighbourhood of $w_0$. If this were the case for all $w_0$ with $|w_0|=R$, then by compactness finitely many of these continuations, which agree on their overlaps, would extend $\psi$ to a larger disc with values in the unit disc, in contradiction to the definition of $R$. So the set $Z$ of the critical points $\psi(w_0)$ with $|w_0|=R$ is not empty. It is finite because $G'$ has finitely many zeros in $\{|z|\le\varrho_q\}$. All points of $Z$ have the height
+? Where it can go on | If the derivative is not zero, the inverse function can be continued a little beyond the circle.
+$$\mathsf h_q=-q\log R .$$
+? The height | It is given by the radius $R$ of the largest disc.
+Since $\psi(\bar w)=\overline{\psi(w)}$, the set $Z$ is invariant under conjugation. By Lemma 7.1(ii) either $Z=\{z_0\}$ with a real number $z_0$ or $Z=\{z_0,\bar z_0\}$ with $\operatorname{Im}z_0>0$.
+? Mirror symmetry | The coefficients are real, so everything is symmetric.
+*Step 4: the path.* Let $z_0\in Z$ and $w_0=G(z_0)$. By Lemma 7.1(i) the function $-\log(G(z)/w_0)$ has a double zero at $z_0$. Hence there is a holomorphic injective function $\mathsf Z$ on a neighbourhood of $0$ with
+? Step four | Now we build the path itself.
+$$G(\mathsf Z(v))=w_0e^{-v^2},\qquad\mathsf Z(0)=z_0,\qquad\mathsf Z'(0)\ne0 ,$$
+? The coordinate v | The height depends only on the real part of $v^2$.
+and we can choose the sign of $v$ such that $\psi(w)=\mathsf Z\bigl(\sqrt{-\log(w/w_0)}\bigr)$ for $w$ near $w_0$ with $|w|<R$, where the square root has positive real part. This formula continues $\psi$ to a neighbourhood of $w_0$ from which the radial ray $\{tw_0:t\ge1\}$ is removed. Choose a small $\eta>0$. On the arcs $\{|w|=R,\ |\arg(w/w_0)|\ge\eta\text{ for all }w_0\in G(Z)\}$ the function $\psi$ continues analytically to a neighbourhood. So for all sufficiently small $\xi>0$ it is defined on the corresponding arcs of the circle $|w|=Re^{\xi}$, and at their end points it agrees with the continuation just described. These end points have $w=w_0e^{\xi\pm\mathrm{i}\eta}$ and correspond to the points $v_\pm$ with $v_\pm^2=-\xi\mp\mathrm{i}\eta$ and $\operatorname{Re}v_\pm>0$.
+? The inside | Points inside the circle belong to one side of the picture.
+Let $\mathcal{C}$ be the closed curve that consists of the images under $\psi$ of the arcs of $\{|w|=Re^\xi\}$ and, for each $z_0\in Z$, of the image under $\mathsf Z$ of the broken line that joins $v_\pm$ horizontally to $\mathrm{i}\operatorname{Im}v_\pm$ and these two points along the imaginary axis. See Figure 2. For small $\eta$ and $\xi$ it lies in $\{0<|z|<1\}$. Since $\mathsf u_q(\mathsf Z(v))=\mathsf h_q+q\operatorname{Re}v^2$, the height is $\mathsf h_q-q\xi$ on the arcs, at most $\mathsf h_q-q\xi$ on the horizontal lines, and $\mathsf h_q-qy^2$ at $\mathsf Z(\mathrm{i} y)$. So its maximum on $\mathcal{C}$ is $\mathsf h_q$. It is attained exactly at the points of $Z$, once at each, the curve is regular there, and the second derivative of the height is negative.
+? The path | Follow the larger circle. At each window go to the vertical axis, along it through the pass, and back again.
+The image $G(\mathcal{C})$ is obtained from the circle $|w|=Re^\xi$ by replacing short arcs near the points $w_0$ by curves near $w_0$ with the same end points. Hence it has winding number $1$ about $0$. As $G(z)/z=e^{-h(z)/q}$ has a holomorphic logarithm, $\mathcal{C}$ also has winding number $1$. By choosing the parameters equal at conjugate points we obtain a curve that is mapped to itself under conjugation with the opposite orientation. If $Z=\{z_0,\bar z_0\}$ with $\operatorname{Im}z_0>0$, then $\mathcal{C}$ is an admissible path, and by Lemma 7.1(iii) its angle is not a rational multiple of $\pi$.
+? The image of the path | In the $w$-plane the path is a circle with small dents.
+*Step 5: large $q$.* It remains to show that $Z=Z_q$ is not real if $q$ is large. Let $|\zeta|=1$ and $\operatorname{Re}h(\zeta)=M_*$. The curve $\mathcal{C}$ meets the segment $(0,\zeta)$. Let $\varepsilon>0$. On this segment we have $\mathsf u_q\ge\operatorname{Re}h>M_*-\varepsilon$ near $\zeta$, and on the remaining part $\mathsf u_q\ge\min\operatorname{Re}h-q\log|z|$, which is larger than $M_*$ if $q$ is large. Consequently
+? The last case | We must exclude a real pass for large $q$.
+$$\liminf_{q\to\infty}\mathsf h_q\ge M_* .\tag{7.2}$$
+? A lower bound | So the pass is at least as high as the summit of the edge, in the limit.
+Let $z_q\in Z_q$. As $|z_qh'(z_q)|=q$ and $h'$ is bounded on compact subsets of the open disc, $|z_q|\to1$. Cauchy’s estimate for $h(\cdot)-h(z)$ on the circle of radius $\frac12(1-|z|)$ about $z$ and the Hölder continuity give $|h'(z)|\ll(1-|z|)^{-9/16}$. Hence
+? The passes move outwards | A large ratio needs a steep slope, and steep slopes exist only near the edge.
+$$q(1-|z_q|)\ll(1-|z_q|)^{7/16}\to0,$$
+? The funnel becomes flat there | The product of $q$ and the distance to the edge tends to 0.
+and therefore $\mathsf h_q=\operatorname{Re}h(z_q)-q\log|z_q|=\operatorname{Re}h(z_q)+o(1)$. If $z_q$ were real for infinitely many $q$, then a subsequence would converge to $1$ or $-1$, and (7.2) would give $h(1)\ge M_*$ or $h(-1)\ge M_*$. This contradicts Lemma 6.2.
+? The height is the landscape | So the height of the pass is close to the value of the landscape at the edge.
+::
+
+# 8. Two polynomials with opposite signs | Two waves
+? Two waves | We choose the extra steps so that two polynomials have opposite signs.
+Recall that $U_d(\cos\theta)=\sin((d+1)\theta)/\sin\theta$ and that $C^{(m)}_d$ is defined by (1.5). Two differentiations of $\sum_dU_d(x)t^d=(1-2xt+t^2)^{-1}$ with respect to $x$ give $8t^2(1-2xt+t^2)^{-3}$. Hence
+? The polynomials | The first one is a simple wave in the angle. | For $\theta=\pi/2$ and $d=2$ it is $\sin(3\pi/2)=-1$.
+$$U_{L-1}''=8\,C^{(3)}_{L-3}\qquad(L\ge3).\tag{8.1}$$
+? The second is the curvature of the first | The factor $t^2$ shifts the degree by 2. This explains the steps $L-1$ and $L-3$. | For $L=3$: $U_2=4x^2-1$, so $U_2''=8$, and $C^{(3)}_0=1$.
+:: Lemma 8.1 | status: full
+? Opposite signs for most L | For a generic angle almost every whole number $L$ works.
+Let $\theta\in(0,\pi)$ and suppose that $\theta/\pi$ is irrational. The set of integers $L\ge3$ with
+? A generic angle | The angle is not a fraction of $\pi$.
+$$U_{L-1}(\cos\theta)\,C^{(3)}_{L-3}(\cos\theta)<0$$
+? The product | It is negative when the two waves have opposite signs.
+has density $1$.
+? A short step | This line only connects two formulas.
+::
+:: Proof | status: full
+? One differential formula | We write the second derivative in terms of sine and cosine of $L\theta$.
+Put $x=\cos\theta$, $y=\sin\theta$, $S=\sin L\theta$ and $\mathsf c=\cos L\theta$. Then $U_{L-1}(x)=S/y$, and differentiating twice with respect to $x$ we obtain
+? Four short names | They keep the formula short.
+$$y^5U_{L-1}''(x)=-(L^2y^2-1-2x^2)\,S-3Lxy\,\mathsf c .$$
+? Two terms | The first term grows like $L^2$ and has the opposite sign of $S$. The second grows only like $L$.
+If $L^2y^2>6$, then the coefficient of $S$ exceeds $L^2y^2/2$ in absolute value. If moreover $|S|>6/(Ly^2)$, then the first term exceeds $3L$ in absolute value and thus dominates the second one, and $U_{L-1}''(x)$ has the opposite sign of $S$ and of $U_{L-1}(x)$. By (8.1) the inequality of the lemma holds for these $L$. Since $\theta/\pi$ is irrational, the multiples $L\theta$ are equidistributed modulo $\pi$. For every $\eta>0$ the set of all $L$ with $|\sin L\theta|\le\eta$ therefore has density $\frac2\pi\arcsin\eta$, and $6/(Ly^2)<\eta$ for all large $L$. The claim follows as $\eta\to0$.
+? The first coefficient is large | For large $L$ the corrections are at most half of the main part.
+::
+:: Proof = Proof of Theorems 1.3 and 1.1 | status: full
+? Choose the three dials | Now everything is put together. First $q$, then $L$, then $j$.
+Let $0<\varepsilon<1$. For integers $q\ge1$ and $L\ge3$ let $\mathcal V_q\subset\mathcal{A}$ be the set of all $g$ for which there is an admissible path for $(g,q)$ whose angle $\theta$ satisfies $\theta/\pi\notin\mathbb Q$, and let $\mathcal V_{q,L}$ be the set of all $g$ for which there is an admissible path for $(g,q)$ whose angle $\theta$ satisfies the inequality of Lemma 8.1. By Lemma 3.4 the set $\mathcal V_{q,L}$ is open. Lemma 8.1 shows that for every $g\in\mathcal V_q$
+? Two kinds of good landscapes | $\mathcal V_q$ asks for a good path with a generic angle. $\mathcal V_{q,L}$ asks for a good path at whose angle the product is negative.
+$$\lim_{B\to\infty}\frac1B\#\{3\le L\le B:g\in\mathcal V_{q,L}\}=1 .\tag{8.2}$$
+? The share of good L | It tends to 1.
+*Choice of $q$.* By Proposition 7.2 almost surely $h\in\mathcal V_q$ for all large $q$. Hence $h$ satisfies (8.2) for all large $q$ almost surely. Fix $q$ such that (8.2) holds for $g=h$ with probability greater than $1-\varepsilon/3$.
+? A good path for large q | This was the result of Section 7.
+*Choice of $L$.* By Fatou’s lemma
+? From samples to chances | We average over all landscapes.
+$$\liminf_{B\to\infty}\frac1B\sum_{L=3}^B\mathbb{P}(h\in\mathcal V_{q,L})>1-\frac\varepsilon3 .$$
+? The average over L | On average over $L$ the chance is more than $1-\varepsilon/3$.
+So we can fix $L\ge3$ with $\mathbb{P}(h\in\mathcal V_{q,L})>1-\frac{2\varepsilon}3$.
+? One L is as good as the average | So at least one $L$ has a chance of more than $1-2\varepsilon/3$. | If the average mark of a class is 80, someone has at least 80.
+*Choice of $j$.* For $j\ge2$ let $\mathcal{N}_j$ be the set of all $g\in\mathcal{A}$ for which there are admissible paths for $(g,q+\frac1j)$ and for $(g,q)$ with angles $\theta_1$ and $\theta_2$ such that
+? Two paths instead of one | For the true row the ratios are $q+1/j$ and $q$, so there are two angles.
+$$U_{L-1}(\cos\theta_1)\,C^{(3)}_{L-3}(\cos\theta_2)<0 .$$
+? The product with two angles | The first wave uses the first angle, the second wave the second angle.
+This is the set $\mathcal{N}$ of Section 5 for $p=2$ and
+? The same as before | This is the set of good landscapes of Section 5 for our two clusters.
+$$(q_1,m_1,g_1)=\bigl(q+\tfrac1j,1,L-1\bigr),\qquad(q_2,m_2,g_2)=(q,3,L-3).$$
+? The two clusters | One pair of lines with step $L-1$, and six lines with step $L-3$. | $2\cdot1=2$ and $2\cdot3=6$ lines.
+Suppose that $h\in\mathcal V_{q,L}$ and that $h_\gamma\to h$ in $\mathcal{A}$ for $\gamma\to1$. By Lemma 3.4 and the continuity of the two polynomials, $h_{1-1/j}\in\mathcal{N}_j$ for all large $j$. Fatou’s lemma gives
+? Let j grow | Then both the ratio $\gamma$ and the first ratio $q_1$ tend to the simple case.
+$$\liminf_{j\to\infty}\mathbb{P}(h_{1-1/j}\in\mathcal{N}_j)\ge\mathbb{P}(h\in\mathcal V_{q,L})>1-\frac{2\varepsilon}3 .$$
+? The chance for large j | It is still more than $1-2\varepsilon/3$ in the limit.
+We fix $j\ge2$ with $\mathbb{P}(h_{1-1/j}\in\mathcal{N}_j)>1-\varepsilon$ and put $\gamma=1-1/j$.
+? Fix j | So some $j$ has a chance of more than $1-\varepsilon$.
+For these data the partition (3.2) consists of a core for the ratio $\gamma$ and the parts $t_1+L-1$, $t_1$, $t_2+L-3$ and five times $t_2$, where $t_1$ and $t_2$ are given by (1.2). This is the partition of Theorem 1.3. By Proposition 5.2 the lower limit of the proportion of classes on which it is negative is greater than $1-\varepsilon$. This proves Theorem 1.3, and Theorem 1.1 follows.
+? The row | We insert the numbers and get the eight lines from the introduction.
+::
+:: Remark 8.2
+? Two comments | They explain what the proof does not need.
+The event that $h$ satisfies (8.2) is measurable because the sets $\mathcal V_{q,L}$ are open. No measurable choice of the paths is needed. The core estimates of [13] are used only for the fixed number $\gamma=1-1/j<1$. The value $\gamma=1$ occurs only in the study of the random function $h$.
+? A technical point | The event is built from countably many simple events.
+::
+
+# 9. Zeros | Rows full of zeros
+? Rows full of zeros | Two short proofs of Theorem 1.2.
+:: Proof = First proof of Theorem 1.2 | status: full
+? The known proof | It uses shapes from which no strip of length 4 can be removed.
+A partition is called a $4$-core if none of its hook lengths is divisible by $4$. By a theorem of Granville and Ono [3] there is a $4$-core $\lambda$ of $n$ for every $n$. If $\mu$ has a part equal to $4$, then $\chi^\lambda(\mu)=0$ by the Murnaghan–Nakayama rule, because no rim hook of length $4$ can be removed from $\lambda$. This argument for $t$-cores is well known, see [1]. The partitions of $n$ with a part equal to $4$ correspond to the partitions of $n-4$. Hence $M_0(n)\ge p(n-4)/p(n)\to1$.
+? A 4-core | The hook length of a box counts the boxes to its right, below it, and the box itself. | The staircase $(3,2,1)$ has hook lengths 5, 3, 1, 3, 1, 1. None is divisible by 4.
+::
+The existence of $4$-cores is an arithmetic fact. The next argument avoids it, and it is the one that we verified formally.
+? A deep fact is used | The existence of 4-cores for all sizes is not elementary.
+:: Proof = Second proof of Theorem 1.2 | status: full
+? The second proof | Take a nearly square shape. Long strips do not fit into it.
+Let $s=\lfloor\sqrt n\rfloor$ and $b=n-s^2$, so that $0\le b\le2s$, and let $\lambda=(s+b,s^{s-1})$. All hook lengths of $\lambda$ are at most $(s+b)+s-1<4\sqrt n$. By the Murnaghan–Nakayama rule $\chi^\lambda(\mu)=0$ whenever $\mu$ has a part that is at least $a+1$, where $a=\lceil4\sqrt n\rceil$. Let $m\ge1$ be fixed. If $\mu$ is uniformly distributed on the partitions of $n$, then the probability that given distinct numbers $k_1,\dots,k_i\in\{a+1,\dots,a+m\}$ all occur as parts of $\mu$ is $p(n-k_1-\dots-k_i)/p(n)$, which converges to $e^{-4\alpha i}$ by (3.4). By inclusion and exclusion the probability that none of the numbers $a+1,\dots,a+m$ occurs converges to
+? A square with an arm | $s$ is the side of the largest square, and the remaining $b$ boxes go into the first line. | For $n=30$: $s=5$, $b=5$ and $\lambda=(10,5,5,5,5)$.
+$$\sum_{i=0}^m(-1)^i\binom mie^{-4\alpha i}=(1-e^{-4\alpha})^m .$$
+? The binomial formula | The sum is a power. | For $m=1000$ it is about $0.0027$.
+Therefore $\limsup_{n\to\infty}(1-M_0(n))\le(1-e^{-4\alpha})^m$ for every $m$, and the right side tends to $0$ for $m\to\infty$.
+? Let m grow | The share of entries that are not zero is below every such power. So it tends to 0.
+::
+
+# 10. The formal verification | What the computer has checked
+? What the computer has checked | This section says which statements were checked and how.
+Theorems 1.1 and 1.2 have been verified in Lean 4.19.0 with Mathlib 4.19.0. The source code is available at
+? The two limits | Lean is a program that checks every step of a proof. Mathlib is its library of known mathematics.
+[https://github.com/SimonRJ/lean-proofs/tree/main/other-03](https://github.com/SimonRJ/lean-proofs/tree/main/other-03)
+? The address | The folder contains the code, the reports and this paper.
+and uses the projects of [12] and [13] in the folders opac-038 and other-04 of the same repository. Table 1 lists the final statements.
+? It builds on earlier projects | Two other folders of the same repository are needed.
+| In this paper | Lean declaration |
+| Theorem 1.1, in terms of Mathlib only | Standard.negative |
+| Theorem 1.2, in terms of Mathlib only | Standard.vanishing |
+| Theorem 1.1, as a limit | trace_limit |
+| The supremum is $1$ and is not attained | trace_supremum |
+| Theorem 1.2, as a limit | Zeros.maximum_limit |
+| The comparison with the core for the eight parts | pattern_estimate |
+| The eight parts (1.3) | tail |
+? Paper and code | Left is a statement of this paper, right the name of the theorem in Lean. | Search for the name on the Lean page to see the exact statement.
+The statement Standard.negative reads as follows. For every real $\varepsilon>0$ and for all sufficiently large $n$ there is a finite-dimensional complex representation of the group of permutations of $\{0,\dots,n-1\}$ that is simple as a module over the group algebra and for which the number of conjugacy classes on which the trace is real and negative exceeds $(1-\varepsilon)$ times the number of all conjugacy classes. In Standard.vanishing the condition on the trace is that it is zero. These two statements use only definitions of Mathlib. They mention neither partitions nor the Frobenius formula.
+? The main statement in words | We read the Lean statement line by line.
+All final theorems depend only on the three standard axioms of Lean, propext, Classical.choice and Quot.sound. In addition, the 20 837 safe declarations of the 1312 project modules on which the results depend, among them 16 030 theorems, were checked a second time by the kernel of Lean, independently of the build process. The transcripts are part of the repository.
+? The foundations | These three rules are part of the usual mathematics in Lean. No unproved assumption was added.
+The formal proof follows the plan of this paper. It treats the eight parts (1.3) directly and does not contain the general form of Theorem 3.5. The transition to the limit is carried out along subsequences with explicit couplings. As in the text, no bound for the size of $n$ in terms of $\varepsilon$ is obtained.
+? The same plan | The formal proof has the same steps in the same order.
+
+## Acknowledgements and use of AI tools
+? Who did what | The author states how the work was done.
+The author selected the problem and directed the research. Generative AI tools were used extensively: in the search for the construction and the estimates, in writing the Lean code, and in drafting this text. The question is due to Sam Hopkins, whose posts and comments made it widely known.
+? The author | Simon Watts chose the problem and led the work.
+
+# References | The sources
+? The sources | The works that the paper refers to.
+[[1]] R. Barman and K. Mahatab, *Lower bound for the number of zeros in the character table of the symmetric group*, preprint, 2025. [arXiv:2504.17037](https://arxiv.org/abs/2504.17037).
+[[2]] P. Etingof, O. Golberg, S. Hensel, T. Liu, A. Schwendner, D. Vaintrob and E. Yudovina, *Introduction to representation theory*, Student Mathematical Library, vol. 59, American Mathematical Society, Providence, RI, 2011.
+[[3]] A. Granville and K. Ono, *Defect zero $p$-blocks for finite simple groups*, Trans. Amer. Math. Soc. **348** (1996), no. 1, 331–347.
+[[4]] S. Hopkins, *Row of the character table of symmetric group with most negative entries*, MathOverflow, question 420865, April 2022. [https://mathoverflow.net/questions/420865](https://mathoverflow.net/questions/420865)
+[[5]] S. Hopkins, *Maximizing negative entries in symmetric group character tables*, Open Problems in Algebraic Combinatorics, OPAC-038, 2 May 2025. [https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/](https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/)
+[[6]] The mathlib Community, *The Lean mathematical library*, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp. 367–381.
+[[7]] E. McSpirit and K. Ono, *Zeros in the character tables of symmetric groups with an $\ell$-core index*, Canad. Math. Bull. **66** (2023), no. 2, 467–476.
+[[8]] A. R. Miller, *The probability that a character value is zero for the symmetric group*, Math. Z. **277** (2014), 1011–1015.
+[[9]] A. R. Miller, *On parity and characters of symmetric groups*, J. Combin. Theory Ser. A **162** (2019), 231–240.
+[[10]] A. R. Miller and D. Scheinerman, *Large-scale Monte Carlo simulations for zeros in character tables of symmetric groups*, Math. Comp. **94** (2025), 505–515.
+[[11]] L. de Moura and S. Ullrich, *The Lean 4 theorem prover and programming language*, in: Automated Deduction – CADE 28, Lecture Notes in Computer Science, vol. 12699, Springer, Cham, 2021, pp. 625–635.
+[[12]] S. Watts, *A disproof of OPAC-038 by blocks of equal parts*, preprint, 2026. Zenodo, [doi:10.5281/zenodo.25224583](https://doi.org/10.5281/zenodo.25224583); Hexagon, [hexagon:2612.06810v1](https://hexagonmath.org/2612.06810v1).
+[[13]] S. Watts, *Block partitions and negative character values of the symmetric group*, preprint, 2026. [https://github.com/SimonRJ/lean-proofs/tree/main/other-04](https://github.com/SimonRJ/lean-proofs/tree/main/other-04)

@@ -1,4 +1,40 @@
 {
+ "opac-011": {
+  "open": [
+   [
+    "The highest rank for every other order in which no three numbers go down. All orders of up to 14 numbers pass the test, but a test is not a proof.",
+    ""
+   ],
+   [
+    "Which orders stay free of minus signs at the lower ranks. At rank 1, nine orders of ten numbers do not.",
+    ""
+   ]
+  ],
+  "solved": [
+   [
+    "Every rank, when the forced zeros form a staircase after rows and columns are swapped. These are the orders that also hide no 2 1 4 3.",
+    "Haglund, 1998"
+   ],
+   [
+    "The highest rank, for 2 1, 2 1 4 3, 2 1 4 3 6 5 and so on, where neighbours swap in pairs. That is OPAC-012.",
+    "Anderson’s project, 2026, with a Lean proof"
+   ]
+  ]
+ },
+ "opac-016": {
+  "open": [
+   [
+    "Families with two or more cycles. The authors conjecture that the counts always rise and then fall.",
+    ""
+   ]
+  ],
+  "solved": [
+   [
+    "Families of permutations with a single cycle, of any length: the counts rise and then fall.",
+    "Adin, Hegedüs and Roichman, Proposition 5.2"
+   ]
+  ]
+ },
  "opac-017": {
   "open": [
    [
@@ -43,6 +79,32 @@
    ]
   ]
  },
+ "opac-026": {
+  "open": [
+   [
+    "No minus sign for every choice of three shapes.",
+    ""
+   ],
+   [
+    "A formula announced in December 2026 covers all triples whose Littlewood–Richardson coefficient is 1. It still needs checking.",
+    "Safonkin"
+   ]
+  ],
+  "solved": [
+   [
+    "No minus sign if one factor is a shape with a single row.",
+    "Stanley, 1989"
+   ],
+   [
+    "No minus sign if the two shapes fill a rectangle.",
+    "Cai and Jing, 2013"
+   ],
+   [
+    "No minus sign for the union of any shape with a rectangle, with an explicit choice of one number for each box.",
+    "Alexandersson and Mickler, 2023 preprint"
+   ]
+  ]
+ },
  "opac-031": {
   "open": [
    [
@@ -62,6 +124,10 @@
    [
     "In that case we also know how shuffles move the pieces around.",
     "Murai, Rhoades and Wilson, 2025"
+   ],
+   [
+    "One set of x’s with two sets of θ’s: the number of pieces, sorted by degree.",
+    "Ercan, October 2026 preprint"
    ]
   ]
  },
@@ -84,50 +150,6 @@
    [
     "Two sister questions, OPAC-034 and OPAC-035, are fully answered.",
     "Ervin and Jackson, 2024"
-   ]
-  ]
- },
- "other-03": {
-  "open": [
-   [
-    "The true limit for negatives. It is at least 56% and nobody has a cap below 100%.",
-    ""
-   ],
-   [
-    "Can block rows reach 63.2%? That is Other-04.",
-    ""
-   ]
-  ],
-  "solved": [
-   [
-    "Zeros: some row is almost all zeros. Its share goes to 100% as the tables grow.",
-    "From known results on cores"
-   ],
-   [
-    "Negatives: some row is about 56% negative in every large table.",
-    "Watts, 2026 preprint, checked in Lean"
-   ]
-  ]
- },
- "other-04": {
-  "open": [
-   [
-    "The comparison itself, for these block rows, at every dial setting between 0 and 1.",
-    ""
-   ],
-   [
-    "So nobody yet knows whether 63.2% is reached.",
-    ""
-   ]
-  ],
-  "solved": [
-   [
-    "Rows that are about 56.0% negative, from a closely related family at one dial setting.",
-    "Watts, 2026 preprint, checked in Lean"
-   ],
-   [
-    "If the comparison holds as the dial nears 1, then 63.2% follows.",
-    "Also checked in Lean"
    ]
   ]
  },
@@ -263,6 +285,92 @@
    ]
   ]
  },
+ "other-18": {
+  "open": [
+   [
+    "Two colours and seven terms. The answer is at least 3,704.",
+    ""
+   ],
+   [
+    "A rule for any number of colours and terms.",
+    ""
+   ]
+  ],
+  "solved": [
+   [
+    "Two colours and three, four, five or six terms: 9, 35, 178 and 1,132.",
+    "1,132: Kouril and Paul, 2008"
+   ],
+   [
+    "Three colours and three terms: 27.",
+    ""
+   ]
+  ]
+ },
+ "other-20": {
+  "open": [
+   [
+    "Rows with some zeros but not only zeros. Not a single limit is known.",
+    ""
+   ],
+   [
+    "How large n must be, for example for a row that is 90% negative.",
+    ""
+   ],
+   [
+    "Whether a column can stay more than half negative for large n.",
+    ""
+   ],
+   [
+    "The whole table: an even split of the signs, and zeros like 2/log n.",
+    "Conjectures; the second by Miller and Scheinerman"
+   ]
+  ],
+  "solved": [
+   [
+    "Rows can have every split between plus and minus, with no zeros in the limit.",
+    "Watts, 2026, preprint"
+   ],
+   [
+    "The same for alternating groups, the Weyl groups of types B and D, and wreath products.",
+    "Watts, 2026, preprint"
+   ],
+   [
+    "One formula for the size and the sign of the entries in these rows.",
+    "Watts, 2026, preprint"
+   ],
+   [
+    "Odd columns are exactly balanced. Fixed cycle types have a limit, 25.1% negative for a 4-cycle and a 2-cycle.",
+    "Watts, 2026, preprint"
+   ]
+  ]
+ },
+ "stanley-03": {
+  "open": [
+   [
+    "All other centrally symmetric shapes from dimension six on.",
+    ""
+   ]
+  ],
+  "solved": [
+   [
+    "Every dimension up to four.",
+    "Dimension four: Sanyal, Werner and Ziegler, 2009"
+   ],
+   [
+    "Any dimension, if all sides are simplices, as in a shape made only of triangles, or the other way round.",
+    "Stanley, 1987"
+   ],
+   [
+    "Any dimension, if the shape has a mirror in every coordinate direction.",
+    "Chambers and Portnoy"
+   ],
+   [
+    "Dimension five, in two proofs that no referee has checked yet.",
+    "Kitamura; De Loera and co-authors, both 2026"
+   ]
+  ]
+ },
  "stanley-04": {
   "open": [
    [
@@ -282,6 +390,98 @@
    [
     "The same for every flag mesh that looks like a sphere when holes are counted with 0 and 1.",
     "Not yet peer reviewed"
+   ]
+  ]
+ },
+ "stanley-08": {
+  "open": [
+   [
+    "Question (a): the entries in between.",
+    ""
+   ],
+   [
+    "Question (b): the later steps up to the middle.",
+    ""
+   ]
+  ],
+  "solved": [
+   [
+    "Question (a): the entry just before the last one is never negative.",
+    "Athanasiadis, 2011"
+   ],
+   [
+    "Question (b): the step from h₁ to h₂, for cubical polytopes of dimension four or more.",
+    "Folkerts, December 2026 preprint"
+   ]
+  ]
+ },
+ "stanley-09": {
+  "open": [
+   [
+    "A counting rule for shapes with three or more rows.",
+    ""
+   ],
+   [
+    "Foulkes’ guess for all pairs of numbers.",
+    ""
+   ]
+  ],
+  "solved": [
+   [
+    "A counting rule for output shapes with at most two rows.",
+    "Pak, Panova and Swanson, 2025 preprint"
+   ],
+   [
+    "Foulkes’ guess when the smaller number is at most 5.",
+    "Thrall 1942; Dent and Siemons 2000; McKay 2008; Cheung, Ikenmeyer and Mkrtchyan 2015"
+   ]
+  ]
+ },
+ "stanley-10": {
+  "open": [
+   [
+    "A direct rule for every triple, with objects that are easy to recognise.",
+    ""
+   ]
+  ],
+  "solved": [
+   [
+    "A counting rule for all triples in which one shape has at most two rows.",
+    "Lauda and Panova, December 2026 preprint"
+   ],
+   [
+    "A counting rule for all triples in which one shape is a hook.",
+    "Blasiak, 2017"
+   ],
+   [
+    "One rule that is right for almost all triples when the shapes are large.",
+    "Pak and Slonim, December 2026 preprint"
+   ]
+  ]
+ },
+ "stanley-16": {
+  "open": [
+   [
+    "The numbers in front of the higher powers of q.",
+    ""
+   ],
+   [
+    "The other finite Weyl groups, and the affine ones.",
+    ""
+   ]
+  ],
+  "solved": [
+   [
+    "A counting rule for the number in front of q, for permutations and the other finite simply laced Weyl groups.",
+    "Patimo, 2021"
+   ],
+   [
+    "A counting rule for all the numbers, if the larger permutation avoids 321 and four patterns of length 8.",
+    "Billey and Warrington, 2001"
+   ],
+   [
+    "Exactly which permutations have only the polynomial 1 below them: those that avoid 3412 and 4231.",
+    "Lakshmibai and Sandhya, 1990"
    ]
   ]
  },

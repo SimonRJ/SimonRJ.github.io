@@ -6,7 +6,7 @@ Stanley’s list · Real zeros & total positivity
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 30 December 2026) |
 | Year posed (earliest) | 1968-1976 parts |
 | Year solved/disproved | 2015-11 AHK; 2026-07 disproofs c (preprint) · 2018 Annals a/b (journal) |
 | Lean 4 in this project | Planned |
@@ -16,9 +16,9 @@ Stanley’s list · Real zeros & total positivity
 
 ## Status
 
-All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.
+All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that log-concavity can fail, and Divoux, Lowen and Wang then showed that even unimodality can fail.
 
-Sources: [arXiv 1511.02888](https://arxiv.org/abs/1511.02888) · [arXiv 2607.22515](https://arxiv.org/abs/2607.22515)
+Sources: [arXiv 1511.02888](https://arxiv.org/abs/1511.02888) · [arXiv 2607.02208](https://arxiv.org/abs/2607.02208) · [arXiv 2607.22515](https://arxiv.org/abs/2607.22515) · [arXiv 2407.18974](https://arxiv.org/abs/2407.18974)
 
 ## Work in this folder
 

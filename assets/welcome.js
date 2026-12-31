@@ -134,7 +134,7 @@
     return wrap('sections', 'What is on the site', 'The problems come in three sections. Use the search above the list to find one. Each square below represents one problem.', [g, legend()]);
   }
   function legend() {
-    var items = [['solved', 'Solved'], ['disproved', 'Disproved (shown false)'], ['partial', 'Partly solved'], ['pending', 'Announced or proposed answer'], ['open', 'Still open']];
+    var items = [['solved', 'Solved or disproved'], ['partial', 'Partly solved'], ['open', 'Still open'], ['pending', 'Proof not yet confirmed']];
     return el('div', { class: 'w-legend' }, items.map(function (i) { return el('span', null, [el('span', { class: 'dot s-' + i[0] }), i[1]]); }));
   }
   function wrap(id, title, intro, kids) {

@@ -118,7 +118,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-01-problem",
-"src": "/assets/long/ss-01-problem.js?v=241678a08aa4",
+"src": "/assets/long/ss-01-problem.js?v=935f5cfdfa17",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -261,7 +261,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-02-problem",
-"src": "/assets/long/ss-02-problem.js?v=0acb56884e88",
+"src": "/assets/long/ss-02-problem.js?v=05eee56cd8e2",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -409,7 +409,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-03-problem",
-"src": "/assets/long/ss-03-problem.js?v=3b1dc3d90ccf",
+"src": "/assets/long/ss-03-problem.js?v=abf4a3365666",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -572,7 +572,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-04-problem",
-"src": "/assets/long/ss-04-problem.js?v=be33d54f87bb",
+"src": "/assets/long/ss-04-problem.js?v=c2ee69519b1f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -730,7 +730,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-05-problem",
-"src": "/assets/long/ss-05-problem.js?v=2f6d41eea438",
+"src": "/assets/long/ss-05-problem.js?v=766cc7af83e1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -876,7 +876,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-06-problem",
-"src": "/assets/long/ss-06-problem.js?v=1633ed1c355f",
+"src": "/assets/long/ss-06-problem.js?v=7aa53b57f090",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -1238,8 +1238,8 @@ window.PROBLEMS = [
 "topic": "Partitions & q-series",
 "status": "solved",
 "label": "Solved",
-"explain": "Bringmann, Man and Rolen proved nonnegativity of both modified rank quotients for all n.",
-"reviewed": "2026-12-16",
+"explain": "Bringmann, Man and Rolen published a proof in 2022 that both modified rank quotients are nonnegative for all n. A check for this library found a gap in one step, the case of small ranks and large n: a constant is printed about ten times too large, and with the corrected value that step no longer closes. This library then wrote its own repair of that step, with a new error bound checked by interval arithmetic, and reran the paper's finite check up to n = 925275. The repair is ours, not the authors', and has not been refereed. The authors have not confirmed the gap.",
+"reviewed": "2026-12-31",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -1250,7 +1250,8 @@ window.PROBLEMS = [
 "url": "https://arxiv.org/abs/2209.12239"
 },
 "sources": [
-"https://arxiv.org/abs/2209.12239"
+"https://arxiv.org/abs/2209.12239",
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac/opac-002/project"
 ],
 "page": "/problems/opac-002.html",
 "original": "https://realopacblog.wordpress.com/2019/09/02/rankcrank/",
@@ -1260,7 +1261,7 @@ window.PROBLEMS = [
 "solved_by": "Bringmann, Man and Rolen",
 "solved_year": 2022,
 "checked": true,
-"note": "First recorded in the OPAC post"
+"note": "First recorded in the OPAC post. One step of the 2022 proof has a gap; this library repaired it in December 2026 (not refereed)"
 },
 "slots": [
 {
@@ -1299,7 +1300,7 @@ window.PROBLEMS = [
 "statement": "Theorem. For $n\\ge39$ and $0\\le m\\le n-3$, $$N(m,n)\\ge N(m+1,n),$$ that is, partition ranks are unimodal. Consequently Stanton's conjecture holds: for all $n\\ge0$, $$\\frac{\\operatorname{Mrank}_{5n+4}(z)}{1+z+z^2+z^3+z^4}\\qquad\\text{and}\\qquad\\frac{\\operatorname{Mrank}_{7n+5}(z)}{1+z+\\cdots+z^6}$$ are Laurent polynomials in $z$ with nonnegative coefficients.",
 "source": "arXiv:2209.12239, Theorem 1.6 (Conjecture 1.4, and hence Conjecture 1.1, is true)",
 "checked": true,
-"caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case, so the step needs a repair. The check found no counterexample to the theorem."
+"caveat": "The source is an arXiv preprint, version 1. A check for this library found a problem in Section 4, in the case of small ranks. The printed constant $\\sqrt3/16$ should be $\\sqrt3/(16\\pi^2)$, about ten times smaller, as exact partition numbers confirm. With this value the printed comparison no longer settles that case. This library then wrote its own repair of the step, with a new error bound checked by interval arithmetic (research/opac/opac-002/project in the library's repository). The repair is not the authors' and has not been refereed. The check found no counterexample to the theorem."
 }
 }
 },
@@ -1309,7 +1310,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-002-problem.jpg",
 "long": {
 "id": "opac-002-problem",
-"src": "/assets/long/opac-002-problem.js?v=7c26a9ad4ef7",
+"src": "/assets/long/opac-002-problem.js?v=25862cdb94ba",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -1322,7 +1323,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-002-solution.jpg",
 "long": {
 "id": "opac-002-solution",
-"src": "/assets/long/opac-002-solution.js?v=cb1353849b19",
+"src": "/assets/long/opac-002-solution.js?v=1aa0c0e5b760",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -2349,10 +2350,10 @@ window.PROBLEMS = [
 "num": "011",
 "title": "Counting matrices over F_q with forced zeros",
 "topic": "Matrices & orders",
-"status": "open",
-"label": "Open",
-"explain": "The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. The question for all ranks and all 321-avoiding permutations remains open.",
-"reviewed": "2026-12-17",
+"status": "partial",
+"label": "Partial",
+"explain": "The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. Haglund’s theorem gives nonnegativity at every rank when the forced zeros form a staircase. The conjecture of Lewis and Morales, for full rank and all 321-avoiding permutations, remains open. The wider wording on the OPAC list, for every rank, fails at rank 1 for some permutations of ten numbers.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2400,9 +2401,36 @@ window.PROBLEMS = [
 "The inversion diagram of $w\\in\\mathfrak S_n$ is $I_w=\\{(i,w_j):\\ i<j,\\ w_j<w_i\\}\\subseteq[n]\\times[n]$.",
 "$w$ is 321-avoiding if there are no $i<j<k$ with $w_i>w_j>w_k$. For every $w$, $M_r(I_w;q)$ is a polynomial in $q$ with integer coefficients, but in general some coefficients can be negative."
 ],
-"statement": "Conjecture (Lewis–Morales). If $w\\in\\mathfrak S_n$ is 321-avoiding, then for every $r$ the reduced count $M_r(I_w;q)$ is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\\le14$.)",
-"source": "OPAC post, 30 Sep 2019, OPAC-011 (Lewis–Morales Conj. 6.9)",
-"checked": true
+"statement": "Conjecture (Lewis–Morales). If $w\\in\\mathfrak S_n$ is 321-avoiding, then the reduced count $M_n(I_w;q)$ of invertible matrices is a polynomial in $q$ with nonnegative integer coefficients. (Checked for all 321-avoiding $w$ with $n\\le14$.)",
+"source": "Lewis and Morales, arXiv:1707.08192, Conjecture 6.9. OPAC post, 30 Sep 2019, OPAC-011",
+"checked": true,
+"known": [
+"Staircases. If the zeros $I_w$ form a Ferrers board after rows and columns are permuted, then $M_r(I_w;q)$ has nonnegative coefficients for every $r$ (Haglund, 1998). Among the 321-avoiding $w$ these are the ones that also avoid $2143$.",
+"Pairs. For $w=2\\,1\\,4\\,3\\cdots(2k)(2k-1)$ the full-rank count $M_{2k}(I_w;q)$ has nonnegative coefficients. This is OPAC-012, proved in 2026.",
+"Every rank is too much. The OPAC post asks for nonnegative coefficients of $M_r(I_w;q)$ for every $r$. That fails for $r=1$. For $w=2\\,1\\,4\\,3\\,6\\,5\\,8\\,7\\,10\\,9$ one finds $$M_1(I_w;q)=\\frac{(2q-1)^5q^{10}-2q^{10}+1}{(q-1)^2}=32q^{13}-16q^{12}+16q^{11}+\\cdots$$ This short calculation was made for this site in December 2026. It has not been refereed. The conjecture in the paper, for $r=n$, is not affected."
+]
+},
+"partial": {
+"open": [
+[
+"The highest rank for every other order in which no three numbers go down. All orders of up to 14 numbers pass the test, but a test is not a proof.",
+""
+],
+[
+"Which orders stay free of minus signs at the lower ranks. At rank 1, nine orders of ten numbers do not.",
+""
+]
+],
+"solved": [
+[
+"Every rank, when the forced zeros form a staircase after rows and columns are swapped. These are the orders that also hide no 2 1 4 3.",
+"Haglund, 1998"
+],
+[
+"The highest rank, for 2 1, 2 1 4 3, 2 1 4 3 6 5 and so on, where neighbours swap in pairs. That is OPAC-012.",
+"Anderson’s project, 2026, with a Lean proof"
+]
+]
 }
 },
 "videos": {
@@ -2411,7 +2439,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-011-problem.jpg",
 "long": {
 "id": "opac-011-problem",
-"src": "/assets/long/opac-011-problem.js?v=1d9d7701281a",
+"src": "/assets/long/opac-011-problem.js?v=d06d748332f8",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "opac-011-partial",
+"src": "/assets/long/opac-011-partial.js?v=61d8b893d179",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -2794,10 +2833,10 @@ window.PROBLEMS = [
 "num": "016",
 "title": "Unimodal hooks in higher Lie characters",
 "topic": "Permutations & tableaux",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "The counts rise and then fall for permutations with a single cycle. Whether this holds for every cycle type remains a conjecture. The statement here is the strengthened post-2021 form, not the original 2019 OPAC formulation.",
-"reviewed": "2026-12-16",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2842,6 +2881,20 @@ window.PROBLEMS = [
 "source": "Adin and Roichman, OPAC-016 (6 October 2019), and Adin, Hegedüs and Roichman, arXiv:1909.04460, Conjecture 8.1",
 "checked": true,
 "caveat": "The authors prove the single-cycle case and report checks for $n\\le15$ and rectangles $(r^s)$ with $r\\le40$ and $s\\le5$."
+},
+"partial": {
+"open": [
+[
+"Families with two or more cycles. The authors conjecture that the counts always rise and then fall.",
+""
+]
+],
+"solved": [
+[
+"Families of permutations with a single cycle, of any length: the counts rise and then fall.",
+"Adin, Hegedüs and Roichman, Proposition 5.2"
+]
+]
 }
 },
 "videos": {
@@ -2850,7 +2903,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-016-problem.jpg",
 "long": {
 "id": "opac-016-problem",
-"src": "/assets/long/opac-016-problem.js?v=6765d248219f",
+"src": "/assets/long/opac-016-problem.js?v=f5cddeefbeca",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "opac-016-partial",
+"src": "/assets/long/opac-016-partial.js?v=32fffda5d2b6",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -2973,7 +3037,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-017-problem.jpg",
 "long": {
 "id": "opac-017-problem",
-"src": "/assets/long/opac-017-problem.js?v=988243dee02b",
+"src": "/assets/long/opac-017-problem.js?v=40bf6d779458",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -2986,7 +3050,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-017-partial.jpg",
 "long": {
 "id": "opac-017-partial",
-"src": "/assets/long/opac-017-partial.js?v=01ed3574ee85",
+"src": "/assets/long/opac-017-partial.js?v=56220289d7e6",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3136,7 +3200,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-018-problem.jpg",
 "long": {
 "id": "opac-018-problem",
-"src": "/assets/long/opac-018-problem.js?v=08debb578858",
+"src": "/assets/long/opac-018-problem.js?v=ff5a15b764c2",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3149,7 +3213,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-018-solution.jpg",
 "long": {
 "id": "opac-018-solution",
-"src": "/assets/long/opac-018-solution.js?v=46f16fb996f3",
+"src": "/assets/long/opac-018-solution.js?v=6f55e19e130f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3362,7 +3426,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-020-problem.jpg",
 "long": {
 "id": "opac-020-problem",
-"src": "/assets/long/opac-020-problem.js?v=8bb5982470ba",
+"src": "/assets/long/opac-020-problem.js?v=7391c2b7cfca",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3375,7 +3439,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-020-partial.jpg",
 "long": {
 "id": "opac-020-partial",
-"src": "/assets/long/opac-020-partial.js?v=adbbdcb593d2",
+"src": "/assets/long/opac-020-partial.js?v=aea64229759a",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3521,7 +3585,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-021-problem.jpg",
 "long": {
 "id": "opac-021-problem",
-"src": "/assets/long/opac-021-problem.js?v=db58ff20b371",
+"src": "/assets/long/opac-021-problem.js?v=5786b371b8fd",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3534,7 +3598,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-021-solution.jpg",
 "long": {
 "id": "opac-021-solution",
-"src": "/assets/long/opac-021-solution.js?v=7a02d4588007",
+"src": "/assets/long/opac-021-solution.js?v=e6540c212438",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3660,7 +3724,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-022-problem.jpg",
 "long": {
 "id": "opac-022-problem",
-"src": "/assets/long/opac-022-problem.js?v=4076c066aaea",
+"src": "/assets/long/opac-022-problem.js?v=e6af4c905609",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3673,7 +3737,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-022-solution.jpg",
 "long": {
 "id": "opac-022-solution",
-"src": "/assets/long/opac-022-solution.js?v=a0701050a2c4",
+"src": "/assets/long/opac-022-solution.js?v=13bdd50c46a7",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -3960,8 +4024,8 @@ window.PROBLEMS = [
 "num": "026",
 "title": "Stanley’s Jack positivity conjecture",
 "topic": "Symmetric functions",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is 1. Stanley’s conjecture for all triples of partitions remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -4012,6 +4076,32 @@ window.PROBLEMS = [
 "known": [
 "Triples with Littlewood–Richardson coefficient $1$. Stanley also conjectured (1989, Conj. 8.5) that $\\langle J_\\mu J_\\nu,J_\\lambda\\rangle_\\alpha$ is then a product of hook factors. Such a product has nonnegative coefficients. In December 2026 Nikita Safonkin announced a formula proving the more general Macdonald version. The note also mentions a Lean proof reported independently by Ryan Mickler. Neither has been refereed, and this site has not checked them."
 ]
+},
+"partial": {
+"open": [
+[
+"No minus sign for every choice of three shapes.",
+""
+],
+[
+"A formula announced in December 2026 covers all triples whose Littlewood–Richardson coefficient is 1. It still needs checking.",
+"Safonkin"
+]
+],
+"solved": [
+[
+"No minus sign if one factor is a shape with a single row.",
+"Stanley, 1989"
+],
+[
+"No minus sign if the two shapes fill a rectangle.",
+"Cai and Jing, 2013"
+],
+[
+"No minus sign for the union of any shape with a rectangle, with an explicit choice of one number for each box.",
+"Alexandersson and Mickler, 2023 preprint"
+]
+]
 }
 },
 "videos": {
@@ -4020,7 +4110,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-026-problem.jpg",
 "long": {
 "id": "opac-026-problem",
-"src": "/assets/long/opac-026-problem.js?v=a1089cf92e13",
+"src": "/assets/long/opac-026-problem.js?v=62ceab96a29d",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "opac-026-partial",
+"src": "/assets/long/opac-026-partial.js?v=91f3f9cb765b",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4377,7 +4478,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-030-problem.jpg",
 "long": {
 "id": "opac-030-problem",
-"src": "/assets/long/opac-030-problem.js?v=6b9a69b1172a",
+"src": "/assets/long/opac-030-problem.js?v=301f360653a9",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4390,7 +4491,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-030-solution.jpg",
 "long": {
 "id": "opac-030-solution",
-"src": "/assets/long/opac-030-solution.js?v=c8ddfae7eaff",
+"src": "/assets/long/opac-030-solution.js?v=076a51bcb3a1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4527,6 +4628,10 @@ window.PROBLEMS = [
 [
 "In that case we also know how shuffles move the pieces around.",
 "Murai, Rhoades and Wilson, 2025"
+],
+[
+"One set of x’s with two sets of θ’s: the number of pieces, sorted by degree.",
+"Ercan, October 2026 preprint"
 ]
 ]
 }
@@ -4537,7 +4642,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-031-problem.jpg",
 "long": {
 "id": "opac-031-problem",
-"src": "/assets/long/opac-031-problem.js?v=76a4a385ed02",
+"src": "/assets/long/opac-031-problem.js?v=f3279e1d26e0",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4550,7 +4655,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-031-partial.jpg",
 "long": {
 "id": "opac-031-partial",
-"src": "/assets/long/opac-031-partial.js?v=8deae6ca88f4",
+"src": "/assets/long/opac-031-partial.js?v=550747cdc9ea",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4790,7 +4895,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-033-problem.jpg",
 "long": {
 "id": "opac-033-problem",
-"src": "/assets/long/opac-033-problem.js?v=9e5d6bc9b591",
+"src": "/assets/long/opac-033-problem.js?v=8d05c749969f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4803,7 +4908,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-033-partial.jpg",
 "long": {
 "id": "opac-033-partial",
-"src": "/assets/long/opac-033-partial.js?v=dbc35982b69a",
+"src": "/assets/long/opac-033-partial.js?v=79b0599bb0da",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4953,7 +5058,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-034-problem.jpg",
 "long": {
 "id": "opac-034-problem",
-"src": "/assets/long/opac-034-problem.js?v=88836ed78bd9",
+"src": "/assets/long/opac-034-problem.js?v=bf16d5bb8d42",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -4966,7 +5071,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-034-solution.jpg",
 "long": {
 "id": "opac-034-solution",
-"src": "/assets/long/opac-034-solution.js?v=94bf137f1e2c",
+"src": "/assets/long/opac-034-solution.js?v=f3d2680ee325",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5092,7 +5197,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-035-problem.jpg",
 "long": {
 "id": "opac-035-problem",
-"src": "/assets/long/opac-035-problem.js?v=0a0b4ad2c53c",
+"src": "/assets/long/opac-035-problem.js?v=a27280f12b78",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5105,7 +5210,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-035-solution.jpg",
 "long": {
 "id": "opac-035-solution",
-"src": "/assets/long/opac-035-solution.js?v=85eceb19e2e0",
+"src": "/assets/long/opac-035-solution.js?v=dc728424c35d",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5556,7 +5661,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-01-problem.jpg",
 "long": {
 "id": "stanley-01-problem",
-"src": "/assets/long/stanley-01-problem.js?v=d20c20a809dc",
+"src": "/assets/long/stanley-01-problem.js?v=d3d10584a239",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5569,7 +5674,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-01-solution.jpg",
 "long": {
 "id": "stanley-01-solution",
-"src": "/assets/long/stanley-01-solution.js?v=66c143070113",
+"src": "/assets/long/stanley-01-solution.js?v=cd970f72fb2f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5681,7 +5786,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-02-problem.jpg",
 "long": {
 "id": "stanley-02-problem",
-"src": "/assets/long/stanley-02-problem.js?v=94fa512c6174",
+"src": "/assets/long/stanley-02-problem.js?v=38e1b56b8a3f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5694,7 +5799,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-02-solution.jpg",
 "long": {
 "id": "stanley-02-solution",
-"src": "/assets/long/stanley-02-solution.js?v=a00a941ba3d6",
+"src": "/assets/long/stanley-02-solution.js?v=1d75e1f1e1cf",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5728,8 +5833,8 @@ window.PROBLEMS = [
 "num": "03",
 "title": "Kalai’s 3ᵈ conjecture",
 "topic": "Face numbers",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "The bound holds through dimension four. Two proofs from 2026 cover dimension five: a proposed proof that Kenta Kitamura posted on GitHub in October and a preprint by De Loera and co-authors from December. Neither has been refereed. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -5794,6 +5899,32 @@ window.PROBLEMS = [
 "Every dimension, with a smaller base. A December 2026 preprint by Bondarenko and Poliakova gives at least $(3\\sqrt3\\,\\pi)^{d/4}$ nonempty faces. This is more than $2.01^d$, still far below $3^d$.",
 "Mirror symmetry. Chambers and Portnoy proved the bound for polytopes symmetric under reflection in every coordinate hyperplane. A December 2026 preprint by Sanyal extends this to a class of lattices and proves Stanley’s more general form of the conjecture there."
 ]
+},
+"partial": {
+"open": [
+[
+"All other centrally symmetric shapes from dimension six on.",
+""
+]
+],
+"solved": [
+[
+"Every dimension up to four.",
+"Dimension four: Sanyal, Werner and Ziegler, 2009"
+],
+[
+"Any dimension, if all sides are simplices, as in a shape made only of triangles, or the other way round.",
+"Stanley, 1987"
+],
+[
+"Any dimension, if the shape has a mirror in every coordinate direction.",
+"Chambers and Portnoy"
+],
+[
+"Dimension five, in two proofs that no referee has checked yet.",
+"Kitamura; De Loera and co-authors, both 2026"
+]
+]
 }
 },
 "videos": {
@@ -5802,7 +5933,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-03-problem.jpg",
 "long": {
 "id": "stanley-03-problem",
-"src": "/assets/long/stanley-03-problem.js?v=a6ccf836b85a",
+"src": "/assets/long/stanley-03-problem.js?v=a6c66a9ba5e1",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-03-partial",
+"src": "/assets/long/stanley-03-partial.js?v=3f6d6615831e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5915,7 +6057,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-04-problem.jpg",
 "long": {
 "id": "stanley-04-problem",
-"src": "/assets/long/stanley-04-problem.js?v=2d926099cd4a",
+"src": "/assets/long/stanley-04-problem.js?v=6fc452a05307",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -5928,7 +6070,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-04-partial.jpg",
 "long": {
 "id": "stanley-04-partial",
-"src": "/assets/long/stanley-04-partial.js?v=2b9401d09913",
+"src": "/assets/long/stanley-04-partial.js?v=00bd49fd52eb",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6078,7 +6220,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-05-problem.jpg",
 "long": {
 "id": "stanley-05-problem",
-"src": "/assets/long/stanley-05-problem.js?v=e0c7a2c5b738",
+"src": "/assets/long/stanley-05-problem.js?v=35d32f934d77",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6091,7 +6233,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-05-solution.jpg",
 "long": {
 "id": "stanley-05-solution",
-"src": "/assets/long/stanley-05-solution.js?v=37ec8143233f",
+"src": "/assets/long/stanley-05-solution.js?v=db1d0c52ddbc",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6218,7 +6360,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-06-problem.jpg",
 "long": {
 "id": "stanley-06-problem",
-"src": "/assets/long/stanley-06-problem.js?v=5ae14830c419",
+"src": "/assets/long/stanley-06-problem.js?v=69adca3738bc",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6231,7 +6373,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-06-solution.jpg",
 "long": {
 "id": "stanley-06-solution",
-"src": "/assets/long/stanley-06-solution.js?v=6a72e099c3d9",
+"src": "/assets/long/stanley-06-solution.js?v=c9c4f0c75f5f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6343,7 +6485,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-07-problem.jpg",
 "long": {
 "id": "stanley-07-problem",
-"src": "/assets/long/stanley-07-problem.js?v=289ac58e59f0",
+"src": "/assets/long/stanley-07-problem.js?v=9e19033c1b46",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6356,7 +6498,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-07-solution.jpg",
 "long": {
 "id": "stanley-07-solution",
-"src": "/assets/long/stanley-07-solution.js?v=6dbd4d2e81e8",
+"src": "/assets/long/stanley-07-solution.js?v=ee8521590f77",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6390,8 +6532,8 @@ window.PROBLEMS = [
 "num": "08",
 "title": "Cubical h-vectors",
 "topic": "Face numbers",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Athanasiadis proved that the next-to-last entry is nonnegative. A December 2026 preprint by Caius Folkerts proves one further step of the growth condition, h₁ ≤ h₂, for cubical polytopes of dimension at least four. Nonnegativity of every entry and the stronger growth condition for Gorenstein* complexes remain open in general.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -6443,6 +6585,28 @@ window.PROBLEMS = [
 "The step $h_1(L)\\le h_2(L)$. A December 2026 preprint by Caius Folkerts proves it for boundaries of cubical $d$-polytopes with $d\\ge4$, and more generally for closed connected cubical homology $(d-1)$-manifolds. In terms of faces it says $2f_1\\ge(d+1)f_0-2^d$. This also proves Jockusch’s Cubical Lower Bound Conjecture from 1993. The preprint has not been refereed.",
 "Dimension seven. Together with earlier results of Blind and Blind and of Klee, it gives the whole chain $h_0\\le h_1\\le h_2\\le h_3$ for cubical $7$-polytopes."
 ]
+},
+"partial": {
+"open": [
+[
+"Question (a): the entries in between.",
+""
+],
+[
+"Question (b): the later steps up to the middle.",
+""
+]
+],
+"solved": [
+[
+"Question (a): the entry just before the last one is never negative.",
+"Athanasiadis, 2011"
+],
+[
+"Question (b): the step from h₁ to h₂, for cubical polytopes of dimension four or more.",
+"Folkerts, December 2026 preprint"
+]
+]
 }
 },
 "videos": {
@@ -6451,7 +6615,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-08-problem.jpg",
 "long": {
 "id": "stanley-08-problem",
-"src": "/assets/long/stanley-08-problem.js?v=2e2b4a4a0c71",
+"src": "/assets/long/stanley-08-problem.js?v=0cd3ca3c4e4e",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-08-partial",
+"src": "/assets/long/stanley-08-partial.js?v=98a2b7e11fe5",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6477,8 +6652,8 @@ window.PROBLEMS = [
 "num": "09",
 "title": "Plethysm coefficients and Foulkes’ conjecture",
 "topic": "Representations & symmetric functions",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the full Foulkes inequality remain open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -6534,6 +6709,28 @@ window.PROBLEMS = [
 "known": [
 "Very unequal sizes. A 2026 preprint by Suvrit Sra on Hexagon reports that $s_n[s_m]-s_m[s_n]$ is $s$-positive whenever $n\\ge(m-1)^2$. It states the earlier bound as $m(m-1)$. The page says that the paper was developed with extensive use of AI assistants and that its author has not yet checked the main text line by line."
 ]
+},
+"partial": {
+"open": [
+[
+"A counting rule for shapes with three or more rows.",
+""
+],
+[
+"Foulkes’ guess for all pairs of numbers.",
+""
+]
+],
+"solved": [
+[
+"A counting rule for output shapes with at most two rows.",
+"Pak, Panova and Swanson, 2025 preprint"
+],
+[
+"Foulkes’ guess when the smaller number is at most 5.",
+"Thrall 1942; Dent and Siemons 2000; McKay 2008; Cheung, Ikenmeyer and Mkrtchyan 2015"
+]
+]
 }
 },
 "videos": {
@@ -6542,7 +6739,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-09-problem.jpg",
 "long": {
 "id": "stanley-09-problem",
-"src": "/assets/long/stanley-09-problem.js?v=a24e2213d34e",
+"src": "/assets/long/stanley-09-problem.js?v=fbd72ff07cd1",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-09-partial",
+"src": "/assets/long/stanley-09-partial.js?v=71b62522da33",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6568,8 +6776,8 @@ window.PROBLEMS = [
 "num": "10",
 "title": "Kronecker coefficients",
 "topic": "Representations & symmetric functions",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -6649,6 +6857,28 @@ window.PROBLEMS = [
 "A December 2026 preprint by Guo, Kang and Xiong writes every Kronecker coefficient as a number of coloured tableaux. Which tableaux count is decided by working down through all higher levels and crossing some out at each step. This is a combinatorial description, but one tableau cannot simply be checked on its own."
 ],
 "sourceURL": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
+},
+"partial": {
+"open": [
+[
+"A direct rule for every triple, with objects that are easy to recognise.",
+""
+]
+],
+"solved": [
+[
+"A counting rule for all triples in which one shape has at most two rows.",
+"Lauda and Panova, December 2026 preprint"
+],
+[
+"A counting rule for all triples in which one shape is a hook.",
+"Blasiak, 2017"
+],
+[
+"One rule that is right for almost all triples when the shapes are large.",
+"Pak and Slonim, December 2026 preprint"
+]
+]
 }
 },
 "videos": {
@@ -6657,7 +6887,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-10-problem.jpg",
 "long": {
 "id": "stanley-10-problem",
-"src": "/assets/long/stanley-10-problem.js?v=23ce638b47b4",
+"src": "/assets/long/stanley-10-problem.js?v=d433b3ce4143",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-10-partial",
+"src": "/assets/long/stanley-10-partial.js?v=46af792ec147",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6778,7 +7019,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-11-problem.jpg",
 "long": {
 "id": "stanley-11-problem",
-"src": "/assets/long/stanley-11-problem.js?v=e1adc30b0f3f",
+"src": "/assets/long/stanley-11-problem.js?v=1c0185bcc447",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6791,7 +7032,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-11-solution.jpg",
 "long": {
 "id": "stanley-11-solution",
-"src": "/assets/long/stanley-11-solution.js?v=0a5799ee7891",
+"src": "/assets/long/stanley-11-solution.js?v=b88f7788bde9",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6878,7 +7119,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-12-problem.jpg",
 "long": {
 "id": "stanley-12-problem",
-"src": "/assets/long/stanley-12-problem.js?v=bb6a2f73285c",
+"src": "/assets/long/stanley-12-problem.js?v=c8eaf3a5538a",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6983,7 +7224,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-13-problem.jpg",
 "long": {
 "id": "stanley-13-problem",
-"src": "/assets/long/stanley-13-problem.js?v=a558033fd299",
+"src": "/assets/long/stanley-13-problem.js?v=304654ce52b6",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -6996,7 +7237,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-13-solution.jpg",
 "long": {
 "id": "stanley-13-solution",
-"src": "/assets/long/stanley-13-solution.js?v=43ce8e1b97e8",
+"src": "/assets/long/stanley-13-solution.js?v=59983ddae766",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7114,7 +7355,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-14-problem.jpg",
 "long": {
 "id": "stanley-14-problem",
-"src": "/assets/long/stanley-14-problem.js?v=56dd1cda1627",
+"src": "/assets/long/stanley-14-problem.js?v=4ac7f4cc02bf",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7127,7 +7368,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-14-solution.jpg",
 "long": {
 "id": "stanley-14-solution",
-"src": "/assets/long/stanley-14-solution.js?v=edcf268d7433",
+"src": "/assets/long/stanley-14-solution.js?v=893387b7b6f3",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7239,7 +7480,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-15-problem.jpg",
 "long": {
 "id": "stanley-15-problem",
-"src": "/assets/long/stanley-15-problem.js?v=7ddd92136d42",
+"src": "/assets/long/stanley-15-problem.js?v=766f5a259131",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7252,7 +7493,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-15-solution.jpg",
 "long": {
 "id": "stanley-15-solution",
-"src": "/assets/long/stanley-15-solution.js?v=4f33d5fa01db",
+"src": "/assets/long/stanley-15-solution.js?v=2d0ce574a54b",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7286,8 +7527,8 @@ window.PROBLEMS = [
 "num": "16",
 "title": "What do Kazhdan–Lusztig coefficients count?",
 "topic": "Representations & symmetric functions",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order structure of the interval. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -7337,6 +7578,32 @@ window.PROBLEMS = [
 "known": [
 "The interval decides. Lusztig and Dyer conjectured that $P_{u,v}(q)$ depends only on the partially ordered set $[u,v]$. Barkley, Gaetz and Lam’s 2026 preprint proves this for the coefficient of $q$ in every Coxeter group. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports a proof for the whole polynomial. Neither preprint is refereed. The result does not itself say what the coefficients count."
 ]
+},
+"partial": {
+"open": [
+[
+"The numbers in front of the higher powers of q.",
+""
+],
+[
+"The other finite Weyl groups, and the affine ones.",
+""
+]
+],
+"solved": [
+[
+"A counting rule for the number in front of q, for permutations and the other finite simply laced Weyl groups.",
+"Patimo, 2021"
+],
+[
+"A counting rule for all the numbers, if the larger permutation avoids 321 and four patterns of length 8.",
+"Billey and Warrington, 2001"
+],
+[
+"Exactly which permutations have only the polynomial 1 below them: those that avoid 3412 and 4231.",
+"Lakshmibai and Sandhya, 1990"
+]
+]
 }
 },
 "videos": {
@@ -7345,7 +7612,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-16-problem.jpg",
 "long": {
 "id": "stanley-16-problem",
-"src": "/assets/long/stanley-16-problem.js?v=0f4d34473678",
+"src": "/assets/long/stanley-16-problem.js?v=9179602d0b05",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-16-partial",
+"src": "/assets/long/stanley-16-partial.js?v=21db9e145274",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7457,7 +7735,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-17-problem.jpg",
 "long": {
 "id": "stanley-17-problem",
-"src": "/assets/long/stanley-17-problem.js?v=899ce15387db",
+"src": "/assets/long/stanley-17-problem.js?v=0777a062e1f7",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7597,7 +7875,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-18-problem.jpg",
 "long": {
 "id": "stanley-18-problem",
-"src": "/assets/long/stanley-18-problem.js?v=531635c95c66",
+"src": "/assets/long/stanley-18-problem.js?v=7dfef9b52016",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7610,7 +7888,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-18-partial.jpg",
 "long": {
 "id": "stanley-18-partial",
-"src": "/assets/long/stanley-18-partial.js?v=b87a1bb6e3f0",
+"src": "/assets/long/stanley-18-partial.js?v=e0220a05b7e3",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7763,7 +8041,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-19-problem.jpg",
 "long": {
 "id": "stanley-19-problem",
-"src": "/assets/long/stanley-19-problem.js?v=6c0984ffbc45",
+"src": "/assets/long/stanley-19-problem.js?v=bcd3b95545d3",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7776,7 +8054,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-19-partial.jpg",
 "long": {
 "id": "stanley-19-partial",
-"src": "/assets/long/stanley-19-partial.js?v=cd2b1f099ce0",
+"src": "/assets/long/stanley-19-partial.js?v=e70e3745877f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7929,7 +8207,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-20-problem.jpg",
 "long": {
 "id": "stanley-20-problem",
-"src": "/assets/long/stanley-20-problem.js?v=49b293e649f1",
+"src": "/assets/long/stanley-20-problem.js?v=ccbee67d78ba",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -7942,7 +8220,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-20-solution.jpg",
 "long": {
 "id": "stanley-20-solution",
-"src": "/assets/long/stanley-20-solution.js?v=9a59220fb5cd",
+"src": "/assets/long/stanley-20-solution.js?v=c38dfe6bed84",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8054,7 +8332,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-21-problem.jpg",
 "long": {
 "id": "stanley-21-problem",
-"src": "/assets/long/stanley-21-problem.js?v=21d1ef2d1f6e",
+"src": "/assets/long/stanley-21-problem.js?v=2e0a36a654e1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8067,7 +8345,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-21-solution.jpg",
 "long": {
 "id": "stanley-21-solution",
-"src": "/assets/long/stanley-21-solution.js?v=dc2c8344e0d0",
+"src": "/assets/long/stanley-21-solution.js?v=fd5d41a39afd",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8195,7 +8473,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-22-problem.jpg",
 "long": {
 "id": "stanley-22-problem",
-"src": "/assets/long/stanley-22-problem.js?v=3bc465d9f235",
+"src": "/assets/long/stanley-22-problem.js?v=9aaa87c927f9",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8208,7 +8486,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-22-solution.jpg",
 "long": {
 "id": "stanley-22-solution",
-"src": "/assets/long/stanley-22-solution.js?v=64f799aefe10",
+"src": "/assets/long/stanley-22-solution.js?v=20be77b17c63",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8330,7 +8608,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-23-problem.jpg",
 "long": {
 "id": "stanley-23-problem",
-"src": "/assets/long/stanley-23-problem.js?v=7e5cd4af0b5f",
+"src": "/assets/long/stanley-23-problem.js?v=3dcde32f987e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8343,7 +8621,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-23-solution.jpg",
 "long": {
 "id": "stanley-23-solution",
-"src": "/assets/long/stanley-23-solution.js?v=649ac26edea1",
+"src": "/assets/long/stanley-23-solution.js?v=4fcb3ce6dc86",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8469,7 +8747,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-24-problem.jpg",
 "long": {
 "id": "stanley-24-problem",
-"src": "/assets/long/stanley-24-problem.js?v=281bccd622fc",
+"src": "/assets/long/stanley-24-problem.js?v=18098ce6ea56",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8482,7 +8760,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-24-solution.jpg",
 "long": {
 "id": "stanley-24-solution",
-"src": "/assets/long/stanley-24-solution.js?v=668324d7fcb3",
+"src": "/assets/long/stanley-24-solution.js?v=5fd5eb69904e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8518,8 +8796,8 @@ window.PROBLEMS = [
 "topic": "Real zeros & total positivity",
 "status": "solved",
 "label": "Solved",
-"explain": "All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. Counts of flats by rank can fail even to be unimodal.",
-"reviewed": "2026-12-16",
+"explain": "All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that log-concavity can fail, and Divoux, Lowen and Wang then showed that even unimodality can fail.",
+"reviewed": "2026-12-30",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -8531,17 +8809,19 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/1511.02888",
-"https://arxiv.org/abs/2607.22515"
+"https://arxiv.org/abs/2607.02208",
+"https://arxiv.org/abs/2607.22515",
+"https://arxiv.org/abs/2407.18974"
 ],
 "page": "/problems/stanley-25.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=26",
 "history": {
 "posed_by": "Read, Rota, Welsh and Mason",
 "posed_year": 1968,
-"solved_by": "Adiprasito, Huh and Katz; Divoux, Lowen and Wang",
+"solved_by": "Adiprasito, Huh and Katz; Larson; Divoux, Lowen and Wang",
 "solved_year": 2026,
-"checked": false,
-"note": "Read asked about graphs in 1968 and Rota about flats in 1970. The first two parts were settled in 2015. The first papers by Welsh and Mason have not been checked directly"
+"checked": true,
+"note": "Read asked about graphs in 1968. Welsh raised the question about independent sets at a conference in Oxford in 1969, printed in 1971. Rota asked about flats in 1970. In 1972 Mason proposed the stronger, log-concave forms. The dates for Welsh and Mason come from a 2024 survey of Welsh’s work by Farr, Mayhew and Oxley and from the reference lists of the solution papers. The first two parts were settled in 2015, and the third in 2026"
 },
 "slots": [
 {
@@ -8590,10 +8870,10 @@ window.PROBLEMS = [
 "solution": {
 "formal": {
 "definitions": [],
-"statement": "Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota's 1970 unimodality conjecture.",
+"statement": "Theorem (Adiprasito–Huh–Katz). For every matroid $M$: (a) the absolute values of the coefficients of $\\chi_M(t)$ form a log-concave sequence (the Heron–Rota–Welsh conjecture), and in particular so do those of the chromatic polynomial of any graph; (b) the numbers $I_i$ of $i$-element independent sets form a log-concave sequence (the $f$-vector of the independence complex is log-concave). Counterexample (Divoux–Lowen–Wang). (c) There are matroids whose numbers $W_i$ of flats of rank $i$ do not form a unimodal sequence, disproving Rota's 1970 unimodality conjecture. Three weeks earlier, Larson had shown that these numbers need not be log-concave, even for a graph.",
 "source": "arXiv:1511.02888 (Ann. of Math. 188 (2018)), abstract; arXiv:2607.22515, abstract",
 "checked": true,
-"caveat": "The flats counterexample (c) is an unrefereed 2026 preprint."
+"caveat": "Both preprints on flats (c), by Larson and by Divoux, Lowen and Wang, are from July 2026 and not refereed."
 }
 }
 },
@@ -8603,7 +8883,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-25-problem.jpg",
 "long": {
 "id": "stanley-25-problem",
-"src": "/assets/long/stanley-25-problem.js?v=d75e9dee2783",
+"src": "/assets/long/stanley-25-problem.js?v=648e0d18735d",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8616,7 +8896,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-25-solution.jpg",
 "long": {
 "id": "stanley-25-solution",
-"src": "/assets/long/stanley-25-solution.js?v=5d6561940c87",
+"src": "/assets/long/stanley-25-solution.js?v=5e4f3cfeecf2",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8751,7 +9031,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-01-problem.jpg",
 "long": {
 "id": "other-01-problem",
-"src": "/assets/long/other-01-problem.js?v=140d5996c2e4",
+"src": "/assets/long/other-01-problem.js?v=9ba72f0a14b1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8764,7 +9044,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-01-solution.jpg",
 "long": {
 "id": "other-01-solution",
-"src": "/assets/long/other-01-solution.js?v=0a289f61e90c",
+"src": "/assets/long/other-01-solution.js?v=76a2fa54dc86",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8800,11 +9080,11 @@ window.PROBLEMS = [
 "topic": "Origami & flip graphs",
 "status": "solved",
 "label": "Solved",
-"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. A Lean 4 check in this project verifies the paper’s argument, taking Gupta’s results and two computed tables as stated hypotheses.",
+"explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. The result is also verified in full in Lean 4 in this project, in Gupta’s height-function model.",
 "reviewed": "2026-12-19",
-"lean": false,
-"leanStatus": "conditional",
-"leanLabel": "Conditional",
+"lean": true,
+"leanStatus": "full",
+"leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
@@ -8827,8 +9107,8 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Theorem 1.1 in Lean 4, from stated inputs",
-"meta": "5 Lean files · Conditional",
+"title": "Theorem 1.1 in Lean 4",
+"meta": "19 Lean files · Complete",
 "href": "lean/#other-02",
 "state": "available",
 "also": [
@@ -8889,7 +9169,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-problem.jpg",
 "long": {
 "id": "other-02-problem",
-"src": "/assets/long/other-02-problem.js?v=c509d01e9885",
+"src": "/assets/long/other-02-problem.js?v=60add476b74c",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8902,7 +9182,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-solution.jpg",
 "long": {
 "id": "other-02-solution",
-"src": "/assets/long/other-02-solution.js?v=7794c59f57dd",
+"src": "/assets/long/other-02-solution.js?v=f9fb146f2002",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -8936,20 +9216,21 @@ window.PROBLEMS = [
 "num": "03",
 "title": "How negative, or how zero, can a row of the character table be?",
 "topic": "Characters of Sₙ",
-"status": "partial",
-"label": "Partial",
-"explain": "The zero half is answered by known results: a row indexed by a 4-core vanishes on every class with a part divisible by 4, which is almost every class, and every n has a 4-core, so the largest share of zeros in a row tends to 100%. The negative half is open: Simon Watts’s OPAC-038 preprint gives rows that are about 56% negative for every large n, no upper bound below 100% is known, for every n up to 44 the sign row has the most negative entries, and at n = 112 a hook row is already 50.05% negative (exact computations for this site).",
-"reviewed": "2026-12-20",
-"lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
+"status": "solved",
+"label": "Solved",
+"explain": "The largest share of negative entries in a row tends to 100%, and so does the largest share of zeros. The limit for zeros was known before from rows named by 4-cores. Rows made of the blocks of Other-04 and eight more short parts are negative on more than any fixed share below 100% of the conjugacy classes, for every large n. No row reaches 100%, because the class of the identity is always positive. The proof is checked in Lean 4 in this project. It has not been peer reviewed.",
+"reviewed": "2026-12-30",
+"lean": true,
+"leanStatus": "full",
+"leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
-"label": "Partial results",
-"note": "The linked preprint gives a lower bound for the proportion of negative entries.",
-"url": "https://doi.org/10.5281/zenodo.25224583"
+"label": "Preprint",
+"note": "Watts, 31 December 2026, published with the Lean source. Not peer reviewed.",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03"
 },
 "sources": [
+"https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
 "https://mathoverflow.net/questions/420865",
 "https://doi.org/10.5281/zenodo.25224583",
 "https://doi.org/10.4153/S0008439522000443",
@@ -8961,18 +9242,35 @@ window.PROBLEMS = [
 "history": {
 "posed_by": "Sam Hopkins",
 "posed_year": 2026,
-"solved_by": null,
-"solved_year": null,
+"solved_by": "Simon Watts",
+"solved_year": 2026,
 "checked": true,
-"note": "Asked in a comment on MathOverflow question 420865 on 16 December 2026, after Watts’s OPAC-038 preprint showed that a row can be about 56% negative. The zero half follows from known results on t-cores."
+"note": "Asked in a comment on MathOverflow question 420865 on 16 December 2026, after Watts’s OPAC-038 preprint showed that a row can be about 56% negative. Answered on 30 December 2026, checked in Lean 4 and not peer reviewed"
 },
 "slots": [
 {
-"title": "Best known lower bound: about 56% negative",
-"meta": "Simon Watts · OPAC-038 Zenodo preprint · Theorem A",
-"href": "https://doi.org/10.5281/zenodo.25224583",
+"title": "Both limits in Lean 4",
+"meta": "250 Lean files · Complete · Uses Other-04",
+"href": "lean/#other-03",
 "state": "available",
 "also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03"
+}
+],
+"kind": "lean"
+},
+{
+"title": "Rows of the character table of the symmetric group with almost all entries negative",
+"meta": "Simon Watts · paper with the Lean source · not peer reviewed",
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf",
+"state": "available",
+"also": [
+{
+"title": "Earlier bound: about 56% negative (Watts, Zenodo preprint)",
+"href": "https://doi.org/10.5281/zenodo.25224583"
+},
 {
 "title": "Hook rows that beat the sign row from n = 112 (Watts, Zenodo preprint)",
 "href": "https://doi.org/10.5281/zenodo.23100887"
@@ -8986,11 +9284,20 @@ window.PROBLEMS = [
 "href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other/other-03"
 },
 {
-"title": "Related article · DOI S0002-9947-96-01481-X",
+"title": "4-cores exist for every n (Granville and Ono)",
 "href": "https://doi.org/10.1090/S0002-9947-96-01481-X"
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Almost every entry can be negative",
+"meta": "How negative, and how zero, a row of the character table can be · The full paper with a note for every sentence and formula, and 46 pictures and activities",
+"href": "read/other-03.html",
+"state": "available",
+"badge": "Interactive",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -9002,7 +9309,7 @@ window.PROBLEMS = [
 ],
 "statement": "Question (Hopkins, 2026). Asymptotically, what is the largest fraction of a row of the character table of $\\mathfrak S_n$ that can be negative? That is, what are $\\liminf_{n\\to\\infty}M_-(n)$ and $\\limsup_{n\\to\\infty}M_-(n)$, and can they be close to $1$? Similarly, how large can the fraction of zero entries be: what is the asymptotic behaviour of $M_0(n)$?",
 "known": [
-"Negative entries (open). Watts’s OPAC-038 preprint (2026, Theorem A, checked in Lean 4) gives rows with $N_-(\\lambda_n)/p(n)\\to1-e^{-16\\pi/(25\\sqrt6)}\\approx0.5599$, so $\\liminf_{n\\to\\infty}M_-(n)\\ge0.5599$. The same preprint shows that $1-1/e\\approx0.632$ would follow from its Proposition 2, which is not yet proved. No upper bound below $1$ is known to us.",
+"Negative entries, before this solution. Watts’s OPAC-038 preprint (2026, Theorem A, checked in Lean 4) gives rows with $N_-(\\lambda_n)/p(n)\\to1-e^{-16\\pi/(25\\sqrt6)}\\approx0.5599$, so $\\liminf_{n\\to\\infty}M_-(n)\\ge0.5599$. The same preprint shows that $1-1/e\\approx0.632$ would follow from its Proposition 2, which was open at that time (see Other-04).",
 "More than half negative already at $n=112$. Watts’s October 2026 preprint (record 23100887) found hook rows $(n-a,1^a)$ with $a/n\\approx0.65$ beating the sign row at fifteen values of $n$, the first being $n=112$, and none among hooks for $n\\le111$. This site recomputed the row $(39,1^{73})$ of $\\mathfrak S_{112}$ exactly: it is negative on $380{,}871{,}566$ of the $761{,}002{,}156$ classes, which is $50.05\\%$, while the sign row has $380{,}498{,}578$. So $M_-(112)\\gt\\tfrac12$. The preprint’s sampling up to $n=601$ suggests that hook rows stay very close to one half, so they do not explain the $56\\%$ rows.",
 "Other preprints by Watts (2026, not peer reviewed) report that self-conjugate rows never beat the sign row (record 22112094), that rows close to the sign row never beat it for large $n$ (record 22704516), and that in Miller’s version, which counts negatives only among the nonzero entries, the row $(2,1^{n-2})$ beats the sign row for every large $n$ (record 22123664). That last row has the exact formula $\\chi(\\mu)=\\operatorname{sgn}(\\mu)\\,(m_1(\\mu)-1)$, and this site checked that it beats the sign row in Miller’s version for every $n$ from $27$ to $5000$ and not for $n=26$.",
 "Zero entries (answered by known results). If $\\lambda$ is a $t$-core (no hook length divisible by $t$), then $\\chi^\\lambda(\\mu)=0$ whenever $\\mu$ has a part divisible by $t$, a standard consequence of the Murnaghan–Nakayama rule (McSpirit and Ono 2023, Lemma 2.1; Barman and Mahatab 2025, Lemma 3.2; checked here for a $4$-core of every $n\\le44$). Every $n$ has a $4$-core (the $t$-core partition conjecture for $t\\ge4$; Granville and Ono 1996, with earlier work), and the share of partitions of $n$ with no part divisible by $4$ tends to $0$. Hence $M_0(n)\\to1$. For triangular $n$ the staircase $(k,k-1,\\dots,1)$ is a $2$-core and vanishes on every class with an even part. We did not find this short argument written down as an answer to Hopkins’s comment."
@@ -9115,27 +9422,16 @@ window.PROBLEMS = [
 "checked": true,
 "caveat": "The precise formulation with $M_-$ and $M_0$ is this site’s; Hopkins wrote: “asymptotically, what is the maximum fraction of a row of the character table that can be negative? … Similarly, we could ask about the zero fraction in place of positive/negative.”"
 },
-"partial": {
-"open": [
-[
-"The true limit for negatives. It is at least 56% and nobody has a cap below 100%.",
-""
+"solution": {
+"formal": {
+"definitions": [
+"Let $\\lambda_n$ be the block row of Other-04 for a ratio $\\gamma$, without its last part. Under it stand eight more parts: $t_1+L-1$, $t_1$, then $t_2+L-3$ and five times $t_2$. Here $t_1$ and $t_2$ are about $q\\sqrt n/\\alpha$ and slightly less, for fixed integers $q$ and $L$."
 ],
-[
-"Can block rows reach 63.2%? That is Other-04.",
-""
-]
-],
-"solved": [
-[
-"Zeros: some row is almost all zeros. Its share goes to 100% as the tables grow.",
-"From known results on cores"
-],
-[
-"Negatives: some row is about 56% negative in every large table.",
-"Watts, 2026 preprint, checked in Lean"
-]
-]
+"statement": "Theorem. $$\\lim_{n\\to\\infty}M_-(n)=1\\qquad\\text{and}\\qquad\\lim_{n\\to\\infty}M_0(n)=1.$$ So $\\liminf M_-(n)=\\limsup M_-(n)=1$. For every $\\varepsilon\\gt0$ and every large $n$ some row of the character table of $\\mathfrak S_n$ is negative on more than $(1-\\varepsilon)\\,p(n)$ conjugacy classes. The value $1$ is never reached, because every row is positive on the class of the identity.",
+"source": "SimonRJ/lean-proofs, folder other-03: theorems Hopkins.trace_limit, Hopkins.trace_supremum and Hopkins.Zeros.maximum_limit",
+"checked": true,
+"caveat": "Not peer reviewed. The proof is checked in Lean 4. The formal maximum runs over genuine irreducible complex representations, and each conjugacy class counts once. The proof gives no explicit $n$ from which a given share is reached."
+}
 }
 },
 "videos": {
@@ -9144,7 +9440,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-03-problem.jpg",
 "long": {
 "id": "other-03-problem",
-"src": "/assets/long/other-03-problem.js?v=7cc59edf69ef",
+"src": "/assets/long/other-03-problem.js?v=50e9e0de5a9f",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9152,48 +9448,16 @@ window.PROBLEMS = [
 ]
 }
 },
-"partial": {
-"src": "problems/videos/other-03-partial.mp4",
-"poster": "problems/videos/other-03-partial.jpg",
+"solution": {
 "long": {
-"id": "other-03-partial",
-"src": "/assets/long/other-03-partial.js?v=049e56060d9c",
+"id": "other-03-solution",
+"src": "/assets/long/other-03-solution.js?v=45ca244a75fc",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
 "/assets/long/kit.js?v=e011449eb9d8"
 ]
-},
-"captions": [
-[
-0,
-"Every shape gives a row in a table of whole numbers. Put a number in each box and look for multiples of 4."
-],
-[
-9.5,
-"If there are none, a known rule gives zero in every column whose loops include a multiple of 4."
-],
-[
-20,
-"In big tables, almost every column has such a loop, and every size has such a shape. So a row can be nearly all zeros."
-],
-[
-31,
-"Negatives are harder. Simon Watts found rows that are about 56% negative, however large the table gets."
-],
-[
-36.5,
-"Could a row be 70% negative, or 99%? Nobody knows."
-],
-[
-42,
-"Solved: the zeros. The best share goes to 100%. For negatives, 56% is certain in large tables."
-],
-[
-51,
-"Still open: how far above 56% the negatives can go."
-]
-]
+}
 }
 },
 "cite": {
@@ -9204,7 +9468,16 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Comment by Sam Hopkins dated 16 December 2026, under the answer of the same day that cites Zenodo record 25224583."
 },
-"solutions": []
+"solutions": [
+{
+"text": "S. Watts, Rows of the character table of the symmetric group with almost all entries negative, preprint with Lean 4 source, GitHub (31 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
+"bibtex": "@misc{Watts2026negative,\n  author = {Watts, Simon},\n  title = {Rows of the character table of the symmetric group with almost all entries negative},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-03},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-03}\n}",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
+"pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-03/paper.pdf",
+"checked": true,
+"note": "Paper and Lean source in the same folder. No DOI. Not peer reviewed."
+}
+]
 }
 },
 {
@@ -9213,20 +9486,21 @@ window.PROBLEMS = [
 "num": "04",
 "title": "Do Watts’ block rows reach 1 − 1/e negative?",
 "topic": "Characters of Sₙ",
-"status": "partial",
-"label": "Partial",
-"explain": "For every fixed γ between 0 and 1, the required integral comparison for the prescribed block rows remains open. A proof would imply a lower bound of 1 − 1/e (about 63.2%) for the limit inferior of the maximum negative fraction. A related construction at a fixed parameter gives a limit of about 56.0%.",
-"reviewed": "2026-12-20",
-"lean": false,
-"leanStatus": "conditional",
-"leanLabel": "Conditional",
+"status": "solved",
+"label": "Solved",
+"explain": "For every fixed γ between 0 and 1 the comparison of the two constant terms holds for the block rows of Section 2, outside a vanishing share of the columns. So the share of negative entries of these rows tends to 1 − e^(−γ), and every share below 1 − 1/e (about 63.2%) is reached for all large n. The proof is checked in Lean 4 in this project. It has not been peer reviewed.",
+"reviewed": "2026-12-30",
+"lean": true,
+"leanStatus": "full",
+"leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
-"label": "Partial results",
-"note": "The preprint treats a related family. The full parameter range remains open.",
-"url": "https://doi.org/10.5281/zenodo.25224583"
+"label": "Preprint",
+"note": "Watts, 31 December 2026, published with the Lean source. Not peer reviewed.",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04"
 },
 "sources": [
+"https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
 "https://doi.org/10.5281/zenodo.25224583",
 "https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllParameters.lean"
 ],
@@ -9235,32 +9509,35 @@ window.PROBLEMS = [
 "history": {
 "posed_by": "Simon Watts",
 "posed_year": 2026,
-"solved_by": null,
-"solved_year": null,
+"solved_by": "Simon Watts",
+"solved_year": 2026,
 "checked": true,
-"note": "Stated as Proposition 2 of Watts’ OPAC-038 preprint (Zenodo, 15 December 2026). Lean 4 checks a related family of rows that gives 56% and checks that the statement would give 1 − 1/e, but not the statement itself."
+"note": "Stated as Proposition 2 of Watts’ OPAC-038 preprint (Zenodo, 15 December 2026), which proved it for a related family at one ratio. Proved for every ratio on 30 December 2026, checked in Lean 4 and not peer reviewed"
 },
 "slots": [
 {
-"title": "What follows from it, in Lean 4",
-"meta": "PropositionTwo as a hypothesis · the conjecture itself is not proved",
+"title": "Proposition 2 in Lean 4",
+"meta": "439 Lean files · Complete · Uses OPAC-038",
 "href": "lean/#other-04",
 "state": "available",
 "also": [
 {
-"title": "The formal statement PropositionTwo",
-"href": "https://github.com/SimonRJ/lean-proofs/blob/main/opac-038/lean/Proof/AllComparison.lean",
-"leanPage": true
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04"
 }
 ],
 "kind": "lean"
 },
 {
-"title": "Where it comes from: Proposition 2",
-"meta": "Simon Watts · OPAC-038 Zenodo preprint · 35 pages",
-"href": "https://doi.org/10.5281/zenodo.25224583",
+"title": "Block partitions and negative character values of the symmetric group",
+"meta": "Simon Watts · paper with the Lean source · not peer reviewed",
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-04/paper.pdf",
 "state": "available",
 "also": [
+{
+"title": "Where it comes from: Proposition 2 (Watts, Zenodo preprint)",
+"href": "https://doi.org/10.5281/zenodo.25224583"
+},
 {
 "title": "Proposition 2, explained sentence by sentence",
 "href": "read/opac-038.html#prop2"
@@ -9271,6 +9548,15 @@ window.PROBLEMS = [
 }
 ],
 "kind": "paper"
+},
+{
+"title": "Block rows at every fixed ratio",
+"meta": "Why a row of the character table can be 63.2% negative · The full paper with a note for every sentence and formula, and 53 pictures and activities",
+"href": "read/other-04.html",
+"state": "available",
+"badge": "Interactive",
+"kind": "explained",
+"also": []
 }
 ],
 "statement": {
@@ -9283,36 +9569,25 @@ window.PROBLEMS = [
 ],
 "statement": "Conjecture (Watts 2026, Proposition 2 of the OPAC-038 preprint). Fix $0\\lt\\gamma\\lt1$ and let $\\lambda_n$ be the rows of Section 2. Uniformly on the columns of Lemma 3 there is a positive real number $\\mathcal M_f$ such that $$A=(1+o(1))\\,\\mathcal M_f,\\qquad B-r^2A=o(\\sqrt n)\\,\\mathcal M_f .$$ In words: on almost every column $A\\gt0$ and $B/A=r^2+o(\\sqrt n)$, so the entry $\\chi^{\\lambda_n}(\\mu)$ is negative when $\\mu$ has clearly fewer than $r^2\\approx\\gamma s$ ones and positive when it has clearly more.",
 "known": [
-"What it would give. Since $\\mathbb P(f_1\\ge j)=p(n-j)/p(n)$ and $p(n-\\lceil xs\\rceil)/p(n)\\to e^{-x}$, the conjecture gives $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$ and a vanishing share of zeros (the paper’s Theorem 1). Letting $\\gamma\\to1$, some row of $\\mathfrak S_n$ would be negative on at least $1-1/e\\approx63.21\\%$ of the classes for every large $n$, and the same holds when zero entries are left out. This would improve the best known lower bound in Other-03 from $56.0\\%$. Lean 4 proves this implication (theorem full_consequences, with PropositionTwo as a hypothesis), and also that for the $1-1/e$ bound alone it is enough to prove the comparison for some families with $\\gamma\\to1$ (maxima_of_approach).",
-"What is proved. Theorem A of the same preprint, checked in Lean 4, proves the comparison $A\\gt0$, $B/(A\\sqrt n)=16/25+o(1)$ off $o(p(n))$ columns for a related fitted family of rows with $r^2/\\sqrt n\\to16/25$, that is $\\gamma=16\\alpha/25\\approx0.8208$, which gives $1-e^{-16\\pi/(25\\sqrt6)}\\approx55.99\\%$. The paper says it does not identify those integer rows with the rows of Section 2, so this is a close cousin, not a case of the conjecture. Lean also proves the typical-column bounds of Lemma 3 for every $\\gamma$ (lemma_three) and that the rows of Section 2 exist, are unique and satisfy $r^2/\\sqrt n\\to\\gamma/\\alpha$.",
-"Status of the argument. Sections 2 to 12 of the preprint give a written argument for every $0\\lt\\gamma\\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. The argument has not been checked in Lean or by referees. The Lean estimate behind Theorem A cannot simply be reused above $\\gamma=129\\alpha/200\\approx0.827$ (formal example at $\\gamma=9/10$), which the paper notes is no counterexample.",
+"What it gives. Since $\\mathbb P(f_1\\ge j)=p(n-j)/p(n)$ and $p(n-\\lceil xs\\rceil)/p(n)\\to e^{-x}$, the comparison gives $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$ and a vanishing share of zeros (the paper’s Theorem 1). Letting $\\gamma\\to1$, the best row of $\\mathfrak S_n$ is negative on at least $1-1/e-o(1)$ of the classes, about $63.21\\%$, and the same holds when zero entries are left out. When this question was asked, the best known lower bound in Other-03 was $56.0\\%$. The Lean 4 code of that preprint already proved this implication (theorem full_consequences, with PropositionTwo as a hypothesis), and also that for the $1-1/e$ bound alone it is enough to prove the comparison for some families with $\\gamma\\to1$ (maxima_of_approach).",
+"What was proved before the solution. Theorem A of the same preprint, checked in Lean 4, proves the comparison $A\\gt0$, $B/(A\\sqrt n)=16/25+o(1)$ off $o(p(n))$ columns for a related fitted family of rows with $r^2/\\sqrt n\\to16/25$, that is $\\gamma=16\\alpha/25\\approx0.8208$, which gives $1-e^{-16\\pi/(25\\sqrt6)}\\approx55.99\\%$. The paper says it does not identify those integer rows with the rows of Section 2, so this is a close cousin, not a case of the conjecture. The same Lean code also proves the typical-column bounds of Lemma 3 for every $\\gamma$ (lemma_three) and that the rows of Section 2 exist, are unique and satisfy $r^2/\\sqrt n\\to\\gamma/\\alpha$.",
+"Status of the argument in the preprint, before the solution. Sections 2 to 12 of the preprint of 15 December 2026 give a written argument for every $0\\lt\\gamma\\lt1$, labelled “paper argument”. The paper itself treats the statement as not established: its abstract says the $1-1/e$ improvement “depends on the full comparison in Proposition 2”, and its closing section says the premise of the formal criterion that would imply it “remains open in the full parameter range”. That argument had not been checked in Lean or by referees. The Lean estimate behind Theorem A could not simply be reused above $\\gamma=129\\alpha/200\\approx0.827$ (formal example at $\\gamma=9/10$), which the paper notes is no counterexample. The later solution uses another estimate, and Lean has checked it for every $0\\lt\\gamma\\lt1$.",
 "Checked for this site. The identity $\\mathcal D\\,\\chi^\\lambda(\\mu)=f_1A-B$ was checked against the Murnaghan–Nakayama rule for every row $(H_0^{N_0},\\ldots,H_L^{N_L},1)$ and every column with $f_1\\ge1$ for $n\\le12$ ($1{,}815$ cases, all equal). For $\\lambda=(n-1,1)$ it reads $\\chi=f_1-1$. Small rows do not yet show the pattern ($A$ is often zero or negative), as expected for an asymptotic statement with no explicit threshold for $n$."
 ],
 "source": "Simon Watts, A disproof of OPAC-038 by blocks of equal parts, Zenodo preprint (15 December 2026), Proposition 2 with equations (1)–(3), Section 2 and Lemma 3",
 "checked": true,
-"caveat": "The paper states this as Proposition 2 and gives a written argument for it; this site lists it as a conjecture because the paper says the improvement to 1 − 1/e depends on it and that it remains open in the full parameter range. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the paper. Preprint, not peer reviewed."
+"caveat": "The preprint states this as Proposition 2 and gives a written argument for it, but says that it remains open in the full parameter range. So this site listed it as a conjecture until 30 December 2026. The construction of the rows is summarised here; the exact rounding rules are in Section 2 of the preprint."
 },
-"partial": {
-"open": [
-[
-"The comparison itself, for these block rows, at every dial setting between 0 and 1.",
-""
+"solution": {
+"formal": {
+"definitions": [
+"The rows $\\lambda_n$, the constant terms $A$ and $B$ and the number $r$ of long parts are those of the question."
 ],
-[
-"So nobody yet knows whether 63.2% is reached.",
-""
-]
-],
-"solved": [
-[
-"Rows that are about 56.0% negative, from a closely related family at one dial setting.",
-"Watts, 2026 preprint, checked in Lean"
-],
-[
-"If the comparison holds as the dial nears 1, then 63.2% follows.",
-"Also checked in Lean"
-]
-]
+"statement": "Theorem. Fix $0\\lt\\gamma\\lt1$. There are $\\varepsilon_n\\to0$ and a set of $(1-o(1))\\,p(n)$ columns such that for each of them a real number $\\mathcal M_f\\gt0$ satisfies $$|A-\\mathcal M_f|\\le\\varepsilon_n\\mathcal M_f,\\qquad|B-r^2A|\\le\\varepsilon_n\\sqrt n\\,\\mathcal M_f.$$ Hence $N_-(\\lambda_n)/p(n)\\to1-e^{-\\gamma}$, the share of zeros tends to $0$, and $\\liminf_n M_-(n)\\ge1-1/e$.",
+"source": "SimonRJ/lean-proofs, folder other-04: theorems Contour.AllRatios.proposition_two and OPAC038.Limit.negative_limit",
+"checked": true,
+"caveat": "Not peer reviewed. The proof is checked in Lean 4, for the exact rounding rules of Section 2. The columns left out are those of Lemma 3 and two more sets, whose shares also tend to $0$."
+}
 }
 },
 "videos": {
@@ -9321,7 +9596,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-04-problem.jpg",
 "long": {
 "id": "other-04-problem",
-"src": "/assets/long/other-04-problem.js?v=e8c9ad80d77f",
+"src": "/assets/long/other-04-problem.js?v=ee86eb0142e5",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9329,48 +9604,16 @@ window.PROBLEMS = [
 ]
 }
 },
-"partial": {
-"src": "problems/videos/other-04-partial.mp4",
-"poster": "problems/videos/other-04-partial.jpg",
+"solution": {
 "long": {
-"id": "other-04-partial",
-"src": "/assets/long/other-04-partial.js?v=52f1417969bf",
+"id": "other-04-solution",
+"src": "/assets/long/other-04-solution.js?v=50f042c86807",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
 "/assets/long/kit.js?v=e011449eb9d8"
 ]
-},
-"captions": [
-[
-0,
-"Simon Watts builds rows with a dial, γ. Turn it up and more of the row should become negative."
-],
-[
-8.5,
-"For a closely related family, the dial setting 0.82 is proved. Those rows are about 56% negative."
-],
-[
-15,
-"Turn the dial towards 1, and the share should climb to 1 − 1/e, which is about 63.2%."
-],
-[
-24,
-"The argument is a chain. Lean has checked that the rows exist, that typical columns behave, and what follows at the end."
-],
-[
-29.5,
-"One link is missing. It compares two large numbers, A and B, that together decide the sign of each entry."
-],
-[
-42,
-"Solved: 56% with related rows, and a checked proof that the missing link would give 63.2%."
-],
-[
-51,
-"Still open: the missing link itself. Without it, 63.2% is only a prediction."
-]
-]
+}
 }
 },
 "cite": {
@@ -9381,7 +9624,16 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Zenodo record read: version 1.0.0, published 15 December 2026, CC BY 4.0. Proposition 2 read in paper/main.tex of the release (SimonRJ/lean-proofs, folder opac-038)."
 },
-"solutions": []
+"solutions": [
+{
+"text": "S. Watts, Block partitions and negative character values of the symmetric group, preprint with Lean 4 source, GitHub (31 December 2026). https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
+"bibtex": "@misc{Watts2026ratio,\n  author = {Watts, Simon},\n  title = {Block partitions and negative character values of the symmetric group},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-04},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-04}\n}",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
+"pdf": "https://raw.githubusercontent.com/SimonRJ/lean-proofs/main/other-04/paper.pdf",
+"checked": true,
+"note": "Paper and Lean source in the same folder. No DOI. Not peer reviewed."
+}
+]
 }
 },
 {
@@ -9507,7 +9759,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-05-problem.jpg",
 "long": {
 "id": "other-05-problem",
-"src": "/assets/long/other-05-problem.js?v=fde822db99a1",
+"src": "/assets/long/other-05-problem.js?v=8cd2f828c032",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9714,7 +9966,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-06-problem.jpg",
 "long": {
 "id": "other-06-problem",
-"src": "/assets/long/other-06-problem.js?v=877764aa117b",
+"src": "/assets/long/other-06-problem.js?v=7dd59e574d8c",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9765,7 +10017,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-06-solution.jpg",
 "long": {
 "id": "other-06-solution",
-"src": "/assets/long/other-06-solution.js?v=326f9663ee2b",
+"src": "/assets/long/other-06-solution.js?v=3adc72633472",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9968,7 +10220,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-07-problem.jpg",
 "long": {
 "id": "other-07-problem",
-"src": "/assets/long/other-07-problem.js?v=cb287cca80f3",
+"src": "/assets/long/other-07-problem.js?v=66e91ce33f08",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10019,7 +10271,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-07-partial.jpg",
 "long": {
 "id": "other-07-partial",
-"src": "/assets/long/other-07-partial.js?v=0eaa2c138571",
+"src": "/assets/long/other-07-partial.js?v=fbd867c2b470",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10229,7 +10481,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-08-problem.jpg",
 "long": {
 "id": "other-08-problem",
-"src": "/assets/long/other-08-problem.js?v=dab1f4f9576f",
+"src": "/assets/long/other-08-problem.js?v=4f452b683a25",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10280,7 +10532,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-08-partial.jpg",
 "long": {
 "id": "other-08-partial",
-"src": "/assets/long/other-08-partial.js?v=d93fcc53fdce",
+"src": "/assets/long/other-08-partial.js?v=594ddc6f494c",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10466,7 +10718,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-09-problem.jpg",
 "long": {
 "id": "other-09-problem",
-"src": "/assets/long/other-09-problem.js?v=b793483e9c30",
+"src": "/assets/long/other-09-problem.js?v=0cbd379015a5",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10517,7 +10769,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-09-partial.jpg",
 "long": {
 "id": "other-09-partial",
-"src": "/assets/long/other-09-partial.js?v=91d38de24d31",
+"src": "/assets/long/other-09-partial.js?v=f44ef98fe9dc",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10702,7 +10954,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-10-problem.jpg",
 "long": {
 "id": "other-10-problem",
-"src": "/assets/long/other-10-problem.js?v=7b06522822fa",
+"src": "/assets/long/other-10-problem.js?v=f723159c5f26",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10753,7 +11005,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-10-partial.jpg",
 "long": {
 "id": "other-10-partial",
-"src": "/assets/long/other-10-partial.js?v=b4440379f541",
+"src": "/assets/long/other-10-partial.js?v=13f30f1c65c1",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10935,7 +11187,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-11-problem.jpg",
 "long": {
 "id": "other-11-problem",
-"src": "/assets/long/other-11-problem.js?v=8267b10607a5",
+"src": "/assets/long/other-11-problem.js?v=4433e76dceb8",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -10986,7 +11238,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-11-partial.jpg",
 "long": {
 "id": "other-11-partial",
-"src": "/assets/long/other-11-partial.js?v=0bc06a252769",
+"src": "/assets/long/other-11-partial.js?v=f233ccc82c25",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11164,7 +11416,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-12-problem.jpg",
 "long": {
 "id": "other-12-problem",
-"src": "/assets/long/other-12-problem.js?v=d9849088ef4a",
+"src": "/assets/long/other-12-problem.js?v=1512c0448d23",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11215,7 +11467,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-12-solution.jpg",
 "long": {
 "id": "other-12-solution",
-"src": "/assets/long/other-12-solution.js?v=dcf195efe99c",
+"src": "/assets/long/other-12-solution.js?v=b27f9bc3450d",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11401,7 +11653,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-13-problem.jpg",
 "long": {
 "id": "other-13-problem",
-"src": "/assets/long/other-13-problem.js?v=0fd8ddb22b14",
+"src": "/assets/long/other-13-problem.js?v=d0281f2ffaaf",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11452,7 +11704,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-13-solution.jpg",
 "long": {
 "id": "other-13-solution",
-"src": "/assets/long/other-13-solution.js?v=1d19d3c09693",
+"src": "/assets/long/other-13-solution.js?v=50c0b82abde0",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11653,7 +11905,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-14-problem.jpg",
 "long": {
 "id": "other-14-problem",
-"src": "/assets/long/other-14-problem.js?v=6f3e06a89741",
+"src": "/assets/long/other-14-problem.js?v=9e0c6fae32f3",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11704,7 +11956,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-14-partial.jpg",
 "long": {
 "id": "other-14-partial",
-"src": "/assets/long/other-14-partial.js?v=5a6be5dc037e",
+"src": "/assets/long/other-14-partial.js?v=73dd834d3b4c",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -11876,7 +12128,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-15-problem.jpg",
 "long": {
 "id": "other-15-problem",
-"src": "/assets/long/other-15-problem.js?v=46be0233ccc6",
+"src": "/assets/long/other-15-problem.js?v=20ae03d1cd50",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12048,7 +12300,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-16-problem.jpg",
 "long": {
 "id": "other-16-problem",
-"src": "/assets/long/other-16-problem.js?v=85cdfa257d90",
+"src": "/assets/long/other-16-problem.js?v=8cf2c444139a",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12224,7 +12476,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-17-problem.jpg",
 "long": {
 "id": "other-17-problem",
-"src": "/assets/long/other-17-problem.js?v=27b9c4d9dbb1",
+"src": "/assets/long/other-17-problem.js?v=f2cebb5c4c5d",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12288,8 +12540,8 @@ window.PROBLEMS = [
 "num": "18",
 "title": "Van der Waerden numbers",
 "topic": "Arithmetic progressions & Ramsey theory",
-"status": "open",
-"label": "Open",
+"status": "partial",
+"label": "Partial",
 "explain": "Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.",
 "reviewed": "2026-12-30",
 "lean": false,
@@ -12388,6 +12640,28 @@ window.PROBLEMS = [
 ],
 "source": "Van der Waerden (1927), Rabung (1979), Kouril and Paul (2008), and Campos, Fox and Schildkraut (2026)",
 "checked": true
+},
+"partial": {
+"open": [
+[
+"Two colours and seven terms. The answer is at least 3,704.",
+""
+],
+[
+"A rule for any number of colours and terms.",
+""
+]
+],
+"solved": [
+[
+"Two colours and three, four, five or six terms: 9, 35, 178 and 1,132.",
+"1,132: Kouril and Paul, 2008"
+],
+[
+"Three colours and three terms: 27.",
+""
+]
+]
 }
 },
 "videos": {
@@ -12396,7 +12670,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-18-problem.jpg",
 "long": {
 "id": "other-18-problem",
-"src": "/assets/long/other-18-problem.js?v=f27bc2de7d50",
+"src": "/assets/long/other-18-problem.js?v=7808e42c6ab5",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12441,6 +12715,17 @@ window.PROBLEMS = [
 "For seven terms we need at least 3704 numbers. What is the exact threshold?"
 ]
 ]
+},
+"partial": {
+"long": {
+"id": "other-18-partial",
+"src": "/assets/long/other-18-partial.js?v=98ccfe763e75",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
 }
 },
 "cite": {
@@ -12568,7 +12853,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-19-problem.jpg",
 "long": {
 "id": "other-19-problem",
-"src": "/assets/long/other-19-problem.js?v=aeb53e5ceae8",
+"src": "/assets/long/other-19-problem.js?v=da0114951df6",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -12626,6 +12911,175 @@ window.PROBLEMS = [
 "bibtex": "@article{Orr1947Polymer,\n  author = {Orr, W. J. C.},\n  title = {Statistical treatment of polymer solutions at infinite dilution},\n  journal = {Transactions of the Faraday Society},\n  volume = {43},\n  year = {1947},\n  pages = {12--27},\n  doi = {10.1039/TF9474300012}\n}",
 "checked": true,
 "note": "An early lattice enumeration. Nienhuis’s later exponent prediction appears in the research materials."
+},
+"solutions": []
+}
+},
+{
+"id": "Other-20",
+"set": "other",
+"num": "20",
+"title": "Which mixes of plus, zero and minus can a character table have?",
+"topic": "Characters of Sₙ",
+"status": "partial",
+"label": "Partial",
+"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Rows with some but not all zeros, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked only a part of them.",
+"reviewed": "2026-12-31",
+"lean": false,
+"leanStatus": "progress",
+"leanLabel": "In progress",
+"leanSupplement": "",
+"publication": {
+"label": "Partial results",
+"note": "Watts, 31 December 2026, published with the Lean source. It solves a part of the problem. Not peer reviewed.",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20"
+},
+"sources": [
+"https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"https://mathoverflow.net/questions/420865",
+"https://realopacblog.wordpress.com/2025/05/02/maximizing-negative-entries-in-symmetric-group-character-tables/",
+"https://arxiv.org/abs/2603.28510",
+"https://doi.org/10.5281/zenodo.25224583"
+],
+"page": "/problems/other-20.html",
+"original": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"history": {
+"posed_by": "Simon Watts",
+"posed_year": 2026,
+"solved_by": null,
+"solved_year": null,
+"checked": true,
+"note": "Posed on 31 December 2026. It joins earlier questions by Sam Hopkins, Alexander Miller and Danny Scheinerman into one. The same preprint answers a part of it"
+},
+"slots": [
+{
+"title": "Parts of the paper in Lean 4",
+"meta": "8 Lean files · In progress · Uses Other-03",
+"href": "lean/#other-20",
+"state": "available",
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20"
+}
+],
+"kind": "lean"
+},
+{
+"title": "Sign laws in the character tables of the symmetric groups: a partial answer",
+"meta": "Simon Watts · paper with the Lean source · not peer reviewed",
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-20/paper.pdf",
+"state": "available",
+"badge": "Partial result",
+"also": [
+{
+"title": "Rows with almost all entries negative (Watts, Other-03)",
+"href": "https://github.com/SimonRJ/lean-proofs/blob/main/other-03/paper.pdf"
+},
+{
+"title": "Zeros in the character table (Peluse and Soundararajan, preprint)",
+"href": "https://arxiv.org/abs/2603.28510"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Which mixes of plus, zero and minus can occur?",
+"meta": "Rows, columns and the whole character table in one triangle · The full paper with a note for every sentence and formula, and 23 pictures and activities",
+"href": "read/other-20.html",
+"state": "available",
+"badge": "Partial result",
+"kind": "explained",
+"also": []
+}
+],
+"statement": {
+"formal": {
+"definitions": [
+"The character table of $\\mathfrak S_n$ has one row for each irreducible character $\\chi^\\lambda$ and one column for each cycle type $\\mu$, where $\\lambda$ and $\\mu$ run through the partitions of $n$. Each row and each column counts once.",
+"The sign law of a finite list of real numbers is the triple $(p_+,p_0,p_-)$ of its shares of positive, zero and negative members. It is a point of the triangle $$\\Delta=\\{(p_+,p_0,p_-)\\in[0,1]^3:\\ p_++p_0+p_-=1\\}.$$",
+"Write $\\mathsf L^\\lambda$ for the sign law of the row $\\lambda$, $\\mathsf L_\\mu$ for that of the column $\\mu$, and $\\mathsf L(n)$ for that of the whole table."
+],
+"statement": "Problem. Determine the set of all limits of sign laws $\\mathsf L^{\\lambda_n}$ of rows with $\\lambda_n\\vdash n\\to\\infty$, the corresponding set for the columns, and the behaviour of $\\mathsf L(n)$ as $n\\to\\infty$.",
+"known": [
+"Rows. For every $a\\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The corner $(0,1,0)$ is a limit too. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for $G\\wr\\mathfrak S_n$ with a fixed finite group $G$. No limit with $0\\lt p_0\\lt1$ is known for rows.",
+"Columns. If $\\mu$ is odd, then $p_+=p_-$ exactly. If $\\mu$ consists of fixed cycles $\\rho$ and many fixed points, then $\\mathsf L_\\mu\\to(1-\\nu(\\rho),0,\\nu(\\rho))$. Here $\\nu(\\rho)$ is the chance that a product of correlated Gaussian numbers is negative, one for each even cycle of $\\rho$. If all cycles of $\\rho$ are odd, then $\\nu(\\rho)=0$. For a 4-cycle and a 2-cycle it is about $0.251$.",
+"The whole table. Miller and Scheinerman conjectured $p_0\\sim2/\\log n$. Peluse and Soundararajan proved that three natural classes of zeros each have this density. Computations suggest that the nonzero entries split evenly between the signs. Both statements are open."
+],
+"source": "Simon Watts, 31 December 2026, after questions by Hopkins, Miller and Scheinerman",
+"checked": true,
+"caveat": "The results on rows and columns are in a preprint that has not been peer reviewed. Lean 4 has checked the statement on odd columns, rows with every share of negative entries below 63.2%, and two rows of the alternating groups."
+},
+"partial": {
+"open": [
+[
+"Rows with some zeros but not only zeros. Not a single limit is known.",
+""
+],
+[
+"How large n must be, for example for a row that is 90% negative.",
+""
+],
+[
+"Whether a column can stay more than half negative for large n.",
+""
+],
+[
+"The whole table: an even split of the signs, and zeros like 2/log n.",
+"Conjectures; the second by Miller and Scheinerman"
+]
+],
+"solved": [
+[
+"Rows can have every split between plus and minus, with no zeros in the limit.",
+"Watts, 2026, preprint"
+],
+[
+"The same for alternating groups, the Weyl groups of types B and D, and wreath products.",
+"Watts, 2026, preprint"
+],
+[
+"One formula for the size and the sign of the entries in these rows.",
+"Watts, 2026, preprint"
+],
+[
+"Odd columns are exactly balanced. Fixed cycle types have a limit, 25.1% negative for a 4-cycle and a 2-cycle.",
+"Watts, 2026, preprint"
+]
+]
+}
+},
+"videos": {
+"problem": {
+"long": {
+"id": "other-20-problem",
+"src": "/assets/long/other-20-problem.js?v=0dc57ef832d4",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "other-20-partial",
+"src": "/assets/long/other-20-partial.js?v=0f691282b7ec",
+"kit": [
+"/assets/long/kit.css?v=8fe7ab507002",
+"/assets/films/kit.js?v=b9ea33100987",
+"/assets/long/kit.js?v=e011449eb9d8"
+]
+}
+}
+},
+"cite": {
+"original": {
+"text": "S. Watts, Sign laws in the character tables of the symmetric groups: a partial answer, preprint with Lean 4 source, GitHub (31 December 2026), Section 1.1. https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"bibtex": "@misc{Watts2026signlaws,\n  author = {Watts, Simon},\n  title = {Sign laws in the character tables of the symmetric groups: a partial answer},\n  howpublished = {GitHub, SimonRJ/lean-proofs, folder other-20},\n  note = {31 December 2026},\n  year = {2026},\n  url = {https://github.com/SimonRJ/lean-proofs/tree/main/other-20}\n}",
+"url": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"checked": true,
+"note": "The problem is stated in Section 1.1 of this preprint, which also answers a part of it. Not peer reviewed."
 },
 "solutions": []
 }

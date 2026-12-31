@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 30 December 2026) |
 | Year posed (earliest) | 1950 Foulkes; stated 1999 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-09.html) · [Film](https://simonrj.github.io/problems/videos/stanley-09-problem.mp4) |

@@ -222,125 +222,6 @@ window.LEAN_CATALOG = [
 "flagged": []
 },
 {
-"id": "OPAC-012",
-"repo": "pseudoeffective/opac012",
-"root": "",
-"copy": false,
-"status": "external",
-"slug": "opac-012",
-"title": "An alternating sum of q-factorials",
-"problemStatus": "Solved",
-"repoUrl": "https://github.com/pseudoeffective/opac012",
-"archive": "https://github.com/pseudoeffective/opac012/archive/702761202a624c540989662524792f8663241f9e.zip",
-"browse": "https://github.com/pseudoeffective/opac012/tree/702761202a624c540989662524792f8663241f9e",
-"commit": "702761202a624c540989662524792f8663241f9e",
-"scan": {
-"sorry": 0,
-"admit": 0,
-"axiom": 0,
-"native_decide": 0,
-"theorems": 101,
-"defs": 18
-},
-"toolchain": "leanprover/lean4:v4.34.1",
-"mathlib": "v4.34.1",
-"usesMathlib": true,
-"mains": [
-{
-"name": "opac012_coeffNonneg",
-"line": 45,
-"file": "lean/OPAC012/Main.lean"
-},
-{
-"name": "S_coeffNonneg",
-"line": 31,
-"file": "lean/OPAC012/Main.lean"
-},
-{
-"name": "F_coeffNonneg_of_ge",
-"line": 8,
-"file": "lean/OPAC012/Main.lean"
-}
-],
-"fileCount": 8,
-"lineCount": 1936,
-"flagged": [],
-"base": "https://raw.githubusercontent.com/pseudoeffective/opac012/702761202a624c540989662524792f8663241f9e/",
-"headline": "lean/OPAC012/Main.lean"
-},
-{
-"id": "OPAC-018",
-"slug": "opac-018",
-"title": "Squashed root polytopes never double",
-"status": "external",
-"problemStatus": "Solved",
-"repo": "Alex Chengyu Li · v1.0.0",
-"repoUrl": "https://doi.org/10.5281/zenodo.22313851",
-"root": "",
-"commit": "fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38",
-"release": "v1.0.0",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/main/lean/src/opac-018",
-"base": "/lean/src/opac-018/",
-"archive": "/lean/zips/Li_Root_Polytope_Projection_Lean4_v1.0.0.zip",
-"headline": "RootPolytopeProjections/PublicationTheorem.lean",
-"mains": [
-{
-"name": "publication_root_polytope_projection_lt_two",
-"file": "RootPolytopeProjections/PublicationTheorem.lean",
-"line": 41
-},
-{
-"name": "rootSubspace_projection_mem_smul_and_le_norm_sq_div",
-"file": "RootPolytopeProjections/ArbitraryRootSubspace.lean",
-"line": 29
-},
-{
-"name": "antidominant_mem_smul_and_le_norm_sq_div",
-"file": "RootPolytopeProjections/AntidominantGauge.lean",
-"line": 78
-},
-{
-"name": "fundamentalWeight_mem_rootPolytope_smul",
-"file": "RootPolytopeProjections/FundamentalWeightBound.lean",
-"line": 139
-},
-{
-"name": "inner_dualBasis_nonneg_of_pairwise_inner_nonpos",
-"file": "RootPolytopeProjections/DualBasisNonnegative.lean",
-"line": 24
-},
-{
-"name": "weighted_linear_le_quadratic",
-"file": "RootPolytopeProjections/CoreInequality.lean",
-"line": 16
-},
-{
-"name": "mem_smul_of_mem_smul_of_nonneg_le",
-"file": "RootPolytopeProjections/PublicationTheorem.lean",
-"line": 19
-},
-{
-"name": "rootSubspace_projection_gauge_lt_two",
-"file": "RootPolytopeProjections/ArbitraryRootSubspace.lean",
-"line": 140
-}
-],
-"toolchain": "leanprover/lean4:v4.32.0-rc1",
-"mathlib": "6f6d267d6dab",
-"lead": "Alex Chengyu Li proves that one scale factor below two covers the projections of all points in the root polytope.",
-"scan": {
-"sorry": 0,
-"admit": 0,
-"axiom": 0,
-"native_decide": 0,
-"theorems": 138,
-"defs": 47
-},
-"fileCount": 29,
-"lineCount": 4298,
-"flagged": []
-},
-{
 "id": "OPAC-021",
 "repo": "SimonRJ/lean-proofs",
 "folder": "opac-021",
@@ -1168,52 +1049,87 @@ window.LEAN_CATALOG = [
 "repo": "SimonRJ/lean-proofs",
 "folder": "other-02",
 "root": "other-02/lean",
-"headline": "Other02/Main.lean",
+"headline": "Other02/Final.lean",
 "check": "CheckAll.lean",
-"status": "conditional",
+"status": "full",
 "slug": "other-02",
 "title": "How many Miura-ori patterns allow exactly 8 flips?",
 "problemStatus": "Solved",
 "repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/other-02",
-"browse": "https://github.com/SimonRJ/lean-proofs/tree/44ffc97babacf77b3827ab1995ebd2e1e41756ee/other-02/lean",
+"browse": "https://github.com/SimonRJ/lean-proofs/tree/21111b76e0bdea6a86f7ff6a81c2b8e998c055cf/other-02/lean",
 "base": "src/other-02/",
-"commit": "44ffc97babacf77b3827ab1995ebd2e1e41756ee",
+"commit": "21111b76e0bdea6a86f7ff6a81c2b8e998c055cf",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 49,
-"defs": 31
+"theorems": 419,
+"defs": 160
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
 "usesMathlib": true,
 "mains": [
 {
+"name": "Miura8.degree_eight",
+"file": "Other02/Final.lean",
+"line": 155
+},
+{
+"name": "Miura8.aggregate_eight",
+"file": "Other02/Final.lean",
+"line": 165
+},
+{
+"name": "Miura8.E8_formula",
+"file": "Other02/Final.lean",
+"line": 52
+},
+{
+"name": "Miura8.guptaInputs",
+"file": "Other02/Final.lean",
+"line": 88
+},
+{
+"name": "Miura8.transferTables",
+"file": "Other02/Final.lean",
+"line": 104
+},
+{
+"name": "Miura8.Ecount_growth",
+"file": "Other02/Inputs.lean",
+"line": 232
+},
+{
+"name": "Miura8.DP.v9_8",
+"file": "Other02/Tables10.lean",
+"line": 26
+},
+{
 "name": "Miura8.degree_eight_remainder_bound",
 "file": "Other02/Main.lean",
-"line": 463
+"line": 466
 },
 {
 "name": "Miura8.remainder_bound",
 "file": "Other02/Main.lean",
-"line": 370
+"line": 372
 },
 {
 "name": "Miura8.aggregate_degree_five",
 "file": "Other02/Main.lean",
-"line": 487
+"line": 490
 },
 {
 "name": "Miura8.E8_eq_p8hat",
 "file": "Other02/Main.lean",
-"line": 216
+"line": 218
 },
 {
 "name": "Miura8.six_row_unique",
 "file": "Other02/Main.lean",
-"line": 183
+"line": 185
 },
 {
 "name": "Miura8.bivariate_low_degree",
@@ -1236,10 +1152,314 @@ window.LEAN_CATALOG = [
 "line": 226
 }
 ],
-"zip": "zips/other-02-f73d9e9.zip",
-"zipBytes": 20148,
-"fileCount": 5,
-"lineCount": 989,
+"zip": "zips/other-02-21111b7.zip",
+"zipBytes": 71525,
+"fileCount": 19,
+"lineCount": 5107,
+"flagged": []
+},
+{
+"id": "Other-03",
+"repo": "SimonRJ/lean-proofs",
+"folder": "other-03",
+"root": "other-03",
+"headline": "Hopkins/ContourPattern.lean",
+"check": "CheckAll.lean",
+"status": "full",
+"dependsOn": "Other-04",
+"slug": "other-03",
+"title": "How negative, or how zero, can a row of the character table be?",
+"problemStatus": "Solved",
+"repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/other-03",
+"browse": "https://github.com/SimonRJ/lean-proofs/tree/2e50acd0dc29b3677b42c7088ff870e866aceaf6/other-03",
+"base": "src/other-03/",
+"commit": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 1337,
+"defs": 407
+},
+"toolchain": "leanprover/lean4:v4.19.0",
+"mathlib": "v4.19.0",
+"usesMathlib": true,
+"mains": [
+{
+"name": "Hopkins.Standard.negative",
+"file": "Hopkins/Standard.lean",
+"line": 27
+},
+{
+"name": "Hopkins.Standard.vanishing",
+"file": "Hopkins/Standard.lean",
+"line": 51
+},
+{
+"name": "Hopkins.trace_limit",
+"file": "Hopkins/ContourPattern.lean",
+"line": 538
+},
+{
+"name": "Hopkins.trace_supremum",
+"file": "Hopkins/ContourPattern.lean",
+"line": 544
+},
+{
+"name": "Hopkins.trace_exceeds",
+"file": "Hopkins/ContourPattern.lean",
+"line": 541
+},
+{
+"name": "Hopkins.pattern_estimate",
+"file": "Hopkins/ContourPattern.lean",
+"line": 486
+},
+{
+"name": "Hopkins.Zeros.maximum_limit",
+"file": "ZTrace.lean",
+"line": 80
+}
+],
+"zip": "zips/other-03-2e50acd.zip",
+"zipBytes": 2862198,
+"fileCount": 250,
+"lineCount": 25865,
+"flagged": []
+},
+{
+"id": "Other-04",
+"repo": "SimonRJ/lean-proofs",
+"folder": "other-04",
+"root": "other-04",
+"headline": "Contour/Consequences.lean",
+"check": "CheckAll.lean",
+"status": "full",
+"dependsOn": "OPAC-038",
+"slug": "other-04",
+"title": "Do Watts’ block rows reach 1 − 1/e negative?",
+"problemStatus": "Solved",
+"repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/other-04",
+"browse": "https://github.com/SimonRJ/lean-proofs/tree/2e50acd0dc29b3677b42c7088ff870e866aceaf6/other-04",
+"base": "src/other-04/",
+"commit": "2e50acd0dc29b3677b42c7088ff870e866aceaf6",
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 2467,
+"defs": 1028
+},
+"toolchain": "leanprover/lean4:v4.19.0",
+"mathlib": "v4.19.0",
+"usesMathlib": true,
+"mains": [
+{
+"name": "Contour.AllRatios.proposition_two",
+"file": "Contour/AllRatios.lean",
+"line": 281
+},
+{
+"name": "OPAC038.Limit.comparison_every_ratio",
+"file": "Contour/Consequences.lean",
+"line": 13
+},
+{
+"name": "OPAC038.Limit.negative_limit",
+"file": "Contour/Consequences.lean",
+"line": 18
+},
+{
+"name": "OPAC038.Limit.zero_limit",
+"file": "Contour/Consequences.lean",
+"line": 24
+},
+{
+"name": "OPAC038.Limit.maximum_bound",
+"file": "Contour/Consequences.lean",
+"line": 30
+}
+],
+"zip": "zips/other-04-2e50acd.zip",
+"zipBytes": 2376965,
+"fileCount": 439,
+"lineCount": 48951,
+"flagged": []
+},
+{
+"id": "Other-20",
+"repo": "SimonRJ/lean-proofs",
+"folder": "other-20",
+"root": "other-20",
+"headline": "SignLaws/Edge.lean",
+"check": "CheckAll.lean",
+"status": "progress",
+"dependsOn": "Other-03",
+"slug": "other-20",
+"title": "Which mixes of plus, zero and minus can a character table have?",
+"problemStatus": "Partial",
+"repoUrl": "https://github.com/SimonRJ/lean-proofs/tree/main/other-20",
+"browse": "https://github.com/SimonRJ/lean-proofs/tree/cc8384679a7517ceec5505f6903599525211f237/other-20",
+"base": "src/other-20/",
+"commit": "cc8384679a7517ceec5505f6903599525211f237",
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 36,
+"defs": 23
+},
+"toolchain": "leanprover/lean4:v4.19.0",
+"mathlib": "v4.19.0",
+"usesMathlib": true,
+"mains": [
+{
+"name": "SignLaws.odd_column",
+"file": "SignLaws/Balance.lean",
+"line": 82
+},
+{
+"name": "SignLaws.alternating_negative",
+"file": "SignLaws/Alternating.lean",
+"line": 64
+},
+{
+"name": "SignLaws.alternating_vanishing",
+"file": "SignLaws/Alternating.lean",
+"line": 107
+},
+{
+"name": "SignLaws.edge",
+"file": "SignLaws/Edge.lean",
+"line": 20
+}
+],
+"zip": "zips/other-20-cc83846.zip",
+"zipBytes": 2881356,
+"fileCount": 8,
+"lineCount": 912,
+"flagged": []
+},
+{
+"id": "OPAC-012",
+"repo": "pseudoeffective/opac012",
+"root": "",
+"copy": false,
+"status": "external",
+"slug": "opac-012",
+"title": "An alternating sum of q-factorials",
+"problemStatus": "Solved",
+"repoUrl": "https://github.com/pseudoeffective/opac012",
+"archive": "https://github.com/pseudoeffective/opac012/archive/702761202a624c540989662524792f8663241f9e.zip",
+"browse": "https://github.com/pseudoeffective/opac012/tree/702761202a624c540989662524792f8663241f9e",
+"commit": "702761202a624c540989662524792f8663241f9e",
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 101,
+"defs": 18
+},
+"toolchain": "leanprover/lean4:v4.34.1",
+"mathlib": "v4.34.1",
+"usesMathlib": true,
+"mains": [
+{
+"name": "opac012_coeffNonneg",
+"line": 45,
+"file": "lean/OPAC012/Main.lean"
+},
+{
+"name": "S_coeffNonneg",
+"line": 31,
+"file": "lean/OPAC012/Main.lean"
+},
+{
+"name": "F_coeffNonneg_of_ge",
+"line": 8,
+"file": "lean/OPAC012/Main.lean"
+}
+],
+"fileCount": 8,
+"lineCount": 1936,
+"flagged": [],
+"base": "https://raw.githubusercontent.com/pseudoeffective/opac012/702761202a624c540989662524792f8663241f9e/",
+"headline": "lean/OPAC012/Main.lean"
+},
+{
+"id": "OPAC-018",
+"slug": "opac-018",
+"title": "Squashed root polytopes never double",
+"status": "external",
+"problemStatus": "Solved",
+"repo": "Alex Chengyu Li · v1.0.0",
+"repoUrl": "https://doi.org/10.5281/zenodo.22313851",
+"root": "",
+"commit": "fdda2ac67da20bd4fd7d8e775cdd1d85185179002b316371316e8eb7d780cf38",
+"release": "v1.0.0",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/main/lean/src/opac-018",
+"base": "/lean/src/opac-018/",
+"archive": "/lean/zips/Li_Root_Polytope_Projection_Lean4_v1.0.0.zip",
+"headline": "RootPolytopeProjections/PublicationTheorem.lean",
+"mains": [
+{
+"name": "publication_root_polytope_projection_lt_two",
+"file": "RootPolytopeProjections/PublicationTheorem.lean",
+"line": 41
+},
+{
+"name": "rootSubspace_projection_mem_smul_and_le_norm_sq_div",
+"file": "RootPolytopeProjections/ArbitraryRootSubspace.lean",
+"line": 29
+},
+{
+"name": "antidominant_mem_smul_and_le_norm_sq_div",
+"file": "RootPolytopeProjections/AntidominantGauge.lean",
+"line": 78
+},
+{
+"name": "fundamentalWeight_mem_rootPolytope_smul",
+"file": "RootPolytopeProjections/FundamentalWeightBound.lean",
+"line": 139
+},
+{
+"name": "inner_dualBasis_nonneg_of_pairwise_inner_nonpos",
+"file": "RootPolytopeProjections/DualBasisNonnegative.lean",
+"line": 24
+},
+{
+"name": "weighted_linear_le_quadratic",
+"file": "RootPolytopeProjections/CoreInequality.lean",
+"line": 16
+},
+{
+"name": "mem_smul_of_mem_smul_of_nonneg_le",
+"file": "RootPolytopeProjections/PublicationTheorem.lean",
+"line": 19
+},
+{
+"name": "rootSubspace_projection_gauge_lt_two",
+"file": "RootPolytopeProjections/ArbitraryRootSubspace.lean",
+"line": 140
+}
+],
+"toolchain": "leanprover/lean4:v4.32.0-rc1",
+"mathlib": "6f6d267d6dab",
+"lead": "Alex Chengyu Li proves that one scale factor below two covers the projections of all points in the root polytope.",
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 138,
+"defs": 47
+},
+"fileCount": 29,
+"lineCount": 4298,
 "flagged": []
 },
 {
@@ -1249,7 +1469,7 @@ window.LEAN_CATALOG = [
 "status": "external",
 "repo": "sheilman77/one_third_two_thirds_formal",
 "commit": "2653622556af6971f11ee0e3304bd5c648eef38e",
-"problemStatus": "Proof proposed",
+"problemStatus": "Proposed",
 "repoUrl": "https://github.com/sheilman77/one_third_two_thirds_formal",
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "",
@@ -2515,7 +2735,7 @@ window.LEAN_CATALOG = [
 "slug": "other-18",
 "repo": "openai/math",
 "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
-"problemStatus": "Open",
+"problemStatus": "Partial",
 "repoUrl": "https://github.com/openai/math",
 "toolchain": "",
 "mathlib": "",

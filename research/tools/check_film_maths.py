@@ -120,6 +120,15 @@ def _(f):
     for n in range(4, 31): assert any(all(h % 4 for h in hooks(l)) for l in parts(n))      # a shape with no strip of 4 for every size
     for n, v in f['with4']: assert abs(v-(1-ways(n, lambda k: k % 4)/ways(n))) < 1e-12
     assert abs(f['limit']-(1-math.exp(-16*math.pi/(25*math.sqrt(6))))) < 1e-12 and int(f['limit']*1e4) == 5599
+    def sign_of(L, a):        # the entry's sign is that of h_(L-1) at the pair of mirror points times h_(L-3) at three points above and three below
+        w = [complex(math.cos(a), math.sin(a)), complex(math.cos(a), -math.sin(a))]
+        def h(d, pts):
+            c = [1]+[0]*d
+            for z in pts:
+                for i in range(1, d+1): c[i] += z*c[i-1]
+            return c[d].real
+        return h(L-1, w)*h(L-3, w*3)
+    for L, v in f['waves']: assert abs(v-sum(sign_of(L, (i+.5)*math.pi/300) < 0 for i in range(300))/300) < 1e-9
 
 @check('other-04')
 def _(f):
@@ -225,6 +234,14 @@ def _(f):
         walks = {w+(p,) for w in walks for p in ((w[-1][0]+a, w[-1][1]+b) for a, b in ((0, 1), (0, -1), (1, 0), (-1, 0))) if p not in w}; n.append(len(walks))
         if _k == 2: assert sum(abs(w[3][0])+abs(w[3][1]) == 1 for w in walks) == f['loops'] == 8
     assert n == f['counts'] and f['four'] == 100 and len({tuple(p) for p in f['long']}) == len(f['long']) == 21 and all(abs(a[0]-b[0])+abs(a[1]-b[1]) == 1 for a, b in zip(f['long'], f['long'][1:]))
+
+@check('other-20')
+def _(f):
+    P = list(parts(4)); assert f['table'] == [[chi(l, tuple(m)) for m in f['cols']] for l in P] and sorted(map(tuple, f['cols'])) == sorted(P)
+    law = lambda r: [sum(v > 0 for v in r), sum(v == 0 for v in r), sum(v < 0 for v in r)]
+    assert f['rows4'] == [law(r) for r in f['table']] and f['rows4'][1] == [2, 1, 2]
+    Q = list(parts(6)); T = [[chi(l, m) for m in Q] for l in Q]; assert f['rows6'] == [law(r) for r in T] and f['cols6'] == [law(c) for c in zip(*T)] and len(Q) == 11
+    assert f['odd6'] == [sum(k-1 for k in m) % 2 == 1 for m in Q] and all(a == c for (a, _, c), o in zip(f['cols6'], f['odd6']) if o)
 
 # ---------------------------------------------------------------- scores of partitions
 def rank(l): return l[0]-len(l)

@@ -6,7 +6,7 @@ GitHub Pages serves the root of main. The generated HTML and JavaScript are comm
 
 ## Research programme
 
-The catalogue covers 88 distinct problems. It has 38 OPAC entries, 25 from Richard Stanley’s list, 19 in [Other problems](https://simonrj.github.io/problems/?set=other) and the six conjectures of [Simon’s Six](https://simonrj.github.io/simons-six/), which are listed as open. All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
+The catalogue covers 89 distinct problems. It has 38 OPAC entries, 25 from Richard Stanley’s list, 20 in [Other problems](https://simonrj.github.io/problems/?set=other) and the six conjectures of [Simon’s Six](https://simonrj.github.io/simons-six/), which are listed as open. All contributors appear under the same criteria. Each record connects the problem statement and short film with the available research, citation data and formalisation. It gives separate assessments for the mathematical question, the formal proof and the publication record.
 
 The [research folders](research/README.md) give every problem its own working folder: `research/opac/opac-001/` to `opac-038/`, `research/stanley/stanley-01/` to `stanley-25/` and `research/other/other-01/` to `other-19/`. Each folder has a status card, plus a `project/` folder once work exists.
 
@@ -47,7 +47,7 @@ The Explained Papers tab opens the first explained paper beside the list of the 
 
 ## Annotated papers and reuse
 
-[Rights and credits](rights/index.html) records the edition or guide for all 64 reader routes, and source and licence details for the Lean projects. The catalogue build preserves reviewed editions. To add an edition, verify the rights for that exact version and any third-party figures, include author, source, licence and change notices, and update the register. The native reader only imports reviewed arXiv versions. Otherwise publish original commentary with an ordinary source link. Do not regenerate local transcripts from unlicensed sources.
+[Rights and credits](rights/index.html) records the edition or guide for all reader routes, and source and licence details for the Lean projects. The catalogue build preserves reviewed editions. To add an edition, verify the rights for that exact version and any third-party figures, include author, source, licence and change notices, and update the register. The native reader only imports reviewed arXiv versions. Otherwise publish original commentary with an ordinary source link. Do not regenerate local transcripts from unlicensed sources.
 
 `python3 research/tools/full_editions.py` rebuilds the full-text readers listed in that file. Papers with a local transcript were converted from the published LaTeX or set from the published PDF, and every word was compared with the PDF. Their numbered notes are in `research/tools/annotations/`. Other-15 and Other-16 are ShareAlike editions, and Other-16 is limited to non-commercial use.
 
@@ -68,7 +68,7 @@ The Lean page opens upstream sources directly for OPAC-012, Other-05, Other-09, 
 
 ## Reading the status labels
 
-The [register](problems/register.csv) records the mathematical assessment, evidence links and review date alongside the separate Lean 4 project status. The older guide assessment remains in its own column. Mathematical judgments cover the question as phrased on each problem. Solved counts include disproofs and full solutions reported in the cited literature, including manuscripts and preprints. An open problem can have partial results. A proposed proof or an announced result is shown separately if the evidence for a resolution is inconclusive.
+The [register](problems/register.csv) records the mathematical assessment, evidence links and review date alongside the separate Lean 4 project status. The older guide assessment remains in its own column. Mathematical judgments cover the question as phrased on each problem. Solved counts include disproofs and full solutions reported in the cited literature, including manuscripts and preprints. **Open · partial** (shown as partly solved) means that a whole family of the cases a question asks about, or some of the exact values it asks for, has been proved since the question was posed. Bounds, computer tests and cases that the question already lists as known do not count, so a problem marked open can still have partial results in its publication record. Each partly solved problem needs an entry in [partial-results.json](problems/partial-results.json), and its overview film ends with what is left. A proposed proof or an announced result is shown separately if the evidence for a resolution is inconclusive.
 
 ## Maintenance
 
@@ -120,7 +120,7 @@ The site build also runs discovery.py and share_cards.py. Install Pillow and the
 
 ### Simon’s Six
 
-[Simon’s Six](https://simonrj.github.io/simons-six/) has its own index and literature review. Its problems count towards the 88 in the catalogue and are listed there as open, but they are not in problems/register.csv. Update research/tools/six_text.py and simons-six/lab.js, then run the following from the repository root with Python 3 and Node.js.
+[Simon’s Six](https://simonrj.github.io/simons-six/) has its own index and literature review. Its problems count towards the 89 in the catalogue and are listed there as open, but they are not in problems/register.csv. Update research/tools/six_text.py and simons-six/lab.js, then run the following from the repository root with Python 3 and Node.js.
 
 ```sh
 node research/tools/test_six.js
@@ -137,7 +137,7 @@ Each problem page has a Cite section, built by the same script along with simons
 A film shows a problem and then its solution. For a partly solved problem it shows what is known and what is left to do, and for an open one it says that there is no solution yet. The films are drawn live from calculated numbers, so there are no video files.
 
 - `assets/films/kit.js` holds the drawing kit and the player. `list.js` is the list of all films, written by `stamp_films.py`. Every other file in `assets/films/` is one film, named after its problem.
-- The overview page shows the film on the left and the problems to choose from on the right, or below it on a phone. There is a tab for each collection, and a numbered circle for every film. Green means solved or disproved, orange partly solved, no colour open, and a dashed edge a proof that is not yet confirmed. It loads a film only when it is chosen. OPAC-001 opens first and starts to play by itself. The films follow each other until a visitor uses a control, and they wait for a press on Play when the visitor’s device asks for reduced motion. `assets/play.js` does this, and `assets/play.css` holds the styles.
+- The overview page shows the film on the left and the problems to choose from on the right, or below it on a phone. There is a tab for each collection, and a numbered circle for every film. Green means solved or disproved, orange partly solved, no colour open, and a dashed edge a proof that is not yet confirmed. The dots in the problem list (`.s-…` in `assets/workspace.css`) use the same four looks, so change both together. It loads a film only when it is chosen. OPAC-001 opens first and starts to play by itself. The films follow each other until a visitor uses a control, and they wait for a press on Play when the visitor’s device asks for reduced motion. `assets/play.js` does this, and `assets/play.css` holds the styles.
 - Simon’s Six are `ss-01.js` to `ss-06.js`. They are not in the register, so `stamp_films.py` takes their pages from `six_text.py` and lists them as open. If one is solved, change its status there and in `check_films.js`.
 - To open the overview page on one film, add its problem to the address, as in `?play=opac-006`. Add `&t=12` to stop it at 12 seconds.
 - The problem pages do not show the films yet. `FILMS_ON_PROBLEM_PAGES` in `research/tools/library_pages.py` turns that on.
