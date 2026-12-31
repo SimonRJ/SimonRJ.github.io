@@ -234,7 +234,7 @@ def main():
     counts = Counter(r["Mathematical status"] for r in rows)
     order = ["Solved", "Solved, with a gap in the proof", "Disproved", "Announced", "Proof proposed", "Open · partial", "Open"]
     summary = " · ".join(f"{counts[k]} {k.lower().replace(' · partial', ' with partial results')}" for k in order if counts[k])
-    index = [f"{len(rows)} problems in {len(listings)} listings: {summary}. "
+    index = [f"The {len(rows)} problems from OPAC, Stanley and other sources: {summary}. "
              "The status, its sources and the review date come from [`problems/register.csv`](problems/register.csv).", "",
              "### OPAC", ""] + table("OPAC") + ["", "### Stanley", ""] + table("Stanley") + ["", "### Other", ""] + table("Other")
     readme = ROOT / "README.md"

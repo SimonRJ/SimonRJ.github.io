@@ -11,7 +11,7 @@ The source of [simonrj.github.io](https://simonrj.github.io/) and of all the wor
 The library covers 89 problems: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC), 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), 20 others and the six conjectures of [Simon’s Six](simons-six/), which are open and have a folder of their own.
 
 <!-- table: written by research/tools/build.py -->
-83 problems in 83 listings: 33 solved · 1 solved, with a gap in the proof · 5 disproved · 1 announced · 2 proof proposed · 23 open with partial results · 18 open. The status, its sources and the review date come from [`problems/register.csv`](problems/register.csv).
+The 83 problems from OPAC, Stanley and other sources: 33 solved · 1 solved, with a gap in the proof · 5 disproved · 1 announced · 2 proof proposed · 23 open with partial results · 18 open. The status, its sources and the review date come from [`problems/register.csv`](problems/register.csv).
 
 ### OPAC
 
