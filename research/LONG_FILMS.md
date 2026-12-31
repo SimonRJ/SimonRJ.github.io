@@ -1,6 +1,6 @@
 # How to make the long films
 
-Each problem page has a film of the problem, and one of its solution or of its partial solution. The five-minute films are drawn live in the browser from `assets/long/<id>-problem.js`, `<id>-partial.js` and `<id>-solution.js`. As soon as such a file exists the page shows it in place of the old MP4. **`opac-001-problem.js` and `opac-001-solution.js` are the approved models. Watch them and read them first; match their pace, look and depth.**
+Each problem page has a film of the problem, and one of its solution or of its partial solution. The five-minute films are drawn live in the browser from `assets/long/<id>-problem.js`, `<id>-partial.js` and `<id>-solution.js`. As soon as such a file exists the page shows it in place of the old MP4. **`other-20-problem.js`, `other-20-partial.js` and `ss-01-problem.js` are the approved models since 31 December 2026. Watch them and read them first; match their pace, look and depth.**
 
 ## Who makes which
 
@@ -24,9 +24,23 @@ Touch only your own films and their check files. Do not edit the shared files (`
 - Text stands inside the picture next to what it explains. Never a caption along the bottom. Notes come and go, and move, as the picture changes. Use arrows (`to`), `g.glow`, `g.halo` and `g.span` to point.
 - Plain words and short sentences. The viewer is clever but new to the topic. No jargon without a picture. No hype.
 
+## The look since 31 December 2026: the dark stage
+
+Simon saw the two new films of Other-20 and made them the standard for every video: “Same style, same colours, same everything.” All long films are being rebuilt in this look, Simon’s Six first. A film without `night: true` is in the old look and still has to be redone.
+
+- **`night: true` and the whole stage.** The picture fills all of the 640 × 430 units. Never an animation on the left with boxes of text on the right.
+- **Short notes without boxes**, set in the picture beside the thing they are about: a formula or one short sentence, with a curved arrow (`to`, `bend`) where it helps. They float in and leave when the picture moves on. Put a heading of one line at the top or the bottom.
+- **More mathematics.** Every object gets its symbol in KaTeX, in the same colour as in the picture.
+- **One set of colours, from `K.night`:** `UP` green for plus, `LOW` amber for minus, `NIL` blue for zero, `SUN` for what matters now, `HOT` for danger or a second line, `VIO` and `SKY` for more things to tell apart, `INK`, `SOFT` and `DIM` for text and thin lines.
+- **Depth and light.** Glowing dots (`orb`), glowing lines that draw themselves (`beam`), coins that turn (`coin`), blocks, sheets and tables lying in space (`blocks`, `sheet`, `lying`), pictures made of single dots (`pic`, `put`, `signPic`). A slow turn of the camera keeps a picture in space alive.
+- **Never show a limit as reached.** A curve that comes close stays short of the line.
+- Notes are made with `K.night.T(g, s, from, until, x, y, words, {size, w, tone, to, bend})`, and `K.night.film([...])` round the scenes lets each one fade out.
+
+The rules below still hold.
+
 ## The standard since 24 December 2026: show it happening
 
-Simon compared the films and found most of them far below OPAC-001: a simple picture on the left, boxes of text on the right, scene after scene. He was right. **Every film is being rebuilt.** `opac-038-problem.js` and `opac-038-solution.js` are the second pair of models.
+Simon compared the films and found most of them far below OPAC-001: a simple picture on the left, boxes of text on the right, scene after scene. He was right. **Every film is being rebuilt.**
 
 1. **The mathematics happens on the screen.** Squares fly off, strips creep along an edge, loads tip a balance, dots fall into place, a limit slides. Before you write a scene, finish this sentence: “The viewer sees … turn into …”. If you can't, the scene is a slide.
 2. **No scene of text alone.** History, “why is it hard” and “how sure is this” need a picture that moves as well.
