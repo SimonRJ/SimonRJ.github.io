@@ -25,7 +25,7 @@ theorem high_at_centre (p : PreparedColumn a f R) (U : Fields a R) (x : Circles 
     let c := p.actualFrame U x hR hf reg hx
     c.actual (index a.u) f a.x ≤
       exp (highBill (a:=a) c -
-       ((farSet a.M (g.frameX x) (g.frameI x)).card:ℝ)*rt a.M/(112589990684262400*N a)) *
+       ((farSet a.M (g.frameX x) (g.frameI x)).card:ℝ)*rt a.M/(112589990684262400*(col:ℝ)^4*N a)) *
         c.reference (index a.u) f a.x := by
   intro g c
   let b := (farSet a.M (g.frameX x) (g.frameI x)).card
@@ -39,8 +39,11 @@ theorem high_at_centre (p : PreparedColumn a f R) (U : Fields a R) (x : Circles 
     refine (high_given a c hf reg large size fc).trans ?_
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (sub_le_sub_left ?_ _)) (c.ref_nn _ _ _)
     have hn : 0 < N a := by unfold N Saddle.startBlock; positivity
+    have cp := col_pos
+    have c4 := pow_le_pow_right₀ col_one (by decide : 2 ≤ 4)
+    have c2 := sq_nonneg (col:ℝ)
     exact div_le_div_of_nonneg_left (by positivity) (by positivity)
-      (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg (N a)))
+      (mul_le_mul_of_nonneg_right (by linarith only [c4,c2]) (Nat.cast_nonneg (N a)))
   · obtain ⟨w,hI⟩ := g.frame_wide x hx n
     rw [e] at w
     refine ChartCap.high_wide c hf reg large size w hI ?_ ?_ b
@@ -59,7 +62,7 @@ theorem frame_high_actual_far (R : ℝ) (hR : 10^15 ≤ R) :
         (p.safe.widths.geom U).FrameRegular x →
         let g := p.safe.widths.geom U
         p.highActual U x ≤ exp (p.frameCost U x -
-          ((farSet a.M (g.frameX x) (g.frameI x)).card:ℝ)*rt a.M/(112589990684262400*N a)) *
+          ((farSet a.M (g.frameX x) (g.frameI x)).card:ℝ)*rt a.M/(112589990684262400*(col:ℝ)^4*N a)) *
           p.highReference U x := by
   obtain ⟨m,hm⟩ := top_factor_window hR
   refine ⟨m,?_⟩
@@ -72,13 +75,14 @@ theorem frame_high_actual_far (R : ℝ) (hR : 10^15 ≤ R) :
   have rt_mp := rt_pos mp
   have np : 0 < N a := by unfold N Saddle.startBlock; positivity
   have pos := topMoment_pos hf reg
+  have cp := col_pos
   have hp : 0 < radius a.M 1 := by unfold radius Saddle.startBlock; positivity
   have ht : 0 < topTau a f := by unfold topTau; positivity
   have z := reprice_pairs c.X c.s c.a c.I ht hp (radius_to_topTau hf reg)
   have goal : scaledPairs (topTau a f) c.X c.s c.a c.I *
         topWeight (index a.u) (standard a.M) f a.x c.X c.s c.a c.A ≤
       exp (1/(rt a.M) - (c.m:ℝ)*N a*R^2/45035996273704960 -
-        (b:ℝ)*rt a.M/(112589990684262400*N a)) * c.reference (index a.u) f a.x := by
+        (b:ℝ)*rt a.M/(112589990684262400*(col:ℝ)^4*N a)) * c.reference (index a.u) f a.x := by
     refine (mul_le_mul_of_nonneg_right z (topWeight_nonneg _ _ _ _ _ _ _ _)).trans ?_
     rw [mul_assoc]
     refine (mul_le_mul_of_nonneg_left q (exp_pos _).le).trans ?_
@@ -87,7 +91,7 @@ theorem frame_high_actual_far (R : ℝ) (hR : 10^15 ≤ R) :
     have t := mul_le_mul_of_nonneg_left (high_loss_coefficient hR lo)
         (show 0 ≤ (c.m:ℝ)*Saddle.startBlock a.M by positivity)
     change 2048 * (c.Iᶜ.card:ℝ) * Saddle.startBlock a.M +
-        (highBill (a:=a) c - (b:ℝ)*rt a.M/(112589990684262400*N a)) ≤ _
+        (highBill (a:=a) c - (b:ℝ)*rt a.M/(112589990684262400*(col:ℝ)^4*N a)) ≤ _
     unfold highBill N Frame.m
     unfold Frame.m at t
     linarith only [t]

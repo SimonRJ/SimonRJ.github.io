@@ -14,10 +14,10 @@ noncomputable section
 namespace Hopkins
 open MeasureTheory Filter
 
-def incBad (M : ℕ) (ζ : ℂ) : Set (ℕ → ℝ) :=
+def incBad [Palette] (M : ℕ) (ζ : ℂ) : Set (ℕ → ℝ) :=
   {ω | ∀ i : Fin 40, |pointInc (freqNode M ζ i) (freqBase M ζ) ω| ≤ 1/(M:ℝ)^12}
 
-theorem angular_mesh {K : ℝ} (hK : 0 ≤ K)
+theorem angular_mesh [Palette] {K : ℝ} (hK : 0 ≤ K)
     (hbox : ∀ᶠ M : ℕ in atTop, ∀ ζ : ℂ, ‖ζ‖ = 1 → model.real (incBad M ζ) ≤ K/(M:ℝ)^40) :
     ∀ᵐ ω ∂model, ∀ᶠ j : ℕ in atTop, let M := (2:ℕ)^j
       ∀ z : ℂ, ‖z‖ = 1 - 2/(M:ℝ)^20 → ∃ ζ : ℂ, ‖ζ‖ = 1 ∧

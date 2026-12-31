@@ -74,7 +74,7 @@ def separation (c : Fin r → ℝ) (z : Fin r → Chord.Circle) (s : ℕ) :=
   ∑ i, ∑ j, c i*c j*(level s (phase z i j).val)^2
 
 theorem total_loss (g : Estimates d f) (c : Fin r → ℝ) (hc : ∀ i, 0 ≤ c i)
-    (z : Fin r → Chord.Circle) (s : ℕ) (lo : 2^d ≤ s) (hi : s ≤ scale d) :
+    (z : Fin r → Chord.Circle) (s : ℕ) (lo : 2^d ≤ s) (hi : col*s ≤ scale d) :
     amp*scale d*separation c z s ≤
       131072 * ∑ k ∈ Finset.Ico (2*s) (4*s), (f k:ℝ)*loss c z k := by
   have e : (∑ k ∈ Finset.Ico (2*s) (4*s), (f k:ℝ)*loss c z k) =
@@ -103,7 +103,7 @@ theorem total_loss (g : Estimates d f) (c : Fin r → ℝ) (hc : ∀ i, 0 ≤ c 
 /-- A bound on the full product over a frequency band. This makes no
     small-angle assumption, and no logarithm of a vanishing sum is taken. -/
 theorem band_product (g : Estimates d f) (c : Fin r → ℝ) (hc : ∀ i, 0 ≤ c i)
-    (z : Fin r → Chord.Circle) (s : ℕ) (lo : 2^d ≤ s) (hi : s ≤ scale d)
+    (z : Fin r → Chord.Circle) (s : ℕ) (lo : 2^d ≤ s) (hi : col*s ≤ scale d)
     (q : ℕ → Fin r → ℝ)
     (lower : ∀ k ∈ Finset.Ico (2*s) (4*s), ∀ i, c i ≤ q k i)
     (unit : ∀ k ∈ Finset.Ico (2*s) (4*s), ∑ i, q k i = 1) :
@@ -205,7 +205,7 @@ def gain (d : ℕ) (ρ : Radii) (x : T r) (s : ℕ) :=
   exp (-(amp*scale d*separation (floorShare ρ x s) (directions ρ x) s)/262144)
 
 theorem nodes (hr : 0 < r) (g : Estimates d f) (ρ : Radii) (x : T r) (s : ℕ)
-    (lo : 2^d ≤ s) (hi : s ≤ scale d) :
+    (lo : 2^d ≤ s) (hi : col*s ≤ scale d) :
     ∏ k ∈ Finset.Ico (2*s) (4*s), ((‖S ρ k x‖/radial ρ x k)^2)^(f k) ≤ gain d ρ x s := by
   have a := band_product g (floorShare ρ x s) (fun i => (floor_pos ρ x s i).le)
     (directions ρ x) s lo hi (share ρ x) (actual_share hr ρ x s)
@@ -232,7 +232,7 @@ def raw (ρ : Radii) (x : T r) (n : ℕ) (f : ℕ → ℕ) :=
   ∏ k ∈ Finset.Ico 2 (n+1), ((radial ρ x k)^2)^(f k)
 
 theorem product (hr : 0 < r) (g : Estimates d f) (ρ : Radii) (x : T r) (s : ℕ)
-    (lo : 2^d ≤ s) (hi : s ≤ scale d) (t : 4*s ≤ n) :
+    (lo : 2^d ≤ s) (hi : col*s ≤ scale d) (t : 4*s ≤ n) :
     ‖highProduct ρ f (n-1) x‖^2 ≤ gain d ρ x s * raw ρ x n f := by
   have hs : 0 < s := lt_of_lt_of_le (by positivity) lo
   have sub : Finset.Ico (2*s) (4*s) ⊆ Finset.Ico 2 (n+1) := by

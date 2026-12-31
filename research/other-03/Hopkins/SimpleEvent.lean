@@ -10,7 +10,7 @@ noncomputable section
 namespace Hopkins
 open Set Filter Topology MeasureTheory
 
-theorem measurable_phase_second_eval {z : ℂ} (hz : ‖z‖ < 1) :
+theorem measurable_phase_second_eval [Palette] {z : ℂ} (hz : ‖z‖ < 1) :
     Measurable (boundedSamples.indicator
       (fun ω => deriv (deriv (limitPhase (exponentialX ω) 1)) z)) := by
   apply measurable_restricted_deriv (g := fun ω => deriv (limitPhase (exponentialX ω) 1))
@@ -18,19 +18,19 @@ theorem measurable_phase_second_eval {z : ℂ} (hz : ‖z‖ < 1) :
   rintro ω ⟨C,hC⟩
   exact (limitPhase_analytic hC _).deriv
 
-def MultipleEvent (q : ℕ) : Set (ℕ → ℝ) :=
+def MultipleEvent [Palette] (q : ℕ) : Set (ℕ → ℝ) :=
   boundedSamples ∩ {ω | ∃ z ∈ Metric.ball (0 : ℂ) 1,
     z * deriv (limitPhase (exponentialX ω) 1) z = (q : ℂ) ∧
     z ^ 2 * deriv (deriv (limitPhase (exponentialX ω) 1)) z + (q : ℂ) = 0}
 
-theorem mem_multipleEvent {ω : ℕ → ℝ} (hω : ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C)
+theorem mem_multipleEvent [Palette] {ω : ℕ → ℝ} (hω : ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C)
     (q : ℕ) :
     ω ∈ MultipleEvent q ↔ ∃ z ∈ Metric.ball (0 : ℂ) 1,
       z * deriv (limitPhase (exponentialX ω) 1) z = (q : ℂ) ∧
       z ^ 2 * deriv (deriv (limitPhase (exponentialX ω) 1)) z + (q : ℂ) = 0 :=
   ⟨fun h => h.2,fun h => ⟨hω,h⟩⟩
 
-theorem measurableSet_multipleEvent (q : ℕ) : MeasurableSet (MultipleEvent q) := by
+theorem measurableSet_multipleEvent [Palette] (q : ℕ) : MeasurableSet (MultipleEvent q) := by
   let F (ω : ℕ → ℝ) (z : ℂ) :=
     ‖z * boundedSamples.indicator
       (fun u => deriv (limitPhase (exponentialX u) 1) z) ω - q‖ +

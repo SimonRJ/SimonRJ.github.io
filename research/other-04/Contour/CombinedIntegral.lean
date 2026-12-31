@@ -34,10 +34,18 @@ theorem cutoff_disjoint (sam : Sampling d n M) :
     standard M < 2 * scale d ∧ 4 * scale d ≤ n := by
   have a := (cutoffs sam (standard_range (big_M sam))).2
   have b := sam.banded.1
-  have j : 64 ≤ scale d := by have := (scale_big sam.big).2;have := sam.big;omega
+  have j : 64*col ≤ scale d := by
+    refine le_trans ?_ (scale_low d)
+    refine (Nat.mul_le_mul_left _ sam.col_le).trans ?_
+    rw [show 64 = 2^6 by decide,← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by have := sam.big; omega)
   constructor
-  · omega
-  · nlinarith only [b,Nat.mul_le_mul_right (scale d) j]
+  · have := scale_pos d
+    omega
+  · have c := Nat.mul_le_mul_right (scale d) j
+    change scale d^2 ≤ 16*(col*n) at b
+    apply Nat.le_of_mul_le_mul_left _ (Nat.mul_pos (by decide : 0<16) col_pos)
+    linarith only [b,c]
 
 variable {row ks : List ℕ}
 

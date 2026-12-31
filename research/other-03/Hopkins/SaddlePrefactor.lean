@@ -130,9 +130,9 @@ theorem opposite_saddles_limit {z : ℕ → ℂ} {a : ℂ} (hz : Tendsto z atTop
 
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}
 
-theorem saddle_tail_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem saddle_tail_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {z w : ℕ → ℂ} {a b : ℂ} (hz : Tendsto z atTop (𝓝 a)) (hw : Tendsto w atTop (𝓝 b))
     (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) (hai : 0 < a.im) (hbi : 0 < b.im) :
     Tendsto (fun i => saddleTailFactor (columnCouplingCoeff (f i)

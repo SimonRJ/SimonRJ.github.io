@@ -112,65 +112,56 @@ theorem phase_perturb (hx : ∀ k : ℕ, ‖x k / k‖ ≤ C)
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℕ → ℝ}
 
-theorem ExpLaw.ae_phase_bound (h : ExpLaw μ (fun ω k => X ω k / k)) :
-    ∀ᵐ ω ∂μ, ∃ C : ℝ, ∀ k : ℕ, ‖X ω k / k‖ ≤ C := by
-  filter_upwards [h.ae_bounded] with ω hω
-  obtain ⟨B, hB⟩ := hω
-  refine ⟨B, ?_⟩
-  intro k
-  have hk : 0 ≤ X ω k / k := by
-    by_cases hk : k = 0
-    · simp [hk]
-    · exact h.2.1 ω k (Nat.pos_of_ne_zero hk)
-  rw [Real.norm_of_nonneg hk]
-  exact hB k
+/-- The normalized coordinates are almost surely bounded. -/
+def Bounded (μ : Measure Ω) (X : Ω → ℕ → ℝ) : Prop :=
+  ∀ᵐ ω ∂μ, ∃ C : ℝ, ∀ k : ℕ, ‖X ω k / k‖ ≤ C
 
-theorem ExpLaw.ae_phase_analytic (h : ExpLaw μ (fun ω k => X ω k / k)) :
+theorem Bounded.ae_phase_analytic (h : Bounded μ X) :
     ∀ᵐ ω ∂μ, ∀ γ : ℝ, AnalyticOnNhd ℂ (limitPhase (X ω) γ) (Metric.ball (0 : ℂ) 1) := by
-  filter_upwards [h.ae_phase_bound] with ω hω
+  filter_upwards [h] with ω hω
   obtain ⟨_, hx⟩ := hω
   exact limitPhase_analytic hx
 
-theorem ExpLaw.ae_phase_perturb_disk (h : ExpLaw μ (fun ω k => X ω k / k)) :
+theorem Bounded.ae_phase_perturb_disk (h : Bounded μ X) :
     ∀ᵐ ω ∂μ, ∀ ρ < (1 : ℝ), TendstoUniformlyOn (limitPhase (X ω)) (limitPhase (X ω) 1)
       (𝓝 1) (Metric.closedBall (0 : ℂ) ρ) := by
-  filter_upwards [h.ae_phase_bound] with ω hω
+  filter_upwards [h] with ω hω
   obtain ⟨_, hx⟩ := hω
   exact fun _ hρ => phase_perturb_disk hx one_ne_zero tendsto_id hρ
 
 /-- The specific perturbation used to separate the two cluster ratios. -/
-theorem ExpLaw.ae_phase_perturb (h : ExpLaw μ (fun ω k => X ω k / k)) :
+theorem Bounded.ae_phase_perturb (h : Bounded μ X) :
     ∀ᵐ ω ∂μ, TendstoLocallyUniformlyOn
       (fun j : ℕ => limitPhase (X ω) (1 - 1 / (j : ℝ))) (limitPhase (X ω) 1)
       atTop (Metric.ball (0 : ℂ) 1) := by
-  filter_upwards [h.ae_phase_bound] with ω hω
+  filter_upwards [h] with ω hω
   obtain ⟨_, hx⟩ := hω
   apply phase_perturb hx one_ne_zero
   simpa only [sub_zero] using tendsto_one_div_atTop_nhds_zero_nat.const_sub 1
 
-theorem model_ae_phase_analytic :
+theorem model_ae_phase_analytic [Palette] :
     ∀ᵐ ω ∂model, ∀ γ : ℝ,
       AnalyticOnNhd ℂ (limitPhase (exponentialX ω) γ) (Metric.ball (0 : ℂ) 1) :=
-  model_law.ae_phase_analytic
+  (show Bounded model exponentialX from model_bounded).ae_phase_analytic
 
-theorem model_ae_phase_identity :
+theorem model_ae_phase_identity [Palette] :
     ∀ᵐ ω ∂model, ∀ γ : ℝ, ∀ z : ℂ, ‖z‖ < 1 →
       limitPhase (exponentialX ω) γ z = (↑γ⁻¹ : ℂ) * limitPhase (exponentialX ω) 1 z +
         ((↑γ⁻¹ : ℂ) - 1) * harmonicPhase z := by
-  filter_upwards [model_law.ae_phase_bound] with ω hω γ z hz
+  filter_upwards [model_bounded] with ω hω γ z hz
   obtain ⟨_, hx⟩ := hω
   exact phase_perturb_identity hx γ hz
 
-theorem model_ae_phase_perturb_disk :
+theorem model_ae_phase_perturb_disk [Palette] :
     ∀ᵐ ω ∂model, ∀ ρ < (1 : ℝ), TendstoUniformlyOn
       (limitPhase (exponentialX ω)) (limitPhase (exponentialX ω) 1)
       (𝓝 1) (Metric.closedBall (0 : ℂ) ρ) :=
-  model_law.ae_phase_perturb_disk
+  (show Bounded model exponentialX from model_bounded).ae_phase_perturb_disk
 
-theorem model_ae_phase_perturb :
+theorem model_ae_phase_perturb [Palette] :
     ∀ᵐ ω ∂model, TendstoLocallyUniformlyOn
       (fun j : ℕ => limitPhase (exponentialX ω) (1 - 1 / (j : ℝ))) (limitPhase (exponentialX ω) 1)
       atTop (Metric.ball (0 : ℂ) 1) :=
-  model_law.ae_phase_perturb
+  (show Bounded model exponentialX from model_bounded).ae_phase_perturb
 
 end Hopkins

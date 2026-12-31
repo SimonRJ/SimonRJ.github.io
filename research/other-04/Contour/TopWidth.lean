@@ -36,7 +36,8 @@ theorem topMoment_sum (a : Sample) (f : ℕ → ℕ) :
   ring
 
 theorem topMoment_bounds (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f) :
-    (rt a.M)^3 / 262144 ≤ topMoment a f ∧ topMoment a f ≤ 12500 * (rt a.M)^3 := by
+    (rt a.M)^3 / 262144 ≤ (col:ℝ)^2 * topMoment a f ∧
+      (col:ℝ)^2 * topMoment a f ≤ 12500 * (rt a.M)^3 := by
   have S := a.S
   have z := (cutoffs S (standard_range (big_M S))).2
   have b := high_floor S hf reg.estimates (j:=standard a.M) (by omega)
@@ -52,13 +53,19 @@ theorem topMoment_bounds (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a
   unfold topMoment
   constructor
   · linarith only [b,e]
-  · linarith only [p,c,nn,show 0 ≤ (rt a.M)^3 by positivity]
+  · linarith only [p,c,mul_nonneg (sq_nonneg (col:ℝ)) nn,show 0 ≤ (rt a.M)^3 by positivity]
 
 theorem topMoment_pos (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f) :
     0 < topMoment a f := by
   have mp : 0 < a.M := by have := big_M a.S; omega
   have rt_mp := rt_pos mp
-  exact lt_of_lt_of_le (by positivity) (topMoment_bounds hf reg).1
+  exact pos_of_mul_pos_right (lt_of_lt_of_le (by positivity : 0 < (rt a.M)^3/262144)
+    (topMoment_bounds hf reg).1) (sq_nonneg _)
+
+theorem topMoment_upper (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f) :
+    topMoment a f ≤ 12500 * (rt a.M)^3 :=
+  (le_mul_of_one_le_left (topMoment_pos hf reg).le (one_le_pow₀ col_one)).trans
+    (topMoment_bounds hf reg).2
 
 theorem top_high_energy (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f) (R : ℝ) :
     Outlier.energy (index a.u) (standard a.M) f (topTurns a f * R) =
@@ -71,7 +78,7 @@ theorem top_high_energy (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.
   field_simp
 
 def topFactor (a : Sample) (f : ℕ → ℕ) : ℝ :=
-  ((rt a.M)*√(rt a.M)) / (√(topMoment a f)*(2*π))
+  ((rt a.M)*√(rt a.M)) / (col*√(topMoment a f)*(2*π))
 
 theorem topFactor_bounds (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f) :
     1/1024 ≤ topFactor a f ∧ topFactor a f ≤ 512 := by
@@ -81,13 +88,14 @@ theorem topFactor_bounds (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a
   have q : ((rt a.M)*√(rt a.M))^2 = (rt a.M)^3 := by
     rw [mul_pow,sq_sqrt mp.le]
     ring
-  have l : (rt a.M)*√(rt a.M) ≤ 512 * √(topMoment a f) := by
+  have cp : (0:ℝ) < col := by exact_mod_cast col_pos
+  have l : (rt a.M)*√(rt a.M) ≤ 512 * (col*√(topMoment a f)) := by
     apply le_of_sq_le_sq _ (by positivity)
-    rw [q,mul_pow,sq_sqrt hm.le]
+    rw [q,mul_pow,mul_pow (col:ℝ),sq_sqrt hm.le]
     linarith only [hl]
-  have u : √(topMoment a f) ≤ 128 * ((rt a.M)*√(rt a.M)) := by
+  have u : col*√(topMoment a f) ≤ 128 * ((rt a.M)*√(rt a.M)) := by
     apply le_of_sq_le_sq _ (by positivity)
-    rw [sq_sqrt hm.le,mul_pow 128,q]
+    rw [mul_pow (col:ℝ),sq_sqrt hm.le,mul_pow 128,q]
     linarith only [hu,show 0 ≤ (rt a.M)^3 by positivity]
   have one : 1 ≤ π := by
     have a0 := Saddle.alpha_bounds.1
@@ -97,16 +105,17 @@ theorem topFactor_bounds (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a
   unfold topFactor
   constructor
   · rw [le_div_iff₀ (by positivity)]
-    linarith only [u,mul_le_mul_of_nonneg_left pi_le_four (sqrt_nonneg (topMoment a f))]
+    linarith only [u,mul_le_mul_of_nonneg_left pi_le_four (mul_nonneg cp.le (sqrt_nonneg (topMoment a f)))]
   · rw [div_le_iff₀ (by positivity)]
     linarith only [l,mul_le_mul_of_nonneg_left (show 1 ≤ 2*π by linarith only [one])
-      (sqrt_nonneg (topMoment a f))]
+      (mul_nonneg cp.le (sqrt_nonneg (topMoment a f)))]
 
 theorem topTurns_radius (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f) (R : ℝ) :
     topTurns a f * R = Outlier.radius a.M (topFactor a f * R) := by
   have mp : 0 < a.M := by have := big_M a.S;omega
   have hm := topMoment_pos hf reg
   have rt_mp := rt_pos mp
+  have cp : (col:ℝ) ≠ 0 := by exact_mod_cast col_pos.ne'
   unfold topTurns topTau topFactor Outlier.radius N
   field_simp
   ring
@@ -123,21 +132,33 @@ theorem topTurns_bounds (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.
     apply le_of_sq_le_sq _ m0.le
     rw [sq_sqrt m0.le]
     exact le_self_pow₀ m1 (by decide)
-  have sn : (N a:ℝ) ≤ √(rt a.M) := by
-    apply (Real.le_sqrt (by positivity) m0.le).mpr
-    rw [sq]
-    refine le_trans ?_ (rt_low a.M)
-    exact_mod_cast (Nat.mul_le_mul a.front a.front).trans a.fit.upper
+  have sn : (col:ℝ)*N a ≤ √(rt a.M) := by
+    have big := Saddle.large a.h a.S
+    have cT := Saddle.col_T a.S
+    have c1 := col_one
+    have tp : 0 < Saddle.T a.M := by linarith only [cT,c1]
+    have b : (N a:ℝ) ≤ √(rt a.M) / Saddle.T a.M^5 := by
+      simpa only [N,Saddle.startBlock,Nat.cast_pow,Nat.cast_ofNat] using (first_bounds a.h a.S).1
+    rw [le_div_iff₀ (by positivity)] at b
+    refine le_trans ?_ b
+    rw [mul_comm]
+    refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
+    have t1 : 1 ≤ Saddle.T a.M := by linarith only [cT,c1]
+    exact (by linarith only [cT,c1] : (col:ℝ) ≤ Saddle.T a.M).trans
+      (le_self_pow₀ t1 (by decide))
   obtain ⟨hl,hu⟩ := topFactor_bounds hf reg
-  have l : 1/1024 ≤ topFactor a f * N a := hl.trans
-    (le_mul_of_one_le_right ((by norm_num : (0:ℝ) ≤ 1/1024).trans hl) np)
-  have u : topFactor a f * N a ≤ 512 * √(rt a.M) :=
-    mul_le_mul hu sn (Nat.cast_nonneg _) (by norm_num)
+  have l : 1/1024 ≤ topFactor a f * (col * N a) := hl.trans
+    (le_mul_of_one_le_right ((by norm_num : (0:ℝ) ≤ 1/1024).trans hl)
+      (one_le_mul_of_one_le_of_one_le col_one np))
+  have u : topFactor a f * (col * N a) ≤ 512 * √(rt a.M) :=
+    mul_le_mul hu sn (by positivity) (by norm_num)
   have e := topTurns_radius hf reg 1
   rw [mul_one,mul_one,Outlier.radius] at e
-  change topTurns a f = topFactor a f * (N a:ℝ) / ((rt a.M)*√(rt a.M)) at e
+  change topTurns a f = col * topFactor a f * (N a:ℝ) / ((rt a.M)*√(rt a.M)) at e
+  rw [mul_comm (col:ℝ),mul_assoc] at e
   rw [e]
-  have low : 1/(rt a.M)^3 ≤ topFactor a f * N a / ((rt a.M)*√(rt a.M)) := by
+  have c1 := col_one
+  have low : 1/(rt a.M)^3 ≤ topFactor a f * (col * N a) / ((rt a.M)*√(rt a.M)) := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     linarith only [mul_le_mul_of_nonneg_left m2 m0.le,
       mul_le_mul_of_nonneg_right mp (sq_nonneg (rt a.M)),

@@ -13,6 +13,7 @@ noncomputable section
 open Filter Topology Set Hopkins MeasureTheory
 open scoped ComplexConjugate
 namespace SignLaws
+variable [Palette]
 
 section slope
 variable {f : ℂ → ℂ} {D z₀ w : ℂ} {z : ℕ → ℂ} {L : ℕ → ℂ}
@@ -37,29 +38,34 @@ theorem scaled_preimage (hf : HasDerivAt f D z₀) (hD : D ≠ 0) (hz : Tendsto 
   rw [← sub_smul_dslope f z₀ (z i),smul_eq_mul,← mul_assoc,mul_div_cancel_right₀ _ hi]
 end slope
 
-/-- Raise the first exponential variable by `c`. -/
-def shift (c : ℝ) (ω : ℕ → ℝ) : ℕ → ℝ := Function.update ω 1 (Real.exp (-c) * ω 1)
+/-- Raise the mean of the exponential variables at part size one by `c`. -/
+def shift (c : ℝ) (ω : ℕ → ℝ) : ℕ → ℝ :=
+  Function.update ω (pal*1) (Real.exp (-(pal*c)) * ω (pal*1))
 
-theorem shift_value {ω : ℕ → ℝ} (h : ω 1 ∈ Ioc (0:ℝ) 1) {c : ℝ} (hc : 0 ≤ c) :
-    expQuantile (Real.exp (-c) * ω 1) - exponentialX ω 1 = c := by
-  have h' : 0 < ω 1 ∧ ω 1 ≤ 1 := h
-  have e := Real.exp_pos (-c)
-  have e1 : Real.exp (-c) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
-  have hp : 0 < Real.exp (-c) * ω 1 ∧ Real.exp (-c) * ω 1 ≤ 1 :=
+theorem shift_value {ω : ℕ → ℝ} (h : ω (pal*1) ∈ Ioc (0:ℝ) 1) {c : ℝ} (hc : 0 ≤ c) :
+    movedX ω 1 (Real.exp (-(pal*c)) * ω (pal*1)) - exponentialX ω 1 = c := by
+  have p := pal_real
+  have h' : 0 < ω (pal*1) ∧ ω (pal*1) ≤ 1 := h
+  have e := Real.exp_pos (-(pal*c))
+  have e1 : Real.exp (-(pal*c)) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith)
+  have hp : 0 < Real.exp (-(pal*c)) * ω (pal*1) ∧ Real.exp (-(pal*c)) * ω (pal*1) ≤ 1 :=
     ⟨mul_pos e h'.1,mul_le_one₀ e1 h'.1.le h'.2⟩
-  simp only [exponentialX,expQuantile,if_pos hp,if_pos h',
-    Real.log_mul e.ne' h'.1.ne',Real.log_exp]
+  have v : expQuantile (Real.exp (-(pal*c)) * ω (pal*1)) - baseX ω (pal*1) = pal*c := by
+    simp only [baseX,expQuantile,if_pos hp,if_pos h',
+      Real.log_mul e.ne' h'.1.ne',Real.log_exp]
+    ring
+  rw [moved_eq,v,mul_div_cancel_left₀ _ p.ne']
   ring
 
 /-- The moving phase as a combination of three fixed functions. -/
-theorem moving_phase {ω : ℕ → ℝ} (hω : BoundedX ω) (h : ω 1 ∈ Ioc (0:ℝ) 1) {c : ℝ}
+theorem moving_phase {ω : ℕ → ℝ} (hω : BoundedX ω) (h : ω (pal*1) ∈ Ioc (0:ℝ) 1) {c : ℝ}
     (hc : 0 ≤ c) (γ : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
     limitPhase (exponentialX (shift c ω)) γ z =
       ((γ⁻¹ : ℝ):ℂ) * (limitPhase (exponentialX ω) 1 z + c * z) +
         (((γ⁻¹ : ℝ):ℂ) - 1) * harmonicPhase z := by
-  obtain ⟨C,hC⟩ := bounded_update_at hω 1 (Real.exp (-c) * ω 1)
+  obtain ⟨C,hC⟩ := bounded_update_at hω 1 (Real.exp (-(pal*c)) * ω (pal*1))
   have := phase_perturb_identity hC γ hz
-  change limitPhase (exponentialX (Function.update ω 1 _)) γ z = _
+  change limitPhase (exponentialX (swapX ω 1 _)) γ z = _
   rw [this,phase_update_at hω Nat.one_pos _ hz,shift_value h hc]
   simp
 
@@ -103,7 +109,7 @@ private theorem im_inv_ne {w : ℂ} (h : w.im ≠ 0) : (w⁻¹).im ≠ 0 := by
   exact div_ne_zero (neg_ne_zero.mpr h) (Complex.normSq_pos.mpr this).ne'
 
 /-- One moving saddle point, for the ratio `q + δ/j`. -/
-theorem moving_saddle {ω : ℕ → ℝ} (hω : BoundedX ω) (h1 : ω 1 ∈ Ioc (0:ℝ) 1) {q : ℕ}
+theorem moving_saddle {ω : ℕ → ℝ} (hω : BoundedX ω) (h1 : ω (pal*1) ∈ Ioc (0:ℝ) 1) {q : ℕ}
     (hq : 0 < q) {u : ℝ} {z₀ : ℂ} (hz : PeakWitness (limitPhase (exponentialX ω) 1) q u z₀)
     (hD : dRatio (limitPhase (exponentialX ω) 1) z₀ ≠ 0) (δ : ℝ)
     {L j : ℕ → ℕ} {b s : ℝ} (hs : 0 ≤ s) (hL : Tendsto L atTop atTop)
@@ -226,7 +232,7 @@ theorem moving_saddle {ω : ℕ → ℝ} (hω : BoundedX ω) (h1 : ω 1 ∈ Ioc 
       hpos,he' ▸ hu,hp,hp',hh,hg⟩
 
 /-- Both saddle points at once. -/
-theorem moving_pair {ω : ℕ → ℝ} (hω : BoundedX ω) (h1 : ω 1 ∈ Ioc (0:ℝ) 1) {q : ℕ}
+theorem moving_pair {ω : ℕ → ℝ} (hω : BoundedX ω) (h1 : ω (pal*1) ∈ Ioc (0:ℝ) 1) {q : ℕ}
     (hq : 0 < q) {u : ℝ} {z₀ : ℂ} (hz : PeakWitness (limitPhase (exponentialX ω) 1) q u z₀)
     (hD : dRatio (limitPhase (exponentialX ω) 1) z₀ ≠ 0)
     (hD1 : (dRatio (limitPhase (exponentialX ω) 1) z₀).im ≠ 0)

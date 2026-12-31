@@ -82,7 +82,7 @@ private theorem unit_power_lip {z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1)
     rw [norm_mul,norm_mul,norm_pow,hz,hw,one_pow,mul_one,one_mul,Nat.cast_succ,add_mul,one_mul]
     exact add_le_add_right ih _
 
-theorem block_lipschitz {ω : ℕ → ℝ} {C : ℝ} (h : ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C)
+theorem block_lipschitz [Palette] {ω : ℕ → ℝ} {C : ℝ} (h : ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C)
     (m : ℕ) {z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) :
     ‖randomBlock ω m z - randomBlock ω m w‖ ≤ 256 * (|C| + 1) * (m:ℝ)^8 * ‖z-w‖ := by
   let N := (2*m)^4
@@ -113,7 +113,7 @@ theorem block_lipschitz {ω : ℕ → ℝ} {C : ℝ} (h : ∀ k : ℕ, ‖expone
     push_cast
     ring
 
-theorem blockMesh_control {ω : ℕ → ℝ} (h : BoundedX ω) :
+theorem blockMesh_control [Palette] {ω : ℕ → ℝ} (h : BoundedX ω) :
     ∀ᶠ m : ℕ in atTop, (∀ z ∈ blockMesh m, ‖randomBlock ω m z‖ ≤ 1/(m:ℝ)) →
       ∀ z ∈ Metric.closedBall (0:ℂ) 1, ‖randomBlock ω m z‖ ≤ 2/(m:ℝ) := by
   obtain ⟨C,hC⟩ := h

@@ -13,11 +13,11 @@ open Filter Topology MeasureTheory OPAC038 OPAC038.Singletons
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
   {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
 
-def tcTarget (q L j n : ℕ) (f : ℕ → ℕ) (z w : ℂ) : ℝ :=
+def tcTarget [Palette] (q L j n : ℕ) (f : ℕ → ℕ) (z w : ℂ) : ℝ :=
   leadingScale q L j n f z w * |(columnMultiplier f q L j n z w).re|
 
-theorem tc_target_lower (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    (hm : StrictMono m) (hl : ProfileLimit (rootScale Limit.alpha) x m f)
+theorem tc_target_lower [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
+    (hm : StrictMono m) (hl : ProfileLimit (stretch Limit.alpha) x m f)
     (h : MovingSignData x q L j u v m f a b z w d) :
     ∃ D > 0, ∀ᶠ i in atTop, Real.exp (-D * paperRank q L j (m i)) ≤
       tcTarget q L j (m i) (f i) (z i) (w i) := by
@@ -39,8 +39,8 @@ theorem tc_target_lower (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
   exact mul_le_mul hi (hei.le.trans hbi.le) (Real.exp_pos _).le
     ((Real.exp_pos _).le.trans hi)
 
-theorem tc_column_cap (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    (hm : StrictMono m) (hl : ProfileLimit (rootScale Limit.alpha) x m f) :
+theorem tc_column_cap [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
+    (hm : StrictMono m) (hl : ProfileLimit (stretch Limit.alpha) x m f) :
     ∃ F : ℝ, 0 ≤ F ∧ ∀ᶠ i in atTop, ∀ k, 1 ≤ k →
       (f i k:ℝ) ≤ F*(paperRank q L j (m i):ℝ)^2 := by
   have hj' : (1:ℝ) < j := Nat.one_lt_cast.mpr hj
@@ -77,7 +77,7 @@ private theorem tc_list_length (l : List ℕ) (h : ∀ t ∈ l, 0 < t) : l.lengt
     rw [List.length_cons,List.sum_cons]
     omega
 
-theorem tc_length_eventually (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
+theorem tc_length_eventually [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
     ∀ᶠ n in atTop, paperRank q L j n ≤ n := by
   filter_upwards [paper_layout_fits q hq L hL j hj] with n hi
   have hv := hi.2.2.2.1

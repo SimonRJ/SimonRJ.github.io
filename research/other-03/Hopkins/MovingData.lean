@@ -5,16 +5,16 @@ noncomputable section
 namespace Hopkins
 open Filter Topology
 
-def movingPhase (q L j : ℕ) (m : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (i : ℕ) :=
+def movingPhase [Palette] (q L j : ℕ) (m : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (i : ℕ) :=
   columnPhase (f i) (paperRank q L j (m i) : ℝ)
 
-def movingFirst (q L j : ℕ) (m : ℕ → ℕ) (i : ℕ) :=
+def movingFirst [Palette] (q L j : ℕ) (m : ℕ → ℕ) (i : ℕ) :=
   ((ratioLayout paperScale paperCore q L j (m i)).first : ℝ) / paperRank q L j (m i)
 
-def movingSecond (q L j : ℕ) (m : ℕ → ℕ) (i : ℕ) :=
+def movingSecond [Palette] (q L j : ℕ) (m : ℕ → ℕ) (i : ℕ) :=
   ((ratioLayout paperScale paperCore q L j (m i)).second : ℝ) / paperRank q L j (m i)
 
-structure MovingSignData (x : ℕ → ℝ) (q L j : ℕ) (u v : ℝ)
+structure MovingSignData [Palette] (x : ℕ → ℝ) (q L j : ℕ) (u v : ℝ)
     (m : ℕ → ℕ) (f : ℕ → ℕ → ℕ) (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ) : Prop where
   left : PeakWitness (limitPhase x (1 - 1/(j:ℝ))) (q + 1/(j:ℝ)) u a
   right : PeakWitness (limitPhase x (1 - 1/(j:ℝ))) q v b
@@ -31,7 +31,7 @@ structure MovingSignData (x : ℕ → ℝ) (q L j : ℕ) (u v : ℝ)
   eventual : ∀ᶠ i in atTop, (columnMultiplier (f i) q L j (m i) (z i) (w i)).im = 0 ∧
     0 < d * (columnMultiplier (f i) q L j (m i) (z i) (w i)).re
 
-theorem MovingSignData.ne_zero {x : ℕ → ℝ} {q L j : ℕ} {u v : ℝ}
+theorem MovingSignData.ne_zero [Palette] {x : ℕ → ℝ} {q L j : ℕ} {u v : ℝ}
     {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
     (h : MovingSignData x q L j u v m f a b z w d) : d ≠ 0 := by
   rintro rfl

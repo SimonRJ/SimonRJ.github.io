@@ -68,8 +68,9 @@ theorem high_loss (hf : Profile a.n f) (i : Fin a.tail.length) :
     |allPower a f i.succ - driftPower a f i.succ| ≤ 2*(15:ℝ)^15 := by
   have mp : 1 ≤ (rt a.M) := by exact_mod_cast rt_le (show 1 ≤ a.M by have := big_M a.S;omega)
   have dn : (a.n:ℝ) ≤ 2*(rt a.M)^2 := by
-    rw [← a.S.root]
-    linarith only [sq_nonneg (rt a.M)]
+    have c := mul_le_mul_of_nonneg_right col_one (Nat.cast_nonneg (α:=ℝ) a.n)
+    rw [a.S.root]
+    linarith only [c,Nat.cast_nonneg (α:=ℝ) a.n]
   have lo : 1 ≤ (N a:ℝ) := by exact_mod_cast (fitted_size_pos a (first a))
   apply le_of_mul_le_mul_right _ (by positivity : 0 < (rt a.M)^2)
   rw [allPower,driftPower,← sum_sub_distrib,depth_later]

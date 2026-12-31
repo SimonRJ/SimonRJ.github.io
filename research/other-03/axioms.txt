@@ -28,7 +28,7 @@ Hopkins.trace_supremum : IsLUB Hopkins.degreeMaxima 1 ∧ sSup Hopkins.degreeMax
 'Hopkins.trace_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
 Hopkins.trace_exceeds : ∀ᶠ (n : ℕ) in Filter.atTop, 1 - 1 / Real.exp 1 < Hopkins.traceMaximum n
 'Hopkins.trace_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
-Hopkins.pattern_estimate : Hopkins.PatternEstimate
+@Hopkins.pattern_estimate : ∀ [inst : Hopkins.Palette], Hopkins.PatternEstimate
 'Hopkins.pattern_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
 Hopkins.Zeros.maximum_limit : Filter.Tendsto Hopkins.Zeros.maximum Filter.atTop (nhds 1)
 'Hopkins.Zeros.maximum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

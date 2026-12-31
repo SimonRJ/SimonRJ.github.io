@@ -62,7 +62,7 @@ theorem sharp_second {X : ℝ} (hp : 0 < η) (hη : η ≤ 1/2000)
     (h : Limit.Relative (rawF a f g.D (rank_eq a)) (Stage.pair (g.D.contour (rank_eq a)))
       g.core X ((rank a.row:ℝ)^2) η) :
     |(EqualBlock.mass a.ks:ℝ)*(B a.n a.row f:ℝ) - (rank a.row:ℝ)^2*((EqualBlock.mass a.ks:ℝ)*(A a.n a.row f:ℝ))| ≤
-      10*η*√(a.n:ℝ)*X := by
+      10*η*√((col:ℝ)*a.n)*X := by
   obtain ⟨hf,hg,fa,fb⟩ := Stage.moments_AB a.n f a.row a.ks (g.D.contour (rank_eq a)) a.len a.same
   have b := (Limit.relative_mass h (by positivity) hp.le hη hf hg).2
   have fa' : (∫ x, rawF a f g.D (rank_eq a) x) = (EqualBlock.mass a.ks:ℂ)*(A a.n a.row f:ℂ) := fa

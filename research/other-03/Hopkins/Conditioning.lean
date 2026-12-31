@@ -45,11 +45,11 @@ theorem profile_sub_ones {n r : ℕ} {f : ℕ → ℕ} (hf : Profile n f) (hr : 
     · omega
   rwa [he] at h
 
-def prepared (bad : ℕ → (ℕ → ℕ) → Bool) (q L j n : ℕ) (f : ℕ → ℕ) : Prop :=
+def prepared [Palette] (bad : ℕ → (ℕ → ℕ) → Bool) (q L j n : ℕ) (f : ℕ → ℕ) : Prop :=
   let d := paperTailDegree q L j n
   2 * d ≤ f 1 ∧ bad (n - (d - 1)) (f - onesProfile (d - 1)) = false
 
-theorem prepared_profile {bad : ℕ → (ℕ → ℕ) → Bool} {q L j n : ℕ} {f : ℕ → ℕ}
+theorem prepared_profile [Palette] {bad : ℕ → (ℕ → ℕ) → Bool} {q L j n : ℕ} {f : ℕ → ℕ}
     (hf : Profile n f) (hp : prepared bad q L j n f) :
     let d := paperTailDegree q L j n
     Profile (n - (d - 1)) (f - onesProfile (d - 1)) := by
@@ -101,7 +101,7 @@ theorem deleted_bad_le {n r : ℕ} (hn : 0 < n) (hr : r ≤ n) (b : (ℕ → ℕ
     (Nat.cast_le.mpr (Moment.p_mono (Nat.sub_le _ _)))
 
 /-- Exact two-term bound for the preparation failure, before taking limits. -/
-theorem prepared_failure_le (bad : ℕ → (ℕ → ℕ) → Bool) (q L j n : ℕ)
+theorem prepared_failure_le [Palette] (bad : ℕ → (ℕ → ℕ) → Bool) (q L j n : ℕ)
     (hn : 0 < n) (hd : 2 * paperTailDegree q L j n ≤ n) :
     let d := paperTailDegree q L j n
     columnMass n (fun f => ¬ prepared bad q L j n f) ≤
@@ -127,7 +127,7 @@ theorem prepared_failure_le (bad : ℕ → (ℕ → ℕ) → Bool) (q L j n : �
 
 /-- If the reduced failure fraction vanishes, the two conditions in
 `prepared` hold simultaneously with probability tending to one. -/
-theorem prepared_limit {α : ℝ} (_hα : 0 < α) (hr : PartitionRatio α)
+theorem prepared_limit [Palette] {α : ℝ} (_hα : 0 < α) (hr : PartitionRatio α)
     (bad : ℕ → (ℕ → ℕ) → Bool)
     (hb : Tendsto (fun n => columnMass n (fun f => bad n f = true)) atTop (𝓝 0))
     (q L j : ℕ) (hj : 2 ≤ j) :

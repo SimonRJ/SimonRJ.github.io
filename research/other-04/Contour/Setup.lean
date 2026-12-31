@@ -9,8 +9,8 @@ import Mathlib.Tactic
 
 The rank ratio `γ` is any fixed real number strictly between zero and one.
 The integer saddle scale may vary between successive logarithmic blocks,
-and `root M` is the real square root of the degree attached to the integer
-part `M`. All thresholds below may depend on this data.
+and `root M` is the real square root of the number of colours times the degree
+attached to the integer part `M`. For ordinary partitions there is one colour. All thresholds below may depend on this data.
 -/
 noncomputable section
 open Real
@@ -177,9 +177,11 @@ class Setup where
   root : ℕ → ℝ
   root_low : ∀ M : ℕ, (M:ℝ) ≤ root M
   root_high : ∀ M : ℕ, root M ≤ M+1
+  col : ℕ
+  col_pos : 0 < col
   share : ℝ
   share_pos : 0 < share
-  share_le : share ≤ 1/10^16
+  share_le : share*(col:ℝ)^4 ≤ 1/10^16
 
 variable [Setup]
 
@@ -187,6 +189,10 @@ variable [Setup]
 def gam : ℝ := Setup.γ
 /-- The real square root of the degree. -/
 def rt (M : ℕ) : ℝ := Setup.root M
+/-- The number of colours. -/
+def col : ℕ := Setup.col
+/-- A bound for all losses that depend on the number of colours. -/
+def spare : ℝ := 1024^(4*col)
 /-- Room left between the ratio and one. -/
 def slk : ℝ := 1 - gam
 /-- Relative tolerance in every trace and separation test. -/
@@ -199,15 +205,21 @@ def rcap : ℝ := (gam + slk/4)/Saddle.alpha
 def thin : ℝ := gam*slk/10^6
 
 theorem gam_pos : 0 < gam := Setup.pos
+theorem col_pos : 0 < col := Setup.col_pos
+theorem col_one : (1:ℝ) ≤ col := by exact_mod_cast col_pos
+theorem spare_one : 1 ≤ spare := one_le_pow₀ (by norm_num)
+theorem spare_pos : 0 < spare := by linarith only [spare_one]
 theorem gam_lt : gam < 1 := Setup.lt
 theorem slk_pos : 0 < slk := by unfold slk; linarith only [gam_lt]
 theorem slk_lt : slk < 1 := by unfold slk; linarith only [gam_pos]
 theorem tol_pos : 0 < tol := div_pos slk_pos (by norm_num)
 theorem tol_le : tol ≤ 1/200 := by unfold tol; linarith only [slk_lt]
 theorem kap_pos : 0 < kap := mul_pos tol_pos Setup.share_pos
-theorem kap_tol : kap ≤ tol/10^16 := by
-  unfold kap
+theorem kap_col : kap*(col:ℝ)^4 ≤ tol/10^16 := by
+  unfold kap col
   linarith only [mul_le_mul_of_nonneg_left Setup.share_le tol_pos.le]
+theorem kap_tol : kap ≤ tol/10^16 :=
+  (le_mul_of_one_le_right kap_pos.le (one_le_pow₀ col_one)).trans kap_col
 theorem kap_le : kap ≤ 1/10^16 := by linarith only [kap_tol,tol_le]
 theorem thin_pos : 0 < thin := by
   unfold thin; have := gam_pos; have := slk_pos; positivity
@@ -250,6 +262,12 @@ theorem lam_slk : 200/slk ≤ lam := by
   linarith only [this]
 theorem cst_pos : 0 < cst := by unfold cst; have := lam_pos; positivity
 theorem cst_low : 10^16 ≤ cst := by unfold cst; linarith only [lam_low]
+theorem cst_col : 10^16*(col:ℝ)^4 ≤ cst := by
+  have := kap_pos
+  unfold cst lam
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  rw [le_div_iff₀ (by positivity)]
+  linarith only [kap_col,tol_le]
 theorem cst_kap : cst*kap = 1 := by
   unfold cst lam
   field_simp [kap_pos.ne']

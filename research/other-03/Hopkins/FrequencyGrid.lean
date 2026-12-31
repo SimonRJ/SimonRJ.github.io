@@ -37,7 +37,7 @@ theorem measurable_gridTest {M : ℕ} {Δ : Fin 40 → (ℕ → ℝ) → ℝ}
     (h : ∀ j, Measurable (Δ j)) (a : Grid M) : Measurable (gridTest M Δ a) :=
   Finset.measurable_sum _ fun j _ => (h j).const_mul _
 
-theorem gridTest_diff {M : ℕ} {w : Fin 40 → ℕ → ℝ} {Δ : Fin 40 → (ℕ → ℝ) → ℝ}
+theorem gridTest_diff [Palette] {M : ℕ} {w : Fin 40 → ℕ → ℝ} {Δ : Fin 40 → (ℕ → ℝ) → ℝ}
     (h : ∀ j, ∀ᵐ ω ∂model, Tendsto (fun n => ∑ k ∈ Finset.range n,
       w j k * (exponentialX ω k - 1)) atTop (𝓝 (Δ j ω))) (a b : Grid M) :
     ∀ᵐ ω ∂model, Tendsto (fun n => ∑ k ∈ Finset.range n,

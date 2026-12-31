@@ -14,6 +14,7 @@ open MeasureTheory Filter Topology OPAC038 OPAC038.Singletons OPAC038.SignCharac
 open OPAC038.CycleWeights OPAC038.SignRow
 open scoped Classical
 namespace SignLaws
+attribute [local instance] Palette.one
 
 /-- One cycle of length two becomes two fixed points. -/
 def swap (f : ℕ → ℕ) : ℕ → ℕ := fun k => if k = 1 then f 1 + 2 else if k = 2 then f 2 - 1 else f k
@@ -172,8 +173,10 @@ theorem side_even (neg : Bool) {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj :
     convert c1.trans (c2.trans (add_le_add c3 e2))
   have main := count_transfer (X := exponentialX)
     (V := fun n f => (V n f ∧ V n (swap f)) ∧ 1 ≤ f 2) (typ := typ')
-    Limit.alpha_pos paper_partition_ratio model_law bad (S := Side neg q L j) (by
-      filter_upwards [side_input neg hq hL hj] with ω h hω m hm f hf ht hl
+    Limit.alpha_pos paper_partition_ratio law_one bad (S := Side neg q L j) (by
+      have key := side_input neg hq hL hj
+      rw [stretch_one] at key
+      filter_upwards [key] with ω h hω m hm f hf ht hl
       have hm' := hm.tendsto_atTop
       have col : ∀ᶠ i in atTop, swap (f i) ∈ columns (m i) := by
         filter_upwards [hm'.eventually_ge_atTop 2] with i hi

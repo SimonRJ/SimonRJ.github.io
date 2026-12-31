@@ -50,7 +50,8 @@ def compose (D : Param Ω r) (e : Ω' ≃ᵐ Ω) (mp : MeasurePreserving e) : Pa
 end Stage
 
 /-- Contour data for a row and a column with a mass bound per pattern. -/
-structure CorePattern (n : ℕ) (row : List ℕ) (r : ℕ) (f : ℕ → ℕ) (N m ε η : ℝ) where
+structure CorePattern (n : ℕ) (row : List ℕ) (r : ℕ) (f : ℕ → ℕ) (N m ε η : ℝ)
+    (K : ℕ) where
   ks : List ℕ
   sum : ks.sum = r
   runs : Runs ks row.dropLast
@@ -75,7 +76,7 @@ structure CorePattern (n : ℕ) (row : List ℕ) (r : ℕ) (f : ℕ → ℕ) (N 
   size_low : ∀ x k, 1 ≤ k → reduced f k ≠ 0 → N/2 ≤ C x k
   cell : ∀ F : T r → ℝ, Measurable F → (∀ x, 0 ≤ F x) →
     (∀ x, F x ≤ coreMajorant (D.radius x) (D.angle x) row ks (D.jac x) f (C x)
-      ⌊(√(n:ℝ))^((17:ℝ)/20)⌋₊ n) →
+      K n) →
     ∀ b : Finset (Fin r), b ≠ ∅ → IntegrableOn F {x | label x = b} ∧
       (∫ x in {x | label x = b}, F x) ≤ Real.exp (-m*b.card)*X
 

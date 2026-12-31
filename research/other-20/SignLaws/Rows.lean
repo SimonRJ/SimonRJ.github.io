@@ -13,6 +13,7 @@ noncomputable section
 open Equiv Equiv.Perm Filter Topology OPAC038 OPAC038.Limit OPAC038.SignCharacter Real
 open scoped Classical
 namespace SignLaws
+attribute [local instance] Hopkins.Palette.one
 
 theorem exp_small : exp (-1) < 1/2 := by
   have a := Real.add_one_lt_exp (show (1:ℝ) ≠ 0 by norm_num)
@@ -204,7 +205,7 @@ theorem rows (a : ℝ) (h0 : 0 < a) (h1 : a < 1) (ε : ℝ) (hε : 0 < ε) :
   have half : 1/2 < a := by
     have := exp_small
     linarith [not_lt.mp ha]
-  obtain ⟨q,hq,L,hL,j,hj,l1,l2⟩ := level half h1 (show 0 < ε/6 by positivity)
+  obtain ⟨q,hq,L,hL,j,hj,l1,l2⟩ := level side_add_le half h1 (show 0 < ε/6 by positivity)
   obtain ⟨b1,b2⟩ := abs_lt.mp l1
   have s1 := side_share true hq hL hj (b := a - ε/2) (by linarith)
   have s2 := side_share false hq hL hj (b := 1 - a - ε/2) (by linarith)
@@ -239,7 +240,7 @@ theorem alternating_rows (a : ℝ) (h0 : 0 < a) (h1 : a < 1) (ε : ℝ) (hε : 0
   have d0 : 0 < δ := lt_min hε (by norm_num)
   have dε : δ ≤ ε := min_le_left _ _
   have d8 : δ ≤ 1/8 := min_le_right _ _
-  obtain ⟨q,hq,L,hL,j,hj,l1,l2⟩ := level half h1 (show 0 < δ/12 by positivity)
+  obtain ⟨q,hq,L,hL,j,hj,l1,l2⟩ := level side_add_le half h1 (show 0 < δ/12 by positivity)
   obtain ⟨b1,b2⟩ := abs_lt.mp l1
   have s1 := side_share true hq hL hj (b := a - δ/4) (by linarith)
   have s2 := side_share false hq hL hj (b := 1 - a - δ/4) (by linarith)

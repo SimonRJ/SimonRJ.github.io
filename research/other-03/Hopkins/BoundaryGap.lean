@@ -14,7 +14,7 @@ the exponential supplies one point on the circle beating both.
 namespace Hopkins
 open MeasureTheory Filter Set Metric Topology
 
-theorem boundary_maximum {ω : ℕ → ℝ} (hω : BoundedX ω) (hb : BlockControl ω) :
+theorem boundary_maximum [Palette] {ω : ℕ → ℝ} (hω : BoundedX ω) (hb : BlockControl ω) :
     ∃ w : ℂ, ‖w‖ = 1 ∧ ∀ z ∈ closedBall (0 : ℂ) 1,
       (boundarySeries ω z).re ≤ (boundarySeries ω w).re := by
   have hd : DifferentiableOn ℂ (boundarySeries ω) (ball 0 1) :=
@@ -31,7 +31,7 @@ theorem boundary_maximum {ω : ℕ → ℝ} (hω : BoundedX ω) (hb : BlockContr
   intro z hz
   simpa only [Function.comp_apply,Complex.norm_exp,Real.exp_le_exp] using isMaxOn_iff.mp hmax z hz
 
-theorem model_boundary_max_gap :
+theorem model_boundary_max_gap [Palette] :
     ∀ᵐ ω ∂model, ∃ w : ℂ, ‖w‖ = 1 ∧
       max (boundarySeries ω 1).re (boundarySeries ω (-1)).re < (boundarySeries ω w).re ∧
       ∀ z ∈ closedBall (0 : ℂ) 1, (boundarySeries ω z).re ≤ (boundarySeries ω w).re := by
@@ -48,7 +48,7 @@ theorem model_boundary_max_gap :
   · simpa only [Complex.ofReal_one] using hstrict _ hp hp'
   · simpa only [Complex.ofReal_neg,Complex.ofReal_one] using hstrict _ hm hm'
 
-theorem model_boundary_gap :
+theorem model_boundary_gap [Palette] :
     ∀ᵐ ω ∂model, ∃ w : ℂ, ‖w‖ = 1 ∧
       max (boundarySeries ω 1).re (boundarySeries ω (-1)).re < (boundarySeries ω w).re := by
   filter_upwards [model_boundary_max_gap] with ω h

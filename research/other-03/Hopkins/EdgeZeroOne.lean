@@ -37,44 +37,46 @@ theorem model_iIndep : iIndep coordinateSigma model := by
     rw [hz,Measure.infinitePi_pi _ (fun _ _ => hs k hk), Finset.prod_singleton]
   exact (iIndepFun_iff_iIndep _ _ _).mp he
 
-private theorem measurable_edgeSum_of (η : ℝ) (t N : ℕ)
+private theorem measurable_edgeSum_of [Palette] (η : ℝ) (t N : ℕ)
     {m : MeasurableSpace (ℕ → ℝ)} (hm : ∀ k ≥ t, coordinateSigma k ≤ m) :
     Measurable[m] (edgeSum η t N) := by
   apply Finset.measurable_sum
   intro k hk
-  have he : Measurable[m] (fun ω : ℕ → ℝ => ω k) :=
-    Measurable.of_comap_le (hm k (Finset.mem_Ico.mp hk).1)
-  exact ((measurable_expQuantile.comp he).sub_const _).const_mul _
+  have he (i : ℕ) : Measurable[m] (fun ω : ℕ → ℝ => ω (pal*k+i)) :=
+    Measurable.of_comap_le (hm _ (((Finset.mem_Ico.mp hk).1.trans
+      (Nat.le_mul_of_pos_left k pal_pos)).trans (Nat.le_add_right _ i)))
+  exact (((Finset.measurable_sum _ fun i _ =>
+    measurable_expQuantile.comp (he i)).div_const _).sub_const _).const_mul _
 
-theorem measurable_edgeSum (η : ℝ) (t N : ℕ) : Measurable (edgeSum η t N) :=
+theorem measurable_edgeSum [Palette] (η : ℝ) (t N : ℕ) : Measurable (edgeSum η t N) :=
   measurable_edgeSum_of η t N (fun k _ => coordinateSigma_le k)
 
-theorem measurableSet_edgeSum (η : ℝ) (t N : ℕ) :
-    MeasurableSet {ω | 1/2048 < edgeSum η t N ω} :=
+theorem measurableSet_edgeSum [Palette] (η : ℝ) (t N : ℕ) :
+    MeasurableSet {ω | edgeStep < edgeSum η t N ω} :=
   measurableSet_lt measurable_const (measurable_edgeSum η t N)
 
-theorem edgeFreq_eq_limsup (η : ℝ) (t : ℕ) :
-    {ω | ∃ᶠ N in atTop, 1/2048 < edgeSum η t N ω} =
-      limsup (fun N => {ω | 1/2048 < edgeSum η t N ω}) atTop := by
+theorem edgeFreq_eq_limsup [Palette] (η : ℝ) (t : ℕ) :
+    {ω | ∃ᶠ N in atTop, edgeStep < edgeSum η t N ω} =
+      limsup (fun N => {ω | edgeStep < edgeSum η t N ω}) atTop := by
   ext ω
   rw [mem_limsup_iff_frequently_mem]; rfl
 
-theorem measurableSet_edgeFreq (η : ℝ) (t : ℕ) :
-    MeasurableSet {ω | ∃ᶠ N in atTop, 1/2048 < edgeSum η t N ω} := by
+theorem measurableSet_edgeFreq [Palette] (η : ℝ) (t : ℕ) :
+    MeasurableSet {ω | ∃ᶠ N in atTop, edgeStep < edgeSum η t N ω} := by
   rw [edgeFreq_eq_limsup]
   exact MeasurableSet.measurableSet_limsup (measurableSet_edgeSum η t)
 
-theorem edgeEvent_eq_limsup (η : ℝ) :
-    edgeEvent η = limsup (fun t => {ω | ∃ᶠ N in atTop, 1/2048 < edgeSum η t N ω}) atTop := by
+theorem edgeEvent_eq_limsup [Palette] (η : ℝ) :
+    edgeEvent η = limsup (fun t => {ω | ∃ᶠ N in atTop, edgeStep < edgeSum η t N ω}) atTop := by
   ext ω
   rw [mem_limsup_iff_frequently_mem]; rfl
 
-theorem measurableSet_edgeEvent (η : ℝ) : MeasurableSet (edgeEvent η) := by
+theorem measurableSet_edgeEvent [Palette] (η : ℝ) : MeasurableSet (edgeEvent η) := by
   rw [edgeEvent_eq_limsup]
   exact MeasurableSet.measurableSet_limsup (measurableSet_edgeFreq η)
 
 /-- The cutoffs obtained by shifting the outer limsup are independent of ω. -/
-theorem edge_tail_measurable (η : ℝ) :
+theorem edge_tail_measurable [Palette] (η : ℝ) :
     MeasurableSet[limsup coordinateSigma atTop] (edgeEvent η) := by
   rw [limsup_eq_iInf_iSup_of_nat, MeasurableSpace.measurableSet_iInf]
   intro n
@@ -90,7 +92,7 @@ theorem edge_tail_measurable (η : ℝ) :
   intro k hk
   exact le_iSup_of_le k (le_iSup_of_le (show k ≥ n by omega) le_rfl)
 
-theorem edge_zero_one (η : ℝ) : model (edgeEvent η) = 0 ∨ model (edgeEvent η) = 1 :=
+theorem edge_zero_one [Palette] (η : ℝ) : model (edgeEvent η) = 0 ∨ model (edgeEvent η) = 1 :=
   measure_zero_or_one_of_measurableSet_limsup_atTop coordinateSigma_le model_iIndep
     (edge_tail_measurable η)
 

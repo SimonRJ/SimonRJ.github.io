@@ -25,7 +25,7 @@ private theorem bounded_differences {g h : ℂ → ℂ}
   exact (norm_sub_le _ _).trans ((add_le_add (hw (ball_subset_closedBall hx))
     (hw (ball_subset_closedBall hy))).trans (le_add_of_nonneg_right zero_le_one))
 
-theorem path_oscillation : PathOscillation := by
+theorem path_oscillation [Palette] : PathOscillation := by
   obtain ⟨B,hB,hbox⟩ := point_box
   unfold PathOscillation
   filter_upwards [angular_mesh hB hbox,model_boundary_continuous,model_ae_phase_analytic]

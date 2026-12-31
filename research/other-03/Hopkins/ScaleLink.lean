@@ -15,10 +15,10 @@ namespace Hopkins
 open Filter Topology Real OPAC038
 
 /-- Actual number of parts in the core, excluding both added clusters. -/
-noncomputable def paperRank (q L j n : ℕ) : ℕ :=
+noncomputable def paperRank [Palette] (q L j n : ℕ) : ℕ :=
   (ratioLayout paperScale paperCore q L j n).H.length
 
-theorem paper_layout_rank_grows (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_layout_rank_grows [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) : Tendsto (paperRank q L j) atTop atTop := by
   have h := (paper_core j hj).1
   apply (tendsto_natCast_atTop_iff (R := ℝ)).mp
@@ -31,16 +31,16 @@ private theorem layout_gamma_pos {j : ℕ} (hj : 2 ≤ j) : 0 < 1 - 1 / (j:ℝ) 
   exact sub_pos.mpr ((div_lt_one (zero_lt_one.trans hj')).mpr hj')
 
 /-- The actual squared rank divided by √n/α tends to the prescribed γ. -/
-theorem paper_layout_scale (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_layout_scale [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) :
-    Tendsto (fun n => (paperRank q L j n : ℝ)^2 / rootScale Limit.alpha n)
+    Tendsto (fun n => (paperRank q L j n : ℝ)^2 / stretch Limit.alpha n)
       atTop (𝓝 (1 - 1/(j:ℝ))) := by
   have hp := layout_gamma_pos hj
   have ht := ((paper_layout_rank q hq L hL j hj).pow 2).mul_const (1 - 1/(j:ℝ))
   rw [one_pow, one_mul] at ht
   apply ht.congr
   intro n
-  have he : paperScale j n ^ 2 = (1 - 1/(j:ℝ)) * rootScale Limit.alpha n := by
+  have he : paperScale j n ^ 2 = (1 - 1/(j:ℝ)) * stretch Limit.alpha n := by
     rw [paper_scale_eq, Real.sq_sqrt (mul_nonneg hp.le
       (div_nonneg (Real.sqrt_nonneg _) Limit.alpha_pos.le))]
     rfl
@@ -61,7 +61,7 @@ private theorem floor_over_rank {r s : ℕ → ℝ} (hs : Tendsto s atTop atTop)
 
 /-- With the actual rank in the denominator, the two floor choices give
 the separated ratios prescribed for the two clusters. -/
-theorem paper_layout_ratios (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_layout_ratios [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) :
     Tendsto (fun n => ((ratioLayout paperScale paperCore q L j n).first : ℝ) /
       paperRank q L j n) atTop (𝓝 ((q:ℝ) + 1/(j:ℝ))) ∧
@@ -76,9 +76,9 @@ variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}
 
 /-- Along a degree subsequence satisfying the profile limit, the actual
 core ranks give the manuscript phase locally uniformly on the unit disk. -/
-theorem paper_phase_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_phase_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale Limit.alpha) x m f) :
+    (hf : ProfileLimit (stretch Limit.alpha) x m f) :
     TendstoLocallyUniformlyOn
       (fun i => columnPhase (f i) (paperRank q L j (m i) : ℝ))
       (limitPhase x (1 - 1/(j:ℝ))) atTop (Metric.ball (0 : ℂ) 1) := by
@@ -87,9 +87,9 @@ theorem paper_phase_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     ((paper_layout_scale q hq L hL j hj).comp hm.tendsto_atTop)
 
 /-- Uniform version on each closed disk of radius strictly below one. -/
-theorem paper_phase_limit_disk (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_phase_limit_disk [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale Limit.alpha) x m f) {ρ : ℝ} (hρ : 0 ≤ ρ) (hρ1 : ρ < 1) :
+    (hf : ProfileLimit (stretch Limit.alpha) x m f) {ρ : ℝ} (hρ : 0 ≤ ρ) (hρ1 : ρ < 1) :
     TendstoUniformlyOn
       (fun i => columnPhase (f i) (paperRank q L j (m i) : ℝ))
       (limitPhase x (1 - 1/(j:ℝ))) atTop (Metric.closedBall (0 : ℂ) ρ) := by

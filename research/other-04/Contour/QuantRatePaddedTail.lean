@@ -89,7 +89,7 @@ theorem tail_step_sq (hR : 10^6 ≤ R) (h : (fittedSource a f).Hierarchy (40*R))
   refine (mul_le_mul_of_nonneg_right count (show 0 ≤ B by unfold B;positivity)).trans ?_
   have e : Saddle.T a.M * B = 4*(1/Saddle.T a.M) := by unfold B; field_simp; ring
   rw [e]
-  exact mul_le_mul_of_nonneg_left ((div_le_div_of_nonneg_right (by norm_num : (1:ℝ) ≤ 1024)
+  exact mul_le_mul_of_nonneg_left ((div_le_div_of_nonneg_right (by linarith only [col_one] : (1:ℝ) ≤ 1024*col)
     tp.le).trans (TopKernel.low_scale_rate a)) (by norm_num)
 
 end Contour.Torus.Iterated.Fitted.Outside.PaddedLog

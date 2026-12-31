@@ -12,9 +12,9 @@ open Real Filter Topology OPAC038.AllScale
 
 def tcBlockFloor (u : ℕ) : ℝ := √(M u) / (4 * Tn u ^ 6)
 
-def patternDegree (q L j n : ℕ) : ℕ := n - paperTailDegree q L j n + 1
+def patternDegree [Palette] (q L j n : ℕ) : ℕ := n - paperTailDegree q L j n + 1
 
-def paperPatternWidth (q L j n : ℕ) : ℝ := tcBlockFloor (patternDegree q L j n)
+def paperPatternWidth [Palette] (q L j n : ℕ) : ℝ := tcBlockFloor (pal*patternDegree q L j n)
 
 variable {γ : ℝ} {u p : ℕ} {t : List ℕ}
 
@@ -92,7 +92,7 @@ theorem tc_pattern_width_growth (h : Ready γ u) {n r : ℕ} (hr : 1 < (r : ℝ)
 
 variable {q L j : ℕ}
 
-theorem patternDegree_tendsto (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
+theorem patternDegree_tendsto [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
     Tendsto (patternDegree q L j) atTop atTop := by
   apply (tendsto_natCast_atTop_iff (R := ℝ)).mp
   refine ((paper_layout_degree q hq L hL j hj).pos_mul_atTop zero_lt_one
@@ -100,9 +100,9 @@ theorem patternDegree_tendsto (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
   filter_upwards [eventually_gt_atTop 0] with n hn
   exact div_mul_cancel₀ _ (Nat.cast_pos.mpr hn).ne'
 
-theorem paperPatternWidth_blocks (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
+theorem paperPatternWidth_blocks [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
     ∀ᶠ n in atTop,
-      let u := patternDegree q L j n
+      let u := pal*patternDegree q L j n
       Ready (1-1/(j:ℝ)) u ∧ 0 < paperPatternWidth q L j n ∧
       (paperRank q L j n:ℝ) ≤ √(M u) ∧
       ∃ t : List ℕ, Chain (1-1/(j:ℝ)) u (N u + B u) t ∧
@@ -112,10 +112,11 @@ theorem paperPatternWidth_blocks (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
   have hj' : (1:ℝ) < j := Nat.one_lt_cast.mpr hj
   have hp := sub_pos.mpr ((div_lt_one (zero_lt_one.trans hj')).mpr hj')
   have hs : 1 - 1/(j:ℝ) < 1 := sub_lt_self _ (one_div_pos.mpr (zero_lt_one.trans hj'))
-  filter_upwards [(patternDegree_tendsto hq hL hj).eventually (ready hp hs)] with n hn
+  filter_upwards [(patternDegree_tendsto hq hL hj).eventually (prepared_rows hj)] with n hn'
   let k := n - paperTailDegree q L j n
-  let u := patternDegree q L j n
-  obtain ⟨_, t, hg, x, y, _, _, he, _⟩ := (paper_core_of_ready (k := k) hn).1
+  let u := pal*patternDegree q L j n
+  have hn : Ready (1-1/(j:ℝ)) u := hn'.1
+  obtain ⟨_, t, hg, x, y, _, _, he, _⟩ := (paper_core_of_ready (k := k) hn'.2).1
   have hr : paperRank q L j n = N u + B u + t.sum := by
     have h' := congrArg OPAC038.WindowLaw.rank he
     rw [chain_rank] at h'

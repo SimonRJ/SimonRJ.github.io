@@ -15,13 +15,13 @@ namespace Hopkins
 open Filter Topology MeasureTheory Set
 open scoped ComplexConjugate
 
-theorem countable_tie_section {q k : ℕ} (hq : 0 < q) (hk : 0 < k)
+theorem countable_tie_section [Palette] {q k : ℕ} (hq : 0 < q) (hk : 0 < k)
     {ω : ℕ → ℝ} (hω : BoundedX ω) :
-    {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ Function.update ω k u ∈ TieEvent q k}.Countable := by
+    {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ swapX ω k u ∈ TieEvent q k}.Countable := by
   have hh : AnalyticOnNhd ℂ (fun z : ℂ => z ^ k) (Metric.ball 0 1) :=
     analyticOnNhd_id.pow k
   have hc := countable_tie_shifts hω.analytic hh hq
-  apply Set.Countable.mono _ (countable_coefficient_preimage hc (exponentialX ω k) hk)
+  apply Set.Countable.mono _ (countable_coefficient_preimage hc ω hk)
   rintro u ⟨hu,he⟩
   have hb := bounded_update_at hω k u
   obtain ⟨z,hz,w,hw,_,_,hd,hez,hew,hnz,hnw,ht⟩ := (mem_tieEvent hb q k).mp he
@@ -32,12 +32,12 @@ theorem countable_tie_section {q k : ℕ} (hq : 0 < q) (hk : 0 < k)
   unfold cost at ht ⊢
   rwa [gz.eq_of_nhds,gw.eq_of_nhds] at ht
 
-theorem model_ae_no_tie_event {q k : ℕ} (hq : 0 < q) (hk : 0 < k) :
+theorem model_ae_no_tie_event [Palette] {q k : ℕ} (hq : 0 < q) (hk : 0 < k) :
     ∀ᵐ ω ∂model, ω ∉ TieEvent q k :=
-  ae_of_resample_at k (measurableSet_tieEvent q k)
+  ae_of_swap k (measurableSet_tieEvent q k)
     (ae_boundedX.mono fun _ hω => countable_tie_section hq hk hω)
 
-theorem model_ae_no_ties :
+theorem model_ae_no_ties [Palette] :
     ∀ᵐ ω ∂model, ∀ q : ℕ, 0 < q →
       ∀ z ∈ Metric.ball (0:ℂ) 1, ∀ w ∈ Metric.ball (0:ℂ) 1,
       z * deriv (limitPhase (exponentialX ω) 1) z = (q:ℂ) →

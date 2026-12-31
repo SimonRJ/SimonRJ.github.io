@@ -19,7 +19,7 @@ open OPAC038
 open Tilt Tilt.Sweep Tilt.Moments Outlier Clipped
 variable {N d J M n t : ℕ} {R H u : ℝ} {f : ℕ → ℕ}
 
-theorem double_sum_cost (pn : 0 < N) (hd : 64 ≤ d) (g : Estimates d f) (j : J ≤ scale d)
+theorem double_sum_cost (pn : 0 < N) (hd : 64 ≤ d) (g : Estimates d f) (j : col*J ≤ scale d)
     (p : 0 < R) (sm : Outlier.Small d R) (X : Fin N → ℝ) (wide : R/16 < rad (turns X)) :
     (∑ k ∈ Outlier.band d J, (f k:ℝ)*wideCost R X (omegaK k)) ≤
       -9 * energy d J f (R/16) / 1000 - 2 * reserve d J f X := by
@@ -58,7 +58,7 @@ theorem double_comparison (h : Saddle.threshold ≤ t) (S : Sampling (index t) n
     bandProduct (index t) (standard M) f X s a A ≤
       exp (-9 * energy (index t) (standard M) f (R/16)/1000 - 2 * reserve (index t) (standard M) f X + 1/(rt M)) *
       bandProduct (index t) (standard M) f (0:Fin N → ℝ) 0 0 B := by
-  have j : standard M ≤ scale (index t) := by
+  have j : col*standard M ≤ scale (index t) := by
     have := (cutoffs S (standard_range (big_M S))).2
     omega
   have z := double_sum_cost pn S.big g j p sm X wide
@@ -153,8 +153,8 @@ def PivotMinimum (M : ℕ) (X : Fin N → ℝ) (j : Fin N) : Prop :=
 
 theorem cap_to_cost (S : Sampling (index t) n M) (g : Estimates (index t) f)
     {x : ℝ} (turn : |x| ≤ 1/2) :
-    rt M * cappedSquare M x ≤ 1073741824 * cost (index t) (standard M) f x := by
-  have j : standard M ≤ scale (index t) := by
+    rt M * cappedSquare M x ≤ 1073741824 * (col:ℝ)^2 * cost (index t) (standard M) f x := by
+  have j : col*standard M ≤ scale (index t) := by
     have := (cutoffs S (standard_range (big_M S))).2
     omega
   have b : (rt M) ≤ 4*scale (index t) := S.rt_upper
@@ -186,17 +186,17 @@ theorem pivot_far (S : Sampling (index t) n M) (X : Fin N → ℝ) (j : Fin N) :
 
 theorem reserve_pivot (S : Sampling (index t) n M) (g : Estimates (index t) f)
     (X : Fin N → ℝ) (j : Fin N) (best : PivotMinimum M X j) :
-    (farSet M (pivotOffsets X j) ∅).card * (rt M) / (107374182400 * N) ≤
+    (farSet M (pivotOffsets X j) ∅).card * (rt M) / (107374182400 * (col:ℝ)^2 * N) ≤
       reserve (index t) (standard M) f X := by
   have np : 0 < (N:ℝ) := by exact_mod_cast (show 0 < N from Nat.zero_lt_of_lt j.isLt)
   have a (k i : Fin N) : rt M * cappedSquare M (pivotOffsets X k i) ≤
-      1073741824 * cost (index t) (standard M) f (X i-X k) := by
+      1073741824 * (col:ℝ)^2 * cost (index t) (standard M) f (X i-X k) := by
     rw [← wrap_cost (index t) (standard M) f (X i-X k)]
     apply cap_to_cost S g
     rw [pivotOffsets,abs_rel]
     simpa using AddCircle.norm_le_half_period 1 (x:=((X i-X k : ℝ) : UnitAddCircle)) one_ne_zero
   have e (k : Fin N) : rt M * ((farSet M (pivotOffsets X j) ∅).card : ℝ) ≤
-      1073741824 * ∑ i, cost (index t) (standard M) f (X i-X k) := by
+      1073741824 * (col:ℝ)^2 * ∑ i, cost (index t) (standard M) f (X i-X k) := by
     apply (mul_le_mul_of_nonneg_left ((pivot_far S X j).trans (best k)) (rt_nonneg M)).trans
     unfold pivotScore
     rw [Finset.mul_sum, Finset.mul_sum]
@@ -205,6 +205,7 @@ theorem reserve_pivot (S : Sampling (index t) n M) (g : Estimates (index t) f)
   rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,← Finset.mul_sum,sum_comm] at b
   rw [reserve_eq]
   simp_rw [← Finset.sum_div]
+  have cp : 0 < (col:ℝ)^2 := pow_pos (by exact_mod_cast col_pos) 2
   rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
   linarith only [mul_le_mul_of_nonneg_left b np.le]
 
@@ -223,7 +224,7 @@ theorem wide_paid_far (h : Saddle.threshold ≤ t) (S : Sampling (index t) n M)
     (hB : ∀ i, ‖B i‖ ≤ exp (-((rt M)^(-(2:ℝ)/3)/2))) :
     touched M X s a ∅ * bandProduct (index t) (standard M) f X (liftShift s) (liftShift a) A ≤
       exp (-((Saddle.startBlock M:ℝ)^2 * H^2) / 10737418240 -
-        (farSet M (pivotOffsets X j) ∅).card * (rt M) / (107374182400 * Saddle.startBlock M) +
+        (farSet M (pivotOffsets X j) ∅).card * (rt M) / (107374182400 * (col:ℝ)^2 * Saddle.startBlock M) +
         1/(rt M)) *
       bandProduct (index t) (standard M) f (0:Fin (Saddle.startBlock M) → ℝ) 0 0 B := by
   apply (wide_saved h S hf g large size X w s a hs ha hr A B hA hB).trans

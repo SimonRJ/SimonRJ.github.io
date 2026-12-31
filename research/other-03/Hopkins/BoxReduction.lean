@@ -44,7 +44,7 @@ theorem rich_frequency_grid :
     rw [mul_div_cancel₀ _ (show (2:ℝ) ≠ 0 by norm_num)] at hp
     exact hp
 
-theorem point_box :
+theorem point_box [Palette] :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ M : ℕ in atTop, ∀ ζ : ℂ, ‖ζ‖ = 1 →
       model.real {ω | ∀ i : Fin 40, |pointInc (freqNode M ζ i) (freqBase M ζ) ω| ≤ 1/(M:ℝ)^12}
         ≤ K/(M:ℝ)^40 := by

@@ -41,6 +41,7 @@ theorem tcSpeeds_pos {g g' : ℂ → ℂ} {p p' : ℝ}
     · exact raw_tangent_ne_zero hs₂ (B.curve_spec.1.ne_zero (by constructor <;> linarith [hs.1,hs.2]))
 
 namespace MovingSignData
+variable [Palette]
 variable (h : MovingSignData x q L j u v m f a b z w d)
 
 def edges (t s : ℝ) (i : ℕ) (y : Fin 8 → ℝ) :=

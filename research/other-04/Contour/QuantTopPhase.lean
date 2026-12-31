@@ -41,7 +41,7 @@ theorem width_floor (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f)
   have b : √(topMoment a f) ≤ 128 * ((rt a.M) * √(rt a.M)) := by
     apply le_of_sq_le_sq _ (by positivity)
     rw [sq_sqrt (topMoment_pos hf reg).le,mul_pow,mul_pow,sq_sqrt m0]
-    linarith only [(topMoment_bounds hf reg).2, pow_nonneg m0 3]
+    linarith only [topMoment_upper hf reg, pow_nonneg m0 3]
   rw [topTau,div_mul_eq_mul_div,le_div_iff₀ (Real.sqrt_pos.mpr (topMoment_pos hf reg)),one_mul]
   exact b.trans (le_mul_of_one_le_left (by positivity) lo)
 

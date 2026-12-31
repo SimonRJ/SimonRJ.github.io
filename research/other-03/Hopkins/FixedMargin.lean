@@ -38,7 +38,7 @@ theorem margin_at_sign {g g' : ℂ → ℂ} {p p' u v : ℝ} {a b : ℂ}
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
   {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
 
-def FrequentMargin (h : MovingSignData x q L j u v m f a b z w d) : Prop :=
+def FrequentMargin [Palette] (h : MovingSignData x q L j u v m f a b z w d) : Prop :=
   ∃ᶠ i in atTop, MarginAt h.left h.right (atLayout q L j (m i)) L (m i) (f i)
     (d/|d|) (leadingScale q L j (m i) (f i) (z i) (w i) *
        |(columnMultiplier (f i) q L j (m i) (z i) (w i)).re|)
@@ -49,35 +49,35 @@ theorem unit_sign {d : ℝ} (h : d ≠ 0) : d/|d| = 1 ∨ d/|d| = -1 := by
   · left; rw [abs_of_pos h,div_self h.ne']
 
 /-- OPEN. A sufficient fixed accuracy estimate for the actual averaged integrands. -/
-def FixedMargin : Prop :=
+def FixedMargin [Palette] : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ᵐ ω ∂model, ∀ u v,
     PairAt (exponentialX ω) q j u v → chebU u (L-1) * chebCube v (L-3) ≠ 0 →
     ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
       (∀ i, f i ∈ columns (m i)) → TypicalSequence q L j m f →
-      ProfileLimit (rootScale Limit.alpha) (exponentialX ω) m f →
+      ProfileLimit (stretch Limit.alpha) (exponentialX ω) m f →
       ∃ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ),
         ∃ h : MovingSignData (exponentialX ω) q L j u v m f a b z w d, FrequentMargin h
 
 /-- The sign of the actual coefficient is the sign of the two polynomials. -/
-def ClusterSign : Prop :=
+def ClusterSign [Palette] : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ᵐ ω ∂model, ∀ u v,
     PairAt (exponentialX ω) q j u v → chebU u (L-1) * chebCube v (L-3) ≠ 0 →
     ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
       (∀ i, f i ∈ columns (m i)) → TypicalSequence q L j m f →
-      ProfileLimit (rootScale Limit.alpha) (exponentialX ω) m f →
+      ProfileLimit (stretch Limit.alpha) (exponentialX ω) m f →
       ∀ᶠ i in atTop, 0 < chebU u (L-1) * chebCube v (L-3) *
         (Character.value (m i) (actualRow q L j (m i)) (f i) : ℝ)
 
-theorem sign_of_margin (hc : FixedMargin) : ClusterSign := by
+theorem sign_of_margin [Palette] (hc : FixedMargin) : ClusterSign := by
   intro q hq L hL j hj
   filter_upwards [hc q hq L hL j hj] with ω he
   intro u v h hne m hm f hf ht hl
   by_contra hbad
   obtain ⟨φ,hφ,hn⟩ := extraction_of_frequently_atTop (not_eventually.mp hbad)
   have htyp : TypicalSequence q L j (m ∘ φ) (f ∘ φ) :=
-    ⟨fun i => ht.1 (φ i),fun ε hε hε' => hφ.tendsto_atTop.eventually (ht.2 ε hε hε')⟩
+    fun i => ht (φ i)
   obtain ⟨B,hB⟩ := hl.2
-  have hlim : ProfileLimit (rootScale Limit.alpha) (exponentialX ω) (m ∘ φ) (f ∘ φ) :=
+  have hlim : ProfileLimit (stretch Limit.alpha) (exponentialX ω) (m ∘ φ) (f ∘ φ) :=
     ⟨fun k hk => (hl.1 k hk).comp hφ.tendsto_atTop, B,fun i k => hB (φ i) k⟩
   obtain ⟨a,b,z,w,d,hs,hgood⟩ :=
     he u v h hne (m ∘ φ) (hm.comp hφ) (f ∘ φ) (fun i => hf (φ i)) htyp hlim
@@ -102,13 +102,14 @@ theorem sign_of_margin (hc : FixedMargin) : ClusterSign := by
   rw [e] at this
   exact pos_of_mul_pos_right this d2.le
 
-theorem cluster_sign_of_margin (hc : FixedMargin) : ClusterSignStatement := by
+theorem cluster_sign_of_margin [Palette] (hc : FixedMargin) : ClusterSignStatement := by
   intro q hq L hL j hj
   filter_upwards [sign_of_margin hc q hq L hL j hj] with ω he
   intro u v h hneg m hm f hf ht hl
   filter_upwards [he u v h hneg.ne m hm f hf ht hl] with i hi
   exact_mod_cast neg_of_mul_pos_right hi hneg.le
 
+attribute [local instance] Palette.one in
 theorem rows_of_margin (he : FixedMargin) (b : ℝ) (hb : b < 1) :
     ∃ q ≥ 1, ∃ L ≥ 3, ∃ j ≥ 2, ∀ᶠ n in atTop,
       Reduction.Valid n (actualRow q L j n) ∧ b < share n (actualRow q L j n) := by
@@ -119,13 +120,14 @@ theorem rows_of_margin (he : FixedMargin) (b : ℝ) (hb : b < 1) :
       (actualRow q L j) (prepared Tilt.ExactDegree.excluded q L j) := by
     filter_upwards [cluster_sign_of_margin he q hq L hL j hj'] with ω h
     rintro ⟨u,v,ha,hneg⟩ m hm f hf ht hl
-    exact h u v ha hneg m hm f hf (typical_sequence hj' hm hf ht) hl
+    exact h u v ha hneg m hm f hf (typical_sequence ht) (by rwa [stretch_one])
   have ht := transfer_by_counting (X := exponentialX) Limit.alpha_pos paper_partition_ratio
-    model_law (paper_prepared q L j hj') hd hb'
+    law_one (paper_prepared q L j hj') hd hb'
   refine ⟨q,hq,L,hL,j,hj',?_⟩
   filter_upwards [paper_layout_fits q hq L hL j hj',ht] with n hn hn'
   exact ⟨Layout.valid hL hn,hn'⟩
 
+attribute [local instance] Palette.one in
 theorem trace_limit_of_margin (he : FixedMargin) : Tendsto traceMaximum atTop (𝓝 1) := by
   apply traceMaximum_of_limit
   apply maxShare_tendsto

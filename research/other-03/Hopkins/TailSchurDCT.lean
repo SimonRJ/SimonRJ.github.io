@@ -23,6 +23,7 @@ private theorem cell_scale_ineq {r V G E B J : ℝ} {c d : ℕ} (hr : 0 < r) (hV
 
 namespace MovingSignData
 
+variable [Palette]
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
   {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ} {t s ρ R D δ ε : ℝ}
   {p : Finset ℕ × Finset ℕ} {V : Fin 8 → ℝ}
@@ -30,7 +31,7 @@ variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : 
 
 theorem rescaled_collision_power (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     (hm : StrictMono m) (hf : ∀ i, f i ∈ columns (m i))
-    (hl : ProfileLimit (rootScale Limit.alpha) x m f)
+    (hl : ProfileLimit (stretch Limit.alpha) x m f)
     (hc : h.RegularContours t s ρ R D δ) (hρ : ρ < 1) (hR : 0 < R)
     (hD : 0 < D) (hδ : 0 < δ) (he : TCSeparated t s ε)
     (hp : p ∈ twoSixAssignments) (hV : ∀ k, 0 < V k) :
@@ -63,7 +64,7 @@ theorem rescaled_collision_power (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
 
 theorem cell_collision_bound (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     (hm : StrictMono m) (hf : ∀ i, f i ∈ columns (m i))
-    (hl : ProfileLimit (rootScale Limit.alpha) x m f)
+    (hl : ProfileLimit (stretch Limit.alpha) x m f)
     (hc : h.RegularContours t s ρ R D δ) (hρ : ρ < 1) (hR : 0 < R)
     (hD : 0 < D) (hδ : 0 < δ) (he : TCSeparated t s ε)
     (hp : p ∈ twoSixAssignments) (hV : ∀ k, 0 < V k) :

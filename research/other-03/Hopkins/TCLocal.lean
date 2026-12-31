@@ -33,10 +33,10 @@ private theorem tc_local_numeric {y p : ℂ} {A B C S d : ℝ}
   refine (mul_le_mul_of_nonneg_left hn hS.le).trans ?_
   linarith only [mul_le_mul_of_nonneg_left hp hS.le]
 
-def LocalTailEstimate : Prop :=
+def LocalTailEstimate [Palette] : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ x : ℕ → ℝ, ∀ u v : ℝ,
     ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
-      (∀ i, f i ∈ columns (m i)) → ProfileLimit (rootScale Limit.alpha) x m f →
+      (∀ i, f i ∈ columns (m i)) → ProfileLimit (stretch Limit.alpha) x m f →
       ∀ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ) (h : MovingSignData x q L j u v m f a b z w d),
       ∀ t s ρ R D δ : ℝ, t ∈ Ioo (0:ℝ) 1 → s ∈ Ioo (0:ℝ) 1 → t ≠ 1-t → s ≠ 1-s →
         h.left.curve t = a → h.right.curve s = b →
@@ -46,7 +46,7 @@ def LocalTailEstimate : Prop :=
             (h.scale i:ℂ)) atTop (𝓝 (d:ℂ)) ∧
           ∀ᶠ i in atTop, (∫ y in tcBox t s ε, ‖h.integrand i y‖ ∂cubeMeasure 7) / h.scale i ≤ B
 
-theorem tail_estimate_of_local (hlocal : LocalTailEstimate) : TailEstimate := by
+theorem tail_estimate_of_local [Palette] (hlocal : LocalTailEstimate) : TailEstimate := by
   intro q hq L hL j hj x u v m hm f hf hl a b z w d h
   obtain ⟨t,s,ρ,R,D,δ,ht,hs,ht',hs',ha,hb,hρ,hρ',hR,hD,hδ,hc⟩ :=
     h.curve_data hq hL hj hm hl

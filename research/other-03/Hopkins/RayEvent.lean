@@ -15,10 +15,10 @@ noncomputable section
 namespace Hopkins
 open Set Filter Topology MeasureTheory
 
-def boundedSamples : Set (ℕ → ℝ) :=
+def boundedSamples [Palette] : Set (ℕ → ℝ) :=
   {ω | ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C}
 
-theorem measurableSet_boundedSamples : MeasurableSet boundedSamples := by
+theorem measurableSet_boundedSamples [Palette] : MeasurableSet boundedSamples := by
   have he : boundedSamples = ⋃ n : ℕ, ⋂ k : ℕ, {ω | ‖exponentialX ω k / k‖ ≤ (n : ℝ)} := by
     ext ω
     simp only [boundedSamples, mem_setOf_eq, mem_iUnion, mem_iInter]
@@ -31,7 +31,7 @@ theorem measurableSet_boundedSamples : MeasurableSet boundedSamples := by
   exact MeasurableSet.iUnion (fun n => MeasurableSet.iInter (fun k =>
     measurableSet_le ((measurable_exponentialX k).div_const (k : ℝ)).norm measurable_const))
 
-private theorem coeff_meas (k : ℕ) :
+private theorem coeff_meas [Palette] (k : ℕ) :
     Measurable (fun ω => limitCoeff (exponentialX ω) 1 k) := by
   by_cases hk : k = 0
   · simp only [limitCoeff, if_pos hk]
@@ -39,7 +39,7 @@ private theorem coeff_meas (k : ℕ) :
   · simp only [limitCoeff, if_neg hk, div_one]
     exact ((measurable_exponentialX k).sub_const _).div_const _
 
-private theorem phase_eval_summable {ω : ℕ → ℝ} (hω : ω ∈ boundedSamples)
+private theorem phase_eval_summable [Palette] {ω : ℕ → ℝ} (hω : ω ∈ boundedSamples)
     {z : ℂ} (hz : ‖z‖ < 1) :
     Summable (fun k => (limitCoeff (exponentialX ω) 1 k : ℂ) * z ^ k) := by
   obtain ⟨C,hC⟩ := hω
@@ -56,7 +56,7 @@ private theorem phase_eval_summable {ω : ℕ → ℝ} (hω : ω ∈ boundedSamp
   rw [Real.norm_of_nonneg (by positivity : 0 ≤ 1 / (k:ℝ))]
   exact (div_le_self zero_le_one (Nat.one_le_cast.mpr (Nat.pos_of_ne_zero h)))
 
-theorem measurable_phase_eval {z : ℂ} (hz : ‖z‖ < 1) :
+theorem measurable_phase_eval [Palette] {z : ℂ} (hz : ‖z‖ < 1) :
     Measurable (boundedSamples.indicator (fun ω => limitPhase (exponentialX ω) 1 z)) := by
   let F (n : ℕ) (ω : ℕ → ℝ) :=
     ∑ k ∈ Finset.range n, (limitCoeff (exponentialX ω) 1 k : ℂ) * z ^ k
@@ -73,7 +73,7 @@ theorem measurable_phase_eval {z : ℂ} (hz : ‖z‖ < 1) :
   · simp only [indicator_of_not_mem hω]
     exact tendsto_const_nhds
 
-theorem measurable_restricted_deriv {g : (ℕ → ℝ) → ℂ → ℂ}
+theorem measurable_restricted_deriv [Palette] {g : (ℕ → ℝ) → ℂ → ℂ}
     (h : ∀ w : ℂ, ‖w‖ < 1 → Measurable (boundedSamples.indicator (fun ω => g ω w)))
     (ha : ∀ ω ∈ boundedSamples, AnalyticOnNhd ℂ (g ω) (Metric.ball (0 : ℂ) 1))
     {z : ℂ} (hz : ‖z‖ < 1) :
@@ -114,7 +114,7 @@ theorem measurable_restricted_deriv {g : (ℕ → ℝ) → ℂ → ℂ}
   · simp only [G, indicator_of_not_mem hω, ite_self, sub_self, mul_zero]
     exact tendsto_const_nhds
 
-theorem measurable_phase_deriv_eval {z : ℂ} (hz : ‖z‖ < 1) :
+theorem measurable_phase_deriv_eval [Palette] {z : ℂ} (hz : ‖z‖ < 1) :
     Measurable (boundedSamples.indicator
       (fun ω => deriv (limitPhase (exponentialX ω) 1) z)) := by
   apply measurable_restricted_deriv (g := fun ω => limitPhase (exponentialX ω) 1)
@@ -176,17 +176,17 @@ theorem measurableSet_parameter_zero {Ω X : Type*} [MeasurableSpace Ω]
   exact MeasurableSet.iInter fun _ => MeasurableSet.iUnion fun i =>
     measurableSet_lt (hm _ (hsub n (a i).property)) measurable_const
 
-def RayEvent (q : ℕ) (ξ : ℂ) : Set (ℕ → ℝ) :=
+def RayEvent [Palette] (q : ℕ) (ξ : ℂ) : Set (ℕ → ℝ) :=
   boundedSamples ∩ {ω | ∃ r ∈ Ioo (0 : ℝ) 1,
     ((r : ℂ) * ξ) * deriv (limitPhase (exponentialX ω) 1) ((r : ℂ) * ξ) = (q : ℂ)}
 
-theorem mem_rayEvent {ω : ℕ → ℝ} (hω : ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C)
+theorem mem_rayEvent [Palette] {ω : ℕ → ℝ} (hω : ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C)
     (q : ℕ) (ξ : ℂ) :
     ω ∈ RayEvent q ξ ↔ ∃ r ∈ Ioo (0 : ℝ) 1,
       ((r : ℂ) * ξ) * deriv (limitPhase (exponentialX ω) 1) ((r : ℂ) * ξ) = (q : ℂ) :=
   ⟨fun h => h.2,fun h => ⟨hω,h⟩⟩
 
-theorem measurableSet_rayEvent (q : ℕ) {ξ : ℂ} (hξ : ‖ξ‖ = 1) :
+theorem measurableSet_rayEvent [Palette] (q : ℕ) {ξ : ℂ} (hξ : ‖ξ‖ = 1) :
     MeasurableSet (RayEvent q ξ) := by
   let z (r : ℝ) := (r : ℂ) * ξ
   have hc : Continuous z := Complex.continuous_ofReal.mul continuous_const

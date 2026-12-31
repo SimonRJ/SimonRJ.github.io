@@ -111,13 +111,14 @@ theorem topMass_low {ε : ℝ} (he : 0 < ε) :
     ∃ m : ℕ, ∀ a : Sample, m ≤ a.M → ∀ f, Profile a.n f →
       Sweep.Regular (index a.u) a.M f →
       ∑ p : ↥(powers a f), (if standard a.M < p.val then (0:ℝ) else topMass a f p) ≤ ε := by
-  obtain ⟨m,h⟩ := standard_small (show 0 < ε/524288 by positivity)
+  obtain ⟨m,h⟩ := standard_small (show 0 < ε/(524288*(col:ℝ)^2) by have := col_pos; positivity)
   refine ⟨m,?_⟩
   intro b hm g hf reg
   have mp : 1 ≤ rt b.M := by exact_mod_cast rt_le (show 1 ≤ b.M by have := big_M b.S;omega)
   have dn : (b.n:ℝ) ≤ 2*(rt b.M)^2 := by
-    rw [← b.S.root]
-    linarith only [sq_nonneg (rt b.M)]
+    have c := mul_le_mul_of_nonneg_right col_one (Nat.cast_nonneg (α:=ℝ) b.n)
+    rw [b.S.root]
+    linarith only [c,Nat.cast_nonneg (α:=ℝ) b.n]
   have pos := topMoment_pos hf reg
   calc
     _ ≤ ∑ p : ↥(powers b g), (standard b.M:ℝ)*((p.val:ℝ)*Sweep.cycles g p.val) / topMoment b g := by
@@ -137,9 +138,12 @@ theorem topMass_low {ε : ℝ} (he : 0 < ε) :
     _ ≤ ε := by
       rw [div_le_iff₀ pos]
       refine (mul_le_mul (h b hm) dn (by positivity) (by positivity)).trans ?_
-      exact le_trans (by ring_nf; exact le_rfl :
-        ε/524288 * (rt b.M) * (2*(rt b.M)^2) ≤ ε*((rt b.M)^3/262144))
-        (mul_le_mul_of_nonneg_left (topMoment_bounds hf reg).1 he.le)
+      have cp : (0:ℝ) < (col:ℝ)^2 := pow_pos (by exact_mod_cast col_pos) 2
+      have z := mul_le_mul_of_nonneg_left (topMoment_bounds hf reg).1 he.le
+      apply le_of_mul_le_mul_left _ cp
+      refine le_trans (le_of_eq ?_) (z.trans (le_of_eq (by ring)))
+      field_simp
+      ring
 
 end Contour.Torus.Iterated.Fitted.Outside
 

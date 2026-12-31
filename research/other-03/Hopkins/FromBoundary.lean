@@ -16,7 +16,7 @@ open Filter Topology MeasureTheory Metric Set
 open scoped ComplexConjugate
 
 /-- OPEN. One successful scale per constant suffices. -/
-def PathOscillation : Prop :=
+def PathOscillation [Palette] : Prop :=
   ∀ᵐ ω ∂model, NoFlatPath (limitPhase (exponentialX ω) 1)
 
 /-- OPEN. Join the two local descent arcs through the selected critical
@@ -30,7 +30,7 @@ def JoinContours : Prop :=
 /-- This implication is unconditional, including the exceptional-set
 claims for the exponential series. Only its antecedent on each sample
 is left to be established for almost every sample. -/
-theorem model_selection_if_oscillating :
+theorem model_selection_if_oscillating [Palette] :
     ∀ᵐ ω ∂model, NoFlatPath (limitPhase (exponentialX ω) 1) →
       ∀ᶠ q : ℕ in atTop, ∃ z : ℂ,
         SelectedData (limitPhase (exponentialX ω) 1) q z ∧
@@ -50,7 +50,7 @@ theorem model_selection_if_oscillating :
   have hd := mem_ball_zero_iff.mpr hz.disk
   exact ⟨z,hz,saddle_chart (ha 1) hp hd hz.simple,hr q hp z hd hz.simple.1 hz.positive.ne'⟩
 
-theorem interior_peaks_of_boundary (hpath : PathOscillation) (hj : JoinContours) :
+theorem interior_peaks_of_boundary [Palette] (hpath : PathOscillation) (hj : JoinContours) :
     InteriorPeaks := by
   filter_upwards [hpath,model_selection_if_oscillating,model_ae_phase_analytic]
     with ω hω hs ha
@@ -63,7 +63,7 @@ theorem interior_peaks_of_boundary (hpath : PathOscillation) (hj : JoinContours)
   exact ⟨_,(ha 1).differentiableOn,fun x _ => limitPhase_real _ _ x,c,hc,hd,hsym,
     t,ht,hi,hu,hp₁,hp₂,hh,hgap⟩
 
-theorem select_after_joining (hpath : PathOscillation) (hj : JoinContours)
+theorem select_after_joining [Palette] (hpath : PathOscillation) (hj : JoinContours)
     (b : ℝ) (hb : b < 1) :
     ∃ q ≥ 1, ∃ L ≥ 3, ∃ j ≥ 2,
       b < model.real {ω | ∃ u v, PairAt (exponentialX ω) q j u v ∧

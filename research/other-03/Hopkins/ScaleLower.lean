@@ -12,9 +12,9 @@ open Filter Topology Real
 
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}
 
-theorem moving_cost_at_node (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem moving_cost_at_node [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {p : ℕ → ℝ} {y : ℝ} (hp : Tendsto p atTop (𝓝 y))
     {z : ℕ → ℂ} {a : ℂ} (hz : Tendsto z atTop (𝓝 a)) (ha : ‖a‖ < 1) (hn : a ≠ 0) :
     Tendsto (fun i => cost (movingPhase q L j m f i) (p i) (z i)) atTop
@@ -27,9 +27,9 @@ theorem moving_cost_at_node (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
   exact (Complex.continuous_re.continuousAt.tendsto.comp hd).sub
     (hp.mul (hz.norm.log (norm_ne_zero_iff.mpr hn)))
 
-theorem leadingCost_limit {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L)
+theorem leadingCost_limit [Palette] {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L)
     (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
     (h : MovingSignData x q L j u v m f a b z w d) :
     Tendsto (fun i => leadingCost q L j (m i) (f i) (z i) (w i)) atTop
@@ -72,9 +72,9 @@ theorem positive_scale_lower {r A B c : ℝ} (hr : 1 ≤ r) (hc : 0 < c) (hA : A
     (le_mul_of_one_le_right hc.le (one_le_pow₀ hr)) (Real.exp_pos _).le)
 
 /-- A fixed constant works on all sufficiently late indices of the sequence. -/
-theorem leadingScale_lower {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L)
+theorem leadingScale_lower [Palette] {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L)
     (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
     (h : MovingSignData x q L j u v m f a b z w d) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ i in atTop,

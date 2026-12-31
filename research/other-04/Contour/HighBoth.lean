@@ -34,7 +34,7 @@ variable (a : Sample) (p : Frame a.M H m)
 theorem high_given (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f)
     (large : 10^10 ≤ H) (size : H ≤ Saddle.T a.M) {b : ℕ} (hcase : FarCase p b) :
     p.actual (index a.u) f a.x ≤
-      exp (highBill p - (b:ℝ)*rt a.M/(274877906944*Saddle.startBlock a.M)) *
+      exp (highBill p - (b:ℝ)*rt a.M/(274877906944*(col:ℝ)^2*Saddle.startBlock a.M)) *
         p.reference (index a.u) f a.x := by
   rcases hcase with ⟨U,w,eX,eI,rfl⟩|⟨j,best,w,eI,et,eb,rfl⟩
   · exact Frame.fitted_narrow_far a.h a.S a.g a.fit hf reg
@@ -46,7 +46,7 @@ theorem high_given (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f)
     (top_rescale pn a.h a.S pos size p.mv.actualRad p.depthA)
     (top_rescale pn a.h a.S pos size p.mv.refRad p.depthB)
   refine Frame.charged_transfer_with_gain p
-    ((farSet a.M (pivotOffsets p.X j) ∅).card * (rt a.M) / (274877906944*Saddle.startBlock a.M))
+    ((farSet a.M (pivotOffsets p.X j) ∅).card * (rt a.M) / (274877906944*(col:ℝ)^2*Saddle.startBlock a.M))
     ?_ (degree_payment a.h a.S a.g a.fit hf reg.estimates pos p.mv)
   have ref : Outlier.replace p.X p.I = 0 := by ext i; simp [Outlier.replace,eI]
   have eq : liftShift (0 : Fin (Saddle.startBlock a.M) → ℝ) = 0 := by
@@ -58,7 +58,9 @@ theorem high_given (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f)
   refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) (band_nonneg _ _ _ _ _ _ _)
   apply add_le_add_right
   apply sub_le_sub_left
+  have cp : 0 < (col:ℝ)^2 := pow_pos (by exact_mod_cast col_pos) 2
   exact div_le_div_of_nonneg_left (by positivity) (by positivity)
-    (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg _))
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _))
+      (Nat.cast_nonneg _))
 
 end Contour.Torus.Iterated.Bands

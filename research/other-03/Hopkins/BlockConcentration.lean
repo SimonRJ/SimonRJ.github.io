@@ -12,7 +12,7 @@ noncomputable section
 namespace Hopkins
 open Filter Topology MeasureTheory Real
 
-theorem measurable_randomBlock (m : ℕ) (z : ℂ) :
+theorem measurable_randomBlock [Palette] (m : ℕ) (z : ℂ) :
     Measurable (fun ω => randomBlock ω m z) := by
   apply Finset.measurable_sum
   intro k _
@@ -24,7 +24,7 @@ theorem measurable_randomBlock (m : ℕ) (z : ℂ) :
       exact ((measurable_exponentialX k).sub_const _).div_const _
   exact (Complex.measurable_ofReal.comp hm).mul_const _
 
-theorem measurableSet_randomBlock_bad (m : ℕ) (z : ℂ) :
+theorem measurableSet_randomBlock_bad [Palette] (m : ℕ) (z : ℂ) :
     MeasurableSet {ω | 1 / (m:ℝ) < ‖randomBlock ω m z‖} :=
   measurableSet_lt measurable_const (measurable_randomBlock m z).norm
 
@@ -42,7 +42,7 @@ private theorem exp_tail {S : (ℕ → ℝ) → ℝ} {x v t : ℝ} (ht : 0 < t)
   rw [mul_comm]
   exact hm.trans hb
 
-private theorem real_block_right {m : ℕ} (hm : 0 < m)
+private theorem real_block_right [Palette] {m : ℕ} (hm : 0 < m)
     (a : ℕ → ℝ) (ha : ∀ k ∈ Finset.Ico (m^4) ((2*m)^4), |a k| ≤ 1 / (m : ℝ)^4) :
     model.real {ω | 1 / (2 * (m:ℝ)) <
       ∑ k ∈ Finset.Ico (m^4) ((2*m)^4), a k * (exponentialX ω k - 1)} ≤
@@ -84,7 +84,7 @@ private theorem real_block_right {m : ℕ} (hm : 0 < m)
   rw [hshift]
   linarith only [hs]
 
-private theorem real_block_tail {m : ℕ} (hm : 0 < m)
+private theorem real_block_tail [Palette] {m : ℕ} (hm : 0 < m)
     (a : ℕ → ℝ) (ha : ∀ k ∈ Finset.Ico (m^4) ((2*m)^4), |a k| ≤ 1 / (m : ℝ)^4) :
     model.real {ω | 1 / (2 * (m:ℝ)) <
       |∑ k ∈ Finset.Ico (m^4) ((2*m)^4), a k * (exponentialX ω k - 1)|} ≤
@@ -100,7 +100,7 @@ private theorem real_block_tail {m : ℕ} (hm : 0 < m)
   apply le_trans _ (measureReal_union_le _ _)
   exact measureReal_mono fun ω h => lt_abs.mp (show x < |S ω| from h)
 
-theorem randomBlock_tail {m : ℕ} (hm : 0 < m) {z : ℂ} (hz : ‖z‖ ≤ 1) :
+theorem randomBlock_tail [Palette] {m : ℕ} (hm : 0 < m) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     model.real {ω | 1 / (m:ℝ) < ‖randomBlock ω m z‖} ≤
       4 * exp (-((m:ℝ)^2/256)) := by
   let s := Finset.Ico (m^4) ((2*m)^4)

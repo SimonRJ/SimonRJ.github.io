@@ -11,6 +11,7 @@ noncomputable section
 open Equiv Equiv.Perm Filter Topology OPAC038 OPAC038.Limit OPAC038.SignCharacter Real
 open scoped Classical
 namespace SignLaws
+attribute [local instance] Hopkins.Palette.one
 
 /-- Among the members of `S`, the share of `neg` differs from `a` by less than `ε` and the
 share of `zero` is less than `ε`. -/
@@ -91,7 +92,7 @@ theorem good_low {a : ℝ} (h0 : 0 < a) (h1 : a < 1 - exp (-1)) {δ : ℝ} (hδ 
 
 theorem good_high {a : ℝ} (h0 : 1/2 < a) (h1 : a < 1) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ n in atTop, ∃ r, Good n r a δ := by
-  obtain ⟨q,hq,L,hL,j,hj,l1,l2⟩ := level h0 h1 (show 0 < δ/6 by positivity)
+  obtain ⟨q,hq,L,hL,j,hj,l1,l2⟩ := level side_add_le h0 h1 (show 0 < δ/6 by positivity)
   obtain ⟨b1,b2⟩ := abs_lt.mp l1
   have s1 := side_share true hq hL hj (b := a - δ/2) (by linarith)
   have s2 := side_share false hq hL hj (b := 1 - a - δ/2) (by linarith)

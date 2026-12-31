@@ -255,12 +255,12 @@ theorem torus_measurable {r : ℕ} (D : OPAC038.Torus.Iterated.Stage.Param (T r)
       exact (w _ _).add ih
 
 /-- One set of contour data gives the finite pattern test. -/
-theorem pattern_of_contour (A : Layout) (L n u : ℕ) (f g : ℕ → ℕ) {N m ε η : ℝ}
-    (P : Contour.CorePattern u (A.H ++ [1]) A.H.length g N m ε η)
+theorem pattern_of_contour (A : Layout) (L n u : ℕ) (f g : ℕ → ℕ) {N m ε η : ℝ} {K : ℕ}
+    (P : Contour.CorePattern u (A.H ++ [1]) A.H.length g N m ε η K)
     (sorted : A.H.Pairwise (· ≥ ·)) (hu : 0 < u) (hn : u ≤ n)
     (hg : ∀ k, u < k → g k = 0) (hN : 8 ≤ N)
     (hd : 1 ≤ tailDegree A.first A.second L)
-    (hK : tailDegree A.first A.second L ≤ ⌊(√(u:ℝ))^((17:ℝ)/20)⌋₊)
+    (hK : tailDegree A.first A.second L ≤ K)
     (hf : ∀ k, 1 ≤ k → omitOnes f (tailDegree A.first A.second L) k = Contour.reduced g k)
     (h1 : tailDegree A.first A.second L < f 1) :
     PatternTest A L n f N m 2 ε η := by
@@ -393,10 +393,13 @@ theorem pattern_of_contour (A : Layout) (L n u : ℕ) (f g : ℕ → ℕ) {N m �
     exact (cell' b hb.ne_empty).2
 
 /-- The added parts have smaller total degree than the first high power. -/
-theorem tail_below_band {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
+theorem tail_below_band [Palette] {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
     ∀ᶠ n in atTop, 1 ≤ paperTailDegree q L j n ∧ paperTailDegree q L j n ≤ n ∧
-      paperTailDegree q L j n ≤ ⌊(√(patternDegree q L j n:ℝ))^((17:ℝ)/20)⌋₊ := by
-  let C : ℝ := 2 * ((q:ℝ) + 1 / (j:ℝ)) + 6 * q
+      paperTailDegree q L j n ≤ ⌊(√((pal*patternDegree q L j n:ℕ):ℝ))^((17:ℝ)/20)⌋₊ := by
+  let C0 : ℝ := 2 * ((q:ℝ) + 1 / (j:ℝ)) + 6 * q
+  let C : ℝ := C0*pal
+  have pp := pal_real
+  have hC0 : 0 ≤ C0 := by unfold C0; positivity
   have hC : 0 ≤ C := by unfold C; positivity
   have big : Tendsto (fun n : ℕ => (√(n:ℝ)/2)^((1:ℝ)/20)) atTop atTop := by
     refine (tendsto_rpow_atTop (by norm_num : (0:ℝ) < 1/20)).comp ?_
@@ -440,24 +443,34 @@ theorem tail_below_band {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ 
     have : (2*z^10)^2 = 4*z^20 := by ring
     rw [this,z20]
     linarith only [yp]
-  have scale : paperScale j n ≤ √y := by
+  have scale : paperScale j n ≤ pal*√y := by
     rw [paper_scale_eq]
+    have e : pal*√y = √((pal:ℝ)^2*y) := by
+      rw [Real.sqrt_mul (by positivity),Real.sqrt_sq pp.le]
+    rw [e]
     apply Real.sqrt_le_sqrt
+    have rt : √((pal*n:ℕ):ℝ) ≤ (pal:ℝ)^2*y := by
+      push_cast
+      rw [Real.sqrt_mul pp.le]
+      refine mul_le_mul_of_nonneg_right ?_ yp.le
+      have := pal_one
+      exact (Real.sqrt_le_iff.mpr ⟨pp.le,le_self_pow₀ this (by decide)⟩).trans (le_self_pow₀ this (by decide))
     have a := Limit.alpha_pos
     have a1 : 1 ≤ Limit.alpha := Tilt.Saddle.alpha_bounds.1
     have g : 1 - 1/(j:ℝ) ≤ 1 := by
       have : 0 ≤ 1/(j:ℝ) := by positivity
       linarith only [this]
-    have b : y/Limit.alpha ≤ y := div_le_self yp.le a1
+    have b : √((pal*n:ℕ):ℝ)/Limit.alpha ≤ (pal:ℝ)^2*y :=
+      (div_le_self (by positivity) a1).trans rt
     exact (mul_le_mul_of_nonneg_right g (by positivity)).trans (by rw [one_mul]; exact b)
-  have dc : (d:ℝ) ≤ C*paperScale j n + 2*L := by
+  have dc : (d:ℝ) ≤ C0*paperScale j n + 2*L := by
     let t₁ := ⌊((q : ℝ) + 1 / (j : ℝ)) * paperScale j n⌋₊
     let t₂ := ⌊(q : ℝ) * paperScale j n⌋₊
     have e : d ≤ 2*t₁+6*t₂+2*L := Nat.sub_le _ _
     have e' : (d:ℝ) ≤ 2*t₁+6*t₂+2*L := by exact_mod_cast e
     have a : (t₁:ℝ) ≤ ((q : ℝ) + 1 / (j : ℝ)) * paperScale j n := Nat.floor_le (by positivity)
     have b : (t₂:ℝ) ≤ (q : ℝ) * paperScale j n := Nat.floor_le (by positivity)
-    unfold C
+    unfold C0
     linarith only [e',a,b]
   have u : y/2 ≤ √(patternDegree q L j n:ℝ) := by
     apply Real.le_sqrt_of_sq_le
@@ -467,7 +480,9 @@ theorem tail_below_band {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ 
     linarith only [half',np]
   calc
     (d:ℝ) ≤ C*(2*z^10)+2*L := by
-      have := mul_le_mul_of_nonneg_left (scale.trans root) hC
+      have := mul_le_mul_of_nonneg_left
+        (scale.trans (mul_le_mul_of_nonneg_left root pp.le)) hC0
+      unfold C
       linarith only [dc,this]
     _ ≤ (2*C+2*L)*z^10 := by
       have : 1 ≤ z^10 := one_le_pow₀ z1
@@ -480,10 +495,11 @@ theorem tail_below_band {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ 
       rw [← pow_succ']
       exact pow_le_pow_right₀ z1 (by norm_num)
     _ = (y/2)^((17:ℝ)/20) := by rw [pw 17]; norm_num
-    _ ≤ _ := Real.rpow_le_rpow y2 u (by norm_num)
+    _ ≤ _ := Real.rpow_le_rpow y2 (u.trans (Real.sqrt_le_sqrt (by
+      exact_mod_cast Nat.le_mul_of_pos_left _ pal_pos))) (by norm_num)
 
 /-- The core estimate required for the first character limit. -/
-theorem pattern_estimate : PatternEstimate := by
+theorem pattern_estimate [Palette] : PatternEstimate := by
   intro q hq L hL j hj v hv f hf ht ε hε _ η hη _
   have hj' : (1:ℝ) < j := Nat.one_lt_cast.mpr hj
   have g0 : 0 < 1 - 1/(j:ℝ) := sub_pos.mpr ((div_lt_one (zero_lt_one.trans hj')).mpr hj')
@@ -492,8 +508,8 @@ theorem pattern_estimate : PatternEstimate := by
   refine ⟨2,by norm_num,Eventually.frequently ?_⟩
   have low := hv.tendsto_atTop.eventually (tail_below_band hq hL hj)
   have core := (grow.comp hv.tendsto_atTop).eventually
-    (Contour.AllRatios.core_patterns _ g0 g1 hε hη)
-  have rdy := (grow.comp hv.tendsto_atTop).eventually (ready g0 g1)
+    (Contour.AllRatios.colour_patterns pal_pos Palette.supply _ g0 g1 hε hη)
+  have rdy := (grow.comp hv.tendsto_atTop).eventually (prepared_rows hj)
   have wid := hv.tendsto_atTop.eventually (paperPatternWidth_top hq hL hj one_pos)
   filter_upwards [low,core,rdy,wid] with i lo co rd wi
   let n := v i
@@ -505,18 +521,18 @@ theorem pattern_estimate : PatternEstimate := by
   change d ≤ n at hdn
   have ud : u = n - d + 1 := rfl
   have ud' : n - (d-1) = u := by omega
-  obtain ⟨typ,ex⟩ := ht.1 i
+  obtain ⟨typ,ex⟩ := ht i
   change 2*d ≤ f i 1 at typ
   let g := f i - onesProfile (d-1)
   have pg : Profile u g := by
     rw [← ud']
     exact profile_sub_ones ((mem_columns _ _).mp (hf i)) (by omega)
-  change Tilt.ExactDegree.excluded (n-(d-1)) g = false at ex
+  change Palette.bad (n-(d-1)) g = false at ex
   rw [ud'] at ex
-  obtain ⟨con,val⟩ := paper_core_of_ready (k := n-d) rd
-  have fl : Contour.AllRatios.Floor (1 - 1/(j:ℝ)) u (paperPatternWidth q L j n) := by
+  obtain ⟨con,val⟩ := paper_core_of_ready (k := n-d) rd.2
+  have fl : Contour.AllRatios.Floor (1 - 1/(j:ℝ)) (pal*u) (paperPatternWidth q L j n) := by
     intro t hg
-    have all := tc_block_floor_all rd hg
+    have all := tc_block_floor_all rd.1 hg
     exact ⟨all _ (List.mem_cons_self ..),all _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)),
       fun b hb => all b (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hb))⟩
   obtain ⟨P⟩ := co (A.H ++ [1]) con g pg ex _ fl
@@ -536,16 +552,19 @@ theorem pattern_estimate : PatternEstimate := by
 
 /-- For every choice of the parameters the sign of the coefficient is the sign of the
 product of the two polynomials, for both signs. -/
-theorem cluster_sign : ClusterSign :=
+theorem cluster_sign [Palette] : ClusterSign :=
   sign_of_margin (fixed_margin_of_separate (core_estimate_of_patterns pattern_estimate) tail_estimate)
 
+attribute [local instance] Palette.one in
 /-- The normalised trace maximum tends to one. -/
 theorem trace_limit : Tendsto traceMaximum atTop (nhds 1) :=
   trace_limit_of_pattern_estimate pattern_estimate
 
+attribute [local instance] Palette.one in
 theorem trace_exceeds : ∀ᶠ n in atTop, 1 - 1 / Real.exp 1 < traceMaximum n :=
   exceeds_of_pattern_estimate pattern_estimate
 
+attribute [local instance] Palette.one in
 theorem trace_supremum :
     IsLUB degreeMaxima 1 ∧ sSup degreeMaxima = 1 ∧ 1 ∉ degreeMaxima :=
   supremum_of_pattern_estimate pattern_estimate

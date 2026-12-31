@@ -17,13 +17,15 @@ open Tilt Tilt.Moments Tilt.Sweep Tilt.Growth Torus Clipped Outlier
 variable {u n M : ℕ} {f : ℕ → ℕ} {H x : ℝ}
 
 /-- Distance from the clipped pivot in units of the top length scale. -/
-def scaled (M : ℕ) (x : ℝ) := |x| * (rt M) * √(rt M) / Saddle.startBlock M
+def scaled (M : ℕ) (x : ℝ) := |x| * (rt M) * √(rt M) / (col * Saddle.startBlock M)
 
 theorem radius_le_iff (S : Sampling (index u) n M) :
     radius M H ≤ |x| ↔ H ≤ scaled M x := by
   have mp : 0 < (rt M) := rt_pos (by have := big_M S;omega)
   have np : 0 < (Saddle.startBlock M:ℝ) := by unfold Saddle.startBlock;positivity
-  rw [radius,scaled,div_le_iff₀ (by positivity),le_div_iff₀ np,mul_assoc |x|]
+  have cp : 0 < (col:ℝ) := by exact_mod_cast col_pos
+  rw [radius,scaled,div_le_iff₀ (by positivity),le_div_iff₀ (mul_pos cp np),mul_assoc |x|,
+    ← mul_assoc H,mul_comm H]
 
 theorem scaled_log (S : Sampling (index u) n M) (turn : |x| ≤ 1/2) :
     log (1+2*scaled M x) ≤ 3 * min (scaled M x) (Saddle.T M) := by
@@ -38,7 +40,7 @@ theorem scaled_log (S : Sampling (index u) n M) (turn : |x| ≤ 1/2) :
   have wr : √(rt M) ≤ rt M := Real.sqrt_le_iff.mpr ⟨by positivity,by nlinarith only [p]⟩
   have b : scaled M x ≤ (rt M)^2 := by
     unfold scaled
-    apply (div_le_self (by positivity) n1).trans
+    apply (div_le_self (by positivity) (one_le_mul_of_one_le_of_one_le col_one n1)).trans
     rw [sq]
     exact mul_le_mul (mul_le_of_le_one_left (by positivity) (by linarith)) wr
       (by positivity) (by positivity)
@@ -59,7 +61,7 @@ theorem truncated_cost (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M)
   have a : 0 < L := lt_min p (by linarith only [Saddle.large h S])
   have b : L ≤ Saddle.T M := min_le_right _ _
   have e : radius M L ≤ |x| := (radius_le_iff S).mpr (min_le_left _ _)
-  have j : standard M ≤ scale (index u) := by
+  have j : col*standard M ≤ scale (index u) := by
     have := (cutoffs S (standard_range (big_M S))).2
     omega
   have w := floor_cost S.big g j (top_cut h S a b).pos (top_small h S a b) e turn
@@ -100,7 +102,7 @@ theorem weyl_payment (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M)
   intro R I X
   have pos : 0 < H := by linarith
   have np : 0 < (Saddle.startBlock M:ℝ) := by unfold Saddle.startBlock;positivity
-  have j : standard M ≤ scale (index u) := by
+  have j : col*standard M ≤ scale (index u) := by
     have := (cutoffs S (standard_range (big_M S))).2
     omega
   have out (i) (hi : i ∈ Iᶜ) : R ≤ |X i| := by

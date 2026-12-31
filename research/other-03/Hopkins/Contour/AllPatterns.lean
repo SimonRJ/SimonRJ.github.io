@@ -9,39 +9,32 @@ open Tilt Tilt.Sweep Tilt.Growth
 open OPAC038 (Profile)
 open OPAC038.Tilt.ExactDegree (lengthScale)
 
-/-- All block sizes of the rows of Section 2 are at least m. -/
+/-- All block sizes of the rows with the scale of `n` are at least m. -/
 def Floor (γ : ℝ) (n : ℕ) (m : ℝ) : Prop :=
   ∀ t, OPAC038.AllScale.Chain γ n (OPAC038.AllScale.N n+OPAC038.AllScale.B n) t →
     m ≤ OPAC038.AllScale.N n ∧ m ≤ OPAC038.AllScale.B n ∧ ∀ b ∈ t, m ≤ (b:ℝ)
 
-theorem setup_pattern [Setup] (hs : Setup.share = part) {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η) :
-    ∀ᶠ u : ℕ in atTop, ∀ n, Setup.scale (index u) = lengthScale n →
-      rt (Nat.sqrt n) = √(n:ℝ) → ∀ row, OPAC038.AllScale.Constructed gam n row →
-      ∀ f, Profile n f → OPAC038.Tilt.ExactDegree.excluded n f = false →
-        ∀ m, Floor gam n m →
-          Nonempty (CorePattern n row (OPAC038.WindowLaw.rank row) f (OPAC038.AllScale.N n) m ε η) := by
+theorem setup_pattern [Setup] {c : ℕ} {G : ℕ → (ℕ → ℕ) → Prop} (sup : Supply c G)
+    (hc : col = c) (hs : Setup.share = part/(c:ℝ)^4) {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η) :
+    ∀ᶠ u : ℕ in atTop, ∀ n, Setup.scale (index u) = colScale c n →
+      rt (Nat.sqrt (c*n)) = √((c:ℝ)*n) → ∀ row, Shift.Constructed c gam n row →
+      ∀ f, Profile n f → G n f → ∀ m, Floor gam (c*n) m →
+          Nonempty (CorePattern n row (OPAC038.WindowLaw.rank row) f
+            (OPAC038.AllScale.N (c*n)) m ε η
+            ⌊(√((c*n:ℕ):ℝ))^((17:ℝ)/20)⌋₊) := by
   obtain ⟨m,q,H⟩ := Torus.Iterated.Fitted.Outside.pattern_uniform hε hη
-  obtain ⟨b,C⟩ := eventually_atTop.1 ((regular_columns hs).and
-    (OPAC038.AllScale.ready gam_pos gam_lt))
-  filter_upwards [eventually_ge_atTop (Saddle.threshold+q+m+b+64)] with u hu
+  filter_upwards [setup_sample sup hc hs m q] with u U
   intro n eq e row hr f hf ok v fl
-  have S := sampling_at (by unfold index; omega : 64 ≤ index u) eq e
-  have sq : u ≤ Nat.sqrt n := by
-    have a := (size_bracket S).1
-    have c := Nat.lt_two_pow_self (n:=u)
-    have d := Nat.pow_le_pow_right (by decide : 0 < 2) (by unfold index; omega : u ≤ 8*index u-3)
-    omega
-  have hn : Nat.sqrt n ≤ n := Nat.sqrt_le_self n
-  obtain ⟨R,r⟩ := C n (by omega)
-  have reg := R (index u) (Nat.sqrt n) eq e f hf ok
-  obtain ⟨a,rfl,rfl,ha,rfl⟩ := Shift.sample_of_row (by omega : Saddle.threshold ≤ u) S r hr
-  rw [← ha] at reg e
+  subst hc
+  obtain ⟨a,rfl,rfl,rfl,ha,hm,hq,reg⟩ := U n eq e row hr f hf ok
+  rw [← ha] at e
+  have e' : rt a.M = √((col*a.n:ℕ):ℝ) := by rw [e]; push_cast; rfl
   have hl : 0 ≤ log (rt a.M) :=
     (by norm_num : (0:ℝ) ≤ 10000^3).trans (log_large a.h a.S).1
-  have eN : Saddle.startBlock a.M = OPAC038.AllScale.N a.n := by
-    rw [Saddle.startBlock,Shift.index_scale e,OPAC038.AllScale.N]
-  have eB := Shift.second_scale e hl
-  have g := Shift.chain_scale e hl a.g.follows
+  have eN : Saddle.startBlock a.M = OPAC038.AllScale.N (col*a.n) := by
+    rw [Saddle.startBlock,Shift.index_scale e',OPAC038.AllScale.N]
+  have eB := Shift.second_scale e' hl
+  have g := Shift.chain_scale e' hl a.g.follows
   rw [show 2^firstIndex a.M = Saddle.startBlock a.M from rfl,eN,eB] at g
   obtain ⟨x,y,z⟩ := fl a.L g
   have ks : a.fittedPlan.ks = Saddle.startBlock a.M :: second a.M :: a.L :=
@@ -56,18 +49,32 @@ theorem setup_pattern [Setup] (hs : Setup.share = part) {ε η : ℝ} (hε : 0 <
     · rw [h,eB]; exact y
     · exact z _ h
   have low : ∀ i, v ≤ (a.fittedPlan.ks.get i:ℝ) := fun i => low' _ (List.get_mem _ i)
-  have out := H a (by omega) (by omega) f hf reg v low
-  rwa [show Torus.Iterated.Fitted.N a = OPAC038.AllScale.N a.n from eN] at out
+  have out := H a hm hq f hf reg v low
+  rwa [show Torus.Iterated.Fitted.N a = OPAC038.AllScale.N (col*a.n) from eN] at out
+
+/-- Uniform contour data at every fixed ratio below one and every number of colours. -/
+theorem colour_patterns {c : ℕ} (hc : 0 < c) {G : ℕ → (ℕ → ℕ) → Prop} (sup : Supply c G)
+    (γ : ℝ) (hg : 0 < γ) (hu : γ < 1) {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η) :
+    ∀ᶠ n in atTop, ∀ row, Shift.Constructed c γ n row →
+      ∀ f, Profile n f → G n f → ∀ m, Floor γ (c*n) m →
+          Nonempty (CorePattern n row (OPAC038.WindowLaw.rank row) f
+            (OPAC038.AllScale.N (c*n)) m ε η
+            ⌊(√((c*n:ℕ):ℝ))^((17:ℝ)/20)⌋₊) := by
+  apply select c hc γ hg hu
+  intro S hγ h hs
+  subst hγ
+  exact @setup_pattern S c G sup h hs ε η hε hη
 
 /-- Uniform contour data at every fixed ratio below one. -/
 theorem core_patterns (γ : ℝ) (hg : 0 < γ) (hu : γ < 1) {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η) :
     ∀ᶠ n in atTop, ∀ row, OPAC038.AllScale.Constructed γ n row →
       ∀ f, Profile n f → OPAC038.Tilt.ExactDegree.excluded n f = false →
         ∀ m, Floor γ n m →
-          Nonempty (CorePattern n row (OPAC038.WindowLaw.rank row) f (OPAC038.AllScale.N n) m ε η) := by
-  apply select γ hg hu
-  intro S hγ hs
-  subst hγ
-  exact @setup_pattern S hs ε η hε hη
+          Nonempty (CorePattern n row (OPAC038.WindowLaw.rank row) f (OPAC038.AllScale.N n) m ε η
+            ⌊(√(n:ℝ))^((17:ℝ)/20)⌋₊) := by
+  filter_upwards [colour_patterns one_pos supply_one γ hg hu hε hη] with n H
+  intro row hr f hf ok m fl
+  have := H row ((Shift.constructed_one _ _ _).mpr hr) f hf ok m (by rwa [one_mul])
+  rwa [one_mul] at this
 
 end Contour.AllRatios

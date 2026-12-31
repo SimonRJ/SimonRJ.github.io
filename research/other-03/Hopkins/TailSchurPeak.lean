@@ -83,9 +83,9 @@ def balancedPeakNodes (c d : ℝ → ℂ) (t r : ℝ) (a b z w : ℂ) (s x y : �
   groupedTail (peakPairNodes c t a z s x y)
     (peakTriple d r b w s X) (peakTriple d (1-r) b w s Y)
 
-theorem balanced_peak_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem balanced_peak_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) {m : ℕ → ℕ} {U : ℕ → ℝ} {f : ℕ → ℕ → ℕ}
-    (hm : StrictMono m) (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) U m f)
+    (hm : StrictMono m) (hf : ProfileLimit (stretch OPAC038.Limit.alpha) U m f)
     {g' : ℂ → ℂ} {p' u' r : ℝ} {b : ℂ} {w : ℕ → ℂ}
     (A : PeakWitness g p u a) (B : PeakWitness g' p' u' b)
     (ht : t ∈ Ioo (0:ℝ) 1) (ha : A.curve t = a) (hz : Tendsto z atTop (𝓝 a))

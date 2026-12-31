@@ -89,7 +89,7 @@ theorem wide_count (w : Widths a f R) (U : Fields a R) (x : Circles a)
     (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f)
     (n : x (first a) ∉ (w.geom U).D.narrow) :
     let g := w.geom U
-    ∀ j, ((farSet a.M (g.frameX x) (g.frameI x)).card:ℝ)/1048576 ≤
+    ∀ j, ((farSet a.M (g.frameX x) (g.frameI x)).card:ℝ)/(1048576*(col:ℝ)^2) ≤
        pivotScore a.M (g.frameX x) j := by
   intro g j
   have ht := topMoment_pos hf reg
@@ -99,23 +99,30 @@ theorem wide_count (w : Widths a f R) (U : Fields a R) (x : Circles a)
   have hτ : 0 < g.D.τ := by change 0 < topTau a f; unfold topTau; positivity
   let q := 2*π*g.D.ρ/g.D.τ
   have hq : 0 < q := by unfold q; positivity
-  have eq : q * topFactor a f = rt a.M := by
-    change (2*π*((N a:ℝ)/√(rt a.M))/topTau a f)*topFactor a f = _
+  have c1 := col_one
+  have cp : (0:ℝ) < col := by linarith only [c1]
+  have eq : q * (col * topFactor a f) = rt a.M := by
+    change (2*π*((N a:ℝ)/√(rt a.M))/topTau a f)*(col * topFactor a f) = _
     unfold topTau topFactor
     field_simp
     ring
   have best := wide_sum (dim_top a) (x (first a)) g.D.hi (τ:=g.D.τ) hp (g.frameX x)
     (fun i => by rw [Geometry.frameX,Input.relative,g.D.centre_wide n]) j
   obtain ⟨hl,hu⟩ := topFactor_bounds hf reg
-  have lo := mul_le_mul_of_nonneg_left hl hq.le
-  have hi := mul_le_mul_of_nonneg_left hu hq.le
-  apply (div_le_iff₀ (by norm_num : (0:ℝ) < 1048576)).mpr
+  have tf : 0 < topFactor a f := lt_of_lt_of_le (by norm_num) hl
+  have lo := mul_le_mul_of_nonneg_left
+    (hl.trans (le_mul_of_one_le_left tf.le c1)) hq.le
+  have hi := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hu cp.le) hq.le
+  have hi' : q*(col*512) ≤ 1024*col*q := by linarith only [mul_pos hq cp]
+  have c2 : 1 ≤ 1024*(col:ℝ) := by linarith only [c1]
+  apply (div_le_iff₀ (by positivity : (0:ℝ) < 1048576*(col:ℝ)^2)).mpr
   rw [mul_comm]
   rcases le_total q (rt a.M) with e|e
-  · rw [show (1048576:ℝ) = (1024*1)^2 by norm_num]
-    exact cap_est hm _ _ j hq.le best (by norm_num) le_rfl (by linarith only [eq,hi,hq]) (by simpa)
-  · rw [show (1048576:ℝ) = (1*1024)^2 by norm_num]
-    exact cap_est hm _ _ j hq.le best le_rfl (by norm_num) (by simpa) (by linarith only [eq,lo])
+  · rw [show 1048576*(col:ℝ)^2 = (1024*col*1)^2 by ring]
+    exact cap_est hm _ _ j hq.le best c2 le_rfl (eq.symm.le.trans (hi.trans hi')) (by simpa)
+  · rw [show 1048576*(col:ℝ)^2 = (1*(1024*col))^2 by ring]
+    exact cap_est hm _ _ j hq.le best le_rfl c2 (by simpa)
+      (by linarith only [eq,lo,mul_le_mul_of_nonneg_right c1 hm.le])
 
 end ChartCap
 end Contour.Torus.Iterated.Fitted.Outside

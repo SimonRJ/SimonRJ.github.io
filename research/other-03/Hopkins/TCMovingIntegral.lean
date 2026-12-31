@@ -14,7 +14,7 @@ open Filter Topology Set MeasureTheory OPAC038 OPAC038.Singletons
 
 variable {t s ρ R D δ F ε : ℝ} {q L j : ℕ}
 
-theorem TCCurveData.off_bound {C : Fin 8 → ℝ → ℂ} {n : ℕ}
+theorem TCCurveData.off_bound [Palette] {C : Fin 8 → ℝ → ℂ} {n : ℕ}
     {f : ℕ → ℕ} {z w : ℂ}
     (h : TCCurveData C (atLayout q L j n) f t s ρ R D δ (leadingCost q L j n f z w))
     (hL : 3 ≤ L) (hr : 0 < paperRank q L j n)
@@ -60,6 +60,7 @@ variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}
 
 namespace MovingSignData
 
+variable [Palette]
 variable (h : MovingSignData x q L j u v m f a b z w d)
 
 def integrand (i : ℕ) (y : Fin 8 → ℝ) : ℂ :=
@@ -85,7 +86,7 @@ theorem regular_integrals (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) (hm : Str
     tcIdeal_contour_integrable hi.path hi.smooth _ L hri ((mem_columns _ _).mp (hf i)).2.1⟩
 
 theorem off_limit (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ∀ i, f i ∈ columns (m i)) (hl : ProfileLimit (rootScale Limit.alpha) x m f)
+    (hf : ∀ i, f i ∈ columns (m i)) (hl : ProfileLimit (stretch Limit.alpha) x m f)
     (hc : h.RegularContours t s ρ R D δ) (hρ : ρ < 1) (hR : 0 < R)
     (hδ : 0 < δ) (hε : 0 < ε) :
     Tendsto (fun i => (∫ y in (tcBox t s ε)ᶜ, ‖h.integrand i y‖ ∂cubeMeasure 7) /

@@ -11,6 +11,7 @@ noncomputable section
 open Filter Topology Set Hopkins MeasureTheory
 open scoped ComplexConjugate
 namespace SignLaws
+variable [Palette]
 
 /-- The first two derivatives of `z g'(z)`. -/
 def dRatio (g : ℂ → ℂ) (z : ℂ) : ℂ := deriv g z + z * deriv (deriv g) z
@@ -125,18 +126,18 @@ theorem measurableSet_realEvent (q n m N : ℕ) : MeasurableSet (RealEvent q n m
   · simp [RealEvent,hω]
 
 theorem countable_section (q n m N : ℕ) {ω : ℕ → ℝ} (hω : BoundedX ω) :
-    {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ Function.update ω (n+1) u ∈ RealEvent q n m N}.Countable := by
+    {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ swapX ω (n+1) u ∈ RealEvent q n m N}.Countable := by
   let g := limitPhase (exponentialX ω) 1
   have hg : AnalyticOnNhd ℂ g (Metric.ball 0 1) := hω.analytic
   have hc := countable_shifts (q := (q:ℂ)) n m
     (fun z hz => hasDerivAt_ratio (hg z hz)) (fun z hz => hasDerivAt_dRatio (hg z hz))
   have hk : 0 < n+1 := Nat.succ_pos n
   apply Set.Countable.mono _ (countable_coefficient_preimage
-    (hc.image (fun b => b / ((n+1 : ℕ):ℝ))) (exponentialX ω (n+1)) hk)
+    (hc.image (fun b => b / ((n+1 : ℕ):ℝ))) ω hk)
   rintro u ⟨hu,_,z,hz,h1,h2,h3⟩
-  refine ⟨hu,expQuantile u - exponentialX ω (n+1),⟨z,hz.1,?_⟩,rfl⟩
-  let b : ℝ := expQuantile u - exponentialX ω (n+1)
-  let G := limitPhase (exponentialX (Function.update ω (n+1) u)) 1
+  refine ⟨hu,movedX ω (n+1) u - exponentialX ω (n+1),⟨z,hz.1,?_⟩,rfl⟩
+  let b : ℝ := movedX ω (n+1) u - exponentialX ω (n+1)
+  let G := limitPhase (exponentialX (swapX ω (n+1) u)) 1
   have hG : AnalyticOnNhd ℂ G (Metric.ball 0 1) := (bounded_update_at hω (n+1) u).analytic
   change z * deriv g z + b * z^(n+1) = q ∧ (z^m * (dRatio g z + b * ((n+1) * z^n))).im = 0 ∧
     turn n m (dRatio g z + b * ((n+1) * z^n)) (ddRatio g z + b * ((n+1) * (n * z^(n-1)))) z ≠ 0
@@ -145,7 +146,7 @@ theorem countable_section (q n m N : ℕ) {ω : ℕ → ℝ} (hω : BoundedX ω)
     intro w hw
     have hh := phase_update_germ hω hk u hw
     have d := (hg w hw).differentiableAt.hasDerivAt.add
-      ((hasDerivAt_pow (n+1) w).const_mul (((expQuantile u - exponentialX ω (n+1)) /
+      ((hasDerivAt_pow (n+1) w).const_mul (((movedX ω (n+1) u - exponentialX ω (n+1)) /
         ((n+1 : ℕ):ℝ) : ℝ) : ℂ))
     have := hh.deriv_eq.trans d.deriv
     change deriv G w = _ at this
@@ -191,7 +192,7 @@ theorem model_ae_generic :
       (z * dRatio (limitPhase (exponentialX ω) 1) z).im ≠ 0 := by
   have h : ∀ᵐ ω ∂model, ∀ q n m N : ℕ, ω ∉ RealEvent q n m N := by
     simp only [ae_all_iff]
-    exact fun q n m N => ae_of_resample_at (n+1) (measurableSet_realEvent q n m N)
+    exact fun q n m N => ae_of_swap (n+1) (measurableSet_realEvent q n m N)
       (ae_boundedX.mono fun _ hω => countable_section q n m N hω)
   filter_upwards [h,ae_boundedX,model_ae_simple] with ω hn hω hs q hq z hz hi he
   have hD : dRatio (limitPhase (exponentialX ω) 1) z ≠ 0 := by

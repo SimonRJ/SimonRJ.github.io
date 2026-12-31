@@ -12,12 +12,12 @@ noncomputable section
 namespace Hopkins
 open MeasureTheory Filter Topology
 
-def pointInc (z w : ℂ) (ω : ℕ → ℝ) : ℝ :=
+def pointInc [Palette] (z w : ℂ) (ω : ℕ → ℝ) : ℝ :=
   (limitPhase (exponentialX ω) 1 z - limitPhase (exponentialX ω) 1 w).re
 
 def pointWeight (z w : ℂ) (k : ℕ) : ℝ := ((z^k - w^k).re)/(k:ℝ)
 
-theorem measurable_limitPhase_eval (z : ℂ) :
+theorem measurable_limitPhase_eval [Palette] (z : ℂ) :
     Measurable (fun ω => limitPhase (exponentialX ω) 1 z) := by
   let a (ω : ℕ → ℝ) (k : ℕ) := (limitCoeff (exponentialX ω) 1 k : ℂ) * z ^ k
   let F (s : Finset ℕ) (ω : ℕ → ℝ) := ∑ k ∈ s, a ω k
@@ -45,10 +45,10 @@ theorem measurable_limitPhase_eval (z : ℂ) :
     rw [tsum_eq_zero_of_not_summable hω]
     exact tendsto_const_nhds
 
-theorem measurable_pointInc (z w : ℂ) : Measurable (pointInc z w) :=
+theorem measurable_pointInc [Palette] (z w : ℂ) : Measurable (pointInc z w) :=
   Complex.measurable_re.comp ((measurable_limitPhase_eval z).sub (measurable_limitPhase_eval w))
 
-theorem BoundedX.phase_hasSum {ω : ℕ → ℝ} (hω : BoundedX ω) {z : ℂ} (hz : ‖z‖ < 1) :
+theorem BoundedX.phase_hasSum [Palette] {ω : ℕ → ℝ} (hω : BoundedX ω) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun k => (limitCoeff (exponentialX ω) 1 k : ℂ) * z ^ k)
       (limitPhase (exponentialX ω) 1 z) := by
   obtain ⟨C,hC⟩ := hω
@@ -66,7 +66,7 @@ theorem BoundedX.phase_hasSum {ω : ℕ → ℝ} (hω : BoundedX ω) {z : ℂ} (
   rw [Real.norm_of_nonneg (by positivity : 0 ≤ 1 / (k:ℝ))]
   exact (div_le_self zero_le_one (Nat.one_le_cast.mpr (Nat.pos_of_ne_zero h)))
 
-theorem pointInc_limit {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
+theorem pointInc_limit [Palette] {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     ∀ᵐ ω ∂model, Tendsto (fun n => ∑ k ∈ Finset.range n,
       pointWeight z w k * (exponentialX ω k - 1)) atTop (𝓝 (pointInc z w ω)) := by
   filter_upwards [ae_boundedX] with ω hω

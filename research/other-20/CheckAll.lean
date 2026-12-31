@@ -26,6 +26,10 @@ import SignLaws
 #print axioms SignLaws.wreath_zeros
 #check @SignLaws.even_signed_zeros
 #print axioms SignLaws.even_signed_zeros
+#check @SignLaws.every_wreath_share
+#print axioms SignLaws.every_wreath_share
+#check @SignLaws.every_even_signed_share
+#print axioms SignLaws.every_even_signed_share
 #check @SignLaws.odd_long_column
 #print axioms SignLaws.odd_long_column
 #check @SignLaws.even_long_column

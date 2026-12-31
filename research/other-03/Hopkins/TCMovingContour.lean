@@ -63,12 +63,12 @@ structure TCCurveData (C : Fin 8 → ℝ → ℂ) (A : Layout) (f : ℕ → ℕ)
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
   {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
 
-def MovingSignData.contours (h : MovingSignData x q L j u v m f a b z w d) (i : ℕ) :=
+def MovingSignData.contours [Palette] (h : MovingSignData x q L j u v m f a b z w d) (i : ℕ) :=
   tcPick (h.left.movingCurve (z i)) (h.right.movingCurve (w i))
 
-theorem MovingSignData.curve_data (h : MovingSignData x q L j u v m f a b z w d)
+theorem MovingSignData.curve_data [Palette] (h : MovingSignData x q L j u v m f a b z w d)
     (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    (hm : StrictMono m) (hl : ProfileLimit (rootScale Limit.alpha) x m f) :
+    (hm : StrictMono m) (hl : ProfileLimit (stretch Limit.alpha) x m f) :
     ∃ t s ρ R D δ : ℝ, t ∈ Ioo (0:ℝ) 1 ∧ s ∈ Ioo (0:ℝ) 1 ∧ t ≠ 1-t ∧ s ≠ 1-s ∧
       h.left.curve t = a ∧ h.right.curve s = b ∧
       0 < ρ ∧ ρ < 1 ∧ 0 < R ∧ 0 < D ∧ 0 < δ ∧ ∀ᶠ i in atTop,

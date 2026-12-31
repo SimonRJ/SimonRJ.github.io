@@ -21,14 +21,14 @@ private theorem edgePoint_inside {η : ℝ} (hη : |η| = 1) {m : ℕ} (hm : 0 <
     abs_of_nonneg (sub_nonneg.mpr hn)]
   exact sub_lt_self _ (one_div_pos.mpr (zero_lt_one.trans_le hp))
 
-private theorem real_blocks (ω : ℕ → ℝ) (N : ℕ) (x : ℝ) :
+private theorem real_blocks [Palette] (ω : ℕ → ℝ) (N : ℕ) (x : ℝ) :
     (∑ j ∈ range N, randomBlock ω (2^j) (x:ℂ)).re =
       ∑ k ∈ range ((2^N)^4), limitCoeff (exponentialX ω) 1 k * x^k := by
   rw [partial_blocks,Complex.re_sum]
   exact sum_congr rfl fun k _ => by
     rw [← Complex.ofReal_pow,← Complex.ofReal_mul,Complex.ofReal_re]
 
-theorem edge_full_tendsto {ω : ℕ → ℝ} (hb : BlockControl ω) {η : ℝ}
+theorem edge_full_tendsto [Palette] {ω : ℕ → ℝ} (hb : BlockControl ω) {η : ℝ}
     (hη : |η| = 1) {m : ℕ} (hm : 0 < m) :
     Tendsto (fun N : ℕ => ∑ k ∈ range ((2^N)^4),
       edgeWeight η m k * (exponentialX ω k - 1)) atTop
@@ -49,14 +49,14 @@ theorem edge_full_tendsto {ω : ℕ → ℝ} (hb : BlockControl ω) {η : ℝ}
   · rw [limitCoeff,if_neg hk,div_one,edgePoint,mul_pow,edgeWeight]
     ring
 
-private theorem edge_prefix_small {ω : ℕ → ℝ} (hω : BoundedX ω) {η : ℝ}
+private theorem edge_prefix_small [Palette] {ω : ℕ → ℝ} (hω : BoundedX ω) {η : ℝ}
     (hη : |η| = 1) :
     ∀ᶠ t : ℕ in atTop,
-      |∑ k ∈ range t, edgeWeight η (t^4) k * (exponentialX ω k - 1)| < 1/4096 := by
+      |∑ k ∈ range t, edgeWeight η (t^4) k * (exponentialX ω k - 1)| < edgeStep/2 := by
   obtain ⟨C,hC⟩ := hω
   have lim : Tendsto (fun t : ℕ => (|C|+1)/(t:ℝ)^2) atTop (𝓝 0) :=
     ((tendsto_pow_atTop (by decide : 2 ≠ 0)).comp tendsto_natCast_atTop_atTop).const_div_atTop _
-  filter_upwards [eventually_gt_atTop (0:ℕ),lim.eventually_lt_const (by norm_num : (0:ℝ)<1/4096)]
+  filter_upwards [eventually_gt_atTop (0:ℕ),lim.eventually_lt_const (half_pos edgeStep_pos)]
     with t ht hlim
   apply lt_of_le_of_lt _ hlim
   have ht' : (0:ℝ) < t := by exact_mod_cast ht
@@ -84,17 +84,17 @@ private theorem edge_prefix_small {ω : ℕ → ℝ} (hω : BoundedX ω) {η : �
       field_simp
       ring
 
-theorem endpoint_gap {ω : ℕ → ℝ} (hω : BoundedX ω) (hb : BlockControl ω) {η : ℝ}
+theorem endpoint_gap [Palette] {ω : ℕ → ℝ} (hω : BoundedX ω) (hb : BlockControl ω) {η : ℝ}
     (hη : |η| = 1) (he : ω ∈ edgeEvent η) :
     ∃ z : ℂ, ‖z‖ < 1 ∧ (boundarySeries ω (η:ℂ)).re <
       (limitPhase (exponentialX ω) 1 z).re := by
-  change ∃ᶠ t in atTop, ∃ᶠ N in atTop, 1/2048 < edgeSum η t N ω at he
+  change ∃ᶠ t in atTop, ∃ᶠ N in atTop, edgeStep < edgeSum η t N ω at he
   obtain ⟨t,ht,hp,hsmall⟩ := (he.and_eventually
     ((eventually_gt_atTop 0).and (edge_prefix_small hω hη))).exists
   have htend : Tendsto (fun N : ℕ => (2^N:ℕ)^4) atTop atTop :=
     tendsto_atTop_mono (fun _ => Nat.le_self_pow (by decide : 4 ≠ 0) _)
       (Nat.tendsto_pow_atTop_atTop_of_one_lt (by decide : 1 < 2))
-  have hf : ∃ᶠ N in atTop, (1:ℝ)/4096 ≤
+  have hf : ∃ᶠ N in atTop, edgeStep/2 ≤
       ∑ k ∈ range ((2^N)^4), edgeWeight η (t^4) k * (exponentialX ω k - 1) := by
     apply (ht.and_eventually (htend.eventually (eventually_ge_atTop t))).mono
     rintro N ⟨hs,hn⟩
@@ -103,7 +103,7 @@ theorem endpoint_gap {ω : ℕ → ℝ} (hω : BoundedX ω) (hb : BlockControl �
     linarith only [hs,(abs_lt.mp hsmall).1]
   have hm := pow_pos hp 4
   have h := ge_of_tendsto_of_frequently (edge_full_tendsto hb hη hm) hf
-  have hpos := lt_of_lt_of_le (by norm_num : (0:ℝ) < 1/4096) h
+  have hpos := lt_of_lt_of_le (half_pos edgeStep_pos) h
   have hi := edgePoint_inside hη hm
   refine ⟨_,hi,?_⟩
   rw [← boundary_inside hω hb hi]

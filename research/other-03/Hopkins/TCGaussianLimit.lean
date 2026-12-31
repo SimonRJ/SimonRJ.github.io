@@ -48,7 +48,7 @@ theorem PeakWitness.tc_tangent_data {g : ℂ → ℂ} {p u t : ℝ} {a : ℂ}
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
   {u v t s : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
 
-theorem MovingSignData.tc_limit_evaluation (h : MovingSignData x q L j u v m f a b z w d)
+theorem MovingSignData.tc_limit_evaluation [Palette] (h : MovingSignData x q L j u v m f a b z w d)
     (hg : AnalyticOnNhd ℂ (limitPhase x (1-1/(j:ℝ))) (ball 0 1))
     (ht : t ∈ Ioo (0:ℝ) 1) (hs : s ∈ Ioo (0:ℝ) 1)
     (ha : h.left.curve t = a) (hb : h.right.curve s = b) :
@@ -61,7 +61,7 @@ theorem MovingSignData.tc_limit_evaluation (h : MovingSignData x q L j u v m f a
     _ _ _ L _ _ _ _ hα hγ hA hB
   exact ⟨he.1,he.2.trans (congrArg (fun c : ℂ => c/40) h.value)⟩
 
-theorem MovingSignData.tc_limit_integral (h : MovingSignData x q L j u v m f a b z w d)
+theorem MovingSignData.tc_limit_integral [Palette] (h : MovingSignData x q L j u v m f a b z w d)
     (hg : AnalyticOnNhd ℂ (limitPhase x (1-1/(j:ℝ))) (ball 0 1))
     (ht : t ∈ Ioo (0:ℝ) 1) (hs : s ∈ Ioo (0:ℝ) 1)
     (ha : h.left.curve t = a) (hb : h.right.curve s = b) :

@@ -188,7 +188,7 @@ variable {I : Finset (Fin (Saddle.startBlock M))}
 
 theorem mean_payment (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M)
     (pos : 0 < H) (move : Moves I (2*π*radius M H) s t a b) :
-    (rt M)*√(rt M) * |avg s - avg t| ≤ (Iᶜ.card:ℝ)*H := by
+    (rt M)*√(rt M) * |avg s - avg t| ≤ (Iᶜ.card:ℝ)*(col*H) := by
   have mp : 0 < (rt M) := rt_pos (by have := big_M S;omega)
   have pn : 0 < Saddle.startBlock M := by have := (Saddle.first_room h S).1;omega
   have np : 0 < (Saddle.startBlock M:ℝ) := by exact_mod_cast pn
@@ -197,7 +197,7 @@ theorem mean_payment (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M)
   rw [mul_left_comm]
   apply (mul_le_mul_of_nonneg_left z (by positivity : 0 ≤ (rt M)*√(rt M))).trans
   calc
-    _ = 4*π/1000000 * ((Saddle.startBlock M:ℝ) * (Iᶜ.card*H)) := by
+    _ = 4*π/1000000 * ((Saddle.startBlock M:ℝ) * (Iᶜ.card*(col*H))) := by
       unfold radius
       field_simp
       ring
@@ -213,11 +213,14 @@ theorem degree_payment (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M)
   have hl := Saddle.large h S
   have tp : 0 < Saddle.T M := by linarith
   have z := mean_payment h S pos move
-  have w : √(rt M) ≤ (Saddle.startBlock M:ℝ)*Saddle.T M^6 := by
-    apply (Saddle.first_room h S).2.2.trans
+  have w : √(rt M)*col ≤ (Saddle.startBlock M:ℝ)*Saddle.T M^6 := by
+    refine (mul_le_mul_of_nonneg_right (Saddle.first_room h S).2.2
+      (Nat.cast_nonneg col)).trans ?_
+    rw [mul_assoc]
     apply mul_le_mul_of_nonneg_left _ (by positivity)
-    linarith only [mul_le_mul_of_nonneg_right (show 2 ≤ Saddle.T M by linarith)
-      (pow_nonneg tp.le 5)]
+    have ct : 2*(col:ℝ) ≤ Saddle.T M := by
+      linarith only [Saddle.col_T S,Nat.cast_nonneg (α:=ℝ) col]
+    linarith only [mul_le_mul_of_nonneg_right ct (pow_nonneg tp.le 5)]
   apply (mul_le_mul_of_nonneg_right (degree_error h S g B hf e) (abs_nonneg _)).trans
   rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity)]
   have c := mul_le_mul_of_nonneg_left z (Real.sqrt_nonneg (rt M))

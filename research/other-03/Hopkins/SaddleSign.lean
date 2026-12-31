@@ -72,7 +72,7 @@ def limitingMultiplier (x : ℕ → ℝ) (q L j : ℕ) (z w : ℂ) :=
   signedMultiplier (limitCouplingCoeff x (1-1/(j:ℝ))) (limitPhase x (1-1/(j:ℝ)))
     (q + 1/(j:ℝ)) q L z w
 
-def columnMultiplier (f : ℕ → ℕ) (q L j n : ℕ) (z w : ℂ) :=
+def columnMultiplier [Palette] (f : ℕ → ℕ) (q L j n : ℕ) (z w : ℂ) :=
   let r := (paperRank q L j n : ℝ)
   let C := ratioLayout paperScale paperCore q L j n
   signedMultiplier (columnCouplingCoeff f r) (columnPhase f r)
@@ -80,9 +80,9 @@ def columnMultiplier (f : ℕ → ℕ) (q L j n : ℕ) (z w : ℂ) :=
 
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}
 
-theorem paper_beta_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_beta_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {z : ℕ → ℂ} {a : ℂ} (hz : Tendsto z atTop (𝓝 a)) (ha : ‖a‖ < 1)
     {p : ℕ → ℝ} {y : ℝ} (hp : Tendsto p atTop (𝓝 y)) :
     Tendsto (fun i => saddleBeta (columnPhase (f i) (paperRank q L j (m i))) (p i) (z i))
@@ -93,9 +93,9 @@ theorem paper_beta_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     ((paper_layout_scale q hq L hL j hj).comp hm.tendsto_atTop) 2 hz ha
   exact ((hz.pow 2).mul hd).add ((Complex.continuous_ofReal.tendsto y).comp hp)
 
-theorem paper_multiplier_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_multiplier_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {u v : ℝ} (h : PairAt x q j u v) {z w : ℕ → ℂ} {a b : ℂ}
     (ha : PeakWitness (limitPhase x (1-1/(j:ℝ))) (q + 1/(j:ℝ)) u a)
     (hb : PeakWitness (limitPhase x (1-1/(j:ℝ))) q v b)
@@ -113,13 +113,13 @@ theorem paper_multiplier_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
 
 /-- This theorem covers the balanced multiplier, not the integral itself.
 The degrees and nodes in the last conclusion are allowed to vary. -/
-theorem pairAt_signed_multiplier {q j L : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
+theorem pairAt_signed_multiplier [Palette] {q j L : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     {u v : ℝ} (h : PairAt x q j u v) (hs : chebU u (L-1) * chebCube v (L-3) ≠ 0) :
     ∃ a b : ℂ, PeakWitness (limitPhase x (1 - 1/(j:ℝ))) (q + 1/(j:ℝ)) u a ∧
       PeakWitness (limitPhase x (1 - 1/(j:ℝ))) q v b ∧ a ≠ b ∧
       ∃ c : ℝ, 0 < c * (chebU u (L-1) * chebCube v (L-3)) ∧ limitingMultiplier x q L j a b = (c : ℂ) ∧
       ∀ {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}, StrictMono m →
-        ProfileLimit (rootScale OPAC038.Limit.alpha) x m f →
+        ProfileLimit (stretch OPAC038.Limit.alpha) x m f →
         ∀ {z w : ℕ → ℂ}, Tendsto z atTop (𝓝 a) → Tendsto w atTop (𝓝 b) →
         Tendsto (fun i => columnMultiplier (f i) q L j (m i) (z i) (w i)) atTop (𝓝 (c : ℂ)) := by
   obtain ⟨a,b,ha,hb,hne,c,hc,he⟩ := pairAt_tail_sign hj h hs

@@ -225,6 +225,54 @@ SignLaws.even_signed_zeros : ∀ (ε : ℝ),
                   (1 - ε) * ↑(Nat.card (ConjClasses ↥D)) <
                     ↑(Nat.card { C // ∀ (g : ↥D), ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 })
 'SignLaws.even_signed_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.every_wreath_share : ∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (a : ℝ),
+  0 ≤ a →
+    a ≤ 1 →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ V x x_1,
+              ∃ (_ : Module.Finite ℂ V),
+                ∃ ρ,
+                  IsSimpleModule (MonoidAlgebra ℂ ((Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n))) ρ.asModule ∧
+                    (∀ (g : (Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n)), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                      |↑(Nat.card
+                                    { C //
+                                      ∀ (g : (Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n)),
+                                        ConjClasses.mk g = C → ((LinearMap.trace ℂ V) (ρ g)).re < 0 }) /
+                                ↑(Nat.card (ConjClasses ((Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n)))) -
+                              a| <
+                          ε ∧
+                        ↑(Nat.card
+                                { C //
+                                  ∀ (g : (Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n)),
+                                    ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 }) /
+                            ↑(Nat.card (ConjClasses ((Fin n → G) ⋊[mulAutArrow] Equiv.Perm (Fin n)))) <
+                          ε
+'SignLaws.every_wreath_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.every_even_signed_share : ∀ (a : ℝ),
+  0 ≤ a →
+    a ≤ 1 →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ (D : Subgroup ((Fin n → ℤˣ) ⋊[mulAutArrow] Equiv.Perm (Fin n))),
+              (∀ (x : (Fin n → ℤˣ) ⋊[mulAutArrow] Equiv.Perm (Fin n)), x ∈ D ↔ ∏ i, x.left i = 1) →
+                ∃ V x x_1,
+                  ∃ (_ : Module.Finite ℂ V),
+                    ∃ ρ,
+                      IsSimpleModule (MonoidAlgebra ℂ ↥D) ρ.asModule ∧
+                        (∀ (g : ↥D), ((LinearMap.trace ℂ V) (ρ g)).im = 0) ∧
+                          |↑(Nat.card
+                                        { C //
+                                          ∀ (g : ↥D), ConjClasses.mk g = C → ((LinearMap.trace ℂ V) (ρ g)).re < 0 }) /
+                                    ↑(Nat.card (ConjClasses ↥D)) -
+                                  a| <
+                              ε ∧
+                            ↑(Nat.card { C // ∀ (g : ↥D), ConjClasses.mk g = C → (LinearMap.trace ℂ V) (ρ g) = 0 }) /
+                                ↑(Nat.card (ConjClasses ↥D)) <
+                              ε
+'SignLaws.every_even_signed_share' depends on axioms: [propext, Classical.choice, Quot.sound]
 @SignLaws.odd_long_column : ∀ {κ : ℝ},
   0 < κ →
     ∀ (k : ℕ → ℕ),

@@ -50,9 +50,9 @@ theorem tail_uniform {η : ℝ} (hp : 0 < η) :
   exact (div_le_iff₀ (by positivity)).mpr (by linarith only [(div_le_iff₀ hp).mp b])
 
 theorem rank_le_sqrt (a : Sample) :
-    (rank a.row:ℝ)^2 ≤ 2*√(a.n:ℝ) := by
+    (rank a.row:ℝ)^2 ≤ 2*√((col:ℝ)*a.n) := by
   have rm : (rank a.row:ℝ)^2 ≤ a.M := by rw [sq];exact_mod_cast a.fit.upper
-  have e : rt a.M = √(a.n:ℝ) := by rw [← a.S.root,Real.sqrt_sq (rt_nonneg _)]
+  have e : rt a.M = √((col:ℝ)*a.n) := by rw [← a.S.root,Real.sqrt_sq (rt_nonneg _)]
   rw [← e]
   linarith only [rm,rt_low a.M,rt_nonneg a.M]
 

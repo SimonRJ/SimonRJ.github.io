@@ -18,15 +18,15 @@ variable {a : Sample} {f : ℕ → ℕ}
 
 
 theorem top_first_small (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f) :
-    ((rt a.M)^2/(Saddle.T a.M)^6) * topTau a f / (N a:ℝ)^2 ≤ 1024/Saddle.T a.M := by
+    ((rt a.M)^2/(Saddle.T a.M)^6) * topTau a f / (N a:ℝ)^2 ≤ 1024*col/Saddle.T a.M := by
   have hn : 0 < (N a:ℝ) := by
     exact_mod_cast (show 0 < Saddle.startBlock a.M by have := (Saddle.first_room a.h a.S).1;omega)
   have ht : 0 < Saddle.T a.M := by linarith only [a.large]
   have hm : 0 < (rt a.M) := rt_pos (by have := big_M a.S;omega)
   have hp := topMoment_pos hf reg
-  have x : (rt a.M)*√(rt a.M) ≤ 512*√(topMoment a f) := by
+  have x : (rt a.M)*√(rt a.M) ≤ 512*(col*√(topMoment a f)) := by
     apply le_of_sq_le_sq _ (by positivity)
-    rw [mul_pow,sq_sqrt hm.le,mul_pow 512,sq_sqrt hp.le]
+    rw [mul_pow,sq_sqrt hm.le,mul_pow 512,mul_pow (col:ℝ),sq_sqrt hp.le]
     linarith only [(topMoment_bounds hf reg).1]
   have y : √(rt a.M) ≤ (N a:ℝ)*(2*(Saddle.T a.M)^5) :=
     (Saddle.first_room a.h a.S).2.2
@@ -39,8 +39,8 @@ theorem top_first_small (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.
   linarith only [mul_le_mul_of_nonneg_right z (mul_nonneg hn.le ht.le)]
 
 theorem top_first_threshold {ε : ℝ} (he : 0 < ε) :
-    ∃ m : ℕ, ∀ a : Sample, m ≤ a.M → 1024/Saddle.T a.M ≤ ε := by
-  obtain ⟨m,hm⟩ := exists_nat_gt (Real.exp (1024/ε))
+    ∃ m : ℕ, ∀ a : Sample, m ≤ a.M → 1024*col/Saddle.T a.M ≤ ε := by
+  obtain ⟨m,hm⟩ := exists_nat_gt (Real.exp (1024*col/ε))
   refine ⟨m,?_⟩
   intro b hb
   have d := Real.log_le_log (Real.exp_pos _) (hm.le.trans (rt_le hb))

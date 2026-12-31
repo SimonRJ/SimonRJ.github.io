@@ -1,4 +1,4 @@
-import Hopkins.ContourPattern
+import SignLaws.Sides
 
 /-!
 # Counting columns with any property
@@ -11,12 +11,6 @@ transfer of `Hopkins.CountingTransfer` for an arbitrary property.
 noncomputable section
 open MeasureTheory Filter Topology OPAC038 OPAC038.Singletons Hopkins
 namespace SignLaws
-
-/-- The property `V` holds eventually along every typical sequence with limit `x`. -/
-def Input (s : ℕ → ℝ) (x : ℕ → ℝ) (V typ : ℕ → (ℕ → ℕ) → Prop) : Prop :=
-  ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
-    (∀ i, f i ∈ columns (m i)) → (∀ i, typ (m i) (f i)) →
-    ProfileLimit s x m f → ∀ᶠ i in atTop, V (m i) (f i)
 
 private def Cert (α B : ℝ) (V typ : ℕ → (ℕ → ℕ) → Prop) (l : ℕ) (y : ℕ → ℝ) : Prop :=
   ∀ n ≥ l, ∀ f ∈ columns n, typ n f → (∀ k, normalized α n f k ≤ B) →
@@ -117,40 +111,15 @@ theorem count_transfer {S : Set Ω} {V typ : ℕ → (ℕ → ℕ) → Prop} {b 
   have hcount := cert_count α B V typ hn
   linarith only [hcount,hcert,ht',hB n]
 
-/-- Samples with a pair of saddles for which the product of the two polynomials is
-negative (`true`) or positive (`false`). -/
-def Side (neg : Bool) (q L j : ℕ) : Set (ℕ → ℝ) :=
-  {ω | ∃ u v, PairAt (exponentialX ω) q j u v ∧
-    if neg then chebU u (L-1) * chebCube v (L-3) < 0 else 0 < chebU u (L-1) * chebCube v (L-3)}
-
-/-- The entries of one sign in the row. -/
-def Signed (neg : Bool) (q L j n : ℕ) (f : ℕ → ℕ) : Prop :=
-  if neg then Character.value n (actualRow q L j n) f < 0
-  else 0 < Character.value n (actualRow q L j n) f
-
-/-- The sign theorem along typical sequences. -/
-theorem side_input (neg : Bool) {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
-    ∀ᵐ ω ∂model, ω ∈ Side neg q L j → Input (rootScale Limit.alpha) (exponentialX ω)
-      (Signed neg q L j) (prepared Tilt.ExactDegree.excluded q L j) := by
-  filter_upwards [cluster_sign q hq L hL j hj] with ω h
-  rintro ⟨u,v,ha,hs⟩ m hm f hf ht hl
-  cases neg
-  · simp only [Bool.false_eq_true,if_false] at hs
-    filter_upwards [h u v ha hs.ne' m hm f hf (typical_sequence hj hm hf ht) hl] with i hi
-    have := pos_of_mul_pos_right hi hs.le
-    simp only [Signed,Bool.false_eq_true,if_false]
-    exact_mod_cast this
-  · simp only [if_true] at hs
-    filter_upwards [h u v ha hs.ne m hm f hf (typical_sequence hj hm hf ht) hl] with i hi
-    have := neg_of_mul_pos_right hi hs.le
-    simp only [Signed,if_true]
-    exact_mod_cast this
+attribute [local instance] Palette.one
 
 theorem side_share (neg : Bool) {q L j : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) {b : ℝ}
     (hb : b < model.real (Side neg q L j)) :
     ∀ᶠ n in atTop, b < columnMass n (Signed neg q L j n) :=
   count_transfer (X := exponentialX) Limit.alpha_pos paper_partition_ratio
-    model_law (paper_prepared q L j hj) (side_input neg hq hL hj) hb
+    law_one (paper_prepared q L j hj) (by
+      have := side_input neg hq hL hj
+      rwa [stretch_one] at this) hb
 
 theorem mass_add_le (q L j n : ℕ) :
     columnMass n (Signed true q L j n) + columnMass n (Signed false q L j n) ≤ 1 := by

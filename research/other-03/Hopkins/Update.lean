@@ -13,30 +13,30 @@ noncomputable section
 namespace Hopkins
 open Filter Topology MeasureTheory
 
-def BoundedX (ω : ℕ → ℝ) : Prop := ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C
+def BoundedX [Palette] (ω : ℕ → ℝ) : Prop := ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C
 
-theorem ae_boundedX : ∀ᵐ ω ∂model, BoundedX ω := model_law.ae_phase_bound
+theorem ae_boundedX [Palette] : ∀ᵐ ω ∂model, BoundedX ω := model_bounded
 
 variable {ω : ℕ → ℝ}
 
-theorem bounded_update (h : BoundedX ω) (u : ℝ) : BoundedX (Function.update ω 1 u) := by
+theorem bounded_update [Palette] (h : BoundedX ω) (u : ℝ) : BoundedX (swapX ω 1 u) := by
   obtain ⟨C,hC⟩ := h
-  refine ⟨max C ‖expQuantile u‖,?_⟩
+  refine ⟨max C ‖movedX ω 1 u‖,?_⟩
   intro k
   by_cases hk : k = 1
   · subst k
-    simp [exponentialX]
-  · simpa only [exponentialX,Function.update_of_ne hk] using
-      (hC k).trans (le_max_left C ‖expQuantile u‖)
+    simp [swap_self]
+  · simpa only [swap_other ω hk] using
+      (hC k).trans (le_max_left C ‖movedX ω 1 u‖)
 
-theorem BoundedX.analytic (h : BoundedX ω) :
+theorem BoundedX.analytic [Palette] (h : BoundedX ω) :
     AnalyticOnNhd ℂ (limitPhase (exponentialX ω) 1) (Metric.ball (0:ℂ) 1) :=
   let ⟨_,hC⟩ := h
   limitPhase_analytic hC 1
 
-theorem phase_update (h : BoundedX ω) (u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
-    limitPhase (exponentialX (Function.update ω 1 u)) 1 z =
-    limitPhase (exponentialX ω) 1 z + ((expQuantile u - exponentialX ω 1 : ℝ) : ℂ) * z := by
+theorem phase_update [Palette] (h : BoundedX ω) (u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
+    limitPhase (exponentialX (swapX ω 1 u)) 1 z =
+    limitPhase (exponentialX ω) 1 z + ((movedX ω 1 u - exponentialX ω 1 : ℝ) : ℂ) * z := by
   obtain ⟨C,hC⟩ := h
   let a := limitCoeff (exponentialX ω) 1
   have hs : Summable (fun k => (a k : ℂ) * z ^ k) := by
@@ -52,34 +52,34 @@ theorem phase_update (h : BoundedX ω) (u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
     have hp := Nat.one_le_cast (α := ℝ) |>.mpr (Nat.pos_of_ne_zero hk)
     rw [Real.norm_of_nonneg (by positivity)]
     exact one_div_le_one_div_of_le zero_lt_one hp |>.trans (by simp)
-  let d := ((expQuantile u - exponentialX ω 1 : ℝ) : ℂ) * z
+  let d := ((movedX ω 1 u - exponentialX ω 1 : ℝ) : ℂ) * z
   have hsum := hs.hasSum.add (hasSum_ite_eq (1 : ℕ) d)
   apply Eq.trans _ hsum.tsum_eq
   apply tsum_congr
   intro k
   by_cases hk : k = 1
   · subst k
-    simp [a,d,limitCoeff,exponentialX]
+    simp [a,d,limitCoeff,swap_self]
     ring
-  · simp [a,hk,Ne.symm hk,limitCoeff,exponentialX]
+  · simp [a,hk,Ne.symm hk,limitCoeff,swap_other ω hk]
 
-theorem deriv_update (h : BoundedX ω) (u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
-    deriv (limitPhase (exponentialX (Function.update ω 1 u)) 1) z =
-      deriv (limitPhase (exponentialX ω) 1) z + ((expQuantile u - exponentialX ω 1 : ℝ) : ℂ) := by
-  let d := ((expQuantile u - exponentialX ω 1 : ℝ) : ℂ)
-  have e : limitPhase (exponentialX (Function.update ω 1 u)) 1 =ᶠ[𝓝 z]
+theorem deriv_update [Palette] (h : BoundedX ω) (u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
+    deriv (limitPhase (exponentialX (swapX ω 1 u)) 1) z =
+      deriv (limitPhase (exponentialX ω) 1) z + ((movedX ω 1 u - exponentialX ω 1 : ℝ) : ℂ) := by
+  let d := ((movedX ω 1 u - exponentialX ω 1 : ℝ) : ℂ)
+  have e : limitPhase (exponentialX (swapX ω 1 u)) 1 =ᶠ[𝓝 z]
       fun w => limitPhase (exponentialX ω) 1 w + d * w :=
     (continuous_norm.continuousAt.eventually (gt_mem_nhds hz)).mono fun _ hw =>
       phase_update h u hw
   have ha := (h.analytic z (by simpa using hz)).differentiableAt.hasDerivAt
   rw [e.deriv_eq, (ha.add ((hasDerivAt_id' z).const_mul d)).deriv, mul_one]
 
-theorem deriv2_update (h : BoundedX ω) (u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
-    deriv (deriv (limitPhase (exponentialX (Function.update ω 1 u)) 1)) z =
+theorem deriv2_update [Palette] (h : BoundedX ω) (u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
+    deriv (deriv (limitPhase (exponentialX (swapX ω 1 u)) 1)) z =
       deriv (deriv (limitPhase (exponentialX ω) 1)) z := by
-  have e : deriv (limitPhase (exponentialX (Function.update ω 1 u)) 1) =ᶠ[𝓝 z]
+  have e : deriv (limitPhase (exponentialX (swapX ω 1 u)) 1) =ᶠ[𝓝 z]
       fun w => deriv (limitPhase (exponentialX ω) 1) w +
-        ((expQuantile u - exponentialX ω 1 : ℝ) : ℂ) :=
+        ((movedX ω 1 u - exponentialX ω 1 : ℝ) : ℂ) :=
     (continuous_norm.continuousAt.eventually (gt_mem_nhds hz)).mono fun _ hw =>
       deriv_update h u hw
   rw [e.deriv_eq, deriv_add_const]

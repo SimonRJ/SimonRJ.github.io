@@ -6,29 +6,29 @@ namespace Hopkins
 open Filter Topology MeasureTheory OPAC038 OPAC038.Singletons
 
 /-- Open. Core-only estimates, without any saddle or sign data. -/
-def CoreEstimate : Prop :=
+def CoreEstimate [Palette] : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
     (∀ i, f i ∈ columns (m i)) → TypicalSequence q L j m f →
     ∀ ε : ℝ, 0 < ε → ∀ η : ℝ, 0 < η → ∀ B : ℝ, 0 < B → ∀ D : ℝ, 0 < D →
     ∃ᶠ i in atTop, CoreTest (atLayout q L j (m i)) L (m i) (f i) ε η B D
 
 /-- The eight-variable estimate proved by tail_estimate in TCFinish. -/
-def TailEstimate : Prop :=
+def TailEstimate [Palette] : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ x : ℕ → ℝ, ∀ u v : ℝ,
     ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
-      (∀ i, f i ∈ columns (m i)) → ProfileLimit (rootScale Limit.alpha) x m f →
+      (∀ i, f i ∈ columns (m i)) → ProfileLimit (stretch Limit.alpha) x m f →
       ∀ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ),
         MovingSignData x q L j u v m f a b z w d →
         ∃ ρ C : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ 1 ≤ C ∧ ∀ᶠ i in atTop,
           ∃ W K, TailTest (atLayout q L j (m i)) L (f i) ρ C (d/|d|)
             (tcTarget q L j (m i) (f i) (z i) (w i)) W K
 
-theorem frequent_margin_of_separate (hc : CoreEstimate) (ht : TailEstimate)
+theorem frequent_margin_of_separate [Palette] (hc : CoreEstimate) (ht : TailEstimate)
     {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
     {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
     (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     (hm : StrictMono m) (hf : ∀ i, f i ∈ columns (m i))
-    (hp : TypicalSequence q L j m f) (hl : ProfileLimit (rootScale Limit.alpha) x m f)
+    (hp : TypicalSequence q L j m f) (hl : ProfileLimit (stretch Limit.alpha) x m f)
     (h : MovingSignData x q L j u v m f a b z w d) :
     FrequentMargin h := by
   obtain ⟨ρ,C,hρ,hρ',hC,hT⟩ := ht q hq L hL j hj x u v m hm f hf hl a b z w d h
@@ -48,29 +48,32 @@ theorem frequent_margin_of_separate (hc : CoreEstimate) (ht : TailEstimate)
   apply (hcore.and_eventually hev).mono
   rintro i ⟨hi,⟨W,K,hTi⟩,hPi,hFi,hsi,hli,hri,hni⟩
   have hcol := (mem_columns _ _).mp (hf i)
-  have htail : paperTailDegree q L j (m i) ≤ f i 1 := by have := (hp.1 i).1; omega
+  have htail : paperTailDegree q L j (m i) ≤ f i 1 := by have := (hp i).1; omega
   have hr' : (32:ℝ) ≤ paperRank q L j (m i) := by
     change 32 ≤ paperRank q L j (m i) at hri
     exact_mod_cast hri
   exact hcomb h.left h.right hL hni htail hr' hli hsi.le hcol.2.1
     ((tc_parts_weight _ _).trans_eq hcol.2.2) hFi hPi hTi hi
 
-theorem fixed_margin_of_separate (hc : CoreEstimate) (ht : TailEstimate) : FixedMargin := by
+theorem fixed_margin_of_separate [Palette] (hc : CoreEstimate) (ht : TailEstimate) : FixedMargin := by
   intro q hq L hL j hj
   refine Eventually.of_forall ?_
   intro ω u v h hne m hm f hf hp hl
   obtain ⟨a,b,z,w,d,hs⟩ := moving_signed_multiplier hq hL hj h hne hm hl
   exact ⟨a,b,z,w,d,hs,frequent_margin_of_separate hc ht hq hL hj hm hf hp hl hs⟩
 
+attribute [local instance] Palette.one in
 theorem trace_limit_of_separate (hc : CoreEstimate) (ht : TailEstimate) :
     Tendsto traceMaximum atTop (𝓝 1) :=
   trace_limit_of_margin (fixed_margin_of_separate hc ht)
 
+attribute [local instance] Palette.one in
 theorem exceeds_of_separate (hc : CoreEstimate) (ht : TailEstimate) :
     ∀ᶠ n in atTop, 1 - 1 / Real.exp 1 < traceMaximum n :=
   (trace_limit_of_separate hc ht).eventually_const_lt
     (sub_lt_self _ (one_div_pos.mpr (Real.exp_pos _)))
 
+attribute [local instance] Palette.one in
 theorem supremum_of_separate (hc : CoreEstimate) (ht : TailEstimate) :
     IsLUB degreeMaxima 1 ∧ sSup degreeMaxima = 1 ∧ 1 ∉ degreeMaxima := by
   have hu : IsLUB degreeMaxima 1 := by

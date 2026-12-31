@@ -77,22 +77,33 @@ def errorBound (d M : ℕ) :=
 theorem fitted_calibration {d n M : ℕ} {f : ℕ → ℕ} (S : Sampling d n M)
     (hf : Profile n f) (g : Estimates d f) :
     |(scale d:ℝ) - rt M/Saddle.alpha| < errorBound d M := by
-  have p : 0 < scale d := scale_pos d
-  have a : 0 < Saddle.alpha := by linarith only [Saddle.alpha_bounds.1]
-  have b : Saddle.alpha^2 = π^2/6 := by
-    rw [Saddle.alpha,div_pow,Real.sq_sqrt (by norm_num)]
-  obtain ⟨l,u⟩ := geometric_calibration d
-  have t := mul_lt_mul_of_pos_left u (by positivity : (0:ℝ) < scale d)
-  have q := mul_nonneg (Nat.cast_nonneg (α:=ℝ) (scale d)) l
-  have w := abs_le.mp (Moments.calibrated S hf g)
-  have h : |(Saddle.alpha * (scale d:ℝ))^2 - (rt M)^2| <
-      (rt M)+Moments.error d+scale d := by
-    rw [mul_pow,b,abs_lt]
-    constructor <;> linarith only [q,t,w.1,w.2,show (0:ℝ) < scale d by positivity,rt_nonneg M]
-  rw [errorBound,lt_div_iff₀ (by positivity),← abs_of_pos
-    (by positivity : 0 < Saddle.alpha * ((rt M)+Saddle.alpha*scale d)),← abs_mul]
-  rw [show ((scale d:ℝ)-rt M/Saddle.alpha)*(Saddle.alpha*((rt M)+Saddle.alpha*scale d)) =
-    (Saddle.alpha * (scale d:ℝ))^2 - (rt M)^2 by field_simp;ring]
-  exact h
+  have p : (0:ℝ) < scale d := by exact_mod_cast scale_pos d
+  obtain ⟨a,b⟩ := Saddle.alpha_bounds
+  have r := rt_nonneg M
+  have ap : 0 < Saddle.alpha := by linarith only [a]
+  refine lt_of_le_of_lt S.near ?_
+  rw [errorBound,lt_div_iff₀ (mul_pos ap (by positivity))]
+  have u : Saddle.alpha*(rt M+Saddle.alpha*scale d) ≤ 9*scale d := by
+    have x := mul_le_mul_of_nonneg_right b p.le
+    have y := mul_le_mul b (add_le_add S.rt_upper x) (by positivity) (by norm_num)
+    linarith only [y,p]
+  have c : (col:ℝ)+1 ≤ √(Moments.cutoff d:ℝ) := by
+    apply Real.le_sqrt_of_sq_le
+    have t : (col+1)^2 ≤ Moments.cutoff d := by
+      have h1 : col+1 ≤ 2^(d/40+1) := by
+        have := S.col_le
+        have : 1 ≤ 2^(d/40) := Nat.one_le_two_pow
+        rw [pow_succ]; omega
+      refine (Nat.pow_le_pow_left h1 2).trans ?_
+      rw [← pow_mul]
+      refine (Nat.pow_le_pow_right (by decide) (by have := S.big; omega)).trans
+        ((scale_low d).trans (Nat.le_mul_of_pos_right _ (by omega : 0<82+48*d)))
+    exact_mod_cast t
+  have f : (81:ℝ) ≤ factor d := by unfold factor; linarith only [Nat.cast_nonneg (α:=ℝ) d]
+  have e : (scale d:ℝ)*((col:ℝ)+1)*81 ≤ Moments.error d := by
+    unfold Moments.error
+    exact mul_le_mul (mul_le_mul_of_nonneg_left c p.le) f (by norm_num) (by positivity)
+  have q := mul_le_mul_of_nonneg_left u (by positivity : (0:ℝ) ≤ col+1)
+  linarith only [q,e,p,r,mul_nonneg p.le (by positivity : (0:ℝ) ≤ (col:ℝ)+1)]
 
 end Contour.Tilt.Sweep.ScaleSum

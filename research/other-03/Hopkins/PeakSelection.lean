@@ -14,7 +14,7 @@ namespace Hopkins
 open Filter Topology MeasureTheory Set Metric
 open scoped ComplexConjugate
 
-def InteriorPeaks : Prop :=
+def InteriorPeaks [Palette] : Prop :=
   ∀ᵐ ω ∂model, ∀ᶠ q : ℕ in atTop, ∃ u : ℝ, PeakPair (limitPhase (exponentialX ω) 1) q u
 
 theorem limitPhase_real (x : ℕ → ℝ) (γ : ℝ) (z : ℂ) :
@@ -52,7 +52,7 @@ theorem perturb_single {x : ℕ → ℝ} {q u : ℝ}
   exact ⟨(ha _).differentiableOn,fun z _ => limitPhase_real _ _ z,c,hc,hd,hs,t,ht,
     hpos,he' ▸ hu,hp,hp',hh,hg⟩
 
-theorem select_interior (hpeak : InteriorPeaks) (b : ℝ) (hb : b < 1) :
+theorem select_interior [Palette] (hpeak : InteriorPeaks) (b : ℝ) (hb : b < 1) :
     ∃ q ≥ 1, ∃ L ≥ 3, ∃ j ≥ 2,
       b < model.real {ω | ∃ u v, PairAt (exponentialX ω) q j u v ∧
         chebU u (L-1) * chebCube v (L-3) < 0} := by

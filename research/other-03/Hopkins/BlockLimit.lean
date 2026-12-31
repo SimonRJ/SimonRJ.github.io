@@ -13,19 +13,19 @@ noncomputable section
 namespace Hopkins
 open Filter Topology Metric MeasureTheory
 
-def boundarySeries (ω : ℕ → ℝ) (z : ℂ) := ∑' j : ℕ, randomBlock ω (2^j) z
+def boundarySeries [Palette] (ω : ℕ → ℝ) (z : ℂ) := ∑' j : ℕ, randomBlock ω (2^j) z
 
-def BlockControl (ω : ℕ → ℝ) : Prop :=
+def BlockControl [Palette] (ω : ℕ → ℝ) : Prop :=
   ∀ᶠ j : ℕ in atTop, ∀ z ∈ closedBall (0 : ℂ) 1, ‖randomBlock ω (2^j) z‖ ≤ 2 / (2:ℝ)^j
 
-theorem block_uniform {ω : ℕ → ℝ} (h : BlockControl ω) :
+theorem block_uniform [Palette] {ω : ℕ → ℝ} (h : BlockControl ω) :
     TendstoUniformlyOn (fun N z => ∑ j ∈ Finset.range N, randomBlock ω (2^j) z)
       (boundarySeries ω) atTop (closedBall (0:ℂ) 1) := by
   have hs : Summable (fun j : ℕ => 2 / (2:ℝ)^j) := by
     simpa only [one_div,div_eq_mul_inv,one_mul,inv_pow] using summable_geometric_two.mul_left 2
   exact tendstoUniformlyOn_tsum_nat_eventually (f := fun j => randomBlock ω (2^j)) hs h
 
-theorem boundary_continuous {ω : ℕ → ℝ} (h : BlockControl ω) :
+theorem boundary_continuous [Palette] {ω : ℕ → ℝ} (h : BlockControl ω) :
     ContinuousOn (boundarySeries ω) (closedBall 0 1) := by
   apply (block_uniform h).continuousOn
   filter_upwards with N
@@ -34,7 +34,7 @@ theorem boundary_continuous {ω : ℕ → ℝ} (h : BlockControl ω) :
   exact continuous_finset_sum _ fun _ _ =>
     continuous_finset_sum _ fun _ _ => continuous_const.mul (continuous_id.pow _)
 
-theorem partial_blocks (ω : ℕ → ℝ) (N : ℕ) (z : ℂ) :
+theorem partial_blocks [Palette] (ω : ℕ → ℝ) (N : ℕ) (z : ℂ) :
     (∑ j ∈ Finset.range N, randomBlock ω (2^j) z) =
     ∑ k ∈ Finset.range ((2^N)^4), (limitCoeff (exponentialX ω) 1 k : ℂ) * z^k := by
   induction N with
@@ -43,7 +43,7 @@ theorem partial_blocks (ω : ℕ → ℝ) (N : ℕ) (z : ℂ) :
     rw [Finset.sum_range_succ,ih,randomBlock,Finset.sum_Ico_eq_sub _ (by gcongr; omega),
       add_sub_cancel, pow_succ' 2 N]
 
-theorem boundary_inside {ω : ℕ → ℝ} (hω : BoundedX ω) (hb : BlockControl ω)
+theorem boundary_inside [Palette] {ω : ℕ → ℝ} (hω : BoundedX ω) (hb : BlockControl ω)
     {z : ℂ} (hz : ‖z‖ < 1) : boundarySeries ω z = limitPhase (exponentialX ω) 1 z := by
   have hu := (block_uniform hb).tendsto_at
     (show z ∈ closedBall (0:ℂ) 1 from mem_closedBall_zero_iff.mpr hz.le)

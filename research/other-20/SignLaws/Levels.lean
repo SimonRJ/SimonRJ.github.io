@@ -1,6 +1,6 @@
 import SignLaws.Average
 import SignLaws.Circle
-import SignLaws.SignCount
+import SignLaws.Sides
 
 /-!
 # Every level between one half and one
@@ -14,6 +14,7 @@ noncomputable section
 open Filter Topology Set Hopkins MeasureTheory
 open scoped ENNReal
 namespace SignLaws
+variable [Palette]
 
 /-- The conclusion of `moving_pair` for one sample. -/
 def Turning (q : ℕ) (ω : ℕ → ℝ) (θ A κ τ : ℝ) : Prop :=
@@ -25,11 +26,11 @@ def Turning (q : ℕ) (ω : ℕ → ℝ) (θ A κ τ : ℝ) : Prop :=
         ∀ᶠ i in atTop, PairAt (exponentialX (shift (s / L i) ω)) q (j i)
           (Real.cos (α i)) (Real.cos (β i))
 
-theorem model_ae_first : ∀ᵐ ω ∂model, ω 1 ∈ Ioc (0:ℝ) 1 := by
-  have hE : MeasurableSet {ω : ℕ → ℝ | ω 1 ∉ Ioc (0:ℝ) 1} :=
-    ((measurable_pi_apply (1:ℕ)) measurableSet_Ioc).compl
-  have := ae_of_resample_at 1 hE (Eventually.of_forall fun ω => by
-    have : {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ Function.update ω 1 u ∈ {ω : ℕ → ℝ | ω 1 ∉ Ioc (0:ℝ) 1}} = ∅ := by
+theorem model_ae_first : ∀ᵐ ω ∂model, ω (pal*1) ∈ Ioc (0:ℝ) 1 := by
+  have hE : MeasurableSet {ω : ℕ → ℝ | ω (pal*1) ∉ Ioc (0:ℝ) 1} :=
+    ((measurable_pi_apply (pal*1)) measurableSet_Ioc).compl
+  have := ae_of_resample_at (pal*1) hE (Eventually.of_forall fun ω => by
+    have : {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ Function.update ω (pal*1) u ∈ {ω : ℕ → ℝ | ω (pal*1) ∉ Ioc (0:ℝ) 1}} = ∅ := by
       ext u
       simp only [mem_setOf_eq,Function.update_self,mem_empty_iff_false,iff_false,not_and,not_not]
       exact id
@@ -374,7 +375,10 @@ theorem neighbours {t : ℝ} (ht : t ≤ model.real {ω | ∃ θ A κ τ, Turnin
   exact absurd hi (not_lt.mpr (hs (ψ i)))
 
 /-- Every level above one half is reached up to a small error, with few zeros. -/
-theorem level {a : ℝ} (h0 : 1/2 < a) (h1 : a < 1) {ε : ℝ} (hε : 0 < ε) :
+theorem level
+    (total : ∀ {q L j : ℕ}, 1 ≤ q → 3 ≤ L → 2 ≤ j →
+      model.real (Side true q L j) + model.real (Side false q L j) ≤ 1)
+    {a : ℝ} (h0 : 1/2 < a) (h1 : a < 1) {ε : ℝ} (hε : 0 < ε) :
     ∃ q ≥ 1, ∃ L ≥ 3, ∃ j ≥ 2, |model.real (Side true q L j) - a| < ε ∧
       1 - ε < model.real (Side true q L j) + model.real (Side false q L j) := by
   let δ := min (ε/4) (min ((1-a)/4) ((a-1/2)/4))
@@ -412,7 +416,7 @@ theorem level {a : ℝ} (h0 : 1/2 < a) (h1 : a < 1) {ε : ℝ} (hε : 0 < ε) :
       have := mul_le_mul_of_nonneg_left c M0.le
       linarith
     exact ⟨by exact_mod_cast k2.le,by rwa [div_le_iff₀ (by linarith)]⟩
-  have one (k : ℕ) (h2 : 2 ≤ k) := side_add_le hq L3 h2
+  have one (k : ℕ) (h2 : 2 ≤ k) := total hq L3 h2
   have fm : model.real (Side true q L j) ≤ a := by
     have := one j (low j (min_le_left _ _)).1
     linarith

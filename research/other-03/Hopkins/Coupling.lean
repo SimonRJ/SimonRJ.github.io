@@ -145,9 +145,9 @@ theorem coupling_limit_moving (hf : ProfileLimit s x m f) (hγ : 0 < γ)
     exact coupling_sum_bound (couplingCoeff_bound hi) hi' l
 
 /-- The scale is the actual number of core rows, after deleting the singleton. -/
-theorem paper_coupling_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_coupling_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {w : ℕ → Fin 8 → ℂ} {v : Fin 8 → ℂ} (hw : ∀ k, Tendsto (fun i => w i k) atTop (𝓝 (v k)))
     (hv : ∀ k, ‖v k‖ < 1) :
     Tendsto (fun i => columnCoupling (f i) (paperRank q L j (m i) : ℝ) (w i))
@@ -264,9 +264,9 @@ theorem cluster_saddles_distinct {q j : ℕ} (hj : 2 ≤ j) {z w : ℂ} {g : ℂ
   simp only [Complex.ofReal_re, Complex.natCast_re] at he
   exact (lt_add_of_pos_right (q : ℝ) (by positivity : (0:ℝ) < 1/(j:ℝ))).ne' he
 
-theorem paper_interaction_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_interaction_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {z w : ℕ → ℂ} {a b : ℂ} (hz : Tendsto z atTop (𝓝 a)) (hw : Tendsto w atTop (𝓝 b))
     (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) (hai : 0 < a.im) :
     Tendsto (fun i => balancedInteraction (columnCouplingCoeff (f i)
@@ -279,9 +279,9 @@ theorem paper_interaction_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L
 
 /-- The positive limit and its explicit value concern the actual rank
 sequence. Only the existence and convergence of the saddles are inputs. -/
-theorem paper_interaction_positive_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_interaction_positive_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f)
+    (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f)
     {z w : ℕ → ℂ} {a b : ℂ} (hz : Tendsto z atTop (𝓝 a)) (hw : Tendsto w atTop (𝓝 b))
     (ha : ‖a‖ < 1) (hb : ‖b‖ < 1) (hai : 0 < a.im) (hbi : 0 < b.im)
     (hca : a * deriv (limitPhase x (1 - 1/(j:ℝ))) a = ((q + 1/(j:ℝ) : ℝ) : ℂ))

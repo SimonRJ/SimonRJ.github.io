@@ -58,7 +58,7 @@ theorem tc_gap_ratio_limit (C : ℝ) (hδ : 0 < δ) :
     (C/twoSixGaussian)
   simpa only [tcGapRatio,Real.rpow_natCast,mul_zero] using h
 
-theorem tc_gap_rank_limit (C : ℝ) (hδ : 0 < δ) (q : ℕ) (hq : 1 ≤ q)
+theorem tc_gap_rank_limit [Palette] (C : ℝ) (hδ : 0 < δ) (q : ℕ) (hq : 1 ≤ q)
     (L : ℕ) (hL : 3 ≤ L) (j : ℕ) (hj : 2 ≤ j) :
     Tendsto (fun n => tcGapRatio C δ (paperRank q L j n)) atTop (𝓝 0) :=
   (tc_gap_ratio_limit C hδ).comp (tendsto_natCast_atTop_atTop.comp

@@ -4,23 +4,24 @@ import SignLaws.Move
 # Averages over small shifts of one coordinate
 
 Raising the first exponential variable by `c` changes probabilities by a factor of at
-most `exp c`. So lower bounds for averages over shifts `s/L`, `0 < s ≤ S`, give lower
+most `exp (pal*c)`. So lower bounds for averages over shifts `s/L`, `0 < s ≤ S`, give lower
 bounds for the probabilities themselves when `L` tends to infinity.
 -/
 noncomputable section
 open Filter Topology Set Hopkins MeasureTheory
 open scoped ENNReal
 namespace SignLaws
+variable [Palette]
 
 theorem measurable_shift : Measurable (fun p : ℝ × (ℕ → ℝ) => shift p.1 p.2) := by
   apply measurable_pi_lambda
   intro i
-  by_cases hi : i = 1
+  by_cases hi : i = pal*1
   · subst i
     simp only [shift,Function.update_self]
-    generalize hk : (1:ℕ) = k
-    have a : Measurable (fun p : ℝ × (ℕ → ℝ) => Real.exp (-p.1)) :=
-      Real.measurable_exp.comp measurable_fst.neg
+    generalize hk : pal*1 = k
+    have a : Measurable (fun p : ℝ × (ℕ → ℝ) => Real.exp (-(pal*p.1))) :=
+      Real.measurable_exp.comp (measurable_fst.const_mul _).neg
     have b : Measurable (fun p : ℝ × (ℕ → ℝ) => p.2 k) :=
       Measurable.comp (measurable_pi_apply k) measurable_snd
     exact a.mul b
@@ -32,39 +33,39 @@ theorem measurable_shift_at (c : ℝ) : Measurable (shift c) :=
     measurable_shift measurable_prodMk_left
 
 theorem shift_measure {N : Set (ℕ → ℝ)} (hN : MeasurableSet N) (c : ℝ) (hc : 0 ≤ c) :
-    model (shift c ⁻¹' N) ≤ ENNReal.ofReal (Real.exp c) * model N := by
+    model (shift c ⁻¹' N) ≤ ENNReal.ofReal (Real.exp (pal*c)) * model N := by
   have hs : Measurable (shift c) := measurable_shift_at c
-  have hr := measurable_resample 1
+  have hr := measurable_resample (pal*1)
   have e1 : model (shift c ⁻¹' N) =
-      ∫⁻ ω, uniform01 {u | Function.update ω 1 (Real.exp (-c) * u) ∈ N} ∂model := by
-    conv_lhs => rw [← resample_map 1]
+      ∫⁻ ω, uniform01 {u | Function.update ω (pal*1) (Real.exp (-(pal*c)) * u) ∈ N} ∂model := by
+    conv_lhs => rw [← resample_map (pal*1)]
     rw [Measure.map_apply hr (hs hN),Measure.prod_apply (hr (hs hN))]
     refine lintegral_congr fun ω => ?_
     congr 1
     ext u
-    simp [resample,shift]
-  have e2 : model N = ∫⁻ ω, uniform01 {u | Function.update ω 1 u ∈ N} ∂model := by
-    conv_lhs => rw [← resample_map 1]
+    simp only [mem_preimage,mem_setOf_eq,resample,shift,Function.update_self,Function.update_idem]
+  have e2 : model N = ∫⁻ ω, uniform01 {u | Function.update ω (pal*1) u ∈ N} ∂model := by
+    conv_lhs => rw [← resample_map (pal*1)]
     rw [Measure.map_apply hr hN,Measure.prod_apply (hr hN)]
     rfl
-  have m2 (ω : ℕ → ℝ) : MeasurableSet {u : ℝ | Function.update ω 1 u ∈ N} :=
+  have m2 (ω : ℕ → ℝ) : MeasurableSet {u : ℝ | Function.update ω (pal*1) u ∈ N} :=
     (hr.comp (measurable_const.prodMk measurable_id)) hN
   rw [e1,e2,← lintegral_const_mul]
   · refine lintegral_mono fun ω => ?_
-    let B := {u : ℝ | Function.update ω 1 u ∈ N}
-    have mm : Measurable (fun u : ℝ => Real.exp (-c) * u) := measurable_const_mul _
-    change volume.restrict (Ioc (0:ℝ) 1) ((fun u => Real.exp (-c) * u) ⁻¹' B) ≤
+    let B := {u : ℝ | Function.update ω (pal*1) u ∈ N}
+    have mm : Measurable (fun u : ℝ => Real.exp (-(pal*c)) * u) := measurable_const_mul _
+    change volume.restrict (Ioc (0:ℝ) 1) ((fun u => Real.exp (-(pal*c)) * u) ⁻¹' B) ≤
       _ * volume.restrict (Ioc (0:ℝ) 1) B
     rw [Measure.restrict_apply (mm (m2 ω)),Measure.restrict_apply (m2 ω)]
-    have sub : (fun u => Real.exp (-c) * u) ⁻¹' B ∩ Ioc 0 1 ⊆
-        (fun u => Real.exp (-c) * u) ⁻¹' (B ∩ Ioc 0 1) := by
+    have sub : (fun u => Real.exp (-(pal*c)) * u) ⁻¹' B ∩ Ioc 0 1 ⊆
+        (fun u => Real.exp (-(pal*c)) * u) ⁻¹' (B ∩ Ioc 0 1) := by
       rintro u ⟨hu,h0,h1⟩
       exact ⟨hu,mul_pos (Real.exp_pos _) h0,
-        mul_le_one₀ (Real.exp_le_one_iff.mpr (by linarith)) h0.le h1⟩
+        mul_le_one₀ (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg pal_real.le hc))) h0.le h1⟩
     refine (measure_mono sub).trans_eq ?_
     rw [Real.volume_preimage_mul_left (Real.exp_ne_zero _),← Real.exp_neg,neg_neg,
-      abs_of_pos (Real.exp_pos c)]
-  · have hh : MeasurableSet (resample 1 ⁻¹' N) := hr hN
+      abs_of_pos (Real.exp_pos (pal*c))]
+  · have hh : MeasurableSet (resample (pal*1) ⁻¹' N) := hr hN
     have := measurable_measure_prodMk_left (ν := uniform01) hh
     exact this
 
@@ -109,7 +110,7 @@ theorem swept_measurable (ν : Measure Y) [SFinite ν] {N : Set (Y × (ℕ → �
 theorem swept_integral (ν : Measure Y) [SFinite ν] {N : Set (Y × (ℕ → ℝ))}
     (hN : MeasurableSet N) (L : ℕ) {S : ℝ} (hS : 0 ≤ S) :
     ∫⁻ ω, swept ν L S N ω ∂model ≤
-      ENNReal.ofReal (S * Real.exp (S / L)) * ∫⁻ y, model {ω | (y,ω) ∈ N} ∂ν := by
+      ENNReal.ofReal (S * Real.exp (pal*(S / L))) * ∫⁻ y, model {ω | (y,ω) ∈ N} ∂ν := by
   have m0 := swept_measurable_aux hN L
   have m1 := m0.lintegral_prod_right' (ν := volume.restrict (Ioc 0 S))
   have hNy (y : Y) : MeasurableSet {ω | (y,ω) ∈ N} := (measurable_const.prodMk measurable_id) hN
@@ -125,7 +126,7 @@ theorem swept_integral (ν : Measure Y) [SFinite ν] {N : Set (Y × (ℕ → ℝ
     (f := fun ω s => N.indicator (1 : Y × (ℕ → ℝ) → ℝ≥0∞) (y, shift (s / L) ω)) m2.aemeasurable]
   have bound (s : ℝ) (hs : s ∈ Ioc 0 S) :
       ∫⁻ ω, N.indicator (1 : Y × (ℕ → ℝ) → ℝ≥0∞) (y, shift (s / L) ω) ∂model ≤
-        ENNReal.ofReal (Real.exp (S / L)) * model {ω | (y,ω) ∈ N} := by
+        ENNReal.ofReal (Real.exp (pal*(S / L))) * model {ω | (y,ω) ∈ N} := by
     have hm : MeasurableSet (shift (s / L) ⁻¹' {ω | (y,ω) ∈ N}) :=
       measurable_shift_at _ (hNy y)
     have : (fun ω => N.indicator (1 : Y × (ℕ → ℝ) → ℝ≥0∞) (y, shift (s / L) ω)) =
@@ -173,10 +174,12 @@ theorem averaged (ν : Measure Y) [IsFiniteMeasure ν] {L : ℕ → ℕ} (hL : T
   have av : S * v < a * t := by
     have : S * v = a * t - S * ε := by simp only [v]; field_simp
     rw [this]; linarith [mul_pos hS hε]
-  have lim : Tendsto (fun i => S * Real.exp (S / L i) * v) atTop (𝓝 (S * v)) := by
+  have lim : Tendsto (fun i => S * Real.exp (pal*(S / L i)) * v) atTop (𝓝 (S * v)) := by
     have h1 : Tendsto (fun i => S / (L i:ℝ)) atTop (𝓝 0) :=
       (tendsto_const_nhds (x := S)).div_atTop (tendsto_natCast_atTop_atTop.comp hL)
-    have h2 := (Real.continuous_exp.tendsto 0).comp h1
+    have h1' := h1.const_mul (pal:ℝ)
+    rw [mul_zero] at h1'
+    have h2 := (Real.continuous_exp.tendsto 0).comp h1'
     rw [Real.exp_zero] at h2
     simpa using (h2.const_mul S).mul_const v
   obtain ⟨m,hm1,hm2⟩ := exists_between av

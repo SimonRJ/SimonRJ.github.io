@@ -5,6 +5,7 @@ import SignLaws.HookZeros
 import SignLaws.Full
 import SignLaws.Interior
 import SignLaws.WreathZero
+import SignLaws.EvenSigned
 import SignLaws.ColumnLimits
 import SignLaws.ShapeCumulants
 import SignLaws.FixArcsin

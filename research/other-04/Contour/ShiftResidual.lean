@@ -42,7 +42,7 @@ theorem Split.vanish (h : Split ρ U X s a Z) (mp : 0 < M) {I : Finset (Fin N)}
   obtain ⟨j,_,zij⟩ := Finset.prod_eq_zero_iff.mp zi
   split at zij
   · next hit =>
-      have pr : 0 < Outlier.radius M 1 := by have := rt_pos mp;unfold Outlier.radius Saddle.startBlock;positivity
+      have pr : 0 < Outlier.radius M 1 := by have := rt_pos mp;have := col_pos;unfold Outlier.radius Saddle.startBlock;positivity
       have zero := (div_eq_zero_iff.mp zij).resolve_right pr.ne'
       have nz : node X s a j ≠ 0 := Complex.exp_ne_zero _
       have same := (div_eq_one_iff_eq nz).mp (sub_eq_zero.mp (norm_eq_zero.mp zero)).symm

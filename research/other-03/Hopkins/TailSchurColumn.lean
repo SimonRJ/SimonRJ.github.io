@@ -54,9 +54,9 @@ theorem grouped_tail_disk {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (j :
     refine Fin.addCases (m:=3) (n:=3) (fun k => ?_) (fun k => ?_) i <;>
       simp only [groupedSix,Fin.append_left,Fin.append_right,Complex.norm_conj,hw]
 
-theorem balanced_column_limit (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem balanced_column_limit [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) {m : ℕ → ℕ} {X : ℕ → ℝ} {f : ℕ → ℕ → ℕ}
-    (hm : StrictMono m) (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) X m f)
+    (hm : StrictMono m) (hf : ProfileLimit (stretch OPAC038.Limit.alpha) X m f)
     {z w α β : ℂ} {x y : Fin 3 → ℝ} {a : ℕ → Fin 2 → ℂˣ} {u v : ℕ → Fin 3 → ℂˣ}
     (hz : z ≠ 0) (hw : w ≠ 0) (hdz : ‖z‖ < 1) (hdw : ‖w‖ < 1)
     (ha : ∀ i, Tendsto (fun n => (a n i:ℂ)) atTop (𝓝 (pairNodes z i)))

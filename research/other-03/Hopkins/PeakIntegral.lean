@@ -107,11 +107,11 @@ theorem core_moments {d : ℕ} (ρ : Fin d → ℂˣ) :
 
 end CoreChart
 
-def atLayout (q L j n : ℕ) := ratioLayout paperScale paperCore q L j n
+def atLayout [Palette] (q L j n : ℕ) := ratioLayout paperScale paperCore q L j n
 
 /-- A fully specified iterated contour integral for the row used in the
 limit theorem. The two paths come from the actual perturbation witnesses. -/
-theorem actual_row_integral (q L j n : ℕ) (hn : 0 < n) (f : ℕ → ℕ) {x : ℕ → ℝ}
+theorem actual_row_integral [Palette] (q L j n : ℕ) (hn : 0 < n) (f : ℕ → ℕ) {x : ℕ → ℝ}
     (ha : PeakWitness (limitPhase x (1 - 1/(j:ℝ))) (q + 1/(j:ℝ)) u a)
     (hb : PeakWitness (limitPhase x (1 - 1/(j:ℝ))) q v b)
     (σ : Fin (atLayout q L j n).H.length → ℂˣ)

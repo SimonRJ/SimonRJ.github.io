@@ -23,7 +23,7 @@ structure Heights (M : ℕ) (t : List ℕ) where
   sorted : (expand rest).Pairwise (· ≥ ·)
   next : 1 < H
   later : ∀ i ∈ expand rest, 1 < i ∧ i < H
-  high : 2*(H+2^firstIndex M) ≤ M*M.sqrt
+  high : col*(2*(H+2^firstIndex M)) ≤ M*M.sqrt
 
 def plan (g : Recipe M t) (Y : Heights M t) : Plan M where
   k := firstIndex M

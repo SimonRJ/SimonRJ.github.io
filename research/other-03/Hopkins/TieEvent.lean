@@ -12,7 +12,7 @@ noncomputable section
 namespace Hopkins
 open Set Filter Topology MeasureTheory
 
-def TieEvent (q k : ℕ) : Set (ℕ → ℝ) :=
+def TieEvent [Palette] (q k : ℕ) : Set (ℕ → ℝ) :=
   boundedSamples ∩ {ω | let g := limitPhase (exponentialX ω) 1
     ∃ z ∈ Metric.ball (0 : ℂ) 1, ∃ w ∈ Metric.ball (0 : ℂ) 1,
       z ≠ 0 ∧ w ≠ 0 ∧ (z ^ k).re ≠ (w ^ k).re ∧
@@ -20,7 +20,7 @@ def TieEvent (q k : ℕ) : Set (ℕ → ℝ) :=
       z ^ 2 * deriv (deriv g) z + q ≠ 0 ∧ w ^ 2 * deriv (deriv g) w + q ≠ 0 ∧
       cost g q z = cost g q w}
 
-theorem mem_tieEvent {ω : ℕ → ℝ} (hω : ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C)
+theorem mem_tieEvent [Palette] {ω : ℕ → ℝ} (hω : ∃ C : ℝ, ∀ k : ℕ, ‖exponentialX ω k / k‖ ≤ C)
     (q k : ℕ) :
     ω ∈ TieEvent q k ↔
       ∃ z ∈ Metric.ball (0 : ℂ) 1, ∃ w ∈ Metric.ball (0 : ℂ) 1,
@@ -96,7 +96,7 @@ private theorem testResidual_cont (q k : ℕ) {g d e : ℂ → ℂ}
     ((hb.mul (((hw.pow 2).mul (he.comp hw hwm)).add continuousOn_const)).sub continuousOn_const).norm
   exact (hcz.sub hcw).norm
 
-theorem measurableSet_tieEvent (q k : ℕ) : MeasurableSet (TieEvent q k) := by
+theorem measurableSet_tieEvent [Palette] (q k : ℕ) : MeasurableSet (TieEvent q k) := by
   let G (ω : ℕ → ℝ) (z : ℂ) :=
     boundedSamples.indicator (fun u => limitPhase (exponentialX u) 1 z) ω
   let D (ω : ℕ → ℝ) (z : ℂ) :=

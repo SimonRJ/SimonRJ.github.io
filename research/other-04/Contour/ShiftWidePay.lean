@@ -43,6 +43,7 @@ theorem wide_log_price (h : Saddle.threshold ≤ t) (S : Sampling (index t) n M)
     simpa using (AddCircle.norm_le_half_period 1 (x:=(x:UnitAddCircle)) one_ne_zero)
   have mp : 0 < (rt M) := rt_pos (by have := big_M S;omega)
   have np : 0 < (Saddle.startBlock M:ℝ) := by unfold Saddle.startBlock;positivity
+  have cp : (col:ℝ) ≠ 0 := by exact_mod_cast col_pos.ne'
   have hp : 0 < H := by linarith only [large]
   have hq : 0 ≤ scaled M y := by unfold scaled;positivity
   have e : 64*(|y| + radius M H) / radius M 1 = 64*(scaled M y + H) := by

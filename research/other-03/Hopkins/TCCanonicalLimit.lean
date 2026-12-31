@@ -22,6 +22,7 @@ theorem tcEight_limit {A B C D : ℕ → ℝ → ℂ} {a b c d : ℝ → ℂ}
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
   {u v t s : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
 namespace MovingSignData
+variable [Palette]
 variable (h : MovingSignData x q L j u v m f a b z w d)
 
 def edgeDensity (t s : ℝ) :=
@@ -31,7 +32,7 @@ def edgeDensity (t s : ℝ) :=
   tcEight A (fun y => conj (A y)) B (fun y => conj (B y))
 
 theorem edge_limit (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    (hm : StrictMono m) (hl : ProfileLimit (rootScale Limit.alpha) x m f)
+    (hm : StrictMono m) (hl : ProfileLimit (stretch Limit.alpha) x m f)
     (ht : t ∈ Ioo (0:ℝ) 1) (hs : s ∈ Ioo (0:ℝ) 1)
     (ha : h.left.curve t = a) (hb : h.right.curve s = b) (y : Fin 8 → ℝ) :
     Tendsto (fun i => h.edges t s i y) atTop (𝓝 (h.edgeDensity t s y)) := by
@@ -56,7 +57,7 @@ theorem edge_limit (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     (fun y => (h₂ y).1) (fun y => (h₂ y).2) y
 
 theorem residual_limit (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    (hm : StrictMono m) (hl : ProfileLimit (rootScale Limit.alpha) x m f)
+    (hm : StrictMono m) (hl : ProfileLimit (stretch Limit.alpha) x m f)
     (ht : t ∈ Ioo (0:ℝ) 1) (hs : s ∈ Ioo (0:ℝ) 1)
     (ha : h.left.curve t = a) (hb : h.right.curve s = b) (y : Fin 8 → ℝ) :
     Tendsto (fun i => h.residual t s i y) atTop
@@ -69,7 +70,7 @@ theorem residual_limit (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
   exact hh
 
 theorem tc_canonical (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
-    (hm : StrictMono m) (hl : ProfileLimit (rootScale Limit.alpha) x m f)
+    (hm : StrictMono m) (hl : ProfileLimit (stretch Limit.alpha) x m f)
     (ht : t ∈ Ioo (0:ℝ) 1) (hs : s ∈ Ioo (0:ℝ) 1)
     (ha : h.left.curve t = a) (hb : h.right.curve s = b) :
     ∃ g, h.CellLimit t s tcCanonical (tcSpeeds h.left.curve h.right.curve t s) g ∧

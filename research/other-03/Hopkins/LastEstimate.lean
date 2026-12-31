@@ -35,7 +35,7 @@ def CoreComparison {g g' : ℂ → ℂ} {p p' u v : ℝ} {a b : ℂ}
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
   {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
 
-def AlongPeaks (h : MovingSignData x q L j u v m f a b z w d) : Prop :=
+def AlongPeaks [Palette] (h : MovingSignData x q L j u v m f a b z w d) : Prop :=
   ∃ (Z : ∀ i, CoreTorus (paperRank q L j (m i)) → Fin (paperRank q L j (m i)) → ℂˣ)
     (J : ∀ i, CoreTorus (paperRank q L j (m i)) → ℂ),
     ∀ ε : ℝ, 0 < ε → ∀ᶠ i in atTop,
@@ -46,16 +46,16 @@ def AlongPeaks (h : MovingSignData x q L j u v m f a b z w d) : Prop :=
 /-- OPEN. It suffices to prove the explicit L¹ estimates along each choice
 of the actual moving saddles. The saddle existence and sign are proved
 separately by moving_signed_multiplier. -/
-def IntegralComparison : Prop :=
+def IntegralComparison [Palette] : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ᵐ ω ∂model, ∀ u v,
     PairAt (exponentialX ω) q j u v → chebU u (L-1) * chebCube v (L-3) < 0 →
     ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
       (∀ i, f i ∈ columns (m i)) → TypicalSequence q L j m f →
-      ProfileLimit (rootScale Limit.alpha) (exponentialX ω) m f →
+      ProfileLimit (stretch Limit.alpha) (exponentialX ω) m f →
       ∀ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ),
         ∀ h : MovingSignData (exponentialX ω) q L j u v m f a b z w d, AlongPeaks h
 
-theorem sign_from_comparison (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
+theorem sign_from_comparison [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     (hm : StrictMono m) (h : MovingSignData x q L j u v m f a b z w d)
     (hc : AlongPeaks h) (hd : d < 0) :
     ∀ᶠ i in atTop, Character.value (m i) (actualRow q L j (m i)) (f i) < 0 := by
@@ -76,7 +76,7 @@ theorem sign_from_comparison (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     (leadingScale q L j (m i) (f i) (z i) (w i)) ε
     (leadingScale_pos hr' _ _ _) hM hmain herr (by unfold ε; linarith only [hd,hi']) hp.le
 
-theorem cluster_sign_of_comparison (hc : IntegralComparison) : ClusterSignStatement := by
+theorem cluster_sign_of_comparison [Palette] (hc : IntegralComparison) : ClusterSignStatement := by
   intro q hq L hL j hj
   filter_upwards [hc q hq L hL j hj] with ω he
   intro u v h hneg m hm f hf ht hl
@@ -84,6 +84,7 @@ theorem cluster_sign_of_comparison (hc : IntegralComparison) : ClusterSignStatem
   exact sign_from_comparison hq hL hj hm hs (he u v h hneg m hm f hf ht hl a b z w d hs)
     (neg_of_mul_pos_left hs.sign hneg.le)
 
+attribute [local instance] Palette.one in
 /-- A conditional statement for one deterministic triple and all large degrees. -/
 theorem rows_from_estimates (ho : PathOscillation) (hj : JoinContours)
     (he : IntegralComparison) (b : ℝ) (hb : b < 1) :
@@ -96,13 +97,14 @@ theorem rows_from_estimates (ho : PathOscillation) (hj : JoinContours)
       (actualRow q L j) (prepared Tilt.ExactDegree.excluded q L j) := by
     filter_upwards [cluster_sign_of_comparison he q hq L hL j hj'] with ω h
     rintro ⟨u,v,ha,hneg⟩ m hm f hf ht hl
-    exact h u v ha hneg m hm f hf (typical_sequence hj' hm hf ht) hl
+    exact h u v ha hneg m hm f hf (typical_sequence ht) (by rwa [stretch_one])
   have ht := transfer_by_counting (X := exponentialX) Limit.alpha_pos paper_partition_ratio
-    model_law (paper_prepared q L j hj') hd hb'
+    law_one (paper_prepared q L j hj') hd hb'
   refine ⟨q,hq,L,hL,j,hj',?_⟩
   filter_upwards [paper_layout_fits q hq L hL j hj',ht] with n hn hn'
   exact ⟨Layout.valid hL hn,hn'⟩
 
+attribute [local instance] Palette.one in
 theorem trace_limit_from_estimates (ho : PathOscillation) (hj : JoinContours)
     (he : IntegralComparison) : Tendsto traceMaximum atTop (𝓝 1) := by
   apply traceMaximum_of_limit

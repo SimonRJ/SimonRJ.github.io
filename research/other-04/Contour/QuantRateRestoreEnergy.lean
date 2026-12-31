@@ -81,7 +81,7 @@ theorem frame_with_reserve (hR : Tilt.rad ≤ R) (hK : 0 ≤ K) :
       Sweep.Regular (index a.u) a.M f → ∀ p : PreparedColumn a f R,
       ∀ U : Fields a R, ∀ x : Circles a, let g := p.safe.widths.geom U
       pack a x ∈ g.coreᶜ →
-      p.frameCost U x - (p.distant U x:ℝ)*rt a.M/(112589990684262400*N a) - p.liveGain U x ≤
+      p.frameCost U x - (p.distant U x:ℝ)*rt a.M/(112589990684262400*(col:ℝ)^4*N a) - p.liveGain U x ≤
         -(10^9*lam)*Iterated.price (a:=a) (g.deleted x) - p.liveGain U x/2 - p.liveReserve U x K := by
   obtain ⟨m,H⟩ := Severe.live_physical hR hK
   refine ⟨m,?_⟩

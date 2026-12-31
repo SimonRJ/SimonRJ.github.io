@@ -34,7 +34,7 @@ theorem wide_floor (pn : 0 < N) (R : ℝ) (X : Fin N → ℝ) (u : ℝ) :
 def reserve (d J : ℕ) (f : ℕ → ℕ) (X : Fin N → ℝ) :=
   (∑ k ∈ Outlier.band d J, (f k:ℝ)*pairLoss X (omegaK k)/100)/(N:ℝ)^2
 
-theorem wide_sum_cost (pn : 0 < N) (hd : 64 ≤ d) (g : Estimates d f) (j : J ≤ scale d)
+theorem wide_sum_cost (pn : 0 < N) (hd : 64 ≤ d) (g : Estimates d f) (j : col*J ≤ scale d)
     (p : 0 < R) (sm : Outlier.Small d R) (X : Fin N → ℝ) (wide : R/16 < rad (turns X)) :
     (∑ k ∈ Outlier.band d J, (f k:ℝ)*wideCost R X (omegaK k)) ≤
       -3 * energy d J f (R/16) / 320 - reserve d J f X := by
@@ -114,7 +114,7 @@ theorem wide_comparison (h : Saddle.threshold ≤ t) (S : Sampling (index t) n M
     bandProduct (index t) (standard M) f X s a A ≤
       exp (-3 * energy (index t) (standard M) f (R/16)/320 - reserve (index t) (standard M) f X + 1/(rt M)) *
       bandProduct (index t) (standard M) f (0:Fin N → ℝ) 0 0 B := by
-  have j : standard M ≤ scale (index t) := by
+  have j : col*standard M ≤ scale (index t) := by
     have := (cutoffs S (standard_range (big_M S))).2
     omega
   have z := wide_sum_cost pn S.big g j p sm X wide

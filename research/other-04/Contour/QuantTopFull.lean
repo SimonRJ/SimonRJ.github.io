@@ -16,7 +16,7 @@ theorem top_height_mismatch {a : Sample} {f : ℕ → ℕ} (hf : Profile a.n f)
     (reg : Sweep.Regular (index a.u) a.M f) (z : ℂ) :
     ‖Complex.I * (topBand a f:ℂ) * (topTau a f:ℂ) * z / (N a:ℂ)^2 -
        Complex.I * (a.x:ℂ) * (topTau a f:ℂ) * z / (N a:ℂ)‖ ≤
-        (1024/Saddle.T a.M) * ‖z‖ := by
+        (1024*col/Saddle.T a.M) * ‖z‖ := by
   have hn : 0 < N a := fitted_size_pos a (first a)
   have nz : (N a:ℂ) ≠ 0 := by exact_mod_cast hn.ne'
   have ht : 0 ≤ topTau a f := by unfold topTau; positivity

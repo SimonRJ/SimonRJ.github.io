@@ -14,10 +14,10 @@ noncomputable section
 namespace Hopkins
 open Filter Topology Set MeasureTheory OPAC038 OPAC038.Singletons
 
-def CellEstimates : Prop :=
+def CellEstimates [Palette] : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ x : ℕ → ℝ, ∀ u v : ℝ,
     ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
-      (∀ i, f i ∈ columns (m i)) → ProfileLimit (rootScale Limit.alpha) x m f →
+      (∀ i, f i ∈ columns (m i)) → ProfileLimit (stretch Limit.alpha) x m f →
       ∀ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ) (h : MovingSignData x q L j u v m f a b z w d),
       ∀ t s ρ R D δ : ℝ, t ∈ Ioo (0:ℝ) 1 → s ∈ Ioo (0:ℝ) 1 → t ≠ 1-t → s ≠ 1-s →
         h.left.curve t = a → h.right.curve s = b →

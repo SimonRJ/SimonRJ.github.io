@@ -118,8 +118,9 @@ theorem jac_measurable (D : Angles a) : Measurable (chart a D (rank_eq a)).jac :
     ((det_measurable D.later).comp measurable_snd)
 
 theorem standard_root (a : Sample) :
-    standard a.M = ⌊(√(a.n:ℝ))^((17:ℝ)/20)⌋₊ := by
-  have e : rt a.M = √(a.n:ℝ) := by rw [← a.S.root,Real.sqrt_sq (rt_nonneg _)]
+    standard a.M = ⌊(√((col*a.n:ℕ):ℝ))^((17:ℝ)/20)⌋₊ := by
+  have e : rt a.M = √((col*a.n:ℕ):ℝ) := by
+    push_cast; rw [← a.S.root,Real.sqrt_sq (rt_nonneg _)]
   rw [standard,e]
 
 /-- All contour data of one prepared column on a single torus. -/
@@ -133,7 +134,8 @@ theorem pattern_of_column {ε η m : ℝ} {C c δ : ℝ} (p : PreparedColumn a f
       (p.safe.widths.geom U).scales q)
     (sm : Small a (chargeConstant C)) (sm' : Small a (300*chargeConstant C))
     (pad : (p.safe.widths.geom U).PaddedBy (p.soft U) c) :
-    Nonempty (Contour.CorePattern a.n a.row (rank a.row) f (N a) m ε η) := by
+    Nonempty (Contour.CorePattern a.n a.row (rank a.row) f (N a) m ε η
+      ⌊(√((col*a.n:ℕ):ℝ))^((17:ℝ)/20)⌋₊) := by
   let g := p.safe.widths.geom U
   obtain ⟨lb,small,tie⟩ := p.safe.widths.first_three U
   let D₀ := chart a g.D (rank_eq a)
@@ -245,7 +247,8 @@ theorem pattern_of_column {ε η m : ℝ} {C c δ : ℝ} (p : PreparedColumn a f
 theorem pattern_uniform {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η) :
     ∃ m q : ℕ, ∀ a : Sample, m ≤ a.M → q ≤ a.u → ∀ f, Profile a.n f →
       Sweep.Regular (index a.u) a.M f → ∀ v : ℝ, (∀ i, v ≤ (a.fittedPlan.ks.get i:ℝ)) →
-      Nonempty (Contour.CorePattern a.n a.row (rank a.row) f (N a) v ε η) := by
+      Nonempty (Contour.CorePattern a.n a.row (rank a.row) f (N a) v ε η
+        ⌊(√((col*a.n:ℕ):ℝ))^((17:ℝ)/20)⌋₊) := by
   have hr : (10:ℝ)^6 ≤ rad := by linarith only [rad_low]
   have one : 1 ≤ rad := by linarith only [rad_low]
   let ζ := min (min ε η) 1

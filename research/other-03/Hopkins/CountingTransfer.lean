@@ -81,7 +81,7 @@ theorem transfer_by_counting {S : Set Ω} {row : ℕ → List ℕ}
 
 /-- The two analytic inputs and the typicality estimate, with the explicit
 core and no assumed coupling or measurable saddle-selection predicate. -/
-theorem maximum_by_counting
+theorem maximum_by_counting [Palette]
     {P : ℕ → ℕ → Ω → ℝ → ℝ → Prop}
     {T : ℕ → ℕ → ℕ → ℕ → (ℕ → ℕ) → Prop}
     (hα : 0 < α) (hr : PartitionRatio α)

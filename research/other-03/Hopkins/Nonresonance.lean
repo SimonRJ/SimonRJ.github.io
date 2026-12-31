@@ -13,14 +13,14 @@ event is measurable by compact exhaustion before the Fubini step.
 namespace Hopkins
 open MeasureTheory Filter Set
 
-theorem model_ae_avoid_ray {q : ℕ} {ξ : ℂ}
+theorem model_ae_avoid_ray [Palette] {q : ℕ} {ξ : ℂ}
     (hq : 0 < q) (hξ : ‖ξ‖ = 1) (hi : ξ.im ≠ 0) :
     ∀ᵐ ω ∂model, ω ∉ RayEvent q ξ := by
-  apply ae_of_resample (measurableSet_rayEvent q hξ)
+  apply ae_of_swap 1 (measurableSet_rayEvent q hξ)
   filter_upwards [ae_boundedX] with ω hω
   let shift := fun b : ℝ => b - exponentialX ω 1
   have inj : Function.Injective shift := fun _ _ he => sub_left_inj.mp he
-  have hc := countable_exp_preimage
+  have hc := countable_moved_preimage ω 1
     ((countable_ray_shifts hω.analytic hξ hi hq).preimage inj)
   apply hc.mono
   rintro u ⟨hu,he⟩
@@ -32,7 +32,7 @@ theorem model_ae_avoid_ray {q : ℕ} {ξ : ℂ}
 
 /-- Simultaneously for every positive integer ratio and every interior
 nonreal critical root, no strictly positive power is real. -/
-theorem model_ae_nonresonant :
+theorem model_ae_nonresonant [Palette] :
     ∀ᵐ ω ∂model, ∀ q : ℕ, 0 < q → ∀ z ∈ Metric.ball (0 : ℂ) 1,
       z * deriv (limitPhase (exponentialX ω) 1) z = (q:ℂ) →
       z.im ≠ 0 → ∀ k : ℕ, 0 < k → (z ^ k).im ≠ 0 := by

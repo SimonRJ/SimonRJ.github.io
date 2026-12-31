@@ -12,21 +12,27 @@ namespace Hopkins
 
 open Filter Topology Real OPAC038.AllScale
 
-private theorem scale_div_sqrt (j : ℕ) :
+private theorem scale_div_sqrt [Palette] (j : ℕ) :
     Tendsto (fun n => paperScale j n / √(n:ℝ)) atTop (𝓝 0) := by
-  have hg : Tendsto (fun n => √(M n)) atTop atTop := by
+  have hg : Tendsto (fun n => √(M (pal*n))) atTop atTop := by
     apply tendsto_atTop.2
     intro b
-    exact (M_large.eventually (eventually_ge_atTop (b^2))).mono fun _ h => le_sqrt_of_sq_le h
-  apply (hg.const_div_atTop (c (1 - 1 / (j:ℝ)))).congr
-  intro n
-  change _ = c (1 - 1 / (j:ℝ)) * √(M n) / M n
-  rw [mul_div_assoc, show √(M n) / M n = (√(M n))⁻¹ by
-    simpa only [mul_self_sqrt (show 0 ≤ M n from sqrt_nonneg _)] using
-      div_self_mul_self' (√(M n)), div_eq_mul_inv]
+    exact ((M_large.comp pal_tendsto).eventually (eventually_ge_atTop (b^2))).mono
+      fun _ h => le_sqrt_of_sq_le h
+  apply (hg.const_div_atTop (c (1 - 1 / (j:ℝ)) * √(pal:ℝ))).congr'
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  have np : (0:ℝ) < n := Nat.cast_pos.mpr hn
+  have p := pal_real
+  have e : M (pal*n) = √(pal:ℝ) * √(n:ℝ) := by
+    unfold M; push_cast; exact Real.sqrt_mul p.le _
+  have m0 : 0 < M (pal*n) := by rw [e]; positivity
+  have r0 := Real.sqrt_pos.mpr m0
+  have sq := Real.mul_self_sqrt m0.le
+  change _ = c (1 - 1 / (j:ℝ)) * √(M (pal*n)) / √(n:ℝ)
+  rw [div_eq_div_iff r0.ne' (Real.sqrt_pos.mpr np).ne',mul_assoc,← e,mul_assoc,sq]
 
 /-- A buffer twice the total tail degree is negligible at scale √n. -/
-theorem tail_sqrt_small (q L j : ℕ) (hj : 2 ≤ j) :
+theorem tail_sqrt_small [Palette] (q L j : ℕ) (hj : 2 ≤ j) :
     Tendsto (fun n => ((2 * paperTailDegree q L j n : ℕ) : ℝ) / √n) atTop (𝓝 0) := by
   let C := 4 * ((q:ℝ) + 1 / (j:ℝ)) + 12 * q
   have hu : Tendsto (fun n => C * (paperScale j n / √n) + (4 * (L:ℝ)) / √n) atTop (𝓝 0) := by
@@ -47,7 +53,7 @@ theorem tail_sqrt_small (q L j : ℕ) (hj : 2 ≤ j) :
     Nat.floor_le (by positivity : 0 ≤ (q:ℝ) * paperScale j n)]
 
 /-- Keeping the singleton reduces the deletion by one box. -/
-theorem tail_reduced_grows (q L j : ℕ) (hj : 2 ≤ j) :
+theorem tail_reduced_grows [Palette] (q L j : ℕ) (hj : 2 ≤ j) :
     Tendsto (fun n => n - (paperTailDegree q L j n - 1)) atTop atTop := by
   have hg := (OPAC038.Limit.shift_growth (tail_sqrt_small q L j hj)).2.2
   exact tendsto_atTop_mono (fun n => by omega) hg

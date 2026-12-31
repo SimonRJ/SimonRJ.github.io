@@ -105,6 +105,7 @@ theorem tc_balanced_integral {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 
 namespace MovingSignData
 
+variable [Palette]
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : ℕ}
     {u v : ℝ} {a b : ℂ} {z w : ℕ → ℂ} {d : ℝ}
     (h : MovingSignData x q L j u v m f a b z w d)

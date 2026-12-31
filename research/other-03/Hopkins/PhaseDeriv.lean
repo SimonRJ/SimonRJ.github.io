@@ -54,9 +54,9 @@ theorem phase_deriv_at_limit (hf : ProfileLimit s x m f) (hγ : 0 < γ)
   exact ((phase_analytic hf hγ hr).1.iterated_deriv d).continuousOn z hm
 
 /-- Specialization to the actual retained core rank and the original scale. -/
-theorem paper_phase_deriv (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_phase_deriv [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale Limit.alpha) x m f) (d : ℕ) :
+    (hf : ProfileLimit (stretch Limit.alpha) x m f) (d : ℕ) :
     TendstoLocallyUniformlyOn
       (fun i => iteratedDeriv d (columnPhase (f i) (paperRank q L j (m i) : ℝ)))
       (iteratedDeriv d (limitPhase x (1 - 1/(j:ℝ)))) atTop (Metric.ball (0 : ℂ) 1) := by
@@ -66,9 +66,9 @@ theorem paper_phase_deriv (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     ((paper_layout_scale q hq L hL j hj).comp hm.tendsto_atTop) d
 
 /-- Uniform convergence on every compact subset of the open unit disk. -/
-theorem paper_phase_deriv_compact (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
+theorem paper_phase_deriv_compact [Palette] (q : ℕ) (hq : 1 ≤ q) (L : ℕ) (hL : 3 ≤ L)
     (j : ℕ) (hj : 2 ≤ j) (hm : StrictMono m)
-    (hf : ProfileLimit (rootScale Limit.alpha) x m f) (d : ℕ)
+    (hf : ProfileLimit (stretch Limit.alpha) x m f) (d : ℕ)
     {K : Set ℂ} (hK : IsCompact K) (hsub : K ⊆ Metric.ball (0 : ℂ) 1) :
     TendstoUniformlyOn
       (fun i => iteratedDeriv d (columnPhase (f i) (paperRank q L j (m i) : ℝ)))
@@ -88,18 +88,18 @@ theorem phase_perturb_deriv {C : ℝ} (hx : ∀ k : ℕ, ‖x k / k‖ ≤ C)
 
 /-- All derivative orders converge on one probability-one event along
 the sequence γⱼ = 1 − 1/j that separates the two ratios. -/
-theorem ExpLaw.ae_phase_perturb_deriv {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    {X : Ω → ℕ → ℝ} (h : ExpLaw μ (fun ω k => X ω k / k)) :
+theorem Bounded.ae_phase_perturb_deriv {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {X : Ω → ℕ → ℝ} (h : Bounded μ X) :
     ∀ᵐ ω ∂μ, ∀ d : ℕ, TendstoLocallyUniformlyOn
       (fun j : ℕ => iteratedDeriv d (limitPhase (X ω) (1 - 1 / (j : ℝ))))
       (iteratedDeriv d (limitPhase (X ω) 1)) atTop (Metric.ball (0 : ℂ) 1) := by
   filter_upwards [h.ae_phase_analytic, h.ae_phase_perturb] with ω ha hp
   exact analytic_deriv_limit hp (Eventually.of_forall fun _ => ha _) Metric.isOpen_ball
 
-theorem model_ae_phase_perturb_deriv :
+theorem model_ae_phase_perturb_deriv [Palette] :
     ∀ᵐ ω ∂model, ∀ d : ℕ, TendstoLocallyUniformlyOn
       (fun j : ℕ => iteratedDeriv d (limitPhase (exponentialX ω) (1 - 1 / (j : ℝ))))
       (iteratedDeriv d (limitPhase (exponentialX ω) 1)) atTop (Metric.ball (0 : ℂ) 1) :=
-  model_law.ae_phase_perturb_deriv
+  (show Bounded model exponentialX from model_bounded).ae_phase_perturb_deriv
 
 end Hopkins

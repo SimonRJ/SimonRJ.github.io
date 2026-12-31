@@ -56,8 +56,8 @@ theorem level_one (S : Sampling (index u) n M)
 
 theorem far_cost_sharp (S : Sampling (index u) n M) (g : Estimates (index u) f)
     (far : 1/(rt M) ≤ |x|) (turn : |x| ≤ 1/2) :
-    (rt M) ≤ 1073741824 * cost (index u) (standard M) f x := by
-  have j : standard M ≤ scale (index u) := by
+    (rt M) ≤ 1073741824 * (col:ℝ)^2 * cost (index u) (standard M) f x := by
+  have j : col*standard M ≤ scale (index u) := by
     have := (cutoffs S (standard_range (big_M S))).2
     omega
   have b : (rt M) ≤ 4*scale (index u) := S.rt_upper
@@ -72,12 +72,12 @@ def farSet (M : ℕ) (X : Fin N → ℝ) (I : Finset (Fin N)) :=
 theorem far_sum (S : Sampling (index u) n M) (g : Estimates (index u) f)
     (X : Fin N → ℝ) (I : Finset (Fin N)) (turn : ∀ i, |X i| ≤ 1/2) :
     (farSet M X I).card*(rt M) ≤
-      1073741824*(∑ i ∈ Iᶜ, cost (index u) (standard M) f (X i)) := by
+      1073741824*(col:ℝ)^2*(∑ i ∈ Iᶜ, cost (index u) (standard M) f (X i)) := by
   have z := sum_le_sum (s:=farSet M X I) fun i hi =>
     far_cost_sharp S g (x:=X i) (mem_filter.mp hi).2 (turn i)
   rw [sum_const,nsmul_eq_mul,← Finset.mul_sum] at z
   exact z.trans (mul_le_mul_of_nonneg_left
-    (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun i _ _ => cost_nn _ _ _ _) (by norm_num))
+    (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun i _ _ => cost_nn _ _ _ _) (by positivity))
 
 theorem price_far (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M)
     (hf : Profile n f) (g : Estimates (index u) f)
@@ -87,11 +87,11 @@ theorem price_far (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M)
     let X := offsets R U
     (∑ i, ∑ j, (price M X I i + price M X I j)) + exponent (index u) (standard M) f R X I ≤
       -((Iᶜ.card:ℝ)*Saddle.startBlock M*H^2)/16777216 -
-      (farSet M X I).card*(rt M)/(274877906944*Saddle.startBlock M) := by
+      (farSet M X I).card*(rt M)/(274877906944*(col:ℝ)^2*Saddle.startBlock M) := by
   intro R I X
   have pos : 0 < H := by linarith
   have np : 0 < (Saddle.startBlock M:ℝ) := by unfold Saddle.startBlock;positivity
-  have j : standard M ≤ scale (index u) := by
+  have j : col*standard M ≤ scale (index u) := by
     have := (cutoffs S (standard_range (big_M S))).2
     omega
   have out (i) (hi : i ∈ Iᶜ) : R ≤ |X i| := by
@@ -118,13 +118,19 @@ theorem price_far (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M)
     linarith only [pow_le_pow_left₀ (by norm_num) large 2]
   have tax := mul_le_mul_of_nonneg_left base
     (show 0 ≤ (Iᶜ.card:ℝ)*(Saddle.startBlock M:ℝ)^2 by positivity)
-  have cut : (farSet M X I).card*(rt M)/(274877906944*Saddle.startBlock M) =
-      ((farSet M X I).card*(rt M)/137438953472) / (2*Saddle.startBlock M) := by
+  have cc : (col:ℝ) ≠ 0 := by exact_mod_cast col_pos.ne'
+  have cut : (farSet M X I).card*(rt M)/(274877906944*(col:ℝ)^2*Saddle.startBlock M) =
+      ((farSet M X I).card*(rt M)/(137438953472*(col:ℝ)^2)) / (2*Saddle.startBlock M) := by
     field_simp
     exact .inl (by ring)
   rw [price_sum,exponent_eq,cut,le_sub_iff_add_le,add_assoc,← add_div,
     add_comm,← le_sub_iff_add_le,div_le_iff₀ (by positivity)]
-  linarith only [a,b,c,d,tax,show 0 ≤ (Iᶜ.card:ℝ)*(Saddle.startBlock M:ℝ)^2*H^2 by positivity]
+  have cp : 0 < (col:ℝ)^2 := pow_pos (by exact_mod_cast col_pos) 2
+  have d' : (farSet M X I).card*(rt M)/(137438953472*(col:ℝ)^2) ≤
+      (∑ i ∈ Iᶜ, cost (index u) (standard M) f (X i))/128 := by
+    rw [div_le_iff₀ (by positivity)]
+    linarith only [d]
+  linarith only [a,b,c,d',tax,show 0 ≤ (Iᶜ.card:ℝ)*(Saddle.startBlock M:ℝ)^2*H^2 by positivity]
 
 /-- The same quadratic penalty as in narrow_weyl, plus a separate
     contribution at each top offset whose absolute value reaches 1/M. -/
@@ -139,7 +145,7 @@ theorem narrow_weyl_far (h : Saddle.threshold ≤ u) (S : Sampling (index u) n M
     let X := offsets R U
     touched M X s a I * exp (exponent (index u) (standard M) f R X I) ≤
       exp (-((Iᶜ.card:ℝ)*Saddle.startBlock M*H^2)/16777216 -
-        (farSet M X I).card*(rt M)/(274877906944*Saddle.startBlock M)) := by
+        (farSet M X I).card*(rt M)/(274877906944*(col:ℝ)^2*Saddle.startBlock M)) := by
   intro R I X
   have out (i) : i ∉ I ↔ radius M H < |X i| := by
     simp only [I,inside,mem_filter,mem_univ,true_and,not_le,X,offsets,abs_rel,← dist_eq_norm]

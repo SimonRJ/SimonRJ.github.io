@@ -13,11 +13,11 @@ open Shift Tilt Tilt.Sweep Tilt.Growth WindowLaw Coupled FittedReference
 
 namespace TopKernel
 
-theorem low_scale_rate (a : Sample) : 1024/Saddle.T a.M ≤ step a.M ^ 2 := by
+theorem low_scale_rate (a : Sample) : 1024*col/Saddle.T a.M ≤ step a.M ^ 2 := by
   obtain ⟨hc,he,hw⟩ := Saddle.cube_facts (Saddle.large a.h a.S)
   rw [div_le_iff₀ (by linarith only [a.large] : 0 < Saddle.T a.M),← he,pow_succ (Saddle.cube a.M) 2,
     ← mul_assoc,← mul_pow,hw,one_pow,one_mul]
-  linarith only [hc]
+  exact Saddle.col_cube a.S
 
 theorem rank_rate (a : Sample) : 1 ≤ step a.M ^ 2 * N a := by
   have hl := Saddle.large a.h a.S

@@ -78,16 +78,64 @@ theorem rate {B : ℝ} (hB : 0 < B) (d : ℕ) :
     ((Real.rpow_le_self_of_one_le (by
       exact_mod_cast rt_le (show 1 ≤ a.M by have := big_M a.S; omega)) (by norm_num)).trans (scale_facts a).2)
 
+theorem col_ratio (a : Sample) (i : Fin a.tail.length) :
+    col*Y a ≤ (rt a.M)*laterDepth a i := by
+  have hm : 1 ≤ (rt a.M) := by
+    exact_mod_cast rt_le (show 1 ≤ a.M by have := big_M a.S; omega)
+  have mp := zero_lt_one.trans_le hm
+  have h : X a ^ 2 ≤ (rt a.M)^((1:ℝ)/3) := by
+    apply le_of_pow_le_pow_left₀ (by decide : 3 ≠ 0) (by positivity)
+    rw [← Real.rpow_mul_natCast mp.le,show (1:ℝ)/3 * ↑(3:ℕ) = 1 by norm_num,
+      Real.rpow_one,← pow_mul,X,← pow_mul]
+    have ih := a.S.big
+    refine le_trans ?_ (rt_low a.M)
+    exact_mod_cast (Nat.pow_le_pow_right (by decide : 0<2)
+      (by omega : index a.u * (2*3) ≤ 8*index a.u-3)).trans (size_bracket a.S).1
+  have cx : (col:ℝ) ≤ X a := by
+    unfold X
+    have := col_wide a.S.wide
+    exact_mod_cast (by omega : col ≤ index a.u).trans (Nat.lt_two_pow_self (n:=index a.u)).le
+  have le : col*Y a ≤ X a ^ 2 := by
+    rw [sq]; exact mul_le_mul cx (Y_le a) (Y_pos a).le (X_pos a).le
+  have lo := (Saddle.radii (L:=a.tail.length) (l:=i.val+1) hm (by omega) i.isLt).1
+  refine le.trans (h.trans (le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left lo mp.le)))
+  rw [show (1:ℝ)/3 = -(2:ℝ)/3+1 by norm_num,Real.rpow_add mp,Real.rpow_one,mul_comm]
+
+/-- The means of all colours against the straight line. -/
+theorem mean_line {L : ℕ} (h : 0 < L) (j : ℕ) :
+    |(L:ℝ)*colMean L j - (j:ℝ)*L| ≤ col*(j:ℝ)^2 := by
+  have e : (0:ℝ) < L := by positivity
+  have c0 : (0:ℝ) < col := by exact_mod_cast col_pos
+  unfold colMean
+  rw [Finset.mul_sum,show (j:ℝ)*L = ∑ _ ∈ Finset.range j,(L:ℝ) by simp,
+    ← Finset.sum_sub_distrib]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  calc
+    _ ≤ ∑ _ ∈ Finset.range j, (col*(j:ℝ)) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      have p : 0 < col*(((i:ℝ)+1)/L) := mul_pos c0 (by positivity)
+      have u := mul_le_mul_of_nonneg_left (center_bounds p).2 e.le
+      have b := mul_le_mul_of_nonneg_left (center_lower p) e.le
+      rw [mul_sub,mul_one,mul_left_comm,mul_div_cancel₀ _ e.ne'] at b
+      have z : (i:ℝ)+1 ≤ j := by exact_mod_cast (Finset.mem_range.mp hi : i+1≤j)
+      have z' := mul_le_mul_of_nonneg_left z c0.le
+      have w : 0 ≤ col*(j:ℝ) := by positivity
+      rw [abs_le]; constructor <;> linarith
+    _ = _ := by simp [pow_two]; ring
+
 theorem unbounded_prefix (a : Sample) (hf : Profile a.n f)
     (reg : Sweep.Regular (index a.u) a.M f) (j : ℕ) :
     |(OPAC038.weight j f : ℝ) - j*(scale (index a.u):ℝ)| ≤
-      (scale (index a.u):ℝ)*√(j:ℝ)*factor (index a.u) + (j:ℝ)^2 := by
+      (scale (index a.u):ℝ)*√(j:ℝ)*factor (index a.u) + col*(j:ℝ)^2 := by
   have nn : 0 ≤ factor (index a.u) := by unfold factor; positivity
   by_cases hz : j = 0
   · simp [hz,OPAC038.weight,OPAC038.total]
   by_cases h : j ≤ Tilt.width (index a.u)
-  · exact reg.estimates.abel _ (by omega) h
-  have l : a.n ≤ Tilt.width (index a.u) := a.S.banded.2
+  · exact (abs_sub_le _ _ _).trans (add_le_add
+      (reg.estimates.exactCenter _ (by omega) h) (mean_line (scale_pos _) j))
+  have l : a.n ≤ Tilt.width (index a.u) :=
+    (Nat.le_mul_of_pos_left _ col_pos).trans a.S.banded.2
   have b : a.n ≤ j := l.trans (le_of_not_ge h)
   have w : OPAC038.weight j f = a.n := by
     rw [← hf.2.2]
@@ -105,7 +153,9 @@ theorem unbounded_prefix (a : Sample) (hf : Profile a.n f)
     · nlinarith only [mul_le_mul_of_nonneg_left u (Nat.cast_nonneg (α:=ℝ) j),
         Nat.cast_nonneg (α:=ℝ) (OPAC038.weight j f)]
     · nlinarith only [v,jp,show 0 ≤ (j:ℝ)*scale (index a.u) by positivity]
-  exact r.trans (le_add_of_nonneg_left (by positivity))
+  have c1 := mul_le_mul_of_nonneg_right col_one (sq_nonneg (j:ℝ))
+  rw [one_mul] at c1
+  exact (r.trans c1).trans (le_add_of_nonneg_left (by positivity))
 
 theorem calibration (a : Sample) (hf : Profile a.n f)
     (reg : Sweep.Regular (index a.u) a.M f) :
@@ -145,12 +195,12 @@ theorem normalized_prefix (a : Sample) (hf : Profile a.n f)
       show 0 ≤ d*(j:ℝ) by positivity, sq_nonneg (d*(j:ℝ))]
   have b1 : d*Y a*(L*√(j:ℝ)*F) ≤ 5*(rt a.M)*(1+d*j) := by
     linarith only [mul_le_mul Lb sb (by positivity) (by positivity)]
-  have b2 : d*Y a*(j:ℝ)^2 ≤ (rt a.M)*(d*j)^2 := by
-    linarith only [mul_le_mul_of_nonneg_right h2 (by positivity : 0 ≤ d*(j:ℝ)^2)]
+  have b2 : d*Y a*(col*(j:ℝ)^2) ≤ (rt a.M)*(d*j)^2 := by
+    linarith only [mul_le_mul_of_nonneg_right (col_ratio a i) (by positivity : 0 ≤ d*(j:ℝ)^2)]
   have b3 : d*Y a*(j*|L-rt a.M/Saddle.alpha|) ≤ 10*(rt a.M)*(d*j) := by
     linarith only [mul_le_mul_of_nonneg_right (calibration a hf reg) (by positivity : 0 ≤ d*j)]
   have bb : |(OPAC038.weight j f:ℝ) - (j:ℝ)*(rt a.M/Saddle.alpha)| ≤
-       L*√(j:ℝ)*F + (j:ℝ)^2 + j*|L-rt a.M/Saddle.alpha| := by
+       L*√(j:ℝ)*F + col*(j:ℝ)^2 + j*|L-rt a.M/Saddle.alpha| := by
     rw [show (OPAC038.weight j f:ℝ) - (j:ℝ)*(rt a.M/Saddle.alpha) =
         ((OPAC038.weight j f:ℝ)-j*L) + j*(L-rt a.M/Saddle.alpha) by ring]
     refine (abs_add_le _ _).trans (add_le_add (unbounded_prefix a hf reg j) ?_)

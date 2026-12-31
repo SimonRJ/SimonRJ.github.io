@@ -12,6 +12,7 @@ variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : 
 
 namespace MovingSignData
 
+variable [Palette]
 variable (h : MovingSignData x q L j u v m f a b z w d)
 
 def rescaled (t s : ℝ) (p : Finset ℕ × Finset ℕ) (V : Fin 8 → ℝ)

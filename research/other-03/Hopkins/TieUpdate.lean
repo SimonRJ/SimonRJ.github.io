@@ -17,21 +17,21 @@ open scoped ComplexConjugate
 
 variable {ω : ℕ → ℝ}
 
-theorem bounded_update_at (h : BoundedX ω) (k : ℕ) (u : ℝ) :
-    BoundedX (Function.update ω k u) := by
+theorem bounded_update_at [Palette] (h : BoundedX ω) (k : ℕ) (u : ℝ) :
+    BoundedX (swapX ω k u) := by
   obtain ⟨C,hC⟩ := h
-  refine ⟨max C ‖expQuantile u / k‖,?_⟩
+  refine ⟨max C ‖movedX ω k u / k‖,?_⟩
   intro i
   by_cases hi : i = k
   · subst i
-    simp [exponentialX]
-  · simpa only [exponentialX,Function.update_of_ne hi] using
-      (hC i).trans (le_max_left C ‖expQuantile u / k‖)
+    simp [swap_self]
+  · simpa only [swap_other ω hi] using
+      (hC i).trans (le_max_left C ‖movedX ω k u / k‖)
 
-theorem phase_update_at (h : BoundedX ω) {k : ℕ} (hk : 0 < k) (u : ℝ)
+theorem phase_update_at [Palette] (h : BoundedX ω) {k : ℕ} (hk : 0 < k) (u : ℝ)
     {z : ℂ} (hz : ‖z‖ < 1) :
-    limitPhase (exponentialX (Function.update ω k u)) 1 z =
-    limitPhase (exponentialX ω) 1 z + (((expQuantile u - exponentialX ω k) / k : ℝ) : ℂ) * z^k := by
+    limitPhase (exponentialX (swapX ω k u)) 1 z =
+    limitPhase (exponentialX ω) 1 z + (((movedX ω k u - exponentialX ω k) / k : ℝ) : ℂ) * z^k := by
   obtain ⟨C,hC⟩ := h
   let a := limitCoeff (exponentialX ω) 1
   have hs : Summable (fun i => (a i : ℂ) * z ^ i) := by
@@ -47,31 +47,32 @@ theorem phase_update_at (h : BoundedX ω) {k : ℕ} (hk : 0 < k) (u : ℝ)
     have hp := Nat.one_le_cast (α := ℝ) |>.mpr (Nat.pos_of_ne_zero hi)
     rw [Real.norm_of_nonneg (by positivity)]
     exact one_div_le_one_div_of_le zero_lt_one hp |>.trans (by simp)
-  let d := (((expQuantile u - exponentialX ω k) / k : ℝ) : ℂ) * z^k
+  let d := (((movedX ω k u - exponentialX ω k) / k : ℝ) : ℂ) * z^k
   have hsum := hs.hasSum.add (hasSum_ite_eq k d)
   apply Eq.trans _ hsum.tsum_eq
   apply tsum_congr
   intro i
   by_cases hi : i = k
   · subst i
-    simp [a,d,limitCoeff,exponentialX,hk.ne']
+    simp [a,d,limitCoeff,swap_self,hk.ne']
     ring
-  · simp [a,hi,limitCoeff,exponentialX]
+  · simp [a,hi,limitCoeff,swap_other ω hi]
 
-theorem phase_update_germ (h : BoundedX ω) {k : ℕ} (hk : 0 < k) (u : ℝ)
+theorem phase_update_germ [Palette] (h : BoundedX ω) {k : ℕ} (hk : 0 < k) (u : ℝ)
     {z : ℂ} (hz : z ∈ Metric.ball (0:ℂ) 1) :
-    limitPhase (exponentialX (Function.update ω k u)) 1 =ᶠ[𝓝 z]
+    limitPhase (exponentialX (swapX ω k u)) 1 =ᶠ[𝓝 z]
       (fun w => limitPhase (exponentialX ω) 1 w +
-        (((expQuantile u - exponentialX ω k) / k : ℝ) : ℂ) * w^k) := by
+        (((movedX ω k u - exponentialX ω k) / k : ℝ) : ℂ) * w^k) := by
   filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
   exact phase_update_at h hk u (by simpa using hw)
 
-theorem countable_coefficient_preimage {S : Set ℝ} (hs : S.Countable) (x : ℝ)
+theorem countable_coefficient_preimage [Palette] {S : Set ℝ} (hs : S.Countable) (ω : ℕ → ℝ)
     {k : ℕ} (hk : 0 < k) :
-    {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ (expQuantile u - x) / k ∈ S}.Countable := by
-  apply Set.Countable.mono _ (countable_exp_preimage (hs.image (fun a => a * k + x)))
+    {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ (movedX ω k u - exponentialX ω k) / k ∈ S}.Countable := by
+  apply Set.Countable.mono _
+    (countable_moved_preimage ω k (hs.image (fun a => a * k + exponentialX ω k)))
   rintro u ⟨hu,he⟩
-  refine ⟨hu, (expQuantile u - x) / k, he, ?_⟩
+  refine ⟨hu, (movedX ω k u - exponentialX ω k) / k, he, ?_⟩
   simp only [div_mul_cancel₀ _ (Nat.cast_ne_zero (R := ℝ) |>.mpr hk.ne'), sub_add_cancel]
 
 theorem SimpleAt.transfer {g h : ℂ → ℂ} {q : ℕ} {z : ℂ} (ha : SimpleAt g q z)

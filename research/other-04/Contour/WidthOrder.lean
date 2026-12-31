@@ -20,20 +20,27 @@ open OPAC038 OPAC038.Torus OPAC038.Torus.Iterated OPAC038.Torus.Iterated.Fitted 
 open Shift Spin Tilt Tilt.Sweep WindowLaw
 
 private theorem sep_constant (a : Sample) :
-    (262144 : ℝ) ≤ (rt a.M)^((1:ℝ)/12) := by
+    262144*(col:ℝ)^2 ≤ (rt a.M)^((1:ℝ)/12) := by
   have mp : 0 < (rt a.M) := by
     exact rt_pos (by have := big_M a.S; omega)
-  have big := Saddle.large a.h a.S
-  have u := (pow_le_pow_left₀ (by norm_num) big 6).trans (Saddle.scale_power big mp)
-  apply le_of_pow_le_pow_left₀ (by decide : 4 ≠ 0) (by positivity)
-  rw [← Real.rpow_mul_natCast mp.le,show (1:ℝ)/12 * ↑(4:ℕ) = 1/3 by norm_num]
-  exact le_trans (by norm_num) u
+  have m : 1 ≤ rt a.M := by
+    exact_mod_cast rt_le (show 1 ≤ a.M by have := big_M a.S; omega)
+  have t := Saddle.col_T a.S
+  have c := col_one
+  have b : 262144*(col:ℝ)^2 ≤ Saddle.T a.M^2 := by
+    have := pow_le_pow_left₀ (by positivity) t 2
+    linarith only [this,sq_nonneg (col:ℝ)]
+  apply le_of_pow_le_pow_left₀ (by decide : 6 ≠ 0) (by positivity)
+  rw [← Real.rpow_mul_natCast mp.le,show (1:ℝ)/12 * ↑(6:ℕ) = 1/2 by norm_num]
+  refine (pow_le_pow_left₀ (by positivity) b 6).trans ?_
+  rw [← pow_mul]
+  exact (Shift.twelve a.h a.S).trans (Real.rpow_le_rpow_of_exponent_le m (by norm_num))
 
-private theorem sep_arith {M n : ℝ} (mp : 0 < M) (np : 0 ≤ n)
-    (ns : n ≤ √M) (c : (262144:ℝ) ≤ M^((1:ℝ)/12)) :
-    (M^((1:ℝ)/24))^2 * (n^2/(M^3/262144)) ≤ (M^(-(2:ℝ)/3))^2 * (n/M) := by
+private theorem sep_arith {M n K : ℝ} (mp : 0 < M) (np : 0 ≤ n) (kp : 0 < K)
+    (ns : n ≤ √M) (c : K ≤ M^((1:ℝ)/12)) :
+    (M^((1:ℝ)/24))^2 * (n^2/(M^3/K)) ≤ (M^(-(2:ℝ)/3))^2 * (n/M) := by
   rw [Real.sqrt_eq_rpow] at ns
-  have hr : (M^((1:ℝ)/24))^2 * (262144 * n) ≤ (M^(-(2:ℝ)/3))^2 * M^2 := by
+  have hr : (M^((1:ℝ)/24))^2 * (K * n) ≤ (M^(-(2:ℝ)/3))^2 * M^2 := by
     refine (mul_le_mul_of_nonneg_left (mul_le_mul c ns np (by positivity))
       (sq_nonneg (M^((1:ℝ)/24)))).trans_eq ?_
     rw [← Real.rpow_mul_natCast mp.le,← Real.rpow_mul_natCast mp.le,
@@ -41,12 +48,18 @@ private theorem sep_arith {M n : ℝ} (mp : 0 < M) (np : 0 ≤ n)
     congr 1
     norm_num
   calc
-    _ = ((M^((1:ℝ)/24))^2 * (262144 * n)) * (n/M^3) := by field_simp; ring
+    _ = ((M^((1:ℝ)/24))^2 * (K * n)) * (n/M^3) := by field_simp; ring
     _ ≤ ((M^(-(2:ℝ)/3))^2 * M^2) * (n/M^3) :=
       mul_le_mul_of_nonneg_right hr (by positivity)
     _ = _ := by field_simp; ring
 
 variable {a : Sample} {f : ℕ → ℕ}
+
+theorem topMoment_floor (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f) :
+    (rt a.M)^3/(262144*(col:ℝ)^2) ≤ topMoment a f := by
+  have cp : (0:ℝ) < (col:ℝ)^2 := pow_pos (by exact_mod_cast col_pos) 2
+  rw [← div_div,div_le_iff₀ cp,mul_comm]
+  exact (topMoment_bounds hf reg).1
 
 theorem topTurns_separation (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f)
     (bd : Cap (WindowLaw.rank a.row) a.M) (i : Fin a.tail.length) :
@@ -77,9 +90,9 @@ theorem topTurns_separation (hf : Profile a.n f) (reg : Sweep.Regular (index a.u
   apply le_of_sq_le_sq _ (mul_nonneg dp sp)
   rw [mul_pow,mul_pow,topTau,div_pow,Real.sq_sqrt mh.le]
   refine (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_left
-    (sq_nonneg (N a:ℝ)) (by positivity) (topMoment_bounds hf reg).1)
+    (sq_nonneg (N a:ℝ)) (by have := col_pos; positivity) (topMoment_floor hf reg))
     (sq_nonneg _)).trans ?_
-  exact (sep_arith mp (by positivity) ns (sep_constant a)).trans
+  exact (sep_arith mp (by positivity) (by have := col_pos; positivity) ns (sep_constant a)).trans
     (mul_le_mul (pow_le_pow_left₀ (by positivity) dz 2) ss (by positivity) (sq_nonneg _))
 
 theorem topTurns_le_later (hf : Profile a.n f) (reg : Sweep.Regular (index a.u) a.M f)

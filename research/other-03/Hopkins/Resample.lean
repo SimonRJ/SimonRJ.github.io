@@ -83,9 +83,20 @@ theorem ae_of_resample_at (k : ℕ) {E : Set (ℕ → ℝ)} (hE : MeasurableSet 
   rw [ae_iff]
   simpa only [_root_.not_imp, not_not] using hω.measure_zero volume
 
-theorem ae_of_resample {E : Set (ℕ → ℝ)} (hE : MeasurableSet E)
-    (h : ∀ᵐ ω ∂model, {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ Function.update ω 1 u ∈ E}.Countable) :
+theorem ae_of_swap [Palette] (k : ℕ) {E : Set (ℕ → ℝ)} (hE : MeasurableSet E)
+    (h : ∀ᵐ ω ∂model, {u : ℝ | u ∈ Ioc (0:ℝ) 1 ∧ swapX ω k u ∈ E}.Countable) :
     ∀ᵐ ω ∂model, ω ∉ E :=
-  ae_of_resample_at 1 hE h
+  ae_of_resample_at (pal*k) hE h
+
+theorem countable_moved_preimage [Palette] (ω : ℕ → ℝ) (k : ℕ) {S : Set ℝ} (hs : S.Countable) :
+    {u : ℝ | u ∈ Set.Ioc (0:ℝ) 1 ∧ movedX ω k u ∈ S}.Countable := by
+  refine (countable_exp_preimage (hs.image
+    fun x => (x - exponentialX ω k)*pal + baseX ω (pal*k))).mono ?_
+  rintro u ⟨hu,he⟩
+  refine ⟨hu,_,he,?_⟩
+  have := pal_real.ne'
+  rw [moved_eq]
+  field_simp
+  ring
 
 end Hopkins

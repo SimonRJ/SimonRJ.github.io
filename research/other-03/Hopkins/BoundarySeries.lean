@@ -6,7 +6,7 @@ import Hopkins.BlockConcentration
 namespace Hopkins
 open MeasureTheory Filter Topology Set Metric
 
-theorem model_block_control : ∀ᵐ ω ∂model, BlockControl ω := by
+theorem model_block_control [Palette] : ∀ᵐ ω ∂model, BlockControl ω := by
   let bad (j : ℕ) (z : ℂ) :=
     {ω | 1 / ((2^j : ℕ) : ℝ) < ‖randomBlock ω (2^j) z‖}
   let B (j : ℕ) := ⋃ z ∈ blockMesh (2^j), bad j z
@@ -39,7 +39,7 @@ theorem model_block_control : ∀ᵐ ω ∂model, BlockControl ω := by
     fun z hz => le_of_not_gt fun hb => hj (Set.mem_iUnion₂.mpr ⟨z,hz,hb⟩)
   simpa only [Nat.cast_pow,Nat.cast_ofNat] using hc wall
 
-theorem model_boundary_continuous :
+theorem model_boundary_continuous [Palette] :
     ∀ᵐ ω ∂model, ContinuousOn (boundarySeries ω) (closedBall 0 1) ∧
       ∀ z, ‖z‖ < 1 → boundarySeries ω z = limitPhase (exponentialX ω) 1 z := by
   filter_upwards [model_block_control,ae_boundedX] with ω hb hx

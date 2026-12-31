@@ -45,7 +45,9 @@ def gap_range (M : ℕ) (t : ℝ) : Prop :=
   0 < t ∧ 1 ≤ 8*t^3*(rt M)^2 ∧ t^3*rt M ≤ 8
 
 theorem cutoffs (S : Sampling d n M) (c : cutoff_range M K) :
-    reach d ≤ K ∧ 1000*K ≤ scale d := by
+    reach d ≤ K ∧ 1000*K ≤ scale d ∧ 1000*(col*K) ≤ scale d := by
+  suffices h : reach d ≤ K ∧ 1000*(col*K) ≤ scale d from
+    ⟨h.1,(Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left _ col_pos)).trans h.2,h.2⟩
   obtain ⟨a,b⟩ := size_bracket S
   have hd := S.big
   constructor
@@ -55,11 +57,12 @@ theorem cutoffs (S : Sampling d n M) (c : cutoff_range M K) :
     rw [← pow_mul,← pow_mul]
     exact Nat.pow_le_pow_right (by decide) (by omega)
   · apply le_of_pow_le_pow_left₀ (by decide : 10 ≠ 0) (Nat.zero_le _)
-    rw [mul_pow]
-    refine le_trans (Nat.mul_le_mul (Nat.pow_le_pow_left
-      (by decide : 1000 ≤ 2^10) 10) (c.2.trans (Nat.pow_le_pow_left b 9))) ?_
+    rw [mul_pow,mul_pow]
+    refine le_trans (Nat.mul_le_mul (Nat.pow_le_pow_left (by decide : 1000 ≤ 2^10) 10)
+      (Nat.mul_le_mul (Nat.pow_le_pow_left S.col_le 10)
+        (c.2.trans (Nat.pow_le_pow_left b 9)))) ?_
     refine le_trans ?_ (Nat.pow_le_pow_left (scale_low d) 10)
-    rw [← pow_mul,← pow_mul,← pow_add,← pow_mul]
+    rw [← pow_mul,← pow_mul,← pow_mul,← pow_add,← pow_add,← pow_mul]
     exact Nat.pow_le_pow_right (by decide) (by omega)
 
 theorem radial (S : Sampling d n M) (c : gap_range M t) : gaps d t := by

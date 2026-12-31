@@ -37,6 +37,33 @@ theorem initial (h : threshold ≤ u) : onset ≤ u := h
 theorem large (h : threshold ≤ u) (S : Sampling (index u) n M) :
     (10000:ℝ)^3 ≤ T M := (log_large h S).1
 
+theorem index_T (S : Sampling (index u) n M) : (index u:ℝ) ≤ T M := by
+  let j := 8*index u-3
+  have b : (2:ℝ)^j ≤ rt M :=
+    (show (2:ℝ)^j ≤ M by exact_mod_cast (size_bracket S).1).trans (rt_low M)
+  have c : 2*(index u:ℝ) ≤ j := by
+    have := S.big
+    exact_mod_cast (show 2*index u ≤ j by unfold j;omega)
+  have m := log_le_log (by positivity) b
+  rw [log_pow] at m
+  have a := log_le_sub_one_of_pos (by norm_num : (0:ℝ) < (2:ℝ)⁻¹)
+  rw [log_inv] at a
+  unfold T
+  linarith only [m,c,mul_le_mul_of_nonneg_left a (Nat.cast_nonneg (α:=ℝ) j)]
+
+/-- The number of colours is small against the logarithm of the scale. -/
+theorem col_T (S : Sampling (index u) n M) : 4096*(col:ℝ) ≤ T M :=
+  (show 4096*(col:ℝ) ≤ index u by exact_mod_cast col_wide S.wide).trans (index_T S)
+
+theorem col_cube (S : Sampling (index u) n M) : 1024*(col:ℝ) ≤ cube M := by
+  have c := col_one
+  have a : (1024*(col:ℝ))^4 ≤ T M :=
+    (show (1024*(col:ℝ))^4 ≤ index u by exact_mod_cast S.wide).trans (index_T S)
+  have t : 0 < T M := lt_of_lt_of_le (by positivity) a
+  apply le_of_pow_le_pow_left₀ (by decide : 3 ≠ 0) (by unfold cube; positivity)
+  rw [cube,← rpow_mul_natCast t.le,show (1:ℝ)/3 * ↑(3:ℕ) = 1 by norm_num,rpow_one]
+  exact (pow_le_pow_right₀ (by linarith only [c]) (by decide)).trans a
+
 theorem cube_fine (h : threshold ≤ u) (S : Sampling (index u) n M) :
     1/thin ≤ cube M := by
   have p := thin_pos
@@ -250,7 +277,7 @@ theorem stretch (m : 0 < M) (p : 1 ≤ l) (room : 192*((L:ℝ)+1) ≤ T M) :
   stretch_by 64 m p (by linarith only [room])
 
 theorem first_margin (h : threshold ≤ u) (S : Sampling (index u) n M) (p : 1 ≤ L) :
-    100 ≤ delta M L 1 * startBlock M * √(rt M) := by
+    100*(col:ℝ) ≤ delta M L 1 * startBlock M * √(rt M) := by
   have big := big_M S
   have m : (1:ℝ) ≤ rt M := by exact_mod_cast rt_le (show 1 ≤ M by omega)
   have mp : 0 < rt M := by linarith
@@ -264,7 +291,9 @@ theorem first_margin (h : threshold ≤ u) (S : Sampling (index u) n M) (p : 1 �
   rw [← sq,sq_sqrt mp.le] at e
   have w := mul_le_mul_of_nonneg_left e (radius_pos (L:=L) (by omega : 0 < M) le_rfl).le
   apply le_of_mul_le_mul_right _ (by positivity : 0 < T M ^ 5)
-  linarith only [a,v,w]
+  have c := mul_le_mul_of_nonneg_right (col_T S) (pow_pos pt 5).le
+  have s := scale_power (large h S) mp
+  linarith only [v,w,c,s,mul_nonneg (Nat.cast_nonneg (α:=ℝ) col) (pow_pos pt 5).le]
 
 end Saddle
 
@@ -485,13 +514,21 @@ theorem initial_step (h : threshold ≤ u) (S : Sampling (index u) n M) :
   exact_mod_cast (show 100*(second M:ℝ) ≤ startBlock M by linarith only [big,v,d,e])
 
 theorem height_cap (h : threshold ≤ u) (S : Sampling (index u) n M) (p : 1 ≤ L) :
-    2*(height M L 1 (startBlock M) (second M) + startBlock M) ≤ M*M.sqrt := by
+    col*(2*(height M L 1 (startBlock M) (second M) + startBlock M)) ≤ M*M.sqrt := by
   let H := rawHeight M L 1 (startBlock M) (second M)
   have st := initial_step h S
   have g : 8 ≤ H := raw_large st le_rfl p
   have v := mul_le_mul_of_nonneg_left (first_margin h S p) (by linarith : 0 ≤ H)
   have q := mul_le_mul_of_nonneg_right (raw_bounds st le_rfl L).2 (Real.sqrt_nonneg (rt M))
-  have w : 100*H ≤ rt M*√(rt M) := by unfold H at *;linarith only [v,q]
+  have cp := col_one
+  have w : 100*(col*H) ≤ rt M*√(rt M) := by unfold H at *;linarith only [v,q]
+  have cs : (col:ℝ) ≤ M.sqrt := by
+    have c1 : col ≤ M.sqrt := by
+      rw [Nat.le_sqrt]
+      refine (Nat.mul_le_mul S.col_le S.col_le).trans ?_
+      rw [← pow_add]
+      exact (Nat.pow_le_pow_right (by decide) (by have := S.big; omega)).trans (size_bracket S).1
+    exact_mod_cast c1
   have big := big_M S
   have sm : 8 ≤ M.sqrt := Nat.le_sqrt.mpr (by omega)
   have sl : √(rt M) ≤ (M.sqrt:ℝ)+1 := by
@@ -505,11 +542,19 @@ theorem height_cap (h : threshold ≤ u) (S : Sampling (index u) n M) (p : 1 ≤
   have c := (abs_le.mp (rounded st le_rfl p).2).2
   have x : (8:ℝ) ≤ M.sqrt := by exact_mod_cast sm
   have y : (startBlock M:ℝ) ≤ M := by exact_mod_cast rr
+  have y1 : (startBlock M:ℝ) ≤ M.sqrt := by
+    exact_mod_cast Nat.le_sqrt.mpr ((sq (startBlock M)).symm.le.trans st.nat)
+  have y2 : (col:ℝ)*startBlock M ≤ M :=
+    (mul_le_mul cs y1 (Nat.cast_nonneg _) (Nat.cast_nonneg _)).trans
+      (by exact_mod_cast Nat.sqrt_le M)
   have m : (100:ℝ) ≤ M := by exact_mod_cast (show 100 ≤ M by omega)
   have k := mul_le_mul (rt_high M) sl (Real.sqrt_nonneg _) (by positivity)
-  have a : 2*((height M L 1 (startBlock M) (second M):ℝ)+startBlock M) ≤ M*(M.sqrt:ℝ) := by
+  have c' := mul_le_mul_of_nonneg_left c (by linarith only [cp] : (0:ℝ) ≤ col)
+  have a : col*(2*((height M L 1 (startBlock M) (second M):ℝ)+startBlock M)) ≤ M*(M.sqrt:ℝ) := by
     unfold H at w
-    nlinarith only [w,c,y,m,k,x,mul_le_mul_of_nonneg_left x (Nat.cast_nonneg (α:=ℝ) M),
+    unfold H at c'
+    have c2 : (col:ℝ) ≤ M := cs.trans (by exact_mod_cast Nat.sqrt_le_self M)
+    linarith only [w,c',y2,c2,k,m,x,mul_le_mul_of_nonneg_left x (Nat.cast_nonneg (α:=ℝ) M),
       mul_le_mul_of_nonneg_right m (Nat.cast_nonneg (α:=ℝ) M.sqrt)]
   exact_mod_cast a
 

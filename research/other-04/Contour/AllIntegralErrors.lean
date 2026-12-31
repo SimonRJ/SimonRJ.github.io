@@ -31,7 +31,7 @@ theorem actual_errors {η : ℝ} (hp : 0 < η) (hη : η ≤ 1/2000) :
         ∃ pieces : Pieces a, let X := contourMass p s pieces
         0 < X ∧ |(A a.n a.row f:ℝ) - X| ≤ 31*η*X ∧
         |(B a.n a.row f:ℝ) - (rank a.row:ℝ)^2*(A a.n a.row f:ℝ)| ≤
-          10*η*√(a.n:ℝ)*X := by
+          10*η*√((col:ℝ)*a.n)*X := by
   have le : η ≤ 1 := hη.trans (by norm_num)
   obtain ⟨C,hc,m,H⟩ := equation29_uniform
   obtain ⟨k,G⟩ := shrink_uniform rad (by linarith only [rad_low]) hp le
@@ -69,10 +69,10 @@ theorem actual_errors {η : ℝ} (hp : 0 < η) (hη : η ≤ 1/2000) :
     rw [←abs_of_pos hd,←abs_mul,abs_of_pos hd,mul_sub,mul_div_cancel₀ _ hd.ne',
       mul_left_comm D (31*η),mul_div_cancel₀ _ hd.ne']
     exact hA
-  · change |(B a.n a.row f:ℝ) - (rank a.row:ℝ)^2*(A a.n a.row f:ℝ)| ≤ 10*η*√(a.n:ℝ)*(X/D)
+  · change |(B a.n a.row f:ℝ) - (rank a.row:ℝ)^2*(A a.n a.row f:ℝ)| ≤ 10*η*√((col:ℝ)*a.n)*(X/D)
     apply le_of_mul_le_mul_left _ hd
     rw [←abs_of_pos hd,←abs_mul,abs_of_pos hd,mul_sub,mul_left_comm D ((rank a.row:ℝ)^2),
-      mul_left_comm D (10*η*√(a.n:ℝ)),mul_div_cancel₀ _ hd.ne']
+      mul_left_comm D (10*η*√((col:ℝ)*a.n)),mul_div_cancel₀ _ hd.ne']
     exact hB
 
 theorem small_errors (ε : ℝ) (hε : 0 < ε) :
@@ -80,7 +80,7 @@ theorem small_errors (ε : ℝ) (hε : 0 < ε) :
       Sweep.Regular (index a.u) a.M f → ∃ X : ℝ, 0 < X ∧
         |(A a.n a.row f:ℝ) - X| ≤ ε*X ∧
         |(B a.n a.row f:ℝ) - (rank a.row:ℝ)^2*(A a.n a.row f:ℝ)| ≤
-          ε*√(a.n:ℝ)*X := by
+          ε*√((col:ℝ)*a.n)*X := by
   let η := min (ε/31) (1/2000)
   have hp : 0 < η := by unfold η;positivity
   have hη : η ≤ 1/2000 := min_le_right _ _

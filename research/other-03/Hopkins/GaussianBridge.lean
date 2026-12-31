@@ -48,7 +48,7 @@ theorem PeakWitness.gaussian_direction {g : ℂ → ℂ} {q u : ℝ} {z : ℂ}
 
 /-- The positive exponential and rank factors restored, using the actual
 rounded lengths and the finite column phase. -/
-theorem column_gaussian_scale (q L j n : ℕ) (f : ℕ → ℕ) (z w : ℂ)
+theorem column_gaussian_scale [Palette] (q L j n : ℕ) (f : ℕ → ℕ) (z w : ℂ)
     (hg : DifferentiableOn ℂ (columnPhase f (paperRank q L j n : ℝ)) (Metric.ball 0 1))
     {u v : ℝ}
     (hz : PeakWitness (columnPhase f (paperRank q L j n : ℝ))

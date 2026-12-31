@@ -37,8 +37,8 @@ theorem adjusted_expand (s : Solution a f R) (K : ℝ) :
 
 theorem restored_band (reg : Sweep.Regular (index a.u) a.M f)
     (high : p.highActual U x ≤ exp (p.frameCost U x -
-      (p.distant U x:ℝ)*rt a.M/(112589990684262400*N a))*p.highReference U x)
-    (price : p.frameCost U x - (p.distant U x:ℝ)*rt a.M/(112589990684262400*N a) - p.liveGain U x ≤
+      (p.distant U x:ℝ)*rt a.M/(112589990684262400*(col:ℝ)^4*N a))*p.highReference U x)
+    (price : p.frameCost U x - (p.distant U x:ℝ)*rt a.M/(112589990684262400*(col:ℝ)^4*N a) - p.liveGain U x ≤
         -(10^9*lam)*Iterated.price (a:=a) ((p.safe.widths.geom U).deleted x) -
           p.liveGain U x/2 - p.liveReserve U x K) :
     p.bandActual U x ≤

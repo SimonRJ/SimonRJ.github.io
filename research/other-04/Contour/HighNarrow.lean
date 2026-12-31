@@ -24,7 +24,7 @@ theorem narrow_charge_far (h : Saddle.threshold ≤ u) (S : Sampling (index u) n
     touched M p.X p.s p.a p.I *
       bandProduct (index u) (standard M) f p.X (liftShift p.s) (liftShift p.a) (rescale p.s p.A) ≤
       exp (-((p.m:ℝ)*Saddle.startBlock M*H^2)/10737418240 -
-        (farSet M p.X p.I).card*(rt M)/(274877906944*Saddle.startBlock M) + 1/(rt M)) *
+        (farSet M p.X p.I).card*(rt M)/(274877906944*(col:ℝ)^2*Saddle.startBlock M) + 1/(rt M)) *
       bandProduct (index u) (standard M) f (Outlier.replace p.X p.I)
         (liftShift p.t) (liftShift p.b) (rescale p.t p.B) := by
   have mv := p.mv
@@ -75,7 +75,7 @@ theorem fitted_narrow_far (h : Saddle.threshold ≤ u) (S : Sampling (index u) n
     p.actual (index u) f x ≤
       exp (-((p.m:ℝ)*Saddle.startBlock M*H^2)/10737418240 +
         1/(rt M) + p.m*Saddle.startBlock M*H -
-        (farSet M p.X p.I).card*(rt M)/(274877906944*Saddle.startBlock M)) * p.reference (index u) f x :=
+        (farSet M p.X p.I).card*(rt M)/(274877906944*(col:ℝ)^2*Saddle.startBlock M)) * p.reference (index u) f x :=
   charged_transfer_with_gain p _ (narrow_charge_far h S hf e.estimates large size p U w eX eI)
     (degree_payment h S g B hf e.estimates (by linarith) p.mv)
 

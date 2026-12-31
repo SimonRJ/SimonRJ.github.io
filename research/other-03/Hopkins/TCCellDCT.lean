@@ -17,6 +17,7 @@ variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {q L j : 
   {V : Fin 8 → ℝ} {p : Finset ℕ × Finset ℕ}
 
 namespace MovingSignData
+variable [Palette]
 variable (h : MovingSignData x q L j u v m f a b z w d)
 
 def cellExtension (t s ε : ℝ) (p : Finset ℕ × Finset ℕ) (V : Fin 8 → ℝ) (i : ℕ) :=
@@ -95,7 +96,7 @@ theorem cell_norm_bound (he : TCSeparated t s ε) (hV : ∀ k, 0 < V k)
 
 end MovingSignData
 
-theorem local_estimate_of_cells (hcell : CellEstimates) : LocalTailEstimate := by
+theorem local_estimate_of_cells [Palette] (hcell : CellEstimates) : LocalTailEstimate := by
   intro q hq L hL j hj x u v m hm f hf hl a b z w d h t s ρ R D δ
     ht hs ht' hs' ha hb hρ hρ' hR hD hδ hc
   obtain ⟨ε,V,p₀,g,he,hV,hp₀,_,hg,hg',hp⟩ := hcell q hq L hL j hj x u v m hm f hf hl
@@ -116,7 +117,7 @@ theorem local_estimate_of_cells (hcell : CellEstimates) : LocalTailEstimate := b
     have hu := h.cell_integral_limit he hV hr hi (hp p hp').1 ((hp p hp').2.1 hunbal)
     simpa only [Pi.zero_apply, integral_zero] using hu
 
-theorem tail_estimate_of_cells (hcell : CellEstimates) : TailEstimate :=
+theorem tail_estimate_of_cells [Palette] (hcell : CellEstimates) : TailEstimate :=
   tail_estimate_of_local (local_estimate_of_cells hcell)
 
 end Hopkins

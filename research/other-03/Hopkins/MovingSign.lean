@@ -31,9 +31,9 @@ theorem signed_multiplier_real (A : ℕ → ℝ) (g : ℂ → ℂ) (p q : ℝ)
 
 variable {x : ℕ → ℝ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}
 
-theorem moving_signed_multiplier {q j L : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
+theorem moving_signed_multiplier [Palette] {q j L : ℕ} (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     {u v : ℝ} (h : PairAt x q j u v) (hs : chebU u (L-1) * chebCube v (L-3) ≠ 0)
-    (hm : StrictMono m) (hf : ProfileLimit (rootScale OPAC038.Limit.alpha) x m f) :
+    (hm : StrictMono m) (hf : ProfileLimit (stretch OPAC038.Limit.alpha) x m f) :
     ∃ (a b : ℂ) (z w : ℕ → ℂ) (d : ℝ), MovingSignData x q L j u v m f a b z w d := by
   obtain ⟨a,b,ha,hb,hne,d,hd,he,ht⟩ := pairAt_signed_multiplier hq hL hj h hs
   have hq' : 0 < (q:ℝ) := Nat.cast_pos.mpr hq

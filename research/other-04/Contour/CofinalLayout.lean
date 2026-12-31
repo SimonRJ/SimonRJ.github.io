@@ -62,7 +62,7 @@ structure Plan (M : ℕ) where
   sorted : (expand rest).Pairwise (· ≥ ·)
   next : 1 < H
   later : ∀ i ∈ expand rest, 1 < i ∧ i < H
-  high : 2*(H+2^k) ≤ M*M.sqrt
+  high : col*(2*(H+2^k)) ≤ M*M.sqrt
   upper : lengthOf k b rest * lengthOf k b rest ≤ M
 
 def Plan.row (P : Plan M) (x y : ℕ) := Fit.shape (2^P.k) P.b x y (expand P.rest)
@@ -80,9 +80,7 @@ theorem sum_cap (l : List ℕ) (H : ℕ) (h : ∀ i ∈ l, 1 < i ∧ i < H) :
 
 theorem room (S : Sampling d n M) (P : Plan M) :
     (expand P.rest).sum+1+P.b*P.H+P.b*(2^P.k-1)+2^P.k*(P.H+2^P.k) ≤ n := by
-  have tall : 4 ≤ M := by have := S.large; unfold threshold PartitionTail.slack at this;omega
   have sn := S.lowerSquare
-  have v := Nat.mul_le_mul_right M tall
   have len : lengthOf P.k P.b P.rest ≤ M.sqrt := Nat.le_sqrt.mpr P.upper
   have b := (Nat.mul_le_mul len P.high).trans
     (show M.sqrt*(M*M.sqrt) ≤ M*M by
@@ -91,7 +89,16 @@ theorem room (S : Sampling d n M) (P : Plan M) :
   have c := Nat.mul_le_mul_left P.b (show 2^P.k-1 ≤ 2^P.k from Nat.sub_le _ _)
   have q := sum_cap _ _ P.later
   unfold lengthOf at b
-  nlinarith only [sn,v,b,c,q,Nat.zero_le ((expand P.rest).length * 2^P.k),tall]
+  have k : 0 < 2^P.k := by positivity
+  have w : (expand P.rest).sum+1+P.b*P.H+P.b*(2^P.k-1)+2^P.k*(P.H+2^P.k) ≤
+      (2^P.k+P.b+(expand P.rest).length)*(2*(P.H+2^P.k)) := by
+    nlinarith only [c,q,Nat.zero_le ((expand P.rest).length * 2^P.k),
+      Nat.mul_pos k k,Nat.zero_le (2^P.k*P.H),Nat.zero_le (P.b*P.H),
+      Nat.zero_le (P.b*2^P.k),Nat.zero_le ((expand P.rest).length * P.H)]
+  apply Nat.le_of_mul_le_mul_left _ col_pos
+  refine (Nat.mul_le_mul_left col w).trans (le_trans ?_ sn)
+  rw [Nat.mul_left_comm]
+  exact b
 
 structure Built (n : ℕ) (P : Plan M) (x y : ℕ) : Prop where
   adjustment : P.H ≤ y ∧ y < P.H+2^P.k

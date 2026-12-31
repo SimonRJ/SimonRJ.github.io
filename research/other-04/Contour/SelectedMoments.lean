@@ -39,21 +39,8 @@ theorem outside (g : Estimates d f) (k : ℕ) (h : cutoff d < k) : f k = 0 := by
   rw [← e]
   exact_mod_cast h
 
-theorem degree (S : Sampling d n M) (hf : Profile n f) (g : Estimates d f) :
-    |(n:ℝ) - scale d * partialMean (scale d) (cutoff d)| ≤ error d := by
-  obtain ⟨a,b⟩ := range_cut S.big
-  have w : weight (cutoff d) f = n := by
-    have eq := hf.2.2
-    unfold weight at *
-    rcases le_total n (cutoff d) with hn|hn
-    · rw [Divisor.extend _ hn (by intro i hi;rw [hf.2.1 i hi,mul_zero])]
-      exact eq
-    · rw [Divisor.extend _ hn (by intro i hi;rw [outside g i hi,mul_zero])] at eq
-      exact eq
-  simpa only [w] using g.exactCenter (cutoff d) a b
-
 def diff (L : ℕ) (f : ℕ → ℕ) (i : ℕ) :=
-  ((i:ℝ)+1)*f (i+1) - L*center (((i:ℝ)+1)/L)
+  ((i:ℝ)+1)*f (i+1) - L*center (col*(((i:ℝ)+1)/L))
 
 theorem envelope_prefix (hd : 64 ≤ d) (g : Estimates d f) {j : ℕ}
     (hj : j ≤ cutoff d) :
@@ -62,7 +49,7 @@ theorem envelope_prefix (hd : 64 ≤ d) (g : Estimates d f) {j : ℕ}
   by_cases h : j = 0
   · simp [h];unfold error; positivity
   have a := g.exactCenter j (by omega) (hj.trans (range_cut hd).2)
-  rw [weight_eq,partialMean,Finset.mul_sum,← Finset.sum_sub_distrib] at a
+  rw [weight_eq,colMean,Finset.mul_sum,← Finset.sum_sub_distrib] at a
   exact a.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
     (Real.sqrt_le_sqrt (by exact_mod_cast hj)) (by positivity)) nn)
 
@@ -91,7 +78,7 @@ def empirical (m T : ℕ) (f : ℕ → ℕ) :=
   ∑ i ∈ Finset.range T, ((i:ℝ)+1)^(m+1)*f (i+1)
 
 def expected (m T L : ℕ) :=
-  ∑ i ∈ Finset.range T, ((i:ℝ)+1)^m * ((L:ℝ)*center (((i:ℝ)+1)/L))
+  ∑ i ∈ Finset.range T, ((i:ℝ)+1)^m * ((L:ℝ)*center (col*(((i:ℝ)+1)/L)))
 
 theorem power (m : ℕ) (hd : 64 ≤ d) (g : Estimates d f) :
     |empirical m (cutoff d) f - expected m (cutoff d) (scale d)| ≤
@@ -119,12 +106,6 @@ theorem second (hd : 64 ≤ d) (g : Estimates d f) :
     |empirical 1 (cutoff d) f - expected 1 (cutoff d) (scale d)| ≤
       2*(cutoff d:ℝ)*error d := by simpa only [pow_one] using power 1 hd g
 
-/-- The degree scale is governed by a deterministic finite sum. -/
-theorem calibrated (S : Sampling d n M) (hf : Profile n f) (g : Estimates d f) :
-    |(rt M)^2 - scale d*partialMean (scale d) (cutoff d)| ≤ error d := by
-  rw [S.root]
-  exact degree S hf g
-
 end Moments
 
 namespace Moments
@@ -147,12 +128,7 @@ theorem low_mass (hd : 64 ≤ d) (g : Estimates d f) {j : ℕ}
     rw [Real.sqrt_sq (by positivity)] at v
     unfold factor
     linarith
-  have m : partialMean (scale d) j ≤ (j:ℝ) := by
-    have z : 0 < scale d := scale_pos d
-    unfold partialMean
-    apply le_trans (b:=∑ _ ∈ Finset.range j, (1:ℝ))
-    · exact Finset.sum_le_sum (fun i _ => (center_bounds (by positivity)).2)
-    simp
+  have m : colMean (scale d) j ≤ (j:ℝ) := colMean_le (scale_pos d) j
   have b := mul_le_mul_of_nonneg_left a
     (show (0:ℝ) ≤ scale d * √(j:ℝ) by positivity)
   rw [mul_assoc (scale d:ℝ) (√(j:ℝ)) (√(j:ℝ)),Real.mul_self_sqrt (by positivity)] at b
@@ -239,8 +215,8 @@ theorem decay {u : ℝ} (h : 0 < u) {m : ℕ} (hm : m ≤ 3) :
   rw [show -(u/4) = u/4 + (-u/2) by ring,exp_add]
   linarith only [w]
 
-theorem expected_upper (T : ℕ) (hL : 0 < L) {m : ℕ} (hm : m ≤ 3) :
-    expected m T L ≤ 8*12^m*(L:ℝ)^(m+2) := by
+theorem single_upper (T : ℕ) (hL : 0 < L) {m : ℕ} (hm : m ≤ 3) :
+    (∑ i ∈ Finset.range T, ((i:ℝ)+1)^m * ((L:ℝ)*center (((i:ℝ)+1)/L))) ≤ 8*12^m*(L:ℝ)^(m+2) := by
   have hp : (0:ℝ) < L := by positivity
   let c := (L:ℝ)^(m+1)*(2*12^m)
   have y : 0 ≤ c := by unfold c; positivity
@@ -273,48 +249,86 @@ theorem expected_upper (T : ℕ) (hL : 0 < L) {m : ℕ} (hm : m ≤ 3) :
     _ ≤ c*(4*L) := by rw [← Finset.mul_sum];exact mul_le_mul_of_nonneg_left a y
     _ = _ := by unfold c; rw [pow_add,pow_succ];ring
 
+theorem expected_upper (T : ℕ) (hL : 0 < L) (w : col ∣ L) {m : ℕ} (hm : m ≤ 3) :
+    (col:ℝ)^(m+1) * expected m T L ≤ 8*12^m*(L:ℝ)^(m+2) := by
+  obtain ⟨K,rfl⟩ := w
+  have cp : (0:ℝ) < col := by exact_mod_cast col_pos
+  have kp : 0 < K := Nat.pos_of_mul_pos_left hL
+  have kr : (0:ℝ) < K := by exact_mod_cast kp
+  have e : expected m T (col*K) = col * ∑ i ∈ Finset.range T,
+      ((i:ℝ)+1)^m * ((K:ℝ)*center (((i:ℝ)+1)/K)) := by
+    unfold expected
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [show (col:ℝ)*(((i:ℝ)+1)/((col*K:ℕ):ℝ)) = ((i:ℝ)+1)/K by push_cast; field_simp; ring]
+    push_cast
+    ring
+  rw [e]
+  have a := mul_le_mul_of_nonneg_left (single_upper T kp hm) (pow_pos cp (m+2)).le
+  push_cast
+  rw [mul_pow]
+  refine le_trans (le_of_eq ?_) (a.trans (le_of_eq ?_)) <;> ring
+
 theorem moment_bound (hd : 64 ≤ d) (g : Estimates d f) {m : ℕ} (hm : m ≤ 3) :
-    empirical m (cutoff d) f ≤ (8*12^m+2)*(scale d:ℝ)^(m+2) := by
+    (col:ℝ)^(m+1) * empirical m (cutoff d) f ≤ (8*12^m+2)*(scale d:ℝ)^(m+2) := by
   have a := relative hd g hm
-  have v := (le_mul_of_one_le_left (abs_nonneg _) (one_le_pow₀ (by norm_num : (1:ℝ)≤2))).trans a
-  have p := expected_upper (cutoff d) (scale_pos d) hm
-  linarith only [(abs_le.mp v).2,p]
+  have c : (col:ℝ)^(m+1) ≤ 2^d :=
+    (pow_le_pow_right₀ col_one (by omega : m+1 ≤ 4)).trans (by exact_mod_cast col_small (col_wide g.wide))
+  have v := (mul_le_mul_of_nonneg_right c (abs_nonneg _)).trans a
+  have p := expected_upper (cutoff d) (scale_pos d) g.whole hm
+  have cp : (0:ℝ) ≤ col^(m+1) := by positivity
+  linarith only [v,p,mul_le_mul_of_nonneg_left (le_abs_self
+    (empirical m (cutoff d) f - expected m (cutoff d) (scale d))) cp]
 
 end Moments
 
 namespace Moments
 
+theorem full_weight (hf : Profile n f) (g : Estimates d f) : weight (cutoff d) f = n := by
+  have eq := hf.2.2
+  unfold weight at *
+  rcases le_total n (cutoff d) with hn|hn
+  · rw [Divisor.extend _ hn (by intro i hi;rw [hf.2.1 i hi,mul_zero])]
+    exact eq
+  · rw [Divisor.extend _ hn (by intro i hi;rw [outside g i hi,mul_zero])] at eq
+    exact eq
+
 theorem high_floor (S : Sampling d n M) (hf : Profile n f) (g : Estimates d f)
-    {j : ℕ} (hj : 128*j ≤ scale d) :
-    (scale d:ℝ)^3 ≤ 4096*(empirical 1 (cutoff d) f - empirical 1 j f) := by
-  let L := scale d
-  let r := L/128
-  have hL : 0<L := scale_pos d
+    {j : ℕ} (hj : 128*(col*j) ≤ scale d) :
+    (scale d:ℝ)^3 ≤ 4096*(col:ℝ)^2*(empirical 1 (cutoff d) f - empirical 1 j f) := by
+  obtain ⟨K,eK⟩ := g.whole
+  let r := K/128
+  have cp := col_pos
   have hr : 2^d ≤ r := by
     apply (Nat.le_div_iff_mul_le (by decide : 0<128)).mpr
-    have a : 2^(d+7) ≤ L := (Nat.pow_le_pow_right (by decide) (by have := S.big; omega : d+7 ≤ 8*d)).trans (scale_low d)
-    rw [pow_add] at a
-    exact a
-  have rl : r ≤ cutoff d := by
-    have a := Nat.div_le_self L 128
-    exact a.trans (Nat.le_mul_of_pos_right _ (by omega : 0<82+48*d))
+    apply Nat.le_of_mul_le_mul_left _ cp
+    rw [← eK]
+    refine le_trans ?_ (scale_low d)
+    refine (Nat.mul_le_mul_right _ S.col_le).trans ?_
+    rw [show 128 = 2^7 by decide,← pow_add,← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by have := S.big; omega)
+  have rk : r ≤ K := Nat.div_le_self K 128
+  have kl : K ≤ scale d := by rw [eK]; exact Nat.le_mul_of_pos_left _ cp
+  have rl : r ≤ cutoff d :=
+    (rk.trans kl).trans (Nat.le_mul_of_pos_right _ (by omega : 0<82+48*d))
   have low := low_mass S.big g hr (rl.trans (range_cut S.big).2)
-  have l : 128*r ≤ L := Nat.mul_div_le _ _
-  have small : 64*weight r f ≤ L^2 := by
-    nlinarith only [Nat.mul_le_mul_left L l,low]
-  have full : weight (cutoff d) f = n := by
-    have eq := hf.2.2
-    unfold weight at *
-    rcases le_total n (cutoff d) with hn|hn
-    · rw [Divisor.extend _ hn (by intro i hi;rw [hf.2.1 i hi,mul_zero])]
-      exact eq
-    · rw [Divisor.extend _ hn (by intro i hi;rw [outside g i hi,mul_zero])] at eq
-      exact eq
-  have hq : L^2 + 32*weight r f ≤ 32*weight (cutoff d) f := by
-    have w : L^2 ≤ 16*n := S.banded.1
+  have l : 128*r ≤ K := Nat.mul_div_le _ _
+  have small : 64*(col*weight r f) ≤ scale d^2 := by
+    have a := Nat.mul_le_mul_left (64*col) low
+    have b := Nat.mul_le_mul_left (col*scale d) l
+    calc 64*(col*weight r f) ≤ col*scale d*(128*r) := by linarith only [a]
+      _ ≤ col*scale d*K := b
+      _ = scale d*(col*K) := by ring
+      _ = _ := by rw [← eK,sq]
+  have full := full_weight hf g
+  have hq : scale d^2 + 32*(col*weight r f) ≤ 32*(col*weight (cutoff d) f) := by
+    have w : scale d^2 ≤ 16*(col*n) := S.banded.1
+    rw [full]
     omega
-  have q : (L:ℝ)^2 + 32*weight r f ≤ (32:ℝ)*weight (cutoff d) f := by exact_mod_cast hq
-  have v : (L:ℝ)*(weight (cutoff d) f - (weight r f:ℝ)) ≤
+  have q : (scale d:ℝ)^2 + 32*(col*weight r f) ≤ 32*((col:ℝ)*weight (cutoff d) f) := by
+    exact_mod_cast hq
+  have v : (K:ℝ)*(weight (cutoff d) f - (weight r f:ℝ)) ≤
       128*(empirical 1 (cutoff d) f - empirical 1 r f) := by
     rw [weight_eq,weight_eq]
     unfold empirical
@@ -323,20 +337,29 @@ theorem high_floor (S : Sampling d n M) (hf : Profile n f) (g : Estimates d f)
         add_sub_cancel_left,Finset.mul_sum,Finset.mul_sum]
     apply Finset.sum_le_sum
     intro i hi
-    have a : (L:ℝ) ≤ 128*((i:ℝ)+1) := by
+    have a : (K:ℝ) ≤ 128*((i:ℝ)+1) := by
       have b := (Finset.mem_Ico.mp hi).1
-      have e : L < (i+1)*128 := (Nat.div_lt_iff_lt_mul (by decide : 0<128)).mp
+      have e : K < (i+1)*128 := (Nat.div_lt_iff_lt_mul (by decide : 0<128)).mp
         (show r < i+1 by omega)
-      exact_mod_cast (show L ≤ 128*(i+1) by omega)
+      exact_mod_cast (show K ≤ 128*(i+1) by omega)
     rw [show (1:ℕ)+1=2 by decide,pow_two]
     linarith only [mul_le_mul_of_nonneg_right a (by positivity :
       (0:ℝ) ≤ ((i:ℝ)+1)*f (i+1))]
   have b : empirical 1 j f ≤ empirical 1 r f := by
-    have w : j ≤ r := (Nat.le_div_iff_mul_le (by decide : 0<128)).mpr (by omega)
+    have w : j ≤ r := by
+      refine (Nat.le_div_iff_mul_le (by decide : 0<128)).mpr (Nat.le_of_mul_le_mul_left ?_ cp)
+      rw [← eK]
+      linarith only [hj]
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono w) (by intros; positivity)
-  change (L:ℝ)^3 ≤ _
-  linarith only [mul_le_mul_of_nonneg_left q (Nat.cast_nonneg (α:=ℝ) L),v,b]
-
+  have eR : (scale d:ℝ) = col*K := by exact_mod_cast eK
+  have cr : (0:ℝ) ≤ col := Nat.cast_nonneg _
+  have x := mul_le_mul_of_nonneg_left q (Nat.cast_nonneg (α:=ℝ) (scale d))
+  have y := mul_le_mul_of_nonneg_left (v.trans (mul_le_mul_of_nonneg_left
+    (sub_le_sub_left b _) (by norm_num))) (sq_nonneg (col:ℝ))
+  calc (scale d:ℝ)^3 ≤ (scale d:ℝ)*(32*(col:ℝ))*(weight (cutoff d) f - (weight r f:ℝ)) := by
+        linarith only [x]
+    _ = 32*((col:ℝ)^2*(K*(weight (cutoff d) f - (weight r f:ℝ)))) := by rw [eR]; ring
+    _ ≤ _ := by linarith only [y]
 
 end Moments
 

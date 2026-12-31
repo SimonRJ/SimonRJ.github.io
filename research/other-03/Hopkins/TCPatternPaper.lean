@@ -15,22 +15,24 @@ open Real Filter Topology OPAC038.AllScale
 
 variable {q L j : ℕ}
 
-theorem paperPatternWidth_ratios (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
+theorem paperPatternWidth_ratios [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
     Tendsto (fun n => paperPatternWidth q L j n / Real.log (paperRank q L j n)) atTop atTop ∧
     Tendsto (fun n => paperPatternWidth q L j n ^ 2 /
       ((paperRank q L j n : ℝ) * Real.log n)) atTop atTop := by
-  have hu : Tendsto (fun n => Tn (patternDegree q L j n) / 48) atTop atTop := by
+  have hu : Tendsto (fun n => Tn (pal*patternDegree q L j n) / 48) atTop atTop := by
     simp only [div_eq_mul_inv]
-    exact (T_large.comp (patternDegree_tendsto hq hL hj)).atTop_mul_const (by norm_num)
-  have hd : ∀ᶠ n in atTop, n ≤ 2 * patternDegree q L j n := by
+    exact (T_large.comp (pal_tendsto.comp (patternDegree_tendsto hq hL hj))).atTop_mul_const (by norm_num)
+  have hd : ∀ᶠ n in atTop, n ≤ 2 * (pal*patternDegree q L j n) := by
     filter_upwards [(paper_layout_degree q hq L hL j hj).eventually_const_lt
       (by norm_num : (1:ℝ)/2 < 1), eventually_gt_atTop 0] with n hi hn
     have hh := (lt_div_iff₀ (Nat.cast_pos.mpr hn : (0:ℝ) < n)).mp hi
-    exact_mod_cast (show (n:ℝ) ≤ 2 * (patternDegree q L j n : ℝ) by
-      unfold patternDegree; linarith only [hh])
-  have he : ∀ᶠ n in atTop, Tn (patternDegree q L j n) / 48 ≤
+    have h2 : n ≤ 2 * patternDegree q L j n := by
+      exact_mod_cast (show (n:ℝ) ≤ 2 * (patternDegree q L j n : ℝ) by
+        unfold patternDegree; linarith only [hh])
+    exact h2.trans (Nat.mul_le_mul_left 2 (Nat.le_mul_of_pos_left _ pal_pos))
+  have he : ∀ᶠ n in atTop, Tn (pal*patternDegree q L j n) / 48 ≤
       paperPatternWidth q L j n / Real.log (paperRank q L j n) ∧
-      Tn (patternDegree q L j n) / 48 ≤ paperPatternWidth q L j n ^ 2 /
+      Tn (pal*patternDegree q L j n) / 48 ≤ paperPatternWidth q L j n ^ 2 /
       ((paperRank q L j n : ℝ) * Real.log n) := by
     filter_upwards [paperPatternWidth_blocks hq hL hj, hd, tc_length_eventually hq hL hj,
       (paper_layout_rank_grows q hq L hL j hj).eventually (eventually_gt_atTop 1)]
@@ -39,7 +41,7 @@ theorem paperPatternWidth_ratios (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
   exact ⟨tendsto_atTop_mono' atTop (he.mono fun _ h => h.1) hu,
     tendsto_atTop_mono' atTop (he.mono fun _ h => h.2) hu⟩
 
-theorem tc_paper_tail_linear (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
+theorem tc_paper_tail_linear [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j) :
     ∃ c : ℝ, ∀ᶠ n in atTop, (paperTailDegree q L j n : ℝ) ≤ c * paperRank q L j n := by
   obtain ⟨h₁, h₂⟩ := paper_layout_ratios q hq L hL j hj
   refine ⟨2 * ((q:ℝ) + 1/j + 1) + 6 * (q+1) + 2 * L, ?_⟩
@@ -68,7 +70,7 @@ theorem PatternCosts.mono {r n d : ℕ} {m m' R B Q D : ℝ}
     unfold farPatternCost
     gcongr
 
-theorem paperPatternCosts (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
+theorem paperPatternCosts [Palette] (hq : 1 ≤ q) (hL : 3 ≤ L) (hj : 2 ≤ j)
     {R : ℝ} (hR : 0 ≤ R) (B Q D : ℝ) :
     ∀ᶠ n in atTop, ∀ m : ℝ, paperPatternWidth q L j n ≤ m →
       PatternCosts (paperRank q L j n) n (paperTailDegree q L j n) m R B Q D := by

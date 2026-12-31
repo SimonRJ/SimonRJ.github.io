@@ -23,6 +23,8 @@ negative entries. Every conjugacy class counts once. Which triples of shares are
 | `SignLaws.Interior.inside` | there is a δ > 0 such that for infinitely many n some irreducible representation of Sₙ has real traces that vanish on at least 1/4 of the classes, are positive on at least the share δ and negative on at least the share δ | `SignLaws/Interior.lean` |
 | `SignLaws.wreath_zeros` | for every finite group G, every ε > 0 and all large n, some irreducible representation of the wreath product G ≀ Sₙ has the trace 0 on more than the share 1 − ε of the classes. For G = {±1} this is the Weyl group of type B | `SignLaws/WreathZero.lean` |
 | `SignLaws.even_signed_zeros` | the same for the signed permutations with an even number of minus signs, the Weyl group of type D | `SignLaws/WreathZero.lean` |
+| `SignLaws.every_wreath_share` | for every finite group G, every 0 ≤ a ≤ 1, every ε > 0 and all large n, some irreducible representation of the wreath product G ≀ Sₙ has real traces, a share of negative traces within ε of a and a share of zeros below ε | `SignLaws/EvenSigned.lean` |
+| `SignLaws.every_even_signed_share` | the same for the Weyl group of type D | `SignLaws/EvenSigned.lean` |
 | `SignLaws.odd_long_column` | if k(n) is odd and k(n)·π/√(6n) → κ > 0, then for every ε > 0 and all large n, at every cycle of length k(n) in Sₙ the share of positive irreducible characters is within ε of (1 + e^(−κ))/2, the share of negative ones within ε of (1 − e^(−κ))/2, and the share of zeros is below ε | `SignLaws/LongColumn.lean` |
 | `SignLaws.even_long_column` | if k(n) is even, s = √(6n)/π and k(n)/s − log s − log log s → b, then the share of zeros tends to P = exp(−e^(−b)), and the shares of both signs tend to (1 − P)/2 | `SignLaws/LongEven.lean` |
 | `SignLaws.column_segment` | for 0 ≤ a ≤ 1/2, every ε > 0 and all large n, some column of the table of Sₙ is within ε of the shares (1 − a, 0, a) | `SignLaws/ColumnLimits.lean` |
@@ -44,6 +46,18 @@ a < 1 − 1/e they use the rows of [other-04](../other-04), for larger a the row
 The formal proof for the second kind of rows is not the one in the paper. The files `Average`, `Circle`, `Generic`, `Isolated`, `Levels`,
 `Move`, `Phase`, `SignCount` and `Swap` show that the share of negative entries takes values close to every number between
 1/2 and 1 when the clusters change. Section 10 of the paper describes the idea.
+
+`wreath_zeros`, `even_signed_zeros`, `every_wreath_share` and `every_even_signed_share` are Theorem 1.2 for the other groups. A class of
+G ≀ Sₙ is a tuple of partitions, one for each class of G. For this the estimates of other-04 and other-03 are now proved for partitions
+with any number of colours. The files:
+
+| File | Content |
+| --- | --- |
+| `ColourTests`, `ColourMass`, `ColourWindow`, `ColourRatio`, `ColourRegular`, `ColourSupply`, `ColourFew`, `ColourRare` | almost all tuples of partitions satisfy the conditions of the estimates |
+| `ColourLaw`, `ColourCount` | the common limit law of the numbers of parts, from an exact count |
+| `ColourCentral`, `ColourGamma` | the rows without clusters, and the mean of several exponential variables |
+| `ColourRows` | every share for every number of colours |
+| `WreathShares`, `EvenSigned` | from tuples to the classes of the two families of groups |
 
 `some_zeros` is Theorem 1.6 of the paper, with its complete proof. `SignLaws/HookCoeff.lean` treats the hook characters: their
 recursion, their mirror symmetry and the fact that each of them belongs to an irreducible representation.
@@ -98,10 +112,9 @@ with the logistic distribution, where Q_k is the polynomial part of G(z)^(−k).
 
 ## What Lean has not checked
 
-* The wreath products and the Weyl groups of types B and D (parts (ii) and (iii) of Theorem 1.2), except the corner with zeros only.
-* The master formula for the size and the sign of the entries.
+* The master formula (Theorem 3.1) for the size and the sign of the entries in general. Only the sign for the rows used above is checked.
 
-For these there are only the proofs in the paper. The numerical values are not verified either.
+For this there is only the proof in the paper. The numerical values are not verified either.
 The limit (1/4, 1/2, 1/4) for the rows of the self-conjugate hooks is a conjecture. Nobody has proved it.
 `inside` gives a limit inside the triangle, with at least 1/4 zeros and a positive share of both signs, but not its place.
 

@@ -1,4 +1,3 @@
-import AllTypical
 import AllFlexColumns
 import Hopkins.Partitions
 import Hopkins.Conditioning
@@ -28,49 +27,46 @@ theorem excluded_mass_rare :
   filter_upwards with n
   simp [columnMass, Limit.badShare, Limit.pct]
 
+attribute [local instance] Palette.one in
 theorem paper_prepared (q L j : ℕ) (hj : 2 ≤ j) :
     Tendsto (fun n => columnMass n (fun f => ¬ prepared excluded q L j n f)) atTop (𝓝 0) :=
   prepared_limit Limit.alpha_pos paper_partition_ratio excluded excluded_mass_rare q L j hj
 
 /-- The hypotheses on the actual reduced profiles along a sequence. -/
-def TypicalSequence (q L j : ℕ) (m : ℕ → ℕ) (f : ℕ → ℕ → ℕ) : Prop :=
-  (∀ i, 2 * paperTailDegree q L j (m i) ≤ f i 1 ∧
-      excluded (m i - (paperTailDegree q L j (m i) - 1))
-        (f i - onesProfile (paperTailDegree q L j (m i) - 1)) = false) ∧
-    ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∀ᶠ i in atTop,
-      let d := paperTailDegree q L j (m i)
-      TypicalAt ε (m i - (d - 1)) (f i - onesProfile (d - 1))
+def TypicalSequence [Palette] (q L j : ℕ) (m : ℕ → ℕ) (f : ℕ → ℕ → ℕ) : Prop :=
+  ∀ i, prepared Palette.bad q L j (m i) (f i)
 
-theorem typical_sequence {q L j : ℕ} (hj : 2 ≤ j)
-    {m : ℕ → ℕ} (hm : StrictMono m) {f : ℕ → ℕ → ℕ}
-    (hf : ∀ i, f i ∈ columns (m i))
-    (ht : ∀ i, prepared excluded q L j (m i) (f i)) : TypicalSequence q L j m f := by
-  refine ⟨fun i => ht i, ?_⟩
-  intro ε hp hu
-  have hg := (tail_reduced_grows q L j hj).comp hm.tendsto_atTop
-  filter_upwards [hg.eventually (lemma_three.2 ε hp hu)] with i hi
-  refine hi _ (prepared_profile ((mem_columns _ _).mp (hf i)) (ht i)) ?_
-  have h := (ht i).2
-  simp only [excluded,Bool.or_eq_false_iff] at h
-  exact h.1.1
+attribute [local instance] Palette.one in
+theorem typical_sequence {q L j : ℕ} {m : ℕ → ℕ} {f : ℕ → ℕ → ℕ}
+    (ht : ∀ i, prepared excluded q L j (m i) (f i)) : TypicalSequence q L j m f := ht
 
-def actualRow (q L j n : ℕ) :=
+theorem stretch_one (α : ℝ) : @stretch Palette.one α = rootScale α := by
+  funext n
+  simp [stretch,rootScale,pal,Palette.one]
+
+attribute [local instance] Palette.one in
+theorem law_one : ExpLaw model (fun ω k => exponentialX ω k / k) := by
+  rw [exponentialX_one]
+  exact model_law
+
+def actualRow [Palette] (q L j n : ℕ) :=
   (ratioLayout paperScale paperCore q L j n).row L
 
 /-- OPEN. Large ratios must provide winding loops, the boundary gap,
 nonresonance and persistent conjugate pairs for this exponential series. -/
-def RandomContourStatement : Prop := ∀ᵐ ω ∂model, LargeRatio (exponentialX ω)
+def RandomContourStatement [Palette] : Prop := ∀ᵐ ω ∂model, LargeRatio (exponentialX ω)
 
 /-- OPEN. The negative case of the cluster sign theorem required here.
 There is no conclusion at a zero factor. -/
-def ClusterSignStatement : Prop :=
+def ClusterSignStatement [Palette] : Prop :=
   ∀ q ≥ 1, ∀ L ≥ 3, ∀ j ≥ 2, ∀ᵐ ω ∂model, ∀ u v,
     PairAt (exponentialX ω) q j u v → chebU u (L-1) * chebCube v (L-3) < 0 →
     ∀ m : ℕ → ℕ, StrictMono m → ∀ f : ℕ → ℕ → ℕ,
       (∀ i, f i ∈ columns (m i)) → TypicalSequence q L j m f →
-      ProfileLimit (rootScale Limit.alpha) (exponentialX ω) m f →
+      ProfileLimit (stretch Limit.alpha) (exponentialX ω) m f →
       ∀ᶠ i in atTop, Character.value (m i) (actualRow q L j (m i)) (f i) < 0
 
+attribute [local instance] Palette.one in
 /-- Conditional fixed parameter selection before the degree tends to infinity. -/
 theorem fixed_rows_of_two_statements
     (hk : RandomContourStatement) (hi : ClusterSignStatement) (b : ℝ) (hb : b < 1) :
@@ -83,13 +79,14 @@ theorem fixed_rows_of_two_statements
       (actualRow q L j) (prepared excluded q L j) := by
     filter_upwards [hi q hq L hL j hj] with ω h
     rintro ⟨u,v,ha,hneg⟩ m hm f hf ht hl
-    exact h u v ha hneg m hm f hf (typical_sequence hj hm hf ht) hl
+    exact h u v ha hneg m hm f hf (typical_sequence ht) (by rwa [stretch_one])
   have he := transfer_by_counting (X := exponentialX) Limit.alpha_pos paper_partition_ratio
-    model_law (paper_prepared q L j hj) hd hb'
+    law_one (paper_prepared q L j hj) hd hb'
   refine ⟨q,hq,L,hL,j,hj,?_⟩
   filter_upwards [paper_layout_fits q hq L hL j hj,he] with n hn hn'
   exact ⟨Layout.valid hL hn,hn'⟩
 
+attribute [local instance] Palette.one in
 theorem coefficient_limit_of_two_statements
     (hk : RandomContourStatement) (hi : ClusterSignStatement) :
     Tendsto maxShare atTop (𝓝 1) := by
@@ -98,6 +95,7 @@ theorem coefficient_limit_of_two_statements
   obtain ⟨q,_,L,_,j,_,he⟩ := fixed_rows_of_two_statements hk hi b hb
   exact he.mono fun n h => ⟨actualRow q L j n,h⟩
 
+attribute [local instance] Palette.one in
 /-- Conditional convergence of the actual irreducible-character maximum. -/
 theorem trace_limit_of_two_statements
     (hk : RandomContourStatement) (hi : ClusterSignStatement) :
@@ -105,6 +103,7 @@ theorem trace_limit_of_two_statements
   traceMaximum_of_limit (coefficient_limit_of_two_statements hk hi)
 
 
+attribute [local instance] Palette.one in
 /-- The proposed cap is eventually exceeded, conditional on both analytic statements. -/
 theorem exceeds_one_sub_inv_e
     (hk : RandomContourStatement) (hi : ClusterSignStatement) :
@@ -119,6 +118,7 @@ theorem one_not_attained : (1 : ℝ) ∉ degreeMaxima := by
   rintro ⟨n,h⟩
   exact (traceMaximum_sandwich (Nat.succ_pos n)).2.2.ne h
 
+attribute [local instance] Palette.one in
 theorem supremum_one_of_two_statements
     (hk : RandomContourStatement) (hi : ClusterSignStatement) :
     IsLUB degreeMaxima 1 ∧ sSup degreeMaxima = 1 := by

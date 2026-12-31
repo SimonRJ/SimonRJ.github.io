@@ -215,15 +215,16 @@ theorem energy_eq (t : J ≤ cutoff d) (f : ℕ → ℕ) (R : ℝ) :
   ring
 
 theorem energy_le (hd : 64 ≤ d) (g : Estimates d f) (t : J ≤ cutoff d) (R : ℝ) :
-    energy d J f R ≤ 6400*(scale d:ℝ)^3 * R^2 := by
+    (col:ℝ)^2 * energy d J f R ≤ 6400*(scale d:ℝ)^3 * R^2 := by
   rw [energy_eq t]
-  have a : empirical 1 (cutoff d) f - empirical 1 J f ≤ 100*(scale d:ℝ)^3 := by
+  have a : (col:ℝ)^2 * (empirical 1 (cutoff d) f - empirical 1 J f) ≤ 100*(scale d:ℝ)^3 := by
     have b : 0 ≤ empirical 1 J f := by
       unfold empirical
       exact sum_nonneg fun _ _ => by positivity
     have z := moment_bound hd g (m:=1) (by decide)
     norm_num at z
-    linarith [show 0 ≤ (scale d:ℝ)^3 by positivity]
+    linarith [show 0 ≤ (scale d:ℝ)^3 by positivity, mul_nonneg (sq_nonneg (col:ℝ)) b]
+  rw [mul_left_comm]
   apply (mul_le_mul_of_nonneg_left a (sq_nonneg _)).trans
   have p := pow_le_pow_left₀ Real.pi_pos.le Real.pi_le_four 2
   linarith only [mul_le_mul_of_nonneg_right p (show 0 ≤ (scale d:ℝ)^3 * R^2 by positivity)]
@@ -249,29 +250,58 @@ theorem room (_hd : 64 ≤ d) : 4*scale d ≤ cutoff d := by
   rw [mul_comm]
   exact Nat.mul_le_mul_left _ (by omega)
 
-theorem detect (hd : 64 ≤ d) (g : Estimates d f) (j : J ≤ scale d) (x : ℝ) :
-    Chord.amp * scale d * (Chord.level (scale d) (unit x).val)^2 ≤ 262144 * cost d J f x := by
-  have l : 2^d ≤ scale d := (Nat.pow_le_pow_right (by decide) (by omega : d ≤ 8*d)).trans (scale_low d)
-  have v := g.angular (unit x) (scale d) l le_rfl
-  have m : Ico (2*scale d) (4*scale d) ⊆ band d J := by
+/-- Passing to the length of a single colour costs one factor. -/
+theorem level_col {L K : ℕ} (e : L = col*K) (z : ℂ) :
+    Chord.level L z ≤ col * Chord.level K z := by
+  unfold Chord.level
+  rw [mul_min_of_nonneg _ _ (Nat.cast_nonneg _),mul_one]
+  apply min_le_min col_one
+  rw [e]
+  push_cast
+  rw [mul_assoc]
+
+theorem detect (hd : 64 ≤ d) (g : Estimates d f) (j : col*J ≤ scale d) (x : ℝ) :
+    Chord.amp * scale d * (Chord.level (scale d) (unit x).val)^2 ≤
+      262144 * (col:ℝ)^2 * cost d J f x := by
+  obtain ⟨K,eK⟩ := g.whole
+  have cp := col_pos
+  have l : 2^d ≤ K := by
+    apply Nat.le_of_mul_le_mul_left _ cp
+    rw [← eK]
+    refine le_trans ?_ (scale_low d)
+    refine (Nat.mul_le_mul_right _ (Nat.lt_two_pow_self (n:=col)).le).trans ?_
+    rw [← pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by have := col_wide g.wide; omega)
+  have v := g.angular (unit x) K l eK.symm.le
+  have jk : J ≤ K := Nat.le_of_mul_le_mul_left (eK ▸ j) cp
+  have ks : K ≤ scale d := by rw [eK]; exact Nat.le_mul_of_pos_left _ cp
+  have m : Ico (2*K) (4*K) ⊆ band d J := by
     intro k hk
     have t := room hd
-    have p : 0 < scale d := lt_of_lt_of_le (by positivity) l
+    have p : 0 < K := lt_of_lt_of_le (by positivity) l
     rw [band,mem_Ico]
     rw [mem_Ico] at hk
     omega
-  have y : ∑ k ∈ Ico (2*scale d) (4*scale d), (f k:ℝ)*Chord.D (unit x).val k ^2 ≤
+  have y : ∑ k ∈ Ico (2*K) (4*K), (f k:ℝ)*Chord.D (unit x).val k ^2 ≤
       2 * cost d J f x := by
     unfold cost
     rw [Finset.mul_sum]
-    apply le_trans (b:=∑ k ∈ Ico (2*scale d) (4*scale d), 2*((f k:ℝ)*loss (omegaK k*x)))
+    apply le_trans (b:=∑ k ∈ Ico (2*K) (4*K), 2*((f k:ℝ)*loss (omegaK k*x)))
     · apply sum_le_sum
       intro k _
       rw [chord_identity]
       exact le_of_eq (by ring)
     · exact sum_le_sum_of_subset_of_nonneg m (fun _ _ _ =>
         mul_nonneg (by norm_num) (mul_nonneg (Nat.cast_nonneg _) (nonneg _)))
-  linarith only [v,y]
+  have lv : 0 ≤ Chord.level (scale d) (unit x).val := le_min zero_le_one (by positivity)
+  have q := pow_le_pow_left₀ lv
+    (level_col eK (unit x).val) 2
+  rw [mul_pow] at q
+  have r := mul_le_mul_of_nonneg_left q
+    (mul_nonneg Chord.amp_pos.le (Nat.cast_nonneg (α:=ℝ) (scale d)))
+  have w := mul_le_mul_of_nonneg_left (v.trans (mul_le_mul_of_nonneg_left y (by norm_num)))
+    (sq_nonneg (col:ℝ))
+  linarith only [r,w]
 
 theorem near_cost (d J : ℕ) (f : ℕ → ℕ) (p : 0 < R) (out : R ≤ |x|)
     (near : (cutoff d:ℝ)*|2*π*x| ≤ 1) : energy d J f R ≤ 4*cost d J f x := by
@@ -319,14 +349,14 @@ theorem far_level (hd : 64 ≤ d) (turn : |x| ≤ 1/2)
     linarith
   · linarith only [mul_le_mul_of_nonneg_left e (Nat.cast_nonneg (α:=ℝ) (scale d))]
 
-theorem far_cost (hd : 64 ≤ d) (g : Estimates d f) (j : J ≤ scale d)
+theorem far_cost (hd : 64 ≤ d) (g : Estimates d f) (j : col*J ≤ scale d)
     (p : 0 < R) (s : Small d R) (turn : |x| ≤ 1/2)
     (far : 1 ≤ (cutoff d:ℝ)*|2*π*x|) : energy d J f R ≤ 4*cost d J f x := by
   have a := far_level hd turn far
   have b := detect hd g j x
   have pc : 0 < (cutoff d:ℝ) := by exact_mod_cast (range_cut hd).1
   have pl := Nat.cast_nonneg (α:=ℝ) (scale d)
-  have c : J ≤ cutoff d := by have := room hd;omega
+  have c : J ≤ cutoff d := (Nat.le_mul_of_pos_left _ col_pos).trans (j.trans (by have := room hd;omega))
   have e := energy_le hd g c R
   have m := Chord.amp_pos
   have z : ((cutoff d:ℝ)*R)^2 ≤ Chord.amp/1000000000000 := by
@@ -335,13 +365,15 @@ theorem far_cost (hd : 64 ≤ d) (g : Estimates d f) (j : J ≤ scale d)
   have w : 6400*(scale d:ℝ)^3*((cutoff d:ℝ)*R)^2 ≤
       Chord.amp*(scale d:ℝ)^3/262144 := by
     linarith only [mul_le_mul_of_nonneg_left z (pow_nonneg pl 3),mul_nonneg m.le (pow_nonneg pl 3)]
+  have cp : (0:ℝ) < (col:ℝ)^2 := pow_pos (by exact_mod_cast col_pos) 2
+  apply le_of_mul_le_mul_left _ cp
   apply e.trans
   apply le_of_mul_le_mul_left _ (pow_pos pc 2)
   have al := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ pl a 2) (mul_nonneg m.le pl)
   have bl := mul_le_mul_of_nonneg_left b (sq_nonneg (cutoff d:ℝ))
   linarith only [w,al,bl]
 
-theorem floor_cost (hd : 64 ≤ d) (g : Estimates d f) (j : J ≤ scale d)
+theorem floor_cost (hd : 64 ≤ d) (g : Estimates d f) (j : col*J ≤ scale d)
     (p : 0 < R) (s : Small d R) (out : R ≤ |x|) (turn : |x| ≤ 1/2) :
     energy d J f R ≤ 4*cost d J f x := by
   rcases le_total ((cutoff d:ℝ)*|2*π*x|) 1 with t|t
@@ -352,8 +384,9 @@ open Sweep Growth
 variable {u₀ : ℕ} {H : ℝ}
 
 /-- The top cutoff in turns, with the fixed multiplier H absorbing
-    conversion from radians and the quadratic normalisation. -/
-def radius (M : ℕ) (H : ℝ) := H * Saddle.startBlock M / ((rt M)*√(rt M))
+    conversion from radians and the quadratic normalisation. The number of
+    colours compensates the smaller second moment. -/
+def radius (M : ℕ) (H : ℝ) := col * H * Saddle.startBlock M / ((rt M)*√(rt M))
 
 theorem amp_floor : 1/1024 ≤ Chord.amp := by
   have a : exp (1/2) ≤ 2 := (exp_bound_div_one_sub_of_interval (by norm_num)
@@ -383,18 +416,19 @@ theorem top_small (h : Saddle.threshold ≤ u₀) (S : Sampling (index u₀) n M
     have v := mul_le_mul b c (by positivity) (by positivity)
     unfold l at v
     linarith only [v]
-  have e : radius M H ≤ 1 / ((rt M)*t^4) := by
+  have e : radius M H ≤ 1 / ((rt M)*t^3) := by
     rw [radius,div_le_div_iff₀ (by positivity) (by positivity)]
     have z := (le_div_iff₀ (by positivity : 0<t^5)).mp a
-    have m := mul_le_mul_of_nonneg_right size
-      (show 0 ≤ (Saddle.startBlock M:ℝ) * rt M * t^4 by positivity)
+    have ct : (col:ℝ) ≤ t := by linarith only [Saddle.col_T S, Nat.cast_nonneg (α:=ℝ) col]
+    have m := mul_le_mul_of_nonneg_right (mul_le_mul ct size pos.le pt.le)
+      (show 0 ≤ (Saddle.startBlock M:ℝ) * rt M * t^3 by positivity)
     linarith only [m,mul_le_mul_of_nonneg_left z mp.le]
   unfold Small
   have p : 0 ≤ radius M H := by unfold radius;positivity
   apply (mul_le_mul d e p (by positivity)).trans
   apply le_trans (b:=(1/1024:ℝ)/1000000)
   · rw [← mul_div_assoc,div_le_iff₀ (by positivity)]
-    have k := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 10000^3) big 3
+    have k := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 10000^3) big 2
     linarith only [mul_le_mul_of_nonneg_left k (mul_pos mp pt).le,mul_pos mp pt]
   · exact div_le_div_of_nonneg_right amp_floor (by norm_num)
 
@@ -424,6 +458,7 @@ theorem top_cut (h : Saddle.threshold ≤ u₀) (S : Sampling (index u₀) n M)
     (pos : 0 < H) (size : H ≤ Saddle.T M) : Cut (radius M H) := by
   have m := big_M S
   have mp : 0 < (rt M) := rt_pos (by omega)
+  have cp := col_pos
   have p : 0 < radius M H := by unfold radius Saddle.startBlock;positivity
   have s := top_small h S pos size
   unfold Small at s
@@ -438,13 +473,16 @@ theorem scale_energy (S : Sampling d n M) (hf : Profile n f) (g : Estimates d f)
   have b := high_floor S hf g (j:=standard M) (by omega)
   have mp : 0 < (rt M) := rt_pos (by have := big_M S;omega)
   have e := pow_le_pow_left₀ mp.le (show (rt M) ≤ 4*scale d from S.rt_upper) 3
-  have k : (rt M)^3/262144 ≤ empirical 1 (cutoff d) f - empirical 1 (standard M) f := by
+  have cp : (0:ℝ) < col := by exact_mod_cast col_pos
+  have k : (rt M)^3/262144 ≤ (col:ℝ)^2*(empirical 1 (cutoff d) f - empirical 1 (standard M) f) := by
     linarith only [b,e]
-  have t : (rt M)^3 * radius M H ^2 = (Saddle.startBlock M:ℝ)^2 * H^2 := by
+  have t : (rt M)^3 * radius M H ^2 = (col:ℝ)^2*((Saddle.startBlock M:ℝ)^2 * H^2) := by
     rw [radius,div_pow,mul_pow (rt M),sq_sqrt mp.le]
     field_simp
     ring
-  rw [energy_eq l,← t]
+  rw [energy_eq l]
+  apply le_of_mul_le_mul_left _ (pow_pos cp 2)
+  rw [← mul_div_assoc,← t,mul_left_comm]
   have a : 1 ≤ π := by
     have q := Saddle.alpha_bounds.1
     rw [Saddle.alpha,le_div_iff₀ (by positivity)] at q
@@ -511,7 +549,7 @@ theorem wrap_cost (d J : ℕ) (f : ℕ → ℕ) (x : ℝ) :
   rw [loss,loss,show omegaK k*(x+m) = omegaK k*x + (↑((k:ℤ)*m):ℝ)*(2*π) by
     unfold omegaK;push_cast;ring,Real.cos_add_int_mul_two_pi]
 
-theorem outside_row (hd : 64 ≤ d) (g : Estimates d f) (j : J ≤ scale d)
+theorem outside_row (hd : 64 ≤ d) (g : Estimates d f) (j : col*J ≤ scale d)
     (p : 0 < R) (s : Small d R) (X : Fin N → ℝ)
     (wide : R < rad (turns X)) (i : Fin N) :
     N * energy d J f R / 40 ≤ ∑ k, cost d J f (X i-X k) := by
@@ -549,7 +587,7 @@ theorem pair_exact (X : Fin N → ℝ) (u : ℝ) :
   simp only [loss,sum_sub_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]
   ring
 
-theorem wide_sum (hd : 64 ≤ d) (g : Estimates d f) (j : J ≤ scale d)
+theorem wide_sum (hd : 64 ≤ d) (g : Estimates d f) (j : col*J ≤ scale d)
     (p : 0 < R) (s : Small d R) (X : Fin N → ℝ) (wide : R < rad (turns X)) :
     (N:ℝ)^2 * energy d J f R/40 ≤ ∑ k ∈ band d J, (f k:ℝ)*pairLoss X (omegaK k) := by
   have a := sum_le_sum (s:=Finset.univ) (fun i _ => outside_row hd g j p s X wide i)
@@ -683,7 +721,11 @@ theorem cycle_error (S : Sampling d n M) (g : Estimates d f) (J : ℕ) :
     norm_num at z
     have c := pow_le_pow_left₀ (Nat.cast_nonneg (α:=ℝ) (scale d))
       (S.rt_lower : (scale d:ℝ) ≤ 5*rt M) 3
-    linarith only [q,z,c,show 0 ≤ (rt M)^3 by positivity]
+    have nn : 0 ≤ empirical 1 (cutoff d) f := by
+      unfold empirical
+      exact sum_nonneg fun _ _ => by positivity
+    linarith only [q,z,c,show 0 ≤ (rt M)^3 by positivity,
+      mul_le_mul_of_nonneg_right (one_le_pow₀ col_one : (1:ℝ) ≤ col^2) nn]
   rw [← Finset.sum_mul,tol]
   apply (mul_le_mul_of_nonneg_right b (by positivity)).trans
   field_simp
