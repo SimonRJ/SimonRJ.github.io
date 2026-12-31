@@ -235,3 +235,66 @@ SignLaws.even_signed_zeros : ∀ (ε : ℝ),
                             ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) <
                           ε
 'SignLaws.odd_long_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.even_long_column : ∀ (b : ℝ) (k : ℕ → ℕ),
+  (∀ (n : ℕ), Even (k n)) →
+    Filter.Tendsto
+        (fun n =>
+          ↑(k n) / (√(6 * ↑n) / Real.pi) - Real.log (√(6 * ↑n) / Real.pi) - Real.log (Real.log (√(6 * ↑n) / Real.pi)))
+        Filter.atTop (nhds b) →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ (g : Equiv.Perm (Fin n)),
+              g.cycleType = {k n} →
+                |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ 0 < (χ g).re }) /
+                          ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                        (1 - Real.exp (-Real.exp (-b))) / 2| <
+                    ε ∧
+                  |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ (χ g).re < 0 }) /
+                            ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                          (1 - Real.exp (-Real.exp (-b))) / 2| <
+                      ε ∧
+                    |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ χ g = 0 }) /
+                            ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                          Real.exp (-Real.exp (-b))| <
+                      ε
+'SignLaws.even_long_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.column_segment : ∀ (a : ℝ),
+  0 ≤ a →
+    a ≤ 1 / 2 →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ g,
+              |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ 0 < (χ g).re }) /
+                        ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                      (1 - a)| <
+                  ε ∧
+                |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ (χ g).re < 0 }) /
+                          ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                        a| <
+                    ε ∧
+                  ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ χ g = 0 }) /
+                      ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) <
+                    ε
+'SignLaws.column_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignLaws.column_zero_segment : ∀ (P : ℝ),
+  0 ≤ P →
+    P ≤ 1 →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ g,
+              |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ 0 < (χ g).re }) /
+                        ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                      (1 - P) / 2| <
+                  ε ∧
+                |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ (χ g).re < 0 }) /
+                          ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                        (1 - P) / 2| <
+                    ε ∧
+                  |↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) ∧ χ g = 0 }) /
+                          ↑(Nat.card { χ // χ ∈ SignLaws.Irr (Equiv.Perm (Fin n)) }) -
+                        P| <
+                    ε
+'SignLaws.column_zero_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
