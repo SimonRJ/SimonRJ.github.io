@@ -1156,16 +1156,16 @@ window.LEAN_CATALOG = [
 "title": "How negative, or how zero, can a row of the character table be?",
 "problemStatus": "Solved",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-03",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/7cca5498d587665878d574798938cb38ee7c4550/research/other-03",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/01b257dd8bb81997de4ce7b8e2a7f9d1b6754805/research/other-03",
 "base": "../research/other-03/",
-"commit": "7cca5498d587665878d574798938cb38ee7c4550",
+"commit": "01b257dd8bb81997de4ce7b8e2a7f9d1b6754805",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 1337,
-"defs": 407
+"theorems": 1339,
+"defs": 408
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1184,17 +1184,17 @@ window.LEAN_CATALOG = [
 {
 "name": "Hopkins.trace_limit",
 "file": "Hopkins/ContourPattern.lean",
-"line": 538
+"line": 543
 },
 {
 "name": "Hopkins.trace_supremum",
 "file": "Hopkins/ContourPattern.lean",
-"line": 544
+"line": 549
 },
 {
 "name": "Hopkins.trace_exceeds",
 "file": "Hopkins/ContourPattern.lean",
-"line": 541
+"line": 546
 },
 {
 "name": "Hopkins.pattern_estimate",
@@ -1207,10 +1207,10 @@ window.LEAN_CATALOG = [
 "line": 80
 }
 ],
-"zip": "zips/other-03-7cca549.zip",
-"zipBytes": 2862544,
+"zip": "zips/other-03-01b257d.zip",
+"zipBytes": 2863220,
 "fileCount": 250,
-"lineCount": 25865,
+"lineCount": 25895,
 "flagged": []
 },
 {
@@ -1275,7 +1275,7 @@ window.LEAN_CATALOG = [
 {
 "id": "Other-20",
 "root": "research/other-20",
-"headline": "SignLaws/Edge.lean",
+"headline": "SignLaws/Full.lean",
 "check": "CheckAll.lean",
 "status": "progress",
 "dependsOn": "Other-03",
@@ -1284,16 +1284,16 @@ window.LEAN_CATALOG = [
 "title": "Which mixes of plus, zero and minus can a character table have?",
 "problemStatus": "Partial",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/other-20",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/333938e998bcc9bd8f29ac7b2bfbe26e71375ade/research/other-20",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/01b257dd8bb81997de4ce7b8e2a7f9d1b6754805/research/other-20",
 "base": "../research/other-20/",
-"commit": "333938e998bcc9bd8f29ac7b2bfbe26e71375ade",
+"commit": "01b257dd8bb81997de4ce7b8e2a7f9d1b6754805",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 93,
-"defs": 34
+"theorems": 190,
+"defs": 56
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
@@ -1328,12 +1328,22 @@ window.LEAN_CATALOG = [
 "name": "SignLaws.Hook.some_zeros",
 "file": "SignLaws/HookZeros.lean",
 "line": 313
+},
+{
+"name": "SignLaws.every_row_share",
+"file": "SignLaws/Full.lean",
+"line": 352
+},
+{
+"name": "SignLaws.every_alternating_share",
+"file": "SignLaws/Full.lean",
+"line": 367
 }
 ],
-"zip": "zips/other-20-333938e.zip",
-"zipBytes": 2896389,
-"fileCount": 11,
-"lineCount": 1970,
+"zip": "zips/other-20-01b257d.zip",
+"zipBytes": 2941185,
+"fileCount": 22,
+"lineCount": 4754,
 "flagged": []
 },
 {

@@ -326,9 +326,11 @@
   };
 
   T['other-20'] = {
-    lead: 'A part of the answer: rows with every share of negative entries below 63.2%, for the symmetric and the alternating groups, rows with some zeros, balanced odd columns, and two extreme kinds of rows for the alternating groups. The problem itself is open.',
-    start: 'edge',
+    lead: 'A part of the answer: rows with every share of negative entries from 0 to 1 and almost no zeros, for the symmetric and the alternating groups, rows with some zeros, balanced odd columns, and two extreme kinds of rows for the alternating groups. The problem itself is open.',
+    start: 'every_row_share',
     notes: {
+      every_row_share: { title: 'Every share from 0 to 1', text: 'Choose any share a and an allowed error ε. For every large n some irreducible representation of the symmetric group has a negative trace on a share of the classes that differs from a by less than ε, and almost no trace is zero. The set S stands for all classes, for the even ones or for the odd ones, and the same representation works for all three. Shares below 63.2% come from the block rows of Other-04, larger ones from the rows with clusters of Other-03.' },
+      every_alternating_share: { title: 'Every share, for even permutations', text: 'The same theorem for the alternating group. The rows are restricted to the even permutations. About half of all classes are odd, so the shares among the even classes are what counts.' },
       edge: { title: 'Every share below 1 − 1/e', text: 'Choose a share a and an allowed error ε. For every large n some irreducible representation of the symmetric group has a negative trace on a share of the classes that differs from a by less than ε. Almost no trace is zero. The rows are the block rows of Other-04.' },
       alternating_edge: { title: 'The same for even permutations', text: 'The rows of the last theorem are restricted to the alternating group. About half of all classes are odd, so the proof first shows that the even classes alone have the same shares.' },
       some_zeros: { title: 'Rows with some zeros', text: 'Take β from 1/2 to 1 and any α below β − 1/2. For every large N there is a row with N to 2N boxes whose share of zeros lies strictly between α and β. The proof starts at the symmetric hook and walks to the single line, which has no zeros. It does not say which row it is.' },

@@ -22,12 +22,13 @@
     const s = SUMMARY[p.id.toLowerCase()];
     return !s ? 'none' : s.hypothesis ? 'conditional' : p.leanStatus;
   }
-  const LEGEND = { full: 'Complete', conditional: 'Rests on an assumption', external: 'Someone else’s project', none: 'No Lean proof yet' };
+  const LEGEND = { full: 'Complete', progress: 'Covers a part', conditional: 'Rests on an assumption', external: 'Someone else’s project', none: 'No Lean proof yet' };
   function stateLabel(p) {
     const state = stateOf(p);
     if (state === 'none') return 'None yet';
     if (state === 'full') return 'Complete';
     if (state === 'conditional') return p.leanStatus === 'external' ? 'External, conditional' : 'Conditional';
+    if (state === 'progress') return 'Covers a part';
     return ['open', 'partial'].includes(p.status) ? 'External, covers a part' : 'External project';
   }
 
@@ -129,13 +130,14 @@
   function scopeBox(p, s, q) {
     const state = stateOf(p), checked = window.leanChecked(q);
     const summary = state === 'full' ? 'This library’s record is a complete Lean proof of the result above.'
+      : state === 'progress' ? 'Lean has checked every step of the statements above. They answer only a part of the problem.'
       : isOwn(q) ? 'Lean has checked every step from the assumption to the result. The assumption itself is not proved here.'
         : checked ? 'This is someone else’s project. This library built it and checked its axioms on ' + checked + '.'
           : 'This is someone else’s project. This library has not checked its build or its axioms.';
     const group = (kind, title, items) => items && items.length ? el('div', { class: 'ln-group is-' + kind }, [
       el('h3', { text: title }), el('ul', null, items.map(x => rich('li', x)))
     ]) : null;
-    const assumed = s.assumed || (state === 'full'
+    const assumed = s.assumed || (state === 'full' || state === 'progress'
       ? ['No mathematical input. Lean’s axiom report lists nothing beyond its three standard axioms, ' + STANDARD + '.']
       : checked ? ['No mathematical input. For the main theorem, Lean’s axiom report lists only its three standard axioms, ' + STANDARD + '.'] : null);
     const note = flagNote(q);

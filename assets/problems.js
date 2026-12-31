@@ -12923,7 +12923,7 @@ window.PROBLEMS = [
 "topic": "Characters of Sₙ",
 "status": "partial",
 "label": "Partial",
-"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros. Their exact limits, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked only a part of them.",
+"explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros, and some limit of rows has a real share of plus, zero and minus. The exact limits of such rows, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked the rows without zeros for the symmetric and the alternating groups, the rows with some zeros and the odd columns, but not the rest.",
 "reviewed": "2026-12-31",
 "lean": false,
 "leanStatus": "progress",
@@ -12954,7 +12954,7 @@ window.PROBLEMS = [
 "slots": [
 {
 "title": "Parts of the paper in Lean 4",
-"meta": "11 Lean files · In progress · Uses Other-03",
+"meta": "22 Lean files · In progress · Uses Other-03",
 "href": "lean/#other-20",
 "state": "available",
 "also": [
@@ -12985,7 +12985,7 @@ window.PROBLEMS = [
 },
 {
 "title": "Which mixes of plus, zero and minus can occur?",
-"meta": "Rows, columns and the whole character table in one triangle · The full paper with a note for every sentence and formula, and 30 pictures and activities",
+"meta": "Rows, columns and the whole character table in one triangle · The full paper with a note for every sentence and formula, and 32 pictures and activities",
 "href": "read/other-20.html",
 "state": "available",
 "badge": "Partial result",
@@ -13002,18 +13002,18 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Determine the set of all limits of sign laws $\\mathsf L^{\\lambda_n}$ of rows with $\\lambda_n\\vdash n\\to\\infty$, the corresponding set for the columns, and the behaviour of $\\mathsf L(n)$ as $n\\to\\infty$.",
 "known": [
-"Rows. For every $a\\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The corner $(0,1,0)$ is a limit too. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for $G\\wr\\mathfrak S_n$ with a fixed finite group $G$. There is also a limit of rows with $\\frac14\\le p_0\\le\\frac34$. It comes from hooks $(n-i,1^i)$, and its exact place is not known. No limit inside the triangle is proved for rows. For the self-conjugate hooks $(j+1,1^j)$ the preprint conjectures the limit $(\\frac14,\\frac12,\\frac14)$.",
+"Rows. For every $a\\in[0,1]$ there are rows whose sign laws tend to $(1-a,0,a)$. The corner $(0,1,0)$ is a limit too. The same holds for the alternating groups, for the Weyl groups of types $B$ and $D$ and for $G\\wr\\mathfrak S_n$ with a fixed finite group $G$. There is also a limit of rows with $\\frac14\\le p_0\\le\\frac34$. It comes from hooks $(n-i,1^i)$, and its exact place is not known. There are also hooks of infinitely many sizes with $p_0\\ge\\frac14$ for which $p_+$ and $p_-$ stay above a fixed positive number. So some limit of rows lies inside the triangle. The proof does not say where. For the self-conjugate hooks $(j+1,1^j)$ the preprint conjectures the limit $(\\frac14,\\frac12,\\frac14)$.",
 "Columns. If $\\mu$ is odd, then $p_+=p_-$ exactly. If $\\mu$ consists of fixed cycles $\\rho$ and many fixed points, then $\\mathsf L_\\mu\\to(1-\\nu(\\rho),0,\\nu(\\rho))$. Here $\\nu(\\rho)$ is the chance that a product of correlated Gaussian numbers is negative, one for each even cycle of $\\rho$. If all cycles of $\\rho$ are odd, then $\\nu(\\rho)=0$. For a 4-cycle and a 2-cycle it is about $0.251$. For one long cycle $k$ and $n-k$ fixed points put $s=\\sqrt{6n}/\\pi$. If $k$ is odd and $k/s\\to\\kappa$, the limit is $\\bigl(\\frac{1+e^{-\\kappa}}2,0,\\frac{1-e^{-\\kappa}}2\\bigr)$. If $k$ is even and $k/s-\\log s-\\log\\log s\\to b$, the limit is $\\bigl(\\frac{1-p}2,p,\\frac{1-p}2\\bigr)$ with $p=\\exp(-e^{-b})$. So all points $(1-a,0,a)$ with $a\\le\\frac12$ and all points with $p_+=p_-$ are limits of columns. No limit of columns with $p_-\\gt p_+$ is known.",
 "The whole table. Miller and Scheinerman conjectured $p_0\\sim2/\\log n$. Peluse and Soundararajan proved that three natural classes of zeros each have this density. Computations suggest that the nonzero entries split evenly between the signs. Both statements are open."
 ],
 "source": "Simon Watts, 31 December 2026, after questions by Hopkins, Miller and Scheinerman",
 "checked": true,
-"caveat": "The results on rows and columns are in a preprint that has not been peer reviewed. Lean 4 has checked the statement on odd columns, but not the limits for the other columns. It has also checked rows with every share of negative entries below 63.2%, the same for the alternating groups together with their two extreme rows, and the theorem on rows with some zeros."
+"caveat": "The results on rows and columns are in a preprint that has not been peer reviewed. Lean 4 has checked the statement on odd columns, but not the limits for the other columns. It has also checked the whole theorem on rows without zeros for the symmetric and the alternating groups, with every share of negative entries from 0 to 1, and the theorem on rows with some zeros. It has not checked the theorem on a limit inside the triangle, the wreath products and the Weyl groups."
 },
 "partial": {
 "open": [
 [
-"The exact limits of rows with some zeros. One is conjectured: a quarter plus, half zero, a quarter minus.",
+"Which points inside the triangle are limits of rows. One is conjectured: a quarter plus, half zero, a quarter minus.",
 ""
 ],
 [
@@ -13032,11 +13032,11 @@ window.PROBLEMS = [
 "solved": [
 [
 "Rows can have every split between plus and minus, with no zeros in the limit.",
-"Watts, 2026, preprint"
+"Watts, 2026, preprint; checked in Lean"
 ],
 [
 "The same for alternating groups, the Weyl groups of types B and D, and wreath products.",
-"Watts, 2026, preprint"
+"Watts, 2026, preprint; the alternating groups are checked in Lean"
 ],
 [
 "One formula for the size and the sign of the entries in these rows.",
@@ -13053,6 +13053,10 @@ window.PROBLEMS = [
 [
 "Some rows of hook shape keep between a quarter and three quarters zeros in the limit.",
 "Watts, 2026, preprint; the theorem is checked in Lean"
+],
+[
+"Some limit of rows lies inside the triangle: at least a quarter zeros, and a real share of both signs.",
+"Watts, 2026, preprint; not checked in Lean"
 ]
 ]
 }
@@ -13072,7 +13076,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "other-20-partial",
-"src": "/assets/long/other-20-partial.js?v=256f40681c44",
+"src": "/assets/long/other-20-partial.js?v=146fe4f8c98e",
 "kit": [
 "/assets/long/kit.css?v=8fe7ab507002",
 "/assets/films/kit.js?v=b9ea33100987",
