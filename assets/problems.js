@@ -261,7 +261,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "ss-02-problem",
-"src": "/assets/long/ss-02-problem.js?v=05eee56cd8e2",
+"src": "/assets/long/ss-02-problem.js?v=ba0ee763b428",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
