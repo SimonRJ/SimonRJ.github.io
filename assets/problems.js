@@ -5933,7 +5933,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-03-problem.jpg",
 "long": {
 "id": "stanley-03-problem",
-"src": "/assets/long/stanley-03-problem.js?v=a6c66a9ba5e1",
+"src": "/assets/long/stanley-03-problem.js?v=5b3ae6fa0f74",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -5944,7 +5944,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "stanley-03-partial",
-"src": "/assets/long/stanley-03-partial.js?v=3f6d6615831e",
+"src": "/assets/long/stanley-03-partial.js?v=9448378001bf",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
