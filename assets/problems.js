@@ -8911,8 +8911,8 @@ window.PROBLEMS = [
 "topic": "Real zeros & total positivity",
 "status": "solved",
 "label": "Solved",
-"explain": "All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that log-concavity can fail, and Divoux, Lowen and Wang then showed that even unimodality can fail.",
-"reviewed": "2026-12-30",
+"explain": "All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that log-concavity can fail, and Divoux, Lowen and Wang then showed that even unimodality can fail. Together, in August 2026, they showed that there can be any number of peaks. In October 2026 Dong, Liu and Mao proved the inequality between points, lines and planes, W₂² ≥ W₁W₃, for every matroid. The four papers on flats from 2026 are preprints, not yet peer reviewed.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -8926,7 +8926,9 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/1511.02888",
 "https://arxiv.org/abs/2607.02208",
 "https://arxiv.org/abs/2607.22515",
-"https://arxiv.org/abs/2407.18974"
+"https://arxiv.org/abs/2407.18974",
+"https://arxiv.org/abs/2608.07342",
+"https://arxiv.org/abs/2610.29893"
 ],
 "page": "/problems/stanley-25.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=26",
@@ -8948,6 +8950,14 @@ window.PROBLEMS = [
 {
 "title": "Counterexamples for flats, part (c)",
 "href": "https://arxiv.org/abs/2607.22515"
+},
+{
+"title": "Flat counts with many peaks",
+"href": "https://arxiv.org/abs/2608.07342"
+},
+{
+"title": "Points, lines and planes: proof of the inequality",
+"href": "https://arxiv.org/abs/2610.29893"
 },
 {
 "title": "Journal article (DOI)",
@@ -8998,7 +9008,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-25-problem.jpg",
 "long": {
 "id": "stanley-25-problem",
-"src": "/assets/long/stanley-25-problem.js?v=648e0d18735d",
+"src": "/assets/long/stanley-25-problem.js?v=5f84c2725137",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -9011,7 +9021,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-25-solution.jpg",
 "long": {
 "id": "stanley-25-solution",
-"src": "/assets/long/stanley-25-solution.js?v=5e4f3cfeecf2",
+"src": "/assets/long/stanley-25-solution.js?v=e1953cd420ef",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

@@ -6,7 +6,7 @@ Stanley’s list · Real zeros & total positivity
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 30 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1968-1976 parts |
 | Year solved/disproved | 2015-11 AHK; 2026-07 disproofs c (preprint) · 2018 Annals a/b (journal) |
 | Lean 4 in this project | Planned |
@@ -17,9 +17,9 @@ Stanley’s list · Real zeros & total positivity
 
 ## Status
 
-All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that log-concavity can fail, and Divoux, Lowen and Wang then showed that even unimodality can fail.
+All three parts have answers. Absolute characteristic polynomial coefficients and independent set counts are log-concave. For flats counted by rank the answer is no: Larson showed in July 2026 that log-concavity can fail, and Divoux, Lowen and Wang then showed that even unimodality can fail. Together, in August 2026, they showed that there can be any number of peaks. In October 2026 Dong, Liu and Mao proved the inequality between points, lines and planes, W₂² ≥ W₁W₃, for every matroid. The four papers on flats from 2026 are preprints, not yet peer reviewed.
 
-Sources: [arXiv 1511.02888](https://arxiv.org/abs/1511.02888) · [arXiv 2607.02208](https://arxiv.org/abs/2607.02208) · [arXiv 2607.22515](https://arxiv.org/abs/2607.22515) · [arXiv 2407.18974](https://arxiv.org/abs/2407.18974)
+Sources: [arXiv 1511.02888](https://arxiv.org/abs/1511.02888) · [arXiv 2607.02208](https://arxiv.org/abs/2607.02208) · [arXiv 2607.22515](https://arxiv.org/abs/2607.22515) · [arXiv 2407.18974](https://arxiv.org/abs/2407.18974) · [arXiv 2608.07342](https://arxiv.org/abs/2608.07342) · [arXiv 2610.29893](https://arxiv.org/abs/2610.29893)
 
 ## Work in this folder
 
