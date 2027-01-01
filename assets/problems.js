@@ -7724,7 +7724,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-16-problem.jpg",
 "long": {
 "id": "stanley-16-problem",
-"src": "/assets/long/stanley-16-problem.js?v=fecb35268be8",
+"src": "/assets/long/stanley-16-problem.js?v=f2ad747538f9",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7735,7 +7735,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "stanley-16-partial",
-"src": "/assets/long/stanley-16-partial.js?v=feb04560d67b",
+"src": "/assets/long/stanley-16-partial.js?v=d43e0f3cd4af",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8059,7 +8059,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Keith McNulty’s preprints cover every partition through n = 10 and hook partitions of every size. The general case remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -8153,7 +8153,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-19-problem.jpg",
 "long": {
 "id": "stanley-19-problem",
-"src": "/assets/long/stanley-19-problem.js?v=bcd3b95545d3",
+"src": "/assets/long/stanley-19-problem.js?v=1dbb0b7835f4",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8166,7 +8166,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-19-partial.jpg",
 "long": {
 "id": "stanley-19-partial",
-"src": "/assets/long/stanley-19-partial.js?v=e70e3745877f",
+"src": "/assets/long/stanley-19-partial.js?v=b2d41faa87e9",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
