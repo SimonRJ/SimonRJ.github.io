@@ -28,4 +28,12 @@ const L = film('stanley-23-problem'), F = film('stanley-23-solution'), six = ran
   // Pair polynomials: the line graph of every graph with five dots has no claw.
   const P = range(5).flatMap(j => range(j).map(i => [i, j])); for (let m = 1; m < 1024; m += 7) { const l = P.filter((_, t) => m >> t & 1), e = range(l.length).flatMap(j => range(j).filter(i => l[i].some(v => l[j].includes(v))).map(i => [i, j])); ok.ok(!claw(l.length, e)); const [r, d] = real(poly(range(l.length), e)); ok.equal(r, d); }
 }
+{
+  // Lines of the small ladder that do not touch, and the three zeros of (1 + x)^3 + t x.
+  const G = J(L.GRID), e = range(7).flatMap(j => range(j).filter(i => G[i].some(v => G[j].includes(v))).map(i => [i, j])), p = poly(range(7), e); ok.deepEqual(plain(p), J(L.PAIRC)); ok.deepEqual(J(L.PAIRC), [1, 7, 11, 3]); ok.equal(L.PAIRS.length, 22); ok.ok(!claw(7, e)); const [r, d] = real(p); ok.equal(r, d);
+  const mul = (u, v) => [u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0]], cube = ([a, b], t) => { const u = [1 + a, b], v = mul(u, mul(u, u)); return Math.hypot(v[0] + t * a, v[1] + t * b); }; for (let k = 1; k <= 20; k++) L.threeZeros(k / 20).forEach((z, i) => { ok.ok(cube(z, k / 20) < 1e-9); ok.equal(z[1] !== 0, i > 0); });
+  // The sum over the pieces, divided by xi minus its mirror image, compared with the left side.
+  const side = (c, a, b) => { let I = [0, 0], D = [0, 0]; c.slice().reverse().forEach((v, i) => { const k = c.length - 1 - i; D = mul(D, [a, b]); D = [D[0] + I[0], D[1] + I[1]]; I = mul(I, [a, b]); I = [I[0] + v, I[1]]; }); return mul(mul([a, b], D), [I[0], -I[1]])[1] / b; };
+  for (const a of [-3, -1.34, -.6, .2, .9]) for (const b of [.1, .7, 1.16, 2]) { near(F.SUM6(a, b), side([1, 6, 9, 2], a, b), 1e-7); near(F.SUMC(a, b), side([1, 4, 3, 1], a, b), 1e-7); ok.ok(F.SUM6(a, b) > 0); } near(F.SUMC(F.RE, F.IM), 0); ok.ok(F.SUMC(F.RE - .15, F.IM) < 0);
+}
 };

@@ -8645,7 +8645,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Maria Chudnovsky and Paul Seymour proved that every zero of the independence polynomial of a claw-free graph is real.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -8723,7 +8723,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-23-problem.jpg",
 "long": {
 "id": "stanley-23-problem",
-"src": "/assets/long/stanley-23-problem.js?v=3dcde32f987e",
+"src": "/assets/long/stanley-23-problem.js?v=13337376397a",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8736,7 +8736,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-23-solution.jpg",
 "long": {
 "id": "stanley-23-solution",
-"src": "/assets/long/stanley-23-solution.js?v=4fcb3ce6dc86",
+"src": "/assets/long/stanley-23-solution.js?v=96bdcb7a0d5c",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8862,7 +8862,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-24-problem.jpg",
 "long": {
 "id": "stanley-24-problem",
-"src": "/assets/long/stanley-24-problem.js?v=18098ce6ea56",
+"src": "/assets/long/stanley-24-problem.js?v=c0869cfa1197",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
