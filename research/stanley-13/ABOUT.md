@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1988 |
 | Year solved/disproved | 2000-10-25 (preprint) · 2001 (journal) |
 | Lean 4 in this project | Planned |
@@ -17,9 +17,9 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients.
+Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients. Two preprints of December 2026, not yet refereed, give formulas that add up over standard Young tableaux.
 
-Sources: [arxiv.org](https://arxiv.org/abs/math/0010246)
+Sources: [arxiv.org](https://arxiv.org/abs/math/0010246) · [arXiv 2612.31157](https://arxiv.org/abs/2612.31157) · [arXiv 2612.32112](https://arxiv.org/abs/2612.32112)
 
 ## Work in this folder
 

@@ -7242,8 +7242,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "solved",
 "label": "Solved",
-"explain": "Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients.",
-"reviewed": "2026-12-16",
+"explain": "Mark Haiman proved that every coefficient in the Schur expansion of a modified Macdonald polynomial is a polynomial in q and t with nonnegative integer coefficients. Two preprints of December 2026, not yet refereed, give formulas that add up over standard Young tableaux.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -7254,7 +7254,9 @@ window.PROBLEMS = [
 "url": "https://doi.org/10.1090/S0894-0347-01-00373-3"
 },
 "sources": [
-"https://arxiv.org/abs/math/0010246"
+"https://arxiv.org/abs/math/0010246",
+"https://arxiv.org/abs/2612.31157",
+"https://arxiv.org/abs/2612.32112"
 ],
 "page": "/problems/stanley-13.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=16",
@@ -7276,6 +7278,14 @@ window.PROBLEMS = [
 {
 "title": "Journal article (DOI)",
 "href": "https://doi.org/10.1090/S0894-0347-01-00373-3"
+},
+{
+"title": "Gu, Guo, Qiu and Zhang · a formula over standard tableaux (2026 preprint)",
+"href": "https://arxiv.org/abs/2612.31157"
+},
+{
+"title": "Jiang, Jing and Liu · a second such formula (2026 preprint)",
+"href": "https://arxiv.org/abs/2612.32112"
 }
 ],
 "kind": "paper"
@@ -7319,7 +7329,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-13-problem.jpg",
 "long": {
 "id": "stanley-13-problem",
-"src": "/assets/long/stanley-13-problem.js?v=304654ce52b6",
+"src": "/assets/long/stanley-13-problem.js?v=4dc16564e4ce",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7332,7 +7342,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-13-solution.jpg",
 "long": {
 "id": "stanley-13-solution",
-"src": "/assets/long/stanley-13-solution.js?v=59983ddae766",
+"src": "/assets/long/stanley-13-solution.js?v=c0abd80d6156",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
