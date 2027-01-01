@@ -6664,8 +6664,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "partial",
 "label": "Partial",
-"explain": "Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the full Foulkes inequality remain open.",
-"reviewed": "2026-12-30",
+"explain": "Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A 2026 preprint by Hai Zhu proposes a finer form of Foulkes’ conjecture and proves it for two groups. A general rule and the full Foulkes inequality remain open.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -6678,7 +6678,8 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/2511.02312",
 "https://arxiv.org/abs/1509.03944",
-"https://hexagonmath.org/2610.00724v1"
+"https://hexagonmath.org/2610.00724v1",
+"https://arxiv.org/abs/2602.12623"
 ],
 "page": "/problems/stanley-09.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=12",
@@ -6701,6 +6702,10 @@ window.PROBLEMS = [
 {
 "title": "Related preprint · arXiv 1509.03944",
 "href": "https://arxiv.org/abs/1509.03944"
+},
+{
+"title": "Zhu · a finer form of Foulkes’ conjecture · arXiv 2602.12623",
+"href": "https://arxiv.org/abs/2602.12623"
 }
 ],
 "kind": "paper"
@@ -6749,7 +6754,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-09-problem.jpg",
 "long": {
 "id": "stanley-09-problem",
-"src": "/assets/long/stanley-09-problem.js?v=fbd72ff07cd1",
+"src": "/assets/long/stanley-09-problem.js?v=122b42f0aba6",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -6760,7 +6765,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "stanley-09-partial",
-"src": "/assets/long/stanley-09-partial.js?v=71b62522da33",
+"src": "/assets/long/stanley-09-partial.js?v=6906f7db21fe",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations &amp; symmetric functions</title>
-<meta name="description" content="Partial · Representations &amp; symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the…">
+<meta name="description" content="Partial · Representations &amp; symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A 2026 preprint by Hai…">
 <link rel="canonical" href="https://simonrj.github.io/problems/stanley-09.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-09.html">
-<meta property="og:description" content="Partial · Representations &amp; symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the…">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-09.html", "description": "Partial · Representations & symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Partial · Representations &amp; symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A 2026 preprint by Hai…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-09.html", "description": "Partial · Representations & symmetric functions. Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A 2026 preprint by Hai…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-09.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stanley-09 · Plethysm coefficients and Foulkes’ conjecture · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
 <script src="/assets/lean/catalog.js?v=0d8d3e5f2b5d" defer></script>
-<script src="/assets/problems.js?v=92b213e90da1" defer></script>
+<script src="/assets/problems.js?v=732260d32f1e" defer></script>
 <script src="/assets/welcome.js?v=e37e7782b404" defer></script>
 <script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
@@ -44,8 +44,8 @@
 <h1>Stanley-09 · Plethysm coefficients and Foulkes’ conjecture</h1>
 <p>Partial · Lean 4 — No project listed · Partial results</p>
 <p>Posed by · H. O. Foulkes (1950)</p>
-<p>Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the full Foulkes inequality remain open.</p>
-<p>Catalogue review · 2026-12-30</p>
+<p>Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A 2026 preprint by Hai Zhu proposes a finer form of Foulkes’ conjecture and proves it for two groups. A general rule and the full Foulkes inequality remain open.</p>
+<p>Catalogue review · 2027-01-01</p>
 <h2 id="question">Question</h2>
 <p>For symmetric functions $f,g$ with $g$ a sum of monomials $g=\sum_i x^{\alpha_i}$ with coefficient $1$, the plethysm is $f[g]=f(x^{\alpha_1},x^{\alpha_2},\dots)$; in general $f\mapsto f[g]$ is the ring homomorphism with $p_k[g]=g(x_1^k,x_2^k,\dots)$.</p>
 <p>$s_\lambda$ is the Schur function and $\langle\cdot,\cdot\rangle$ the Hall inner product. Here $s_m[s_n]=h_m[h_n]$ is the Frobenius characteristic of the permutation action of $S_{mn}$ on set partitions of $[mn]$ into $m$ blocks of size $n$, so $\langle s_m[s_n],s_\lambda\rangle\in\mathbb{N}$ for $\lambda\vdash mn$.</p>
@@ -59,6 +59,7 @@
 <p><a href="https://doi.org/10.1112/jlms/s1-25.3.205">H. O. Foulkes, Concomitants of the quintic and sextic up to degree four in the coefficients of the ground form, J. London Math. Soc. 25 (1950), 205–209.</a></p>
 <p><a href="https://arxiv.org/abs/2511.02312">Plethysm coefficients and Foulkes’ conjecture</a> · The linked preprint gives a counting rule for output partitions with at most two rows.</p>
 <p><a href="https://arxiv.org/abs/1509.03944">Related preprint · arXiv 1509.03944</a></p>
+<p><a href="https://arxiv.org/abs/2602.12623">Zhu · a finer form of Foulkes’ conjecture · arXiv 2602.12623</a></p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/stanley-09-problem.mp4">Problem video</a></p>
 <p>Partial solution video · it is drawn live on this page</p><div class="paper-more"><strong>Related problems</strong><a href="/problems/stanley-10.html">Stanley-10 · Kronecker coefficients</a><a href="/problems/stanley-11.html">Stanley-11 · Schubert structure constants</a><a href="/problems/stanley-12.html">Stanley-12 · Row sums of the character table</a></div><a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>

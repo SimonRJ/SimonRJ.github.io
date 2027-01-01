@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 1950 Foulkes; stated 1999 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-09.html) · [Film](https://simonrj.github.io/problems/videos/stanley-09-problem.mp4) |
@@ -15,9 +15,9 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A general rule and the full Foulkes inequality remain open.
+Pak, Panova and Swanson give a counting rule when the output partition has at most two rows. An unrefereed 2026 preprint by Suvrit Sra reports Foulkes’ inequality for very unequal sizes. A 2026 preprint by Hai Zhu proposes a finer form of Foulkes’ conjecture and proves it for two groups. A general rule and the full Foulkes inequality remain open.
 
-Sources: [arXiv 2511.02312](https://arxiv.org/abs/2511.02312) · [arXiv 1509.03944](https://arxiv.org/abs/1509.03944) · [hexagonmath.org](https://hexagonmath.org/2610.00724v1)
+Sources: [arXiv 2511.02312](https://arxiv.org/abs/2511.02312) · [arXiv 1509.03944](https://arxiv.org/abs/1509.03944) · [hexagonmath.org](https://hexagonmath.org/2610.00724v1) · [arXiv 2602.12623](https://arxiv.org/abs/2602.12623)
 
 ## Work in this folder
 
