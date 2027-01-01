@@ -4,11 +4,11 @@
 @kicker OPAC-030 · New explicit solution · Macdonald polynomials
 @lede Fill a staircase of boxes with numbers and keep two scores. Flip the staircase over and the two scores trade places. This has been known for years, but nobody could say which filling goes to which. Nicholas Loehr built a matching. It is huge and strange, and it works.
 @by Nicholas A. Loehr
-@paper Nicholas A. Loehr, “An Outrageous Bijective Proof of the q,t-Symmetry Property of Macdonald Polynomials”, version 1, 9 December 2026
-@source https://arxiv.org/abs/2612.15693v1
-@pdf https://arxiv.org/pdf/2612.15693v1
+@paper Nicholas A. Loehr, “An Outrageous Bijective Proof of the q,t-Symmetry Property of Macdonald Polynomials”, version 2, 31 December 2026
+@source https://arxiv.org/abs/2612.15693v2
+@pdf https://arxiv.org/pdf/2612.15693v2
 @abstract The modified Macdonald polynomials satisfy $\widetilde H_\mu(x;q,t)=\widetilde H_{\mu'}(x;t,q)$. We explain a proof of this symmetry by explicit bijections on fillings. The algebraic argument, which uses determinants and division, is replaced step by step by operations on signed collections of objects. The resulting bijection is explicit but far from simple.
-@scope **What this page proves.** We prove in full: why three facts force the symmetry, how matchings can be added, chained and divided, and why swapping two neighbouring numbers keeps both scores. We quote the formulas for signed fillings from Haglund, Haiman and Loehr. The step that joins everything is outlined, because the paper itself sends the reader to a second paper for part of it. The paper is a few weeks old and, as far as we know, not yet refereed. We tested the examples and all the maps shown here by computer for small shapes. The rules for determinants of collections are proved in the last section.
+@scope **What this page proves.** We prove in full: why three facts force the symmetry, how matchings can be added, chained and divided, and why swapping two neighbouring numbers keeps both scores. We quote the formulas for signed fillings from Haglund, Haiman and Loehr. The step that joins everything is outlined, because the paper itself sends the reader to a second paper for part of it. The paper first appeared on 9 December 2026 and, as far as we know, is not yet refereed. This page follows version 2 of 31 December, which corrects small errors and keeps the theorems. We tested the examples and all the maps shown here by computer for small shapes. The rules for determinants of collections are proved in the last section.
 @sym \mu' | The flipped shape: rows of $\mu$ become columns.
 @sym \mathrm{maj} | The first score. It counts places where a number is larger than the one below, with extra points for boxes above.
 @sym \mathrm{inv} | The second score. It counts pairs in the wrong order, corrected by the boxes to the right.
@@ -197,7 +197,7 @@ The inversions are kept: a frozen descent has a 1 above a 0, and the boxes read 
 ::
 :: Proof of Theorem 9 | status: full
 ? Put the two steps together | First set the old descents aside.
-In the filling take all boxes with $a$ or $a+1$. Remove each pair where $a+1$ stands directly on $a$. On the remaining boxes use $F$. The removed pairs contain equally many of both numbers, so the supplies are exchanged. A descent between $a+1$ and $a$ was there before exactly if it is there after: the old ones were set aside, and $F$ makes no new ones. Comparisons with other numbers do not change. So the descents are in the same places and maj is the same. The count of inversions is the same by Lemma 11 and the window argument for the removed pairs. As inv is this count minus a number that depends only on the descents, inv is the same.
+In the filling take all boxes with $a$ or $a+1$. Remove each pair where $a+1$ stands directly on $a$. On the remaining boxes use $F$. The removed pairs contain equally many of both numbers, so the supplies are exchanged. A descent between $a+1$ and $a$ was there before exactly if it is there after: the old ones were set aside, and $F$ makes no new ones. Beside the pairs none can arise either: a box just above a pair stands on $a+1$, and a box just below a pair has an $a$ on top of it. Comparisons with other numbers do not change. So the descents are in the same places and maj is the same. The count of inversions is the same by Lemma 11 and the window argument for the removed pairs. As inv is this count minus a number that depends only on the descents, inv is the same.
 ? Both scores are safe | The two scores depend only on descents and inversions.
 ::
 
@@ -250,7 +250,7 @@ There is a table of collections $A$ for the tests of Section 3, with explicit ru
 ? What must be checked | This step was missing in the AI manuscript. There the equality of totals was used instead of a map.
 ::
 :: Proof (outline) | status: outline
-? Four translations | Each arrow is an explicit map. For one of them the paper refers to a second paper by the same author.
+? Four translations | Each arrow is an explicit map. For one of them the paper refers to a second paper by the same author, which is on arXiv since 28 December 2026 (2612.45215).
 The entry of the operation $f\mapsto f[z]$ in row $\lambda$ and column $\nu$ is a collection of *bricks*. Cover the rows of $\lambda$ with horizontal bricks of lengths $\nu_1,\nu_2,\dots$ Each brick is negative, except that the first brick of a row may also be positive. A positive brick of length $k$ has weight $z^k$. For $n=2$ this gives $z^2-1$ for one brick of length 2, and $z(-1)+(-1)(-1)=1-z$ for two bricks of length 1 in a row, as in Section 3.
 ? Lego for the formula | The bricks reproduce the two formulas at the start of Section 3.
 Now a brick pattern and a filling with matching supply are combined. (1) The swaps of Section 6 bring the supply of the filling into the order in which the bricks lie. (2) The filling is replaced by a standard filling, with $1,\dots,n$ once each, and a word that remembers the old numbers. (3) An explicit cancellation turns bricks and word into one signed word. This is the step proved in the companion paper. (4) Signed word and standard filling are put together to a signed filling, and the pairings of Fact 12 remove all but the survivors. What is left is $L$.
@@ -277,8 +277,8 @@ Because of the zeros, $\det L$ is just the product of the diagonal entries $L(\n
 
 # 9. Concluding remarks | Useful or outrageous?
 ? An honest verdict | The author himself calls the matching outrageous.
-The rule is explicit, but nobody would want to carry it out by hand, even for small shapes. It also explains no new property of the scores. A short and natural matching, which one could describe to a friend, is still missing.
-? Solved, and still open | The problem asked for an explicit matching, and this is one. The dream of a simple one remains. | On the day this paper appeared, Graham Hawkes announced a different solution, found independently. We have not checked it.
+The rule is explicit, but nobody would want to carry it out by hand, even for small shapes. It also explains no new property of the scores. A short and natural matching, which one could describe to a friend, is still missing. Version 2 of the paper reports a computer program that carries out the whole matching and confirms it for all shapes with at most four boxes.
+? Solved, and still open | The problem asked for an explicit matching, and this is one. The dream of a simple one remains. | On the day this paper appeared, Graham Hawkes announced a different solution, found independently. This library explains it on a page of its own.
 What is valuable are the tools: chasing, dividing with lists, and the swap that keeps both scores. They show that even a proof with determinants and division can be turned into pure matching.
 ? Tools for other problems | Computer programs that check long proofs work in a similar spirit: each step must be a definite rule, and nothing may be assumed in secret.
 

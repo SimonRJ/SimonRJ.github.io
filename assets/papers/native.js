@@ -228,7 +228,7 @@ if(edition){
 const loading=document.querySelector('#loading');
 try {
  if(P.source){
-  const cleared = new Set(["https://arxiv.org/html/2209.12239v1","https://arxiv.org/html/2210.14839v2","https://arxiv.org/html/2506.11837v2","https://arxiv.org/html/2101.11078v1","https://arxiv.org/html/2612.15646v1","https://arxiv.org/html/2610.10545v1","https://arxiv.org/html/2609.02604v2","https://arxiv.org/html/1408.5108v1","https://arxiv.org/html/2602.07751v1","https://arxiv.org/html/2611.37753v1","https://arxiv.org/html/2101.07245v3","https://arxiv.org/html/2612.19833v1","https://arxiv.org/html/2610.28186v1","https://arxiv.org/html/2610.28780v1","https://arxiv.org/html/2403.05674v3","https://arxiv.org/html/2304.03039v3"]);
+  const cleared = new Set(["https://arxiv.org/html/2209.12239v1","https://arxiv.org/html/2210.14839v2","https://arxiv.org/html/2506.11837v2","https://arxiv.org/html/2101.11078v1","https://arxiv.org/html/2612.15646v2","https://arxiv.org/html/2610.10545v1","https://arxiv.org/html/2609.02604v2","https://arxiv.org/html/1408.5108v1","https://arxiv.org/html/2602.07751v1","https://arxiv.org/html/2611.37753v1","https://arxiv.org/html/2101.07245v3","https://arxiv.org/html/2612.19833v1","https://arxiv.org/html/2610.28186v1","https://arxiv.org/html/2610.28780v1","https://arxiv.org/html/2403.05674v3","https://arxiv.org/html/2304.03039v3"]);
   if(!cleared.has(P.source)) throw Error('Use the original source link for this edition.');
   const response=await fetch(P.source,{credentials:'omit',signal:AbortSignal.timeout(45000)});
   if(!response.ok)throw Error(response.status);

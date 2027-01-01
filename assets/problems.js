@@ -4468,7 +4468,7 @@ window.PROBLEMS = [
 "statement": "Theorem. Fix a totally ordered alphabet $\\mathcal A$. For each $n\\ge0$ there is a bijection on fillings of partitions of $n$ with entries in $\\mathcal A$ that sends each shape $\\mu$ to its transpose $\\mu'$, preserves content and interchanges $\\operatorname{inv}$ and $\\operatorname{maj}$. Consequently $\\widetilde H_\\mu(Z;q,t)=\\widetilde H_{\\mu'}(Z;t,q)$ follows bijectively from the Haglund–Haiman–Loehr formula. Loehr independently constructs a content-preserving bijection $\\mathcal F(\\mu)\\to\\mathcal F(\\mu')$ sending $(\\operatorname{inv}_\\mu,\\operatorname{maj}_\\mu)$ to $(\\operatorname{maj}_{\\mu'},\\operatorname{inv}_{\\mu'})$.",
 "source": "arXiv:2612.15646 (Hawkes), Theorem 1; arXiv:2612.15693 (Loehr), abstract and §5.6",
 "checked": true,
-"caveat": "Both are unrefereed preprints posted on 11 December 2026."
+"caveat": "Both are unrefereed preprints posted on 11 December 2026 and revised at the end of that month."
 }
 }
 },
@@ -4514,14 +4514,14 @@ window.PROBLEMS = [
 "bibtex": "@misc{Hawkes2026qt,\n  author = {Hawkes, Graham},\n  title = {The $q,t$-symmetry of {M}acdonald polynomials via a bijection on fillings},\n  year = {2026},\n  eprint = {2612.15646},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  url = {https://arxiv.org/abs/2612.15646}\n}",
 "url": "https://arxiv.org/abs/2612.15646",
 "checked": true,
-"note": "Preprint submitted 11 December 2026; not yet refereed."
+"note": "Preprint submitted 11 December 2026; version 2, with a rewritten second half, 27 December 2026. Not yet refereed."
 },
 {
 "text": "N. A. Loehr, An outrageous bijective proof of the q,t-symmetry property of Macdonald polynomials, preprint (2026). arXiv:2612.15693.",
 "bibtex": "@misc{Loehr2026outrageous,\n  author = {Loehr, Nicholas A.},\n  title = {An Outrageous Bijective Proof of the $q,t$-Symmetry Property of {M}acdonald Polynomials},\n  year = {2026},\n  eprint = {2612.15693},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  url = {https://arxiv.org/abs/2612.15693}\n}",
 "url": "https://arxiv.org/abs/2612.15693",
 "checked": true,
-"note": "Independent solution, submitted 11 December 2026; not yet refereed."
+"note": "Independent solution, submitted 11 December 2026; corrected version 2, 31 December 2026. Not yet refereed."
 }
 ]
 }
