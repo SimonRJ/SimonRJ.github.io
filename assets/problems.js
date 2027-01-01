@@ -8773,7 +8773,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Brändén, Haglund, Visontai and Wagner proved the real-rootedness claim for monotone columns. Reversing the rows interchanges increasing and decreasing columns without changing the permanent.",
-"reviewed": "2026-12-19",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -8862,7 +8862,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-24-problem.jpg",
 "long": {
 "id": "stanley-24-problem",
-"src": "/assets/long/stanley-24-problem.js?v=c0869cfa1197",
+"src": "/assets/long/stanley-24-problem.js?v=39aa164f478a",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8875,7 +8875,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-24-solution.jpg",
 "long": {
 "id": "stanley-24-solution",
-"src": "/assets/long/stanley-24-solution.js?v=5fd5eb69904e",
+"src": "/assets/long/stanley-24-solution.js?v=8b30a2e2dc4e",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
