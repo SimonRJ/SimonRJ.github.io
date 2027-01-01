@@ -637,38 +637,68 @@ window.LEAN_CATALOG = [
 "id": "Stanley-05",
 "root": "research/stanley-05/project",
 "headline": "Stanley05/Main.lean",
-"check": "Stanley05/Main.lean",
+"check": "CheckAll.lean",
 "status": "full",
 "repo": "SimonRJ/simonrj.github.io",
 "slug": "stanley-05",
 "title": "Decomposing k-fold acyclic complexes",
 "problemStatus": "Disproved",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-05",
-"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/7cca5498d587665878d574798938cb38ee7c4550/research/stanley-05/project",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/f64786533fc7a24e6533d8a6aa984ec00bc95ccd/research/stanley-05/project",
 "base": "../research/stanley-05/project/",
-"commit": "7cca5498d587665878d574798938cb38ee7c4550",
+"commit": "f64786533fc7a24e6533d8a6aa984ec00bc95ccd",
 "scan": {
 "sorry": 0,
 "admit": 0,
 "axiom": 0,
 "native_decide": 0,
-"theorems": 266,
-"defs": 186
+"theorems": 299,
+"defs": 238
 },
 "toolchain": "leanprover/lean4:v4.19.0",
 "mathlib": "v4.19.0",
 "usesMathlib": true,
 "mains": [
 {
-"name": "disproof",
+"name": "Stanley05.disproof",
 "file": "Stanley05/Main.lean",
 "line": 112
+},
+{
+"name": "Stanley05.no_rank_two_partition",
+"file": "Stanley05/Main.lean",
+"line": 108
+},
+{
+"name": "Stanley05.small_counterexample",
+"file": "Stanley05/Smaller.lean",
+"line": 23
+},
+{
+"name": "Stanley05.ball_counterexample",
+"file": "Stanley05/Smaller.lean",
+"line": 36
+},
+{
+"name": "Stanley05.ballComplex",
+"file": "Stanley05/Embed.lean",
+"line": 220
+},
+{
+"name": "Stanley05.disproof_small",
+"file": "Stanley05/Smaller.lean",
+"line": 51
+},
+{
+"name": "Stanley05.disproof_ball",
+"file": "Stanley05/Smaller.lean",
+"line": 57
 }
 ],
-"zip": "zips/stanley-05-7cca549.zip",
-"zipBytes": 30271,
-"fileCount": 9,
-"lineCount": 2124,
+"zip": "zips/stanley-05-f647865.zip",
+"zipBytes": 44615,
+"fileCount": 15,
+"lineCount": 2910,
 "flagged": []
 },
 {

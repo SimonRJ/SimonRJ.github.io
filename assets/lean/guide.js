@@ -356,11 +356,14 @@
   };
 
   T['stanley-05'] = {
-    lead: 'A counterexample: a complex Ω₃ that is 2-fold acyclic over every ring but cannot be cut into rank-two Boolean intervals.',
+    lead: 'Doolittle and Goeckner’s complex Ω₃ is 2-fold acyclic over every ring but cannot be cut into rank-two Boolean intervals. Two new, smaller complexes fail when the lower ends must form a subcomplex, as Stanley asked.',
     start: 'disproof',
     notes: {
       no_rank_two_partition: { title: 'No good partition exists', text: 'For every way P of cutting Ω₃ into pieces, P is not a partition into rank-two Boolean intervals. The proof gives each face a weight (<code>y</code>) and shows that no partition into such intervals can match the weights’ total.' },
-      disproof: { title: 'The answer to Stanley’s Problem 5', text: '<code>¬ Problem5 K</code>: the statement of Problem 5 (for k = 2) is false, over every commutative ring K. Assume it (<code>intro h</code>), apply it to Ω₃ to get a partition P, and contradict <code>no_rank_two_partition</code>.' }
+      disproof: { title: 'The answer to Stanley’s Problem 5', text: '<code>¬ Problem5 K</code>: the statement of Problem 5 (for k = 2) is false, over every commutative ring K. Assume it (<code>intro h</code>), apply it to Ω₃ to get a partition P, and contradict <code>no_rank_two_partition</code>.' },
+      no_closed_partition: { title: 'A short reason for smaller examples', text: 'Suppose every edge uv has a vertex x joined to u and to v, while xuv is not a face. Then no partition has lower ends that form a subcomplex. The interval of the empty face is [∅, uv]. So no lower end contains u or v, and the edges xu and xv both lie in the one interval that starts at x. Its upper end would contain xuv.' },
+      small_counterexample: { title: '84 faces are enough', text: 'The complex <code>small</code> has 8 vertices and 14 tetrahedra. It is 2-fold acyclic over every commutative ring, has exactly 84 faces, and no partition of the kind Stanley asked for.' },
+      ball_counterexample: { title: 'An example in ordinary space', text: 'The complex <code>ball</code> has 9 vertices, 17 tetrahedra and 100 faces. Points in ℝ³ are given for the vertices, and two faces always meet exactly in the convex hull of their common vertices.' }
     }
   };
 

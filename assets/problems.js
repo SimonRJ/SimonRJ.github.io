@@ -6132,8 +6132,8 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "disproved",
 "label": "Disproved",
-"explain": "Doolittle and Goeckner constructed a 2-fold acyclic complex whose faces cannot be partitioned into Boolean intervals of rank two.",
-"reviewed": "2026-12-18",
+"explain": "Doolittle and Goeckner constructed a 2-fold acyclic complex whose faces cannot be partitioned into Boolean intervals of rank two. New here (January 2027, not peer reviewed): if the lower ends must form a subcomplex, as Stanley asked, a complex with 84 faces and a ball in ℝ³ with 100 faces already fail. Both are proved in Lean.",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -6158,8 +6158,8 @@ window.PROBLEMS = [
 },
 "slots": [
 {
-"title": "Doolittle and Goeckner’s Ω₃ in Lean 4",
-"meta": "9 Lean files · Complete",
+"title": "Ω₃ and two smaller counterexamples in Lean 4",
+"meta": "15 Lean files · Complete",
 "href": "lean/#stanley-05",
 "state": "available",
 "also": [
@@ -6207,7 +6207,7 @@ window.PROBLEMS = [
 "solution": {
 "formal": {
 "definitions": [],
-"statement": "Counterexample. There is an explicit $3$-dimensional $2$-fold acyclic simplicial complex that cannot be written as a disjoint union of rank-$2$ Boolean intervals $[F,F']$ at all, so in particular not with the bottom faces $F$ forming a subcomplex; the smallest example given, $\\Omega_3$, has $f$-polynomial $1+20t+136t^2+216t^3+99t^4$. Hence the answer to the question is no already for $j=0$ ($k=2$). On the positive side, every $k$-fold acyclic complex is a disjoint union of Boolean trees of rank $k$ whose minimal faces form a subcomplex, and the conjecture holds when $k=\\dim\\Delta$ (in particular whenever $\\dim\\Delta\\le 2$).",
+"statement": "Counterexample. There is an explicit $3$-dimensional $2$-fold acyclic simplicial complex that cannot be written as a disjoint union of rank-$2$ Boolean intervals $[F,F']$ at all, so in particular not with the bottom faces $F$ forming a subcomplex; the smallest example given, $\\Omega_3$, has $f$-polynomial $1+20t+136t^2+216t^3+99t^4$. Hence the answer to the question is no already for $j=0$ ($k=2$). On the positive side, every $k$-fold acyclic complex is a disjoint union of Boolean trees of rank $k$ whose minimal faces form a subcomplex, and the conjecture holds when $k=\\dim\\Delta$ (in particular whenever $\\dim\\Delta\\le 2$). New on this site (January 2027, proved in Lean, not peer reviewed): with condition (b), smaller complexes fail for $k=2$. If every edge $uv$ has a vertex $x$ with $xu,xv\\in\\Delta$ and $xuv\\notin\\Delta$, then no partition satisfies (a) and (b). A 2-fold acyclic complex with this property has $8$ vertices, $14$ tetrahedra and $84$ faces. Another one is a $3$-ball in $\\mathbb R^3$ with $9$ vertices, $17$ straight tetrahedra and $100$ faces. Both can be partitioned if only (a) is required.",
 "source": "arXiv:1811.08518v3 (Combinatorial Theory 1 (2021), #13), Theorem 3.2, Remark 3.5, Theorem 4.5 and Corollary 5.6",
 "checked": true,
 "caveat": ""
@@ -6233,7 +6233,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-05-solution.jpg",
 "long": {
 "id": "stanley-05-solution",
-"src": "/assets/long/stanley-05-solution.js?v=5e38a56c0d0f",
+"src": "/assets/long/stanley-05-solution.js?v=6fd308dd7a9b",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

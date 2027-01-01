@@ -123,12 +123,14 @@ add('opac-038', theorem='eventual_raw_and_miller', also=['every_degree_limits', 
     outside=['Theorem A uses a fixed length constant of 4/5. The extension to every ratio, Proposition 2, is proved in the separate project Other-04.',
              'The project does not find which row is the most negative. Other-03 shows that the largest share tends to 100%.'])
 
-add('stanley-05', theorem='disproof', file='Stanley05/Main.lean', label='Stanley’s question with k = 2',
+add('stanley-05', theorem='disproof', also=['small_counterexample', 'ball_counterexample'], file='Stanley05/Main.lean', label='Stanley’s question with k = 2',
     setup=[r'A simplicial complex is 2-fold acyclic if the complex and the link of every vertex have no homology. A rank-two interval $[F,G]$ holds the four faces between $F$ and $G$ when $G$ has two more vertices than $F$.'],
     maths=r'There is a complex $\Omega_3$ that is 2-fold acyclic over every commutative ring, but whose faces cannot be split into rank-two intervals: $$\Omega_3\ne\bigsqcup_i\,[F_i,G_i]\quad\text{with }|G_i|=|F_i|+2.$$',
     proved=['The conjecture fails for k = 2, over every commutative ring.',
-            'No partition into rank-two intervals exists at all, even without the rule about the lower ends.'],
-    outside=['The example is Doolittle and Goeckner’s. Other values of k are not part of these files.'])
+            'For $\\Omega_3$ no partition into rank-two intervals exists at all, even without the rule about the lower ends.',
+            'With that rule, which is part of Stanley’s question, a complex with 8 vertices and 84 faces fails too, and so does one with 9 vertices and 100 faces.',
+            'The one with 100 faces sits in $\\mathbb R^3$ with straight tetrahedra: any two faces meet exactly in the hull of their common vertices.'],
+    outside=['The example $\\Omega_3$ is Doolittle and Goeckner’s. The two smaller ones are new and have not been peer reviewed.', 'The two smaller ones do have a partition if the lower ends may be arbitrary. Only $\\Omega_3$ has none at all.', 'That no complex with 7 or fewer vertices is a counterexample was found by a computer enumeration, not in Lean. Other values of k are not part of these files.'])
 
 add('stanley-06', theorem='stanley06', also=['not_all_cohenMacaulay_partitionable'], file='Stanley06/Main.lean', label='Duval, Goeckner, Klivans and Martin, Theorem 3.5',
     setup=['A complex is partitionable if its faces split into intervals, one below each facet. A facet is a largest face.'],

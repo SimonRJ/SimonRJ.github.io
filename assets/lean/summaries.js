@@ -273,6 +273,18 @@ window.LEAN_SUMMARIES = {
 },
 "stanley-05": {
 "theorem": "disproof",
+"also": [
+{
+"name": "small_counterexample",
+"file": "Stanley05/Smaller.lean",
+"line": 23
+},
+{
+"name": "ball_counterexample",
+"file": "Stanley05/Smaller.lean",
+"line": 36
+}
+],
 "file": "Stanley05/Main.lean",
 "label": "Stanley’s question with k = 2",
 "setup": [
@@ -281,14 +293,17 @@ window.LEAN_SUMMARIES = {
 "maths": "There is a complex $\\Omega_3$ that is 2-fold acyclic over every commutative ring, but whose faces cannot be split into rank-two intervals: $$\\Omega_3\\ne\\bigsqcup_i\\,[F_i,G_i]\\quad\\text{with }|G_i|=|F_i|+2.$$",
 "proved": [
 "The conjecture fails for k = 2, over every commutative ring.",
-"No partition into rank-two intervals exists at all, even without the rule about the lower ends."
+"For $\\Omega_3$ no partition into rank-two intervals exists at all, even without the rule about the lower ends.",
+"With that rule, which is part of Stanley’s question, a complex with 8 vertices and 84 faces fails too, and so does one with 9 vertices and 100 faces.",
+"The one with 100 faces sits in $\\mathbb R^3$ with straight tetrahedra: any two faces meet exactly in the hull of their common vertices."
 ],
 "outside": [
-"The example is Doolittle and Goeckner’s. Other values of k are not part of these files."
+"The example $\\Omega_3$ is Doolittle and Goeckner’s. The two smaller ones are new and have not been peer reviewed.",
+"The two smaller ones do have a partition if the lower ends may be arbitrary. Only $\\Omega_3$ has none at all.",
+"That no complex with 7 or fewer vertices is a counterexample was found by a computer enumeration, not in Lean. Other values of k are not part of these files."
 ],
 "line": 112,
-"code": "theorem disproof (K : Type*) [CommRing K] : ¬ Problem5 K",
-"also": []
+"code": "theorem disproof (K : Type*) [CommRing K] : ¬ Problem5 K"
 },
 "stanley-06": {
 "theorem": "stanley06",

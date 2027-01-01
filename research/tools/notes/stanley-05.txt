@@ -377,6 +377,7 @@ The counts of $\Omega_3$ | 20 points, 136 edges, 216 triangles, 99 tetrahedra. T
 > $64+3\cdot136=472=118\cdot4$ | all faces of $\Omega_3$
 = 1dnhlhj1e | This is the smallest known counterexample to Conjecture 1.3.
 The record | At the time of the paper nobody knew a smaller counterexample. | It is not claimed that there is none. | story@2
++ New on this site (January 2027, proved in Lean, not peer reviewed): a counterexample with 84 faces. It is smaller only for the conjecture as stated, where the bottoms must form a complex. It has a tiling without that rule, and $\Omega_3$ has none.
 = 1ks0ljh4j | Considering the above discussion showing that \Omega_6 is a counterexa
 A wish | The proof for six copies is short. For three copies one would like a proof of the same kind. | The weights $+1$ and $-1$ are a step in this direction: they can be checked by hand, though it takes patience. | weights@1
 = ck5axls | Let \Delta be a simplicial complex.
@@ -684,23 +685,30 @@ The main question | For which shapes is the conjecture still true? | One looks f
 Smallest in one sense | In dimension 2 and below there is no counterexample. So dimension 3 is the lowest possible. | But there could be examples with fewer points or fewer facets. | count@omega:0
 = 17lfrrl2w | What is a minimal counterexample to Conjecture 1.3 with respect to the
 Question 6.1 | What is the smallest counterexample, if one counts faces, points or facets? | The one in the paper has 472 faces, 20 points and 99 facets. | count@omega:0
++ New on this site (January 2027, proved in Lean, not peer reviewed): 8 points, 14 facets and 84 faces are enough. A computer went through all complexes with 7 or fewer points and found no counterexample. So 8 is the smallest number of points. The smallest numbers of faces and facets are still unknown.
++ The reason is short. The block of $\varnothing$ has an edge $uv$ on top, so no bottom contains $u$ or $v$. If $x$ is joined to both, then $xu$ and $xv$ lie in the block that starts at $x$, so $xuv$ must be a face. In the small example every edge $uv$ has an $x$ for which $xuv$ is missing.
 = 1gxf2011z | Though our counterexample is three-dimensional, it cannot be embedded 
 It does not fit into our space | $\Omega_3$ is made of solid tetrahedra, but one cannot build it in ordinary space without pieces running through each other. | One reason: some triangles belong to three tetrahedra, for example $ABC$ to $ABCE$, $ABCG$ and $ABCJ$. A triangle has only two sides. | sides@3
 = 1a1pziv1n | It is unknown if non-embeddability is necessary to be a counterexample
 Is that necessary? | Perhaps every counterexample has this defect, perhaps not. | Necessary means: without it there is no counterexample. | sides@2
 + If it were necessary, every shape that can be built in our space would obey the conjecture.
++ It is not necessary. See the next note.
 = 1utz38n1x | Is it possible to find a counterexample to Conjecture 1.3 that embeds 
 Question 6.2, first part | Is there a counterexample that can be built in ordinary space? | Embed means: place it there without crossings. | sides@1
 + A shape in ordinary space has at most two tetrahedra at each triangle, one on each side.
++ New on this site (January 2027, proved in Lean, not peer reviewed): yes. Nine points with coordinates from $-2$ to $2$ span 17 tetrahedra without crossings. They have 100 faces together and form a counterexample to Conjecture 1.3.
 = ag2vlz24 | In general, is it possible to find a d -dimensional counterexample tha
 Question 6.2, second part | The same question for each dimension $d$. | A flat example would have dimension 2. By Section 5 there is none, so $d\geqslant3$. | hole@sub:
++ For $d=3$ the last note answers it. For larger $d$ we do not know.
 = tghbqb2u | It is also unknown whether complexes with additional topological or co
 Nicer shapes | Extra structure may exclude counterexamples. | Balls are the most natural candidates. | ball@3
 + The ball $\Gamma$ of this paper is one: it is solid, without holes, and all its points are on the surface.
 = 16p4rds1y | Do all k -fold acyclic simplicial balls have a rank k boolean interval
 Question 6.3, first part | Does every solid ball that is $k$-fold acyclic split into blocks? | $\Gamma$ is such a ball, and there a tiling exists: 16 blocks of four. Our program found one. | ball@5
++ For all balls this is still open.
 = 5qj2x529 | If they do, must there be a decomposition so that the bottoms of these
 Question 6.3, second part | If yes, can the bottoms always be chosen as a complex? | These are the two demands of the conjecture, asked one after the other. | pack@sigma:2:s
++ New on this site (January 2027, proved in Lean, not peer reviewed): no. The 17 tetrahedra of Question 6.2 form a ball. It has a tiling with 25 blocks of four, but in no tiling do the bottoms form a complex.
 = 1qmiwt52t | Although a bit further afield from the techniques developed in this pa
 Chance | One can also ask about random shapes. | Then one does not ask whether something always holds, but how often. | stack@4:1
 = 1j9oz6q28 | For a fixed triple of k,d,v , there are finite k -fold acyclic complex

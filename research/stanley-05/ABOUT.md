@@ -6,10 +6,10 @@ Stanley’s list · Face numbers
 
 | | |
 | --- | --- |
-| Mathematical status | Disproved (reviewed 18 December 2026) |
+| Mathematical status | Disproved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1993 |
 | Year solved/disproved | 2018-11-20 (preprint) · 2021-12-15 (journal) |
-| Lean 4 in this project | Published Lean formalisation of a known counterexample |
+| Lean 4 in this project | Published Lean formalisation of a known counterexample and two smaller new ones |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-05.html) · [Film](https://simonrj.github.io/problems/videos/stanley-05-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=6) |
 | Field guide | October 2026, page 50 (assessment: Resolved negatively) |
@@ -17,19 +17,19 @@ Stanley’s list · Face numbers
 
 ## Status
 
-Doolittle and Goeckner constructed a 2-fold acyclic complex whose faces cannot be partitioned into Boolean intervals of rank two.
+Doolittle and Goeckner constructed a 2-fold acyclic complex whose faces cannot be partitioned into Boolean intervals of rank two. New here (January 2027, not peer reviewed): if the lower ends must form a subcomplex, as Stanley asked, a complex with 84 faces and a ball in ℝ³ with 100 faces already fail. Both are proved in Lean.
 
 Sources: [arXiv 1811.08518](https://arxiv.org/abs/1811.08518)
 
 ## Work in this folder
 
-Lean 4 formalisation of Doolittle and Goeckner’s complex Ω₃: 2-fold acyclic over every commutative ring, with no partition into rank-two Boolean intervals.
+Lean 4 formalisation of Doolittle and Goeckner’s complex Ω₃: 2-fold acyclic over every commutative ring, with no partition into rank-two Boolean intervals. Also two new and smaller counterexamples to the conjecture with Stanley’s condition on the lower ends: 84 faces on 8 vertices, and a ball in ℝ³ with 100 faces. They are proved in Lean and have not been peer reviewed.
 
 - **Start here:** [project/GUIDE.md](project/GUIDE.md)
-- **Contents:** Lean 4 project (8 modules, Mathlib), guide
-- **Source:** Written by Claude (Anthropic), 18 December 2026
+- **Contents:** Lean 4 project (13 modules, Mathlib), guide, axiom check; search programs with a readable proof in search/README.md
+- **Source:** Written by Claude (Anthropic), 18 December 2026 and 1 January 2027
 
-Files: [project/](project/)
+Files: [project/](project/) · [search/](search/)
 
 ## Behind the web pages
 
