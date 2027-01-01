@@ -6269,8 +6269,8 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "disproved",
 "label": "Disproved",
-"explain": "Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists.",
-"reviewed": "2026-12-19",
+"explain": "Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists. A December 2026 preprint by Yirong Yang, not refereed yet, shows that even triangulated balls can fail in every dimension from three on, and that the statement is true in dimension two.",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -6282,6 +6282,7 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/1504.04279",
+"https://arxiv.org/abs/2612.45827",
 "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-06"
 ],
 "page": "/problems/stanley-06.html",
@@ -6317,6 +6318,10 @@ window.PROBLEMS = [
 {
 "title": "Journal article (DOI)",
 "href": "https://doi.org/10.1016/j.aim.2016.05.011"
+},
+{
+"title": "Yang: nonpartitionable balls (arXiv preprint, December 2026)",
+"href": "https://arxiv.org/abs/2612.45827"
 }
 ],
 "kind": "paper"
@@ -6347,7 +6352,7 @@ window.PROBLEMS = [
 "definitions": [
 "A relative complex $Q=(X,A)$ is the set of faces of a simplicial complex $X$ that do not lie in the subcomplex $A$; partitionability is defined for it in the same way."
 ],
-"statement": "Counterexample. Let $Z$ be Ziegler's non-shellable $3$-ball on $10$ vertices, and let $Q=(X,A)$ be the relative complex built from it, where $X$ is a shellable $3$-ball and $A$ a shellable $2$-ball; $Q$ is not partitionable. The complex $C_3$ obtained by gluing three copies of $X$ along $A$ is a $3$-dimensional Cohen–Macaulay simplicial complex with $f$-vector $(1,16,71,98,42)$ and $h$-vector $(1,12,29,0,0)$, and it is not partitionable. (It is also constructible.)",
+"statement": "Counterexample. Let $Z$ be Ziegler's non-shellable $3$-ball on $10$ vertices, and let $Q=(X,A)$ be the relative complex built from it, where $X$ is a shellable $3$-ball and $A$ a shellable $2$-ball; $Q$ is not partitionable. The complex $C_3$ obtained by gluing three copies of $X$ along $A$ is a $3$-dimensional Cohen–Macaulay simplicial complex with $f$-vector $(1,16,71,98,42)$ and $h$-vector $(1,12,29,0,0)$, and it is not partitionable. (It is also constructible.) Later results: there are nonpartitionable simplicial $d$-balls for every $d\\ge 3$, the smallest found with $12$ vertices and $31$ tetrahedra, and every $2$-dimensional Cohen–Macaulay complex is partitionable (Yang, arXiv:2612.45827, a preprint of December 2026 that is not refereed yet; we confirmed by computer that the three $3$-balls given there are not partitionable). It is open whether every simplicial sphere is partitionable.",
 "source": "arXiv:1504.04279v3 (Adv. Math. 299 (2016)), Theorems 3.3 and 3.5, Remark 3.7",
 "checked": true,
 "caveat": ""
@@ -6360,7 +6365,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-06-problem.jpg",
 "long": {
 "id": "stanley-06-problem",
-"src": "/assets/long/stanley-06-problem.js?v=69adca3738bc",
+"src": "/assets/long/stanley-06-problem.js?v=c6707b84bb70",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -6373,7 +6378,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-06-solution.jpg",
 "long": {
 "id": "stanley-06-solution",
-"src": "/assets/long/stanley-06-solution.js?v=c9c4f0c75f5f",
+"src": "/assets/long/stanley-06-solution.js?v=4ed361a6c99e",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

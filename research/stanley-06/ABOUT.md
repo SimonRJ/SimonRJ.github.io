@@ -6,7 +6,7 @@ Stanley’s list · Face numbers
 
 | | |
 | --- | --- |
-| Mathematical status | Disproved (reviewed 19 December 2026) |
+| Mathematical status | Disproved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1979 |
 | Year solved/disproved | 2015-04-16 (preprint) · 2016 (journal) |
 | Lean 4 in this project | Published Lean formalisation |
@@ -17,9 +17,9 @@ Stanley’s list · Face numbers
 
 ## Status
 
-Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists.
+Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists. A December 2026 preprint by Yirong Yang, not refereed yet, shows that even triangulated balls can fail in every dimension from three on, and that the statement is true in dimension two.
 
-Sources: [arXiv 1504.04279](https://arxiv.org/abs/1504.04279)
+Sources: [arXiv 1504.04279](https://arxiv.org/abs/1504.04279) · [arXiv 2612.45827](https://arxiv.org/abs/2612.45827)
 
 ## Work in this folder
 
