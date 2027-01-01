@@ -29,10 +29,10 @@ import json, re, subprocess, sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT/'research/tools/originals'
-STATUS = {'full': 'Proved in full below', 'outline': 'Main steps only', 'quoted': 'Quoted from other work', 'later': 'Proved further down the page', 'open': 'Open question', 'check': 'Checked by computer'}
+STATUS = {'full': 'Proved in full below', 'outline': 'Main steps only', 'quoted': 'Quoted from other work', 'later': 'Proved further down the page', 'open': 'Open question', 'answered': 'Open in the paper, answered by a later preprint', 'check': 'Checked by computer'}
 # Names that a paper would print: credits and standard theorems.
 CREDIT = re.compile(r"’s? |, \d{4}| and [A-Z]|^(Berlekamp|McNulty|Bencs|Jacobi|Volume)$|[Tt]heorem|formula|rule for|binomial")
-SHORT = {'quoted': 'quoted without proof', 'outline': 'proof sketched', 'later': 'proved in a later section', 'open': 'open'}
+SHORT = {'quoted': 'quoted without proof', 'outline': 'proof sketched', 'later': 'proved in a later section', 'open': 'open', 'answered': 'answered by a later preprint'}
 PLAIN = re.compile(r'^(A formula|The formula|The product|The middle|Splitting|Cutting|Main theorem|Garvan’s equal|Haglund’s sum|Kostant’s sums|Brylawski|McMullen’s|Pieri rule for)')
 KINDS = 'Construction|Problem|Theorem|Lemma|Proposition|Corollary|Definition|Example|Remark|Conjecture|Question|Proof|Algorithm|Fact|Claim'
 MATH = re.compile(r'(?<!\\)\$((?:[^$\\]|\\.)+)\$')
