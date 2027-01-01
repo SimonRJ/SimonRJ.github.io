@@ -6841,7 +6841,7 @@ window.PROBLEMS = [
 },
 {
 "href": "https://hexagonmath.org/2612.02507v1",
-"title": "Ganz’s approach via a global tiling"
+"title": "Ganz, a tiling approach · AI-written text, not checked by any person"
 },
 {
 "title": "Stanley’s list · Problem 10, page 14",
@@ -6868,7 +6868,8 @@ window.PROBLEMS = [
 "known": [
 "For $n\\ge 3$, $g_{\\lambda,(n-1,1),\\lambda}$ is the number of removable corners of $\\lambda$ minus one. For $(3,2,1)$ there are three such corners, so the coefficient is $2$. See Bessenrodt and van Willigenburg, Lemma 4.1.",
 "Lauda and Panova treat a partition with at most two rows. Pak and Slonim give a single counting function that agrees with the coefficient on a fraction $1-O(1/n)$ of all triples of partitions of $n$.",
-"Ganz describes a tiling interpretation in which finding a root may require a global search. The stronger algorithmic version asks for objects that can be recognised in polynomial time.",
+"The stronger version of the question asks for objects that can be recognised in polynomial time. A text by Ganz with a tiling interpretation is mainly AI-written and, by its own note, no person has checked it, so this page does not rely on it.",
+"In 2026 OpenAI announced a proof of Saxl’s conjecture: for the staircase $\\rho=(m,m-1,\\dots,1)$ every $g_{\\rho\\rho\\nu}$ is at least $1$. Slonim’s preprint explains the proof. It shows that these numbers are positive, not what they count.",
 "A December 2026 preprint by Guo, Kang and Xiong writes every Kronecker coefficient as a number of coloured tableaux. Which tableaux count is decided by working down through all higher levels and crossing some out at each step. This is a combinatorial description, but one tableau cannot simply be checked on its own."
 ],
 "sourceURL": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14"
@@ -6902,7 +6903,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-10-problem.jpg",
 "long": {
 "id": "stanley-10-problem",
-"src": "/assets/long/stanley-10-problem.js?v=d433b3ce4143",
+"src": "/assets/long/stanley-10-problem.js?v=e411166aa086",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -6913,7 +6914,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "stanley-10-partial",
-"src": "/assets/long/stanley-10-partial.js?v=46af792ec147",
+"src": "/assets/long/stanley-10-partial.js?v=0c3f55f019df",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
