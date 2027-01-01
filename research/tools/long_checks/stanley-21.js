@@ -30,4 +30,17 @@ for (const [k, n] of [['PATH3', 3], ['TRIANGLE', 3], ['CLAW', 4], ['RING', 4], [
   same(weights(4, J(L.RING)), F.MIX.RING); same(weights(4, lines([0, 0, 0, 0])), F.MIX.FULL); same(weights(4, lines([0, 0, 2, 2])), F.MIX.PAIRS); for (const k of ['4', '3,1', '2,2']) ok.equal(2 * at(J(F.MIX.RING))(k), at(J(F.MIX.FULL))(k) + at(J(F.MIX.PAIRS))(k));
   for (let n = 1; n <= 5; n++) for (const l of lists(n)) { const w = weights(n, lines(l)); let t = [0, 1]; for (const k in w) t = add(t, [w[k], k.split(',').map(Number).reduce((a, x) => a * fact(x), 1)]); ok.deepEqual(t, [1, 1]); }
 }
+{
+  // The landscapes in space: letters of the colourings with three colours, and of the blocks.
+  const all = (n, E, k) => { let L = [[]]; for (let i = 0; i < n; i++) L = L.flatMap(c => range(k).filter(x => !E.some(([a, b]) => Math.max(a, b) === i && c[Math.min(a, b)] === x)).map(x => [...c, x])); return L; }, P3 = all(3, J(L.PATH3), 3);
+  for (let a = 0; a < 4; a++) for (let b = 0; a + b < 4; b++) { const e = [a, b, 3 - a - b], n = P3.filter(c => e.every((v, i) => c.filter(x => x === i).length === v)).length; ok.equal(L.PATHLAND(...e), n); ok.equal(L.prod([2, 1], e) + 3 * L.prod([3], e), n); for (const l of [[3], [2, 1], [1, 1, 1]]) { ok.equal(L.prod(l, e), tables(l, e)); ok.equal(F.prod(l, e), tables(l, e)); } }
+  // The little table for the claw.
+  ok.deepEqual([[4], [3, 1], [2, 2], [2, 1, 1]].map(l => [tables(l, [3, 1]), tables(l, [2, 2])]), [[0, 0], [0, 0], [0, 1], [1, 2]]); const CL = all(4, J(L.CLAW), 2); ok.equal(CL.filter(c => sum(c) === 1).length, 1); ok.equal(CL.filter(c => sum(c) === 2).length, 0);
+  // All eight arrow pictures, their sinks; the ring is not a list of equal talks.
+  const A = J(L.ARROWS); ok.equal(new Set(A.map(S)).size, 8); ok.ok(A.every(a => a.every((e, i) => S([...e].sort()) === S([i, i + 1])) && S([...L.sinksOf(a)]) === S(range(4).filter(v => a.every(e => e[0] !== v))))); ok.equal(A.filter(a => L.sinksOf(a).length === 1).length, 4);
+  // The list 0,0,0,1 and the shares.
+  const E = J(F.ENDSE).map(({pile, p}) => [S(pile), Math.round(p * 3)]); ok.deepEqual(E.sort(), [['[[1,4],[2],[3]]', 1], ['[[1],[2],[3],[4]]', 2]].sort()); same(weights(4, lines([0, 0, 0, 1])), {'4': 16, '3,1': 2}); ok.ok(F.SHARES.every(([, , l]) => Math.abs(sum(l.map(([a, b]) => a / b)) - 1) < 1e-12));
+  // With q (count the lines that go up): (1 + q + q^2) e3 + q e2 e1 for three dots in a row.
+  for (const e of [[1, 1, 1], [2, 1, 0], [1, 2, 0], [0, 1, 2]]) { const w = [0, 0, 0]; P3.filter(c => e.every((v, i) => c.filter(x => x === i).length === v)).forEach(c => w[(c[0] < c[1]) + (c[1] < c[2])]++); ok.deepEqual(w, [0, 1, 2].map(k => tables([3], e) + (k === 1) * tables([2, 1], e))); }
+}
 };

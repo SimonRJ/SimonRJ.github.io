@@ -8368,8 +8368,8 @@ window.PROBLEMS = [
 "topic": "Real zeros & total positivity",
 "status": "solved",
 "label": "Solved",
-"explain": "Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.",
-"reviewed": "2026-12-16",
+"explain": "Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients. A 2026 preprint by Aarush Vailaya, not yet peer reviewed, contains a second proof of the main step.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -8381,7 +8381,8 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/2410.12758",
-"https://doi.org/10.1090/jams/1090"
+"https://doi.org/10.1090/jams/1090",
+"https://arxiv.org/abs/2609.33124"
 ],
 "page": "/problems/stanley-21.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
@@ -8444,7 +8445,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-21-problem.jpg",
 "long": {
 "id": "stanley-21-problem",
-"src": "/assets/long/stanley-21-problem.js?v=2e0a36a654e1",
+"src": "/assets/long/stanley-21-problem.js?v=210903ae7be5",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8457,7 +8458,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-21-solution.jpg",
 "long": {
 "id": "stanley-21-solution",
-"src": "/assets/long/stanley-21-solution.js?v=fd5d41a39afd",
+"src": "/assets/long/stanley-21-solution.js?v=13ee4af917f6",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

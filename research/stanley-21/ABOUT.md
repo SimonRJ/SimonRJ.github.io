@@ -6,7 +6,7 @@ Stanley’s list · Real zeros & total positivity
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1993/1995 |
 | Year solved/disproved | 2024-10-16 (preprint) · 2026-08-28 (journal) |
 | Lean 4 in this project | Planned |
@@ -17,9 +17,9 @@ Stanley’s list · Real zeros & total positivity
 
 ## Status
 
-Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients.
+Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients. A 2026 preprint by Aarush Vailaya, not yet peer reviewed, contains a second proof of the main step.
 
-Sources: [arXiv 2410.12758](https://arxiv.org/abs/2410.12758) · [doi:10.1090/jams/1090](https://doi.org/10.1090/jams/1090)
+Sources: [arXiv 2410.12758](https://arxiv.org/abs/2410.12758) · [doi:10.1090/jams/1090](https://doi.org/10.1090/jams/1090) · [arXiv 2609.33124](https://arxiv.org/abs/2609.33124)
 
 ## Work in this folder
 
