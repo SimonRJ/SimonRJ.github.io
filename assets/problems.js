@@ -7764,7 +7764,7 @@ window.PROBLEMS = [
 "status": "pending",
 "label": "Proposed",
 "explain": "Qiyue Tang’s November 2026 preprint proposes a proof in all sizes. Dong and Wu use Tang’s result as Lemma 2.4 in their December preprint without giving a separate proof. Separate preprints treat hook partitions, partitions with two rows and partitions with at most four columns.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -7847,7 +7847,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-17-problem.jpg",
 "long": {
 "id": "stanley-17-problem",
-"src": "/assets/long/stanley-17-problem.js?v=0777a062e1f7",
+"src": "/assets/long/stanley-17-problem.js?v=726f22144892",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

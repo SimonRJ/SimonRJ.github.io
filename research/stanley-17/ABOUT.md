@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Proof proposed (reviewed 30 December 2026) |
+| Mathematical status | Proof proposed (reviewed 1 January 2027) |
 | Year posed (earliest) | 1992 |
 | Year solved/disproved | 2026-11-08/09 proposed (preprint) |
 | Lean 4 in this project | Planned |
