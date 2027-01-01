@@ -8,5 +8,5 @@ const fs = require('fs'), ex = fs.readFileSync('simons-six/experiments/results/q
 // 4M: the overlaps in both logs. The last board of the walk: 240 queens, no two attack, and its close pairs. (The film's data come from queen_walk.cpp with its boards printed; that run gives queen_walk.txt again.)
 ok.equal((+ex.match(/4overlap ([\d.]+)/)[1]).toFixed(3), P.OVER[0].toFixed(3)); ok.equal((+wk.match(/overlap=([\d.]+)/)[1]).toFixed(3), P.OVER[1].toFixed(3));
 const Q = J(P.LAST); for (const f of [(v, i) => v, (v, i) => v + i, (v, i) => v - i]) ok.equal(new Set(Q.map(f)).size, 240); ok.ok(Q.every(v => v >= 0 && v < 240)); ok.deepEqual(J(P.last), [[1, 2], [1, 3], [2, 3], [1, 4]].map(([a, b]) => pairs(Q, a, b).length)); ok.equal(P.WALK.length, 40); P.AT240.forEach((m, i) => ok.ok(Math.abs(sum(P.WALK.map(w => w[i])) / 40 - m) < 1)); ok.equal(P.DENS.length, 576); ok.equal(sum(J(P.DENS)), 3000 * 240);
-let v = Math.exp(-4); P.P4.forEach((x, k) => { if (k) v = v * 4 / k; ok.ok(Math.abs(x - v) < 1e-12); }); ok.equal(sum(J(P.RAIN)), 100); ok.equal(sum(P.RAIN.map((n, k) => n * k)), 400); ok.equal(P.drops, 400);
+let v = Math.exp(-4); P.P4.forEach((x, k) => { if (k) v = v * 4 / k; ok.ok(Math.abs(x - v) < 1e-12); }); ok.equal(sum(J(P.SORTED)), 100); ok.equal(sum(P.SORTED.map((n, k) => n * k)), 400); ok.equal(P.points, 400);
 };
