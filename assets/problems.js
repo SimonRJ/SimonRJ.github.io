@@ -4903,7 +4903,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-033-problem.jpg",
 "long": {
 "id": "opac-033-problem",
-"src": "/assets/long/opac-033-problem.js?v=8d05c749969f",
+"src": "/assets/long/opac-033-problem.js?v=aefa25cd41cd",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -4916,7 +4916,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-033-partial.jpg",
 "long": {
 "id": "opac-033-partial",
-"src": "/assets/long/opac-033-partial.js?v=79b0599bb0da",
+"src": "/assets/long/opac-033-partial.js?v=1b3cf8cb6e63",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
