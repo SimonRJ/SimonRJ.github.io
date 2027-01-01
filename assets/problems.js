@@ -6545,7 +6545,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Athanasiadis proved that the next-to-last entry is nonnegative. A December 2026 preprint by Caius Folkerts proves one further step of the growth condition, h₁ ≤ h₂, for cubical polytopes of dimension at least four. Nonnegativity of every entry and the stronger growth condition for Gorenstein* complexes remain open in general.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -6625,7 +6625,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-08-problem.jpg",
 "long": {
 "id": "stanley-08-problem",
-"src": "/assets/long/stanley-08-problem.js?v=0cd3ca3c4e4e",
+"src": "/assets/long/stanley-08-problem.js?v=0ecbbcfeb5ab",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -6636,7 +6636,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "stanley-08-partial",
-"src": "/assets/long/stanley-08-partial.js?v=98a2b7e11fe5",
+"src": "/assets/long/stanley-08-partial.js?v=881adbd3b668",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
