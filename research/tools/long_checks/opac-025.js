@@ -12,4 +12,7 @@ const tally = (n, k) => { const o = new Map(); for (const w of all(n, k)) { cons
 T('step', [4, 5, 6].every(n => all(n, 3).every(w => { const d = w.filter((v, i) => v > w[(i + 1) % n]).length, h = [...w.slice(1), w[0]]; return P.step(w) === d && ((sum(red(w)) - sum(red(h)) - d) % n + n) % n === 0; }))); T('five', P.step(P.FIVE) === 2 && new Set(P.cuts(P.FIVE).map(P.clock)).size === 5);
 T('four beads', S([[1, 1, 2, 3], [1, 2, 1, 3], [1, 1, 3, 2]].map(w => turnsOf(w).filter(v => sum(red([...v].map(Number))) % 4 === 0).length)) === '[1,2,0]' && S(P.cuts([1, 1, 2, 3]).map(P.clock)) === '[0,3,2,1]');
 T('molecules', S(P.rings) === '[6,6,3]' && sum(P.rings) === 15); const bags = new Set(W.map(w => S([w.slice(0, 2).sort(), w.slice(2).sort()]))); T('blocks', bags.size === 4 && P.BLOCK.length === 4 && P.BLOCK.every(w => red(w).every(i => i === 2)) && P.BLOCK.length === sum([1, 1, 1, 0].map((v, i) => v * P.COL[i].length)));
+// every string has its own box in the table of pairs; the red places of a string and of its Q agree; the sum falls by d with each turn
+T('seats', new Set(P.SEAT.map(String)).size === 12 && P.SEAT.every(([a, b, c]) => a < 4 && b >= 0 && b < P.COL[a].length && c >= 0 && c < P.F[a])); T('red', all(5, 3).every(w => S(P.falls(w)) === S(P.marks(P.machine(w).Q))));
+T('shown', S(P.machine(P.SHOW).P) === '[[1,1],[2,3]]' && S(P.machine(P.SHOW).Q) === '[[1,2],[3,4]]' && P.SHOW.slice().sort().join('') === '1123'); T('rings', S(P.FOUR.map(w => turnsOf(w).sort()[0]).sort()) === S([...C].sort()));
 };
