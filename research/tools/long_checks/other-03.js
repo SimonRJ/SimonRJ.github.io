@@ -27,6 +27,7 @@ J(P.BEST).forEach(([n, neg, z]) => { ok.equal(z, zeros[n]); near(neg / p[n], sig
 /* the solution film: the longest strip of a square */
 const strips = (l, t) => { const L = l.length + t, b = [...l, ...Array(t).fill(0)].map((v, i) => v + L - 1 - i); return b.filter(x => x >= t && !b.includes(x - t)).length; };
 [3, 4, 6].forEach(m => { const l = Array(m).fill(m); ok.equal(strips(l, 2 * m - 1), 1); for (let t = 2 * m; t <= m * m; t++) ok.equal(strips(l, t), 0); }); { const r = row([3, 3, 3]); parts(9).forEach(m => { if (m[0] > 5) ok.equal(r(m), 0); }); }
+{ const sc = Math.sqrt(6e6) / Math.PI; near(Z.HALF, sc * (Math.log(sc) - Math.log(Math.log(2))), 1e-9); ok.ok(Math.abs(Z.HALF - 5480) < 5); }
 /* the table for 6 squares, with a positive last column */
 { const q = parts(6).map(m => m.slice().sort((a, b) => b - a)).sort((a, b) => { for (let i = 0; ; i++) if (a[i] !== b[i]) return b[i] - a[i]; }); same(Z.TABLE, q.map(l => rowOf(l, q))); q.forEach((_, i) => ok.ok(Z.TABLE[i][q.length - 1] > 0)); }
 /* the two waves: sin(L a)/sin(a), and the third power of 1/(1 - 2xw + w^2) by its three-term rule */

@@ -9451,7 +9451,7 @@ window.PROBLEMS = [
 "solution": {
 "long": {
 "id": "other-03-solution",
-"src": "/assets/long/other-03-solution.js?v=45ca244a75fc",
+"src": "/assets/long/other-03-solution.js?v=4ef7d5cddf8e",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
