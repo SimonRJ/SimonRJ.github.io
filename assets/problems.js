@@ -7884,7 +7884,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Lesnevich’s reduction and Hikita’s theorem give nonnegativity for coefficients indexed by hook shapes. A November 2026 preprint by Zeng, Hasan, Yang, Meng and Kvinge extends this to every shape whose second row has at most two boxes. The case of arbitrary Schur coefficients remains open.",
-"reviewed": "2026-12-24",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -7987,7 +7987,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-18-problem.jpg",
 "long": {
 "id": "stanley-18-problem",
-"src": "/assets/long/stanley-18-problem.js?v=7dfef9b52016",
+"src": "/assets/long/stanley-18-problem.js?v=023b060396e3",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8000,7 +8000,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-18-partial.jpg",
 "long": {
 "id": "stanley-18-partial",
-"src": "/assets/long/stanley-18-partial.js?v=e0220a05b7e3",
+"src": "/assets/long/stanley-18-partial.js?v=21ddd02c26bd",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
