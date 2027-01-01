@@ -6,8 +6,9 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 16 December 2026) |
+| Mathematical status | Proof proposed (reviewed 1 January 2027) |
 | Year posed (earliest) | 1999 |
+| Year solved/disproved | 2026-12-15/17 (preprint) |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-12.html) · [Film](https://simonrj.github.io/problems/videos/stanley-12-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=15) |
@@ -15,9 +16,9 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-The row sum is a multiplicity in the conjugation action. A direct combinatorial rule for counting it for every partition remains open.
+Two December 2026 preprints, by Pak and Slonim and by Nwabuisi, propose proofs that the row sums are in the class #P. So they count objects that a fast test can recognise. The proofs work by estimates and give no useful rule for small n. Neither is refereed.
 
-Sources: [arXiv 1603.05898](https://arxiv.org/abs/1603.05898) · [arXiv 2611.33966](https://arxiv.org/pdf/2611.33966#page=7)
+Sources: [arXiv 2612.28645](https://arxiv.org/abs/2612.28645) · [hexagonmath.org](https://hexagonmath.org/2612.02414v2) · [arXiv 2612.28218](https://arxiv.org/abs/2612.28218) · [arXiv 1603.05898](https://arxiv.org/abs/1603.05898) · [arXiv 2611.33966](https://arxiv.org/pdf/2611.33966#page=7)
 
 ## Work in this folder
 
@@ -27,5 +28,6 @@ Nothing yet. New work on this problem goes here.
 
 The website's own files stay where its addresses need them. These belong to this problem:
 
+- Long film: [assets/long/stanley-12-partial.js](../../assets/long/stanley-12-partial.js)
 - Long film: [assets/long/stanley-12-problem.js](../../assets/long/stanley-12-problem.js)
 - Film on the front page: [assets/films/stanley-12.js](../../assets/films/stanley-12.js)

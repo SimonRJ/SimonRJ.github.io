@@ -11,7 +11,7 @@ The source of [simonrj.github.io](https://simonrj.github.io/) and of all the wor
 The library covers 89 problems: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC), 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), 20 others and the six conjectures of [Simon’s Six](simons-six/), which are open and have a folder of their own.
 
 <!-- table: written by research/tools/build.py -->
-The 83 problems from OPAC, Stanley and other sources: 33 solved · 1 solved, with a gap in the proof · 5 disproved · 1 announced · 2 proof proposed · 23 open with partial results · 18 open. The status, its sources and the review date come from [`problems/register.csv`](problems/register.csv).
+The 83 problems from OPAC, Stanley and other sources: 33 solved · 1 solved, with a gap in the proof · 5 disproved · 1 announced · 3 proof proposed · 23 open with partial results · 17 open. The status, its sources and the review date come from [`problems/register.csv`](problems/register.csv).
 
 ### OPAC
 
@@ -71,7 +71,7 @@ The 83 problems from OPAC, Stanley and other sources: 33 solved · 1 solved, wit
 | [Stanley-09](research/stanley-09/) | Plethysm coefficients and Foulkes’ conjecture | Open · partial | Planned | [Page](https://simonrj.github.io/problems/stanley-09.html) |  |
 | [Stanley-10](research/stanley-10/) | Kronecker coefficients | Open · partial | Planned | [Page](https://simonrj.github.io/problems/stanley-10.html) |  |
 | [Stanley-11](research/stanley-11/) | Schubert structure constants | Solved | External source linked with the paper | [Page](https://simonrj.github.io/problems/stanley-11.html) · [Paper explained](https://simonrj.github.io/read/stanley-11.html) · [Lean](https://simonrj.github.io/lean/#stanley-11) |  |
-| [Stanley-12](research/stanley-12/) | Row sums of the character table | Open | Planned | [Page](https://simonrj.github.io/problems/stanley-12.html) |  |
+| [Stanley-12](research/stanley-12/) | Row sums of the character table | Proof proposed | Planned | [Page](https://simonrj.github.io/problems/stanley-12.html) |  |
 | [Stanley-13](research/stanley-13/) | Macdonald positivity | Solved | Planned | [Page](https://simonrj.github.io/problems/stanley-13.html) · [Paper explained](https://simonrj.github.io/read/stanley-13.html) |  |
 | [Stanley-14](research/stanley-14/) | LLT polynomials: symmetry and Schur positivity | Solved | Planned | [Page](https://simonrj.github.io/problems/stanley-14.html) · [Paper explained](https://simonrj.github.io/read/stanley-14.html) |  |
 | [Stanley-15](research/stanley-15/) | Kazhdan–Lusztig positivity for every Coxeter group | Solved | Planned | [Page](https://simonrj.github.io/problems/stanley-15.html) · [Paper explained](https://simonrj.github.io/read/stanley-15.html) |  |

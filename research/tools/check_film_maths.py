@@ -1046,6 +1046,8 @@ def _(f):
 def _(f):
     assert f['three'] == [[1, 1, 1], [1, -1, 1], [2, 0, -1]] and f['sums3'] == [sum(r) for r in f['three']] == [3, 1, 1]
     P = list(parts(4)); assert f['four'] == [[chi(l, m) for m in P[::-1]] for l in P] and f['sums4'] == [sum(r) for r in f['four']] == [5, 2, 3, 2, 1]
+    moved = lambda m: sum(v for v in m if v > 1); far = [chi((4, 2), m) for m in parts(6) if moved(m) > 3]
+    assert sorted(v for v, _ in f['rule']) == sorted(far) and all(abs(v) <= b for v, b in f['rule']) and sum(b for _, b in f['rule']) == 10 and sum(chi((4, 2), m) for m in parts(6) if moved(m) <= 3) == 12 and sum(chi((4, 2), m) for m in parts(6)) == 15 == 2+sum(v+b for v, b in f['rule'])
     for w, u in f['renamed']: t = [1, 0, 2]; assert [t[w[t[i]]] for i in range(3)] == u
     for n in (3, 4, 5):                                      # how often each row is in the moving around of the shuffles
         S = list(permutations(range(n))); same = Counter()

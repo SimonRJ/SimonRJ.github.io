@@ -7098,20 +7098,23 @@ window.PROBLEMS = [
 "num": "12",
 "title": "Row sums of the character table",
 "topic": "Representations & symmetric functions",
-"status": "open",
-"label": "Open",
-"explain": "The row sum is a multiplicity in the conjugation action. A direct combinatorial rule for counting it for every partition remains open.",
-"reviewed": "2026-12-16",
+"status": "pending",
+"label": "Proposed",
+"explain": "Two December 2026 preprints, by Pak and Slonim and by Nwabuisi, propose proofs that the row sums are in the class #P. So they count objects that a fast test can recognise. The proofs work by estimates and give no useful rule for small n. Neither is refereed.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
 "leanSupplement": "",
 "publication": {
-"label": "No solution listed",
-"note": "",
-"url": ""
+"label": "Preprint",
+"note": "The two proposed proofs, by Pak and Slonim and by Nwabuisi, are preprints.",
+"url": "https://arxiv.org/abs/2612.28645"
 },
 "sources": [
+"https://arxiv.org/abs/2612.28645",
+"https://hexagonmath.org/2612.02414v2",
+"https://arxiv.org/abs/2612.28218",
 "https://arxiv.org/abs/1603.05898",
 "https://arxiv.org/pdf/2611.33966#page=7"
 ],
@@ -7120,12 +7123,38 @@ window.PROBLEMS = [
 "history": {
 "posed_by": "Richard Stanley",
 "posed_year": 1999,
-"solved_by": null,
-"solved_year": null,
+"solved_by": "Verity Nwabuisi, and Igor Pak and Zachary Slonim",
+"solved_year": 2026,
 "checked": true,
-"note": "Stated in Stanley’s survey, version of 24 September 1999"
+"note": "Stated in Stanley’s survey, version of 24 September 1999. Two proposed proofs of December 2026 use counting in the sense of the class #P"
 },
-"slots": [],
+"slots": [
+{
+"title": "Proposed proof by Pak and Slonim",
+"meta": "Proposed proof · arXiv preprint · 2026",
+"href": "https://arxiv.org/abs/2612.28645",
+"state": "proposed",
+"also": [
+{
+"title": "Nwabuisi’s proposed proof of the same result",
+"href": "https://hexagonmath.org/2612.02414v2"
+},
+{
+"title": "Yang on partial row sums (Sundaram’s conjecture)",
+"href": "https://arxiv.org/abs/2612.28218"
+}
+],
+"kind": "paper"
+},
+{
+"title": "Explained paper coming",
+"meta": "A click-along reading of the solution paper, with every step explained",
+"href": "",
+"state": "planned",
+"kind": "explained",
+"also": []
+}
+],
 "statement": {
 "formal": {
 "definitions": [
@@ -7135,7 +7164,22 @@ window.PROBLEMS = [
 ],
 "statement": "Problem. Give a combinatorial interpretation of the row sums $r_\\lambda=\\sum_{\\mu\\vdash n}\\chi^\\lambda(\\mu)$ of the character table of $S_n$, thereby proving combinatorially that $r_\\lambda\\ge0$.",
 "source": "Stanley survey, Problem 12",
-"checked": true
+"checked": true,
+"known": [
+"What a counting rule means here. Pak and Slonim use the class $\\#\\mathrm P$: $r_\\lambda$ should be the number of short texts that pass a fast test.",
+"Partial sums. Sundaram conjectured that the partial sums of each row, in lexicographic order of the cycle types, are never negative. Yang’s preprint of December 2026 proves this for all sufficiently large $n$ and checks it for $n\\le40$."
+]
+},
+"solution": {
+"formal": {
+"definitions": [
+"Write $a_\\lambda=r_\\lambda$ and $\\chi^\\lambda(1)$ for the first entry of the row. $k(\\mu)$ is the number of points that a permutation of cycle type $\\mu$ moves."
+],
+"statement": "Proposed theorem (Pak and Slonim, Theorem 1.5). The row sums $a_\\lambda=\\sum_{\\mu\\vdash n}\\chi^\\lambda(\\mu)$ are in $\\#\\mathrm P$. The proof writes $a_\\lambda=\\big(H-\\sum_tb_t\\big)+\\sum_t(b_t+w_t)$, where $H$ is a large part of the sum that can be computed quickly, and the other terms satisfy $|w_t|\\le b_t$ and $\\sum_tb_t\\le H$ for all large $n$.",
+"source": "arXiv:2612.28645v1, Theorem 1.5 and Lemma 9.1",
+"checked": true,
+"caveat": "Unrefereed preprint. The authors say that the objects give no new insight into the numbers, that the finitely many small $n$ (a first estimate puts the limit near $10^{22}$) are treated directly, and that an AI tool found the technical estimates. Nwabuisi’s preprint, also made partly with AI tools, reaches the same result in a similar way."
+}
 }
 },
 "videos": {
@@ -7144,7 +7188,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-12-problem.jpg",
 "long": {
 "id": "stanley-12-problem",
-"src": "/assets/long/stanley-12-problem.js?v=c8eaf3a5538a",
+"src": "/assets/long/stanley-12-problem.js?v=9bcb5e5b9439",
+"kit": [
+"/assets/long/kit.css?v=c93a650a04e9",
+"/assets/films/kit.js?v=5bfdc1d93501",
+"/assets/long/kit.js?v=6763fbb2bad8"
+]
+}
+},
+"partial": {
+"long": {
+"id": "stanley-12-partial",
+"src": "/assets/long/stanley-12-partial.js?v=250d9d6db333",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7161,7 +7216,22 @@ window.PROBLEMS = [
 "checked": true,
 "note": "First stated in Stanley's 1999 survey."
 },
-"solutions": []
+"solutions": [
+{
+"text": "I. Pak and Z. Slonim, Almost all Kronecker coefficients have a combinatorial interpretation, arXiv:2612.28645 (2026).",
+"bibtex": "@misc{PakSlonim2026almost,\n  author = {Pak, Igor and Slonim, Zachary},\n  title = {Almost all Kronecker coefficients have a combinatorial interpretation},\n  year = {2026},\n  eprint = {2612.28645},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.28645}\n}",
+"url": "https://arxiv.org/abs/2612.28645",
+"checked": true,
+"note": "Theorem 1.5 is the proposed answer. Read in version 1; unrefereed."
+},
+{
+"text": "V. Nwabuisi, All character-table row sums and almost all Kronecker coefficients are in #P, Hexagon preprint hexagon:2612.02414v2 (2026).",
+"bibtex": "@misc{Nwabuisi2026all,\n  author = {Nwabuisi, Verity},\n  title = {All character-table row sums and almost all {Kronecker} coefficients are in {\\#P}},\n  year = {2026},\n  howpublished = {Hexagon preprint hexagon:2612.02414v2},\n  url = {https://hexagonmath.org/2612.02414v2}\n}",
+"url": "https://hexagonmath.org/2612.02414v2",
+"checked": true,
+"note": "Abstract and record read on the Hexagon page; unrefereed. The page says that the text is partly AI-generated and that a human has checked some parts, but not all."
+}
+]
 }
 },
 {

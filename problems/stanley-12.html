@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stanley-12 · Row sums of the character table · Representations &amp; symmetric functions</title>
-<meta name="description" content="Open · Representations &amp; symmetric functions. The row sum is a multiplicity in the conjugation action. A direct combinatorial rule for counting it for every partition remains open.">
+<meta name="description" content="Proposed · Representations &amp; symmetric functions. Two December 2026 preprints, by Pak and Slonim and by Nwabuisi, propose proofs that the row sums are in the class #P. So they count objects that a fast test can recognise. The proofs work by estimates and give…">
 <link rel="canonical" href="https://simonrj.github.io/problems/stanley-12.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="Stanley-12 · Row sums of the character table · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-12.html">
-<meta property="og:description" content="Open · Representations &amp; symmetric functions. The row sum is a multiplicity in the conjugation action. A direct combinatorial rule for counting it for every partition remains open.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-12 · Row sums of the character table · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-12.html", "description": "Open · Representations & symmetric functions. The row sum is a multiplicity in the conjugation action. A direct combinatorial rule for counting it for every partition remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Proposed · Representations &amp; symmetric functions. Two December 2026 preprints, by Pak and Slonim and by Nwabuisi, propose proofs that the row sums are in the class #P. So they count objects that a fast test can recognise. The proofs work by estimates and give…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-12 · Row sums of the character table · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-12.html", "description": "Proposed · Representations & symmetric functions. Two December 2026 preprints, by Pak and Slonim and by Nwabuisi, propose proofs that the row sums are in the class #P. So they count objects that a fast test can recognise. The proofs work by estimates and give…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-12.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stanley-12 · Row sums of the character table · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
 <script src="/assets/lean/catalog.js?v=0d8d3e5f2b5d" defer></script>
-<script src="/assets/problems.js?v=3e9dfbb04a6e" defer></script>
+<script src="/assets/problems.js?v=2bffa7bd9251" defer></script>
 <script src="/assets/welcome.js?v=e37e7782b404" defer></script>
 <script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
@@ -41,20 +41,33 @@
 </nav>
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
-<h1>Stanley-12 · Row sums of the character table</h1>
-<p>Open · Lean 4 — No project listed · No solution listed</p>
+<h1>Stanley-12 · Row sums of the character table</h1><div class="paper-actions"><a href="/publications/stanley-12.html">Publication 1</a><a href="https://arxiv.org/pdf/2612.28645">PDF 1</a><a href="/publications/stanley-12-2.html">Publication 2</a></div>
+<p>Proposed · Lean 4 — No project listed · Preprint</p>
 <p>Posed by · Richard Stanley (1999)</p>
-<p>The row sum is a multiplicity in the conjugation action. A direct combinatorial rule for counting it for every partition remains open.</p>
-<p>Catalogue review · 2026-12-16</p>
+<p>Proof proposed by Verity Nwabuisi, and Igor Pak and Zachary Slonim (2026)</p>
+<p>Two December 2026 preprints, by Pak and Slonim and by Nwabuisi, propose proofs that the row sums are in the class #P. So they count objects that a fast test can recognise. The proofs work by estimates and give no useful rule for small n. Neither is refereed.</p>
+<p>Catalogue review · 2027-01-01</p>
 <h2 id="question">Question</h2>
 <p>For $\lambda\vdash n$ let $\chi^\lambda$ be the irreducible character of $S_n$, and $\chi^\lambda(\mu)$ its value on permutations of cycle type $\mu\vdash n$.</p>
 <p>The row sum of the character table is $r_\lambda=\sum_{\mu\vdash n}\chi^\lambda(\mu)$, one term for each conjugacy class.</p>
 <p>$r_\lambda$ equals the multiplicity of $\chi^\lambda$ in the conjugation character $\Gamma(w)=\#\{u\in S_n: uw=wu\}$ of $S_n$ acting on itself by conjugation, so $r_\lambda\in\mathbb{N}$.</p>
 <p>Problem. Give a combinatorial interpretation of the row sums $r_\lambda=\sum_{\mu\vdash n}\chi^\lambda(\mu)$ of the character table of $S_n$, thereby proving combinatorially that $r_\lambda\ge0$.</p>
+<p>What a counting rule means here. Pak and Slonim use the class $\#\mathrm P$: $r_\lambda$ should be the number of short texts that pass a fast test.</p>
+<p>Partial sums. Sundaram conjectured that the partial sums of each row, in lexicographic order of the cycle types, are never negative. Yang’s preprint of December 2026 proves this for all sufficiently large $n$ and checks it for $n\le40$.</p>
+<h2>Proposed answer</h2>
+<p>Write $a_\lambda=r_\lambda$ and $\chi^\lambda(1)$ for the first entry of the row. $k(\mu)$ is the number of points that a permutation of cycle type $\mu$ moves.</p>
+<p>Proposed theorem (Pak and Slonim, Theorem 1.5). The row sums $a_\lambda=\sum_{\mu\vdash n}\chi^\lambda(\mu)$ are in $\#\mathrm P$. The proof writes $a_\lambda=\big(H-\sum_tb_t\big)+\sum_t(b_t+w_t)$, where $H$ is a large part of the sum that can be computed quickly, and the other terms satisfy $|w_t|\le b_t$ and $\sum_tb_t\le H$ for all large $n$.</p>
+<p>Unrefereed preprint. The authors say that the objects give no new insight into the numbers, that the finitely many small $n$ (a first estimate puts the limit near $10^{22}$) are treated directly, and that an AI tool found the technical estimates. Nwabuisi’s preprint, also made partly with AI tools, reaches the same result in a similar way.</p>
 <h2>References and resources</h2>
 <p><a href="https://math.mit.edu/~rstan/papers/problems.pdf">R. P. Stanley, Positivity problems and conjectures in algebraic combinatorics, in Mathematics: Frontiers and Perspectives (V. Arnold, M. Atiyah, P. Lax and B. Mazur, eds.), Amer. Math. Soc., Providence, RI, 2000, pp. 295–319.</a></p>
+<p><a href="https://arxiv.org/abs/2612.28645">I. Pak and Z. Slonim, Almost all Kronecker coefficients have a combinatorial interpretation, arXiv:2612.28645 (2026).</a></p>
+<p><a href="https://hexagonmath.org/2612.02414v2">V. Nwabuisi, All character-table row sums and almost all Kronecker coefficients are in #P, Hexagon preprint hexagon:2612.02414v2 (2026).</a></p>
+<p><a href="https://arxiv.org/abs/2612.28645">Proposed proof by Pak and Slonim</a> · Proposed proof · arXiv preprint · 2026</p>
+<p><a href="https://hexagonmath.org/2612.02414v2">Nwabuisi’s proposed proof of the same result</a></p>
+<p><a href="https://arxiv.org/abs/2612.28218">Yang on partial row sums (Sundaram’s conjecture)</a></p>
 <h2 id="video">Films</h2>
-<p><a href="/problems/videos/stanley-12-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="/problems/stanley-09.html">Stanley-09 · Plethysm coefficients and Foulkes’ conjecture</a><a href="/problems/stanley-10.html">Stanley-10 · Kronecker coefficients</a><a href="/problems/stanley-11.html">Stanley-11 · Schubert structure constants</a></div><a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<p><a href="/problems/videos/stanley-12-problem.mp4">Problem video</a></p>
+<p>Partial solution video · it is drawn live on this page</p><div class="paper-more"><strong>Related problems</strong><a href="/problems/stanley-09.html">Stanley-09 · Plethysm coefficients and Foulkes’ conjecture</a><a href="/problems/stanley-10.html">Stanley-10 · Kronecker coefficients</a><a href="/problems/stanley-11.html">Stanley-11 · Schubert structure constants</a></div><a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>
