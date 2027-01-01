@@ -19,7 +19,10 @@ const E = {}; for (let m = 2; m <= 8; m++) { const t = machine(m, 14); for (cons
 for (const [m, n] of [[2, 2], [2, 4], [3, 3], [3, 4], [4, 4]]) { const t = tally(m, n); span(9).forEach(d => ok.equal(E[m + ',' + n][d], t[d] || 0)); }
 /* pictures */
 const pic = J(P.PIC); pic.forEach((r, i) => r.forEach((v, j) => { if (j) ok.equal(Math.abs(v - r[j - 1]), 1); if (i) ok.equal(Math.abs(v - pic[i - 1][j]), 1); })); ok.equal(sum(ends(pic)), P.degree(pic)); ok.deepEqual(J(P.SMALL), tally(3, 3)); ok.equal(sum(Object.values(J(P.SMALL))), 82); ok.equal(P.SMALL[4], 26);
-const six = J(P.SIX); ok.deepEqual(six.map(h => sum(ends(h))), [4, 4, 2, 2, 2, 2]); ok.equal(new Set(six.map(h => S(h.map(r => r.map(v => v - h[0][0]))))).size, 6);
+/* the landscape that hangs on four dips: a true pattern, its dips are exactly those four, and its peaks are counted */
+J(P.VALLEYS).forEach(([D, k]) => { const h = J(P.drape(D)), [lo, hi] = ends(h); h.forEach((r, i) => r.forEach((v, j) => { if (j) ok.equal(Math.abs(v - r[j - 1]), 1); if (i) ok.equal(Math.abs(v - h[i - 1][j]), 1); })); ok.equal(lo, 4); ok.equal(hi, k); D.forEach(([i, j, z]) => ok.equal(h[i][j], z)); });
+/* a million patterns a second */
+ok.equal(Math.round(1e12 / 1e6 / 86400), 12); ok.equal(Math.round(1e24 / 1e6 / 86400 / 365.25 / 1e9), 32);
 J(P.SIZES).forEach(([m, n], i) => { ok.equal(E[m + ',' + n][3], P.E3[i]); ok.equal(E[m + ',' + n][4], P.E4[i]); }); for (let m = 2; m <= 8; m++) for (let n = 2; n <= 14; n++) { const e = E[m + ',' + n]; ok.equal(e[2], 4); if (m > 1 && n > 1) ok.equal(e[3], P.p3(m, n)); if (m > 2 && n > 2) ok.equal(e[4], P.p4(m, n)); }
 /* easy patterns: exactly those with all dips on one edge and all peaks on the opposite edge */
 for (const [m, n, d] of [[3, 5, 4], [4, 5, 5], [4, 5, 4], [3, 6, 5]]) { const one = walks(m, n).filter(h => sum(ends(h)) === d).filter(h => { const bot = h.map((r, i) => i ? r.every((v, j) => v === h[i - 1][j] + 1) : true).every(x => x), top = h.every((r, i) => !i || r.every((v, j) => v === h[i - 1][j] - 1)); return bot || top; }).length; ok.equal(one, 4 * C(n - 2, d - 2)); }

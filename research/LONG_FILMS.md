@@ -52,6 +52,7 @@ Simon saw the turned queens on the wooden board in `ss-06-problem.js` and wrote:
   - `clock(g, o, x, y, R, hours, hand, {lit})`, `clockAt`, `flat` (words lying on a surface), `ring`.
   - `towers(g, o, heights, {c, water, nums, hz})`: a landscape of brick towers with clear water up to any level; `towerAt` gives the top of a tower for a ring or an arrow. Look from high up (`tilt` about 1) when numbers must be read.
   - `paper(g, o, angle, rows, columns, {lines})`: a Miura sheet that really folds, its tiles stay stiff. `creased(g, o, numbers, {tile, next, slant, nums})`: the flat sheet with its mountain and valley creases, and a tile that turns over. See `other-01-problem.js`.
+  - `marbles(g, o, look)`: the terms m^a n^b of a polynomial as marbles on a wooden board; `marbleAt` finds one of them. See `other-02-problem.js`.
 - The colours stay those of `K.night`. Notes, arrows, `g.halo` and `beam` go on top as before.
 - Turn the camera slowly. Keep a frame under about 30 ms: many small things are drawn once and kept (`pic`).
 
