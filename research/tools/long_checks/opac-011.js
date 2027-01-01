@@ -2,6 +2,7 @@
 module.exports = ({film, ok, S, sum}) => {
 const P = film('opac-011-problem'), T = (n, c) => ok.ok(c, n), span = n => [...Array(n).keys()];
 const zeros = w => w.flatMap((a, i) => w.slice(i + 1).filter(b => b < a).map(b => [i, b - 1]));
+T('all sixteen', S(P.FREE2) === '[1,9,6]' && S(P.ZERO2) === S(P.COUNTS[0]) && P.AVOID === 14);
 T('zeros', S(P.FORCED) === S([[2, 1], [2, 1, 4, 3], [3, 1, 2]].map(zeros)) && S(zeros([2, 1, 4, 3])) === '[[0,0],[2,2]]');
 const count = (w, q) => { const n = w.length, Z = zeros(w), c = Array(n + 1).fill(0), inv = v => span(q).find(u => u * v % q === 1), memo = new Map(); const rec = (i, B) => { const kk = i + S(B); if (memo.has(kk)) return memo.get(kk); const out = Array(n + 1).fill(0); if (i === n) { out[B.length] = 1; memo.set(kk, out); return out; } const sup = span(n).filter(c => !Z.some(([a, b]) => a === i && b === c)); for (let t = 0; t < q ** sup.length; t++) { const v = Array(n).fill(0); let u = t; sup.forEach(c => { v[c] = u % q; u = Math.floor(u / q); }); B.forEach(b => { const p = b.findIndex(x => x), f = v[p]; if (f) b.forEach((x, c) => v[c] = (v[c] + (q - f) * x) % q); }); const p = v.findIndex(x => x); let D = B; if (p >= 0) { const f = inv(v[p]), r = v.map(x => x * f % q); D = [...B.map(b => b.map((x, c) => (x + (q - b[p]) * r[c]) % q)), r].sort((a, b) => a.findIndex(x => x) - b.findIndex(x => x)); } rec(i + 1, D).forEach((x, j) => out[j] += x); } memo.set(kk, out); return out; }; return rec(0, []); };
 const val = (L, q) => L.reduce((a, v) => a * q + v, 0);
@@ -14,7 +15,9 @@ const one = w => { const n = w.length, Z = zeros(w), sup = span(n).map(i => span
 T('a minus', S(one(P.BAD)) === S(P.BADP) && P.BADP[1] === -4 && S(one([2, 1, 4, 3])) === S(P.ONE));
 const perms = n => n ? perms(n - 1).flatMap(p => span(n).map(i => [...p.slice(0, i), n, ...p.slice(i)])) : [[]], down = w => w.some((a, i) => w.some((b, j) => j > i && b < a && w.some((c, k) => k > j && c < b)));
 T('small orders, rank 1', [3, 4, 5, 6].every(n => perms(n).filter(w => !down(w)).every(w => one(w).every(v => v >= 0))) && down(P.BAD) && down([4, 2, 3, 1]) && !down([2, 1, 4, 3]) && !down([3, 1, 2, 5, 4]));
-T('orders without three going down', P.CATALAN.length === 14 && [1, 2, 3, 4, 5, 6, 7, 8].every(n => perms(n).filter(w => !down(w)).length === P.CATALAN[n - 1]) && P.CATALAN[13] === 2674440 && P.FINALE.every(w => !down(w)));
+T('orders without three going down', P.CATALAN.length === 14 && [1, 2, 3, 4, 5, 6, 7, 8].every(n => perms(n).filter(w => !down(w)).length === P.CATALAN[n - 1]) && P.CATALAN[13] === 2674440);
+// Two rows of 2 1 4 3: how many third rows are left, by plain counting. Rank 1 as points of two projective lines.
+T('third row', [2, 3, 5].every(q => [0, 1].every(b => { const r1 = [0, 1, b, 1]; let n = 0; for (let t = 0; t < q ** 3; t++) { const r = [t % q, Math.floor(t / q) % q, 0, Math.floor(t / q / q)]; if (!span(q).some(l => r.every((v, i) => v === l * r1[i] % q))) n++; } return n === q ** 3 - (b ? 1 : q); })));
 // The partial film. Grids of every rank are counted one row after the other; the staircase rule and the minus at rank 1 are worked out a second way.
 const Q = film('opac-011-partial'), J = x => JSON.parse(S(x)), good = n => perms(n).filter(w => !down(w)), rows = w => w.map((a, i) => w.slice(i + 1).filter(b => b < a).map(b => b - 1));
 const stair = w => { const R = rows(w).sort((a, b) => a.length - b.length); return R.every((r, i) => !i || R[i - 1].every(c => r.includes(c))); }, hides = w => w.some((a, i) => w.some((b, j) => j > i && b < a && w.some((c, k) => k > j && c > a && w.some((d, l) => l > k && d < c && d > a))));
