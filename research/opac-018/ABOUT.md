@@ -6,7 +6,7 @@ OPAC · Geometry & algebra
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2018-03-22 |
 | Year solved/disproved | 2026-09-11 SSRN (preprint) |
 | Lean 4 in this project | External source linked with the paper |

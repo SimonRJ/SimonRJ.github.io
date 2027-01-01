@@ -9,21 +9,24 @@ Stanley’s list · Real zeros & total positivity
 | Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1993/1995 |
 | Year solved/disproved | 2024-10-16 (preprint) · 2026-08-28 (journal) |
-| Lean 4 in this project | Planned |
+| Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-21.html) · [Film](https://simonrj.github.io/problems/videos/stanley-21-problem.mp4) |
 | Original question | [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=25) |
 | Field guide | October 2026, page 66 (assessment: Solved) |
+| External files | [github.com/goombamaui/ProperCircularArcGraphs](https://github.com/goombamaui/ProperCircularArcGraphs) |
 | Explained paper | [Read it with explanations](https://simonrj.github.io/read/stanley-21.html) |
 
 ## Status
 
-Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients. A 2026 preprint by Aarush Vailaya, not yet peer reviewed, contains a second proof of the main step.
+Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients. A 2026 preprint by Aarush Vailaya, not yet peer reviewed, contains a second proof of the main step, also checked in Lean 4. OpenAI’s September 2026 preprint proves the finer version with a variable q. Neither has been refereed.
 
-Sources: [arXiv 2410.12758](https://arxiv.org/abs/2410.12758) · [doi:10.1090/jams/1090](https://doi.org/10.1090/jams/1090) · [arXiv 2609.33124](https://arxiv.org/abs/2609.33124)
+Aarush Vailaya’s project proves the key positivity for all proper circular arc graphs. This includes the unit interval graphs.
+
+Sources: [arXiv 2410.12758](https://arxiv.org/abs/2410.12758) · [doi:10.1090/jams/1090](https://doi.org/10.1090/jams/1090) · [arXiv 2609.33124](https://arxiv.org/abs/2609.33124) · [github.com/openai/math](https://github.com/openai/math/blob/main/preprints/Elementary-Positivity-of-Chromatic-Quasisymmetric-Functions-September-24-2026/paper.pdf)
 
 ## Work in this folder
 
-Nothing yet. New work on this problem goes here.
+Nothing yet. The proof has its own home, linked above.
 
 ## Behind the web pages
 

@@ -6,7 +6,7 @@ Stanley’s list · Face numbers
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 16 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 1995; Gorenstein* 1999 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-04.html) · [Film](https://simonrj.github.io/problems/videos/stanley-04-problem.mp4) |
@@ -17,9 +17,9 @@ Stanley’s list · Face numbers
 
 ## Status
 
-Choi’s December 2026 preprint proves the inequality for flag homology spheres over the field of two elements. Stanley’s broader question for rational homology spheres remains open.
+Choi’s December 2026 preprint proves the inequality for flag homology spheres over the field of two elements. A second December preprint, by Adiprasito and Hakavuori, recovers the same theorem by another route. Neither has been refereed. Stanley’s broader question for rational homology spheres remains open.
 
-Sources: [arXiv 2612.19833](https://arxiv.org/abs/2612.19833) · [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=3)
+Sources: [arXiv 2612.19833](https://arxiv.org/abs/2612.19833) · [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=3) · [arXiv 2612.37506](https://arxiv.org/abs/2612.37506)
 
 ## Work in this folder
 

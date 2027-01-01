@@ -401,7 +401,7 @@ census: { kind: 'Table', head: 'The census table', viz: 'census',
 'cen-9': { kind: 'Table', head: '9 vertices', say: R`$261{,}080$ connected graphs, $4{,}494$ claw-free, none failing.`, why: R`Small enough for this site to recheck.`, note: R`Recounted here: $4{,}494$, all Schur-positive.` },
 'cen-10': { kind: 'Table', head: '10 vertices', say: R`$11{,}716{,}571$ connected graphs, $26{,}389$ claw-free, none failing.`, why: R`The share of claw-free graphs keeps falling.`, note: R`Recounted here: $26{,}389$, all Schur-positive (about three minutes on one computer).` },
 'cen-11': { kind: 'Table', head: '11 vertices', say: R`Over a billion connected graphs, $184{,}749$ claw-free, none failing.`, why: R`The largest size with no counterexample.` },
-'cen-12': { kind: 'Table', head: '12 vertices', say: R`About $164$ billion connected graphs, $1{,}728{,}404$ claw-free, and exactly $2$ failing.`, why: R`The first and so far only size where the conjecture is known to fail.` },
+'cen-12': { kind: 'Table', head: '12 vertices', say: R`About $164$ billion connected graphs, $1{,}728{,}404$ claw-free, and exactly $2$ failing.`, why: R`The smallest size where the conjecture fails.`, note: R`<b>Update.</b> There are larger counterexamples too. Wang, Zhang and Zhao (arXiv 2607.27166, a 2026 preprint) give infinitely many.` },
 'cen-total': { kind: 'Table', head: 'Totals', say: R`Adding the rows: $165{,}078{,}520{,}805$ connected graphs and $1{,}945{,}181$ claw-free ones, with $2$ counterexamples.`, why: R`The two columns were added up again for this page and match.` },
 's3-p3': { kind: 'Paragraph', head: 'Exact arithmetic, and disconnected graphs', say: R`Two technical points that close gaps in the census.`, why: R`They answer the questions a careful reader would ask next.` },
 exact: { kind: 'Context', head: 'No rounding', say: R`All coefficients were computed with exact whole numbers, so a small negative like $-64$ cannot be a rounding mistake.`, why: R`Computers often use decimal approximations; for sign questions that would not be good enough.` },
@@ -425,7 +425,7 @@ ref3: { kind: 'Reference', head: '[3] Stanley 1995', say: R`Where the chromatic 
 ref4: { kind: 'Reference', head: '[4] Stanley 1998', say: R`The paper that records the claw-free conjecture as Conjecture 1.4, crediting Gasharov.` },
 ref5: { kind: 'Reference', head: '[5] Matherne and Morales 2026', say: R`The independent preprint with the same two counterexamples. This site lists it alongside this paper.` },
 ref6: { kind: 'Reference', head: '[6] MathOverflow', say: R`A public question-and-answer thread where the example was checked by others.` },
-ref7: { kind: 'Reference', head: '[7] Shelburne and van Willigenburg 2025', say: R`A recent positive result for generalized nets, a special family of claw-free graphs.` }
+ref7: { kind: 'Reference', head: '[7] Shelburne and van Willigenburg 2025', say: R`A recent positive result for generalized nets, a special family of claw-free graphs.`, note: R`<b>Update.</b> A net is a triangle with one extra edge at each corner. Prabha and Pattekar (arXiv 2612.37998, December 2026, not refereed) report that every graph without claws and without nets is e-positive, which is stronger than Schur-positive. They also give a complete proof in Lean 4.` }
 };
 for (var k in add) X[k] = add[k];
 })();

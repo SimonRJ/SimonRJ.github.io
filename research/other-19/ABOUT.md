@@ -6,7 +6,7 @@ Other problems · Lattice paths & enumeration
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 20 December 2026) |
+| Mathematical status | Open (reviewed 1 January 2027) |
 | Early work | 1947 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-19.html) · [Film](https://simonrj.github.io/problems/videos/other-19-problem.mp4) |

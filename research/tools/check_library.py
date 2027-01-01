@@ -208,6 +208,9 @@ def static_checks(problems, projects, six):
         check(words(paper) == words((ROOT/f'assets/papers/{slug}-text.html').read_text(encoding='utf-8')), edition['pid']+': the text of the paper has changed')
     for pid,project in projects.items():
         if project['status']!='external':continue
+        if 'described' in project:   # known from a paper only
+            check(project['browse'].startswith('https://') and project['described']['href'].startswith('https://'), pid+': invalid external source')
+            continue
         directory=ROOT/'assets/lean/projects'
         manifest=json.loads((directory/(project['slug']+'.json')).read_text())
         files=manifest['files']

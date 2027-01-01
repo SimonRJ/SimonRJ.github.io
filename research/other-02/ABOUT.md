@@ -6,7 +6,7 @@ Other problems · Origami & flip graphs
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 19 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2026-07 |
 | Year solved/disproved | 2026-08 (preprint) |
 | Lean 4 in this project | Published Lean formalisation |

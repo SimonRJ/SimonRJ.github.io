@@ -6,7 +6,7 @@ Other problems · Graph theory & Ramsey theory
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 30 December 2026) |
+| Mathematical status | Open (reviewed 1 January 2027) |
 | Founding theorem | 1930 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-17.html) · [Film](https://simonrj.github.io/problems/videos/other-17-problem.mp4) |
@@ -22,7 +22,7 @@ Mayank Kejriwal proves R(3,3) = 6, the example in the film. The paper’s upper 
 
 Ramsey’s 1930 paper establishes the existence of finite thresholds. The date refers to the theorem, not to the first appearance of the particular question about five vertices.
 
-Sources: [doi:10.1002/jgt.70029](https://doi.org/10.1002/jgt.70029) · [arXiv 2409.15709](https://arxiv.org/abs/2409.15709) · [arXiv 2612.04894](https://arxiv.org/abs/2612.04894) · [doi:10.1002/jgt.3190130113](https://doi.org/10.1002/jgt.3190130113) · [hexagonmath.org](https://hexagonmath.org/pdf/2612.03629v1#page=1) · [github.com/mayankkejriwal/small-ramsey-lean](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136)
+Sources: [doi:10.1002/jgt.70029](https://doi.org/10.1002/jgt.70029) · [arXiv 2409.15709](https://arxiv.org/abs/2409.15709) · [arXiv 2612.04894](https://arxiv.org/abs/2612.04894) · [doi:10.1002/jgt.3190130113](https://doi.org/10.1002/jgt.3190130113) · [hexagonmath.org](https://hexagonmath.org/pdf/2612.03629v1#page=1) · [github.com/mayankkejriwal/small-ramsey-lean](https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136) · [arXiv 2612.25670](https://arxiv.org/abs/2612.25670)
 
 ## Work in this folder
 

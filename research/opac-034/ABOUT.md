@@ -6,7 +6,7 @@ OPAC · Cluster algebras
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 18 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2021-01-10 |
 | Year solved/disproved | 2023-05-26 (preprint) · 2024 (journal) |
 | Lean 4 in this project | Published Lean formalisation |

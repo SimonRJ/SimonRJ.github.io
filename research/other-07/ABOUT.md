@@ -6,7 +6,7 @@ Other problems · Latin squares and transversals
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 20 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 1967 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-07.html) · [Film](https://simonrj.github.io/problems/videos/other-07-problem.mp4) |
@@ -17,11 +17,11 @@ Other problems · Latin squares and transversals
 
 ## Status
 
-How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.
+How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order. Montgomery (2023 preprint) settled the second for every large enough order. An August 2026 preprint adds that, for large orders, all but two rows can be covered without closing a cycle.
 
 Formal Conjectures proves the even cyclic case has no transversal. The two general conjectures appear as statements with proof gaps.
 
-Sources: [arxiv.org](https://arxiv.org/html/1801.02893v1) · [arXiv 2310.19779](https://arxiv.org/abs/2310.19779) · [arXiv 2609.11006](https://arxiv.org/abs/2609.11006) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172)
+Sources: [arxiv.org](https://arxiv.org/html/1801.02893v1) · [arXiv 2310.19779](https://arxiv.org/abs/2310.19779) · [arXiv 2609.11006](https://arxiv.org/abs/2609.11006) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172) · [arXiv 2608.06369](https://arxiv.org/abs/2608.06369)
 
 ## Work in this folder
 

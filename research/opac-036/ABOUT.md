@@ -6,7 +6,7 @@ OPAC · Matrices & orders
 
 | | |
 | --- | --- |
-| Mathematical status | Announced (reviewed 30 December 2026) |
+| Mathematical status | Announced (reviewed 1 January 2027) |
 | Year posed (earliest) | 2022-08-02 |
 | Year solved/disproved | announced 2023-2024 (preprint) |
 | Lean 4 in this project | Planned |

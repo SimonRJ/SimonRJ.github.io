@@ -6,7 +6,7 @@ OPAC · Symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2020-01-12; HHL 2005 |
 | Year solved/disproved | 2026-12-09 (preprint) |
 | Lean 4 in this project | Planned |
@@ -17,7 +17,7 @@ OPAC · Symmetric functions
 
 ## Status
 
-In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj.
+In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj. Both papers were revised at the end of December. Hawkes rewrote the second half of his proof.
 
 Sources: [arXiv 2612.15646](https://arxiv.org/abs/2612.15646) · [arXiv 2612.15693](https://arxiv.org/abs/2612.15693)
 

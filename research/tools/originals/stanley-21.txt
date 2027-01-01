@@ -331,11 +331,13 @@ For each such poset, $X$ is a sum of functions $X$ of timetables with non-negati
 ::
 Together with Theorem 6 this proves the conjecture of Stanley and Stembridge from 1993 in full.
 ? A question that was open for more than 30 years | It has connections to geometry (Hessenberg varieties) and to the representation theory of Hecke algebras.
-:: Question 18 (Shareshian and Wachs) | paper: Conjecture 2.6 | status: open
-? A sharper statement | Open, according to the paper.
+:: Question 18 (Shareshian and Wachs) | paper: Conjecture 2.6 | status: answered
+? A sharper statement | Open in Hikita’s paper. A later preprint answers it with yes.
 Is each $c_\lambda(q)$ a polynomial in $q$ whose coefficients are non-negative whole numbers?
 ? Theorem 6 gives less | It shows that the *values* for $q>0$ are not negative. But $1-q+q^2$ also has only positive values, although it has a minus sign.
 ::
+In September 2026 two preprints went further. OpenAI’s preprint answers Question 18: every $c_\lambda(q)$ has non-negative whole coefficients. Aarush Vailaya proves positivity at $q=1$ for a larger family, talks whose hours lie on a circle. That proof has also been checked in Lean 4. Neither preprint has been refereed.
+? What came later | Two preprints from 2026: one settles the finer question, the other gives a second proof at $q=1$.
 What did our computer check? For all 625 timetables with up to seven talks and for $q=1$ and $q=2$ (up to five talks also for $q=\frac13$) we computed the colourings on one side and all falling boxes on the other side, with exact fractions. The formula was right in all 1,314 cases.
 ? A test, not a proof | But it protects against mistakes in our own explanation.
 **Summary.** A hard positivity question became easy after the right experiment was found. The search for such an experiment is typical of modern mathematics, and also of engineering: if a formula is hard to understand, look for a process that produces it. Random processes with exact formulas are used to plan networks, to test chips and to estimate the reliability of power systems.

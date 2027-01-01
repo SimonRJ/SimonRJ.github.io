@@ -137,6 +137,24 @@ add('stanley-06', theorem='stanley06', also=['not_all_cohenMacaulay_partitionabl
     maths=r'There is a simplicial complex $C_3$ on $16$ vertices that is pure and Cohen–Macaulay but not partitionable. So $$\text{Cohen–Macaulay}\ \not\Longrightarrow\ \text{partitionable}.$$',
     proved=['The complex C₃, with 42 tetrahedra, is Cohen–Macaulay.', 'It cannot be partitioned, so Stanley’s conjecture is false.'])
 
+add('stanley-12', hypothesis=True, label='Nwabuisi’s theorem on row sums',
+    setup=[r'Let $\chi^\lambda(\mu)$ be the entry of the character table of the symmetric group $S_n$ in row $\lambda$ and column $\mu$. The row sum is $$R(\lambda)=\sum_{\mu\vdash n}\chi^\lambda(\mu).$$',
+           r'The paper describes a finite test. It takes $\lambda$ and a whole number, and accepts or rejects it. Which of three tests is used depends on the shape of $\lambda$.'],
+    maths=r'If Roichman’s bound on characters holds, then for every large enough $n$ and every $\lambda\vdash n$, $$R(\lambda)=\#\{\text{numbers that the test accepts for }\lambda\}.$$',
+    proved=['For every large n, each row sum counts the numbers that pass the test. So no row sum is negative.'],
+    assumed=['Roichman’s published bound on the size of characters is a hypothesis of the theorem. The paper states that nothing else is assumed beyond Lean’s standard axioms.'],
+    outside=['That the test runs fast is part of the paper, not of this Lean statement.', 'The theorem gives no number n from which it holds.',
+             'The other proposed proof, by Pak and Slonim, is separate. Neither paper has been refereed.'])
+
+add('stanley-21', theorem='pca_epositive', file='comparator/Challenge.lean', label='Vailaya’s theorem on circular arc graphs',
+    setup=[r'Place arcs on a circle so that no arc contains another. Join two arcs by an edge if they meet. The graph $G$ that arises is a proper circular arc graph. Unit interval graphs, the main case of the Stanley–Stembridge conjecture, are among them.',
+           r'Let $X_G(x_1,\ldots,x_N)$ add up one product $\prod_v x_{\text{colour of }v}$ for every way to colour the vertices with $N$ colours so that neighbours differ. Let $e_k$ be the sum of all products of $k$ different variables.'],
+    maths=r'For every such graph $G$ there is one polynomial $P$ whose coefficients are all zero or positive, with $$X_G(x_1,\ldots,x_N)=P(e_1,e_2,\ldots)\qquad\text{for every }N\ge0.$$',
+    proved=['Every proper circular arc graph is e-positive. This includes every unit interval graph.',
+            'The paper says that its change of basis and its formulas with tableaux are in Lean too.'],
+    outside=['The step from unit interval graphs to all (3 + 1)-free posets is an earlier theorem of Guay-Paquet. The theorem shown here doesn’t include it.',
+             r'The finer version with a variable $q$ is not covered.', 'This is a second proof. Hikita’s own proof is not in Lean here.'])
+
 add('stanley-11', theorem='schubert_product', file='Schubert/Product.lean', label='Lam’s inversion rule',
     setup=[r'The Schubert polynomials $\mathfrak S_w$ multiply by the rule $\mathfrak S_u\mathfrak S_v=\sum_w c^w_{uv}\,\mathfrak S_w$. The numbers $c^w_{uv}$ are the structure constants.'],
     maths=r'$c^w_{uv}$ is the number of words that pass Lam’s inversion test for $(u,v,w)$.',
@@ -371,6 +389,9 @@ def build():
     out = {}
     for slug, entry in S.items():
         project = catalog[entry.get('project', slug)]
+        if 'described' in project:   # known from a paper only: nothing to copy
+            out[slug] = entry
+            continue
         manifest = json.loads((ROOT / 'assets/lean/projects' / (project['slug'] + '.json')).read_text(encoding='utf-8'))
         files = {f['path'] for f in manifest['files']}
         assert entry['file'] in files, f'{slug}: {entry["file"]} is not in the project'

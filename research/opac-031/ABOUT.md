@@ -6,7 +6,7 @@ OPAC · Geometry & algebra
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 2020-01-26; Delta 2019 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-031.html) · [Film](https://simonrj.github.io/problems/videos/opac-031-problem.mp4) |
@@ -19,7 +19,7 @@ OPAC · Geometry & algebra
 
 With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in every degree. An October 2026 preprint by Eren Ercan gives the Hilbert series for one commuting and two anticommuting sets. The full structure for general groups and more sets of variables remains open.
 
-Sources: [arXiv 2301.09763](https://arxiv.org/abs/2301.09763) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/) · [arXiv 2505.24027](https://arxiv.org/abs/2505.24027) · [arXiv 2610.38875](https://arxiv.org/abs/2610.38875) · [arXiv 2611.00629](https://arxiv.org/abs/2611.00629)
+Sources: [arXiv 2301.09763](https://arxiv.org/abs/2301.09763) · [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/) · [arXiv 2505.24027](https://arxiv.org/abs/2505.24027) · [arXiv 2610.38875](https://arxiv.org/abs/2610.38875) · [arXiv 2611.00629](https://arxiv.org/abs/2611.00629) · [arXiv 2608.08187](https://arxiv.org/abs/2608.08187) · [arXiv 2612.18898](https://arxiv.org/abs/2612.18898)
 
 ## Work in this folder
 

@@ -14,7 +14,7 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const STANDARD = '<code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>';
   // The library links to these projects and keeps no copy of their source.
-  const linkOnly = q => ['opac-012', 'other-05', 'other-09', 'other-12', 'stanley-11'].includes(q.slug);
+  const linkOnly = q => q.described || ['opac-012', 'other-05', 'other-09', 'other-12', 'stanley-11'].includes(q.slug);
   const isOwn = q => q.status !== 'external';
 
   // Full, conditional, external or none. Each one describes the scope recorded for that project.
@@ -113,7 +113,7 @@
       side = el('div', { class: 'seg', role: 'group', 'aria-label': 'How to show the statement' }, buttons);
     }
     const from = el('p', { class: 'src' }, [
-      s.label + ' · ', el('code', { text: s.theorem }),
+      s.label, s.theorem ? ' · ' : null, s.theorem ? el('code', { text: s.theorem }) : null,
       s.line ? el('button', { type: 'button', class: 'ln-link', text: 'See it in the proof ↓', onclick() { openFile(s.file, s.line - 1, true); } }) : null
     ]);
     return box('proved', 'What was proved', [panel, from], side);
@@ -235,8 +235,9 @@
   }
   function facts(q) {
     const rows = [
-      ['Lean files', q.fileCount.toLocaleString('en-AU')], ['Lines', q.lineCount.toLocaleString('en-AU')],
-      ['Theorems and lemmas', q.scan.theorems.toLocaleString('en-AU')],
+      // A project known only from a paper has no counts of its own here.
+      q.fileCount ? ['Lean files', q.fileCount.toLocaleString('en-AU')] : null, q.lineCount ? ['Lines', q.lineCount.toLocaleString('en-AU')] : null,
+      q.scan ? ['Theorems and lemmas', q.scan.theorems.toLocaleString('en-AU')] : null,
       q.toolchain ? ['Lean', q.toolchain.replace(/.*:v?/, '')] : null, q.mathlib ? ['Mathlib', q.mathlib] : null
     ].filter(Boolean);
     return el('dl', { class: 'ln-facts' }, rows.map(([k, v]) => el('div', null, [el('dt', { text: k }), el('dd', { text: v })])));
@@ -257,6 +258,7 @@
   function proofBox(p, s, q) {
     if (linkOnly(q)) return box('proof', 'Files and proof', [
       el('p', { class: 'ln-lead', text: 'This library links to the project and keeps no copy of its files. Read the source and its terms at the original host.' }), facts(q),
+      q.described ? el('p', { class: 'ln-note' }, [q.described.text + ' ', out(q.described.href, q.described.title + ' ↗')]) : null,
       el('div', { class: 'ln-btns' }, [out(q.browse, 'Open the original Lean source ↗', 'ln-btn'), el('a', { class: 'ln-btn alt', href: '/rights/#' + q.slug + '-code', text: 'Licence and credits' })]),
       moreSources(p)
     ]);
@@ -354,7 +356,7 @@
     const words = s.plain ? esc(s.plain) : tour.lead || esc(q.lead || '');
     // The main theorem always has a note in the viewer. Most other steps are explained automatically.
     const notes = (TOURS[q.slug] = TOURS[q.slug] || {}).notes = TOURS[q.slug].notes || {};
-    if (!notes[s.theorem]) notes[s.theorem] = { title: s.label, text: words };
+    if (s.theorem && !notes[s.theorem]) notes[s.theorem] = { title: s.label, text: words };
     current = { id, s, q };
     return [
       ...top(p, metric('Build checked', window.leanChecked(q) || 'Not by this library', '#record'),

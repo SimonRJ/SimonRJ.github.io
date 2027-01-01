@@ -73,7 +73,8 @@
 The result | On every square grid up to $60\times60$ one can choose $2n$ points so that no three are in line. | More than $2n$ is impossible. So these choices are perfect. | small
 + What is this about? Put points on squared paper. No straight line may pass through three of them. How many points can you place on a grid with $n$ rows and $n$ columns?
 = 3k3lwn21 | Consequently, the smallest n for which it is unknown whether D(n)=2n i
-The first open case moves | Before, the first unknown size was 47. Now it is 61. | $D(n)=2n$ means: the largest possible number is really reached. | coverage@11
+The first open case moves | Before, the first unknown size was 47. With this paper it is 61. | $D(n)=2n$ means: the largest possible number is really reached. | coverage@11
++ Update: on 31 December 2026 Achim Flammenkamp’s database had examples with $2n$ points for every size up to 90, and for 92, 94, 96, 98 and 100. So the first open size is now 91. We checked the examples from 71 on by computer.
 = rrb8kti | block 1 Introduction
 Introduction | This section tells the history and explains why large grids should be difficult. | It also shows an estimate and its weakness. | three
 = 9dizxy68 | The no-three-in-line problem, first posed more than one hundred years 
@@ -105,7 +106,8 @@ The method | The author uses a program for conditions with yes-or-no variables. 
 = iakmo918 | Figure 1 shows the largest such configuration at n=60 .
 The largest one | Figure 1 shows the choice for $n=60$. | It is made of 30 choices, each turned four times. | cert60@5
 = i997401e | Thus the smallest n for which it is unknown whether D(n)=2n is 61 .
-The next open case | Nobody knows whether 122 points are possible for $n=61$. | “Unknown” does not mean impossible. | coverage@10
+The next open case | When this was written, nobody knew whether 122 points are possible for $n=61$. | “Unknown” does not mean impossible. | coverage@10
++ Update: an example for $n=61$ was found on 17 February 2026. The first open size is now 91.
 = kokfb820 | We conclude this section with detailing the probabilistic counting heu
 An estimate | Now an estimate with chances follows. It is taken from an older paper. | It explains the number 1.81. | count
 = 1rnut3w23 | Let G_{n} be the square grid of n^{2} points, and let t_{n} denote the
@@ -485,11 +487,12 @@ Why it is so strong | It learns new rules from its failures while it searches. |
 = 6h39uj4i | External restrictions can change the search trajectory and may inhibit
 A possible reason | Extra rules change its path and may prevent it from learning well. | The author calls this plausible. It is not proved. | solver@2
 = 1cpvcirq | block 6 Conclusion and outlook
-Conclusion | This section sums up and names open questions. | The next case is $n=61$. | coverage@11
+Conclusion | This section sums up and names open questions. | In this paper the next case is $n=61$. | coverage@11
 = 3qr83h3m | We have shown, using a symmetry-reduced CP-SAT formulation, that confi
 What was shown | Perfect choices exist for all sizes up to 60. | The examples prove it, no matter how they were found. | cert60@29
 = csz6153a | Combined with earlier results for n\leq 46 and n\in\{48,50,52\} , this
-From 47 to 61 | With the older results the first open case is now 61. | All smaller ones are settled. | coverage@11
+From 47 to 61 | With the older results the first open case is then 61. | All smaller ones are settled. | coverage@11
++ Update: on 31 December 2026 Achim Flammenkamp’s database had examples with $2n$ points for every size up to 90, and for 92, 94, 96, 98 and 100. 
 = 68nrk459 | From a computational perspective, enforcing rotational symmetry reduce
 What helped | Symmetry makes the model four times smaller, and a large computer does the rest. | Sizes near 60 become possible this way. | sizes@4
 = 1hu1yxt64 | Empirically, for parallel “run-until-first-success” experiments, the e
@@ -498,8 +501,10 @@ The model for the times | The simple formula describes the early times well. One
 A warning | For larger sizes the prediction is uncertain. | A small bend changes much. | extend@62
 = 1fwrqsi1m | The remaining open problem is to determine whether D(61)=122 (and beyo
 The open question | Are 122 points possible for $n=61$? | And how does it go on after that? | coverage@11
++ Update: yes. Thomas Prellberg found an example on 17 February 2026, using code by Mitchell Riley. By the end of 2026 every size up to 90 was done. The next question is $n=91$.
 = 141kx7433 | We attempted n=61 and n=62 with the current method; however, no soluti
 It was tried | For 61 and 62 nothing was found within $10^7$ seconds. | This does not show that nothing exists. | extend@62
++ Update: both sizes were solved in February 2026, a few days after this preprint.
 > $10^7/86400\approx115.7$ | days
 = 1faxvcq7m | On the algorithmic side, an interesting direction is to identify addit
 Ideas for later | One could look for more structure that makes the search smaller but keeps solutions. | Or combine own rules with the learning of the program. | orbit4@10,3,2

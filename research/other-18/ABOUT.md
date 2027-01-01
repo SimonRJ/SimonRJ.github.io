@@ -6,7 +6,7 @@ Other problems · Arithmetic progressions & Ramsey theory
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Founding theorem | 1927 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-18.html) · [Film](https://simonrj.github.io/problems/videos/other-18-problem.mp4) |

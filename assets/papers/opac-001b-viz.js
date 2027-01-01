@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const {scene,steps,widget,lesson}=W,PI=Math.PI;
-// The two constructions of Li, Lin and Zang (arXiv:2612.39290v1), written out from the paper by this library.
+// The two constructions of Li, Lin and Zang (arXiv:2612.39290v2), written out from the paper by this library.
 const LLZ=(()=>{
 const mod=(a,b)=>((a%b)+b)%b,sum=l=>l.reduce((a,b)=>a+b,0),key=l=>l.join(','),
  parts=(n,m=n)=>n?Array.from({length:Math.min(n,m)},(_,i)=>Math.min(n,m)-i).flatMap(k=>parts(n-k,k).map(r=>[k,...r])):[[]],
@@ -12,7 +12,7 @@ const mod=(a,b)=>((a%b)+b)%b,sum=l=>l.reduce((a,b)=>a+b,0),key=l=>l.join(','),
 const theta=(l,s)=>{const w=l[0]||0;if(rank(l)>=s){const j=w-s-1,mu=l.slice(1);while(mu.length<j)mu.push(0);return[mu.map(x=>x+1),1,w,j]}
  const i=l.length+s-2,mu=l.filter(x=>x>1).map(x=>x-1);return[i?[i,...mu]:mu,-1,l.length,i]};
 // Section 4: the bijection U_v, with every state it passes.
-const U=(m,N,v,l,sg=1,log)=>{const k=(m-1)/2,L=k+2,rep=x=>mod(x+k,m)-k,g=(l,x)=>2*rank(l)+x-1,jx=(l,x)=>mod(g(l,x)*(m+1)/2,m),b=sg*rep(-4*v),
+const U=(m,N,v,l,sg=1,log,L=(m+3)/2,be=0)=>{const k=(m-1)/2,rep=x=>mod(x+k,m)-k,g=(l,x)=>2*rank(l)+x-1,jx=(l,x)=>mod(g(l,x)*(m+1)/2,m),b=be||sg*rep(-4*v),
   wo=(l,x)=>{const u=g(l,x)-2*jx(l,x);return u>=0?u:u+2*v};
  let x=b,w=wo(l,x),d=0,z=[];if(jx(l,b)>=v)return null;
  for(;;){const s=(w+1-x)/2+3*d,row={l,x,w,d,z:[...z],s};let e;[l,e]=theta(l,s);d+=e;row.to=l;row.up=e>0;row.d2=d;log&&log.push(row);
@@ -67,7 +67,37 @@ const encode=(l,e,m)=>{const k=l.filter(x=>x===1).length,am=(m-5)/2,X={e,D:[],P:
 const read=X=>{if(!X.M.length)return conj(X.P);const k=X.M.length;return[...X.P,...conj(X.M.map(x=>x-1).filter(Boolean)),...Array(k).fill(1)]};
 const walk=(l,m,log,e=0)=>{let X=encode(l,e,m),n=0;log&&log.push([X,'start']);for(;;){const r=R(X,m);X=r[0];n++;log&&log.push(r);const q=L(X,m);if(!q)return[read(X),n,X.e];X=q[0];n++;log&&log.push(q)}};
 const crankCycles=(m,N)=>{const all=parts(N),F={},of={};let steps=0;all.forEach(l=>{of[key(l)]=l;const[r,n]=walk(l,m);F[key(l)]=key(r);steps+=n});const rows=all.filter(l=>mod(crank(l),m)===0).map(l=>{const r=[key(l)];while(r.length<m)r.push(F[r.at(-1)]);return r.map(x=>of[x])});return{F,rows,steps}};
-return{mod,sum,key,parts,conj,rank,crank,theta,U,rankCycles,T,code,decode,franklin,R,L,encode,read,walk,crankCycles,COL}})();
+// ---- Version 2, Section 10: five hours for every size. The weight of each colour decides which ends count. ----
+const WT=[[0,0,-1,0,-1],[1,0,-1,0,-1],[0,-1,0,-1,0],[1,0,0,0,0]],PAIRED=[4,4,3,-1,-1],ENDS=[[[[1,1]],[[2,0]]],[[[0,0],[1,1]],[[2,0],[2,1]]],[[[0,1]],[[1,0]]],[[[0,0]],[[2,1]]]];
+const weight=(a,i)=>a<4?WT[a]:WT[0].map((_,c)=>c===i?1:0),colour=X=>mod(X.P.length-X.M.length+X.A.reduce((s,q,j)=>s+j*q.length,0)-2*X.e,5),sign=X=>(X.e+X.D.length+X.A.flat().length)%2?-1:1;
+const R5=(X,a,w)=>{const r=R(X,5);if(r[1]!=='last'||a!==1&&a!==2)return r;X=clone(X);const[t,h]=code(X.A[2],X.A[3],X.e),D=X.D,q=!D.length?0:D[0]===2*D.length?D.length:-D.length;let x=2*h+1,y=6*q+1;const et=mod(x-y,4)?-1:1;[x,y]=[(x+et*y)/2,(3*et*x-y)/2];if(!w[mod(x-1,5)])x=-x;
+ const n=(y-1)/6,c=Math.abs(n);X.D=Array.from({length:c},(_,i)=>n>0?2*c-i:2*c-1-i);[X.A[2],X.A[3],X.e]=decode(t,(x-1)/2);return[X,'turn']};
+const L5=(X,a)=>{const q=L(X,5);if(q)return q;if(mod(crank(read(X)),5)!==PAIRED[a])return null;X=clone(X);X.e=1-X.e;return[X,'swap']};
+const walk5=(l,e,a,i=0)=>{const w=weight(a,i);let X=encode(l,e,5),n=0;const s=sign(X)*w[colour(X)];for(;;){X=R5(X,a,w)[0];n++;const q=L5(X,a);if(!q)return{to:read(X),e:X.e,n,s,end:sign(X)*w[colour(X)]};X=q[0];n++}};
+const five=(N,i=0)=>{const a=N%5,[from,to]=a<4?ENDS[a]:[[[i,0]],[[mod(i+2,5),1]]],all=parts(N),pick=Z=>Z.flatMap(([t,e])=>all.filter(l=>mod(crank(l),5)===t).map(l=>[l,e]));return{from:pick(from),to:pick(to),map:pick(from).map(([l,e])=>[l,e,walk5(l,e,a,i)])}};
+// ---- Version 2, Section 11: marked smallest parts ----
+const durfee=l=>l.filter((x,i)=>x>=i+1).length,desc=l=>[...l].sort((a,b)=>b-a),f2=x=>x*(x-1)/2;
+const equal=N=>parts(N).flatMap(l=>l.flatMap((x,i)=>l.map((y,j)=>j>=i&&x===y?[l,i+1,j+1]:null).filter(Boolean)));
+const cell=([l,s,t])=>{const k=l[s-1],p=l.lastIndexOf(k)+1,w=p-s+1,mu=desc([...l.slice(0,p-w),...l.slice(p),...Array(k).fill(w)]),r=mu.indexOf(w)+k-1;return[mu,mu.slice(0,r).reduce((a,b)=>a+b,0)+t-s+1]};
+const uncell=([mu,v])=>{let r=0,c=v;while(c>mu[r]){c-=mu[r];r++}const w=mu[r],k=r-mu.indexOf(w)+1,a=mu.indexOf(w),l=desc([...mu.slice(0,a),...mu.slice(a+k),...Array(w).fill(k)]),p=l.lastIndexOf(k)+1,s=p-w+1;return[l,s,s+c-1]};
+// The strips to the right of the Durfee square and below it, and the walk of Section 11.3.
+const G=(l,z)=>{const d=durfee(l);let Rr=conj(l.slice(0,d).map(x=>x-d).filter(Boolean)),Dd=l.slice(d),a=Rr.length,b=Dd.length,pos=[];
+ const list=[];if(a>b)for(let p=b+1;p<=a;p++)for(let q=p+1;q<=a;q++)list.push(['R',p,q]);else for(let p=a+1;p<=b;p++)for(let q=p;q<=b;q++)list.push(['D',p,q]);
+ let[o,p,q]=list[z-1];const num=(L,i)=>i-L.indexOf(L[i-1]),at=(L,k,n)=>L.indexOf(k)+n,cnt=(L,k)=>L.filter(x=>x===k).length,swap=(L,k,n)=>desc([...L.filter(x=>x!==k),...Array(n).fill(k)]);
+ for(;;){const S=o==='R'?Rr:Dd,x=S[p-1],y=S[q-1];let i,j;
+  if(x===y){if(o==='D')return[[...Array(d).fill(0).map((_,r)=>d+Rr.filter(c=>c>r).length),...Dd],d+p,d+q];
+   const u=cnt(Rr,x),pn=num(Rr,p),qn=num(Rr,q),mv=u-qn+1,have=cnt(Dd,x);Rr=swap(Rr,x,u-mv);Dd=swap(Dd,x,have+mv);i=at(Rr,x,pn);j=at(Dd,x,mv)}
+  else{const s=Math.min(x,y),nx=num(S,p),ny=num(S,q),r0=cnt(Rr,s),d0=cnt(Dd,s);Rr=swap(Rr,s,d0);Dd=swap(Dd,s,r0);const big=x>y?[x,nx]:[y,ny],sm=x>y?[y,ny]:[x,nx];if(o==='R'){i=at(Rr,...big);j=at(Dd,...sm)}else{j=at(Dd,...big);i=at(Rr,...sm)}}
+  if(i>j){o='R';p=j;q=i}else{o='D';p=i;q=j}}};
+// From a pair of equal rows back to a marked smallest part, and the other way.
+const toMark=(T,log)=>{let[l,a,b]=T;for(;;){log&&log.push([l,a,b]);const low=l.at(-1);if(a===1&&l[b-1]===low)return[l,b-l.length+l.filter(x=>x===low).length];const k=l.filter(x=>x>=a).length,w=l[k-1]-a+1,dl=l.map((x,i)=>i<k?x-w:x).filter(Boolean),s=1+dl.filter(x=>x>=k).length;l=[...dl.slice(0,s-1),...Array(w).fill(k),...dl.slice(s-1)];b=b<s?b:b+w;a=s}};
+const toPair=([l,u],log)=>{let s=1,t=l.length-l.filter(x=>x===l.at(-1)).length+u;for(;;){log&&log.push([l,s,t]);const k=l[s-1];if(s<=t&&l[t-1]===k)return[l,s,t];const p=l.lastIndexOf(k)+1,w=p-s+1,dl=[...l.slice(0,s-1),...l.slice(p)];while(dl.length<k)dl.push(0);const a=1+dl[k-1];l=dl.map((x,i)=>i<k?x+w:x).filter(Boolean);t=t<s?t:t-w;s=a}};
+const omega=(m,N)=>{const tk=T=>key(T[0])+'|'+T[1]+'|'+T[2],lex=(a,b)=>{for(let i=0;;i++){if(a[0][i]!==b[0][i])return(b[0][i]||0)-(a[0][i]||0);if(i>50)return 0}},cr=crankCycles(m,N).rows.sort(lex),rr=rankCycles(m,N).rows.sort(lex),H=[];cr.forEach(r=>{for(let v=1;v<=N;v++)H.push(r.map(l=>uncell([l,v])))});
+ const first=H.map(r=>[...r]),where={};let n=0;H.forEach((r,h)=>r.forEach((T,j)=>where[tk(T)]=[h,j]));const gone=new Set(),blocks=[];
+ rr.forEach(r=>{const tail=r.map(()=>[]);r.forEach((l,i)=>{const k=f2(rank(l)),full=k-k%m;for(let z=1;z<=k;z++){const T=G(l,z);n++;if(z<=full){if((z-1)%m===0)blocks.push([]);blocks.at(-1).push(T)}else tail[i].push(T)}});(m===5?[[2,3,4]]:[[2,4],[3,5,6]]).forEach(q=>blocks.push(q.flatMap(i=>tail[i])))});
+ const good=blocks.filter(b=>b.length);good.forEach(B=>{const h=where[tk(B[0])][0];B.forEach((T,j)=>{const[y,x]=where[tk(T)],old=H[h][j];H[y][x]=old;H[h][j]=T;where[tk(old)]=[y,x];where[tk(T)]=[h,j]});gone.add(h)});
+ const rest=H.filter((_,h)=>!gone.has(h));return{first,blocks:good,below:n,all:H,gone,pairs:rest,rows:rest.map(r=>r.map(T=>toMark(T)))}};
+return{mod,sum,key,parts,conj,rank,crank,theta,U,rankCycles,T,code,decode,franklin,R,L,encode,read,walk,crankCycles,COL,five,walk5,equal,cell,uncell,G,f2,durfee,toMark,toPair,omega}})();
 const {mod,key,parts,conj,rank,crank}=LLZ,mn=x=>(''+x).replace('-','−'),sup=k=>[...''+k].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''),mem={},once=(k,f)=>mem[k]??=f();
 const nm=l=>l.length?'('+l.map((v,i)=>i&&l[i-1]===v?'':v+((c=>c>1?sup(c):'')(l.filter(x=>x===v).length))).filter(Boolean).join(', ')+')':'∅';
 const box=(g,l,x,y,s,f=()=>'teal')=>l.forEach((p,r)=>{for(let c=0;c<p;c++)g.rect(x+c*s,y+r*s,s-1.4,s-1.4,f(r,c),'none',Math.min(3,s/5))}),mid=(g,l,x,y,s,f)=>box(g,l,x-(l[0]||0)*s/2,y-l.length*s/2,s,f);
@@ -171,7 +201,31 @@ widget('smallest','Count the smallest parts',t=>{
  const c=t.canvas(196);let N=4,out;const go=()=>{const L=parts(N),g=c.clear();let n=0;const cols=N<5?5:N<6?7:N<8?8:10,w=312/cols,s=Math.min(9,(w-5)/N);L.forEach((l,i)=>{const u=l.at(-1);n+=l.filter(x=>x===u).length;box(g,l,6+i%cols*w,10+Math.floor(i/cols)*(N*s+12),s,(r)=>l[r]===u?'gold':'mint')});const p=N%5===4?5:N%7===5?7:0;out('Size '+N+': the smallest parts (gold rows) of all '+L.length+' partitions together number '+n+'.'+(p?' This is '+p+' × '+n/p+'.':' No rule by 5 or 7 for this size.'))};
  t.slider('Size',4,9,N,v=>{N=v;go()});out=t.say();go();
 });
-steps('timeline','Two solutions on one day',['20 December 2026. The working notes of Watts are public on GitHub. The problem is still open there.','23 December, 00:37 UTC. His full manuscript is in the repository.','14:26 UTC. The finished paper and its Lean proofs follow.','15:06 UTC. Li, Lin and Zang send their paper to arXiv, 41 minutes later.','22:32 UTC. Watts’s paper reaches the preprint server Hexagon. Neither first version cites the other.'],(i,g)=>{
+const bars=(g,M,col,y=150,h=110)=>{const mx=Math.max(...M,1),w=300/M.length;M.forEach((n,i)=>{const q=Math.max(n?3:0,n/mx*h);g.rect(10+i*w+6,y-q,w-12,q,col(i),'none',3);g.text(10+i*w+w/2,y-q-9,n,'ink',13,'middle',700);g.text(10+i*w+w/2,y+14,'hour '+i,'muted',M.length>5?10.5:12)})};
+const count=(N,m,f)=>once('n'+m+f.name+N,()=>{const M=Array(m).fill(0);parts(N).forEach(l=>M[mod(f(l),m)]++);return M});
+widget('five','Five sizes, five rules',t=>{
+ const c=t.canvas(178),S=['hours 1 and 2 are equally full','hours 0 and 1 together are twice as full as hour 2','hours 0 and 1 are equally full','hours 0 and 2 are equally full','all five hours are equally full'];let N=/^\d+$/.test(t.arg||'')?+t.arg:6,at=0,out;const go=()=>{const a=N%5,M=count(N,5,crank),on=[[1,2],[0,1,2],[0,1],[0,2],[0,1,2,3,4]][a],g=c.clear(),Q=once('f'+N,()=>LLZ.five(N).map),[l,e,r]=Q[at=mod(at,Q.length)];bars(g,M,i=>on.includes(i)?(a===1&&i===2?'gold':'teal'):'mist');out('Size '+N+', crank. Remainder of the size: '+a+'. So '+S[a]+(a===1?': '+M[0]+' + '+M[1]+' = 2 · '+M[2]:a===4?': '+M[0]+' each':': '+M[on[0]]+' = '+M[on[1]])+'. The rule sends '+nm(l)+' from hour '+mod(crank(l),5)+' to '+nm(r.to)+(a===1?', copy '+r.e:'')+' at hour '+mod(crank(r.to),5)+', after '+r.n.toLocaleString('en')+' steps.')};
+ t.slider('Size',2,12,N,v=>{N=v;at=0;go()});t.button('Next partition',()=>{at++;go()},t.row());out=t.say();go();
+});
+widget('others','The rank for other sizes',t=>{
+ const E={5:{1:[[1,2]],2:[[0,2]],4:[[0,1,2]]},7:{0:[[2,3]],1:[[1,2,3]],2:[[0,3]],3:[[0,2],[1,3]],4:[[0,1,3]],5:[[0,1,2,3]]}};const c=t.canvas(178);let m=7,N=17,out;const go=()=>{const r=N%m,M=count(N,m,rank),q=E[m][r]||[],g=c.clear(),f=i=>Math.min(i,m-i),where=i=>q.findIndex(s=>s.includes(f(i)));bars(g,M,i=>where(i)<0?'mist':['teal','gold'][where(i)]);out('Size '+N+' with '+m+' hours. '+(q.length?'The paper has a rule between the hours '+q.map(s=>s.join(', ')).join(' and between the hours ')+', and the mirror adds their partners. Columns of one colour have equal height.':m===7&&r===6?'Here only two hours together can be matched: hours 0 and 1 hold '+(M[0]+M[1])+', and so do hours 2 and 3.':'For this size the paper gives no rule with '+m+' hours.'))};
+ t.pick('Hours',['7','5'],v=>{m=+v;go()});t.slider('Size',4,20,N,v=>{N=v;go()});out=t.say();go();
+});
+widget('cell','Two equal rows become one box',t=>{
+ const c=t.canvas(190);let N=9,at=46,out;const go=()=>{const L=once('e'+N,()=>LLZ.equal(N)),[l,s,u]=L[at=mod(at,L.length)],[mu,v]=LLZ.cell([l,s,u]),k=l[s-1],p=l.lastIndexOf(k)+1,w=p-s+1,g=c.clear(),z=Math.min(16,150/Math.max(l.length,mu.length),110/Math.max(l[0],mu[0]));let n=0;const a=mu.indexOf(w);box(g,l,14,26,z,(r)=>r+1===s||r+1===u?'gold':r+1>=s&&r<p?'purple':'mint');mu.forEach((q,r)=>{for(let j=0;j<q;j++){n++;g.rect(190+j*z,26+r*z,z-1.4,z-1.4,n===v?'gold':r>=a&&r<a+k?'purple':'mint','none',3)}});g.arrow(138,80,176,80,'ink',3);g.text(14,12,nm(l)+', rows '+s+' and '+u,'ink',12.5,'start');g.text(190,12,nm(mu)+', box '+v,'ink',12.5,'start');out('Gold on the left: the two chosen rows of length '+k+' (they may be the same row). From the first of them to the last row of this length there are '+w+'. Turn these '+w+' rows of length '+k+' into '+k+' rows of length '+w+' (purple, with one gold box). The gold box remembers the choice. Pair '+(at+1)+' of '+L.length+' for size '+N+'.')};
+ t.slider('Size',4,10,N,v=>{N=v;at=0;go()});const r=t.row();t.button('Next pair',()=>{at++;go()},r);t.button('Jump ahead',()=>{at+=17;go()},r);out=t.say();go();
+});
+widget('strips','The square and the strips around it',t=>{
+ const c=t.canvas(190);let N=9,at=3,out;const go=()=>{const L=parts(N),l=L[at=mod(at,L.length)],d=LLZ.durfee(l),a=l[0]-d,b=l.length-d,r=a-b,z=Math.min(20,160/Math.max(l.length,1),260/l[0]),g=c.clear();box(g,l,30,18,z,(y,x)=>y<d&&x<d?'mint':y<d?(x%2?'teal':'purple'):(y%2?'gold':'red'));out(nm(l)+': the largest square has side '+d+'. To the right stand '+a+' columns, below lie '+b+' rows. The rank is '+a+' − '+b+' = '+mn(r)+'. Each of the '+a*b+' mixed pairs (a column and a row) is matched with a pair of one kind. Of the pairs of one kind '+LLZ.f2(r)+' are left over: r(r − 1)/2 with r = '+mn(r)+'.')};
+ t.slider('Size',4,12,N,v=>{N=v;at=0;go()});t.button('Next partition',()=>{at++;go()},t.row());out=t.say();go();
+});
+const entry=(g,[l,s,u],x,y,w,bg)=>{if(bg)g.rect(x+1,y+1,w-3,42,bg,'none',6);const z=Math.min(9,34/Math.max(l.length,l[0]));box(g,l,x+w/2-l[0]*z/2-1,y+22-l.length*z/2,z,r=>r+1===s||r+1===u?'gold':'teal')};
+steps('marktable','Delete full rows of a table',['Size 4. Every pair of equal rows (gold; one row may be taken twice) stands once in this table. Each row comes from the crank circle.','Shaded: the 10 pairs below the square. The rank circle puts them into two blocks of 5.','Entries change places until each block fills a whole row. So the two rows can be deleted.','Two rows of 5 remain. So the number of pairs that are left is a multiple of 5.'],(i,g)=>{const o=once('om4',()=>LLZ.omega(5,4)),id=q=>key(q[0])+'|'+q[1]+'|'+q[2],bad=new Set(o.blocks.flat().map(id)),H=i<2?o.first:o.all;H.forEach((r,y)=>{if(i===3&&o.gone.has(y))return;r.forEach((q,x)=>entry(g,q,10+x*60,4+y*47,60,i>0&&bad.has(id(q))?'mist':i===3?'mint':null))})},196);
+widget('markrings','The circles of marked partitions',t=>{
+ const Q={'size 4, five hours':[5,4],'size 9, five hours':[5,9],'size 5, seven hours':[7,5],'size 12, seven hours':[7,12]};const c=t.canvas(214);let k=t.arg in Q?t.arg:'size 4, five hours',i=0,at=0,out;const go=()=>{const[m,N]=Q[k],o=once('om'+m+'-'+N,()=>LLZ.omega(m,N)),R=o.rows,r=R[i=mod(i,R.length)],g=c.clear(),s=N>9?4:N>5?5:8;at=mod(at,m);g.circle(160,106,56,'none','line',2);r.forEach(([l,u],h)=>{const p=spot(160,106,84,h,m),q=spot(160,106,56,h,m),row=l.length-l.filter(x=>x===l.at(-1)).length+u-1;g.circle(...q,8,h===at?'gold':'mist');g.text(...q,h,h===at?'white':'ink',10.5);mid(g,l,...p,s,y=>y===row?'gold':'teal')});const[l,u]=r[at];g.text(160,106,R.length+' circles','purple',13,'middle',700);out('Circle '+(i+1)+' of '+R.length+'. Now at '+nm(l)+' with its smallest part number '+u+' marked (gold). All '+R.length+' · '+m+' = '+R.length*m+' marked partitions of '+N+' stand on these circles.')};
+ t.pick('Size',Object.keys(Q),v=>{k=v;i=at=0;go()}).value=k;const r=t.row();t.button('Next step',()=>{at++;go()},r);t.button('Next circle',()=>{i++;at=0;go()},r);out=t.say();go();
+});
+steps('timeline','Two solutions on one day',['20 December 2026. The working notes of Watts are public on GitHub. The problem is still open there.','23 December, 00:37 UTC. His full manuscript is in the repository.','14:26 UTC. The finished paper and its Lean proofs follow.','15:06 UTC. Li, Lin and Zang send their paper to arXiv, 41 minutes later.','22:32 UTC. Watts’s paper reaches the preprint server Hexagon. Neither first version cites the other.','Later versions. Watts: 24 December, with the same theorems. Li, Lin and Zang: 29 December, with new theorems and proofs.'],(i,g)=>{
  const X=h=>30+h/24*262;g.line(X(0),96,X(24),96,'line',4);[0,6,12,18,24].forEach(h=>{g.line(X(h),90,X(h),102,'muted',1.5);g.text(X(h),114,h+':00','muted',11)});g.text(160,136,'23 December 2026, UTC','muted',12);if(i===0){g.node(14,60,'','purple',7);g.text(26,60,'20 Dec: notes public','purple',12,'start')}[[1,.62,'manuscript',62,'purple','start'],[2,14.43,'paper + Lean',62,'purple','end'],[3,15.11,'arXiv 2612.39290',34,'teal','start'],[4,22.53,'Hexagon',62,'purple','middle']].forEach(([k,h,s,y,co,a])=>{if(i<k)return;g.line(X(h),96,X(h),y+10,co,2.5);g.circle(X(h),96,6,co);g.text(X(h)+(a==='start'?-2:a==='end'?4:0),y,s,co,12,a,i===k?700:400)})
 },150);
 lesson({scene:'paths',frames:[0,1,3,4],title:'A walk that cannot get lost',question:'Why does the walk never go round in a circle?',options:['Every dot in the middle has just one way in and one way on','The dots are far apart','It stops after ten steps'],correct:0,link:'Both halves of the paper use this one idea.',next:['machine','crankwalk','versus']});

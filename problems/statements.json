@@ -54,7 +54,7 @@
      "name": "Simon Watts",
      "meta": "87 pages in version 2 · 23 December 2026 · preprint, not refereed",
      "read": "/read/opac-001.html",
-     "source": "https://hexagonmath.org/2612.06793v1",
+     "source": "https://hexagonmath.org/2612.06793v2",
      "steps": [
       "Give every partition a few numbered tickets: 5 for five hours, 14 for seven hours.",
       "Join each ticket at one hour to a ticket at the next hour, by a walk through terms with plus and minus signs that cancel in pairs.",
@@ -64,7 +64,7 @@
     },
     {
      "name": "Li, Lin and Zang",
-     "meta": "29 pages · 23 December 2026 · preprint, not refereed",
+     "meta": "23 December 2026, extended in version 2 of 29 December · preprint, not refereed",
      "read": "/read/opac-001b.html",
      "source": "https://arxiv.org/abs/2612.39290",
      "steps": [
@@ -3913,8 +3913,8 @@
    "statement": "Determine $D(n)$ for arbitrary $n\\ge2$. Can one always choose $2n$ points? If equality eventually fails, how large is $D(n)$ compared with $n$?",
    "known": [
     "Each row holds at most two chosen points, so $D(n)\\le2n$. Equality forces exactly two in every row and every column. For $n=3$, leaving out the main diagonal gives six valid points.",
-    "Prellberg’s February 2026 preprint gives constructions for $2\\le n\\le60$. By 29 December, Flammenkamp’s database included examples for every size through $80$ and for $82,84,86,88,90$. The last gaps below $80$ closed within a week. Samridh found the first examples for $n=75$ and $77$, and Harrison Green the first for $n=79$. This site checked the listed examples for $71\\le n\\le80$ and for the five larger sizes with exact arithmetic. The first size without a known example is $n=81$.",
-    "A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows."
+    "Prellberg’s February 2026 preprint gives constructions for $2\\le n\\le60$. By 31 December, Flammenkamp’s database included examples for every size through $90$ and for $92,94,96,98,100$. The last gaps below $80$ closed on 24 to 26 December. Samridh found the first examples for $n=75$ and $77$. Harrison Green found the first for $n=79$ and, by 31 December, for every size above $80$ in the list except $84$ and $86$, which are Will Mitchell’s. This site checked the listed examples for $71\\le n\\le90$ and for the five larger sizes with exact arithmetic. The first size without a known example is $n=91$.",
+    "A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows. Kamenetsky’s December preprint shows that $D(n)$ exceeds $3n/2$ by more than any fixed power of $\\log n$ for infinitely many $n$."
    ],
    "source": "Dudeney, puzzle 317, and Prellberg, Constraint Satisfaction Programming for the No-three-in-line Problem, §1",
    "checked": true,
@@ -4043,7 +4043,8 @@
    "known": [
     "A red pentagon with blue diagonals avoids both colours of triangle. On six vertices, pick one vertex. At least three of its five incident edges share a colour, say red. A red edge among the three neighbours completes a red triangle. Otherwise those neighbours form a blue triangle. Hence $R(3,3)=6$.",
     "Exoo gave a colouring on $42$ vertices avoiding both colours of five-clique. Angeltveit and McKay proved the upper bound by combining linear programming with computer searches. Thus $43\\le R(5,5)\\le46$.",
-    "A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026 several preprints lowered the upper bound in quick succession, among them work by Mack Grenfell. The lowest we have found is in the revised preprint of Chen, Fan and Wang (version 2, 23 December). It reports a computer-assisted proof that $R(n,n)\\lt2.9710892^n$ for all sufficiently large $n$. It has not been refereed. The exponential growth rate remains unknown."
+    "A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026 several preprints lowered the upper bound in quick succession, among them work by Mack Grenfell. The lowest we have found is in the revised preprint of Chen, Fan and Wang (version 3, 30 December). It reports a computer-assisted proof that $R(n,n)\\lt2.96777^n$ for all sufficiently large $n$. It has not been refereed. The exponential growth rate remains unknown.",
+    "For cliques of four against $t$, Chen’s December 2026 preprint finds the growth up to a constant factor: $R(4,t)$ is of order $t^3/(\\log t)^2$."
    ],
    "source": "Ramsey (1930) for existence, Exoo (1989) and Angeltveit and McKay (2026) for the finite bounds, and Theorem 1 of each cited December 2026 preprint for the asymptotic estimates",
    "checked": true

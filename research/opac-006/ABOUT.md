@@ -6,7 +6,7 @@ OPAC · Discrete dynamics
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 19 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2016-12-20 |
 | Year solved/disproved | 2020 (preprint) · 2022 (journal) |
 | Lean 4 in this project | Published Lean formalisation |

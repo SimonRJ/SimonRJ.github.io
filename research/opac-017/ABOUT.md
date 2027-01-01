@@ -6,7 +6,7 @@ OPAC · Permutations & tableaux
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 16 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 2019-09-10 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-017.html) · [Film](https://simonrj.github.io/problems/videos/opac-017-problem.mp4) |

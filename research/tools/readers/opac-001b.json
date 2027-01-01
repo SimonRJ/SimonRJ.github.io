@@ -7,18 +7,20 @@
  "lede": "Every partition of 9 gets a place on a clock with five hours. Which partition comes next? Mohan Li, Hongshu Lin and Wenston Zang gave a rule for the rank and one for the crank, on the same day on which Simon Watts published his. Here you can run both of their machines step by step.",
  "paper": "Explicit bijections of Ramanujan congruences based on rank and crank",
  "authors": "Mohan Li, Hongshu Lin and Wenston J. T. Zang",
- "url": "https://arxiv.org/abs/2612.39290v1",
- "credit": "Mohan Li, Hongshu Lin and Wenston J. T. Zang of Northwestern Polytechnical University in Xi’an, arXiv:2612.39290, version 1, 23 December 2026. The results are theirs. The words, pictures and order of explanation on this page are ours.",
- "copynote": "An independent explanation written by this library. It explains the results of Mohan Li, Hongshu Lin and Wenston J. T. Zang, “Explicit bijections of Ramanujan congruences based on rank and crank”, version 1, 23 December 2026. It does not reproduce the paper, whose authors have not reviewed or endorsed this page. The library is run by Simon Watts, the author of the other solution. Compare this page with <a href=\"https://arxiv.org/abs/2612.39290v1\" target=\"_blank\" rel=\"noopener\">the original ↗</a>.",
- "reference": "Mohan Li, Hongshu Lin and Wenston J. T. Zang, “Explicit bijections of Ramanujan congruences based on rank and crank”, version 1, 23 December 2026. <a target=\"_blank\" rel=\"noopener\" href=\"https://arxiv.org/abs/2612.39290v1\">Original paper</a>.",
+ "url": "https://arxiv.org/abs/2612.39290v2",
+ "credit": "Mohan Li, Hongshu Lin and Wenston J. T. Zang of Northwestern Polytechnical University in Xi’an, arXiv:2612.39290, version 2, 29 December 2026 (first version 23 December). The results are theirs. The words, pictures and order of explanation on this page are ours.",
+ "copynote": "An independent explanation written by this library. It explains the results of Mohan Li, Hongshu Lin and Wenston J. T. Zang, “Explicit bijections of Ramanujan congruences based on rank and crank”, version 2, 29 December 2026 (first version 23 December). It does not reproduce the paper, whose authors have not reviewed or endorsed this page. The library is run by Simon Watts, the author of the other solution. Compare this page with <a href=\"https://arxiv.org/abs/2612.39290v2\" target=\"_blank\" rel=\"noopener\">the original ↗</a>.",
+ "reference": "Mohan Li, Hongshu Lin and Wenston J. T. Zang, “Explicit bijections of Ramanujan congruences based on rank and crank”, version 2, 29 December 2026 (first version 23 December). <a target=\"_blank\" rel=\"noopener\" href=\"https://arxiv.org/abs/2612.39290v2\">Original paper</a>.",
  "front": {
   "say": "Read from top to bottom, and tap any sentence or formula for a plain explanation with a picture. You need no knowledge beyond adding whole numbers.",
-  "why": "<b>What this page shows.</b> All constructions of the paper are explained, some in outline. The programs behind the pictures were written by us from the text of the paper, and they reproduce its printed examples. Section 12 compares this solution with the one by Simon Watts, which has <a href=\"/read/opac-001.html\">its own explained paper</a>.",
-  "deep": "The paper gives permutations of $\\mathcal P(mn+d_m)$ that raise Dyson’s rank by 1 modulo $m=5,7$ and the Andrews–Garvan crank by 2 modulo $m=5,7,11$, with all orbits of length $m$. Both come from the Garsia–Milne involution principle and do not assume equidistribution."
+  "why": "<b>What this page shows.</b> All constructions of the paper are explained, some in outline. The programs behind the pictures were written by us from the text of the paper, and they reproduce its printed examples. Section 13 compares this solution with the one by Simon Watts, which has <a href=\"/read/opac-001.html\">its own explained paper</a>.",
+  "deep": "The paper gives permutations of $\\mathcal P(mn+d_m)$ that raise Dyson’s rank by 1 modulo $m=5,7$ and the Andrews–Garvan crank by 2 modulo $m=5,7,11$, with all orbits of length $m$. Both come from the Garsia–Milne involution principle and do not assume equidistribution. Version 2 adds bijective proofs of Garvan’s five crank identities modulo 5 for all sizes, $m$-cycles on partitions with a marked smallest part, and bijections for the Atkin–Swinnerton-Dyer rank equalities."
  },
  "boxes": {
   "Theorem 1 (ranks)": "The solution of OPAC-001: circles for the rank with 5 and 7 hours.",
-  "Theorem 2 (cranks)": "The same for the crank, with 5, 7 and 11 hours."
+  "Theorem 2 (cranks)": "The same for the crank, with 5, 7 and 11 hours.",
+  "Theorem 3 (five hours, every size)": "Garvan’s five equations for the crank, each with a rule behind it.",
+  "Corollary (circles of marked partitions)": "Two theorems of Andrews, now with circles."
  },
  "glossary": [
   [
@@ -86,6 +88,22 @@
   [
    "\\operatorname{spt}",
    "The number of smallest parts in all partitions of a size."
+  ],
+  [
+   "\\Omega_m",
+   "The rule for the circles of marked partitions."
+  ],
+  [
+   "M_i",
+   "The number of partitions at crank hour $i$."
+  ],
+  [
+   "p(N)",
+   "The number of partitions of $N$."
+  ],
+  [
+   "\\eta",
+   "A sign, 1 or $-1$."
   ],
   [
    "\\Lambda",
@@ -212,6 +230,18 @@
   [
    "f",
    "Any function of the hour."
+  ],
+  [
+   "y",
+   "The second number in the new last step."
+  ],
+  [
+   "r",
+   "The rank."
+  ],
+  [
+   "c",
+   "The number of copies of each partition."
   ],
   [
    "g",

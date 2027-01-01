@@ -6,7 +6,7 @@ OPAC · Symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 30 December 2026) |
+| Mathematical status | Open (reviewed 1 January 2027) |
 | Year posed (earliest) | 2020-01-12; antecedents 2005-2019 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-029.html) · [Film](https://simonrj.github.io/problems/videos/opac-029-problem.mp4) |

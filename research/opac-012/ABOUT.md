@@ -6,7 +6,7 @@ OPAC · Partitions & q-series
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 17 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2017-07-25 |
 | Year solved/disproved | 2026-09 (preprint) |
 | Lean 4 in this project | External Lean formalisation |

@@ -6,7 +6,7 @@ Other problems · Characters of Sₙ
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 30 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2026-12 |
 | Year solved/disproved | 2026-12 (preprint) |
 | Lean 4 in this project | Published Lean formalisation |

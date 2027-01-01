@@ -7,6 +7,10 @@
 @s \operatorname{rank} | Largest part minus number of parts.
 @s \operatorname{crank} | The score of Andrews and Garvan, explained in Section 7.
 @s \operatorname{spt} | The number of smallest parts in all partitions of a size.
+@s \Omega_m | The rule for the circles of marked partitions.
+@s M_i | The number of partitions at crank hour $i$.
+@s p(N) | The number of partitions of $N$.
+@s \eta | A sign, 1 or $-1$.
 @s \Lambda | A fixed number: 4 for five hours, 5 for seven hours.
 @s \beta | A fixed small number that marks the ends of the walk.
 @s \equiv | The same remainder, that is, the same hour on the clock.
@@ -38,6 +42,9 @@
 @l R | The first map of the crank machine.
 @l L | The second map of the crank machine.
 @l f | Any function of the hour.
+@l y | The second number in the new last step.
+@l r | The rank.
+@l c | The number of copies of each partition.
 @l g | The boundary of the window.
 @l J | The first map of the rank machine. It moves boxes.
 @l K | The second map of the rank machine. It moves numbers.
@@ -50,10 +57,11 @@ Two scores, equal classes | A <b>partition</b> writes a number as a sum, such as
 = 1d7kyax2i | Li, Lin and Zang build rules that carry every partition to the next cl
 A rule, not only a count | Knowing that two rooms hold equally many people is less than knowing who sits opposite whom. The paper gives such a seating plan for every size. | This is what problem OPAC-001 asks for, and the paper does it for the crank too. | rings@size 5, seven hours
 + One full round means 5, 7 or 11 steps, depending on the case.
-= 1w10yje2d | They then join the two kinds of circles and draw conclusions about pow
-From circles to sums | Once every circle visits each remainder exactly once, many sums over all partitions can be worked out up to a multiple of 5 or 7. | One result is a new road to theorems of Andrews and Garvan about the <b>spt-function</b>, which counts smallest parts. | smallest
+= 1altrfv35 | They extend both rules to other sizes, and from the two kinds of circl
+Two more steps | For sizes where the classes are not equal, some classes still match. And a mark on one smallest part gives new objects that walk in circles of 5 or 7. | So two theorems of Andrews about the <b>spt-function</b>, which counts smallest parts, can be seen and not only calculated. | markrings
++ These parts are new in version 2 of the paper, of 29 December 2026.
 = 1lk8ol4u | 1. The question and two answers
-What is asked, and what is proved | We meet the clock, the question from 2019 and the three theorems of the paper. | Everything can be tried on the partitions of 4, 5 and 9. | rings
+What is asked, and what is proved | We meet the clock, the question from 2019 and the main theorems of the paper. | Everything can be tried on the partitions of 4, 5 and 9. | rings
 = 312mfi1y | Take the largest part of a partition and subtract the number of parts:
 The rank | For $7+2$ the largest part is 7 and there are 2 parts. In a picture with rows of boxes, it is the width minus the height. | It is the simplest score that sorts the partitions evenly. | score
 > 7-2=5 | the rank of $(7,2)$
@@ -82,8 +90,8 @@ The second answer | The rank fails for 11 hours, so Dyson predicted that a bette
 Two hours at a time | On a clock with an odd number of hours, steps of two also visit every hour. | If you want steps of one, repeat the rule: for 5 hours, three steps of two are six hours, which is one hour on. | crankrings@size 9, five hours
 > 0\to2\to4\to1\to3\to0 | steps of two on a clock with 5 hours
 > 3\cdot2=6\equiv1\pmod5 | three steps move on by one hour
-= yixhah2x | The third theorem joins both: for 5 and 7 hours there is a computable 
-From one score to the other | Take a partition with rank hour 3. The rule gives a partition with crank hour 3, and it respects both kinds of circles. | It shows that the two scores tell the same story in two languages. | dance
+= 1jpssln2i | Version 2 of the paper adds more: rules for other sizes, and circles f
+What else is new | Section 11 explains the other sizes, Section 12 the marked partitions. | The second part needs both kinds of circles at once. | markrings@size 9, five hours
 = 2j0qyi21 | At no point does the paper use that the classes are equally large: thi
 Nothing is assumed | It would be easy to pair two lists if you already knew that they are equally long. Here the rule comes first, and equality is the reward. | The first construction of Watts has this property too. | paths
 > |A_0|=|A_1|=\dots=|A_{m-1}| | follows from the circles, because each circle visits every class once
@@ -263,29 +271,86 @@ A complete walk | The number 2 wanders through the colours 1, 3, 2, 0 and so on,
 Patience needed | The principle promises that the walk ends, but not that it ends soon. | We ran this walk with our own program: 12,693 steps, with the same number of uses of each rule as in the paper. | lengths
 = 1gre4id2o | Repeating the rule leads through all hours, but perhaps not back to th
 Close the loop | Start at a partition at hour 0 and take $m-1$ steps. Then go straight back to the start instead of taking one more step. | Each partition lies in exactly one such row, because the rule is one-to-one. So all circles have length $m$. | crankrings@size 9, five hours
-= 1ub9stt33 | To get from the rank to the crank, draw a dot for each rank circle and
-Circles as dancers | Every circle has $m$ members, so every dot has $m$ lines. | For size 9 there are six dots on each side. | dance
+= 1cps4as3z | The first version of the paper also had a rule from the rank to the cr
+Circles as dancers | Version 2 leaves this part out, but the idea is right and short. Every circle has $m$ members, so every dot has $m$ lines. | For size 9 there are six dots on each side. | dance
 = u4lz5o1p | Philip Hall’s theorem of 1935 says that such a graph has a perfect mat
 The marriage theorem | If every group on the left knows at least as many people on the right, everyone can be married at once. Here this is true because all dots have equally many lines. | A computer can find the matching, but it has to look at many circles first. | dance
 = 1tz0hs511 | Matched circles are then paired hour by hour.
-Hour to hour | The member at rank hour 3 is sent to the member at crank hour 3. | That is the rule of the third theorem. It is computable, but less direct than the two circle rules. | dance
-= oqgrv0i | 11. What follows
-The harvest | If circles visit each hour once, sums over all partitions become easy modulo $m$. | These results go beyond the question OPAC-001. | moments
-= 1o9galk1y | Add up any function of the hour over one circle: the result is the sam
-Every circle gives the same sum | Each circle contains each hour once. So the sum is $f(0)+f(1)+\dots+f(m-1)$, whatever the circle. | It makes no difference whether the hour comes from the rank or from the crank. | rings
-= 18kffeh22 | So the sums of the $j$-th powers of the ranks and of the cranks have t
-Power sums agree | Add up the squares of all ranks, and the squares of all cranks. The two numbers are different, but they stand at the same hour. | Such sums are called <b>moments</b>. Atkin and Garvan introduced them in 2003. | moments
-> 540-380=160=5\cdot32 | the squares for size 9
-= 1gpqn3f1r | \sum\operatorname{rank}(\lambda)^j\equiv\sum\operatorname{crank}(\lamb
-The statement as a formula | $\sum$ means: add up over all partitions $\lambda$ of $N$. $j$ is any whole number from 1 on. | The paper also says what the remainder is: it is 0 unless $m-1$ divides $j$. | moments
+Hour to hour | The member at rank hour 3 is sent to the member at crank hour 3. | The rule is computable, but less direct than the two circle rules. Perhaps that is why it was dropped. | dance
+= w6vqzzr | 11. Every size, not only 4, 9, 14
+Beyond the special sizes | For most sizes the hours are not equally full. But some hours still hold equally many partitions. Version 2 of the paper, of 29 December 2026, gives rules for these too. | The problem OPAC-001 did not ask for this. | five
+= 1xvjzpn2s | First the crank on a clock with five hours: for every remainder of the
+Five equations | Frank Garvan found them in 1988 by calculating with series. Here each of them becomes a rule that pairs partitions. | A rule shows who belongs to whom. A series only shows that the numbers agree. | five
+> \text{size }6:\quad1+3=2\cdot2 | hours 0, 1 and 2 hold 1, 3 and 2 partitions
+= 6zv96x1w | Let $M_i$ be the number of partitions of $N$ with crank hour $i$ on th
+The number at one hour | $M_0$ counts hour 0, $M_1$ counts hour 1, and so on. | The mirror rule of the crank gives $M_1=M_4$ and $M_2=M_3$. So three numbers say everything. | five
+= 16lj9wn2b | For $N=5n$ there is a rule from hour 1 to hour 2, for $N=5n+2$ from ho
+Three simple cases | Each time two hours are equally full. Which two depends on the remainder of the size. | Move the slider to the sizes 8, 10 and 12. | five@12
+> \text{size }10:\ M_1=M_2=8,\qquad\text{size }12:\ M_0=M_1=15,\qquad\text{size }13:\ M_0=M_2=21 | counted by our program
+= 1fa189w1n | For $N=5n+1$ the rule leads from hours 0 and 1 together to two copies 
+Two copies | Hour 2 is half as full as hours 0 and 1 together. So each partition at hour 2 is hit twice, once as copy 0 and once as copy 1. | For size 6 the paper prints all four walks. | five@6
+> (5,1)\to(3,1^3)\text{, copy }1 | the first of the four, after 279 steps
+= ty4hqf12 | For $N=5n+4$ it is the crank rule of Theorem 2 again.
+The known case | Here all five hours are equally full. | So one machine covers all sizes. | five@9
+= 1ut82351u | The machine is the one of Sections 7 to 10, but every colour now gets 
+Weights for the hours | A state whose colour has weight 0 is thrown away. Weight $-1$ turns its sign around. | The weights are chosen so that exactly the hours of the equation remain as ends of the walks. | crankwalk
+> w_1=(1,0,-1,0,-1) | the weights of the colours 0 to 4 for size $5n+1$
+= o2paa02h | Only the last step of the first map has to change, and for two remaind
+A new last step | In the old case a number $x$ was replaced by $-x$. For sizes $5n+1$ and $5n+2$ this would change the colour in a wrong way. So $x$ and a second number $y$ are mixed. | The sum $3x^2+y^2$ stays the same, and that keeps the size fixed. | franklin
+= 1jkb5eo1j | (x,y)\ \longmapsto\ \left(\tfrac{x+\eta y}2,\ \tfrac{3\eta x-y}2\right
+The reflection | $\eta$ (eta) is 1 or $-1$, chosen so that $x-\eta y$ is a multiple of 4. Used twice, the map gives back $x$ and $y$. | It belongs to the symmetry of a triangular pattern. | five@6
+> x=1,\ y=-5,\ \eta=-1:\quad(1,-5)\to(3,1)\to(1,-5) | there and back
+> 3\cdot1+25=28=3\cdot9+1 | the sum stays the same
+= w9wqk01x | The rank machine, too, can be used for other sizes, if its fixed numbe
+The rank for other sizes | Oliver Atkin and Peter Swinnerton-Dyer proved in 1954 which rank hours are equally full. The paper turns these equations into rules. | They used long calculations with series. | others
+= 1ky8syf2b | For seven hours and size $7n+3$, for example, there is a rule from hou
+An example | Columns of one colour have equal height in the picture. The mirror adds the hours 4, 5 and 6. | All cases of the theorem can be tried. Grey columns are not covered. | others
+> 43+43+43+42+42+42+42=297 | size 17: hours 0, 2 and 5 hold 43 partitions, the others 42
+= 9hhuoo1o | The machine works whenever two test numbers are not squares on the clo
+The same test as before | In Section 5 these numbers were 12 and 13 times a square. Now the paper lists suitable choices for eleven cases. | If a test number were a square, the walk could reach a dead end. | squares@7
+> 2,\ 3\pmod5\qquad3,\ 5,\ 6\pmod7 | the numbers that are not squares
+= 17z9gd6k | 12. Smallest parts
+The spt-function | The circles for the rank and the crank together give new circles. This time partitions with a marked smallest part walk around the clock. | They explain two theorems of George Andrews from 2008. | markrings
 = 1vcnn4k21 | The spt-function counts how often the smallest part occurs, added up o
 Smallest parts | In $2+1+1$ the smallest part 1 occurs twice. For size 4 the total is 10. George Andrews introduced this count in 2008. | It is an example of a natural count with hidden rules by 5, 7 and 13. | smallest
 > 1+1+2+2+4=10 | the partitions $4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$
-= pkt7ct2d | Twice this number is the difference of the two sums of squares, so it 
-Two old theorems again | The formula was known. The new part is that the divisibility now follows from the circles. | Andrews had proved both divisibilities. Garvan’s higher spt-functions are treated in the same way. | smallest
-> 2\operatorname{spt}(9)=540-380=160 | so $\operatorname{spt}(9)=80=5\cdot16$
-> 2\operatorname{spt}(5)=70-42=28 | so $\operatorname{spt}(5)=14=7\cdot2$
-= rwsznvu | 12. The two solutions compared
+= iqqefr2c | Andrews proved that this number is a multiple of 5 for the sizes $5n+4
+Two rules by Andrews | For size 9 the total is $80=5\cdot16$. For size 5 it is $14=7\cdot2$. | The question is again: can you see it, not only calculate it? | smallest
+= 1q07w242g | To see it, mark one smallest part: the marked partitions of $N$ are th
+Mark one | $2+1+1$ gives two marked partitions, because either of the ones can carry the mark. | Now we have real objects that can walk around a clock. | markrings
+= 1wnh65w3m | For $m=5,7$ and $N=5n+4$, $7n+5$ the rank circles and the crank circle
+Full circles again | $\Omega$ is the Greek letter omega. For size 4 there are 2 circles, for size 9 there are 16. | So the number of marked partitions is a multiple of $m$. That proves both rules by Andrews at once. | markrings@size 9, five hours
+> \operatorname{spt}(9)=16\cdot5=80,\qquad\operatorname{spt}(5)=2\cdot7=14 | circles times members
+= 1cwq5pn1u | Start with all pairs of equal rows in a partition, where one row may b
+Pairs of equal rows | For size 4 there are 20 such pairs. $1+1+1+1$ alone has 10 of them. | These pairs are easier to count than marked parts. | cell
+= fpbg2g1a | Such a pair is the same as a partition with one marked box.
+A pair becomes a box | The block of equal rows is turned on its side. The chosen rows decide which box gets the mark. | So there are exactly $N$ times as many pairs as partitions of $N$. | cell
+> 20=4\cdot5 | size 4: four boxes in each of 5 partitions
+= d2ns6i1r | With the crank circles one writes all these pairs into a table with $m
+A table with full rows | For each crank circle and each box number there is one row. | The table has no gaps, so the number of its entries is a multiple of $m$. | marktable@0
+= a1qhft1r | Next, the pairs that lie below the largest square of a partition are t
+The square | The largest square that fits into the top left corner is called the Durfee square. Rows below it are shorter than or equal to its side. | What is left after this step matches the marked partitions. | strips
+= 10oijvu2u | A walk with plus and minus turns these pairs into labels that depend o
+Labels from the rank | Columns to the right of the square and rows below it are strips. Mixed pairs cancel against pairs of one kind. What is left over depends only on the difference of the two numbers, and that is the rank. | It is the walk principle of Section 2 once more. | strips
+> r=-3:\ \frac{(-3)(-4)}2=6,\qquad r=3:\ \frac{3\cdot2}2=3 | labels of $(1^4)$ and of $(4)$
+= bibjwi23 | A rank circle has one member at each hour, so its labels can be packed
+Blocks of five or seven | Full blocks are filled first. The rests at hours 2, 3 and 4 are 1, 3 and 1 for five hours, and $1+3+1=5$. | Here the rank circles do their work. | marktable@1
+> 1+6=7,\quad3+3+1=7 | the rests for seven hours also fit
+= b1vfa71s | Now move the entries of each block into one row of the table and delet
+Swap and delete | The other rows stay full, because entries only change places. | For size 4 two of the four rows go. For size 9 it is 38 of 54. | marktable@2
+> 54-38=16 | the circles that remain for size 9
+= n1drk82h | A last rule turns each remaining pair into a marked smallest part, and
+The last rule | It comes from a paper of 2016 by William Chen, Kathy Ji and Wenston Zang, one of the three authors here. Columns are taken off and put back as rows until the mark sits at a smallest part. | The order of the exchanges influences the circles, but not their number. | marktable@3
+= pzm1a01s | For other sizes the paper obtains a theorem of Garvan from 2010 in the
+Other sizes | Add $c$ copies of every partition to the marked partitions. Then everything splits into full circles again. | Only the rank is needed here, not the crank. | others
+= swpnrqz | 12\operatorname{spt}(N)+(24N-1)\,p(N)\equiv0\pmod m
+Garvan’s rule | $p(N)$ is the number of partitions of $N$. The rule holds for $m=5$ and $m=7$ if $1-24N$ is a multiple of $m$ or not a square on the clock. | We checked it for all such sizes up to 30. | smallest
+> N=6:\quad12\cdot26+143\cdot11=1885=5\cdot377 | an example for five hours
+= 1x9iahv3a | The first version of the paper had another consequence: the sums of th
+Power sums agree | On each circle every hour occurs once. So each circle adds the same amount, and it makes no difference whether the hour comes from the rank or from the crank. | Such sums are called <b>moments</b>. Version 2 no longer contains this part, but it stays true. | moments
+> 540-380=160=5\cdot32 | the squares for size 9
+> 2\operatorname{spt}(9)=540-380 | the old road to the smallest parts
+= cngtduu | 13. The two solutions compared
 Side by side | Simon Watts solved the same problem at the same time. We put the two papers next to each other. | This library is run by Simon Watts, so we say clearly which statement can be checked where. | versus
 = 1nqi92m1i | Both papers prove the same first theorem, with the same three laws.
 The same goal | One hour on, home after $m$ steps, and backwards in the mirror. | Two proofs by different people make a result safer. | versus
@@ -300,30 +365,30 @@ Not the same circles | Both answers are right, because the problem does not ask 
 > 8-2=6\equiv1,\quad3-7=-4\equiv1\pmod5 | both arrive at hour 1
 = 57c3i21b | Of the 30 moves for size 9, only 3 are the same in both papers.
 Three out of thirty | They are $(6,3)\to(5,1^4)$, $(5,1^4)\to(2^3,1^3)$ and $(3,2,1^4)\to(6,2,1)$. | We counted this with our own programs for both rules. | versus
-= gr840y2w | Only this paper has crank circles for 5, 7 and 11 hours that do not us
-Further here | The colour machine and Section 11 have no counterpart in the paper by Watts. | He treats the crank too, but with another aim: circles with the smallest possible jumps, built from known counts. | crankrings
+= ii7eye3i | Only this paper has crank circles for 5, 7 and 11 hours that do not us
+Further here | The colour machine and Sections 11 and 12 have no counterpart in the paper by Watts. | He treats the crank too, but with another aim: circles with the smallest possible jumps, built from known counts. | crankrings
 = ewylam44 | Only the paper by Watts has a second rule with a proved bound on the c
 Further there | His second rule counts how a diagram can still be completed. The work grows only like a power of the size. This paper says openly that it has no such bound for its walks. | So the two papers complement each other. | lengths
 = 1wlzpfg1s | His circle laws are proved for every size in Lean, a program that chec
 Checked by machine | Lean accepts a proof only if each step follows. For this paper there are computer tests on many sizes, but no such proof yet. | A test can find errors in the sizes that were tried. A formal proof covers all sizes. | rings
-= bhmjr431 | Both papers are dated 23 December 2026: the finished paper by Watts we
+= kltmy53j | The first versions of both papers are dated 23 December 2026: the fini
 The same day | The first time is that of the commit in the public repository, the second is arXiv’s submission time. They are 41 minutes apart. | The problem had been open since 2019. | timeline
 > 15{:}06-14{:}26=0{:}40 | about forty minutes
 = etwi6430 | Neither first version mentions the other, and both are the result of m
-Independent | A paper of 29 pages, or of 87, isn’t written in forty minutes. Similar coincidences are common when the tools for a problem are ripe: four proofs of the 38 percent bound for union-closed sets appeared within about a week in 2022. | Version 2 of the paper by Watts, of 24 December, cites this one. | timeline
-= qjgmxvl | 13. How certain is it?
+Independent | A paper of 29 pages, as the first version was, or of 87, isn’t written in forty minutes. Similar coincidences are common when the tools for a problem are ripe: four proofs of the 38 percent bound for union-closed sets appeared within about a week in 2022. | Version 2 of the paper by Watts, of 24 December, cites this one. Version 2 of this paper, of 29 December, does not mention Watts. | timeline
+= dm3tp2l | 14. How certain is it?
 Checks | A preprint is a paper that has not yet been judged by referees. | We say what was tested and by whom. | rings
 = ss46xx14 | The paper is a preprint and has not been refereed.
 Not yet refereed | Other experts have not officially confirmed it. | The same is true for the paper by Watts. | -
 = 1rq6azh1t | The authors report tests on more than half a million states of the ran
 Their own tests | For all these states the maps were tested, and also the full circles for sizes up to 34 and 33. | They write that these tests are not part of the proof. | machine
 = 1kdo8ck1y | We wrote both machines again from the text of the paper, and they beha
-Our tests | Rank circles: all sizes from 4 to 34 for five hours, and from 5 to 33 for seven hours. Crank circles: sizes 4, 9, 14 for five hours, 5 and 12 for seven, and 6 for eleven. All printed examples that we compared agree. | The pictures on this page run these programs. So what you see is not drawn by hand. | crankwalk
+Our tests | Rank circles: all sizes from 4 to 34 for five hours, and from 5 to 33 for seven hours. Crank circles: sizes 4, 9, 14 for five hours, 5 and 12 for seven, and 6 for eleven. All printed examples that we compared agree. For version 2 we also tested the five crank rules for the sizes 2 to 11, all eleven cases for the rank up to size 17, and the marked circles for the sizes 4, 5, 9, 12 and 14. | The pictures on this page run these programs. So what you see is not drawn by hand. | crankwalk
 = 19740e91x | We found no gap in the argument, but a careful reading by us does not 
 An honest limit | Tests cover some sizes, a proof covers all. We checked the first and read the second. | If you find an error on this page, please tell us. | -
 = 1qne1w132 | One question stays open after both papers: a single simple move that w
 Still open | Both rules may take many steps for a single partition. A move that you can see at a glance would be an even better explanation. | The sliding rule by Watts does this for most partitions, but not for all. | versus
 = 1lypq3be | block Reference
 Where the original can be found | This page is our own explanation of the paper. | Read the original for the authors’ own wording and all details. | -
-= gi4lfp37 | [1] Mohan Li, Hongshu Lin and Wenston J. T. Zang, “Explicit bijections
-The paper itself | Mohan Li, Hongshu Lin and Wenston J. T. Zang of Northwestern Polytechnical University in Xi’an, arXiv:2612.39290, version 1, 23 December 2026. The results are theirs. The words, pictures and order of explanation on this page are ours. | It is the source of everything explained here, apart from the comparison in Section 12. | -
+= ps13w43t | [1] Mohan Li, Hongshu Lin and Wenston J. T. Zang, “Explicit bijections
+The paper itself | Mohan Li, Hongshu Lin and Wenston J. T. Zang of Northwestern Polytechnical University in Xi’an, arXiv:2612.39290, version 2, 29 December 2026 (first version 23 December). The results are theirs. The words, pictures and order of explanation on this page are ours. | It is the source of everything explained here, apart from the comparison in Section 12. | -

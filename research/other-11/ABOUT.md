@@ -6,7 +6,7 @@ Other problems · Discrete geometry
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Early work | 1917 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-11.html) · [Film](https://simonrj.github.io/problems/videos/other-11-problem.mp4) |
@@ -18,13 +18,13 @@ Other problems · Discrete geometry
 
 ## Status
 
-Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 80 and for 82, 84, 86, 88 and 90. The maximum for arbitrary n remains unknown.
+Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 90 and for 92, 94, 96, 98 and 100. The maximum for arbitrary n remains unknown.
 
 Formal Conjectures proves the general column bound. Setting k = 3 gives 2n. Whether every grid attains it is open.
 
 This date refers to puzzle 317 in Amusements in Mathematics. Dudeney specified two of the sixteen pawns on an eight-by-eight board. The general grid problem allows all positions to vary.
 
-Sources: [gutenberg.org](https://www.gutenberg.org/files/16713/16713-h/16713-h.htm) · [arXiv 2602.07751](https://arxiv.org/abs/2602.07751) · [arXiv 2612.12629](https://arxiv.org/abs/2612.12629v1) · [wwwhomes.uni-bielefeld.de](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81)
+Sources: [gutenberg.org](https://www.gutenberg.org/files/16713/16713-h/16713-h.htm) · [arXiv 2602.07751](https://arxiv.org/abs/2602.07751) · [arXiv 2612.12629](https://arxiv.org/abs/2612.12629v1) · [wwwhomes.uni-bielefeld.de](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81) · [arXiv 2612.02903](https://arxiv.org/abs/2612.02903)
 
 ## Work in this folder
 

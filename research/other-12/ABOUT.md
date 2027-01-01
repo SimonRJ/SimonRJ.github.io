@@ -6,7 +6,7 @@ Other problems · Additive number theory
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 20 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1960 |
 | Year solved/disproved | 2026 (preprint) |
 | Lean 4 in this project | External source linked with the paper |

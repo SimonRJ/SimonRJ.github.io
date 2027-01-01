@@ -6,7 +6,7 @@ Other problems · Characters of Sₙ
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 31 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 2026-12 |
 | Lean 4 in this project | Partial Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-20.html) · [Film](https://simonrj.github.io/problems/other-20.html#video) |

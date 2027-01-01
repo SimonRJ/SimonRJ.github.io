@@ -6,7 +6,7 @@ Other problems · Hypergraph colouring
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 20 December 2026) |
+| Mathematical status | Open (reviewed 1 January 2027) |
 | Early work | 1961 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-15.html) · [Film](https://simonrj.github.io/problems/videos/other-15-problem.mp4) |
@@ -23,7 +23,7 @@ Formal Conjectures proves m(1) = 1 and m(2) = 3. Its later statements have proof
 
 Erdős and Hajnal defined the minimum and asked for its order of growth in 1961. Erdős explicitly discussed the exact values in 1963.
 
-Sources: [renyi.hu](https://www.renyi.hu/~p_erdos/1963-06.pdf) · [arXiv 2403.05674](https://arxiv.org/abs/2403.05674) · [doi:10.1016/j.dam.2011.11.035](https://doi.org/10.1016/j.dam.2011.11.035) · [ajc.maths.uq.edu.au](https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf#page=3) · [sii.edu.cn](https://www.sii.edu.cn/2026/1113/c27a1357/page.htm) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123)
+Sources: [renyi.hu](https://www.renyi.hu/~p_erdos/1963-06.pdf) · [arXiv 2403.05674](https://arxiv.org/abs/2403.05674) · [doi:10.1016/j.dam.2011.11.035](https://doi.org/10.1016/j.dam.2011.11.035) · [ajc.maths.uq.edu.au](https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf#page=3) · [sii.edu.cn](https://www.sii.edu.cn/2026/1113/c27a1357/page.htm) · [github.com/google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123) · [arXiv 2612.39222](https://arxiv.org/abs/2612.39222)
 
 ## Work in this folder
 

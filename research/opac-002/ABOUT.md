@@ -6,7 +6,7 @@ OPAC · Partitions & q-series
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 31 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2019-05-04 |
 | Year solved/disproved | 2022-09-25 (preprint) |
 | Lean 4 in this project | Planned |

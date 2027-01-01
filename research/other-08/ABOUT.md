@@ -6,7 +6,7 @@ Other problems · Diophantine approximation
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 20 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 1967 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-08.html) · [Film](https://simonrj.github.io/problems/videos/other-08-problem.mp4) |
@@ -22,7 +22,7 @@ All the runners start together. Will each runner eventually have a clear stretch
 
 David Silver’s separate project includes Lean proofs through ten runners. Larger cases also use external computations.
 
-Sources: [doi:10.1006/jctb.1997.1770](https://doi.org/10.1006/jctb.1997.1770) · [arXiv 2609.02604](https://arxiv.org/abs/2609.02604v2) · [hexagonmath.org](https://hexagonmath.org/2612.01658v1) · [arxiv.org](https://arxiv.org/html/2612.20846v1) · [doi:10.1007/BF01298332](https://doi.org/10.1007/BF01298332) · [palomar-registry.org](https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1) · [doi:10.5281/zenodo.23304361](https://doi.org/10.5281/zenodo.23304361) · [doi:10.5281/zenodo.23552885](https://doi.org/10.5281/zenodo.23552885) · [github.com/munimtechnologies/lonely-runner-16](https://github.com/munimtechnologies/lonely-runner-16) · [github.com/silverdavi/lonely-runner](https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20)
+Sources: [doi:10.1006/jctb.1997.1770](https://doi.org/10.1006/jctb.1997.1770) · [arXiv 2609.02604](https://arxiv.org/abs/2609.02604v2) · [hexagonmath.org](https://hexagonmath.org/2612.01658v1) · [arXiv 2612.20846](https://arxiv.org/abs/2612.20846) · [doi:10.1007/BF01298332](https://doi.org/10.1007/BF01298332) · [palomar-registry.org](https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1) · [doi:10.5281/zenodo.23304361](https://doi.org/10.5281/zenodo.23304361) · [doi:10.5281/zenodo.23552885](https://doi.org/10.5281/zenodo.23552885) · [github.com/munimtechnologies/lonely-runner-16](https://github.com/munimtechnologies/lonely-runner-16) · [github.com/silverdavi/lonely-runner](https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20) · [arXiv 2612.35780](https://arxiv.org/abs/2612.35780)
 
 ## Work in this folder
 

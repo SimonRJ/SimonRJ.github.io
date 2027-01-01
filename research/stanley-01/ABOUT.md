@@ -6,7 +6,7 @@ Stanley’s list · Face numbers
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1971 (cited 1970) |
 | Year solved/disproved | 2018-12-26 (preprint) |
 | Lean 4 in this project | Planned |

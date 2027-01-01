@@ -904,19 +904,19 @@ window.PROBLEMS = [
 "topic": "Partitions & q-series",
 "status": "solved",
 "label": "Solved",
-"explain": "Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. Mohan Li, Hongshu Lin and Wenston Zang solved the problem independently in an arXiv preprint dated the same day. Neither preprint has been refereed. A single geometric move for every diagram remains open.",
-"reviewed": "2026-12-24",
+"explain": "Simon Watts’s December 2026 preprint constructs an explicit permutation for every size in both progressions. It raises the rank by one modulo 5 or 7 and every orbit has length 5 or 7. Lean 4 checks these laws for all sizes. Mohan Li, Hongshu Lin and Wenston Zang solved the problem independently in an arXiv preprint dated the same day; its second version, of 29 December, adds rules for other sizes and for marked smallest parts. Neither preprint has been refereed. A single geometric move for every diagram remains open.",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
-"note": "Watts, Hexagon (2026), version 1. The cycles are Theorem 1.1. Li, Lin and Zang gave an independent solution on arXiv on the same day.",
-"url": "https://hexagonmath.org/2612.06793v1"
+"note": "Watts, Hexagon (2026), version 2. The cycles are Theorem 1.1. Li, Lin and Zang gave an independent solution on arXiv on the same day.",
+"url": "https://hexagonmath.org/2612.06793v2"
 },
 "sources": [
-"https://hexagonmath.org/2612.06793v1",
+"https://hexagonmath.org/2612.06793v2",
 "https://arxiv.org/abs/2612.39290",
 "https://github.com/SimonRJ/simonrj.github.io/blob/main/research/opac-001/solution/manuscript/main.pdf",
 "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-001/solution",
@@ -951,7 +951,7 @@ window.PROBLEMS = [
 {
 "title": "OPAC-001 and Ramanujan’s partition congruences",
 "meta": "Simon Watts · Hexagon preprint hexagon:2612.06793 · 87 pages",
-"href": "https://hexagonmath.org/2612.06793v1",
+"href": "https://hexagonmath.org/2612.06793v2",
 "state": "available",
 "also": [
 {
@@ -1011,7 +1011,7 @@ window.PROBLEMS = [
 "name": "Simon Watts",
 "meta": "87 pages in version 2 · 23 December 2026 · preprint, not refereed",
 "read": "/read/opac-001.html",
-"source": "https://hexagonmath.org/2612.06793v1",
+"source": "https://hexagonmath.org/2612.06793v2",
 "steps": [
 "Give every partition a few numbered tickets: 5 for five hours, 14 for seven hours.",
 "Join each ticket at one hour to a ticket at the next hour, by a walk through terms with plus and minus signs that cancel in pairs.",
@@ -1021,7 +1021,7 @@ window.PROBLEMS = [
 },
 {
 "name": "Li, Lin and Zang",
-"meta": "29 pages · 23 December 2026 · preprint, not refereed",
+"meta": "23 December 2026, extended in version 2 of 29 December · preprint, not refereed",
 "read": "/read/opac-001b.html",
 "source": "https://arxiv.org/abs/2612.39290",
 "steps": [
@@ -1213,19 +1213,19 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "S. Watts, OPAC-001 and Ramanujan’s partition congruences: explicit bijections, optimal rank and crank cycles, and formal verification, Hexagon preprint hexagon:2612.06793v1 (2026). https://hexagonmath.org/2612.06793v1",
-"bibtex": "@misc{Watts2026opac001,\n  author = {Watts, Simon},\n  title = {{OPAC}-001 and {R}amanujan's Partition Congruences: Explicit Bijections, Optimal Rank and Crank Cycles, and Formal Verification},\n  year = {2026},\n  howpublished = {Hexagon preprint hexagon:2612.06793v1},\n  note = {23 December 2026},\n  url = {https://hexagonmath.org/2612.06793v1}\n}",
-"url": "https://hexagonmath.org/2612.06793v1",
+"text": "S. Watts, OPAC-001 and Ramanujan’s partition congruences: explicit bijections, optimal rank and crank cycles, and formal verification, Hexagon preprint hexagon:2612.06793v2 (2026). https://hexagonmath.org/2612.06793v2",
+"bibtex": "@misc{Watts2026opac001,\n  author = {Watts, Simon},\n  title = {{OPAC}-001 and {R}amanujan's Partition Congruences: Explicit Bijections, Optimal Rank and Crank Cycles, and Formal Verification},\n  year = {2026},\n  howpublished = {Hexagon preprint hexagon:2612.06793v2},\n  note = {Version 2, 24 December 2026},\n  url = {https://hexagonmath.org/2612.06793v2}\n}",
+"url": "https://hexagonmath.org/2612.06793v2",
 "pdf": "https://simonrj.github.io/research/opac-001/solution/manuscript/main.pdf",
 "checked": true,
-"note": "Version 1, 23 Dec 2026; no DOI. Also on GitHub. Not refereed."
+"note": "Version 1, 23 Dec 2026; version 2, 24 Dec 2026; no DOI. Also on GitHub. Not refereed."
 },
 {
 "text": "M. Li, H. Lin and W. J. T. Zang, Explicit bijections of Ramanujan congruences based on rank and crank, preprint (2026). arXiv:2612.39290.",
 "bibtex": "@misc{LiLinZang2026explicit,\n  author = {Li, Mohan and Lin, Hongshu and Zang, Wenston J. T.},\n  title = {Explicit bijections of {R}amanujan congruences based on rank and crank},\n  year = {2026},\n  eprint = {2612.39290},\n  archivePrefix = {arXiv},\n  primaryClass = {math.CO},\n  url = {https://arxiv.org/abs/2612.39290}\n}",
 "url": "https://arxiv.org/abs/2612.39290",
 "checked": true,
-"note": "Independent solution, submitted 23 December 2026; not yet refereed."
+"note": "Independent solution, submitted 23 December 2026; version 2, 29 December 2026; not yet refereed."
 }
 ]
 }
@@ -1239,7 +1239,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Bringmann, Man and Rolen published a proof in 2022 that both modified rank quotients are nonnegative for all n. A check for this library found a gap in one step, the case of small ranks and large n: a constant is printed about ten times too large, and with the corrected value that step no longer closes. This library then wrote its own repair of that step, with a new error bound checked by interval arithmetic, and reran the paper's finite check up to n = 925275. The repair is ours, not the authors', and has not been refereed. The authors have not confirmed the gap.",
-"reviewed": "2026-12-31",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -1360,7 +1360,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Bringmann, Gomez, Rolen and Tripp proved that dividing the crank polynomial by the five-term factor in z² gives nonnegative coefficients.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -1484,7 +1484,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Bringmann, Gomez, Rolen and Tripp proved nonnegativity of the modified crank quotients for all three moduli, 5, 7 and 11.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -1608,7 +1608,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Huan Xiong’s October 2026 preprint proves nonnegativity for every fixed BG-rank. Summing over those ranks gives the unrestricted result.",
-"reviewed": "2026-12-19",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -1743,7 +1743,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Klivans and Liscio proved that with 4k + 3 chips every legal sequence of three-chip moves ends in the same weakly sorted arrangement.",
-"reviewed": "2026-12-19",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -1881,7 +1881,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Klivans and Liscio proved that four-chip moves give a unique weakly sorted arrangement whenever the number of chips is divisible by four.",
-"reviewed": "2026-12-18",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -2019,7 +2019,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Huan Xiong’s October 2026 preprint proves the Reiner–Tudose formula for the Hilbert series at every stage of the filtration.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2138,7 +2138,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "The manuscript from David Anderson’s project characterises extreme rays by nesting in the two-row Schur cone, including repeated parts and factors. The OPAC moderator described the result as a possible resolution. This catalogue records it as solved on the strength of the manuscript and accompanying formalisation.",
-"reviewed": "2026-12-19",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -2280,7 +2280,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "The general three-row classification remains open. The two-row proof in OPAC-009 uses a two-term determinant identity that does not extend directly to three rows.",
-"reviewed": "2026-12-17",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2353,7 +2353,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "The reduced count is a polynomial with integer coefficients. The proof of OPAC-012 establishes nonnegativity at full rank for permutations obtained from the identity by disjoint adjacent swaps. Haglund’s theorem gives nonnegativity at every rank when the forced zeros form a staircase. The conjecture of Lewis and Morales, for full rank and all 321-avoiding permutations, remains open. The wider wording on the OPAC list, for every rank, fails at rank 1 for some permutations of ten numbers.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2479,7 +2479,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Every coefficient is a nonnegative integer for every n. David Anderson’s project proves the Lewis–Morales conjecture for this sum and gives a sharp bound for a larger family. The polynomial proof is available in Lean 4.",
-"reviewed": "2026-12-17",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External",
@@ -2621,7 +2621,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "A cyclic identity is known for the descents of a permutation alone. The joint identity that also records the cyclic descents of its inverse remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2693,7 +2693,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "The cyclic descent identity is known. An explicit Robinson–Schensted bijection that explains the extra copies of tableaux remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2764,7 +2764,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "Gessel and Reutenauer proved the counting identity in 1993. A bijection preserving descents for every cycle type and its cyclic analogue remain open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2836,7 +2836,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "The counts rise and then fall for permutations with a single cycle. Whether this holds for every cycle type remains a conjecture. The statement here is the strengthened post-2021 form, not the original 2019 OPAC formulation.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -2943,7 +2943,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "The cycle types that admit a rotation are known. An explicit construction works for eligible involutions, but the general rule remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -3113,7 +3113,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Hopkins and Postnikov proved the bound by checking the root system types (2018/19). Alex Chengyu Li’s September 2026 preprint gives a uniform proof and reports a Lean 4 formalisation; that preprint is unrefereed.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -3250,7 +3250,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "The projection factors are bounded and many exact values are known. Explaining the sharp factors through standard root system invariants remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -3332,7 +3332,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Counting rules are known for hook shapes and for partitions with at most three columns. A rule covering all shapes remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -3498,7 +3498,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Frank Lu derives the localised theorem in Corollary 7.1 using a combinatorial argument that avoids the box–ball system.",
-"reviewed": "2026-12-19",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -3635,7 +3635,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Frank Lu’s Theorem 2.1 defines a common generalisation for partially ordered sets with extra ordering data. It recovers both the permutation scores and classical Greene–Kleitman duality.",
-"reviewed": "2026-12-19",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -3774,7 +3774,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "Explicit descent rules exist for the vector representations of classical groups. A construction for general representations remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -3857,7 +3857,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "For cyclic rotations, select tableaux whose major index is divisible by the number of positions. A natural selection rule for arbitrary permutation groups remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -3942,7 +3942,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "The usual Robinson–Schensted–Knuth correspondence works for Young subgroups. A general bijection matching colouring orbits with tableau pairs remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4027,7 +4027,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Hook formulas prove positivity for special families, including rectangular unions. A December 2026 note by Nikita Safonkin announces a product formula for the triples whose Littlewood–Richardson coefficient is 1. Stanley’s conjecture for all triples of partitions remains open.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4150,7 +4150,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "The scaled coefficients are polynomials in α. It remains to prove that every coefficient is nonnegative for all allowed shapes.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4222,7 +4222,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "At α = 1, factorial Schur functions give a positive rule. A positive formula satisfying the shifted Jack recursion for general α remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4304,7 +4304,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "Two preprints from late 2026, by Hawkes and by Baek, Hwang, La and Yang, exchange area and dinv on Dyck paths. The full problem asks for a bijection on word parking functions that also preserves the labels and their multiplicities.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4396,8 +4396,8 @@ window.PROBLEMS = [
 "topic": "Symmetric functions",
 "status": "solved",
 "label": "Solved",
-"explain": "In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj.",
-"reviewed": "2026-12-16",
+"explain": "In December 2026 preprints, Graham Hawkes and Nicholas Loehr each give a bijection that transposes the shape, preserves the entries with their multiplicities and swaps inv and maj. Both papers were revised at the end of December. Hawkes rewrote the second half of his proof.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4535,7 +4535,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "With one commuting and one anticommuting set of variables, Rhoades and Wilson computed the Hilbert series for the symmetric group. A 2025 preprint by Murai, Rhoades and Wilson then found how the group acts, in every degree. An October 2026 preprint by Eren Ercan gives the Hilbert series for one commuting and two anticommuting sets. The full structure for general groups and more sets of variables remains open.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4550,7 +4550,9 @@ window.PROBLEMS = [
 "https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/",
 "https://arxiv.org/abs/2505.24027",
 "https://arxiv.org/abs/2610.38875",
-"https://arxiv.org/abs/2611.00629"
+"https://arxiv.org/abs/2611.00629",
+"https://arxiv.org/abs/2608.08187",
+"https://arxiv.org/abs/2612.18898"
 ],
 "page": "/problems/opac-031.html",
 "original": "https://realopacblog.wordpress.com/2020/01/26/coinvariants-and-harmonics/",
@@ -4718,7 +4720,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "Nenashev classified the external algebras. An unrefereed September 2026 preprint claims a proof of the conjecture for central algebras. The classification of internal algebras remains open.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4731,7 +4733,8 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/1803.09966",
 "https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/",
-"https://zenodo.org/records/22542288"
+"https://zenodo.org/records/22542288",
+"https://arxiv.org/abs/2610.38469"
 ],
 "page": "/problems/opac-032.html",
 "original": "https://realopacblog.wordpress.com/2020/03/08/isomorphisms-of-zonotopal-algebras/",
@@ -4750,8 +4753,13 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/1803.09966",
 "state": "available",
 "badge": "Partial result",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Shapiro, Smirnov and Vaintrob on filtered versions (preprint)",
+"href": "https://arxiv.org/abs/2610.38469"
+}
+],
+"kind": "paper"
 }
 ],
 "statement": {
@@ -4805,7 +4813,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Ervin and Jackson reduced both tests to arrows at sources or sinks. Whether every Banff quiver is Louise remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -4967,7 +4975,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Ervin and Jackson proved that source and sink arrows suffice at each step of the Banff test, allowing quiver mutations.",
-"reviewed": "2026-12-18",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -5108,7 +5116,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Ervin and Jackson proved that every nonempty Banff quiver belongs to class P by reducing the test to sources and sinks.",
-"reviewed": "2026-12-18",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -5247,7 +5255,7 @@ window.PROBLEMS = [
 "status": "pending",
 "label": "Announced",
 "explain": "Paul Zinn-Justin announced a new description of the completion in a talk in April 2024. In February 2025 a comment by Zinn-Justin on the OPAC post said that a condition on rank matrices selects the right half-turn symmetric matrices. The comment does not state the condition and says that the work is unpublished.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -5359,7 +5367,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "Counting antichains gives values through n = 10 in OEIS A378072. A general enumeration formula remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -5431,7 +5439,7 @@ window.PROBLEMS = [
 "status": "disproved",
 "label": "Disproved",
 "explain": "Simon Watts’s December 2026 preprint gives a row with more negative entries than the sign row in every sufficiently large degree. Theorem A concerns the comparison with sign. The exact maximum remains open.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -5580,7 +5588,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "The g-theorem extends to simplicial homology spheres. Their h-vectors increase weakly up to the middle and satisfy the same growth conditions as those of simplicial polytopes.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -5711,7 +5719,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Karu proved the required inequalities for all convex polytopes, including those with no rational realisation. Stanley’s broader question for Gorenstein* lattices remains open, so “solved” here is for polytopes.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -5836,7 +5844,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "The bound holds through dimension four. Two proofs from 2026 cover dimension five: a proposed proof that Kenta Kitamura posted on GitHub in October and a preprint by De Loera and co-authors from December. Neither has been refereed. Chambers and Portnoy also proved it in every dimension when the polytope has reflection symmetry across each coordinate hyperplane. The general case remains open.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -5972,8 +5980,8 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "partial",
 "label": "Partial",
-"explain": "Choi’s December 2026 preprint proves the inequality for flag homology spheres over the field of two elements. Stanley’s broader question for rational homology spheres remains open.",
-"reviewed": "2026-12-16",
+"explain": "Choi’s December 2026 preprint proves the inequality for flag homology spheres over the field of two elements. A second December preprint, by Adiprasito and Hakavuori, recovers the same theorem by another route. Neither has been refereed. Stanley’s broader question for rational homology spheres remains open.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -5985,7 +5993,8 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/2612.19833",
-"https://math.mit.edu/~rstan/papers/problems.pdf#page=3"
+"https://math.mit.edu/~rstan/papers/problems.pdf#page=3",
+"https://arxiv.org/abs/2612.37506"
 ],
 "page": "/problems/stanley-04.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=5",
@@ -6004,8 +6013,13 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/2612.19833",
 "state": "available",
 "badge": "Partial result",
-"kind": "paper",
-"also": []
+"also": [
+{
+"title": "Adiprasito and Hakavuori: another route (December 2026, preprint)",
+"href": "https://arxiv.org/abs/2612.37506"
+}
+],
+"kind": "paper"
 },
 {
 "title": "A circle with no missing triangles",
@@ -6269,7 +6283,7 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "disproved",
 "label": "Disproved",
-"explain": "Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists. A December 2026 preprint by Yirong Yang, not refereed yet, shows that even triangulated balls can fail in every dimension from three on, and that the statement is true in dimension two.",
+"explain": "Duval, Goeckner, Klivans and Martin constructed a Cohen–Macaulay complex for which no such partition exists. A December 2026 preprint by Yirong Yang, not refereed yet, shows that even triangulated balls can fail in every dimension from three on, and that the statement is true in dimension two. Woodroofe (2026 preprint) shows that testing a given complex for such a partition is NP-complete from dimension two on.",
 "reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
@@ -6283,7 +6297,8 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/1504.04279",
 "https://arxiv.org/abs/2612.45827",
-"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-06"
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-06",
+"https://arxiv.org/abs/2610.27083"
 ],
 "page": "/problems/stanley-06.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=7",
@@ -6322,6 +6337,10 @@ window.PROBLEMS = [
 {
 "title": "Yang: nonpartitionable balls (arXiv preprint, December 2026)",
 "href": "https://arxiv.org/abs/2612.45827"
+},
+{
+"title": "Woodroofe: testing for a partition is NP-complete (preprint)",
+"href": "https://arxiv.org/abs/2610.27083"
 }
 ],
 "kind": "paper"
@@ -6414,7 +6433,7 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "solved",
 "label": "Solved",
-"explain": "Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative. In 2026 an unrefereed preprint by Guyer and Waugh shows what the coefficients count for convex polytopes: paths in a tree.",
+"explain": "Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative. In 2026 an unrefereed preprint by Guyer and Waugh shows what the coefficients count for convex polytopes: paths in a tree. A December 2026 preprint by Gu, Guo, Lin and Liu extends the theorem to the complete cd-index of every Bruhat interval.",
 "reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
@@ -6427,7 +6446,8 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/math/0410513",
-"https://arxiv.org/abs/2610.25491"
+"https://arxiv.org/abs/2610.25491",
+"https://arxiv.org/abs/2612.42299"
 ],
 "page": "/problems/stanley-07.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=9",
@@ -6453,6 +6473,10 @@ window.PROBLEMS = [
 {
 "title": "Guyer and Waugh: what the numbers count for polytopes (2026, preprint)",
 "href": "https://arxiv.org/abs/2610.25491"
+},
+{
+"title": "Gu, Guo, Lin and Liu: the complete cd-index of Bruhat intervals (December 2026, preprint)",
+"href": "https://arxiv.org/abs/2612.42299"
 }
 ],
 "kind": "paper"
@@ -7100,16 +7124,17 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "pending",
 "label": "Proposed",
-"explain": "Two December 2026 preprints, by Pak and Slonim and by Nwabuisi, propose proofs that the row sums are in the class #P. So they count objects that a fast test can recognise. The proofs work by estimates and give no useful rule for small n. Neither is refereed.",
+"explain": "Two December 2026 preprints, by Pak and Slonim and by Nwabuisi, propose proofs that the row sums are in the class #P. So they count objects that a fast test can recognise. The proofs work by estimates and give no useful rule for small n. Neither is refereed. Nwabuisi’s result on row sums has also been checked in Lean 4. That proof assumes one published bound on characters.",
 "reviewed": "2027-01-01",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/Verbs2004/positive-counting-lean",
 "publication": {
 "label": "Preprint",
 "note": "The two proposed proofs, by Pak and Slonim and by Nwabuisi, are preprints.",
-"url": "https://arxiv.org/abs/2612.28645"
+"url": "https://arxiv.org/abs/2612.28645",
+"leanScope": "Verity Nwabuisi’s project covers the theorem on row sums for all large n. It assumes one published bound on characters."
 },
 "sources": [
 "https://arxiv.org/abs/2612.28645",
@@ -7129,6 +7154,15 @@ window.PROBLEMS = [
 "note": "Stated in Stanley’s survey, version of 24 September 1999. Two proposed proofs of December 2026 use counting in the sense of the class #P"
 },
 "slots": [
+{
+"title": "Row sums as counts",
+"meta": "Verity Nwabuisi’s project covers the theorem on row sums for all large n. It assumes one published bound on characters.",
+"href": "https://github.com/Verbs2004/positive-counting-lean",
+"state": "available",
+"badge": "External Lean",
+"kind": "lean",
+"also": []
+},
 {
 "title": "Proposed proof by Pak and Slonim",
 "meta": "Proposed proof · arXiv preprint · 2026",
@@ -7780,7 +7814,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2610.39021",
 "https://arxiv.org/abs/2609.36665",
 "https://arxiv.org/abs/2612.02797",
-"https://arxiv.org/abs/2611.29860"
+"https://arxiv.org/abs/2611.29860",
+"https://arxiv.org/abs/2612.47933"
 ],
 "page": "/problems/stanley-17.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=19",
@@ -8368,21 +8403,23 @@ window.PROBLEMS = [
 "topic": "Real zeros & total positivity",
 "status": "solved",
 "label": "Solved",
-"explain": "Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients. A 2026 preprint by Aarush Vailaya, not yet peer reviewed, contains a second proof of the main step.",
+"explain": "Tatsuyuki Hikita proved the Stanley–Stembridge conjecture. The chromatic symmetric function of the incomparability graph of every (3 + 1)-free poset has nonnegative elementary coefficients. A 2026 preprint by Aarush Vailaya, not yet peer reviewed, contains a second proof of the main step, also checked in Lean 4. OpenAI’s September 2026 preprint proves the finer version with a variable q. Neither has been refereed.",
 "reviewed": "2027-01-01",
 "lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
-"leanSupplement": "",
+"leanStatus": "external",
+"leanLabel": "External files",
+"leanSupplement": "https://github.com/goombamaui/ProperCircularArcGraphs",
 "publication": {
 "label": "Journal article",
 "note": "Journal of the American Mathematical Society, published online in 2026.",
-"url": "https://doi.org/10.1090/jams/1090"
+"url": "https://doi.org/10.1090/jams/1090",
+"leanScope": "Aarush Vailaya’s project proves the key positivity for all proper circular arc graphs. This includes the unit interval graphs."
 },
 "sources": [
 "https://arxiv.org/abs/2410.12758",
 "https://doi.org/10.1090/jams/1090",
-"https://arxiv.org/abs/2609.33124"
+"https://arxiv.org/abs/2609.33124",
+"https://github.com/openai/math/blob/main/preprints/Elementary-Positivity-of-Chromatic-Quasisymmetric-Functions-September-24-2026/paper.pdf"
 ],
 "page": "/problems/stanley-21.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
@@ -8396,6 +8433,15 @@ window.PROBLEMS = [
 },
 "slots": [
 {
+"title": "Circular arc graphs are e-positive",
+"meta": "Aarush Vailaya’s project proves the key positivity for all proper circular arc graphs. This includes the unit interval graphs.",
+"href": "https://github.com/goombamaui/ProperCircularArcGraphs",
+"state": "available",
+"badge": "External Lean",
+"kind": "lean",
+"also": []
+},
+{
 "title": "Solution by Hikita",
 "meta": "Journal of the American Mathematical Society, published online in 2026",
 "href": "https://arxiv.org/abs/2410.12758",
@@ -8404,6 +8450,14 @@ window.PROBLEMS = [
 {
 "title": "Journal article (DOI)",
 "href": "https://doi.org/10.1090/jams/1090"
+},
+{
+"title": "Vailaya: a second proof, for circular arc graphs (preprint)",
+"href": "https://arxiv.org/abs/2609.33124"
+},
+{
+"title": "OpenAI: the version with a variable q (preprint)",
+"href": "https://github.com/openai/math/blob/main/preprints/Elementary-Positivity-of-Chromatic-Quasisymmetric-Functions-September-24-2026/paper.pdf"
 }
 ],
 "kind": "paper"
@@ -8494,7 +8548,7 @@ window.PROBLEMS = [
 "topic": "Graph theory",
 "status": "disproved",
 "label": "Disproved",
-"explain": "The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive. Wang, Zhang and Zhao (2026 preprint) give infinitely many counterexamples. These papers are preprints, not yet peer reviewed.",
+"explain": "The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive. Wang, Zhang and Zhao (2026 preprint) give infinitely many counterexamples. Graphs without claws and without nets (a triangle with one extra edge at each corner) behave better: Prabha and Pattekar (December 2026) report that they are all e-positive, with a complete Lean 4 proof. All these papers are preprints, not yet peer reviewed.",
 "reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
@@ -8509,7 +8563,9 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2607.26364",
 "https://arxiv.org/abs/2607.21508",
 "https://arxiv.org/abs/2607.27166",
-"https://arxiv.org/abs/2612.27462"
+"https://arxiv.org/abs/2612.27462",
+"https://arxiv.org/abs/2612.37998",
+"https://doi.org/10.5281/zenodo.25544627"
 ],
 "page": "/problems/stanley-22.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
@@ -8531,6 +8587,11 @@ window.PROBLEMS = [
 {
 "title": "Source on GitHub",
 "href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/stanley-22"
+},
+{
+"title": "Prabha and Pattekar’s separate Lean proof for graphs without claws and nets",
+"href": "https://doi.org/10.5281/zenodo.25544627",
+"leanPage": true
 }
 ],
 "kind": "lean"
@@ -8548,6 +8609,14 @@ window.PROBLEMS = [
 {
 "title": "Illustrated note by Simon Watts",
 "href": "https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/stanley-22/paper/main.pdf"
+},
+{
+"title": "Prabha and Pattekar: graphs without claws and nets (preprint)",
+"href": "https://arxiv.org/abs/2612.37998"
+},
+{
+"title": "Their Lean 4 proof",
+"href": "https://doi.org/10.5281/zenodo.25544627"
 }
 ],
 "kind": "paper"
@@ -9065,7 +9134,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Simon Watts proved Gupta’s slowest-chain conjecture, so the diameter of the m × n Miura-ori flip graph is (r/12)(3s² + r² − 4 + 3ε) for every rectangle. The result is also verified in Lean 4 in this project, in Gupta’s height-function model.",
-"reviewed": "2026-12-19",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -9206,7 +9275,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Simon Watts proved the degree-eight case of Gupta’s remainder degree bound, so the number of 8-flip patterns is a polynomial of total degree 6 on m, n ≥ 7. Gupta’s revised preprint also proves this case and credits Watts with an independent proof. The result is also verified in full in Lean 4 in this project, in Gupta’s height-function model.",
-"reviewed": "2026-12-19",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -9344,7 +9413,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "The largest share of negative entries in a row tends to 100%, and so does the largest share of zeros. The limit for zeros was known before from rows named by 4-cores. Rows made of the blocks of Other-04 and eight more short parts are negative on more than any fixed share below 100% of the conjugacy classes, for every large n. No row reaches 100%, because the class of the identity is always positive. The proof is checked in Lean 4 in this project. It has not been peer reviewed.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -9614,7 +9683,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "For every fixed γ between 0 and 1 the comparison of the two constant terms holds for the block rows of Section 2, outside a vanishing share of the columns. So the share of negative entries of these rows tends to 1 − e^(−γ), and every share below 1 − 1/e (about 63.2%) is reached for all large n. The proof is checked in Lean 4 in this project. It has not been peer reviewed.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -9769,8 +9838,8 @@ window.PROBLEMS = [
 "topic": "Partially ordered sets",
 "status": "pending",
 "label": "Proposed",
-"explain": "Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee.",
-"reviewed": "2026-12-20",
+"explain": "Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee. Max Aires (September 2026 preprint) proves a related conjecture of Kahn and Saks: in very wide orders some comparison comes as close to one half as you like.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -9786,7 +9855,9 @@ window.PROBLEMS = [
 "https://hexagonmath.org/2612.02085v2",
 "https://arxiv.org/abs/2612.27594v1",
 "https://arxiv.org/abs/2609.30888v2",
-"https://doi.org/10.5281/zenodo.25307968"
+"https://doi.org/10.5281/zenodo.25307968",
+"https://arxiv.org/abs/2609.30895",
+"https://arxiv.org/abs/2612.29035"
 ],
 "page": "/problems/other-05.html",
 "original": "https://doi.org/10.1007/BF01111312",
@@ -9839,6 +9910,10 @@ window.PROBLEMS = [
 {
 "title": "Related article · DOI BF01111312",
 "href": "https://doi.org/10.1007/BF01111312"
+},
+{
+"title": "Aires: very wide orders (preprint)",
+"href": "https://arxiv.org/abs/2609.30895"
 }
 ],
 "kind": "paper"
@@ -9965,8 +10040,8 @@ window.PROBLEMS = [
 "topic": "Matrices and permanents",
 "status": "solved",
 "label": "Solved, with a gap in the proof",
-"explain": "The uniform matrix is the unique maximiser. Dai and co-authors published a proof for all dimensions in 2026. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two zeros, and the lemma it cites does not give one if every best matrix has more zeros. For n = 5 and n = 6 the paper has no second proof. The authors have not confirmed the gap. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case for every dimension by another route. This library has not rebuilt it.",
-"reviewed": "2026-12-31",
+"explain": "The uniform matrix is the unique maximiser. Dai and co-authors posted a proof for all dimensions in October 2026, which has not been refereed. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two zeros, and the lemma it cites does not give one if every best matrix has more zeros. For n = 5 and n = 6 the paper has no second proof. The authors have not confirmed the gap. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case for every dimension by another route. This library has not rebuilt it.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -10223,8 +10298,8 @@ window.PROBLEMS = [
 "topic": "Latin squares and transversals",
 "status": "partial",
 "label": "Partial",
-"explain": "How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order.",
-"reviewed": "2026-12-20",
+"explain": "How many cells can one choose without repeating a row, column or symbol? Two central questions ask for a full transversal at odd orders and a near-transversal at every order. Montgomery (2023 preprint) settled the second for every large enough order. An August 2026 preprint adds that, for large orders, all but two rows can be covered without closing a cycle.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -10239,7 +10314,8 @@ window.PROBLEMS = [
 "https://arxiv.org/html/1801.02893v1",
 "https://arxiv.org/abs/2310.19779",
 "https://arxiv.org/abs/2609.11006",
-"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172"
+"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Paper/LatinSquare.lean#L113-L172",
+"https://arxiv.org/abs/2608.06369"
 ],
 "page": "/problems/other-07.html",
 "original": "https://arxiv.org/html/1801.02893v1",
@@ -10285,6 +10361,10 @@ window.PROBLEMS = [
 {
 "title": "Counting near-transversals by Tang and Zhao",
 "href": "https://arxiv.org/abs/2609.11006"
+},
+{
+"title": "Large orders: transversals without cycles (preprint)",
+"href": "https://arxiv.org/abs/2608.06369"
 }
 ],
 "kind": "paper"
@@ -10455,7 +10535,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "All the runners start together. Will each runner eventually have a clear stretch of track on both sides? Computer-assisted arguments cover small groups. The question remains open for arbitrary numbers of runners.",
-"reviewed": "2026-12-20",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -10470,13 +10550,14 @@ window.PROBLEMS = [
 "https://doi.org/10.1006/jctb.1997.1770",
 "https://arxiv.org/abs/2609.02604v2",
 "https://hexagonmath.org/2612.01658v1",
-"https://arxiv.org/html/2612.20846v1",
+"https://arxiv.org/abs/2612.20846",
 "https://doi.org/10.1007/BF01298332",
 "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000071&version=1",
 "https://doi.org/10.5281/zenodo.23304361",
 "https://doi.org/10.5281/zenodo.23552885",
 "https://github.com/munimtechnologies/lonely-runner-16",
-"https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20"
+"https://github.com/silverdavi/lonely-runner/tree/fd974da2ae3005e88234f4a756561be865078f41/lrc20",
+"https://arxiv.org/abs/2612.35780"
 ],
 "page": "/problems/other-08.html",
 "original": "https://doi.org/10.1006/jctb.1997.1770",
@@ -10519,12 +10600,12 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/pdf/2609.02604v2"
 },
 {
-"title": "Dumitru and Nacu on bounded integer speeds",
-"href": "https://hexagonmath.org/2612.01658v1"
+"title": "Dumitru and Nacu on bounded integer speeds (their main theorem is checked in Lean)",
+"href": "https://arxiv.org/abs/2612.35780"
 },
 {
 "title": "Peng’s reflection method for bounded speeds",
-"href": "https://arxiv.org/html/2612.20846v1"
+"href": "https://arxiv.org/abs/2612.20846"
 },
 {
 "title": "Wills’s original approximation paper",
@@ -10716,7 +10797,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "The shortest word containing every ordering of six symbols has length 872. For seven symbols the Superpermutation Almanac reports bounds of 5,900 and 5,905. The general minimum remains unknown.",
-"reviewed": "2026-12-20",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -10957,7 +11038,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Computer searches count legal stacks for many small maps. For strips, the exponential growth rate exists, but its exact value and the finer asymptotics remain unsettled.",
-"reviewed": "2026-12-20",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -11188,8 +11269,8 @@ window.PROBLEMS = [
 "topic": "Discrete geometry",
 "status": "partial",
 "label": "Partial",
-"explain": "Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 80 and for 82, 84, 86, 88 and 90. The maximum for arbitrary n remains unknown.",
-"reviewed": "2026-12-30",
+"explain": "Two points per row give an upper bound of 2n. Achim Flammenkamp’s database records configurations attaining it for every grid size from 2 through 90 and for 92, 94, 96, 98 and 100. The maximum for arbitrary n remains unknown.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -11205,7 +11286,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2602.07751",
 "https://arxiv.org/abs/2612.12629v1",
 "https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html",
-"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81"
+"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/GreensOpenProblems/72.lean#L47-L81",
+"https://arxiv.org/abs/2612.02903"
 ],
 "page": "/problems/other-11.html",
 "original": "https://www.gutenberg.org/files/16713/16713-h/16713-h.htm",
@@ -11250,8 +11332,12 @@ window.PROBLEMS = [
 "href": "https://arxiv.org/abs/2612.12629v1"
 },
 {
-"title": "Flammenkamp’s database of configurations · updated 14 December 2026",
+"title": "Flammenkamp’s database of configurations · updated 31 December 2026",
 "href": "https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html"
+},
+{
+"title": "Kamenetsky: a little more than 3n/2 in infinitely many grids (December 2026, preprint)",
+"href": "https://arxiv.org/abs/2612.02903"
 }
 ],
 "kind": "paper"
@@ -11276,8 +11362,8 @@ window.PROBLEMS = [
 "statement": "Determine $D(n)$ for arbitrary $n\\ge2$. Can one always choose $2n$ points? If equality eventually fails, how large is $D(n)$ compared with $n$?",
 "known": [
 "Each row holds at most two chosen points, so $D(n)\\le2n$. Equality forces exactly two in every row and every column. For $n=3$, leaving out the main diagonal gives six valid points.",
-"Prellberg’s February 2026 preprint gives constructions for $2\\le n\\le60$. By 29 December, Flammenkamp’s database included examples for every size through $80$ and for $82,84,86,88,90$. The last gaps below $80$ closed within a week. Samridh found the first examples for $n=75$ and $77$, and Harrison Green the first for $n=79$. This site checked the listed examples for $71\\le n\\le80$ and for the five larger sizes with exact arithmetic. The first size without a known example is $n=81$.",
-"A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows."
+"Prellberg’s February 2026 preprint gives constructions for $2\\le n\\le60$. By 31 December, Flammenkamp’s database included examples for every size through $90$ and for $92,94,96,98,100$. The last gaps below $80$ closed on 24 to 26 December. Samridh found the first examples for $n=75$ and $77$. Harrison Green found the first for $n=79$ and, by 31 December, for every size above $80$ in the list except $84$ and $86$, which are Will Mitchell’s. This site checked the listed examples for $71\\le n\\le90$ and for the five larger sizes with exact arithmetic. The first size without a known example is $n=91$.",
+"A December 2026 preprint by Prellberg reports the computer-assisted lower bound $D(n)\\ge (1.5050371-o(1))n$. Here the error in the coefficient tends to zero as $n$ grows. Kamenetsky’s December preprint shows that $D(n)$ exceeds $3n/2$ by more than any fixed power of $\\log n$ for infinitely many $n$."
 ],
 "source": "Dudeney, puzzle 317, and Prellberg, Constraint Satisfaction Programming for the No-three-in-line Problem, §1",
 "checked": true,
@@ -11286,7 +11372,7 @@ window.PROBLEMS = [
 "partial": {
 "open": [
 [
-"Does every grid allow two points in each row? 81, 83 and 85 are the first gaps.",
+"Does every grid allow two points in each row? 91, 93 and 95 are the first gaps.",
 ""
 ],
 [
@@ -11296,7 +11382,7 @@ window.PROBLEMS = [
 ],
 "solved": [
 [
-"Twice the side length works for every grid from 2 to 80, and for 82, 84, 86, 88 and 90.",
+"Twice the side length works for every grid from 2 to 90, and for 92, 94, 96, 98 and 100.",
 "Flammenkamp’s database, December 2026"
 ],
 [
@@ -11312,7 +11398,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-11-problem.jpg",
 "long": {
 "id": "other-11-problem",
-"src": "/assets/long/other-11-problem.js?v=4433e76dceb8",
+"src": "/assets/long/other-11-problem.js?v=bac37e155c89",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -11363,7 +11449,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-11-partial.jpg",
 "long": {
 "id": "other-11-partial",
-"src": "/assets/long/other-11-partial.js?v=f233ccc82c25",
+"src": "/assets/long/other-11-partial.js?v=9ed748ef1234",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -11393,11 +11479,11 @@ window.PROBLEMS = [
 ],
 [
 42,
-"Solved: every grid up to 80, a few beyond that, and a guaranteed amount for very large grids."
+"Solved: every grid up to 90, a few beyond that, and a guaranteed amount for very large grids."
 ],
 [
 51,
-"Still open: whether two per row works for every size. The first size without a known answer is 81."
+"Still open: whether two per row works for every size. The first size without a known answer is 91."
 ]
 ]
 }
@@ -11422,7 +11508,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Alexey Kravatskiy reduced the square-root bound to the abc conjecture. In December 2026 his external Lean project combined that argument with OpenAI’s proof of abc. The exact maximising progression is a separate question.",
-"reviewed": "2026-12-20",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -11674,7 +11760,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "For any fixed number of petals, an exponential number of sets suffices. OpenAI’s November 2026 preprint gives the bound. Its accompanying Lean files cover the fixed-base theorem for sets of equal size.",
-"reviewed": "2026-12-20",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -11904,7 +11990,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "In a family closed under unions, must some element occur in at least half the sets? Entropy methods give a positive fraction for every such family. A December 2026 preprint by Kaibo Wang reports the full half for families of at most 78 sets, with a Lean proof. The general case remains open.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -11922,7 +12008,8 @@ window.PROBLEMS = [
 "https://aixiv.online/abs/2612.04396",
 "https://github.com/lukeivers/frankl-union-closed-4002-lean4/blob/5a66e6cc573ce790ac6819fd6c2e13584d952714/Solution.lean#L25-L29",
 "https://doi.org/10.5281/zenodo.25165886",
-"https://arxiv.org/abs/2608.25147"
+"https://arxiv.org/abs/2608.25147",
+"https://arxiv.org/abs/2610.02295"
 ],
 "page": "/problems/other-14.html",
 "original": "https://arxiv.org/pdf/1309.3297#page=2",
@@ -12144,7 +12231,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "Property B asks for a red–blue colouring in which every set contains both colours. The fewest sets that can make this impossible is known for set sizes up to four. Even the exact answer for five is open.",
-"reviewed": "2026-12-20",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -12161,7 +12248,8 @@ window.PROBLEMS = [
 "https://doi.org/10.1016/j.dam.2011.11.035",
 "https://ajc.maths.uq.edu.au/pdf/76/ajc_v76_p073.pdf#page=3",
 "https://www.sii.edu.cn/2026/1113/c27a1357/page.htm",
-"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123"
+"https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Wikipedia/PropertyB.lean#L54-L123",
+"https://arxiv.org/abs/2612.39222"
 ],
 "page": "/problems/other-15.html",
 "original": "https://www.renyi.hu/~p_erdos/1961-11.pdf#page=33",
@@ -12216,6 +12304,10 @@ window.PROBLEMS = [
 {
 "title": "Related paper · 1963-06.pdf",
 "href": "https://www.renyi.hu/~p_erdos/1963-06.pdf"
+},
+{
+"title": "León: infinite sets (December 2026, preprint)",
+"href": "https://arxiv.org/abs/2612.39222"
 }
 ],
 "kind": "paper"
@@ -12320,7 +12412,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "The ninth Dedekind number was computed independently by two teams in 2023. For ten variables there are estimates and exact congruences, but the full integer remains unknown.",
-"reviewed": "2026-12-20",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -12492,7 +12584,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal numbers also remains open.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -12509,7 +12601,8 @@ window.PROBLEMS = [
 "https://arxiv.org/abs/2612.04894",
 "https://doi.org/10.1002/jgt.3190130113",
 "https://hexagonmath.org/pdf/2612.03629v1#page=1",
-"https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136"
+"https://github.com/mayankkejriwal/small-ramsey-lean/blob/8b95565298eb8dc503310ae7ba4ee92bc1373f85/SmallRamsey/Ramsey.lean#L125-L136",
+"https://arxiv.org/abs/2612.25670"
 ],
 "page": "/problems/other-17.html",
 "original": "https://doi.org/10.1112/plms/s2-30.1.264",
@@ -12565,6 +12658,10 @@ window.PROBLEMS = [
 {
 "title": "Grenfell · a diagonal bound below 3.105 to the power n",
 "href": "https://hexagonmath.org/pdf/2612.03629v1#page=1"
+},
+{
+"title": "Chen: the growth of r(4, t) (December 2026, preprint)",
+"href": "https://arxiv.org/abs/2612.25670"
 }
 ],
 "kind": "paper"
@@ -12589,7 +12686,8 @@ window.PROBLEMS = [
 "known": [
 "A red pentagon with blue diagonals avoids both colours of triangle. On six vertices, pick one vertex. At least three of its five incident edges share a colour, say red. A red edge among the three neighbours completes a red triangle. Otherwise those neighbours form a blue triangle. Hence $R(3,3)=6$.",
 "Exoo gave a colouring on $42$ vertices avoiding both colours of five-clique. Angeltveit and McKay proved the upper bound by combining linear programming with computer searches. Thus $43\\le R(5,5)\\le46$.",
-"A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026 several preprints lowered the upper bound in quick succession, among them work by Mack Grenfell. The lowest we have found is in the revised preprint of Chen, Fan and Wang (version 2, 23 December). It reports a computer-assisted proof that $R(n,n)\\lt2.9710892^n$ for all sufficiently large $n$. It has not been refereed. The exponential growth rate remains unknown."
+"A random colouring gives $R(n,n)\\ge 2^{n/2}$ for large $n$. In December 2026 several preprints lowered the upper bound in quick succession, among them work by Mack Grenfell. The lowest we have found is in the revised preprint of Chen, Fan and Wang (version 3, 30 December). It reports a computer-assisted proof that $R(n,n)\\lt2.96777^n$ for all sufficiently large $n$. It has not been refereed. The exponential growth rate remains unknown.",
+"For cliques of four against $t$, Chen’s December 2026 preprint finds the growth up to a constant factor: $R(4,t)$ is of order $t^3/(\\log t)^2$."
 ],
 "source": "Ramsey (1930) for existence, Exoo (1989) and Angeltveit and McKay (2026) for the finite bounds, and Theorem 1 of each cited December 2026 preprint for the asymptotic estimates",
 "checked": true
@@ -12668,7 +12766,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Every finite colouring of a sufficiently long interval forces an arithmetic progression in one colour. The challenge is to find the shortest interval that works. For two colours, seven terms is the first unresolved length.",
-"reviewed": "2026-12-30",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -12873,7 +12971,7 @@ window.PROBLEMS = [
 "status": "open",
 "label": "Open",
 "explain": "On the square lattice, a walk can never return to a vertex it has already visited. Exact counts are available for many lengths. The precise growth law and the exact value of its exponential factor remain open.",
-"reviewed": "2026-12-20",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -13049,7 +13147,7 @@ window.PROBLEMS = [
 "status": "partial",
 "label": "Partial",
 "explain": "Every split between plus and minus occurs as a limit for rows, also for the alternating groups, the Weyl groups of types B and D and wreath products. One formula gives the size and the sign of these entries. Columns of odd permutations are exactly balanced, and the limit is known for every fixed cycle type with many fixed points. Columns with one long cycle reach every split with at most half minus and no zeros, and every share of zeros with an even split of the rest. Some rows of hook shape keep between a quarter and three quarters zeros, and some limit of rows has a real share of plus, zero and minus. The exact limits of such rows, the speed of the limits, the most negative columns and the whole table remain open. The proofs are in a preprint that has not been peer reviewed. Lean 4 has checked all these limits for rows and columns and for the other groups, the general formula for size and sign, the odd columns and the free cumulants of the limit shape.",
-"reviewed": "2026-12-31",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "progress",
 "leanLabel": "In progress",

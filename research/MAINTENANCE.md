@@ -6,7 +6,7 @@ GitHub Pages serves the root of main. The generated HTML and JavaScript are comm
 
 ## Some of the records
 
-* [OPAC-001](https://simonrj.github.io/#opac-001) links the [Hexagon preprint](https://hexagonmath.org/2612.06793v1), the full paper with an explanation for every passage, the solution film and a Lean 4 proof of the cycle laws for every size. The preprint has not been refereed.
+* [OPAC-001](https://simonrj.github.io/#opac-001) links the [Hexagon preprint](https://hexagonmath.org/2612.06793v2), the full paper with an explanation for every passage, the solution film and a Lean 4 proof of the cycle laws for every size. The preprint has not been refereed.
 * [OPAC-038](https://simonrj.github.io/#opac-038) links the [archived paper on Zenodo](https://doi.org/10.5281/zenodo.25224583), the [Hexagon preprint](https://hexagonmath.org/2612.06810v1), the [slides](opac-038/explainer/slides.pdf), the narrated lecture and Theorem A in Lean 4. The lecture discusses later work beyond the 15 December archive.
 * [Stanley-22](https://simonrj.github.io/#stanley-22) links the solution papers by Prajapati and by Matherne and Morales, an [illustrated note](stanley-22/paper/main.pdf) and a Lean formalisation of their examples.
 * [Stanley-20](https://simonrj.github.io/#stanley-20) links a [Lean formalisation](stanley-20/project) of John Stembridge’s ten-element counterexample to the Neggers–Stanley conjecture. Petter Brändén found the first counterexamples.

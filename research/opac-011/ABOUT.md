@@ -6,7 +6,7 @@ OPAC · Matrices & orders
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 2017-07-25 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-011.html) · [Film](https://simonrj.github.io/problems/videos/opac-011-problem.mp4) |

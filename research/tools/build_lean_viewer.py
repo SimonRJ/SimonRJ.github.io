@@ -211,6 +211,9 @@ def main():
         e['flagged'] = [dict(path=f['path'], **f['flags']) for f in e['files'] if f['flags']]
     index = [{k: v for k, v in e.items() if k != 'files'} for e in out]
     for external in json.load(open(os.path.join(HERE,'external_lean.json'),encoding='utf-8')):
+        if 'described' in external:   # known from a paper only, so there is no list of its files
+            index.append(external)
+            continue
         manifest = json.load(open(os.path.join(pdir,external['slug']+'.json'),encoding='utf-8'))
         assert manifest['id']==external['id'] and external['headline'] in [f['path'] for f in manifest['files']]
         index.append(external)

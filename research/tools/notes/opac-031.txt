@@ -81,7 +81,8 @@ Two results | First: a formula for the size of every piece of $SR_n$, sorted by 
 = 1yungn22c | Our methods employ commutative algebra results that were used in the s
 Tools from another corner | The proof borrows a lemma on quotients of polynomial rings. It was first used for Hessenberg varieties, which are special subsets of the space of flags. | No geometry is needed to follow the proof. Only the algebra is borrowed. | colon@4:3
 = dr2q6g2l | Our results prove conjectures of N. Bergeron, Colmenarejo, Li, Machace
-Conjectures that become theorems | The names belong to a group that worked at the Fields Institute in Toronto, and to Swanson and Wallach. They had guessed both results from computer data. | The full guess also says how shuffles act. That part stays open. | table@4
+Conjectures that become theorems | The names belong to a group that worked at the Fields Institute in Toronto, and to Swanson and Wallach. They had guessed both results from computer data. | The full guess also says how shuffles act. This paper leaves that part open. | table@4
++ Update: Murai, Rhoades and Wilson (arXiv 2505.24027, 2025 preprint) proved that part too, in every degree. It has not been refereed.
 = rrb8kti | block 1. Introduction
 Section 1: where the question comes from | First the classical ring with one set of letters, then two sets of ordinary letters, then the new mix. After that come the results and the plan of the proof. | Each step asks the same question: how much is left when symmetric expressions become 0? | groups@3,2
 = 1n3vuy22y | Let {\mathbf x_n}=(x_1,\ldots,x_n) be a list of n variables and let \m
@@ -160,16 +161,17 @@ Two degrees again | The generators have a fixed number of $x$'s and of $\theta$'
 = 1s0pls025 | The study of SR_n was initiated by the Fields Institute Combinatorics 
 Who asked first | The footnote names the group: Nantel Bergeron, Laura Colmenarejo, Shu Xiao Li, John Machacek, Robin Sulzgruber and Mike Zabrocki. | They met at the Fields Institute in Toronto. The problem on this site is their conjecture. | stirling@3,2
 = v574bw62 | This group conjectured that \dim SR_n is the ordered Bell number count
-The guess: ordered set partitions | Put $n$ people into groups and rank the groups. The number of ways is the ordered Bell number: 1, 3, 13, 75, 541. The guess: this is the dimension of $SR_n$, and shuffles act as on these arrangements, up to a sign. | The count is proved in this paper. The statement about shuffles is still open. | groups@3,2
+The guess: ordered set partitions | Put $n$ people into groups and rank the groups. The number of ways is the ordered Bell number: 1, 3, 13, 75, 541. The guess: this is the dimension of $SR_n$, and shuffles act as on these arrangements, up to a sign. | The count is proved in this paper. The statement about shuffles was proved later, in a 2025 preprint. | groups@3,2
 > $1+6+6=13$ | $n=3$: one group, two ranked groups, three ranked groups
 = 1kwuevu2c | Furthermore, this group conjectured that the doubly-graded {\mathfrak 
 The guess in full strength | It predicts for every pair of degrees how the shuffles act, not only how big the piece is. | The next formula writes this in the language of symmetric functions. | table@3
 = 90xhb1h | \operatorname{grFrob}(SR_n;q,z)=\sum_{k=1}^nz^{n-k}\cdot\Delta'_{e_{k-
-(1.9) The Fields conjecture | The left side stores how shuffles act on $SR_n$. The right side is a sum over the number of groups $k$, with $n-k$ letters $\theta$. The symbol $\Delta'$ is an operator from the theory of Macdonald polynomials, taken at $t=0$. | This statement is **open**. The paper proves only what follows for the sizes. | table@3
+(1.9) The Fields conjecture | The left side stores how shuffles act on $SR_n$. The right side is a sum over the number of groups $k$, with $n-k$ letters $\theta$. The symbol $\Delta'$ is an operator from the theory of Macdonald polynomials, taken at $t=0$. | This paper proves only what follows for the sizes. | table@3
++ Update: Murai, Rhoades and Wilson (arXiv 2505.24027, 2025 preprint) proved the whole formula. The preprint is called “A proof of the Fields Conjectures” and has not been refereed.
 = ro9qe655 | where q tracks bosonic degree, z tracks fermionic degree, e_n is the e
 The letters in the formula | $q$ counts the $x$'s, $z$ counts the $\theta$'s. $e_n$ is the sum of all products of $n$ different letters. $\Delta'$ multiplies certain special functions by certain numbers. | You do not need $\Delta'$ to follow the paper. It never appears in the proofs. | sums@1,2,3:2:e:0
 = 7jtk0k1q | The identity (1.9) implies that the bigraded Hilbert series of SR_n is
-From the action to the size | If you know how shuffles act on a space, you know its dimension too. So the conjecture about the action implies a formula for the sizes. | This weaker formula can be true and provable even if the stronger one stays open. | table@3
+From the action to the size | If you know how shuffles act on a space, you know its dimension too. So the conjecture about the action implies a formula for the sizes. | The weaker formula could be proved here, two years before the stronger one. | table@3
 = suc48m1n | \operatorname{Hilb}(SR_n;q,z)=\sum_{k=1}^nz^{n-k}\cdot[k]!_q\cdot\oper
 (1.10) The formula that is proved here | For each number of groups $k$ take $[k]!_q$ for the ranking and $\operatorname{Stir}_q(n,k)$ for the grouping. The factor $z^{n-k}$ says that there are $n-k$ letters $\theta$. | For $n=3$: $(1+2q+2q^2+q^3)+z(1+q)(2+q)+z^2$. | table@3,1
 > $(1+q)(2+q)=2+3q+q^2$ | the row with one $\theta$ for $n=3$: sizes 2, 3, 1
@@ -194,7 +196,7 @@ A related ring | Haglund, Rhoades and Shimozono defined a ring with only ordinar
 = 1nnosyb1a | R_{n,k}:=\mathbb C[\mathbf x_n]/(x_1^k,x_2^k,\ldots,x_n^k,e_n,e_{n-1},
 (1.13) The ring $R_{n,k}$ | Set to 0: the powers $x_i^k$ and the $k$ highest elementary polynomials $e_n,\dots,e_{n-k+1}$. For $k=n$ this is the classical ring $R_n$. | Its dimension is the number of ways to put $n$ people into $k$ ranked groups. For $n=3$, $k=2$ that is 6. | groups@3,2
 = 4mo449i | and had proven [16] that
-Next: what they proved | The action of shuffles is known for this ring. | So for $R_{n,k}$ the analogue of the open conjecture is a theorem. | groups@3,2
+Next: what they proved | The action of shuffles is known for this ring. | So for $R_{n,k}$ the analogue of the conjecture was already a theorem. | groups@3,2
 = 1xr3lyf1k | \operatorname{grFrob}(R_{n,k};q)=(\mathrm{rev}_q\circ\omega)\Delta'_{e
 (1.14) Its action of shuffles | It is the same symmetric function as in the conjecture for $SR_n$, up to two standard changes: read the powers of $q$ backwards, and twist by a sign. | $\mathrm{rev}_q$ is the reading backwards, $\omega$ is the twist. | groups@4,2
 = bvzp5o46 | Pawlowski and Rhoades [27] introduced the moduli space X_{n,k} of n -t
@@ -216,7 +218,7 @@ Zabrocki's bigger guess | Take three sets of letters: ordinary $x$, ordinary $y$
 The guess follows | It says how shuffles act on this bigger quotient. | It is a conjecture, not a theorem. | -
 + The guess for the number of dimensions alone would already be a strong statement. It was checked with computers for small $n$ only.
 = 1q47ogg2m | \operatorname{grFrob}\left({\mathbb C}[{\mathbf x_n},\mathbf y_n]\otim
-(1.17) Zabrocki's conjecture | The same formula as (1.9), but without setting $t=0$. | One formula would then cover all three rings. It is still open. | table@3
+(1.17) Zabrocki's conjecture | The same formula as (1.9), but without setting $t=0$. | One formula would then cover all three rings. It was still open on 1 January 2027. | table@3
 = 1csj4a51i | where q tracks x -degree, t tracks y -degree, and z tracks \theta -deg
 Three letters, three degrees | $q$ for the $x$'s, $t$ for the $y$'s, $z$ for the $\theta$'s. | Setting one of these letters to 0 means: no letters of that kind. | -
 = 1cdczyi2w | Observe that (1.17) reduces to (1.9) if the y -variables are set to ze
@@ -241,6 +243,7 @@ First result: the sizes | Theorem 5.3 proves formula (1.10) for all $n$. | At $q
 Second result: a recipe for the harmonic space | Start with the Vandermonde. Apply the operators $d_I$, which bring in $\theta$'s, and ordinary derivatives. This gives every element of $SH_n$. | $SH_n$ has the same size as $SR_n$, but its members are real polynomials and not classes. That is good for computers. | perp@2
 = es9e8m1q | The {\mathfrak S_n} -module structure of SR_n , ungraded or (bi)graded
 What stays open | How shuffles act on $SR_n$ is not known, not even without looking at the degrees. | So conjecture (1.9) is still a conjecture after this paper. | table@3,1
++ Update: this has been answered since. By Murai, Rhoades and Wilson (arXiv 2505.24027, 2025 preprint), shuffles act on $SR_n$ as on ordered set partitions, up to a sign.
 + An example of what is still wanted: the piece with one $\theta$ and one $x$ has dimension 3 for $n=3$. How do the six shuffles act on these three dimensions?
 = cdicc1w | We turn to a description of our methods.
 Now the method | The rest of the introduction describes the way of the proof. | It is worth reading twice, now and at the end. | road@0
@@ -291,6 +294,7 @@ Section 5 | Both main theorems. After the preparation they take only a few pages
 A conjecture on the way | For each $J$ the monomials below the staircase of $J$ should form a basis. The paper proves this for the highest sets $J$. | It has been proved for all $J$ since then, see footnote 7. | under@3:2,3
 = ijc7in11 | We close in Section 6 with some open problems.
 Section 6 | Open problems: how shuffles act, a link with Hessenberg varieties, and other reflection groups. | For the group $\mathrm F_4$ a computer finds a surprise. | faces@F4
++ The first of these problems, how shuffles act, was solved in a 2025 preprint.
 = 1ttwmokg | block 2. Background
 Section 2: background | Nothing new is proved here. The section collects the words and facts that are needed. | First superspace, then ordinary polynomial rings. | letters@x1,t2,x1,t1
 = gjhn7sh | block 2.1. Superspace
@@ -1709,6 +1713,7 @@ Contradiction | The $g$'s are independent modulo the colon ideal, so all numbers
 Everything is ready | Now the main theorem follows in a few lines. | An upper bound, a lower bound, and an identity that says both are equal. | sandwich@3
 = w6ja511a | This proves a conjecture [33, Conj. 6.5] of Sagan and Swanson.
 A conjecture becomes a theorem | It was Conjecture 6.5 of Sagan and Swanson. | The open problem OPAC-031 asks for more: also how shuffles act. | table@4
++ Update: for one set of each kind of letters, a 2025 preprint answers that too. Most cases with more sets of letters are open.
 = 7cy8tzv | The bigraded Hilbert series of SR_n is
 Theorem 5.3: the sizes of $SR_n$ | This is the first main result. | The formula follows. | table@4
 + For $n=3$ it contains the whole table of the picture in one line, for $n=4$ all 75 dimensions.
@@ -2012,7 +2017,8 @@ Why it does not lead to the goal | After swapping and multiplying, a monomial is
 = qjq4q3g | block 6. Conclusion
 Section 6: what is open | A stronger statement about shuffles, a link with geometry, and other groups. | Nothing in this section is needed for the theorems. | faces@F4
 = 6b5mpm40 | The most glaring open problem of our work is to enhance the Hilbert se
-The biggest open question | The sizes are known now. How shuffles act is still a conjecture. | It is conjecture (1.9), which the text calls the Fields Conjecture. | table@3
+The biggest open question | At the time of this paper the sizes were known, but not how shuffles act. | It is conjecture (1.9), which the text calls the Fields Conjecture. | table@3
++ Update: Murai, Rhoades and Wilson (arXiv 2505.24027, 2025 preprint) proved it. They found the action in every degree.
 = 142n2ce1l | One way to achieve this would be to show that the composite linear map
 A possible way | Compare $SR_n$ with the spaces $V_{n,k}$, where the action is known. | If a natural map between them is a bijection, the conjecture follows. | sandwich@3
 + The dimensions agree already. So it would be enough to show that no nonzero element is sent to 0.

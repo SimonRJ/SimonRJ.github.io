@@ -6,7 +6,7 @@ OPAC · Symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 19 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2009-03-16 |
 | Year solved/disproved | unknown (preprint) |
 | Lean 4 in this project | Published Lean formalisation |

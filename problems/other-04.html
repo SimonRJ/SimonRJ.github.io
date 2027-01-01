@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/list.css?v=547fd014e95a">
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
-<script src="/assets/lean/catalog.js?v=0d8d3e5f2b5d" defer></script>
-<script src="/assets/problems.js?v=4a1bfd068842" defer></script>
+<script src="/assets/lean/catalog.js?v=ff976adadbbf" defer></script>
+<script src="/assets/problems.js?v=0588d51a31a0" defer></script>
 <script src="/assets/welcome.js?v=e37e7782b404" defer></script>
 <script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
@@ -46,7 +46,7 @@
 <p>Posed by · Simon Watts (2026)</p>
 <p>Result by Simon Watts (2026)</p>
 <p>For every fixed γ between 0 and 1 the comparison of the two constant terms holds for the block rows of Section 2, outside a vanishing share of the columns. So the share of negative entries of these rows tends to 1 − e^(−γ), and every share below 1 − 1/e (about 63.2%) is reached for all large n. The proof is checked in Lean 4 in this project. It has not been peer reviewed.</p>
-<p>Catalogue review · 2026-12-30</p>
+<p>Catalogue review · 2027-01-01</p>
 <h2 id="question">Question</h2>
 <p>Notation from Watts’ OPAC-038 preprint. For $\mu\vdash n$ write $f_k$ for the number of parts of $\mu$ equal to $k$, $p(n)$ for the number of partitions of $n$, $N_-(\lambda)$ for the number of classes $\mu\vdash n$ with $\chi^\lambda(\mu)\lt0$, $\alpha=\pi/\sqrt6$ and $s=\sqrt n/\alpha$.</p>
 <p>The rows. Fix $0\lt\gamma\lt1$. Section 2 of the paper builds, for each large $n$, one row $\lambda_n=(H_0^{N_0},H_1^{N_1},\ldots,H_L^{N_L},1)$ with $H_0\gt\cdots\gt H_L\gt1$: blocks of equal parts and a final singleton. With $M=\sqrt n$, $T=\log M$, $v=T^{-1/3}$, $N_0$ is the largest power of two not exceeding $\sqrt M/T^5$, each later block has about $v$ times as many parts as all earlier blocks together, the construction stops at the first $L$ with $r=N_0+\cdots+N_L\ge\sqrt{\gamma s}$, and the heights $H_l$ are fixed by an explicit rounding rule so that $|\lambda_n|=n$. Then $r^2/s\to\gamma$.</p>

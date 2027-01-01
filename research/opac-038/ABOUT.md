@@ -6,7 +6,7 @@ OPAC · Characters of Sₙ
 
 | | |
 | --- | --- |
-| Mathematical status | Disproved (reviewed 16 December 2026) |
+| Mathematical status | Disproved (reviewed 1 January 2027) |
 | Year posed (earliest) | 2022-04-22 Sam Hopkins MathOverflow Q420865; OPAC blog 2025-05-02 |
 | Year solved/disproved | 2026-12 Zenodo (preprint) |
 | Lean 4 in this project | Proof published with replay log |

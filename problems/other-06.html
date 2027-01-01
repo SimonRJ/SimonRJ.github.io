@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Other-06 · The Dittert conjecture · Matrices and permanents</title>
-<meta name="description" content="Solved, with a gap in the proof · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors published a proof for all dimensions in 2026. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two…">
+<meta name="description" content="Solved, with a gap in the proof · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors posted a proof for all dimensions in October 2026, which has not been refereed. A check for this library found a gap in one step for n ≥ 5: it…">
 <link rel="canonical" href="https://simonrj.github.io/problems/other-06.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="Other-06 · The Dittert conjecture · Matrices and permanents"><meta property="og:url" content="https://simonrj.github.io/problems/other-06.html">
-<meta property="og:description" content="Solved, with a gap in the proof · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors published a proof for all dimensions in 2026. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two…">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-06 · The Dittert conjecture · Matrices and permanents", "url": "https://simonrj.github.io/problems/other-06.html", "description": "Solved, with a gap in the proof · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors published a proof for all dimensions in 2026. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Solved, with a gap in the proof · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors posted a proof for all dimensions in October 2026, which has not been refereed. A check for this library found a gap in one step for n ≥ 5: it…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Other-06 · The Dittert conjecture · Matrices and permanents", "url": "https://simonrj.github.io/problems/other-06.html", "description": "Solved, with a gap in the proof · Matrices and permanents. The uniform matrix is the unique maximiser. Dai and co-authors posted a proof for all dimensions in October 2026, which has not been refereed. A check for this library found a gap in one step for n ≥ 5: it…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/other-06.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Other-06 · The Dittert conjecture · Matrices and permanents"><meta name="twitter:card" content="summary_large_image">
@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/list.css?v=547fd014e95a">
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
-<script src="/assets/lean/catalog.js?v=0d8d3e5f2b5d" defer></script>
-<script src="/assets/problems.js?v=4a1bfd068842" defer></script>
+<script src="/assets/lean/catalog.js?v=ff976adadbbf" defer></script>
+<script src="/assets/problems.js?v=0588d51a31a0" defer></script>
 <script src="/assets/welcome.js?v=e37e7782b404" defer></script>
 <script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
@@ -45,8 +45,8 @@
 <p>Solved, with a gap in the proof · Lean 4 — <a href="/lean/#other-06">External files</a> · Preprint</p>
 <p>Recorded by · Henry Minc (1983)</p>
 <p>Result by Dai et al. (2026)</p>
-<p>The uniform matrix is the unique maximiser. Dai and co-authors published a proof for all dimensions in 2026. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two zeros, and the lemma it cites does not give one if every best matrix has more zeros. For n = 5 and n = 6 the paper has no second proof. The authors have not confirmed the gap. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case for every dimension by another route. This library has not rebuilt it.</p>
-<p>Catalogue review · 2026-12-31</p>
+<p>The uniform matrix is the unique maximiser. Dai and co-authors posted a proof for all dimensions in October 2026, which has not been refereed. A check for this library found a gap in one step for n ≥ 5: it needs a best matrix with exactly two zeros, and the lemma it cites does not give one if every best matrix has more zeros. For n = 5 and n = 6 the paper has no second proof. The authors have not confirmed the gap. A separate Lean development in Tom Adamczewski’s repository covers both the inequality and its equality case for every dimension by another route. This library has not rebuilt it.</p>
+<p>Catalogue review · 2027-01-01</p>
 <h2 id="question">Question</h2>
 <p>Let $A=(a_{ij})$ be an $n\times n$ matrix of nonnegative real numbers whose entries sum to $n$, where $n\ge2$. Write $r_i$ for its row sums and $c_j$ for its column sums.</p>
 <p>The permanent adds the products obtained by choosing one entry in each row and column. Every permutation contributes with a plus sign. $$\operatorname{per}(A)=\sum_{\sigma\in S_n}\prod_{i=1}^n a_{i,\sigma(i)}.$$</p>

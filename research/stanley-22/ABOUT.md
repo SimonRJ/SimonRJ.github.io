@@ -17,9 +17,9 @@ Stanley’s list · Graph theory
 
 ## Status
 
-The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive. Wang, Zhang and Zhao (2026 preprint) give infinitely many counterexamples. These papers are preprints, not yet peer reviewed.
+The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive. Wang, Zhang and Zhao (2026 preprint) give infinitely many counterexamples. Graphs without claws and without nets (a triangle with one extra edge at each corner) behave better: Prabha and Pattekar (December 2026) report that they are all e-positive, with a complete Lean 4 proof. All these papers are preprints, not yet peer reviewed.
 
-Sources: [arXiv 2607.26364](https://arxiv.org/abs/2607.26364) · [arXiv 2607.21508](https://arxiv.org/abs/2607.21508) · [arXiv 2607.27166](https://arxiv.org/abs/2607.27166) · [arXiv 2612.27462](https://arxiv.org/abs/2612.27462)
+Sources: [arXiv 2607.26364](https://arxiv.org/abs/2607.26364) · [arXiv 2607.21508](https://arxiv.org/abs/2607.21508) · [arXiv 2607.27166](https://arxiv.org/abs/2607.27166) · [arXiv 2612.27462](https://arxiv.org/abs/2612.27462) · [arXiv 2612.37998](https://arxiv.org/abs/2612.37998) · [doi:10.5281/zenodo.25544627](https://doi.org/10.5281/zenodo.25544627)
 
 ## Work in this folder
 

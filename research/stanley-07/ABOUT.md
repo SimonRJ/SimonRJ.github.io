@@ -17,9 +17,9 @@ Stanley’s list · Face numbers
 
 ## Status
 
-Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative. In 2026 an unrefereed preprint by Guyer and Waugh shows what the coefficients count for convex polytopes: paths in a tree.
+Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative. In 2026 an unrefereed preprint by Guyer and Waugh shows what the coefficients count for convex polytopes: paths in a tree. A December 2026 preprint by Gu, Guo, Lin and Liu extends the theorem to the complete cd-index of every Bruhat interval.
 
-Sources: [arxiv.org](https://arxiv.org/abs/math/0410513) · [arXiv 2610.25491](https://arxiv.org/abs/2610.25491)
+Sources: [arxiv.org](https://arxiv.org/abs/math/0410513) · [arXiv 2610.25491](https://arxiv.org/abs/2610.25491) · [arXiv 2612.42299](https://arxiv.org/abs/2612.42299)
 
 ## Work in this folder
 

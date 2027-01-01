@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/list.css?v=547fd014e95a">
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
-<script src="/assets/lean/catalog.js?v=0d8d3e5f2b5d" defer></script>
-<script src="/assets/problems.js?v=4a1bfd068842" defer></script>
+<script src="/assets/lean/catalog.js?v=ff976adadbbf" defer></script>
+<script src="/assets/problems.js?v=0588d51a31a0" defer></script>
 <script src="/assets/welcome.js?v=e37e7782b404" defer></script>
 <script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
@@ -45,14 +45,15 @@
 <p>Open · Lean 4 — <a href="/lean/#other-17">External files</a> · Partial results</p>
 <p>Founding theorem · Frank P. Ramsey (1930)</p>
 <p>How large a complete graph forces a single-colour clique? Exoo’s construction and the upper bound of Angeltveit and McKay leave four possible values for R(5,5). The exponential growth rate of the diagonal numbers also remains open.</p>
-<p>Catalogue review · 2026-12-30</p>
+<p>Catalogue review · 2027-01-01</p>
 <h2 id="question">Question</h2>
 <p>In the complete graph $K_N$ every pair of vertices is joined by an edge. Colour each edge red or blue. A red clique on $s$ vertices has all $\binom{s}{2}$ internal edges red, and similarly for blue.</p>
 <p>The Ramsey number $R(s,t)$ is the least $N$ for which every such colouring contains a red clique on $s$ vertices or a blue clique on $t$ vertices.</p>
 <p>Determine $R(5,5)$. More generally, find the growth of $R(n,n)$ as $n\to\infty$. In particular, does $R(n,n)^{1/n}$ have a limit, and if so what is it?</p>
 <p>A red pentagon with blue diagonals avoids both colours of triangle. On six vertices, pick one vertex. At least three of its five incident edges share a colour, say red. A red edge among the three neighbours completes a red triangle. Otherwise those neighbours form a blue triangle. Hence $R(3,3)=6$.</p>
 <p>Exoo gave a colouring on $42$ vertices avoiding both colours of five-clique. Angeltveit and McKay proved the upper bound by combining linear programming with computer searches. Thus $43\le R(5,5)\le46$.</p>
-<p>A random colouring gives $R(n,n)\ge 2^{n/2}$ for large $n$. In December 2026 several preprints lowered the upper bound in quick succession, among them work by Mack Grenfell. The lowest we have found is in the revised preprint of Chen, Fan and Wang (version 2, 23 December). It reports a computer-assisted proof that $R(n,n)\lt2.9710892^n$ for all sufficiently large $n$. It has not been refereed. The exponential growth rate remains unknown.</p>
+<p>A random colouring gives $R(n,n)\ge 2^{n/2}$ for large $n$. In December 2026 several preprints lowered the upper bound in quick succession, among them work by Mack Grenfell. The lowest we have found is in the revised preprint of Chen, Fan and Wang (version 3, 30 December). It reports a computer-assisted proof that $R(n,n)\lt2.96777^n$ for all sufficiently large $n$. It has not been refereed. The exponential growth rate remains unknown.</p>
+<p>For cliques of four against $t$, Chen’s December 2026 preprint finds the growth up to a constant factor: $R(4,t)$ is of order $t^3/(\log t)^2$.</p>
 <h2>References and resources</h2>
 <p><a href="https://doi.org/10.1112/plms/s2-30.1.264">F. P. Ramsey, On a problem of formal logic, Proceedings of the London Mathematical Society (2) 30 (1930), 264–286.</a></p>
 <p><a href="https://doi.org/10.1002/jgt.70029">R(5, 5) ≤ 46</a> · Vigleik Angeltveit and Brendan D. McKay · Journal of Graph Theory · 2026</p>
@@ -60,6 +61,7 @@
 <p><a href="https://arxiv.org/abs/2612.04894">Chen, Fan and Wang on the diagonal growth rate (preprint)</a></p>
 <p><a href="https://doi.org/10.1002/jgt.3190130113">Exoo · a 42-vertex colouring</a></p>
 <p><a href="https://hexagonmath.org/pdf/2612.03629v1#page=1">Grenfell · a diagonal bound below 3.105 to the power n</a></p>
+<p><a href="https://arxiv.org/abs/2612.25670">Chen: the growth of r(4, t) (December 2026, preprint)</a></p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/other-17-problem.mp4">Problem video</a></p>
 <details><summary>Read the captions</summary><p>0:00 · Put five points in a ring. Join every pair, using red around the edge and blue inside.</p><p>0:07 · Look for a triangle with all three sides the same colour. Neither colour has one.</p><p>0:14 · Now take six points. Pick any one of them and look at its five connections.</p><p>0:20 · At least three must share a colour. Say they are red. Look at their three far ends.</p><p>0:28 · If even one edge between those ends is red, it completes a red triangle.</p><p>0:33 · Otherwise all three edges between them are blue, so they form a blue triangle.</p><p>0:40 · Six points always work. Five can fail. We write this as R(3, 3) = 6.</p><p>0:46 · Now ask for five points with all ten edges the same colour.</p><p>0:52 · The answer lies between 43 and 46. Which is it? How fast does the answer grow for larger groups?</p></details><div class="paper-more"><strong>From the same collection</strong><a href="/problems/other-01.html">Other-01 · How far apart can two Miura-ori folds be?</a><a href="/problems/other-02.html">Other-02 · How many Miura-ori patterns allow exactly 8 flips?</a><a href="/problems/other-03.html">Other-03 · How negative, or how zero, can a row of the character table be?</a></div><a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>

@@ -6,7 +6,7 @@ Other problems · Partially ordered sets
 
 | | |
 | --- | --- |
-| Mathematical status | Proof proposed (reviewed 20 December 2026) |
+| Mathematical status | Proof proposed (reviewed 1 January 2027) |
 | Year posed (earliest) | 1968 |
 | Lean 4 in this project | External source linked with the paper |
 | Introduction | [Problem page](https://simonrj.github.io/problems/other-05.html) · [Film](https://simonrj.github.io/problems/videos/other-05-problem.mp4) |
@@ -17,11 +17,11 @@ Other problems · Partially ordered sets
 
 ## Status
 
-Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee.
+Can one comparison split the possible orders into two groups, each containing at least a third of them? Two December 2026 preprints propose proofs. The second describes exactly when a third is the best possible guarantee. Max Aires (September 2026 preprint) proves a related conjecture of Kahn and Saks: in very wide orders some comparison comes as close to one half as you like.
 
 The NOTT project proves the balanced-pair conclusion assuming Kahn and Saks’s rank-difference log-concavity theorem. The finite certificate uses native_decide. This is a separate development from Aguilera’s proof.
 
-Sources: [doi:10.1007/BF01111312](https://doi.org/10.1007/BF01111312) · [hexagonmath.org](https://hexagonmath.org/2612.02085v2) · [arXiv 2612.27594](https://arxiv.org/abs/2612.27594v1) · [arXiv 2609.30888](https://arxiv.org/abs/2609.30888v2) · [doi:10.5281/zenodo.25307968](https://doi.org/10.5281/zenodo.25307968)
+Sources: [doi:10.1007/BF01111312](https://doi.org/10.1007/BF01111312) · [hexagonmath.org](https://hexagonmath.org/2612.02085v2) · [arXiv 2612.27594](https://arxiv.org/abs/2612.27594v1) · [arXiv 2609.30888](https://arxiv.org/abs/2609.30888v2) · [doi:10.5281/zenodo.25307968](https://doi.org/10.5281/zenodo.25307968) · [arXiv 2609.30895](https://arxiv.org/abs/2609.30895) · [arXiv 2612.29035](https://arxiv.org/abs/2612.29035)
 
 ## Work in this folder
 
