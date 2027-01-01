@@ -140,6 +140,13 @@ K.plane = (() => {
   const chain = (g, p, list, w = 3, k = list.length) => { list.forEach(([r, a, c], i) => { const u = Math.min(1, k - i); if (u <= 0) return; const q = [p[0] + r * u * Math.cos(a), p[1] - r * u * Math.sin(a)]; g.arrow(p, q, c, w); p = q; }); return p; };
   return {cell, dia, axes, bar, chain};
 })();
+// More that most films use. Words: head, the line at the top; low, a line across the picture at height y; pow, a power as plain text.
+// block: a flat block with its middle at (x, y). row: an axis of whole numbers with step d and 0 at x0. curve: a smooth graph in axes.
+Object.assign(K.night, {head: (g, s, a, b, words, o = {}) => K.night.T(g, s, a, b, 320, 28, words, {w: 632, size: 21, ...o}), low: (g, s, a, b, y, words, o = {}) => K.night.T(g, s, a, b, 320, y, words, {w: 632, size: 18.5, ...o}), pow: (r, v = 'z') => r ? r === 1 ? v : v + K.up(r) : '1'});
+Object.assign(K.plane, {
+  block: (g, x, y, w, h, c, k = 1, words = '', size = 16, ink = '#0b1826') => { if (k <= 0) return; g.fade(Math.min(1, k), () => { g.box(x - w / 2 + .7, y - h / 2 + .7, w - 1.4, h - 1.4, c, K.night.tint(c, .35), Math.min(5, Math.abs(h) * .18), Math.min(1.5, Math.abs(h) * .06)); if (words !== '') g.text(x, y + 1, words, size, ink, 'center', 700); }); },
+  row: (g, y, lo, hi, {d = 34, x0 = 320, k = 1, every = 1, c = () => K.night.SOFT, size = 16, name = K.minus} = {}) => g.fade(k, () => { g.line([[x0 + lo * d - d * .7, y + 1], [x0 + hi * d + d * .7, y + 1]], K.night.NIL, 2.2); for (let r = lo; r <= hi; r++) if (typeof every === 'function' ? every(r) : r % every === 0) g.text(x0 + r * d, y + 17, name(r), size, c(r), 'center', 600); }),
+});
 /* ---------- real things in space: the standard since 1 January 2027, for films where a solid thing helps to see the point. Used as K.real.
    Everything stands on a ground seen through a camera o: {cx, cy, turn, tilt, U, V: U, E}. E: how far away the camera is, in units (28 to 40).
    One lamp at the upper left lights it all, so every shadow falls to the right and away from us. ---------- */
