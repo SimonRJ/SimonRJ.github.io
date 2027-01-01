@@ -7639,8 +7639,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "partial",
 "label": "Partial",
-"explain": "Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order structure of the interval. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.",
-"reviewed": "2026-12-30",
+"explain": "Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order structure of the interval. Two further 2026 preprints prove parts of the same question for the related R-polynomials. None of these 2026 preprints is peer reviewed. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -7653,7 +7653,9 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/1811.08184",
 "https://arxiv.org/abs/2612.10756",
-"https://arxiv.org/abs/2601.07793"
+"https://arxiv.org/abs/2601.07793",
+"https://arxiv.org/abs/2606.11776",
+"https://arxiv.org/abs/2611.22528"
 ],
 "page": "/problems/stanley-16.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
@@ -7722,7 +7724,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-16-problem.jpg",
 "long": {
 "id": "stanley-16-problem",
-"src": "/assets/long/stanley-16-problem.js?v=9179602d0b05",
+"src": "/assets/long/stanley-16-problem.js?v=fecb35268be8",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7733,7 +7735,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "stanley-16-partial",
-"src": "/assets/long/stanley-16-partial.js?v=21db9e145274",
+"src": "/assets/long/stanley-16-partial.js?v=feb04560d67b",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

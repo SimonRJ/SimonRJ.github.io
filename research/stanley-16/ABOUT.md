@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Year posed (earliest) | 1999 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-16.html) · [Film](https://simonrj.github.io/problems/videos/stanley-16-problem.mp4) |
@@ -15,9 +15,9 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order structure of the interval. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.
+Leonardo Patimo gave a counting rule for the coefficient of q in finite simply laced Weyl groups. A December 2026 preprint by Gao, Gui, Zeng and Zhang reports that the polynomials depend only on the order structure of the interval. Two further 2026 preprints prove parts of the same question for the related R-polynomials. None of these 2026 preprints is peer reviewed. A direct rule covering every coefficient in all finite and affine Weyl groups remains open.
 
-Sources: [arXiv 1811.08184](https://arxiv.org/abs/1811.08184) · [arXiv 2612.10756](https://arxiv.org/abs/2612.10756) · [arXiv 2601.07793](https://arxiv.org/abs/2601.07793)
+Sources: [arXiv 1811.08184](https://arxiv.org/abs/1811.08184) · [arXiv 2612.10756](https://arxiv.org/abs/2612.10756) · [arXiv 2601.07793](https://arxiv.org/abs/2601.07793) · [arXiv 2606.11776](https://arxiv.org/abs/2606.11776) · [arXiv 2611.22528](https://arxiv.org/abs/2611.22528)
 
 ## Work in this folder
 
