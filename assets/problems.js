@@ -7329,7 +7329,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-13-problem.jpg",
 "long": {
 "id": "stanley-13-problem",
-"src": "/assets/long/stanley-13-problem.js?v=4dc16564e4ce",
+"src": "/assets/long/stanley-13-problem.js?v=b82b7e89bd6f",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7465,7 +7465,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-14-problem.jpg",
 "long": {
 "id": "stanley-14-problem",
-"src": "/assets/long/stanley-14-problem.js?v=4911eddcdbe4",
+"src": "/assets/long/stanley-14-problem.js?v=60901b5adc0f",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7515,7 +7515,7 @@ window.PROBLEMS = [
 "status": "solved",
 "label": "Solved",
 "explain": "Ben Elias and Geordie Williamson proved nonnegativity for every Coxeter group using the Hodge theory of Soergel bimodules.",
-"reviewed": "2026-12-16",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -7590,7 +7590,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-15-problem.jpg",
 "long": {
 "id": "stanley-15-problem",
-"src": "/assets/long/stanley-15-problem.js?v=766f5a259131",
+"src": "/assets/long/stanley-15-problem.js?v=42f6f8feb2c3",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7603,7 +7603,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-15-solution.jpg",
 "long": {
 "id": "stanley-15-solution",
-"src": "/assets/long/stanley-15-solution.js?v=2d0ce574a54b",
+"src": "/assets/long/stanley-15-solution.js?v=9f2d334084e9",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

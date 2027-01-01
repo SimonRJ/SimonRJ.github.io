@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1979 |
 | Year solved/disproved | 2012-12-04 (preprint) · 2014 (journal) |
 | Lean 4 in this project | Planned |

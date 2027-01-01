@@ -23,6 +23,10 @@ const L = film('stanley-15-problem'), idx = w => [...w].map(c => 'st'.indexOf(c)
 {
   const W = [world(line(3)), world(line(4)), world(line(3, [-2, 0], one)), world(line(3, phi, phi))]; ok.deepEqual(W.map(w => w.all.length), [24, 120, 48, 120]);
   W.forEach((w, i) => { const B = recipe(w), P = B.flatMap(m => [...m.values()]); ok.ok(P.every(p => p.every(v => v >= 0 && Number.isInteger(v)))); ok.ok(P.some(p => S(p) === S(L.EXAMPLES[i][1])), L.EXAMPLES[i][0]); B.forEach((m, y) => m.forEach((p, x) => ok.ok(x === y ? S(p) === '[1]' : 2 * (p.length - 1) <= w.len[y] - w.len[x] - 1))); });
+  // The spheres: as many rooms as the group has elements, and as many rooms of each length; the drawn mirrors are exactly those of the group.
+  [['cube', 2, 9], ['ico', 3, 15]].forEach(([k, i, m]) => { const count = l => l.reduce((o, v) => { o[v] = (o[v] || 0) + 1; return o; }, {}); ok.equal(L.MIRRORS[k].length, m); ok.deepEqual(count(J(L.ROOMS[k])), count(W[i].len)); });
+  // The solid for four things: 36 edges, each one exchange of neighbours.
+  ok.equal(L.EDGES4.length, 36); for (const [a, b] of J(L.EDGES4)) { const d = [0, 1, 2, 3].filter(i => a[i] !== b[i]); ok.ok(d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]); }
   ok.equal(L.EDGES, 30); for (const m of [4, 5]) { let a = 0; for (let i = 0; i < 2 * m; i++) a += 180 / m; ok.equal(a, 360); }
 }
 {
@@ -33,6 +37,9 @@ const L = film('stanley-15-problem'), idx = w => [...w].map(c => 'st'.indexOf(c)
   for (const z of [0, .5, 1, 2, 3]) { ok.equal(step(step({cc: 1}, [0, 1], 1, z), [0, 1], 1, z).dd, F.good(z)); ok.equal(step(step({cc: 1}, [0, 0], 1, z), [0, 0], 1, z).dd || 0, F.bad(z)); ok.ok(F.good(z) > 0); }
   // The numbers on the middle floor: (u, L cc) must be the same as (L u, cc), and d·d gives 0 or, moved to the left, -k.
   const M = J(F.MID), pair = (a, b) => sum(Object.keys(a).flatMap(x => Object.keys(b).map(y => a[x] * b[y] * M[x][y]))); for (const w of ['cd', 'dc']) ok.equal(pair({[w]: 1}, J(F.UP.cc)), F.UP[w].dd); ok.equal(M.dc.dc, -1); ok.equal(pair(J(F.PRIM), J(F.PRIM)), F.SECOND); ok.equal(F.SECOND, -3);
+  for (const [x, y] of [[.3, .9], [-.7, .2], [1, -1]]) { ok.ok(Math.abs(F.SYM(x, y) + F.ANTI(x, y) - F.F3(x, y)) < 1e-12); ok.ok(Math.abs(F.SYM(x, y) - F.SYM(y, x)) < 1e-12); ok.ok(Math.abs(F.ANTI(x, y) + F.ANTI(y, x)) < 1e-12); }
+  // T on the two-dimensional module: the inverse used for the bar map.
+  for (const q of [.5, 1, 3]) { const T = [[0, q], [1, q - 1]], I = [[(1 - q) / q, 1], [1 / q, 0]], m = (A, B) => A.map(r => B[0].map((_, j) => r[0] * B[0][j] + r[1] * B[1][j])); m(T, I).flat().forEach((v, i) => ok.ok(Math.abs(v - [1, 0, 0, 1][i]) < 1e-12)); I.flat().forEach((v, i) => ok.ok(Math.abs(v - (T.flat()[i] / q + [1, 0, 0, 1][i] * (1 / q - 1))) < 1e-12)); }
   ok.ok(Math.abs(2 * Math.cos(Math.PI / 3) - 1) < 1e-12); const N = [[5, 1, 2], [1, 4, 1], [2, 1, 6]]; ok.ok(N[0][0] > 0 && 5 * 4 - 1 > 0 && 5 * 23 - 1 * 4 + 2 * (1 - 8) > 0);
 }
 };
