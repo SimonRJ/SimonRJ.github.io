@@ -124,6 +124,21 @@ K.night = (() => {
   const film = scenes => scenes.map(([d, n, f], i, all) => [d, n, i < all.length - 1 ? (g, s) => g.fade(Math.min(1, (d - s) / .4), () => f(g, s)) : f]);
   return {UP, LOW, NIL, INK, SOFT, DIM, DEEP, SUN, HOT, VIO, SKY, RGB, kind, col, up, low, nil, lerp, wave, num, tint, blend, T, orb, beam, pic, put, coin, seen, block, blocks, shade, sheet, curveOf, lying, table, signPic, film, dice};
 })();
+/* ---------- flat pictures on the dark stage: diagrams, charts and arrows whose lengths must be compared. Used as K.plane. ---------- */
+K.plane = (() => {
+  const {tint, blend, INK, SOFT, DIM, NIL} = K.night, {span} = K;
+  // One flat square with its top left corner at (x, y).
+  const cell = (g, x, y, z, c, k = 1, words = '', size = z * .5, ink = '#0b1826') => { if (k <= 0) return; g.fade(Math.min(1, k), () => { g.box(x + .8, y + .8, z - 1.6, z - 1.6, c, tint(c, .35), Math.min(5, z * .16), Math.min(1.6, z * .06)); if (words !== '') g.text(x + z / 2, y + z / 2 + 1, words, size, ink, 'center', 700); }); };
+  // The diagram of a partition: row i has m[i] squares. look(row, column) gives a colour, or [colour, strength, shift right, shift down].
+  const dia = (g, m, x, y, z, look) => m.forEach((w, r) => span(w).forEach(j => { const l = typeof look === 'function' ? look(r, j) : look, [c, k = 1, a = 0, b = 0] = Array.isArray(l) ? l : [l]; cell(g, x + j * z + a, y + r * z + b, z, c, k); }));
+  // Two axes: from X0 to X1 along the bottom Y0, and up to Y1. xs, ys: [place on the stage, words].
+  const axes = (g, X0, X1, Y0, Y1, xs = [], ys = [], size = 17) => { g.line([[X0, Y0], [X1, Y0]], NIL, 2.4); g.line([[X0, Y0], [X0, Y1]], NIL, 2.4); xs.forEach(([x, w]) => g.text(x, Y0 + 18, w, size, SOFT, 'center', 600)); ys.forEach(([y, w]) => g.text(X0 - 8, y, w, size, SOFT, 'right', 600)); };
+  // A flat bar that stands on the line y and has height h (it hangs down if h < 0).
+  const bar = (g, x, y, w, h, c, k = 1) => { if (k <= 0 || Math.abs(h) < .3) return; g.fade(Math.min(1, k), () => { const a = h > 0 ? y - h : y, b = Math.abs(h), q = g.c.createLinearGradient(0, a, 0, a + b); q.addColorStop(0, c); q.addColorStop(1, tint(c, -.34)); g.c.fillStyle = q; g.c.fillRect(x, a, w, b); }); };
+  // Arrows put one after another. List: [length, angle, colour]. Gives the end point.
+  const chain = (g, p, list, w = 3, k = list.length) => { list.forEach(([r, a, c], i) => { const u = Math.min(1, k - i); if (u <= 0) return; const q = [p[0] + r * u * Math.cos(a), p[1] - r * u * Math.sin(a)]; g.arrow(p, q, c, w); p = q; }); return p; };
+  return {cell, dia, axes, bar, chain};
+})();
 /* ---------- real things in space: the standard since 1 January 2027, for films where a solid thing helps to see the point. Used as K.real.
    Everything stands on a ground seen through a camera o: {cx, cy, turn, tilt, U, V: U, E}. E: how far away the camera is, in units (28 to 40).
    One lamp at the upper left lights it all, so every shadow falls to the right and away from us. ---------- */

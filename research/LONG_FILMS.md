@@ -58,6 +58,17 @@ Simon saw the turned queens on the wooden board in `ss-06-problem.js` and wrote:
 - The colours stay those of `K.night`. Notes, arrows and `beam` go on top as before.
 - Turn the camera slowly. Keep a frame under about 30 ms: many small things are drawn once and kept (`pic`).
 
+## The standard since 1 January 2027: no gaps, no stories, flat where flat is clearer
+
+Simon: “Not EVERYTHING has to be in 3d. Only where it makes it far better to visually understand it. If a 2d animation far exceeds a 3d visual then use that. The viewer will be able to follow along with the problems and solution and maths completely without any large conceptual gaps from one part to the next. Don't use anecdotes though, only the real maths.”
+
+1. **Every step follows from the one before.** Read the film's notes in order, as a viewer who sees the topic for the first time. For each scene ask: which question does it answer, and has the film already raised it? Is every word, letter and colour on the screen explained by now? Could the viewer say *why* the conclusion holds, not only that it does? If not, a step is missing: add it, on the running example, with its real numbers.
+2. **One running example from start to finish** where possible. When the example changes, say so and say why.
+3. **Say where we are.** A proof with several steps names them at the start and shows at each step which one it is and what it will be used for.
+4. **Only the real mathematics.** No stories, no everyday comparisons in place of a definition (no rain for random points, no flood for level sets, no fence, price or mountain for an integrand). Name the real object and write its formula. A name and a year for a theorem or a question are fine; biography and uses elsewhere are not.
+5. **Flat or solid?** Graphs, points in a plane, arrows that add up, tables, networks, partitions as diagrams and anything whose lengths are to be compared are flat. Solid is for things whose height or depth carries the meaning: a height function on a grid, a surface over a region, layers. Ask of every solid picture: would the flat one be read faster? Then draw it flat.
+6. A film that needs more time for a missing step gets it: put its longest time into `LONGER` in `check_long.py`.
+
 ## The standard since 24 December 2026: show it happening
 
 Simon compared the films and found most of them far below OPAC-001: a simple picture on the left, boxes of text on the right, scene after scene. He was right. **Every film is being rebuilt.**
