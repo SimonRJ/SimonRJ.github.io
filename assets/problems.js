@@ -6414,8 +6414,8 @@ window.PROBLEMS = [
 "topic": "Face numbers",
 "status": "solved",
 "label": "Solved",
-"explain": "Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative.",
-"reviewed": "2026-12-16",
+"explain": "Karu proved that every coefficient of the cd-index of a Gorenstein* poset is nonnegative. In 2026 an unrefereed preprint by Guyer and Waugh shows what the coefficients count for convex polytopes: paths in a tree.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -6426,7 +6426,8 @@ window.PROBLEMS = [
 "url": "https://doi.org/10.1112/S0010437X06001928"
 },
 "sources": [
-"https://arxiv.org/abs/math/0410513"
+"https://arxiv.org/abs/math/0410513",
+"https://arxiv.org/abs/2610.25491"
 ],
 "page": "/problems/stanley-07.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=9",
@@ -6448,6 +6449,10 @@ window.PROBLEMS = [
 {
 "title": "Journal article (DOI)",
 "href": "https://doi.org/10.1112/S0010437X06001928"
+},
+{
+"title": "Guyer and Waugh: what the numbers count for polytopes (2026, preprint)",
+"href": "https://arxiv.org/abs/2610.25491"
 }
 ],
 "kind": "paper"
@@ -6490,7 +6495,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-07-problem.jpg",
 "long": {
 "id": "stanley-07-problem",
-"src": "/assets/long/stanley-07-problem.js?v=9e19033c1b46",
+"src": "/assets/long/stanley-07-problem.js?v=790a8f5ac3d2",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -6503,7 +6508,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-07-solution.jpg",
 "long": {
 "id": "stanley-07-solution",
-"src": "/assets/long/stanley-07-solution.js?v=ee8521590f77",
+"src": "/assets/long/stanley-07-solution.js?v=56c7462b32af",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
