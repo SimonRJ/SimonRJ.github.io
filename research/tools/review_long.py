@@ -8,8 +8,10 @@ For every scene it measures, in a real browser:
   side   the notes stand one under another in one column beside the picture
 The pass line is set by the approved model, OPAC-001: the drawing moves in at least 35% of the time, at least 37% of the
 scenes point at something, no more than one scene is bare, no more than a quarter of the scenes use the side column.
-New films should do clearly better than that: 50% movement, and something pointed at in three scenes out of four."""
-import argparse, functools, json, sys, threading
+New films should do clearly better than that: 50% movement.
+Films on the dark stage don't use rings, pulsing frames, balls or marbles at all (Simon, 1 January 2027): they distract. A film that does, fails.
+They show what matters by its colour, by an arrow from the note, or by the movement of the thing itself. So "point" is only reported for them."""
+import argparse, functools, json, re, sys, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -26,10 +28,11 @@ JS = """async ([id, step]) => {
   out.push({t: T, move: moved / Math.max(1, n), point: point > 0, ink, side: looks > 0 && side / looks > .5}); }
  return out; }"""
 
-def judge(sc):
+def judge(sc, film=''):
+    code = (ROOT/f'assets/long/{film}.js').read_text() if film else ''; night = 'night: true' in code; rings = len(re.findall(r'(?<![\w])(?:halo|glow|marbles|ball\.draw)\(', code)) if night else 0
     n = len(sc); t = sum(q['t'] for q in sc); move = sum(q['move']*q['t'] for q in sc)/t; point = sum(q['point'] for q in sc)/n
     bare = sum(q['ink'] < .012 for q in sc); side = sum(q['side'] for q in sc)
-    why = [w for w, bad in [(f'moves only {move:.0%}', move < .35), (f'points in {point:.0%} of scenes', point < .37), (f'{bare} text-only scenes', bare > 1), (f'{side} of {n} scenes use the side column', side > n/4)] if bad]
+    why = [w for w, bad in [(f'moves only {move:.0%}', move < .35), (f'points in {point:.0%} of scenes', point < .37 and not night), (f'{rings} rings, frames or balls', rings > 0), (f'{bare} text-only scenes', bare > 1), (f'{side} of {n} scenes use the side column', side > n/4)] if bad]
     return dict(move=round(move, 2), point=round(point, 2), bare=bare, side=side, scenes=n, why=why)
 
 def watch(films, step=.5):
@@ -42,14 +45,14 @@ def watch(films, step=.5):
         b = pw.chromium.launch()
         for film in films:
             page = b.new_page(viewport={'width': 640, 'height': 700}); page.goto(base+'404.html'); page.set_content(html); page.wait_for_function('window.longFilms'); page.add_script_tag(url=base+f'assets/long/{film}.js')
-            sc = page.evaluate(JS, [film, step]); page.close(); yield film, sc, judge(sc)
+            sc = page.evaluate(JS, [film, step]); page.close(); yield film, sc, judge(sc, film)
         b.close()
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('films', nargs='*'); ap.add_argument('--json'); ap.add_argument('--scenes', action='store_true'); a = ap.parse_args()
     films = a.films or sorted(f.stem for f in (ROOT/'assets/long').glob('*.js') if f.stem != 'kit'); all_, bad = {}, 0
     for film, sc, r in watch(films):
-        all_[film] = r; bad += bool(r['why']); print(film, 'PASSES' if not r['why'] else 'FAILS', f"move {r['move']:.0%} point {r['point']:.0%} bare {r['bare']} side {r['side']}/{r['scenes']}", flush=True)
+        all_[film] = r; bad += bool(r['why']); print(film, 'PASSES' if not r['why'] else 'FAILS', f"move {r['move']:.0%} point {r['point']:.0%} bare {r['bare']} side {r['side']}/{r['scenes']}" + ''.join('  ' + w for w in r['why']), flush=True)
         if a.scenes: [print(f"   {i+1:2} move {q['move']:.0%} point {'yes' if q['point'] else 'NO'} ink {q['ink']:.2f}{' SIDE' if q['side'] else ''}") for i, q in enumerate(sc)]
     if a.json: Path(a.json).write_text(json.dumps(all_, indent=1)+'\n')
     sys.exit(bad > 0)
