@@ -38,6 +38,21 @@ Simon saw the two new films of Other-20 and made them the standard for every vid
 
 The rules below still hold.
 
+## Real things in 3D: part of the standard since 1 January 2027
+
+Simon saw the turned queens on the wooden board in `ss-06-problem.js` and wrote: “Make this the new standard. Use 3d realistic where it makes sense if it visually enhances the understanding of the problem or solution for the viewer.”
+
+- **Use it when the thing could be real and its solidity says something:** pieces on a board, a number built from bricks, heights to compare, things in layers, a clock, balls, counters. Counting, stacking, hiding, turning and fitting together all gain from it.
+- **Don't use it when it hides the point.** Formulas, graphs of a function, networks with many dots, tables with thousands of entries and pictures too small to see a shape stay flat or glowing. If a solid thing covers something that the viewer must see, turn the camera, make it glass, or draw it flat.
+- **The tools are in `K.real`** in `assets/long/kit.js`; don't draw your own. One lamp at the upper left lights everything, so all shadows fall to the right.
+  - `see(x, y, h, o)`: a point in space; `o = {cx, cy, turn, tilt, U, V, E}` with `V = U` and `E` the distance of the camera. It gives `[x, y, nearness, size factor]`.
+  - `turned(name, outline, {teeth, size})`: a piece turned on a lathe; it has `draw`, `shadow` and `mirror`. Ready made: `ball`, `counter`. The queen is in `ss-06-problem.js`.
+  - `board` (chessboard), `slab` (table with a wooden frame), `square` and `plank` (wood on a patch).
+  - `bricks(g, o, list)` with `[x, y, w, d, from height, to height, colour, strength]`, and `rows(partition, x, y, colour)` for the shape of a partition.
+  - `clock(g, o, x, y, R, hours, hand, {lit})`, `clockAt`, `flat` (words lying on a surface), `ring`.
+- The colours stay those of `K.night`. Notes, arrows, `g.halo` and `beam` go on top as before.
+- Turn the camera slowly. Keep a frame under about 30 ms: many small things are drawn once and kept (`pic`).
+
 ## The standard since 24 December 2026: show it happening
 
 Simon compared the films and found most of them far below OPAC-001: a simple picture on the left, boxes of text on the right, scene after scene. He was right. **Every film is being rebuilt.**
