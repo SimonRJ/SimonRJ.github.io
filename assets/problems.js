@@ -7378,8 +7378,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "solved",
 "label": "Solved",
-"explain": "Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07).",
-"reviewed": "2026-12-16",
+"explain": "Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07). A preprint of December 2026 by Jiang, Jing and Liu gives a counting rule for the weights in the case of vertical strips.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -7391,7 +7391,8 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/pdf/math/0409538#page=24",
-"https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf"
+"https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf",
+"https://arxiv.org/abs/2612.32112"
 ],
 "page": "/problems/stanley-14.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=18",
@@ -7417,6 +7418,10 @@ window.PROBLEMS = [
 {
 "title": "Assaf · Dual equivalence graphs and LLT polynomials",
 "href": "https://arxiv.org/abs/1005.3759"
+},
+{
+"title": "Jiang, Jing and Liu · a counting rule for vertical strips (2026 preprint)",
+"href": "https://arxiv.org/abs/2612.32112"
 }
 ],
 "kind": "paper"
@@ -7460,7 +7465,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-14-problem.jpg",
 "long": {
 "id": "stanley-14-problem",
-"src": "/assets/long/stanley-14-problem.js?v=4ac7f4cc02bf",
+"src": "/assets/long/stanley-14-problem.js?v=4911eddcdbe4",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7473,7 +7478,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-14-solution.jpg",
 "long": {
 "id": "stanley-14-solution",
-"src": "/assets/long/stanley-14-solution.js?v=893387b7b6f3",
+"src": "/assets/long/stanley-14-solution.js?v=58d151c38650",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

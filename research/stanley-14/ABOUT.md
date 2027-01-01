@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1997/1999 |
 | Year solved/disproved | 2006-07 GH; Assaf 2010 (preprint) |
 | Lean 4 in this project | Planned |
@@ -17,9 +17,9 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07).
+Assaf gave a combinatorial proof of LLT symmetry (2010); Haglund, Haiman and Loehr had earlier used the symmetry. Grojnowski and Haiman proved Schur positivity for all LLT polynomials (unpublished, 2006/07). A preprint of December 2026 by Jiang, Jing and Liu gives a counting rule for the weights in the case of vertical strips.
 
-Sources: [arxiv.org](https://arxiv.org/pdf/math/0409538#page=24) · [math.berkeley.edu](https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf)
+Sources: [arxiv.org](https://arxiv.org/pdf/math/0409538#page=24) · [math.berkeley.edu](https://math.berkeley.edu/~mhaiman/ftp/llt-positivity/new-version.pdf) · [arXiv 2612.32112](https://arxiv.org/abs/2612.32112)
 
 ## Work in this folder
 
