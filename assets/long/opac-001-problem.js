@@ -1,157 +1,90 @@
 longFilms.add('opac-001-problem', K => {
-const {mod, minus, span, sum, partitions, C, go, mix, on, spot, centred, shape, card, chip, bars, years, HUES} = K;
-const rank = p => p[0] - p.length, hour = (p, m = 5) => mod(rank(p), m), NINE = partitions(9), FOUR = partitions(4);
-const plain = p => p.join('+'), P = span(25).map(n => partitions(n).length), YEARS = ['1919', '1944', '1954', '2019'];
-// One circle at size 9 and the circle at size 5, both from the rule in the paper that answers the question.
-const RING = [[7, 2], [8, 1], [6, 1, 1, 1], [3, 2, 2, 1, 1], [4, 2, 1, 1, 1]], SEVEN = [[3, 1, 1], [3, 2], [4, 1], [1, 1, 1, 1, 1], [5], [2, 1, 1, 1], [2, 2, 1]];
-function dial(g, cx, cy, r, m, hand, lit = () => 0, size = 17) {
-  g.disc(cx, cy, r, C.paper, C.line, 2.4); if (hand !== null) { g.line([[cx, cy], spot(cx, cy, r - size * 1.5, hand, m)], C.rust, size / 4); g.disc(cx, cy, size / 4, C.deep); }
-  span(m).forEach(h => { const l = lit(h); g.disc(...spot(cx, cy, r, h, m), size, l ? C.deep : C.paper, l ? C.deep : C.line); g.text(...spot(cx, cy, r, h, m), h, size * 1.05, l ? '#fff' : C.ink); });
-}
-const grid = k => [50 + k % 10 * 60, 104 + Math.floor(k / 10) * 82], CORNER = [[320, 48], [556, 152], [478, 352], [162, 352], [84, 152]];
-const home = (() => { const seen = [0, 0, 0, 0, 0]; return NINE.map(p => { const h = hour(p), n = seen[h]++; return [CORNER[h][0] + (n % 3 - 1) * 54, CORNER[h][1] + (Math.floor(n / 3) - .5) * 48]; }); })();
-const wheel = (g, cx, cy, r, list, z, k = () => 1, look = () => 0) => list.forEach((p, i) => g.fade(k(i), () => centred(g, p, ...spot(cx, cy, r, i, list.length), z, look(i) ? C.gold : C.mint, look(i) ? C.brown : C.teal)));
-const A0 = NINE.filter(p => hour(p) === 0), A1 = NINE.filter(p => hour(p) === 1);
-const PAIRINGS = [[0, 1, 2, 3, 4, 5], [2, 0, 1, 5, 3, 4], [5, 3, 4, 0, 2, 1], [1, 4, 0, 2, 5, 3], [3, 5, 2, 4, 1, 0]];
-return {name: 'Ranks on a clock: the problem', poster: 131, logic: {P, rank, hour, NINE, FOUR, RING, SEVEN, A0, A1}, scenes: [
-  /* 1 */ [14, 'Splitting a number', (g, s) => {
-    g.say(on(s, .3), 320, 50, 'How many ways can you split 4 into whole numbers?', {w: 520, size: 23, tone: 'big'});
-    FOUR.forEach((p, i) => { const x = 82 + i * 119, k = go(s, 2 + i * 1.5, 2.6 + i * 1.5); g.fade(k, () => centred(g, p, x, 180, 25, ...HUES[s > 9.8 ? 0 : i === Math.floor((s - 2) / 1.5) ? 1 : 0])); g.say(k, x, 268, '$' + plain(p) + '$', {tone: 'bare', size: 18.5}); });
-    g.say(on(s, 9.8), 320, 352, '**Five ways.** The order doesn’t matter, so $3+1$ and $1+3$ count once.', {w: 440, size: 20});
+const {sum, span, mod, go, mix, on, minus, partitions} = K, {UP, LOW, NIL, INK, SOFT, DIM, SUN, HOT, VIO, SKY, wave, num, blend, T, beam, coin, film} = K.night, {cell, dia, axes, bar} = K.plane;
+const pi = Math.PI, GOLD = '#ffc65c', GREEN = '#35dcb4', AIR = '#6fc3ff', WHITE = '#ffffff', DARK = '#0b1826', HUE = [GOLD, GREEN, AIR, VIO, HOT, '#ff9d5c', '#b7d86a'];
+const rank = p => p[0] - p.length, hour = (p, m = 5) => mod(rank(p), m), flip = p => span(p[0]).map(i => p.filter(v => v > i).length), name = p => p.join('+');
+/* ---- the numbers of the film ---- */
+const P = (() => { const p = [1, ...Array(99).fill(0)]; for (let k = 1; k < 100; k++) for (let i = k; i < 100; i++) p[i] += p[i - k]; return p; })();
+const FOUR = partitions(4), NINE = partitions(9), BIN = span(5).map(h => NINE.filter(p => hour(p) === h)), FIVE = partitions(5), SIX = partitions(6);
+const PER = [8, 9, 10, 11, 12, 13, 14].map(n => [n, span(5).map(h => partitions(n).filter(p => hour(p) === h).length)]), RANKS = span(17).map(i => NINE.filter(p => rank(p) === i - 8).length);
+// One circle of five for size 9 and a second one. And both joined to one circle of ten.
+const RING = [[7, 2], [8, 1], [6, 1, 1, 1], [3, 2, 2, 1, 1], [4, 2, 1, 1, 1]], RING2 = [[6, 3], [5, 1, 1, 1, 1], [2, 2, 2, 1, 1, 1], [2, 2, 2, 2, 1], [5, 4]], SEVEN = [[3, 1, 1], [3, 2], [4, 1], [1, 1, 1, 1, 1], [5], [2, 1, 1, 1], [2, 2, 1]];
+const CIRCLES = ['72 81 6111 32211 42111', '63 51111 222111 22221 54', '333 441 321111 621 3222', '4221 3111111 111111111 33111 3321', '4311 432 522 9 711', '2211111 5211 531 411111 21111111'].map(c => c.split(' ').map(w => [...w].map(Number)));
+const ORDERS = [[0, 1, 2, 3, 4, 5], [2, 0, 4, 1, 5, 3], [5, 3, 1, 4, 0, 2], [1, 4, 0, 5, 2, 3], [3, 5, 2, 0, 1, 4]];
+/* ---- drawing. Each hour has its own colour in both films. ---- */
+const line = (g, s, a, b, words, o = {}) => T(g, s, a, b, 320, 28, words, {w: 626, size: 21, ...o}), mid = (g, p, x, y, z, c, k = 1) => dia(g, p, x - p[0] * z / 2, y - p.length * z / 2, z, [c, k]), spot = (cx, cy, r, h, m) => [cx + r * Math.sin(2 * pi * h / m), cy - r * Math.cos(2 * pi * h / m)];
+const arc = (g, cx, cy, r, h, m, gap, k, c, w = 3) => { if (k <= .04) return; const a = 2 * pi * h / m + gap, b = 2 * pi * (h + 1) / m - gap, n = 20, q = span(n + 1).map(i => { const t = mix(a, a + (b - a) * k, i / n); return [cx + r * Math.sin(t), cy - r * Math.cos(t)]; }); g.line(q.slice(0, -1), c, w); g.arrow(q[n - 3], q[n], c, w); };
+const dial = (g, cx, cy, r, m, k = 1, size = 13) => g.fade(k, () => { g.disc(cx, cy, r, null, DIM, 1.8); span(m).forEach(h => { const p = spot(cx, cy, r, h, m); g.disc(...p, size, '#16283b', HUE[h], 2); g.text(...p, h, size * 1.3, HUE[h], 'center', 700); }); });
+const five = (g, cx, cy, R, z, p, k, a, w = 2.8) => g.fade(k, () => { p.forEach((q, h) => mid(g, q, ...spot(cx, cy, R, h, 5), z, HUE[h])); span(5).forEach(h => arc(g, cx, cy, R * .62, h, 5, .22, Math.max(0, Math.min(1, a - h)), SUN, w)); });
+return {name: 'Ranks modulo 5: the problem', night: true, poster: 226, logic: {P, rank, hour, flip, FOUR, NINE, BIN, FIVE, SIX, PER, RANKS, RING, RING2, CIRCLES, SEVEN, ORDERS}, scenes: film([
+  /* 1 */ [21, 'Partitions', (g, s) => {
+    const X = [30, 180, 298, 404, 528], z = 30; FOUR.forEach((p, i) => { const a = .8 + i * 1.9, prev = FOUR[Math.max(0, i - 1)], cells = q => q.flatMap((v, r) => span(v).map(j => [r, j])); const A = cells(prev), B = cells(p), k = go(s, a, a + 1.5); if (s > a) B.forEach(([r, j], q) => { const [u, v] = A[q], x0 = X[Math.max(0, i - 1)]; cell(g, mix(x0 + v * z, X[i] + j * z, k), mix(104 + u * z, 104 + r * z, k), z, GREEN); }); g.fade(go(s, a + 1.4, a + 1.8), () => g.text(X[i] + p[0] * z / 2, 262, name(p), 20, SUN, 'center', 700)); });
+    line(g, s, .3, undefined, 'A **partition** of $4$ writes it as a sum, largest number first.'); T(g, s, 10, undefined, 320, 308, '$\\lambda=(2,1,1),\\qquad \\lambda\\vdash 4$', {w: 500, size: 23, tone: 'blue'}); T(g, s, 12.4, undefined, 320, 352, 'Each row of squares is one part. The order does not count.', {w: 626, size: 18.5}); T(g, s, 15.4, undefined, 320, 397, 'There are five of them: $\\ p(4)=5$.', {w: 500, size: 21, tone: 'gold'});
   }],
-  /* 2 */ [18, 'Splitting a number', (g, s) => {
-    const x = 74, y = 112, z = 42, L = [5, 3, 1]; shape(g, L, x, y, z);
-    g.say(on(s, .3), 320, 50, 'Each way is called a **partition**. We draw one row of squares for each number.', {w: 470, size: 20, tone: 'bare'});
-    L.forEach((v, i) => { const a = 3.2 + i * 1.7, X = x + v * z; g.glow(on(s, a, a + 1.7), x, y + i * z, v * z, z, s); g.say(on(s, a), X + [170, 130, 130][i], y + (i + .5) * z, ['$\\lambda_1=5$, the longest row', '$\\lambda_2=3$', '$\\lambda_3=1$'][i], {to: [X + 5, y + (i + .5) * z], w: 260}); });
-    g.say(on(s, 9), 440, 296, 'Together: $\\lambda=(5,3,1)$', {size: 20, tone: 'green'});
-    g.span(on(s, 11.5), [54, y], [54, y + 3 * z]);
-    g.say(on(s, 11.5), 150, 330, 'Three rows, so its **length** is $\\ell(\\lambda)=3$', {w: 220, to: [54, y + 3 * z + 8], bend: 14});
-    g.say(on(s, 14), 440, 352, '$\\lambda\\vdash 9$ says it is a partition of 9', {w: 340, tone: 'blue'});
+  /* 2 */ [26, 'Divisible by 5', (g, s) => {
+    span(25).forEach(n => { const c = n % 5, r = Math.floor(n / 5), x = 44 + c * 112, y = 66 + r * 41, k = go(s, .6 + n * .28, 1.1 + n * .28), lit = c === 4 ? go(s, 8 + r * .4, 8.6 + r * .4) : 0, dim = c < 4 ? 1 - .55 * go(s, 9, 10) : 1; g.fade(k * dim, () => { g.box(x, y, 104, 35, blend('#172b40', '#7a5a1e', lit * .8), blend(DIM, GOLD, lit), 5, 1.4 + lit); g.text(x + 9, y + 18, n, 15, SOFT, 'left', 600); g.text(x + 95, y + 18, num(P[n]), 20, lit > .5 ? SUN : INK, 'right', 700); }); });
+    line(g, s, .3, undefined, 'The number $p(n)$ of partitions, for $n=0,1,2,\\ldots,24$'); T(g, s, 8.4, 14, 320, 304, 'Look at the last column: $n=4,9,14,19,24$.', {w: 626, size: 19, tone: 'gold'}); if (s > 12.6) [4, 9, 14, 19, 24].forEach((n, i) => T(g, s, 14.2 + i * .5, undefined, 66 + i * 127, 304, `$${num(P[n]).replace(' ', '\\,')}=5\\cdot${P[n] / 5}$`, {w: 130, size: 17, tone: 'gold'})); T(g, s, 18, undefined, 320, 346, '$p(5k+4)\\equiv0\\pmod5\\qquad$ for every $k\\ge0$', {w: 600, size: 22, tone: 'green'}); T(g, s, 20.6, undefined, 320, 378, 'This is a theorem of Ramanujan (1919).', {w: 600, size: 18}); T(g, s, 23, undefined, 320, 409, 'Can the partitions themselves be put into five equal classes?', {w: 626, size: 19, tone: 'blue'});
   }],
-  /* 3 */ [18, 'Ramanujan’s surprise', (g, s) => {
-    g.say(on(s, .3), 320, 40, 'Let $p(n)$ be the number of partitions of $n$.', {w: 560, size: 21, tone: 'bare'});
-    span(15).forEach(n => g.fade(go(s, 1.6 + n * .33, 2 + n * .33), () => { const c = n % 5, x = 88 + c * 116, y = 122 + Math.floor(n / 5) * 86, last = c === 4 && s > 8.5; g.box(x - 50, y - 34, 100, 68, last ? C.gold : C.mint, last ? C.brown : C.line, 9, 1.8); g.text(x, y - 19, 'n = ' + n, 15, last ? C.ink : C.soft, 'center', 500); g.text(x, y + 9, P[n], 29); }));
-    g.glow(on(s, 8.5), 498, 84, 108, 248, s); g.say(on(s, 8.5, 12.6), 330, 392, 'Look down the last column.', {to: [548, 342], bend: -14, size: 20, w: 330});
-    g.say(on(s, 13), 300, 384, '$5,\\ 30$ and $135$ all divide by 5. Is that luck?', {w: 460, size: 21, tone: 'gold'});
+  /* 3 */ [25, 'The rank', (g, s) => {
+    const L = [[5, 2, 1, 1], [7, 2], [3, 1, 1, 1, 1, 1, 1]], i = s < 11 ? 0 : s < 16 ? 1 : 2, u = [0, 11, 16][i], p = L[i], k = go(s, u + (i ? 0 : .6), u + (i ? .5 : 1.4)), z = 29, x = 130, y = 82, a = i ? go(s, u + .5, u + 1) : go(s, 3, 3.8), b = i ? go(s, u + .9, u + 1.4) : go(s, 5.6, 6.4); g.fade(k, () => p.forEach((v, r) => span(v).forEach(c => cell(g, x + c * z, y + r * z, z, r === 0 && c === 0 ? blend(blend(GREEN, GOLD, a), WHITE, .25 * b) : r === 0 ? blend(GREEN, GOLD, a) : c === 0 ? blend(GREEN, AIR, b) : GREEN))));
+    g.fade(a, () => { g.line([[x, y - 12], [x + p[0] * z, y - 12]], GOLD, 3); g.text(x + p[0] * z + 14, y - 12, p[0], 24, GOLD, 'left', 700); }); g.fade(b, () => { g.line([[x - 14, y], [x - 14, y + p.length * z]], AIR, 3); g.text(x - 34, y + p.length * z / 2, p.length, 24, AIR, 'center', 700); });
+    line(g, s, .3, undefined, 'The **rank** of a partition: one number that sorts them'); T(g, s, 3, undefined, 478, 104, '$\\lambda_1$: the largest part', {w: 270, size: 19, tone: 'gold'}); T(g, s, 5.6, undefined, 478, 142, '$\\ell(\\lambda)$: the number of parts', {w: 270, size: 19, tone: 'blue'}); T(g, s, 7.6, undefined, 478, 196, '$R(\\lambda)=\\lambda_1-\\ell(\\lambda)$', {w: 270, size: 24, tone: 'green'}); g.fade(go(s, u + (i ? 1.4 : 8.8), u + (i ? 1.9 : 9.4)), () => g.text(478, 254, p[0] + ' − ' + p.length + ' = ' + minus(rank(p)), 27, SUN, 'center', 700)); T(g, s, 19.4, undefined, 320, 332, 'Wide shapes have a positive rank, tall shapes a negative one.', {w: 626, size: 19}); T(g, s, 22, undefined, 320, 372, 'This definition is due to Freeman Dyson (1944).', {w: 600, size: 18});
   }],
-  /* 4 */ [21, 'Ramanujan’s surprise', (g, s) => {
-    years(g, on(s, .2), YEARS, 0);
-    g.say(on(s, .3), 320, 42, 'It never fails. **Srinivasa Ramanujan** proved it in 1919.', {w: 560, size: 21, tone: 'bare'});
-    g.say(on(s, 2.6), 320, 112, '$p(5n+4)\\equiv 0 \\pmod 5$', {size: 31, tone: 'green', w: 460});
-    g.say(on(s, 4.6, 11.4), 135, 206, '$n=0,1,2,\\dots$ picks the sizes $4, 9, 14, \\dots$', {to: [222, 136], w: 215, bend: -8});
-    g.say(on(s, 7.4, 11.4), 470, 206, '$\\equiv 0 \\pmod 5$ means “divides by 5 with nothing left over”', {to: [405, 136], w: 250, bend: 8, tone: 'blue'});
-    g.say(on(s, 12), 320, 178, '$30 = 5\\times 6\\qquad 135=5\\times 27\\qquad 490=5\\times 98$', {tone: 'bare', w: 560, size: 20});
-    g.say(on(s, 14.4), 320, 256, '$p(7n+5)\\equiv 0 \\pmod 7$', {size: 31, tone: 'green', w: 460});
-    g.say(on(s, 16.4), 320, 322, 'The same thing happens with 7: $\\ p(5)=7,\\ \\ p(12)=77,\\ \\ p(19)=490$', {tone: 'bare', w: 580, size: 19});
+  /* 4 */ [26, 'The rank', (g, s) => {
+    const X = r => 320 + r * 33, f = go(s, 9, 12); span(17).forEach(i => { const r = i - 8, h = mod(r, 5), k = go(s, .8 + Math.abs(r) * .18, 1.3 + Math.abs(r) * .18), c = blend('#4a647d', HUE[h], go(s, 3, 4.4)); g.fade(k, () => { g.box(X(r) - 15, 72, 30, 30, blend(DARK, c, .25), c, 5, 2); g.text(X(r), 88, minus(r), 17, INK, 'center', 700); g.fade(go(s, 3, 4.4), () => g.text(X(r), 120, h, 18, HUE[h], 'center', 700)); }); });
+    FOUR.forEach((p, i) => { const r = rank(p), h = mod(r, 5), k = go(s, 7 + i * .4, 7.6 + i * .4), x = mix(X(r), 96 + h * 112, go(s, 11, 13.4)), y = mix(i % 2 ? 222 : 168, 212, go(s, 11, 13.4)); mid(g, p, x, y, 15, HUE[h], k); });
+    span(5).forEach(h => g.fade(go(s, 12.4, 13.2), () => { g.box(96 + h * 112 - 50, 162, 100, 122, null, HUE[h], 8, 1.8); g.text(96 + h * 112, 268, 'class ' + h, 18, HUE[h], 'center', 700); }));
+    line(g, s, .3, undefined, 'Only the rank **modulo 5** counts: its remainder after division by $5$.', {size: 20}); T(g, s, 4.4, 10.8, 320, 312, 'For example $\\ -4\\equiv1\\equiv6\\pmod5$. Same remainder, same colour.', {w: 626, size: 19, tone: 'green'}); T(g, s, 7.4, 10.8, 320, 352, 'The five partitions of $4$ have the ranks $3,1,0,-1,-3$.', {w: 626, size: 19}); T(g, s, 13.4, undefined, 320, 318, '$A_r=\\{\\lambda\\vdash n:\\ R(\\lambda)\\equiv r\\pmod5\\}$', {w: 600, size: 22, tone: 'blue'}); T(g, s, 17, undefined, 320, 358, 'For $n=4$ each class $A_0,A_1,A_2,A_3,A_4$ has exactly one member.', {w: 634, size: 18.5, tone: 'gold'}); T(g, s, 21, undefined, 320, 398, 'Is this an accident? Next: the $30$ partitions of $9$.', {w: 626, size: 18.5});
   }],
-  /* 5 */ [13, 'Ramanujan’s surprise', (g, s) => {
-    NINE.forEach((p, k) => g.fade(go(s, .3 + .07 * k, .7 + .07 * k), () => centred(g, p, ...grid(k), 5.6, ...HUES[s > 8 ? (k * 7 + Math.floor(s * 2.5) * 3) % 5 : 0])));
-    g.say(on(s, .3), 320, 42, 'Here are all 30 partitions of 9.', {tone: 'bare', size: 21, w: 500});
-    g.say(on(s, 3.4), 320, 372, 'If 30 always splits into five equal groups, **what decides the group?** Ramanujan’s formulas don’t say.', {w: 480, size: 20, tone: 'gold'});
+  /* 5 */ [26, 'Equal classes', (g, s) => {
+    span(5).forEach(h => g.fade(go(s, 5.6, 6.4), () => { g.box(66 + h * 127 - 59, 60, 118, 216, null, HUE[h], 8, 1.8); g.text(66 + h * 127, 294, 'A' + '₀₁₂₃₄'[h], 21, HUE[h], 'center', 700); }));
+    NINE.forEach((p, i) => { const h = hour(p), j = BIN[h].indexOf(p), a = 6.6 + (i * 7 % 30) * .16, k = go(s, a, a + 1.6), x = mix(38 + i % 10 * 63, 66 + h * 127 + (j % 2 ? 28 : -28), k), y = mix(96 + Math.floor(i / 10) * 78, 95 + Math.floor(j / 2) * 71, k); mid(g, p, x, y, mix(6.6, 6, k), blend('#5f86a0', HUE[h], go(s, 4, 5.2)), go(s, .6 + i * .07, 1 + i * .07)); });
+    span(5).forEach(h => g.fade(go(s, 13 + h * .6, 13.5 + h * .6), () => g.text(66 + h * 127, 320, '6', 23, SUN, 'center', 700)));
+    line(g, s, .3, undefined, 'All $30$ partitions of $9$, sorted by $R(\\lambda)$ modulo $5$'); T(g, s, 16.6, undefined, 320, 354, '$|A_0|=|A_1|=|A_2|=|A_3|=|A_4|=6$', {w: 600, size: 22, tone: 'green'}); T(g, s, 20, undefined, 320, 396, 'The rank explains why $p(9)=30$ is divisible by $5$.', {w: 626, size: 19.5, tone: 'gold'});
   }],
-  /* 6 */ [20, 'Dyson’s score', (g, s) => {
-    const x = 92, y = 142, z = 40; years(g, on(s, .2), YEARS, 1); shape(g, [7, 2], x, y, z);
-    if (s > 4) g.fade(on(s, 4), () => shape(g, [7], x, y, z, C.gold, C.brown));
-    g.say(on(s, .3), 320, 44, 'In 1944 **Freeman Dyson** gave every partition a score, its **rank**.', {w: 590, size: 20.5, tone: 'bare'});
-    g.span(on(s, 4), [x, y - 14], [x + 7 * z, y - 14]); g.say(on(s, 4), 490, 118, 'longest row\n$\\lambda_1=7$', {to: [x + 7 * z + 8, y - 12], w: 160, tone: 'gold'});
-    g.span(on(s, 7.2), [x - 18, y], [x - 18, y + 2 * z]); g.say(on(s, 7.2), 118, 292, 'number of rows\n$\\ell(\\lambda)=2$', {to: [x - 18, y + 2 * z + 8], w: 170, tone: 'blue'});
-    g.say(on(s, 10.6), 424, 226, '$\\operatorname{rank}(\\lambda)=\\lambda_1-\\ell(\\lambda)$', {size: 25, tone: 'green', w: 340});
-    g.say(on(s, 14), 424, 292, '$=7-2=5$', {size: 27, tone: 'big'});
-    g.say(on(s, 16), 424, 338, 'Wide shapes score high. Tall shapes score low.', {tone: 'bare', w: 380, size: 17.5});
+  /* 6 */ [24, 'Equal classes', (g, s) => {
+    PER.forEach(([n, c], i) => { const x = 28 + i * 86, hz = 5.4, flat = n % 5 === 4; span(5).forEach(h => { const k = go(s, .6 + i * .9 + h * .14, 1.8 + i * .9 + h * .14); bar(g, x + h * 14, 246, 12, c[h] * hz * k, flat ? HUE[h] : blend('#54708a', HUE[h], .3)); }); g.line([[x - 4, 247], [x + 74, 247]], NIL, 2); g.fade(go(s, .8 + i * .7, 1.4 + i * .7), () => g.text(x + 34, 268, 'n = ' + n, 18, flat ? SUN : SOFT, 'center', 700)); const top = 246 - Math.max(...c) * hz; g.fade(go(s, 1.8 + i * .9, 2.4 + i * .9), () => g.text(x + 34, top - 14, Math.min(...c) === Math.max(...c) ? 'all ' + c[0] : Math.min(...c) + ' to ' + Math.max(...c), 16.5, flat ? SUN : SOFT, 'center', 700)); if (flat) g.line([[x - 4, top], [x + 74, top]], WHITE, 1.6 * go(s, 7.6, 8.4)); });
+    line(g, s, .3, undefined, 'How many partitions of $n$ are in each of the five classes?'); T(g, s, 7.6, undefined, 210, 92, 'level at $n=9$ and at $n=14$', {w: 330, size: 19, tone: 'gold'}); T(g, s, 11, undefined, 320, 310, '$|A_0|=|A_1|=|A_2|=|A_3|=|A_4|\\qquad$ for every $n=5k+4$', {w: 630, size: 21, tone: 'green'}); T(g, s, 14.6, undefined, 320, 346, 'Dyson’s conjecture, proved by Atkin and Swinnerton-Dyer in 1954.', {w: 632, size: 18}); T(g, s, 18, undefined, 320, 386, 'Their proof compares formulas. Here is what the formulas look like.', {w: 632, size: 18.5, tone: 'blue'});
   }],
-  /* 7 */ [20, 'Dyson’s score', (g, s) => {
-    const T = [2, 2, 2, 1, 1, 1], turn = -4 * go(s, 9.6, 13.2); shape(g, T, 74, 96, 34);
-    g.say(on(s, .3), 320, 40, 'This tall shape has a rank below zero.', {tone: 'bare', size: 21, w: 500});
-    g.say(on(s, 2.2), 246, 180, '$2-6=-4$', {size: 24, tone: 'green'});
-    g.fade(on(s, 5), () => dial(g, 460, 212, 98, 5, turn, h => s > 13.2 && h === 1, 21));
-    g.say(on(s, 5, 9.2), 300, 366, 'Put the rank on a clock with five hours, numbered 0 to 4.', {to: [388, 296], w: 270, bend: 12});
-    g.say(on(s, 9.6, 13.8), 300, 366, 'Going back 4 hours from 0 lands on 1.', {w: 300, tone: 'gold', to: [372, 262], bend: 12});
-    g.halo(on(s, 13.4), ...spot(460, 212, 98, 1, 5), 23, s);
-    g.say(on(s, 14.2), 250, 344, '$-4\\equiv 1 \\pmod 5$', {size: 27, tone: 'green', w: 300});
-    g.say(on(s, 15.6), 268, 392, 'Numbers 5 apart share an hour.', {tone: 'bare', w: 340});
+  /* 7 */ [33, 'What the proof does not say', (g, s) => {
+    const X = r => 320 + r * 33, H = h => 180 + h * 70, z = 24, base = 252, f = s > 20 ? 1 : 0, seen = [0, 0, 0, 0, 0], out = 1 - go(s, 20, 20.6); if (out > 0) g.fade(out, () => { span(17).forEach(i => { const r = i - 8, h = mod(r, 5), m = go(s, 11 + i * .06, 13 + i * .06); span(RANKS[i]).forEach(j => { const t = seen[h]++; const a = go(s, .9 + i * .1, 1.5 + i * .1); cell(g, mix(X(r) - 13, H(h) - 20, m), mix(base - (j + 1) * z, base - (t + 1) * z, m), 25, HUE[h], a); }); g.fade(1 - go(s, 10.6, 11.4), () => g.text(X(r), base + 18, minus(r), 17, SOFT, 'center', 600)); }); g.line([[36, base], [604, base]], NIL, 2.2); span(5).forEach(h => g.fade(go(s, 12.4, 13.2), () => g.text(H(h) - 8, base + 18, 'z' + ['⁰', '¹', '²', '³', '⁴'][h], 20, HUE[h], 'center', 700))); });
+    if (s > 20.4) { const C = [1, 1, 1, 1, 1], q = [1, -1, 1]; q.forEach((v, j) => g.fade(go(s, 21 + j * 1.3, 21.6 + j * 1.3), () => { C.forEach((_, i) => { const x = 190 + (i + j) * 40, y = 92 + j * 36; g.box(x, y, 34, 30, blend(DARK, v > 0 ? GREEN : LOW, .5), v > 0 ? GREEN : LOW, 5, 1.8); g.text(x + 17, y + 16, v > 0 ? '+1' : '−1', 17, WHITE, 'center', 700); }); g.text(172, 108 + j * 36, ['1', '−z', 'z²'][j], 20, v > 0 ? GREEN : LOW, 'right', 700); })); g.fade(go(s, 25, 25.8), () => { g.line([[186, 203], [466, 203]], NIL, 2.4); [1, 0, 1, 1, 1, 0, 1].forEach((v, i) => g.text(207 + i * 40, 222, v, 20, v ? SUN : DIM, 'center', 700)); g.text(166, 222, 'sum', 17, SOFT, 'right', 600); }); }
+    line(g, s, .3, undefined, 'The **rank polynomial**: one term $z^{R(\\lambda)}$ for each partition'); T(g, s, 3, 19.8, 320, 310, '$\\displaystyle R_n(z)=\\sum_{\\lambda\\vdash n}z^{R(\\lambda)}\\qquad$ here $n=9$, ranks $-8$ to $8$', {w: 620, size: 21, tone: 'blue'}); T(g, s, 10.4, 19.8, 320, 360, 'Put $z^5=1$. Then only the rank modulo $5$ is left:', {w: 626, size: 19}); T(g, s, 13.4, 19.8, 320, 400, '$R_9(z)=6\\,(1+z+z^2+z^3+z^4)$', {w: 600, size: 22, tone: 'gold'});
+    T(g, s, 20.6, undefined, 320, 66, 'So $1+z+z^2+z^3+z^4$ divides $R_n(z)$. For $n=4$:', {w: 626, size: 19}); T(g, s, 23.6, undefined, 320, 264, '$z^3R_4(z)=(1+z+z^2+z^3+z^4)(1-z+z^2)$', {w: 630, size: 21, tone: 'green'}); T(g, s, 26.2, undefined, 320, 312, 'The quotient has a **minus sign**. So it does not count groups of five.', {w: 632, size: 19, tone: 'gold'}); T(g, s, 29, undefined, 320, 356, 'So the division does not say which five partitions belong together.', {w: 634, size: 18.5});
   }],
-  /* 8 */ [19, 'Dyson’s score', (g, s) => {
-    const fly = go(s, 2.4, 5.4), hot = s > 6.4 && s < 13.9 ? Math.floor((s - 6.4) / 1.5) : -1;
-    g.fade(on(s, 3.4), () => dial(g, 320, 212, 56, 5, hot >= 0 ? hot : 0, h => h === hot, 16));
-    NINE.forEach((p, k) => centred(g, p, mix(grid(k)[0], home[k][0], fly), mix(grid(k)[1], home[k][1], fly), 5.2, ...(hour(p) === hot ? [C.gold, C.brown] : [C.mint, C.teal])));
-    g.say(on(s, .2, 2.2), 320, 42, 'Now send all 30 shapes to their hours.', {tone: 'bare', size: 21, w: 500});
-    span(5).forEach(h => { const [x, y] = [[320, 112], [434, 178], [402, 288], [238, 288], [206, 178]][h]; g.say(on(s, 6.4 + h * 1.5), x, y, '$|A_' + h + '|=6$', {tone: hot === h ? 'gold' : 'bare', size: 16.5}); });
-    g.say(on(s, 6.4, 9.6), 88, 40, '$A_0$ is the set of shapes at hour 0', {w: 165, size: 17, tone: 'blue', to: [226, 44]});
-    g.say(on(s, 14.2), 108, 48, 'Six shapes at every hour. **Perfectly even.**', {w: 190, size: 18, tone: 'gold'});
+  /* 8 */ [22, 'What the proof does not say', (g, s) => {
+    const Y = i => 76 + i * 46, x0 = 120, x1 = 330, t = Math.max(0, (s - 4) / 2.6), i = Math.floor(t) % 5, j = (i + 1) % 5, k = go(t % 1, .45, 1); BIN[0].forEach((p, r) => mid(g, p, x0, Y(r), 5.2, HUE[0], go(s, .6 + r * .1, 1 + r * .1))); BIN[1].forEach((p, r) => mid(g, p, x1, Y(r), 5.2, HUE[1], go(s, 1.2 + r * .1, 1.6 + r * .1)));
+    span(6).forEach(r => g.fade(go(s, 3 + r * .15, 3.5 + r * .15), () => g.line([[x0 + 30, Y(r)], [x1 - 30, mix(Y(ORDERS[i][r]), Y(ORDERS[j][r]), k)]], blend(GOLD, WHITE, .2), 2.6))); g.text(x0, 346, 'A₀', 21, HUE[0], 'center', 700); g.text(x1, 346, 'A₁', 21, HUE[1], 'center', 700);
+    line(g, s, .3, undefined, 'Equal numbers only say that a pairing **exists**.'); T(g, s, 4, undefined, 506, 110, 'Six shapes here, six shapes there:', {w: 230, size: 19}); T(g, s, 6.4, undefined, 506, 172, '$6!=720$ pairings', {w: 230, size: 22, tone: 'gold'}); T(g, s, 10, undefined, 506, 244, 'None of them is singled out by the count.', {w: 230, size: 19}); T(g, s, 15, undefined, 320, 388, 'Wanted: a rule that tells each partition its partner in the next class.', {w: 632, size: 19, tone: 'green'});
   }],
-  /* 9 */ [17, 'Dyson’s score', (g, s) => {
-    const now = s < 7 ? 1 : 2; years(g, 1, YEARS, now);
-    [[4, 1, 108], [9, 6, 320], [14, 27, 532]].forEach(([n, v, x], q) => g.fade(go(s, .6 + q * .8, 1.1 + q * .8), () => { const tall = [22, 66, 120][q] * go(s, .8 + q * .8, 1.8 + q * .8); span(5).forEach(i => { g.box(x - 80 + i * 32, 254 - tall, 28, tall, ...[HUES[i][0], HUES[i][1]], 3); g.text(x - 66 + i * 32, 254 - tall - 13, v, 17); g.text(x - 66 + i * 32, 268, i, 15, C.soft, 'center', 500); }); g.text(x, 292, 'size ' + n, 18, C.ink); }));
-    g.say(on(s, .3), 320, 44, now === 1 ? 'Dyson predicted equal hours for **every** size $5n+4$, and seven equal hours for $7n+5$.' : '**Atkin and Swinnerton-Dyer** proved it in 1954, ten years later.', {w: 540, size: 20, tone: 'bare'});
-    g.say(on(s, 9), 320, 340, '$|A_0|=|A_1|=|A_2|=|A_3|=|A_4|=\\tfrac{1}{5}\\,p(5n+4)$', {w: 520, size: 22, tone: 'green'});
+  /* 9 */ [32, 'The question', (g, s) => {
+    const cx = 172, cy = 204, t = Math.max(0, (s - 18) / 2.1), c = Math.min(5, Math.floor(t)), R = CIRCLES[c]; dial(g, cx, cy, 56, 5, go(s, .6, 1.4)); R.forEach((p, h) => { const q = spot(cx, cy, 122, h, 5), k = c ? go(t - c, h * .09, .12 + h * .09) : go(s, 1.4 + h * 1.5, 2 + h * 1.5); mid(g, p, ...q, 8.4, HUE[h], k); g.fade(k, () => g.text(...spot(cx, cy, 28, h, 5), '', 10, INK)); }); span(5).forEach(h => arc(g, cx, cy, 86, h, 5, .3, c ? go(t - c, .1 + h * .09, .22 + h * .09) : go(s, 2 + h * 1.5, 3.3 + h * 1.5), SUN, 3.2)); g.fade(go(s, 1.4, 2), () => g.text(cx, cy, c + 1, 30, SUN, 'center', 700));
+    line(g, s, .3, undefined, 'The question: find an **explicit** map $\\varphi$ of the partitions of $5k+4$'); T(g, s, 3.4, undefined, 478, 92, '$R(\\varphi(\\lambda))\\equiv R(\\lambda)+1\\pmod5$', {w: 316, size: 20, tone: 'green'}); T(g, s, 6.4, undefined, 478, 126, 'Each step raises the class by one.', {w: 300, size: 18}); T(g, s, 10.4, undefined, 478, 178, '$\\varphi^5=\\mathrm{id}$', {w: 300, size: 24, tone: 'gold'}); T(g, s, 12, undefined, 478, 212, 'Five steps lead back to the start.', {w: 300, size: 18}); T(g, s, 15, undefined, 478, 272, 'For $n=9$: a circle of five shapes that starts at $(7,2)$ …', {w: 290, size: 18.5, tone: 'blue'}); T(g, s, 19, undefined, 320, 380, '… and five more. Six such circles use up all $30$ partitions of $9$.', {w: 626, size: 19}); T(g, s, 24, undefined, 320, 411, 'Dennis Stanton asked this in 2019. It is number 1 in the OPAC list.', {w: 632, size: 17.5});
   }],
-  /* 10 */ [17, 'Equal is not enough', (g, s) => {
-    const five = span(5).map(h => FOUR.find(p => hour(p) === h)), step = Math.max(0, Math.min(5, (s - 7) / 1.4)), here = Math.floor(step) % 5;
-    dial(g, 230, 222, 74, 5, s > 7 ? Math.floor(step) + go(step % 1, .2, .8) : null, h => s > 7 && h === here, 18);
-    wheel(g, 230, 222, 142, five, 19, i => go(s, .6 + i * .5, 1.1 + i * .5), i => s > 7 && i === here);
-    g.say(on(s, .3), 516, 60, 'Size 4 has just one shape at each hour.', {w: 215, size: 20});
-    g.say(on(s, 4), 516, 166, 'So we can turn the clock: each shape moves on to the next one.', {w: 215});
-    span(5).forEach(i => { const r = rank(five[i]); g.say(on(s, 7 + i * 1.4, 7 + (i + 1) * 1.4 - .2, .3), 516, 268, 'rank $' + r + '$, hour $' + i + '$', {tone: 'gold', size: 21}); });
-    g.say(on(s, 14), 516, 342, 'Five steps and it is **back home**.', {w: 230, tone: 'green', size: 20});
+  /* 10 */ [24, 'The question', (g, s) => {
+    const C = [[170, 178], [470, 178]], k = go(s, 7.6, 10.4), far = (q, w) => [320 + (q[0] - 320) * w, q[1]]; [...RING, ...RING2].forEach((p, i) => { const q = i < 5 ? 0 : 1, a = spot(...C[q], 92, i % 5, 5), b = far(spot(320, 190, 108, i, 10), 2.05); mid(g, p, mix(a[0], b[0], k), mix(a[1], b[1], k), 6.4, HUE[i % 5], go(s, .8 + q + i % 5 * .2, 1.3 + q + i % 5 * .2)); }); g.fade(1 - go(s, 7.4, 8), () => span(10).forEach(i => arc(g, ...C[i < 5 ? 0 : 1], 54, i % 5, 5, .2, go(s, 1.6 + (i < 5 ? 0 : 1) + i % 5 * .5, 2.6 + (i < 5 ? 0 : 1) + i % 5 * .5), SUN, 2.8))); if (s > 10.4) span(10).forEach(i => { const a = far(spot(320, 190, 66, i + .12, 10), 2.2), b = far(spot(320, 190, 66, i + .88, 10), 2.2), t = go(s, 10.4 + i * .7, 11.2 + i * .7); if (t > .1) g.arrow(a, [mix(a[0], b[0], t), mix(a[1], b[1], t)], i % 5 === 4 ? HOT : SUN, 2.8); });
+    line(g, s, .3, undefined, 'Why ask for $\\varphi^5=\\mathrm{id}$? Raising the class is not enough.'); T(g, s, 4, 7.8, 320, 330, 'Two circles of five: $\\ \\varphi^5=\\mathrm{id}$', {w: 600, size: 20, tone: 'gold'}); T(g, s, 10.4, undefined, 320, 330, 'Exchange the two red arrows: now it takes ten steps to come home.', {w: 626, size: 19, tone: 'red'}); T(g, s, 14, undefined, 320, 366, 'Each arrow still raises the rank by $1$ modulo $5$.', {w: 626, size: 18.5}); T(g, s, 18, undefined, 320, 403, 'With $\\varphi^5=\\mathrm{id}$ each circle takes one partition from every class.', {w: 632, size: 19, tone: 'green'});
   }],
-  /* 11 */ [20, 'Equal is not enough', (g, s) => {
-    const Y = i => 82 + i * 57, q = s < 6 ? -1 : Math.min(PAIRINGS.length - 1, Math.floor((s - 6) / 1.7)), k = q < 0 ? 0 : go((s - 6) - q * 1.7, 0, .7);
-    if (q >= 0) PAIRINGS[q].forEach((j, i) => g.grow([[122, Y(i)], [252, Y(j)]], k, HUES[i][1], 3.4));
-    A0.forEach((p, i) => g.fade(go(s, .4 + i * .15, .9 + i * .15), () => centred(g, p, 72, Y(i), 7.2, ...HUES[i]))); A1.forEach((p, i) => g.fade(go(s, 1.4 + i * .15, 1.9 + i * .15), () => centred(g, p, 302, Y(i), 7.2)));
-    g.say(on(s, .4), 72, 34, '$A_0$, hour 0', {tone: 'bare', size: 19}); g.say(on(s, 1.4), 302, 34, '$A_1$, hour 1', {tone: 'bare', size: 19});
-    g.say(on(s, 2.8), 498, 82, 'At size 9 there are six shapes at each hour. Six match six.', {w: 250});
-    g.say(on(s, 6), 498, 176, 'But **who goes with whom?** Any of these pairings fits the count.', {w: 250, tone: 'gold'});
-    g.say(on(s, 11), 498, 262, '$6!=6\\cdot5\\cdot4\\cdot3\\cdot2\\cdot1=720$', {w: 270, size: 18, tone: 'green'});
-    g.say(on(s, 14), 498, 350, 'The proof of 1954 says the numbers are equal. It doesn’t choose one pairing out of the 720.', {w: 250});
+  /* 11 */ [22, 'The question', (g, s) => {
+    const N = [9, 24, 49, 99], a = go(s, 1.4, 3); mid(g, [7, 2], mix(-40, 120, go(s, .6, 1.4)), 120, 12, HUE[0]); g.box(236, 76, 168, 88, '#16283b', SUN, 10, 2.4); g.text(320, 121, 'φ', 42, SUN, 'center', 700); if (a > .1) g.arrow([180, 120], [mix(180, 228, a), 120], SKY, 3.4); const b = go(s, 3, 4.2); if (b > .1) g.arrow([412, 120], [mix(412, 460, b), 120], SKY, 3.4); mid(g, [8, 1], 530, 120, 12, HUE[1], go(s, 4, 4.8));
+    N.forEach((n, i) => { const k = go(s, 9 + i * 1.5, 10.6 + i * 1.5), v = P[n] / 5, w = 40 + Math.log10(v) * 42; g.fade(k, () => { g.text(112, 232 + i * 34, 'n = ' + n, 18.5, SOFT, 'right', 600); g.box(128, 220 + i * 34, w * k, 24, blend(DARK, AIR, .55), AIR, 4, 1.4); g.text(138 + w, 232 + i * 34, num(v), 19, INK, 'left', 700); }); });
+    line(g, s, .3, undefined, '**Explicit** means: $\\varphi(\\lambda)$ is worked out from $\\lambda$ alone.'); T(g, s, 6, undefined, 320, 192, 'No list of all the other partitions, no pairing of two sorted lists', {w: 626, size: 18.5, tone: 'blue'}); T(g, s, 9.4, undefined, 506, 250, 'partitions in each class (bars: logarithmic scale)', {w: 220, size: 17.5}); T(g, s, 16, undefined, 320, 384, 'A list of class $A_0$ for $n=99$ would have $33\\,845\\,975$ lines.', {w: 626, size: 19, tone: 'gold'});
   }],
-  /* 12 */ [25, 'Equal is not enough', (g, s) => {
-    g.say(on(s, .3), 320, 38, 'Could algebra hand us the rule? Write each shape of 4 as a power of $z$.', {w: 580, size: 19.5, tone: 'bare'});
-    const five = [...FOUR].sort((a, b) => rank(a) - rank(b)); five.forEach((p, i) => { const x = 120 + i * 100; g.fade(go(s, 1.4 + i * .6, 1.9 + i * .6), () => centred(g, p, x, 102, 15)); g.say(on(s, 1.8 + i * .6), x, 160, ['$z^{-3}$', '$z^{-1}$', '$z^0=1$', '$z$', '$z^3$'][i], {tone: 'bare', size: 21}); });
-    g.say(on(s, 2, 6), 566, 208, 'The power is the rank.', {w: 120, size: 17, to: [532, 172], tone: 'blue'});
-    g.say(on(s, 6.4), 320, 232, '$\\displaystyle z^{-3}+z^{-1}+1+z+z^{3}=\\frac{(1+z+z^2+z^3+z^4)\\,(1-z+z^2)}{z^3}$', {w: 620, size: 19.5, tone: 'green'});
-    g.say(on(s, 10), 190, 322, '**One full turn of the clock:** hours 0, 1, 2, 3, 4', {w: 230, to: [366, 266], tone: 'gold'});
-    g.say(on(s, 14.4), 480, 322, 'The rest has a **minus sign**. You can’t have $-1$ shapes.', {w: 250, to: [530, 266], tone: 'red'});
-    g.say(on(s, 19.4), 320, 396, 'So the formula shows that a turn should exist, but not how to make it.', {w: 580, size: 19, tone: 'bare'});
+  /* 12 */ [25, 'A symmetry', (g, s) => {
+    const L = [[5, 2, 1, 1], [5, 3, 1], [3, 1, 1, 1, 1, 1, 1], [3, 3, 3]], i = s < 10.5 ? 0 : Math.min(3, 1 + Math.floor((s - 10.5) / 4.6)), u = [1, 10.5, 15.1, 19.7][i], p = L[i], z = 23, k = go(s, u + (i ? 1.2 : 1.8), u + (i ? 3.2 : 4.4)), O = [70, 76], a = hour(p), b = mod(-rank(p), 5); g.fade(go(s, u, u + .6), () => { p.forEach((v, r) => span(v).forEach(c => cell(g, O[0] + mix(c, r, k) * z, O[1] + mix(r, c, k) * z, z, blend(HUE[a], HUE[b], k)))); g.text(276, 128, 'rank ' + minus(rank(p)), 20, HUE[a], 'center', 700); g.fade(go(s, u + 2.4, u + 3.2), () => { g.arrow([276, 144], [276, 172], SOFT, 2.6); g.text(276, 190, 'rank ' + minus(-rank(p) || 0), 20, HUE[b], 'center', 700); }); }); g.line([[O[0] - 10, O[1] - 10], [O[0] + 7 * z, O[1] + 7 * z]], SOFT, 2, [6, 6]);
+    const cx = 470, cy = 166; dial(g, cx, cy, 86, 5, go(s, 7, 7.8), 17); [[1, 4], [2, 3]].forEach(([a, b], i) => { const t = go(s, 8.6 + i * 1.2, 9.6 + i * 1.2), u = spot(cx, cy, 86, a, 5), v = spot(cx, cy, 86, b, 5), m = (q, w) => [mix(u[0], v[0], q), mix(u[1], v[1], w)]; if (t > 0) { g.arrow(m(.5, .5), m(mix(.5, .16, t), mix(.5, .16, t)), HUE[a], 3); g.arrow(m(.5, .5), m(mix(.5, .84, t), mix(.5, .84, t)), HUE[b], 3); } });
+    line(g, s, .3, undefined, 'One map is known: **conjugation** $J$ turns rows into columns.'); T(g, s, 5, undefined, 320, 290, '$R(J\\lambda)=-R(\\lambda)$', {w: 500, size: 23, tone: 'green'}); T(g, s, 8.6, undefined, 320, 332, 'So $J$ exchanges $A_1$ with $A_4$, and $A_2$ with $A_3$.', {w: 626, size: 19, tone: 'gold'}); T(g, s, 12.4, undefined, 320, 368, 'But it never leads from $A_0$ to $A_1$, or from $A_1$ to $A_2$.', {w: 626, size: 19}); T(g, s, 17, undefined, 320, 404, 'These two steps are the heart of the problem.', {w: 626, size: 19, tone: 'blue'});
   }],
-  /* 13 */ [20, 'Stanton’s question', (g, s) => {
-    years(g, 1, YEARS, 3); const k = go(s, 4.6, 5.8);
-    g.say(on(s, .3), 320, 48, 'In 2019 **Dennis Stanton** asked for the missing rule. It opens the list of Open Problems in Algebraic Combinatorics, as OPAC-001.', {w: 590, size: 19, tone: 'bare'});
-    centred(g, [7, 2], 130, 150, 21); g.hop([222, 148], [408, 148], 20, k, C.rust, 4); g.say(k, 315, 108, '$\\varphi$', {tone: 'bare', size: 28}); g.fade(go(s, 5.6, 6.2), () => { g.box(420, 112, 176, 74, C.sand, C.rust, 12, 2.4); g.text(508, 150, '?', 46, C.brown); });
-    g.say(on(s, 6.6), 320, 232, '$\\operatorname{rank}(\\varphi(\\lambda))\\equiv\\operatorname{rank}(\\lambda)+1 \\pmod 5$', {w: 480, size: 23, tone: 'green'});
-    g.say(on(s, 8.6), 320, 276, 'Every shape moves on by exactly one hour.', {w: 480, tone: 'bare', size: 18});
-    g.say(on(s, 11.6), 320, 322, '$\\varphi(\\varphi(\\varphi(\\varphi(\\varphi(\\lambda)))))=\\lambda$', {w: 480, size: 23, tone: 'green'});
-    g.say(on(s, 13.6), 320, 362, 'Five moves bring every shape home.', {w: 480, tone: 'bare', size: 18});
+  /* 13 */ [22, 'Seven', (g, s) => {
+    const cx = 168, cy = 206; dial(g, cx, cy, 72, 7, go(s, .8, 1.6), 13); SEVEN.forEach((p, h) => mid(g, p, ...spot(cx, cy, 126, h, 7), 12, HUE[h], go(s, 1.4 + h * .9, 2.2 + h * .9))); span(7).forEach(h => arc(g, cx, cy, 94, h, 7, .2, go(s, 9 + h * 1, 10 + h * 1), SUN, 2.8));
+    line(g, s, .3, undefined, 'The same question modulo $7$, for the partitions of $7k+5$'); T(g, s, 2.4, undefined, 478, 92, 'The seven partitions of $5$: one in each class modulo $7$', {w: 290, size: 18.5, tone: 'blue'}); T(g, s, 6.4, undefined, 478, 152, '$p(7k+5)\\equiv0\\pmod7$', {w: 290, size: 20, tone: 'green'}); T(g, s, 10.4, undefined, 478, 212, '$R(\\varphi(\\lambda))\\equiv R(\\lambda)+1\\pmod7$', {w: 314, size: 20, tone: 'green'}); T(g, s, 12.6, undefined, 478, 260, '$\\varphi^7=\\mathrm{id}$', {w: 290, size: 23, tone: 'gold'}); T(g, s, 16, undefined, 320, 384, 'Here too the classes are equal for every $k$, by the same theorem.', {w: 626, size: 18.5});
   }],
-  /* 14 */ [20, 'Stanton’s question', (g, s) => {
-    const step = Math.max(0, Math.min(5, (s - 3) / 2.4)), i = Math.min(4, Math.floor(step)), here = step >= 5 ? 0 : i, r = rank(RING[here]);
-    dial(g, 172, 216, 78, 5, s > 3 ? Math.floor(step) + go(step % 1, .55, 1) : 0, h => h === here, 18);
-    wheel(g, 172, 216, 150, RING, 11.5, j => go(s, .2 * j, .4 + .2 * j), j => j === here);
-    g.say(on(s, .3), 500, 58, 'This is what one circle looks like at size 9.', {w: 240, size: 19.5});
-    RING.forEach((p, j) => { const q = rank(p), last = j === 4; g.say(on(s, j ? 3 + j * 2.4 - .1 : 1.6, last ? 15 : 3 + (j + 1) * 2.4 - .3, .3), 500, 170, 'rank $' + p[0] + '-' + p.length + '=' + q + '$\nhour $' + mod(q, 5) + '$', {tone: 'gold', size: 22, w: 230}); });
-    g.say(on(s, 15.2), 500, 176, 'Home again after five moves.', {tone: 'green', size: 21, w: 220});
-    g.say(on(s, 7), 500, 278, 'The ranks jump about: $5,6,2,-2,-1$. Only the **hour** goes up by one each time.', {w: 240});
-    g.say(on(s, 16.4), 500, 386, 'All 30 shapes must be sorted into circles like this.', {w: 270, tone: 'blue'});
+  /* 14 */ [20, 'Seven', (g, s) => {
+    const c = span(11).map(h => SIX.filter(p => hour(p, 11) === h)); c.forEach((L, h) => { const x = 60 + h * 52, bad = L.length !== 1; g.fade(go(s, .7 + h * .08, 1.2 + h * .08), () => { g.box(x - 23, 76, 46, 170, bad ? 'rgba(255, 127, 156, .1)' : null, bad && s > 6 ? HOT : DIM, 6, bad && s > 6 ? 2.4 : 1.4); g.text(x, 264, h, 18, bad && s > 6 ? HOT : SOFT, 'center', 700); }); L.forEach((p, j) => mid(g, p, x, 118 + j * 78, 7, bad ? HOT : AIR, go(s, 1.4 + h * .5 + j * .3, 2 + h * .5 + j * .3))); });
+    line(g, s, .3, undefined, 'Why only $5$ and $7$? The $11$ partitions of $6$, rank modulo $11$'); T(g, s, 6, undefined, 320, 304, '$11$ divides $p(11k+6)$. But two classes are empty and two have two.', {w: 634, size: 18, tone: 'red'}); T(g, s, 11, undefined, 320, 350, 'So for $11$ the rank does not sort evenly, and no such $\\varphi$ can exist.', {w: 632, size: 18.5}); T(g, s, 14.6, undefined, 320, 393, 'The question is about $5$ and $7$, where it does.', {w: 626, size: 19, tone: 'green'});
   }],
-  /* 15 */ [17, 'Stanton’s question', (g, s) => {
-    g.say(on(s, .3), 320, 38, 'What makes a rule **explicit**?', {tone: 'big', size: 23, w: 500});
-    g.fade(on(s, 1.5), () => { span(12).forEach(i => { g.box(52, 96 + i * 13, 74, 9, C.sky, C.blue, 2, 1.2); g.box(174, 96 + i * 13, 74, 9, C.sky, C.blue, 2, 1.2); g.line([[128, 100 + i * 13], [172, 100 + i * 13]], C.line, 1.8); }); });
-    g.say(on(s, 1.8), 150, 326, 'Writing out both lists and pairing them off needs **both whole lists**. Size 100 has over 190 million shapes.', {w: 250, tone: 'red'}); g.fade(on(s, 5.4), () => g.cross(150, 172, 26, C.red, 7));
-    const k = go(s, 8.2, 9), m = go(s, 10, 11); g.fade(on(s, 7.4), () => { centred(g, [7, 2], 384, 130, 13); });
-    g.fade(k, () => { g.arrow([448, 130], [486, 130], C.rust, 4); g.box(494, 104, 86, 52, C.sand, C.rust, 10, 2.4); g.text(537, 131, 'rule', 21, C.brown); }); g.fade(m, () => { g.arrow([537, 160], [537, 190], C.rust, 4); centred(g, [8, 1], 520, 216, 13, C.gold, C.brown); g.tick(420, 206, 19, C.deep, 7); });
-    g.say(on(s, 9), 470, 326, 'An explicit rule looks at **one shape** and tells you the next one, for every size, forwards and backwards.', {w: 260, tone: 'green'});
-  }],
-  /* 16 */ [15, 'Stanton’s question', (g, s) => {
-    const step = Math.max(0, Math.min(7, (s - 4.6) / 1.15)), here = Math.floor(step) % 7;
-    dial(g, 178, 216, 80, 7, s > 4.6 ? Math.floor(step) + go(step % 1, .3, .9) : 0, h => h === here, 16); wheel(g, 178, 216, 150, SEVEN, 13.5, j => go(s, .15 * j, .4 + .15 * j), j => j === here);
-    g.say(on(s, .3), 500, 76, 'He asked for a second rule too, with **seven** hours, for the sizes $5, 12, 19,\\dots$', {w: 240, size: 19});
-    g.say(on(s, 4), 500, 184, 'Size 5 has seven shapes: one for each hour.', {w: 200, tone: 'gold'});
-    g.say(on(s, 8), 500, 292, '$\\operatorname{rank}(\\psi(\\lambda))\\equiv\\operatorname{rank}(\\lambda)+1$\n$\\pmod 7$', {w: 270, size: 18, tone: 'green'});
-    g.say(on(s, 11), 500, 370, 'Seven moves bring it home.', {w: 240});
-  }],
-  /* 17 */ [16, 'Stanton’s question', (g, s) => {
-    g.say(on(s, .2), 320, 40, 'The problem in one picture', {tone: 'big', size: 23, w: 500});
-    [['1919', '$p(5n+4)$ divides by 5'], ['1944', 'The rank sorts the shapes into five hours'], ['1954', 'Every hour has equally many'], ['2019', '**Which shape follows which?**']].forEach(([y, t], i) => { const a = 1 + i * 2, Y = 96 + i * 58, last = i === 3; g.fade(on(s, a), () => { g.box(60, Y - 20, 78, 40, last ? C.gold : C.mint, last ? C.brown : C.teal, 10, 2); g.text(99, Y, y, 20); if (i) g.arrow([99, Y - 38], [99, Y - 22], C.line, 3); }); g.say(on(s, a), 372, Y, t, {w: 430, size: 20.5, tone: last ? 'gold' : 'bare'}); });
-    g.say(on(s, 10), 320, 362, 'Simon Watts answered it in a preprint of December 2026. **The next film shows how.**', {w: 480, size: 20, tone: 'green'});
+  /* 15 */ [23, 'Where it stands', (g, s) => {
+    const t = Math.max(0, (s - .6) / 3.2), c = Math.min(5, Math.floor(t)); [0, 1].forEach(j => { const v = t - j * .5, i = Math.max(0, Math.floor(v)) % 3; five(g, 108 + j * 424, 196, 84, 5.8, CIRCLES[2 * i + j], v < 0 ? 0 : Math.min(1, (v % 1) * 7, (1 - v % 1) * 9), (v % 1) * 7.5); });
+    line(g, s, .3, undefined, 'The problem OPAC-001', {size: 23, tone: 'gold'}); T(g, s, 1.2, undefined, 320, 124, 'For every $n=5k+4$, give an explicit map $\\varphi$ with', {w: 240, size: 18.5}); T(g, s, 3.6, undefined, 320, 186, '$R(\\varphi(\\lambda))\\equiv R(\\lambda)+1$', {w: 250, size: 20, tone: 'green'}); T(g, s, 5, undefined, 320, 220, 'and $\\ \\varphi^5=\\mathrm{id}$,', {w: 250, size: 20, tone: 'green'}); T(g, s, 7, undefined, 320, 268, 'and the same for $n=7k+5$ with $7$.', {w: 240, size: 18.5}); T(g, s, 10.6, undefined, 320, 326, 'Since December 2026 there are two answers, found independently:', {w: 626, size: 18.5, tone: 'blue'}); T(g, s, 13, undefined, 320, 358, 'one by Watts, one by Li, Lin and Zang. Both are preprints.', {w: 626, size: 18.5}); T(g, s, 16.4, undefined, 320, 398, 'The solution film builds such a map step by step.', {w: 626, size: 19, tone: 'green'});
   }]
-]};
+])};
 });
