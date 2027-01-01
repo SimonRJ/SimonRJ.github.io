@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Solved (reviewed 16 December 2026) |
+| Mathematical status | Solved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1980s; Stanley form 1999 |
 | Year solved/disproved | 2026-12-11/14 (preprint) |
 | Lean 4 in this project | External source linked with the paper |
@@ -18,9 +18,9 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.
+Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula. A third preprint, by Hodges and Yin, ties these numbers to counting solutions of logic formulas.
 
-Sources: [arXiv 2612.22673](https://arxiv.org/abs/2612.22673) · [arXiv 2612.18835](https://arxiv.org/abs/2612.18835)
+Sources: [arXiv 2612.22673](https://arxiv.org/abs/2612.22673) · [arXiv 2612.18835](https://arxiv.org/abs/2612.18835) · [arXiv 2612.11453](https://arxiv.org/abs/2612.11453)
 
 ## Work in this folder
 

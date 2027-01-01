@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stanley-11 · Schubert structure constants · Representations &amp; symmetric functions</title>
-<meta name="description" content="Solved · Representations &amp; symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.">
+<meta name="description" content="Solved · Representations &amp; symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula. A third preprint, by Hodges and…">
 <link rel="canonical" href="https://simonrj.github.io/problems/stanley-11.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="Stanley-11 · Schubert structure constants · Representations &amp; symmetric functions"><meta property="og:url" content="https://simonrj.github.io/problems/stanley-11.html">
-<meta property="og:description" content="Solved · Representations &amp; symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-11 · Schubert structure constants · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-11.html", "description": "Solved · Representations & symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Solved · Representations &amp; symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula. A third preprint, by Hodges and…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stanley-11 · Schubert structure constants · Representations & symmetric functions", "url": "https://simonrj.github.io/problems/stanley-11.html", "description": "Solved · Representations & symmetric functions. Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula. A third preprint, by Hodges and…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/stanley-11.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stanley-11 · Schubert structure constants · Representations &amp; symmetric functions"><meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
 <script src="/assets/lean/catalog.js?v=0d8d3e5f2b5d" defer></script>
-<script src="/assets/problems.js?v=cf4909557a1c" defer></script>
+<script src="/assets/problems.js?v=3e9dfbb04a6e" defer></script>
 <script src="/assets/welcome.js?v=e37e7782b404" defer></script>
 <script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
@@ -45,8 +45,8 @@
 <p>Solved · Lean 4 — <a href="/lean/#stanley-11">External files</a> · Preprint</p>
 <p>Posed by · Richard Stanley (1999)</p>
 <p>Result by Thomas Lam and, independently, Hunter Spink and Vasu Tewari (2026)</p>
-<p>Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.</p>
-<p>Catalogue review · 2026-12-16</p>
+<p>Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula. A third preprint, by Hodges and Yin, ties these numbers to counting solutions of logic formulas.</p>
+<p>Catalogue review · 2027-01-01</p>
 <h2 id="question">Question</h2>
 <p>For $w\in S_n$ the Schubert polynomial $\mathfrak{S}_w\in\mathbb{Z}[x_1,\dots,x_{n-1}]$ is defined by $\mathfrak{S}_{w_0}=x_1^{n-1}x_2^{n-2}\cdots x_{n-1}$ for the longest permutation $w_0$, and $\mathfrak{S}_{ws_i}=\partial_i\mathfrak{S}_w$ whenever $\ell(ws_i)&lt;\ell(w)$, where $\partial_if=\dfrac{f-s_if}{x_i-x_{i+1}}$ and $s_i$ swaps $x_i,x_{i+1}$.</p>
 <p>The Schubert polynomials (over $S_\infty=\bigcup_n S_n$) form a $\mathbb{Z}$-basis of $\mathbb{Z}[x_1,x_2,\dots]$; the structure constants $c^w_{uv}$ are defined by $\mathfrak{S}_u\mathfrak{S}_v=\sum_w c^w_{uv}\,\mathfrak{S}_w$. Geometrically they are intersection numbers on the flag variety, hence nonnegative integers.</p>
@@ -60,6 +60,7 @@
 <p><a href="https://arxiv.org/abs/2612.18835">H. Spink and V. Tewari, A nonnegative formula for Schubert structure constants, preprint (2026). arXiv:2612.18835.</a></p>
 <p><a href="https://arxiv.org/abs/2612.22673">Separate proofs by Lam and by Spink and Tewari</a> · Two arXiv preprints · 2026</p>
 <p><a href="https://arxiv.org/abs/2612.18835">Spink and Tewari preprint</a></p>
+<p><a href="https://arxiv.org/abs/2612.11453">Hodges and Yin preprint (how hard the numbers are)</a></p>
 <p><a href="https://websites.umich.edu/~tfylam/SchubertLean.zip">Lam’s external Lean files (ZIP)</a></p>
 <h2 id="video">Films</h2>
 <p><a href="/problems/videos/stanley-11-problem.mp4">Problem video</a></p>

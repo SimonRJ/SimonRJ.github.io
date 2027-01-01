@@ -6946,8 +6946,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "solved",
 "label": "Solved",
-"explain": "Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula.",
-"reviewed": "2026-12-16",
+"explain": "Two December 2026 preprints give rules for Schubert multiplication. Lam counts odd source words derived from inversion diagrams. Spink and Tewari give a sum of squares formula. A third preprint, by Hodges and Yin, ties these numbers to counting solutions of logic formulas.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "external",
 "leanLabel": "External files",
@@ -6959,7 +6959,8 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/2612.22673",
-"https://arxiv.org/abs/2612.18835"
+"https://arxiv.org/abs/2612.18835",
+"https://arxiv.org/abs/2612.11453"
 ],
 "page": "/problems/stanley-11.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
@@ -6990,6 +6991,10 @@ window.PROBLEMS = [
 {
 "title": "Spink and Tewari preprint",
 "href": "https://arxiv.org/abs/2612.18835"
+},
+{
+"title": "Hodges and Yin preprint (how hard the numbers are)",
+"href": "https://arxiv.org/abs/2612.11453"
 },
 {
 "title": "Lam’s external Lean files (ZIP)",
@@ -7039,7 +7044,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-11-problem.jpg",
 "long": {
 "id": "stanley-11-problem",
-"src": "/assets/long/stanley-11-problem.js?v=1c0185bcc447",
+"src": "/assets/long/stanley-11-problem.js?v=efca766b723e",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -7052,7 +7057,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-11-solution.jpg",
 "long": {
 "id": "stanley-11-solution",
-"src": "/assets/long/stanley-11-solution.js?v=b88f7788bde9",
+"src": "/assets/long/stanley-11-solution.js?v=d5059d58f386",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
