@@ -9607,7 +9607,7 @@ window.PROBLEMS = [
 "solution": {
 "long": {
 "id": "other-04-solution",
-"src": "/assets/long/other-04-solution.js?v=50f042c86807",
+"src": "/assets/long/other-04-solution.js?v=cf92af0a2ea8",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",

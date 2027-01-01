@@ -16,8 +16,8 @@ let all = 0; for (let n = 3; n <= 11; n++) { let yes = 0, total = 0; const cols 
 J(P.TERMS).forEach(([r, t]) => ok.equal(both([...Array(r).fill(2), 1], Array(2 * r + 1).fill(1))[2].size, t));
 /* how common ones are */
 let p = Array(1001).fill(0); p[0] = 1; for (let k = 1; k <= 1000; k++) for (let i = k; i <= 1000; i++) p[i] += p[i - k]; J(P.BARS).forEach((v, j) => near(v, (p[1000 - j] - p[999 - j]) / p[1000], 1e-6)); near(P.S, Math.sqrt(6000) / Math.PI); J(P.DOTS).forEach(([c, v]) => { near(v, 1 - p[1000 - Math.ceil(c * P.S)] / p[1000], 1e-6); ok.ok(Math.abs(v - (1 - Math.exp(-c))) < .02); }); near(P.f(1), .63212055, 1e-7); near(P.OLD, 1 - Math.exp(-16 * Math.PI / (25 * Math.sqrt(6)))); ok.equal(P.OLD.toFixed(2), '0.56');
-/* the solution film: the row (2, 2, 1) again, the ones, and points at rest */
-J(Z.COLS).forEach(([m, f, a, b, v]) => { const [A, B] = both([2, 2, 1], m.slice().sort((x, y) => y - x)); ok.deepEqual([f, a, b], [ones(m), A + 0, B + 0]); ok.equal(v, row([2, 2, 1])(m)); ok.equal(2 * v, f * a - b); }); ok.equal(Z.COLS.length, parts(5).filter(ones).length);
+/* the solution film: the price of a stray direction, all ways to stray together, the ones, and points at rest */
+near(Z.FIRST, 16 * Math.PI / (25 * Math.sqrt(6))); J(Z.PRICE).forEach(([u, v]) => near(v, Math.log(Math.hypot(Math.sinh(.15), Math.sin(u / 2)) / Math.sinh(.15)))); J(Z.SUMS).forEach(([m, v]) => near(v, (1 + Math.exp(-m)) ** 1e5 - 1, 1e-4)); ok.ok(Z.SUMS[0][1] > 1 && Z.SUMS[1][1] < 1e-6);
 J(Z.ONES).forEach((v, j) => near(v, (p[1000 - j] - p[999 - j]) / p[1000], 1e-6)); near(Z.E, 1 - Math.exp(-1));
 { const x = J(Z.REST), H = t => { let a = 1, b = 2 * t; for (let k = 1; k < x.length; k++) [a, b] = [b, 2 * t * b - 2 * k * a]; return [b, 2 * x.length * a]; }; x.forEach(t => { const [h, d] = H(t); ok.ok(Math.abs(h / d) < .02, 'not a zero of the Hermite polynomial: ' + t); }); }
 /* the blocks for n = 10^36 and ratio 9/10, by the rules of Section 2 */
