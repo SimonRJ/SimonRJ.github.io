@@ -9596,7 +9596,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-04-problem.jpg",
 "long": {
 "id": "other-04-problem",
-"src": "/assets/long/other-04-problem.js?v=ee86eb0142e5",
+"src": "/assets/long/other-04-problem.js?v=a9ed18865c14",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
