@@ -6793,8 +6793,8 @@ window.PROBLEMS = [
 "topic": "Representations & symmetric functions",
 "status": "partial",
 "label": "Partial",
-"explain": "A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.",
-"reviewed": "2026-12-30",
+"explain": "A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. In 2026 OpenAI announced a proof of Saxl’s conjecture; Slonim’s preprint explains it. It shows that certain coefficients are positive, not what they count. Finding a direct rule with efficiently checkable objects for every triple remains open.",
+"reviewed": "2027-01-01",
 "lean": false,
 "leanStatus": "none",
 "leanLabel": "No project listed",
@@ -6807,11 +6807,11 @@ window.PROBLEMS = [
 "sources": [
 "https://arxiv.org/abs/2612.28645",
 "https://arxiv.org/abs/2612.11653",
-"https://hexagonmath.org/2612.02507v1",
 "https://arxiv.org/pdf/1105.3170#page=10",
 "https://arxiv.org/abs/2507.14026",
 "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
-"https://arxiv.org/abs/2612.26919"
+"https://arxiv.org/abs/2612.26919",
+"https://arxiv.org/abs/2612.02906"
 ],
 "page": "/problems/stanley-10.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=14",
@@ -6850,6 +6850,10 @@ window.PROBLEMS = [
 {
 "title": "Related preprint · arXiv 2507.14026",
 "href": "https://arxiv.org/abs/2507.14026"
+},
+{
+"title": "Slonim, the Saxl conjecture · arXiv 2612.02906",
+"href": "https://arxiv.org/abs/2612.02906"
 }
 ],
 "kind": "paper"

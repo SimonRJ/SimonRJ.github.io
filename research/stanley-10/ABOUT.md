@@ -6,7 +6,7 @@ Stanley’s list · Representations & symmetric functions
 
 | | |
 | --- | --- |
-| Mathematical status | Open · partial (reviewed 30 December 2026) |
+| Mathematical status | Open · partial (reviewed 1 January 2027) |
 | Early work | 1938; positive form 1979-1999 |
 | Lean 4 in this project | Planned |
 | Introduction | [Problem page](https://simonrj.github.io/problems/stanley-10.html) · [Film](https://simonrj.github.io/problems/videos/stanley-10-problem.mp4) |
@@ -15,11 +15,11 @@ Stanley’s list · Representations & symmetric functions
 
 ## Status
 
-A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. Finding a direct rule with efficiently checkable objects for every triple remains open.
+A direct counting rule is known in special cases. Pak and Slonim report a rule that works for almost all triples. In 2026 OpenAI announced a proof of Saxl’s conjecture; Slonim’s preprint explains it. It shows that certain coefficients are positive, not what they count. Finding a direct rule with efficiently checkable objects for every triple remains open.
 
 Murnaghan studied the coefficients in 1938. The counting problem appears in Stanley’s survey as Problem 10.
 
-Sources: [arXiv 2612.28645](https://arxiv.org/abs/2612.28645) · [arXiv 2612.11653](https://arxiv.org/abs/2612.11653) · [hexagonmath.org](https://hexagonmath.org/2612.02507v1) · [arXiv 1105.3170](https://arxiv.org/pdf/1105.3170#page=10) · [arXiv 2507.14026](https://arxiv.org/abs/2507.14026) · [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=14) · [arXiv 2612.26919](https://arxiv.org/abs/2612.26919)
+Sources: [arXiv 2612.28645](https://arxiv.org/abs/2612.28645) · [arXiv 2612.11653](https://arxiv.org/abs/2612.11653) · [arXiv 1105.3170](https://arxiv.org/pdf/1105.3170#page=10) · [arXiv 2507.14026](https://arxiv.org/abs/2507.14026) · [math.mit.edu](https://math.mit.edu/~rstan/papers/problems.pdf#page=14) · [arXiv 2612.26919](https://arxiv.org/abs/2612.26919) · [arXiv 2612.02906](https://arxiv.org/abs/2612.02906)
 
 ## Work in this folder
 
