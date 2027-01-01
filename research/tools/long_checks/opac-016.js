@@ -7,7 +7,7 @@ const all = n => { const out = []; const put = (v, l, r) => { if (v < 2) { out.p
 const hill = a => { let down = false; for (let i = 1; i < a.length; i++) { if (a[i] < a[i - 1]) down = true; else if (a[i] > a[i - 1] && down) return false; } return true; }, sort = L => S(L.map(S).sort());
 T('valleys are what they should be', [3, 4, 5, 6].every(n => sort(all(n)) === sort(perms(n).filter(isV)) && all(n).length === 2 ** (n - 1)) && sort(P.V4) === sort(all(4)));
 T('skylines', isV(P.SMOOTH) && !isV(P.ROUGH) && P.ROUGH[2] < P.ROUGH[1] && P.ROUGH[2] < P.ROUGH[3]);
-T('loops', P.LOOPS.every(([w, L]) => isV(w) && L.every(c => c.every((a, i) => w[a - 1] === c[(i + 1) % c.length])) && L.map(c => c.length).sort((a, b) => b - a).join('+') === type(w)) && type([2, 1, 3, 4]) === '2+1+1' && type([4, 3, 1, 2]) === '4');
+T('loops', P.LOOPS.every(([w, L]) => isV(w) && L.every(c => c.every((a, i) => w[a - 1] === c[(i + 1) % c.length])) && L.map(c => c.length).sort((a, b) => b - a).join('+') === type(w)) && type([2, 1, 3, 4]) === '2+1+1' && type([4, 2, 1, 3]) === '3+1' && S(count(4)['3+1']) && hill(P.ADD[0]) && hill(P.ADD[1]) && !hill(P.ADD[0].map((v, i) => v + P.ADD[1][i])));
 const same = (a, b) => S(Object.entries(a).sort()) === S(Object.entries(b).sort()); T('tables', same(P.C4, count(4)) && same(P.C6, count(6)) && P.FAM4.length === 5); T('one loop of nine', S(P.C9) === S(count(9)['9']) && S(P.C9) === '[0,1,3,6,8,6,3,1,0]');
 T('Pascal and one ninth', sum(P.PASCAL) === 256 && P.PASCAL.every((v, i) => v === all(9).filter(w => w.indexOf(1) === i).length && Math.abs(v / 9 - P.C9[i]) < 1));
 T('the range for 12', P.RANGE.length === 77 && P.RANGE.every(([k, a]) => S(a) === S(count12[k]) && hill(a))); T('tour', P.TOUR.every(k => k in count12) && new Set(P.TOUR.map(k => count12[k].indexOf(Math.max(...count12[k])))).size > 4);
@@ -17,6 +17,7 @@ T('single loops: valleys, good choices and the exact formula agree', Object.entr
 T('single loops up to 60 by the formula', span(60).every(i => { const a = exact(i + 1).map(Math.round); return a.every(v => v >= 0) && hill(a); }));
 T('n = 6', sort(Q.V6) === sort(all(6).filter(w => type(w) === '6')) && sort(Q.G6) === sort(subs(6).filter(q => sum(q) % 6 === 1)) && S(Q.PAIRS7.map(a => a.length)) === '[3,2,2,2,2,2,2]');
 T('twelve', S(Q.ONE12) === S(count12['12']) && S(Q.P12) === S(bin(12)) && Q.FIX12.every((v, k) => v === 12 * Q.ONE12[k] - Q.P12[k]) && Math.max(...Q.FIX12.map(Math.abs)) === 9 && Math.max(...Q.P12) === 462 && [1, 2, 3, 4, 5].every(k => Q.P12[k] - Q.P12[k - 1] > Math.abs(Q.FIX12[k]) + Math.abs(Q.FIX12[k - 1])));
+T('formula for k = 4', S(Q.TERMS.map(v => v[1])) === '[330,-10,3,1]' && sum(Q.TERMS.map(v => v[1])) === 12 * Q.ONE12[4] && Q.ONE12[4] === 27 && Q.STEP.every(([a, b]) => a > b) && S(Q.BADP) === '[9,6,7,2,1]' && !hill(Q.BADP) && S(Q.ONE[6]) === '[0,1,2,1,1,0]');
 T('halves', Q.HALF.every((v, i) => v >= 0 && v + (Q.HALF[i - 1] || 0) === Q.ONE[9][i])); T('two loops', S(Q.PROD) === S(Q.REAL) && S(Q.REAL) === S(count(9)['6+3']) && S(Q.PROD) === S(times(times(count(6)['6'], count(3)['3']), [1, 1])) && S(Q.SAME) === S(count12['4+4+4']) && S(Q.NAIVE) !== S(Q.SAME));
 T('77 families', Q.FAMS.length === 77 && Q.FAMS.every(([k, a]) => S(a) === S(count12[k]) && hill(a)));
 T('one hill for all families up to 13', [4, 5, 6, 7, 8, 9, 10, 11, 13].every(n => Object.values(count(n)).every(hill)));
