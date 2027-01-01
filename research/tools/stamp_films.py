@@ -32,11 +32,11 @@ for f in sorted(ROOT.rglob('*.html')):
     home = f == ROOT/'index.html'
     if home or f.parent == ROOT/'problems' and f.name != 'index.html':
         names = films_for('home' if home else 'detail', f.stem)
-        u = re.sub(r'<script src="/assets/(?:films/[\w-]+|play)\.js\?v=\w+" defer></script>\n', '', u)
-        u = re.sub(r'<link rel="stylesheet" href="/assets/play\.css\?v=\w+">\n', '', u)
+        u = re.sub(r'<script src="/assets/(?:films/[\w-]+|play|katex/katex\.min|long/kit)\.js\?v=\w+" defer></script>\n', '', u)
+        u = re.sub(r'<link rel="stylesheet" href="/assets/(?:play|katex/katex\.min|long/kit)\.css\?v=\w+">\n', '', u)
         if names:
             i = u.index('\n', u.rindex('<link rel="stylesheet"'))+1
-            tags = '<link rel="stylesheet" href="'+ref('play.css')+'">\n'+''.join(f'<script src="{ref(n)}" defer></script>\n' for n in names)
+            tags = ''.join(f'<link rel="stylesheet" href="{ref(n)}">\n' for n in [n for n in names if n.endswith('.css')]+['play.css'])+''.join(f'<script src="{ref(n)}" defer></script>\n' for n in names if n.endswith('.js'))
             u = u[:i]+tags+u[i:]; pages += 1
     if u != t: f.write_text(u, encoding='utf-8'); changed += 1
 print(len(rows), 'films;', pages, 'pages with films;', changed, 'files changed')

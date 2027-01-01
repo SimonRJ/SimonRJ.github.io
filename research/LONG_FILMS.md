@@ -131,3 +131,27 @@ bash research/tools/publish_long.sh stanley-01
 ```
 
 This runs the checks again, commits, puts your films on top of whatever the other session has pushed, rebuilds the pages and pushes. Use it for every problem as soon as it is finished; don't push another way, don't force-push, and don't save up many problems. Then open the live page and see that both films play.
+
+## The films of one minute on the overview page
+
+Since 1 January 2027 all 89 films in `assets/films` last about a minute (50 to 70 s) and use the dark stage. They show the problem and then the solution, or what is known and what is left to do. Details belong in the long films.
+
+```js
+films.short('opac-002', ({span, C, go}) => {
+  return {name: 'Title', facts: {…}, scenes: [
+    [9, 'p', ['Heading with $x^2$', [4, 'A note that comes after 4 s', 'gold']], (g, s) => { … }],
+  ]};
+});
+```
+
+- Parts: `p` problem, `s` solution, `k` what is known, `l` what is left (partly solved), `o` still open, `d` proof proposed, `a` announced. `check_films.js` compares them with the status in `problems/register.csv`.
+- The heading stands at the top, at most about 54 letters. The notes stand at the bottom, one line each: `[from, words, tone, until]`.
+- `assets/films/stage.js` fits the picture into the room between them, so a picture may use any coordinates. A fourth entry after the picture, `{full: true}`, gives the whole stage of 640 × 430 units (used for the 3D queens in SS-06).
+- Every number in a picture stands in `facts`, and `check_film_maths.py` or `check_play.py` works it out again.
+
+```sh
+python3 research/tools/check_short.py opac-002 --sheet /tmp/sheet.png     # plays it in a browser; then look at the sheet
+node research/tools/check_films.js opac-002
+python3 research/tools/check_film_maths.py opac-002
+python3 research/tools/stamp_films.py                                      # after every change
+```

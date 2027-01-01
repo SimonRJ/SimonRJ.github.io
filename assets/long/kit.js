@@ -53,32 +53,33 @@ function years(g, k, list, now, y = 402) {
   g.fade(k, () => { g.line([[40, y - 12], [600, y - 12]], C.line, 3); list.forEach((t, i) => { const lit = i === now; g.disc(X(i), y - 12, lit ? 8 : 5.5, lit ? C.gold : i < now ? C.teal : C.paper, lit ? C.brown : C.teal, 2.4); g.text(X(i), y + 10, t, 16, lit ? C.ink : C.soft, 'center', lit ? 700 : 500); }); });
 }
 const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-function longPlayer(panel, f) {
+// o: {short: a film of a minute on the overview page, with fewer buttons; href, source: a link; ended, touched: what to do then}
+function longPlayer(panel, f, o = {}) {
   const total = sum(f.scenes.map(x => x[0])), starts = f.scenes.map((_, i) => sum(f.scenes.slice(0, i).map(x => x[0]))), names = [...new Set(f.scenes.map(x => x[1]))], at = names.map(n => starts[f.scenes.findIndex(x => x[1] === n)]);
-  const root = node('div', {class: 'long'}, panel), stage = node('div', {class: 'long-stage'}, root), canvas = node('canvas', {role: 'img', 'aria-label': f.name + '. An animation of ' + Math.round(total / 60) + ' minutes. Its text is under “Read the script”.'}, stage), layer = node('div', {class: 'long-notes'}, stage);
+  const root = node('div', {class: 'long'}, panel), stage = node('div', {class: 'long-stage'}, root), canvas = node('canvas', {role: 'img', 'aria-label': f.name + '. An animation of ' + (o.short ? 'a minute' : Math.round(total / 60) + ' minutes') + '. Its text is under “Read the script”.'}, stage), layer = node('div', {class: 'long-notes'}, stage);
   if (f.night) root.classList.add('night');     // a dark stage: light text without boxes, see kit.css
   const big = node('button', {type: 'button', class: 'long-big', 'aria-label': 'Play ' + f.name}, stage); big.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 17v30l25-15z" fill="currentColor"/></svg>';
   const row = node('div', {class: 'long-row'}, root), button = (cls, label, text, act) => { const b = node('button', {type: 'button', class: cls, 'aria-label': label}, row, text); b.onclick = act; return b; };
-  const play = button('long-go', 'Play', 'Play', () => run(!live)); button('', 'Back 10 seconds', '−10 s', () => seek(t - 10)); button('', 'Forward 10 seconds', '+10 s', () => seek(t + 10));
+  const touch = () => o.touched?.(), play = button('long-go', 'Play', 'Play', () => { touch(); run(!live); }); if (!o.short) { button('', 'Back 10 seconds', '−10 s', () => seek(t - 10)); button('', 'Forward 10 seconds', '+10 s', () => seek(t + 10)); }
   const bar = node('input', {type: 'range', min: 0, max: total, step: .1, value: 0, 'aria-label': 'Place in the film'}, row), time = node('span', {class: 'long-time'}, row);
-  const SPEEDS = [1, 1.25, 1.5, .75]; let speed = 1; const pace = button('', 'Speed', '1×', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % 4]; pace.textContent = speed + '×'; });
+  const SPEEDS = [1, 1.25, 1.5, .75]; let speed = 1; const pace = o.short ? null : button('', 'Speed', '1×', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % 4]; pace.textContent = speed + '×'; });
   button('long-full', 'Full screen', 'Full screen', () => wide(!root.classList.contains('wide')));
   // Full screen: the film is lifted out of the page. On a phone held upright it is turned on its side, so the text is much bigger.
-  const full = row.lastChild, place = document.createComment('film');
+  const full = row.lastChild; if (o.href) node('a', {class: 'long-more', href: o.href}, row, o.source + ' →'); const place = document.createComment('film');
   const esc = e => { if (e.key === 'Escape') wide(false); };
   function wide(yes) { if (yes === root.classList.contains('wide')) return; if (yes) { root.before(place); document.body.append(root); document.addEventListener('keydown', esc); } else { place.replaceWith(root); document.removeEventListener('keydown', esc); } root.classList.toggle('wide', yes); document.documentElement.classList.toggle('long-open', yes); full.textContent = yes ? 'Close' : 'Full screen'; full.setAttribute('aria-label', yes ? 'Close full screen' : 'Full screen'); full.focus({preventScroll: true}); if (!yes) stage.scrollIntoView({block: 'nearest'}); resize(); }
-  const parts = node('div', {class: 'long-parts', role: 'group', 'aria-label': 'Chapters'}, root), picks = names.map((n, i) => { const b = node('button', {type: 'button'}, parts); node('small', {}, b, clock(at[i])); b.append(n); b.onclick = () => { seek(at[i]); run(true); }; return b; });
+  const parts = node('div', {class: 'long-parts', role: 'group', 'aria-label': 'Chapters'}, root), picks = names.map((n, i) => { const b = node('button', {type: 'button'}, parts); node('small', {}, b, clock(at[i])); b.append(n); b.onclick = () => { touch(); seek(at[i]); run(true); }; return b; });
   const script = node('details', {class: 'film-script'}, root); node('summary', {}, script, 'Read the script');
-  const pen = new Long(canvas, layer); let t = 0, live = false, last = 0, frame = 0, fresh = true;
+  const pen = new Long(canvas, layer); if (f.colours) pen.C = f.colours; let t = 0, live = false, last = 0, frame = 0, fresh = true;
   function draw(v, p = pen) { const i = Math.max(0, starts.filter(a => a <= v).length - 1), sc = f.scenes[i]; p.start(); sc[2](p, Math.min(v - starts[i], sc[0])); p.end(); return i; }
   function show() { const i = draw(fresh ? f.poster ?? total - 1 : t), k = names.indexOf(f.scenes[i][1]); picks.forEach((b, j) => b.setAttribute('aria-pressed', String(!fresh && j === k))); bar.value = t; time.textContent = clock(t) + ' / ' + clock(total); bar.setAttribute('aria-valuetext', clock(t) + ' of ' + clock(total)); }
   function seek(v) { fresh = false; root.classList.remove('fresh'); t = Math.min(total, Math.max(0, v)); show(); }
-  function tick(now) { if (!live) return; if (!root.isConnected) return run(false); t += Math.min(.1, Math.max(0, now - last) / 1000) * speed; last = now; if (t >= total) { t = total; show(); run(false); return; } show(); frame = requestAnimationFrame(tick); }
+  function tick(now) { if (!live) return; if (!root.isConnected) return run(false); t += Math.min(.1, Math.max(0, now - last) / 1000) * speed; last = now; if (t >= total) { t = total; show(); run(false); o.ended?.(); return; } show(); frame = requestAnimationFrame(tick); }
   function run(yes) { cancelAnimationFrame(frame); live = yes; if (yes) { fresh = false; root.classList.remove('fresh'); if (t >= total) t = 0; last = performance.now(); frame = requestAnimationFrame(tick); } play.textContent = yes ? 'Pause' : t >= total ? 'Again' : 'Play'; play.setAttribute('aria-label', play.textContent); }
   const resize = () => { pen.fit(); show(); };
-  big.onclick = () => run(true); canvas.onclick = () => run(!live); bar.oninput = () => { run(false); seek(+bar.value); };
+  big.onclick = () => { touch(); run(true); }; canvas.onclick = () => { touch(); run(!live); }; bar.oninput = () => { touch(); run(false); seek(+bar.value); };
   // The script is read off the film itself, so it always says what the picture says.
-  script.ontoggle = () => { if (!script.open || script.querySelector('ol')) return; const list = node('ol', {}, script), seen = new Set(), p = new Long(document.createElement('canvas'), node('div')); let v = 0; p.log = w => { if (seen.has(w)) return; seen.add(w); const from = Math.max(0, v - .5), li = node('li', {}, list), b = node('button', {type: 'button', 'aria-label': 'Play from ' + clock(from)}, li, clock(from)); b.onclick = () => { seek(from); run(true); stage.scrollIntoView({block: 'nearest'}); }; const s = node('span', {}, li); s.innerHTML = rich(w).replace(/<br>/g, ' '); }; for (; v < total; v += .5) draw(v, p); };
+  script.ontoggle = () => { if (!script.open || script.querySelector('ol')) return; const list = node('ol', {}, script), seen = new Set(), p = new Long(document.createElement('canvas'), node('div')); if (f.colours) p.C = f.colours; let v = 0; p.log = w => { if (seen.has(w)) return; seen.add(w); const from = Math.max(0, v - .5), li = node('li', {}, list), b = node('button', {type: 'button', 'aria-label': 'Play from ' + clock(from)}, li, clock(from)); b.onclick = () => { seek(from); run(true); stage.scrollIntoView({block: 'nearest'}); }; const s = node('span', {}, li); s.innerHTML = rich(w).replace(/<br>/g, ' '); }; for (; v < total; v += .5) draw(v, p); };
   root.classList.add('fresh'); run(false); show();
   document.fonts?.ready.then(resize); if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
   return root.film = {seek, run, total, starts, pen, get t() { return t; }};
@@ -249,7 +250,7 @@ K.real = (() => {
   return {see, path, lay, turned, counter, wood, plank, square, slab, cell, mid, board, face, brick, castBricks, bricks, rows, ring, flat, clock, clockAt, smooth, terms, termAt, cube, towers, towerAt, fold, paper, creased, sideFold, rowFold, creaseLine, MOUNT, VALE, GOLD: '#ffc65c', STEEL: '#8fb4d6', IVORY: '#fff3dc'};
 })();
 const waiting = {};
-window.longFilms = {LONG, add: (id, make) => { LONG[id] = make(K); }, play: longPlayer,
+window.longFilms = {LONG, add: (id, make) => { LONG[id] = make(K); }, play: longPlayer, Long, rich,
   // Load a film the first time it is wanted.
   open(panel, id, src) { const ready = LONG[id] ? Promise.resolve() : waiting[id] ??= new Promise((ok, no) => { const s = node('script', {src}, document.head); s.onload = ok; s.onerror = () => { delete waiting[id]; no(); }; }); return ready.then(() => longPlayer(panel, LONG[id]), () => { node('p', {}, panel, 'This film did not load. Please reload the page.'); }); }};
 })();

@@ -122,3 +122,10 @@ button.dot{width:44px;height:44px;padding:0;font:600 15px/1 var(--sans);font-var
 }
 @media(max-width:520px){.play-tabs small{display:none}}
 @media(max-width:374px){.play-tabs{gap:1px}.play-tabs button{font-size:13px;padding:0 4px}}
+/* The films on the dark stage (films/stage.js). */
+.play-stage .long{max-width:none}
+.play-stage .long-row{gap:10px;margin-top:12px}.play-stage .long-row .long-more{display:inline-flex;align-items:center;min-height:42px;font-size:15px;white-space:nowrap}
+@media(max-width:740px){.play-stage .long-stage{border-radius:0;margin-inline:calc(50% - 50vw);border-width:0}.play-stage .long.wide .long-stage{margin:0}}
+@media(min-width:1061px){.play-stage .long:not(.wide){max-width:calc(clamp(290px,calc(100vh - 372px),560px)*640/430);margin:auto}.play-stage .long:not(.wide) .long-row{flex-wrap:nowrap}.play-stage .long-parts{margin-top:8px}}
+@media(min-width:1061px) and (max-height:780px){.play-stage .long:not(.wide){max-width:calc(clamp(270px,calc(100vh - 336px),560px)*640/430)}}
+.long.wide .long-more{display:none}

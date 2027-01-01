@@ -94,7 +94,7 @@ FILMS_ON_PROBLEM_PAGES = False
 
 def films_for(view, stem):
     """The film scripts that a page loads, in order."""
-    if view=='home':return ['films/kit.js','films/list.js','play.js']
+    if view=='home':return ['katex/katex.min.css','long/kit.css','films/kit.js','katex/katex.min.js','long/kit.js','films/stage.js','films/list.js','play.js']
     own='films/'+stem+'.js'
     return ['films/kit.js',own] if FILMS_ON_PROBLEM_PAGES and view=='detail' and (ROOT/'assets'/own).exists() else []
 
@@ -138,7 +138,7 @@ def build(problems):
         if schema:
             meta=json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False).replace('<',r'\u003c')
         moving=films_for(view, Path(path).stem)
-        css=styles+('\n<link rel="stylesheet" href="'+ref('play.css')+'">' if moving else '')
+        css=styles+''.join('\n<link rel="stylesheet" href="'+ref(n)+'">' for n in [n for n in moving if n.endswith('.css')]+['play.css'] if moving)
         if view=='detail':css+='\n<link rel="stylesheet" href="'+ref('list.css')+'">'
         js=scripts if view!='publications' else '\n'.join(f'<script src="{ref(n)}" defer></script>' for n in ['library-nav.js','discovery.js'])
         own={'lean':lean,'papers':papers}.get(view)
@@ -147,7 +147,7 @@ def build(problems):
             js='\n'.join(f'<script src="{ref(n)}" defer></script>' for n in own if n.endswith('.js'))
         section='papers' if path.startswith('/publications/') else view  # the tab that the top bar marks
         if moving:  # they come first, because welcome.js and workspace.js place them
-            js=''.join(f'<script src="{ref(n)}" defer></script>\n' for n in moving)+js
+            js=''.join(f'<script src="{ref(n)}" defer></script>\n' for n in moving if n.endswith('.js'))+js
         target = ROOT / path.lstrip('/')
         if path.endswith('/'):
             target /= 'index.html'

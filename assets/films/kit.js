@@ -75,7 +75,7 @@ const go = (s, from, to) => ease((s - from) / (to - from));
 const mix = (a, b, k) => a + (b - a) * k;
 const between = (p, q, k) => [mix(p[0], q[0], k), mix(p[1], q[1], k)];
 class Pen {
-  constructor(canvas, fine = 2) { this.canvas = canvas; this.fine = fine; this.c = canvas.getContext('2d'); canvas.width = 580 * fine; canvas.height = 400 * fine; }
+  constructor(canvas, fine = 2) { this.C = C; this.canvas = canvas; this.fine = fine; this.c = canvas.getContext('2d'); canvas.width = 580 * fine; canvas.height = 400 * fine; }
   start() { const c = this.c; c.setTransform(this.fine, 0, 0, this.fine, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, 580, 400); }
   fade(a, f) { if (a <= 0) return; const c = this.c, was = c.globalAlpha; c.globalAlpha = was * Math.min(1, a); f(); c.globalAlpha = was; }
   box(x, y, w, h, fill, edge, r = 2, width = 1.4) { const c = this.c; c.beginPath(); if (r && c.roundRect) c.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); else c.rect(x, y, w, h); if (fill) { c.fillStyle = fill; c.fill(); } if (edge) { c.strokeStyle = edge; c.lineWidth = width; c.stroke(); } }
@@ -88,28 +88,35 @@ class Pen {
   arrow(a, b, colour, w = 4) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 1) return; const x = (b[0] - a[0]) / d, y = (b[1] - a[1]) / d, h = Math.min(w * 3, d), p = [b[0] - x * h, b[1] - y * h]; this.line([a, [b[0] - x * h * .8, b[1] - y * h * .8]], colour, w); this.area([b, [p[0] - y * h * .5, p[1] + x * h * .5], [p[0] + y * h * .5, p[1] - x * h * .5]], colour); }
   // A curved arrow. bend: how far its middle is pushed out, to the left of the way from a to b.
   hop(a, b, bend, k, colour, w = 3) { if (k <= 0) return; const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, m = [(a[0] + b[0]) / 2 + (b[1] - a[1]) / d * bend * 2, (a[1] + b[1]) / 2 - (b[0] - a[0]) / d * bend * 2], at = t => [(1 - t) ** 2 * a[0] + 2 * t * (1 - t) * m[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * m[1] + t * t * b[1]]; const n = 20, pts = span(n + 1).map(i => at(i / n * k * .97)); this.line(pts, colour, w); this.arrow(pts[n - 2], at(k), colour, w); }
-  tick(x, y, r = 12, colour = C.deep, width = 5) { this.line([[x - r, y], [x - r * .3, y + r * .7], [x + r, y - r * .8]], colour, width); }
-  cross(x, y, r = 11, colour = C.red, width = 5) { this.line([[x - r, y - r], [x + r, y + r]], colour, width); this.line([[x + r, y - r], [x - r, y + r]], colour, width); }
-  text(x, y, words, size = 20, colour = C.ink, align = 'center', weight = 600) { const c = this.c; c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif'; c.fillStyle = colour; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(words, x, y + size * .04); }
+  tick(x, y, r = 12, colour = this.C.deep, width = 5) { this.line([[x - r, y], [x - r * .3, y + r * .7], [x + r, y - r * .8]], colour, width); }
+  cross(x, y, r = 11, colour = this.C.red, width = 5) { this.line([[x - r, y - r], [x + r, y + r]], colour, width); this.line([[x + r, y - r], [x - r, y + r]], colour, width); }
+  text(x, y, words, size = 20, colour = this.C.ink, align = 'center', weight = 600) { const c = this.c; c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif'; c.fillStyle = colour; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(words, x, y + size * .04); }
   // Words of different colours in one line, centred on x: [[words, colour], ...]
-  words(x, y, parts, size = 20, weight = 600, align = 'center') { const c = this.c; c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif'; const w = parts.map(p => c.measureText ? c.measureText(p[0]).width : 0); let at = align === 'left' ? x : x - sum(w) / 2; parts.forEach(([t, colour], i) => { this.text(at, y, t, size, colour || C.ink, 'left', weight); at += w[i]; }); }
+  words(x, y, parts, size = 20, weight = 600, align = 'center') { const c = this.c; c.font = weight + ' ' + size + 'px Inter, system-ui, sans-serif'; const w = parts.map(p => c.measureText ? c.measureText(p[0]).width : 0); let at = align === 'left' ? x : x - sum(w) / 2; parts.forEach(([t, colour], i) => { this.text(at, y, t, size, colour || this.C.ink, 'left', weight); at += w[i]; }); }
 }
+/* ---------- the dark stage of the films on the overview page: the same names, other colours (see stage.js) ---------- */
+const NIGHT = {ink: '#eef5f9', soft: '#9db3c6', line: '#4d6d8a', faint: '#2b435c', paper: '#15293d', mint: '#17705f', teal: '#35dcb4', deep: '#5fe8c6', gold: '#a66d16', brown: '#ffc65c', rust: '#ff9d5c', sand: '#4d3a1c', red: '#ff7f9c', blush: '#7d2f4a', blue: '#6fc3ff', sky: '#245a92', plum: '#c79bff', lilac: '#58408f'};
+const bright = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return /^#[0-9a-f]{6}$/i.test(h) && .3 * v[0] + .59 * v[1] + .11 * v[2] > 140; };
+const readable = (fill, ink) => fill && ink && bright(fill) && bright(ink) ? '#0b1826' : ink;     // dark words on a bright tile
 /* ---------- things that many films draw ---------- */
+const things = C => {
+// On the dark stage solid things shine in their own colour.
+const PAIRS = {[C.mint]: C.teal, [C.gold]: C.brown, [C.sky]: C.blue, [C.lilac]: C.plum, [C.blush]: C.red, [C.sand]: C.rust}, lit = (fill, edge) => C === NIGHT && edge && PAIRS[fill] === edge ? [edge, '#ffffff55'] : [fill, edge];
 // Small shapes are drawn as plain tiles in their edge colour, because outlines would blur.
-function shape(g, rows, x, y, z, fill = C.mint, edge = C.teal) { const big = z > 9; rows.forEach((v, i) => { for (let j = 0; j < v; j++) g.box(x + j * z + .5, y + i * z + .5, z - 1, z - 1, big ? fill : edge, big ? edge : null, big ? 3 : 0); }); }
+function shape(g, rows, x, y, z, fill = C.mint, edge = C.teal) { const big = z > 9; [fill, edge] = lit(fill, edge); if (!big && C === NIGHT) edge = fill; rows.forEach((v, i) => { for (let j = 0; j < v; j++) g.box(x + j * z + .5, y + i * z + .5, z - 1, z - 1, big ? fill : edge, big ? edge : null, big ? 3 : 0); }); }
 const centred = (g, rows, cx, cy, z, fill, edge) => shape(g, rows, cx - (rows[0] || 0) * z / 2, cy - rows.length * z / 2, z, fill, edge);
 // A strip that is peeled off a shape, drawn from its first square to its last. Gold counts −1.
 function strip(g, {cells, sign}, x, y, z, k, label) {
-  const at = ([i, j]) => [x + (j + .5) * z, y + (i + .5) * z], [fill, edge] = sign < 0 ? [C.gold, C.brown] : [C.teal, '#fff'], far = (cells.length - 1) * k, whole = Math.floor(far);
+  const at = ([i, j]) => [x + (j + .5) * z, y + (i + .5) * z], [fill, edge] = sign < 0 ? [C.gold, C.brown] : [C.teal, '#ffffff'], far = (cells.length - 1) * k, whole = Math.floor(far);
   const line = cells.slice(0, whole + 1).map(at); if (whole < cells.length - 1) { const [a, b] = [at(cells[whole]), at(cells[whole + 1])]; line.push([mix(a[0], b[0], far - whole), mix(a[1], b[1], far - whole)]); }
-  g.line(line, fill, z * .52); g.disc(...line[0], z * .26, fill); g.text(...line[0], label, z * .42, sign < 0 ? C.ink : '#fff', 'center', 700);
+  g.line(line, fill, z * .52); g.disc(...line[0], z * .26, fill); g.text(...line[0], label, z * .42, readable(fill, sign < 0 ? C.ink : '#ffffff'), 'center', 700);
 }
 const spot = (cx, cy, r, h, p) => [cx + r * Math.sin(2 * Math.PI * h / p), cy - r * Math.cos(2 * Math.PI * h / p)];
 const ring = (cx, cy, r, n, turn = 0) => span(n).map(i => spot(cx, cy, r, i + turn, n));
 // A round chip with a number or a word on it.
-function chip(g, x, y, r, words = '', fill = C.mint, edge = C.teal, ink = C.ink) { g.disc(x, y, r, fill, edge, Math.max(1.6, r / 9)); if (words !== '') g.text(x, y, words, r * (String(words).length > 2 ? .8 : 1.05), ink); }
+function chip(g, x, y, r, words = '', fill = C.mint, edge = C.teal, ink = C.ink) { g.disc(x, y, r, fill, edge, Math.max(1.6, r / 9)); if (words !== '') g.text(x, y, words, r * (String(words).length > 2 ? .8 : 1.05), readable(fill, ink)); }
 // A square card with a number or a word on it.
-function card(g, x, y, z, words = '', fill = C.mint, edge = C.teal, ink = C.ink, size = z * .52) { g.box(x - z / 2, y - z / 2, z, z, fill, edge, z / 8, Math.max(1.4, z / 24)); if (words !== '') g.text(x, y, words, size, ink); }
+function card(g, x, y, z, words = '', fill = C.mint, edge = C.teal, ink = C.ink, size = z * .52) { g.box(x - z / 2, y - z / 2, z, z, fill, edge, z / 8, Math.max(1.4, z / 24)); if (words !== '') g.text(x, y, words, size, readable(fill, ink)); }
 // Rows of boxes with entries, like a tableau. look(i, j, entry) may give [fill, edge, ink], or null for no box.
 function boxes(g, rows, x, y, z, look = () => [], size = z * .5) { rows.forEach((row, i) => row.forEach((v, j) => { const l = look(i, j, v); if (l) card(g, x + (j + .5) * z, y + (i + .5) * z, z - 2, v ?? '', l[0] || C.mint, l[1] || C.teal, l[2] || C.ink, size); })); }
 // Dots joined by lines. look: {r, name(i), dot(i): [fill, edge, ink], edge([a, b]): [colour, width, how much is drawn] or null}
@@ -120,14 +127,14 @@ function graph(g, at, edges, look = {}) {
 // Upright bars for a list of numbers. Negative numbers hang below the line. o: {x, y, w, h, top, k(i), look(i, v), name(i), values}
 function bars(g, list, o) {
   const {x, y, w, h, k = () => 1, look = (i, v) => v < 0 ? [C.gold, C.brown] : [C.mint, C.teal], name, values = true} = o, top = o.top ?? Math.max(...list.map(Math.abs), 1), step = w / list.length, size = o.size ?? Math.min(20, Math.max(17, step * .5));
-  list.forEach((v, i) => { const a = k(i), tall = h * Math.abs(v) / top * a, [fill, edge] = look(i, v), wide = Math.min(step * .78, 64), left = x + (i + .5) * step - wide / 2;
-    if (tall > .3) g.box(left, v < 0 ? y : y - tall, wide, tall, fill, edge, 3); if (values) g.fade(a, () => g.text(x + (i + .5) * step, v < 0 ? y + tall + size * .8 : y - tall - size * .8, minus(v), size)); if (name) g.text(x + (i + .5) * step, v < 0 ? y - size * .8 : y + size, name(i), size, C.soft, 'center', 500); });
+  list.forEach((v, i) => { const a = k(i), tall = h * Math.abs(v) / top * a, [fill, edge] = look(i, v), wide = Math.min(step * .78, 64), [solid, rim] = lit(fill, edge), left = x + (i + .5) * step - wide / 2;
+    if (tall > .3) g.box(left, v < 0 ? y : y - tall, wide, tall, solid, rim, 3); if (values) g.fade(a, () => g.text(x + (i + .5) * step, v < 0 ? y + tall + size * .8 : y - tall - size * .8, minus(v), size)); if (name) g.text(x + (i + .5) * step, v < 0 ? y - size * .8 : y + size, name(i), size, C.soft, 'center', 500); });
   g.line([[x, y], [x + w, y]], C.line, 2.5);
 }
 const HUES = [[C.mint, C.teal], [C.gold, C.brown], [C.sky, C.blue], [C.lilac, C.plum], [C.blush, C.red], [C.sand, C.rust]];
 // Blocks piled up by their score. With runs, each run gets its own colour, and split (0 to 1) pulls the runs apart into rows.
 function piles(g, counts, {cx = 290, y = 330, dx = 26, h = 22, k = () => 1, look, runs, split = 0, top = 40, rowGap = 40, axis = 1, every = 1, size = 17} = {}) {
-  const scores = Object.keys(counts).map(Number).filter(s => counts[s]).sort((a, b) => a - b), X = s => cx + s * dx, draw = (s, l, yy, [fill, edge]) => g.box(X(s) - dx / 2 + 1, yy - h + 1, dx - 2, h - 2, fill, edge, Math.min(4, h / 4), h > 9 ? 1.6 : .8);
+  const scores = Object.keys(counts).map(Number).filter(s => counts[s]).sort((a, b) => a - b), X = s => cx + s * dx, draw = (s, l, yy, pair) => g.box(X(s) - dx / 2 + 1, yy - h + 1, dx - 2, h - 2, ...lit(...pair), Math.min(4, h / 4), h > 9 ? 1.6 : .8);
   if (runs) runs.forEach((run, r) => run.forEach(([s, l]) => g.fade(k(s, l), () => draw(s, l, mix(y - l * h, top + r * rowGap + h, split), HUES[r % 6]))));
   else for (const s of scores) span(counts[s]).forEach(l => g.fade(k(s, l), () => draw(s, l, y - l * h, look ? look(s, l) : HUES[0])));
   if (axis) { const lo = scores[0], hi = scores.at(-1); g.line([[X(lo) - dx * .6, y + 1], [X(hi) + dx * .6, y + 1]], C.line, 2.5); for (let s = lo; s <= hi; s++) if (s % every === 0) g.text(X(s), y + 17, minus(s), size, C.soft, 'center', 500); }
@@ -186,7 +193,7 @@ function drawTower(g, counts, cx, y, {dx = 76, dy = 56, size = 27, k = () => 1, 
 function layers(g, counts, {x = 70, w = 440, y = 180, z = 42, k = () => 1, link = 0} = {}) {
   const X = i => x + i * w / (counts.length - 1), Y = (i, a) => y + (a - (counts[i] - 1) / 2) * z;
   for (let i = 0; i < (counts.length - 1) / 2; i++) span(counts[i]).forEach(a => g.grow([[X(i), Y(i, a)], [X(i + 1), Y(i + 1, a)]], link * 2 - i, C.rust, 4));
-  counts.forEach((v, i) => span(v).forEach(a => g.fade(k(i), () => g.disc(X(i), Y(i, a), z * .38, C.mint, C.teal, 2.5)))); return X;
+  counts.forEach((v, i) => span(v).forEach(a => g.fade(k(i), () => g.box(X(i) - z * .37, Y(i, a) - z * .37, z * .74, z * .74, C.mint, C.teal, 5, 2.5)))); return X;
 }
 // A shuffle: coloured dots on top, each one sent to its place below. w[i] is the place of dot i, counted from 0.
 function shuffle(g, w, x, y, {dx = 44, dy = 70, r = 13, k = 1, names = 0} = {}) { const X = i => x + (i - (w.length - 1) / 2) * dx; w.forEach((v, i) => g.grow([[X(i), y], [X(v), y + dy]], k, HUES[i % 6][1], r / 3.2)); w.forEach((v, i) => { chip(g, X(i), y, r, names ? i + 1 : '', ...HUES[i % 6]); if (k >= 1) chip(g, X(v), y + dy, r, names ? i + 1 : '', ...HUES[i % 6]); }); }
@@ -205,7 +212,10 @@ function curve(g, f, {a, b, low, high, x = 60, y = 40, w = 460, h = 280, k = 1, 
   for (let i = 0; i <= 160; i++) { const v = a + (b - a) * i / 160, u = f(v); if (u >= low && u <= high) pts.push([X(v), Y(u)]); } g.grow(pts, k, colour, width);
   roots.forEach(r => g.disc(X(r), Y(0), 9, C.gold, C.brown, 3)); return {X, Y};
 }
-const K = {curve, orders, shuffle, project, CUBE, OCTAHEDRON, solid, tower, drawTower, layers, shortcuts, rewire, quiver, character, peels, signOf, strip, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, C, ease, go, mix, between, Pen, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, tally, partitionCounts, cutRuns, piles, HUES, wheel};
+return {C, curve, orders, shuffle, project, CUBE, OCTAHEDRON, solid, tower, drawTower, layers, shortcuts, rewire, quiver, strip, shape, centred, spot, ring, chip, card, boxes, graph, bars, list, unsolved, piles, HUES, wheel};
+};
+const K = {character, peels, signOf, mod, minus, sum, span, partitions, permutations, choose, times, dice, up, down, poly, ease, go, mix, between, Pen, tally, partitionCounts, cutRuns, ...things(C)};
+K.dark = {...K, ...things(NIGHT)};
 
 /* ---------- the player ---------- */
 const PARTS = {p: 'Problem', s: 'Solution', k: 'What’s known', o: 'Still open', l: 'Left to do', d: 'Proposed proof', a: 'Announced'};
@@ -242,6 +252,8 @@ function player(panel, f, o = {}) {
 const FILMS = {};
 window.films = {
   K, PARTS, FILMS, player, node,
+  // A film of one minute on the dark stage. films/stage.js replaces this; without it only the facts of the film can be read.
+  short(id, make) { FILMS[id] = {id, ...make(K.dark)}; },
   add(id, make) { FILMS[id] = {id, ...make(K)}; },
   // The section on a problem's own page. It stays still until it is played.
   section(id) {

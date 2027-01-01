@@ -2,7 +2,7 @@
 // loaded only when it is its turn. They play one after another until the visitor uses a control.
 (() => {
 'use strict';
-const {K: {mod}, FILMS, LIST, player, node} = window.films;
+const {K: {mod}, FILMS, LIST, player, onStage, node} = window.films;
 const OLD = {clock: 'opac-001', signs: 'opac-038', folds: 'other-01', sunflowers: 'other-13', shadows: 'opac-018'};  // names in older links
 const LOOK = {'Solved or disproved': 'done', 'Partly solved': 'part', 'Still open': 'open', 'Proof not yet confirmed': 'claim'};
 const waiting = {};
@@ -37,7 +37,7 @@ window.playground = function () {
     title.textContent = f.name; tag.replaceChildren(); node('i', {class: 'dot ' + LOOK[f.kind]}, tag); node('span', {}, tag, f.source + ' · ' + f.kind); open(setOf(f)); for (const id in dots) dots[id].setAttribute('aria-pressed', id === f.id); panel.setAttribute('aria-label', f.name);
     return load(f).then(() => {
       if (mine !== call) return;
-      panel.replaceChildren(); film = player(panel, FILMS[f.id], {href: f.page || '/problems/' + f.id + '.html', source: 'Open ' + f.source, fine: 3, ended: () => { if (free) wait = setTimeout(() => { if (free && seen) turn(index + 1, true); }, 2500); }});
+      panel.replaceChildren(); film = (FILMS[f.id].stage ? onStage : player)(panel, FILMS[f.id], {touched: () => panel.dispatchEvent(new Event('touched', {bubbles: true})), href: f.page || '/problems/' + f.id + '.html', source: 'Open ' + f.source, fine: 3, ended: () => { if (free) wait = setTimeout(() => { if (free && seen) turn(index + 1, true); }, 2500); }});
       if (at) film.seek(at); if (start || free && seen) film.run(true);
       if (free) load(LIST[mod(index + 1, LIST.length)]).catch(() => {});       // the next one in the row is ready in time
     }, () => { if (mine === call) { panel.replaceChildren(); node('p', {class: 'play-words'}, panel, 'This animation did not load. Please try another one.'); } });
