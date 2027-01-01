@@ -8494,8 +8494,8 @@ window.PROBLEMS = [
 "topic": "Graph theory",
 "status": "disproved",
 "label": "Disproved",
-"explain": "The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive.",
-"reviewed": "2026-12-16",
+"explain": "The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive. Wang, Zhang and Zhao (2026 preprint) give infinitely many counterexamples. These papers are preprints, not yet peer reviewed.",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -8507,7 +8507,9 @@ window.PROBLEMS = [
 },
 "sources": [
 "https://arxiv.org/abs/2607.26364",
-"https://arxiv.org/abs/2607.21508"
+"https://arxiv.org/abs/2607.21508",
+"https://arxiv.org/abs/2607.27166",
+"https://arxiv.org/abs/2612.27462"
 ],
 "page": "/problems/stanley-22.html",
 "original": "https://math.mit.edu/~rstan/papers/problems.pdf#page=25",
@@ -8586,7 +8588,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-22-problem.jpg",
 "long": {
 "id": "stanley-22-problem",
-"src": "/assets/long/stanley-22-problem.js?v=9aaa87c927f9",
+"src": "/assets/long/stanley-22-problem.js?v=e87cef664904",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8599,7 +8601,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-22-solution.jpg",
 "long": {
 "id": "stanley-22-solution",
-"src": "/assets/long/stanley-22-solution.js?v=20be77b17c63",
+"src": "/assets/long/stanley-22-solution.js?v=11cf42c3f58f",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

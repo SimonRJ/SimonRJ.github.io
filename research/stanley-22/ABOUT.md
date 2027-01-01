@@ -6,7 +6,7 @@ Stanley’s list · Graph theory
 
 | | |
 | --- | --- |
-| Mathematical status | Disproved (reviewed 16 December 2026) |
+| Mathematical status | Disproved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1998 |
 | Year solved/disproved | 2026-07 (preprint) |
 | Lean 4 in this project | Published Lean formalisation of known counterexamples |
@@ -17,9 +17,9 @@ Stanley’s list · Graph theory
 
 ## Status
 
-The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive.
+The two claw-free graphs here have Schur coefficients of −64 and −40. Either one disproves the conjecture that all claw-free graphs are Schur-positive. Wang, Zhang and Zhao (2026 preprint) give infinitely many counterexamples. These papers are preprints, not yet peer reviewed.
 
-Sources: [arXiv 2607.26364](https://arxiv.org/abs/2607.26364) · [arXiv 2607.21508](https://arxiv.org/abs/2607.21508)
+Sources: [arXiv 2607.26364](https://arxiv.org/abs/2607.26364) · [arXiv 2607.21508](https://arxiv.org/abs/2607.21508) · [arXiv 2607.27166](https://arxiv.org/abs/2607.27166) · [arXiv 2612.27462](https://arxiv.org/abs/2612.27462)
 
 ## Work in this folder
 
