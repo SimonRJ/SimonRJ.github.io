@@ -13065,7 +13065,7 @@ window.PROBLEMS = [
 "problem": {
 "long": {
 "id": "other-20-problem",
-"src": "/assets/long/other-20-problem.js?v=edfbd6206410",
+"src": "/assets/long/other-20-problem.js?v=0079c9fb3af2",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -13076,7 +13076,7 @@ window.PROBLEMS = [
 "partial": {
 "long": {
 "id": "other-20-partial",
-"src": "/assets/long/other-20-partial.js?v=d756641596b5",
+"src": "/assets/long/other-20-partial.js?v=b2810e078138",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
