@@ -15,4 +15,9 @@ near(P.PLUS[7][1], 51.28); ok.equal(P.P16, 231);
 // the picks, and the rows that are tied
 const corners = ([r, c]) => r.flatMap(i => c.map(j => S16[i][j])); P.SHOW.forEach(([q, v]) => { ok.deepEqual(corners(q), J(v)); ok.ok(v.every(Boolean)); }); ok.equal(corners(P.ZERO[0]).filter(v => !v).length, 1); ok.deepEqual(corners(P.ZERO[0]), J(P.ZERO[1])); ok.equal(P.BINS.length, 160);
 const [l, m] = J(P.PAIR), at = q => Q16.findIndex(r => r.join() === q.join()); ok.deepEqual(conj(l), m); P.TIED.forEach(([mu, a, b]) => { const j = at(J(mu)), even = (16 - mu.length) % 2 === 0; ok.equal(S16[at(l)][j], a); ok.equal(S16[at(m)][j], b); ok.equal(b, even ? a : -a); }); ok.equal(new Set(P.TIED.map(q => (16 - q[0].length) % 2)).size, 2);
+// two rows for 16: the columns with each pair of signs; and the averages of products of corner signs at n = 30
+const [cr, cc] = P.COUNT; ok.deepEqual(J(cc), [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => Q16.filter((_, j) => S16[cr[0]][j] === a && S16[cr[1]][j] === b).length));
+const h30 = J(P.RUNS[8][1]).map(Number), a30 = sum(h30); ok.equal(new Set(P.AVG[0]).size, 16); P.AVG[0].forEach((m, i) => { let v = 0; h30.forEach((w, p) => { let neg = 0; for (let b = 0; b < 4; b++) if (m >> b & 1 && p >> b & 1) neg++; v += neg % 2 ? -w : w; }); near(P.AVG[1][i], v / a30); if (m) ok.ok(Math.abs(P.AVG[1][i]) < .0105); else ok.equal(P.AVG[1][i], 1); });
+// the same averages give the shares back
+P.SHARE[8].forEach((x, e) => near(x / 100, sum(P.AVG[0].map((m, i) => { let neg = 0; for (let b = 0; b < 4; b++) if (m >> b & 1 && e >> b & 1) neg++; return (neg % 2 ? -1 : 1) * P.AVG[1][i]; })) / 16, 1e-9));
 };

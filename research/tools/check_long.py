@@ -22,7 +22,7 @@ LOOK = """v => { const f = F.film; f.seek(v); const box = document.querySelector
  const c = f.pen.canvas, z = c.width / box.width, x = c.getContext('2d');
  for (const n of ns) { if (n.over) continue; const w = Math.floor((n.r - n.l - 4) * z), h = Math.floor((n.b - n.a - 4) * z); if (w < 2 || h < 2) continue; const d = x.getImageData(Math.floor((n.l + 2) * z), Math.floor((n.a + 2) * z), w, h).data; let k = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 90) k++; if (k > d.length / 16 * .012) out.push('covers a drawing: ' + n.t); }
  if (document.querySelector('.katex-error')) out.push('bad mathematics: ' + document.querySelector('.katex-error').textContent); return out; }"""
-LONGER = {'other-20-partial': 820, 'other-01-problem': 450, 'other-01-solution': 480, 'other-02-problem': 420, 'other-02-solution': 450, **dict.fromkeys(['other-03-problem', 'other-03-solution', 'other-04-problem', 'other-04-solution'], 490)}   # films that may last longer than about five minutes, because there is much to show
+LONGER = {'other-20-partial': 820, 'ss-01-problem': 500, 'ss-02-problem': 420, 'ss-03-problem': 420, 'ss-04-problem': 420, 'ss-05-problem': 420, 'ss-06-problem': 420, 'other-01-problem': 450, 'other-01-solution': 480, 'other-02-problem': 420, 'other-02-solution': 450, **dict.fromkeys(['other-03-problem', 'other-03-solution', 'other-04-problem', 'other-04-solution'], 490)}   # films that may last longer than about five minutes, because there is much to show
 bad = 0
 with sync_playwright() as pw:
     b = pw.chromium.launch()
