@@ -22,4 +22,5 @@ const side = p => H.map((a, i) => { const b = H[(i + 1) % 6]; return (b[0] - a[0
 T('three diamonds', P.TILES.length === 3 && P.TILES.every(t => near(Math.abs(t.reduce((a, p, i) => { const q = t[(i + 1) % 4]; return a + p[0] * q[1] - p[1] * q[0]; }, 0)) / 2 - 1) && t.every(p => side(p).every(v => v >= 0))));
 // In the external algebra x1^2 x2 = -x1 x2^2, so (a x1 + b x2)^3 = 3ab(a - b) x1^2 x2.
 T('compass', span(48).every(i => { const t = 2 * Math.PI * i / 48, a = Math.cos(t), b = Math.sin(t); return near(P.cube(t) - 3 * a * b * (a - b)) && near(P.cube(t)) === [0, 6, 12].includes(i % 24); }));
+T('cycles have the internal algebra 1', P.ONES.every((E, i) => E.length === i + 3 && S(sizes(i + 2, E, -1)) === '[1]'));
 };
