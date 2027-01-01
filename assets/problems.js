@@ -9044,7 +9044,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-01-solution.jpg",
 "long": {
 "id": "other-01-solution",
-"src": "/assets/long/other-01-solution.js?v=76a2fa54dc86",
+"src": "/assets/long/other-01-solution.js?v=ec3b7338c9d5",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
