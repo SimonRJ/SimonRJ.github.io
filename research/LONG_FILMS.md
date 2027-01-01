@@ -43,17 +43,18 @@ The rules below still hold.
 
 Simon saw the turned queens on the wooden board in `ss-06-problem.js` and wrote: “Make this the new standard. Use 3d realistic where it makes sense if it visually enhances the understanding of the problem or solution for the viewer.”
 
-- **Use it when the thing could be real and its solidity says something:** pieces on a board, a number built from bricks, heights to compare, things in layers, a clock, balls, counters. Counting, stacking, hiding, turning and fitting together all gain from it.
+- **Use it when the thing could be real and its solidity says something:** pieces on a board, a number built from bricks, heights to compare, things in layers, a clock, coins. Counting, stacking, hiding, turning and fitting together all gain from it.
 - **Don't use it when it hides the point.** Formulas, graphs of a function, networks with many dots, tables with thousands of entries and pictures too small to see a shape stay flat or glowing. If a solid thing covers something that the viewer must see, turn the camera, make it glass, or draw it flat.
 - **The tools are in `K.real`** in `assets/long/kit.js`; don't draw your own. One lamp at the upper left lights everything, so all shadows fall to the right.
   - `see(x, y, h, o)`: a point in space; `o = {cx, cy, turn, tilt, U, V, E}` with `V = U` and `E` the distance of the camera. It gives `[x, y, nearness, size factor]`.
-  - `turned(name, outline, {teeth, size})`: a piece turned on a lathe; it has `draw`, `shadow` and `mirror`. Ready made: `ball`, `counter`. The queen is in `ss-06-problem.js`.
+  - `turned(name, outline, {teeth, size})`: a piece turned on a lathe; it has `draw`, `shadow` and `mirror`. Ready made: `counter`, a coin. The queen is in `ss-06-problem.js`.
   - `board` (chessboard), `slab` (table with a wooden frame), `square` and `plank` (wood on a patch).
   - `bricks(g, o, list)` with `[x, y, w, d, from height, to height, colour, strength]`, and `rows(partition, x, y, colour)` for the shape of a partition.
   - `clock(g, o, x, y, R, hours, hand, {lit})`, `clockAt`, `flat` (words lying on a surface), `ring`.
   - `towers(g, o, heights, {c, water, nums, hz})`: a landscape of brick towers with clear water up to any level; `towerAt` gives the top of a tower for an arrow. Look from high up (`tilt` about 1) when numbers must be read.
   - `paper(g, o, angle, rows, columns, {lines})`: a Miura sheet that really folds, its tiles stay stiff. `creased(g, o, numbers, {tile, next, slant, nums})`: the flat sheet with its mountain and valley creases, and a tile that turns over. See `other-01-problem.js`.
-  - `marbles(g, o, look)`: the terms m^a n^b of a polynomial as marbles on a wooden board; `marbleAt` finds one of them. See `other-02-problem.js`.
+  - `terms(g, o, look)`: the terms m^a n^b of a polynomial as blocks on a wooden board; `termAt` finds one of them. See `other-02-problem.js`.
+  - `cube.draw(g, x, y, edge, colour, strength, {words, roll})`: one solid block seen from the front, for rows, piles and numbered pieces; `cube.step(edge)` is the height of one layer. See `other-04-problem.js`.
 - The colours stay those of `K.night`. Notes, arrows and `beam` go on top as before.
 - Turn the camera slowly. Keep a frame under about 30 ms: many small things are drawn once and kept (`pic`).
 
