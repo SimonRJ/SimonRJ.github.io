@@ -8225,7 +8225,7 @@ window.PROBLEMS = [
 "status": "disproved",
 "label": "Disproved",
 "explain": "Petter Brändén found counterexamples for labelled posets. John Stembridge then found counterexamples even for naturally labelled posets.",
-"reviewed": "2026-12-18",
+"reviewed": "2027-01-01",
 "lean": true,
 "leanStatus": "full",
 "leanLabel": "Complete",
@@ -8319,7 +8319,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-20-problem.jpg",
 "long": {
 "id": "stanley-20-problem",
-"src": "/assets/long/stanley-20-problem.js?v=ccbee67d78ba",
+"src": "/assets/long/stanley-20-problem.js?v=f785b2029cd0",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -8332,7 +8332,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/stanley-20-solution.jpg",
 "long": {
 "id": "stanley-20-solution",
-"src": "/assets/long/stanley-20-solution.js?v=c38dfe6bed84",
+"src": "/assets/long/stanley-20-solution.js?v=3af406bb708f",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",

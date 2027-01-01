@@ -6,7 +6,7 @@ Stanley’s list · Real zeros & total positivity
 
 | | |
 | --- | --- |
-| Mathematical status | Disproved (reviewed 18 December 2026) |
+| Mathematical status | Disproved (reviewed 1 January 2027) |
 | Year posed (earliest) | 1978/1986 |
 | Year solved/disproved | 2004-08-23 general; 2004-11-27 natural (preprint) · 2004; 2006/2007 (journal) |
 | Lean 4 in this project | Published Lean formalisation of a known counterexample |
