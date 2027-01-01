@@ -260,4 +260,27 @@ const waiting = {};
 window.longFilms = {LONG, add: (id, make) => { LONG[id] = make(K); }, play: longPlayer, Long, rich,
   // Load a film the first time it is wanted.
   open(panel, id, src) { const ready = LONG[id] ? Promise.resolve() : waiting[id] ??= new Promise((ok, no) => { const s = node('script', {src}, document.head); s.onload = ok; s.onerror = () => { delete waiting[id]; no(); }; }); return ready.then(() => longPlayer(panel, LONG[id]), () => { node('p', {}, panel, 'This film did not load. Please reload the page.'); }); }};
+/* ---------- labelled chip-firing: numbered tiles on the whole numbers, coloured by size. Used as K.chips (OPAC-006, OPAC-007). ---------- */
+K.chips = (() => {
+  const {span, dice} = K, {blend, tint, NIL, SOFT} = K.night, RAMP = ['#6fc3ff', '#35dcb4', '#ffc65c', '#ff7f9c'];
+  // One game. need: how many chips a move takes: the smaller half goes left, the larger half right, a middle one stays. first: the first moves, as chip numbers.
+  // order: the sites to fire, one after another. limit: how often each site may fire. All other choices come from the seed.
+  const game = ({n, need, seed = 1, first = [], start, order, limit}) => { const roll = dice(seed), where = (start || Array(n).fill(0)).slice(), moves = [], states = [where.slice()], used = {}, half = need >> 1;
+    for (let t = 0; t < 999; t++) { const here = p => span(n).filter(c => where[c] === p), spots = [...new Set(where)].filter(p => here(p).length >= need && (!limit || (used[p] || 0) < limit(p))); if (!spots.length || order && t >= order.length) break;
+      const f = first[t]?.map(c => c - 1), p = f ? where[f[0]] : order ? order[t] : spots[Math.floor(roll() * spots.length)], pick = f ?? here(p).map(c => [roll(), c]).sort((a, b) => a[0] - b[0]).slice(0, need).map(a => a[1]).sort((a, b) => a - b);
+      pick.forEach((c, i) => { where[c] += i < half ? -1 : i >= need - half ? 1 : 0; }); used[p] = (used[p] || 0) + 1; moves.push({p, pick}); states.push(where.slice()); }
+    return {n, need, moves, states}; };
+  const log = G => [G.n, G.need, G.states[0], G.moves.map(m => m.pick.map(c => c + 1)), G.states.at(-1)], fires = (G, t = 1e9) => { const f = {}; G.moves.slice(0, t).forEach(m => { f[m.p] = (f[m.p] || 0) + 1; }); return f; };
+  const hue = (c, n) => { const t = n < 2 ? 0 : c / (n - 1) * 3, i = Math.min(2, Math.floor(t)); return blend(RAMP[i], RAMP[i + 1], t - i); };
+  // Where tile c stands. o: {cx, dx, z: size of a tile, base}. Larger numbers stand higher.
+  const at = (st, c, o) => [o.cx + st[c] * o.dx, o.base - (st.slice(0, c).filter(p => p === st[c]).length + .5) * o.z];
+  const tile = (g, x, y, z, words, c, k = 1) => { if (k <= 0) return; g.fade(Math.min(1, k), () => { g.box(x - z / 2 + .8, y - z / 2 + .8, z - 1.6, z - 1.6, c, tint(c, .4), z * .2, Math.max(.8, z * .05)); if (words !== '' && z > 11) g.text(x, y + 1, words, z * .56, '#0b1826', 'center', 700); }); };
+  // The game at time t, counted in moves: the chosen tiles rise a little, slide and settle. look(c) gives a colour or [colour, strength]. Gives back the number of moves done.
+  const show = (g, G, t, o) => { const k = Math.min(G.moves.length, Math.max(0, Math.floor(t))), m = G.moves[k], f = m ? Math.max(0, Math.min(1, t - k)) : 0, a = G.states[k], b = m ? G.states[k + 1] : a, up = K.go(f, 0, .22) * (1 - K.go(f, .74, .96)), slide = K.go(f, .2, .8), low = K.go(f, .3, .96);
+    span(G.n).forEach(c => { const p = at(a, c, o), q = at(b, c, o), l = o.look ? o.look(c, k) : hue(c, G.n), [h, s = 1] = Array.isArray(l) ? l : [l]; tile(g, K.mix(p[0], q[0], slide), K.mix(p[1], q[1], low) - (m && m.pick.includes(c) ? up * o.z * .3 : 0), o.z, o.blank ? '' : (o.names ? o.names[c] : c + 1), h, s * (o.k ?? 1)); }); return k + (slide > .5 ? 1 : 0); };
+  const line = (g, o, r, k = 1, size = 16) => K.plane.row(g, o.base, -r, r, {d: o.dx, x0: o.cx, k, size});
+  // Chips added one at a time at 0, each time firing until nothing can move. Steps: {add: true} or {p}.
+  const pour = (n, need) => { const where = [0], steps = []; const settle = () => { for (;;) { const p = [...new Set(where)].sort((a, b) => b - a).find(q => where.filter(v => v === q).length >= need); if (p === undefined) return; const h = span(where.length).filter(c => where[c] === p).slice(0, need), half = need >> 1; h.forEach((c, i) => { where[c] += i < half ? -1 : i >= need - half ? 1 : 0; }); steps.push({p, n: where.length, st: where.slice()}); } }; const all = [where.slice()]; while (where.length < n) { where.push(0); steps.push({add: 1, n: where.length, st: where.slice()}); settle(); all.push(where.slice()); } return {steps, all}; };
+  return {game, log, fires, hue, at, tile, show, line, pour, RAMP};
+})();
 })();
