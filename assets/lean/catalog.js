@@ -696,7 +696,7 @@ window.LEAN_CATALOG = [
 }
 ],
 "zip": "zips/stanley-05-f647865.zip",
-"zipBytes": 44615,
+"zipBytes": 44614,
 "fileCount": 15,
 "lineCount": 2910,
 "flagged": []
