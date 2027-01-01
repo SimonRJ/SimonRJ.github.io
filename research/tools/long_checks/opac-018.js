@@ -18,4 +18,12 @@ let worst = 0, seen = 0; for (const t of Object.keys(SIMPLE)) { const all = clos
 for (const [m, v] of P.TEAMS) { near(v, 2 * (m - 1) / m); near(v, 2 - 2 / m); } near(P.E8, 2 - 1 / 30);
 const f = J(S.FLAT); near(n2(f.p) / f.d, 1.5); near(Math.abs(f.p[0]) / Math.SQRT2 + Math.abs(f.p[1]), 1.5); f.help.forEach((l, i) => f.b.forEach((b, j) => near(dot(l, b), +(i === j)))); const p3 = f.help.reduce((v, l, i) => add(v, mul(l, -f.d * f.s[i])), [0, 0]); p3.forEach((x, i) => near(x, f.p[i]));
 S.HELP.forEach((l, i) => S.B.forEach((b, j) => near(dot(J(l), J(b)), +(i === j)))); near(dot(J(S.HELP[0]), J(S.HELP[1])) / n2(J(S.HELP[0])), .5); for (const [x, q] of S.CUBES) ok.ok(q === x * x && x <= q); const b = S.box; near(sum(J(b.s)) * b.help2 * b.d, b.p2 / b.d); near(b.p2, 1.5);
+// The running example: C3, the octahedron, and the hexagon across (1,1,1).
+const r = J(S.RUN), C3 = close(SIMPLE.C3), inU = C3.filter(v => Math.abs(sum(v)) < 1e-9), pairing = a => [r.B1, r.B2].map(b => -2 * dot(b, a) / n2(a)), shade = a => a.map(x => x - sum(a) / 3); ok.deepEqual([C3.length, inU.length], [18, 6]);
+[r.L1, r.L2].forEach((l, i) => { near(sum(l), 0); [r.B1, r.B2].forEach((b, j) => near(dot(l, b), +(i === j))); near(n2(l), 2 / 3); }); near(dot(r.B1, r.B2), -1); ok.ok(dot(r.L1, r.L2) > 0);
+[[r.START, r.P0, r.s0], [r.ALPHA, r.P1, r.s1]].forEach(([a, p, s]) => { ok.ok(C3.some(v => key(v) === key(a))); shade(a).forEach((x, i) => near(x, p[i])); pairing(a).forEach((x, i) => near(x, s[i])); }); near(r.s1[0], 0); near(r.s1[1], 1); ok.ok(r.s0.some(x => x < 0)); ok.equal(key(flip(r.START, r.B2)), key(r.ALPHA)); near(r.d, 2); r.P1.forEach((x, i) => near(x, -2 * r.L2[i]));
+// Stretch in the hexagon: the largest product with the normals of its six sides (the helpers and their flips, each at distance 1).
+const sides = (() => { const m = new Map([r.L1, r.L2].map(l => [key(l), l])); for (let grew = true; grew;) { grew = false; for (const v of [...m.values()]) for (const b of [r.B1, r.B2]) { const w = flip(v, b); if (!m.has(key(w))) { m.set(key(w), w); grew = true; } } } return [...m.values()]; })(), stretch = p => Math.max(...sides.map(l => dot(l, p))); ok.equal(sides.length, 6); inU.forEach(v => near(stretch(v), 1));
+ok.deepEqual(C3.map(a => Math.round(stretch(shade(a)) * 3)).sort(), [...Array(6).fill(2), ...Array(6).fill(3), ...Array(6).fill(4)]); near(stretch(r.P1), 4 / 3); near(stretch(r.L1), 2 / 3); near(n2(r.P1) / r.d, 4 / 3);
+near(P.C3.tip, Math.sqrt(8 / 3)); near(P.C3.own, Math.SQRT2); near(P.C3.high, 0);
 };
