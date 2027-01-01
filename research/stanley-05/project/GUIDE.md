@@ -38,7 +38,7 @@ reviewed. They bear on the paper's Questions 6.1, 6.2 and 6.3.
 Not proved in Lean: that the second small complex is a 3-ball, that both small complexes
 have a partition if the lower ends are arbitrary, and that no complex with 7 or fewer
 vertices is a counterexample. These were checked by the programs in
-[../search](../search/README.md).
+[../search](../search/GUIDE.md).
 
 The definitions are in `Stanley05/Core.lean`. Faces are finite sets of
 vertices, and the chain complex is the augmented simplicial chain complex with

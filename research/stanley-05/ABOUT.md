@@ -26,7 +26,7 @@ Sources: [arXiv 1811.08518](https://arxiv.org/abs/1811.08518)
 Lean 4 formalisation of Doolittle and Goeckner’s complex Ω₃: 2-fold acyclic over every commutative ring, with no partition into rank-two Boolean intervals. Also two new and smaller counterexamples to the conjecture with Stanley’s condition on the lower ends: 84 faces on 8 vertices, and a ball in ℝ³ with 100 faces. They are proved in Lean and have not been peer reviewed.
 
 - **Start here:** [project/GUIDE.md](project/GUIDE.md)
-- **Contents:** Lean 4 project (13 modules, Mathlib), guide, axiom check; search programs with a readable proof in search/README.md
+- **Contents:** Lean 4 project (13 modules, Mathlib), guide, axiom check; search programs with a readable proof in search/GUIDE.md
 - **Source:** Written by Claude (Anthropic), 18 December 2026 and 1 January 2027
 
 Files: [project/](project/) · [search/](search/)

@@ -10,7 +10,7 @@ GitHub Pages serves the root of main. The generated HTML and JavaScript are comm
 * [OPAC-038](https://simonrj.github.io/#opac-038) links the [archived paper on Zenodo](https://doi.org/10.5281/zenodo.25224583), the [Hexagon preprint](https://hexagonmath.org/2612.06810v1), the [slides](opac-038/explainer/slides.pdf), the narrated lecture and Theorem A in Lean 4. The lecture discusses later work beyond the 15 December archive.
 * [Stanley-22](https://simonrj.github.io/#stanley-22) links the solution papers by Prajapati and by Matherne and Morales, an [illustrated note](stanley-22/paper/main.pdf) and a Lean formalisation of their examples.
 * [Stanley-20](https://simonrj.github.io/#stanley-20) links a [Lean formalisation](stanley-20/project) of John Stembridge’s ten-element counterexample to the Neggers–Stanley conjecture. Petter Brändén found the first counterexamples.
-* [Stanley-05](https://simonrj.github.io/#stanley-05) links a [Lean formalisation](stanley-05/project) of Doolittle and Goeckner’s complex Ω₃, which is 2-fold acyclic but has no partition into rank-two Boolean intervals. It also holds two new, smaller counterexamples to the conjecture with Stanley’s condition on the lower ends. Their proof and the search programs are in [stanley-05/search](stanley-05/search/README.md).
+* [Stanley-05](https://simonrj.github.io/#stanley-05) links a [Lean formalisation](stanley-05/project) of Doolittle and Goeckner’s complex Ω₃, which is 2-fold acyclic but has no partition into rank-two Boolean intervals. It also holds two new, smaller counterexamples to the conjecture with Stanley’s condition on the lower ends. Their proof and the search programs are in [stanley-05/search](stanley-05/search/GUIDE.md).
 
 ## Front page and Lean viewer
 
