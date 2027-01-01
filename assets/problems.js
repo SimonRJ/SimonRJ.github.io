@@ -9169,7 +9169,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-problem.jpg",
 "long": {
 "id": "other-02-problem",
-"src": "/assets/long/other-02-problem.js?v=fc1a105512cc",
+"src": "/assets/long/other-02-problem.js?v=a1b3d06f0e37",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
@@ -9182,7 +9182,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-solution.jpg",
 "long": {
 "id": "other-02-solution",
-"src": "/assets/long/other-02-solution.js?v=637c32994fea",
+"src": "/assets/long/other-02-solution.js?v=e36953a786d5",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
