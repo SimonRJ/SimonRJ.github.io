@@ -41,4 +41,8 @@ const strip = m => span(7).map(i => E[m + ',' + (i + 7)][8] - 4 * C(i + 5, 6) - 
   const N = {}; now.forEach((t, k) => { const a = Math.floor(k / 4096), b = k % 4096, [lo, hi] = mark(a, b, -1); t.forEach((v, e) => { const x = Math.floor(e / 9) + lo, y = e % 9 + hi; if (v && x + y === 8) N[x + ',' + y] = (N[x + ',' + y] || 0) + v; }); }); J(T.SPLIT).forEach(([a, b, v]) => { ok.equal(N[a + ',' + b] || 0, v); ok.equal(N[b + ',' + a] || 0, v); }); }
 ok.equal(sum(J(T.SPLIT).map(([a, b, v]) => a === b ? v : 2 * v)), 215820);
 const pc = J(T.PIC), dip = J(T.DIPS); pc.forEach((r, i) => r.forEach((v, j) => ok.equal(v, Math.min(...dip.map(([a, b]) => pc[a][b] + Math.abs(a - i) + Math.abs(b - j)))))); ok.deepEqual(ends(pc)[0], dip.length);
+/* the pattern of the counting machine, the walks downhill, and the terms that really appear */
+const wd = J(T.WIDE); wd.forEach((r, i) => r.forEach((v, j) => { if (j) ok.equal(Math.abs(v - r[j - 1]), 1); if (i) ok.equal(Math.abs(v - wd[i - 1][j]), 1); })); ok.equal(sum(ends(wd)), 8); ok.equal(sum(J(T.FLIPS)), 8);
+J(T.SLOPES).forEach(w => { w.slice(1).forEach(([i, j], q) => { ok.equal(pc[i][j], pc[w[q][0]][w[q][1]] - 1); ok.equal(Math.abs(i - w[q][0]) + Math.abs(j - w[q][1]), 1); }); ok.ok(dip.some(([a, b]) => a === w.at(-1)[0] && b === w.at(-1)[1])); });
+ok.equal(J(T.REAL).length, 23); ok.equal(J(T.LEFT).length, 20); ok.equal(C(8, 6), 28); ok.equal(4 / 720, 1 / 180);
 };

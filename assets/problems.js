@@ -9182,7 +9182,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-02-solution.jpg",
 "long": {
 "id": "other-02-solution",
-"src": "/assets/long/other-02-solution.js?v=f9fb146f2002",
+"src": "/assets/long/other-02-solution.js?v=595f0ea78a26",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=b9ea33100987",
