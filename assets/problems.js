@@ -3257,10 +3257,11 @@ window.PROBLEMS = [
 "leanSupplement": "",
 "publication": {
 "label": "Preprint",
-"note": "Watts, 2 January 2027, published with the Lean source. Not peer reviewed.",
-"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019"
+"note": "Watts, Hexagon preprint 2701.01469, version 1, 2 January 2027. Not peer reviewed.",
+"url": "https://hexagonmath.org/2701.01469v1"
 },
 "sources": [
+"https://hexagonmath.org/2701.01469v1",
 "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019",
 "https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
 "https://doi.org/10.5802/alco.79",
@@ -3293,8 +3294,8 @@ window.PROBLEMS = [
 },
 {
 "title": "A formula for the projection constant of a root polytope",
-"meta": "Simon Watts · paper with the Lean source · not peer reviewed",
-"href": "https://github.com/SimonRJ/simonrj.github.io/blob/main/research/opac-019/paper.pdf",
+"meta": "Simon Watts · Hexagon preprint 2701.01469 · not peer reviewed",
+"href": "https://hexagonmath.org/2701.01469v1",
 "state": "proposed",
 "also": [
 {
@@ -3382,12 +3383,12 @@ window.PROBLEMS = [
 },
 "solutions": [
 {
-"text": "S. Watts, A formula for the projection constant of a root polytope, preprint with Lean 4 source, GitHub (2 January 2027). https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019",
-"bibtex": "@misc{Watts2027projection,\n  author = {Watts, Simon},\n  title = {A formula for the projection constant of a root polytope},\n  howpublished = {GitHub, SimonRJ/simonrj.github.io, folder research/opac-019},\n  note = {2 January 2027},\n  year = {2027},\n  url = {https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019}\n}",
-"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019",
+"text": "S. Watts, A formula for the projection constant of a root polytope, Hexagon preprint hexagon:2701.01469v1 (2 January 2027). https://hexagonmath.org/2701.01469v1",
+"bibtex": "@misc{Watts2027projection,\n  author = {Watts, Simon},\n  title = {A formula for the projection constant of a root polytope},\n  howpublished = {Hexagon preprint hexagon:2701.01469v1},\n  note = {2 January 2027. Lean 4 source: https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019},\n  year = {2027},\n  url = {https://hexagonmath.org/2701.01469v1}\n}",
+"url": "https://hexagonmath.org/2701.01469v1",
 "pdf": "https://simonrj.github.io/research/opac-019/paper.pdf",
 "checked": true,
-"note": "Paper and Lean source in the same folder. No DOI. Not peer reviewed."
+"note": "Hexagon version 1, 2 January 2027, with the Lean source as ancillary files. No DOI. Not peer reviewed."
 }
 ]
 }

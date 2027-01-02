@@ -2,7 +2,7 @@
 
 Paper, Lean 4 proof and a separate calculation
 ([problem page](https://simonrj.github.io/problems/opac-019.html),
-[explained version](https://simonrj.github.io/read/opac-019.html), [paper](paper.pdf)).
+[explained version](https://simonrj.github.io/read/opac-019.html), [paper](paper.pdf), [Hexagon preprint 2701.01469](https://hexagonmath.org/2701.01469v1)).
 
 Let Φ be an irreducible reduced crystallographic root system, P the convex hull of its roots, and U a nonzero subspace spanned by
 roots. κ(Φ, U) is the least number κ ≥ 1 such that κ times the convex hull of the roots in U covers the orthogonal projection of P
