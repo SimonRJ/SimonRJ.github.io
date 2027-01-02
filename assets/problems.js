@@ -11160,7 +11160,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-10-problem.jpg",
 "long": {
 "id": "other-10-problem",
-"src": "/assets/long/other-10-problem.js?v=f723159c5f26",
+"src": "/assets/long/other-10-problem.js?v=07325c203145",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -11211,7 +11211,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-10-partial.jpg",
 "long": {
 "id": "other-10-partial",
-"src": "/assets/long/other-10-partial.js?v=13f30f1c65c1",
+"src": "/assets/long/other-10-partial.js?v=4c5947b6e00b",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
