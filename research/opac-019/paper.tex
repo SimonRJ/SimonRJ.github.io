@@ -29,6 +29,8 @@
 \DeclareMathOperator{\spn}{span}
 \title{A formula for the projection constant of a root polytope}
 \author{Simon Watts}
+\urladdr{https://simonrj.github.io/problems/opac-019.html}
+\thanks{ORCID \href{https://orcid.org/0009-0008-1527-2953}{0009-0008-1527-2953}}
 \date{2 January 2027. Not peer reviewed}
 \begin{document}
 \begin{abstract}
@@ -158,6 +160,7 @@ by Cramer's rule, because $C$ without row and column $s$ is the Cartan matrix of
 \begin{table}[h]
 \centering
 \small
+\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{llllll}
 \toprule
 $\Phi$ & $f(\Phi)$ & best node: $\Phi_s$ & $|\alpha|^2/|\alpha_s|^2$ & $f(\Phi_s)$ & $\kappa(\Phi)$\\
@@ -188,6 +191,9 @@ Let $\Phi=\Phi_1\cup\dots\cup\Phi_k$ with irreducible $\Phi_i$ in perpendicular 
 \begin{remark}
 \emph{What is checked by computer.} Theorems~\ref{thm:slice} and~\ref{thm:main} for irreducible $\Phi$ are proved in Lean~4 with Mathlib, with the index of connection defined as the determinant of the Cartan matrix and $f(\Phi_s)$ as the determinant without row and column $s$. The Lean proof uses Li's published Lean files for Lemma~\ref{lem:li}. The table and the remarks are not part of the Lean proof. A separate program computes the table with exact fractions. Source: \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019}.
 \end{remark}
+
+\section*{How this paper was made}
+Simon Watts chose the problem and directed the work. Anthropic's Claude searched the literature, found the formula and the proof, and wrote the Lean code, the check program and the text. Lean~4 checked both theorems for irreducible root systems. No person has checked the proof yet, so independent review is welcome. Most of all this concerns the definitions in the Lean files, the remarks, and the question whether the formula was known before.
 
 \begin{thebibliography}{9}
 \bibitem{CM} P. Cellini and M. Marietti, \emph{Root systems, affine subspaces, and projections}, \href{https://arxiv.org/abs/2109.00944}{arXiv:2109.00944} (2021).
