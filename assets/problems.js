@@ -3363,7 +3363,7 @@ window.PROBLEMS = [
 "solution": {
 "long": {
 "id": "opac-019-solution",
-"src": "/assets/long/opac-019-solution.js?v=0eef0596564d",
+"src": "/assets/long/opac-019-solution.js?v=2c188ac1ede3",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
