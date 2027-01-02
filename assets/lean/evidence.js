@@ -3,12 +3,12 @@
   'use strict';
   const evidence = /* verification-data */
 {
-  "run": 53119050929,
-  "commit": "f64786533fc7a24e6533d8a6aa984ec00bc95ccd",
+  "run": 53260141110,
+  "commit": "9ace86d321627c04355e29edc7758dd98f94cf57",
   "projects": {
     "opac-005": {
-      "job": 164489902516,
-      "completed": "2027-01-01T09:27:30Z",
+      "job": 164937069562,
+      "completed": "2027-01-02T06:29:49Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-005",
       "tree": "634f857e6a9bf4d5b92a26e2947fcd2ef4e63ca5",
@@ -19,8 +19,8 @@
       ]
     },
     "opac-006": {
-      "job": 164489902618,
-      "completed": "2027-01-01T09:27:20Z",
+      "job": 164937069556,
+      "completed": "2027-01-02T06:29:53Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-006",
       "tree": "f5d2ab362c0cce2d1a0291f644e2ad402c4dbea2",
@@ -31,8 +31,8 @@
       ]
     },
     "opac-007": {
-      "job": 164489902366,
-      "completed": "2027-01-01T09:27:06Z",
+      "job": 164937069558,
+      "completed": "2027-01-02T06:29:33Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-007",
       "tree": "8ece503ce8d75dee9d47755c9047cdd3bd9de31b",
@@ -43,8 +43,8 @@
       ]
     },
     "opac-009": {
-      "job": 164489902269,
-      "completed": "2027-01-01T09:27:29Z",
+      "job": 164937069588,
+      "completed": "2027-01-02T06:29:37Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-009",
       "tree": "0b87f614e0a7c9ffe97e7d1f3acfed634ed79bab",
@@ -54,9 +54,25 @@
         "'SchurCone.opac009_whiteExtreme_iff_nested' depends on axioms: [propext, Classical.choice, Quot.sound]"
       ]
     },
+    "opac-019": {
+      "job": 164937069569,
+      "completed": "2027-01-02T06:30:41Z",
+      "viewer": "3c71e4a594ee2c3b7add488a6c55ebd68fbed50e",
+      "root": "research/opac-019",
+      "tree": "d48be925542d376351613a7dc8434e21d699eb30",
+      "dependsOn": "OPAC-018",
+      "count": 5,
+      "output": [
+        "'RootPolytopeProjections.EuclideanRootSystem.kappaSlice_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'RootPolytopeProjections.EuclideanRootSystem.kappaSlice_deletedSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'RootPolytopeProjections.EuclideanRootSystem.kappa_isGreatest_weights' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'RootPolytopeProjections.EuclideanRootSystem.kappaSlice_deletedSubspace_index' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'RootPolytopeProjections.EuclideanRootSystem.kappa_isGreatest_index' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
     "opac-021": {
-      "job": 164489902544,
-      "completed": "2027-01-01T09:27:22Z",
+      "job": 164937069504,
+      "completed": "2027-01-02T06:29:26Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-021",
       "tree": "640f61f10caee45eaeed9e365c63fa5d07033b2a",
@@ -67,8 +83,8 @@
       ]
     },
     "opac-022": {
-      "job": 164489902508,
-      "completed": "2027-01-01T09:27:35Z",
+      "job": 164937069567,
+      "completed": "2027-01-02T06:29:32Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-022",
       "tree": "08c0a5428c664707220ebdc50c8dc12f1390f84b",
@@ -80,8 +96,8 @@
       ]
     },
     "opac-034": {
-      "job": 164489902448,
-      "completed": "2027-01-01T09:27:11Z",
+      "job": 164937069338,
+      "completed": "2027-01-02T06:29:33Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-034",
       "tree": "4a88b9b87512fc92e8f3ccb1f4766e884f2bc30e",
@@ -92,8 +108,8 @@
       ]
     },
     "opac-035": {
-      "job": 164489902437,
-      "completed": "2027-01-01T09:27:26Z",
+      "job": 164937069675,
+      "completed": "2027-01-02T06:29:17Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-035",
       "tree": "8a78f9980e898dca965648a70055a4910525fc86",
@@ -104,8 +120,8 @@
       ]
     },
     "opac-038": {
-      "job": 164489902443,
-      "completed": "2027-01-01T09:51:03Z",
+      "job": 164937069576,
+      "completed": "2027-01-02T07:02:21Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/opac-038/lean",
       "tree": "761263a37734b309318ca2b2a4ae048b13e199a6",
@@ -158,8 +174,8 @@
       "replay": "Project modules 726, safe constants 17574, theorem entries 13664, skipped partial or unsafe declarations 2226\nStatement of OPAC038.unbounded_irreducible uses only upstream symbols.\nStatement of OPAC038.unbounded_margin uses only upstream symbols.\nStatement of OPAC038.unbounded_miller uses only upstream symbols.\nStatement of OPAC038.unbounded_parity_standard uses only upstream symbols.\nStatement of OPAC038.eventual_raw_and_miller uses only upstream symbols.\nStatement of OPAC038.eventual_nonlinear_parity uses only upstream symbols.\nStatement of OPAC038.eventual_trace_limits uses only upstream symbols.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "stanley-05": {
-      "job": 164489902543,
-      "completed": "2027-01-01T09:35:10Z",
+      "job": 164937069564,
+      "completed": "2027-01-02T06:36:03Z",
       "viewer": "f64786533fc7a24e6533d8a6aa984ec00bc95ccd",
       "root": "research/stanley-05/project",
       "tree": "c8b940c9d3f23f5bf3d6ef0260042e053e3c58a6",
@@ -175,8 +191,8 @@
       ]
     },
     "stanley-06": {
-      "job": 164489902675,
-      "completed": "2027-01-01T09:30:04Z",
+      "job": 164937069608,
+      "completed": "2027-01-02T06:32:18Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/stanley-06",
       "tree": "51794174a0d5ed80e992bb03114c70fab78b1dad",
@@ -189,8 +205,8 @@
       ]
     },
     "stanley-20": {
-      "job": 164489902625,
-      "completed": "2027-01-01T09:30:26Z",
+      "job": 164937069501,
+      "completed": "2027-01-02T06:32:47Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/stanley-20/project",
       "tree": "3ad55443ac4cf94ebf194a08ba35e87a3635daf8",
@@ -200,8 +216,8 @@
       ]
     },
     "stanley-22": {
-      "job": 164489902525,
-      "completed": "2027-01-01T09:29:21Z",
+      "job": 164937069660,
+      "completed": "2027-01-02T06:32:05Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/stanley-22/lean",
       "tree": "3a6624dffa42b8d9ad454d95de7f58052f5dc166",
@@ -229,8 +245,8 @@
       "replay": "Project modules 9, safe constants 164, theorem entries 103, skipped partial or unsafe declarations 212\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "stanley-24": {
-      "job": 164489902492,
-      "completed": "2027-01-01T09:29:40Z",
+      "job": 164937069620,
+      "completed": "2027-01-02T06:33:28Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/stanley-24",
       "tree": "b7fedd460b1b04d4e2cba429e7786c03f0c11d12",
@@ -242,8 +258,8 @@
       ]
     },
     "other-01": {
-      "job": 164489902481,
-      "completed": "2027-01-01T09:27:39Z",
+      "job": 164937069528,
+      "completed": "2027-01-02T06:31:26Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/other-01/lean",
       "tree": "4846ad0e9c0a77ae6747f4b92fe60c3b66108490",
@@ -264,8 +280,8 @@
       ]
     },
     "other-02": {
-      "job": 164489902548,
-      "completed": "2027-01-01T09:36:27Z",
+      "job": 164937069574,
+      "completed": "2027-01-02T06:38:32Z",
       "viewer": "7cca5498d587665878d574798938cb38ee7c4550",
       "root": "research/other-02/lean",
       "tree": "35fb9b84b49b46ea9b85bdeeae2473dd69e206a9",
@@ -290,8 +306,8 @@
       ]
     },
     "other-03": {
-      "job": 164489902425,
-      "completed": "2027-01-01T09:54:20Z",
+      "job": 164937069509,
+      "completed": "2027-01-02T07:09:42Z",
       "viewer": "ec34999080da6050ab59b586241887ce12d6a87a",
       "root": "research/other-03",
       "tree": "ec4f473d179415610cfeed1173b69f712253b71a",
@@ -309,8 +325,8 @@
       "replay": "Project modules 1313, safe constants 20958, theorem entries 16119, skipped partial or unsafe declarations 3346\nStatement of Hopkins.Standard.negative uses only upstream symbols.\nStatement of Hopkins.Standard.vanishing uses only upstream symbols.\nFinal theorem Hopkins.Standard.negative is part of the replay.\nFinal theorem Hopkins.Standard.vanishing is part of the replay.\nFinal theorem Hopkins.trace_limit is part of the replay.\nFinal theorem Hopkins.trace_supremum is part of the replay.\nFinal theorem Hopkins.trace_exceeds is part of the replay.\nFinal theorem Hopkins.pattern_estimate is part of the replay.\nFinal theorem Hopkins.Zeros.maximum_limit is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "other-04": {
-      "job": 164489902590,
-      "completed": "2027-01-01T09:55:02Z",
+      "job": 164937069490,
+      "completed": "2027-01-02T06:59:13Z",
       "viewer": "ec34999080da6050ab59b586241887ce12d6a87a",
       "root": "research/other-04",
       "tree": "ba3611e4f2359d1e7f315b7bc7c58b237c8cb80f",
@@ -326,8 +342,8 @@
       "replay": "Project modules 1076, safe constants 18263, theorem entries 13944, skipped partial or unsafe declarations 2926\nFinal theorem Contour.AllRatios.proposition_two is part of the replay.\nFinal theorem OPAC038.Limit.comparison_every_ratio is part of the replay.\nFinal theorem OPAC038.Limit.negative_limit is part of the replay.\nFinal theorem OPAC038.Limit.zero_limit is part of the replay.\nFinal theorem OPAC038.Limit.maximum_bound is part of the replay.\nReplaying all safe declarations through the Lean kernel.\nPASS. All listed safe declarations replayed. No project axiom or sorryAx."
     },
     "other-20": {
-      "job": 164489902557,
-      "completed": "2027-01-01T10:21:48Z",
+      "job": 164937069517,
+      "completed": "2027-01-02T07:19:48Z",
       "viewer": "f53a8fcd0670d0b64451b8d3b85c4bce87ac4970",
       "root": "research/other-20",
       "tree": "c8782afa2264f85f5d13e9cafd7a867eb4866230",
