@@ -55,6 +55,14 @@ def projects():
 
 def extract(log, p):
     lines = [re.sub(r'^\S+Z ', '', line) for line in log.splitlines()]
+    # Lean breaks a report with a long name into several lines. Join them again.
+    joined = []
+    for line in lines:
+        if joined and re.search(r"' depends on axioms: \[[^\]]*,$", joined[-1]):
+            joined[-1] += ' ' + line.strip()
+        else:
+            joined.append(line)
+    lines = joined
     if p['slug'] == 'opac-016':
         # This project invokes a different checker. The job prints a summary
         # and the final theorem's dependencies. The original log is archived.
@@ -114,7 +122,8 @@ def snapshot(run, jobs, cat):
         require(required <= passed, slug + ' missing check step')
         used = [p]
         while used[-1].get('dependsOn'):
-            used.append(cat[used[-1]['dependsOn'].lower()])
+            last = used[-1]
+            used.append({'root': last['dependsRoot']} if last.get('dependsRoot') else cat[last['dependsOn'].lower()])
         for d in used:
             require(source(p['commit'], d['root']) == source(sha, d['root']), slug + ': different source in ' + d['root'])
         q = {'job': job['id'], 'completed': job['completed_at'], 'viewer': p['commit'], 'root': p['root'],

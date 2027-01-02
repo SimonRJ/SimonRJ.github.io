@@ -532,6 +532,9 @@ def _(f):
         k = max(max(r*math.cos(a-b) for a, r in S)/q for b, q in S); assert abs(k-f['kappa'][n]) < 1e-9 and abs(k-{'A2': 1, 'B2': 1, 'G2': 1.5}[n]) < 1e-9
     e8 = [v for v in product((-1, 0, 1), repeat=8) if sum(map(abs, v)) == 2]; assert len(e8)+2**7 == 240 and 240 == 30*8 and Fraction(2)-Fraction(59, 30) == Fraction(1, 30)
     assert sum(1 for v in product((-1, 0, 1), repeat=4) if sum(map(abs, v)) == 2) == 24 and [r[1:3] for r in f['table']] == [[6, 2], [12, 2], [24, 4], [240, 8]] and all(Fraction(r[3])+Fraction(r[4]) == 2 for r in f['table'])
+    def det(M): return sum((-1)**j*v*det([r[:j]+r[j+1:] for r in M[1:]]) for j, v in enumerate(M[0]) if v) if M else 1
+    wires = {(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (2, 7)}; C = [[2 if i == j else -((i, j) in wires or (j, i) in wires) for j in range(8)] for i in range(8)]
+    minor = [det([[C[i][j] for j in range(8) if j != s] for i in range(8) if i != s]) for s in range(8)]; assert det(C) == 1 and max(minor) == minor[2] == 30 == math.prod(f['arms'])      # the formula at E8
 
 @check('opac-020')
 def _(f):

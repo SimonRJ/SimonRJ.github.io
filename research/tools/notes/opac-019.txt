@@ -1,0 +1,404 @@
+@s \Phi | the root system
+@s V | the Euclidean space spanned by the roots
+@s U | a slice: a subspace spanned by roots
+@s \mathcal{P}_\Phi | the root polytope of $\Phi$
+@s \mathcal{P}_\Psi | the root polytope of the slice
+@s \mathcal{P}_{\Phi\cap U} | the root polytope of the slice
+@s \pi_U | the orthogonal projection onto $U$
+@s \kappa(\Phi,U) | the least factor for the slice $U$
+@s \kappa(\Phi,U_s) | the least factor for the slice without node $s$
+@s \kappa(\Phi) | the largest of these factors over all slices
+@s \kappa | a factor by which the small polytope is enlarged
+@s \alpha | a long root
+@s \beta | any root
+@s \gamma | any root
+@s \alpha_s | the simple root at the node $s$
+@s \alpha_t | the simple root at the node $t$
+@s \omega_s | the fundamental weight at the node $s$
+@s \alpha^\vee | the coroot $2\alpha/|\alpha|^2$
+@s \beta^\vee | the coroot $2\beta/|\beta|^2$
+@s \gamma^\vee | the coroot $2\gamma/|\gamma|^2$
+@s \Phi_s | the root system of the diagram without the node $s$
+@s U_s | the span of all simple roots except $\alpha_s$
+@s f(\Phi) | the index of connection of $\Phi$
+@s f(\Phi_s) | the index of connection after the node $s$ is taken out
+@s \Psi | the roots in the slice
+@s p | the projection of the root $\alpha$ onto the slice | @82
+@s b_j | the dual basis of the simple roots of the slice
+@s s_j | a whole number: minus the Cartan integer of $\beta_j$ and $\alpha$
+@s d | half the square length of $\alpha$
+@s \lambda | a linear form that is at most 1 on the small polytope
+@s H | a hyperplane that contains $U$ but not $\alpha$
+@s W | the Weyl group: all products of mirrors of roots
+@l n | the rank, the number of nodes
+@l s | a node of the diagram
+@l m | the Cartan integer of a long and a short root | @73
+@l v | a vector perpendicular to $H$
+@l T | the nodes whose simple roots have a positive inner product with $v$
+@l M | the value of the formula
+@l C | the Cartan matrix
+= 1t2yhuwd | block Abstract
+Abstract | The paper in a few lines: the question, the formula for one slice, the formula for the whole root system, and how it was checked. | It can be read without the rest. | known
+= d9je7026 | Project the root polytope of a root system \Phi orthogonally onto a su
+The projection | A root polytope is the smallest convex body around all roots. Here it is flattened onto a smaller space that some of the roots span. The flattened body is usually larger than the polytope of the roots that lie in that space. | The whole problem is about how much larger. | solid@2,60
+= pj8arf4y | Hopkins and Postnikov showed that the image lies in \kappa times the r
+The question | Enlarge the small polytope until it covers the projection. The least factor is always below 2. Hopkins asked what this number means. | “Standard invariants” are numbers such as the rank or the index of connection. | stretch@2,150
+= 117qsl93o | We show that for irreducible \Phi this constant is the larger of 1 and
+The answer for one slice | Look at the long roots outside the slice and take the one nearest to it. Its distance alone gives the factor. | No other root matters. | dist
+= 1vh63pu5b | The maximum over all U is \kappa(\Phi)=\max\Bigl(1,\ 2-\min_s\ \frac{¦
+The answer for the whole system | Take out each node of the Dynkin diagram in turn. Divide the index of connection of the whole diagram by that of the rest. The smallest quotient gives the largest factor. | The extra quotient $|\alpha|^2/|\alpha_s|^2$ is 1 when all roots have the same length. | minor
+= 15l687z1v | For example 2-\kappa(E_8)=\frac1{30} because f(E_8)=1 and f(A_1\times 
+The largest exceptional system | $E_8$ has the index of connection 1. Without the node where its three arms meet, three chains with the indices 2, 3 and 5 are left. | The product 30 explains the value $59/30$. | minor@E8,4
+> $f(E_8)=1$ | the determinant of the $8\times8$ Cartan matrix
+> $f(A_1)\,f(A_2)\,f(A_4)=2\cdot3\cdot5=30$ | a chain with $n$ nodes has the index $n+1$
+> $\kappa(E_8)=2-\frac1{30}=\frac{59}{30}$ | all roots have the same length, so there is no correction
+= ofiuyf1c | The proof does not use the classification of root systems.
+One argument for all types | Root systems have been classified, and many proofs go through that list. This proof does not need it. | The list is used only for the table in Section 3. | known@2
+= 9mypg5x | The formulas have been checked in Lean 4.
+Checked by a computer | Lean is a program that checks each logical step of a proof. It has accepted both theorems. | Remark 3.3 says exactly which statements are covered. | known@3
+= 13tx1fps | block 1. The problem and the answer
+Section 1 | This section fixes the words, states the open problem and gives the two theorems. | The proofs are in Section 2. | solid
+= b0uh6p23 | Let \Phi be a finite, reduced, crystallographic root system that spans
+Root systems | A root system is a finite set of arrows. The mirror of each arrow carries the set to itself, and the numbers $2(\alpha,\beta)/|\beta|^2$ are whole. “Reduced” means that the only multiples of a root in the set are the root and its negative. | These sets control Lie groups and reflection groups. | solid
+= 1lfswya1b | Its root polytope is \mathcal{P}_\Phi=\operatorname{conv}(\Phi) .
+The root polytope | $\operatorname{conv}$ is the convex hull: put a tight skin around all the points. For $B_3$ the result is a cuboctahedron, with the long roots at its 12 corners. | The short roots lie inside its faces. | solid@1,25
+= 1vaapg11k | A subspace U\ne0 of V is called a \Phi -subspace if it is spanned by r
+Slices | Choose some roots and take the space that they span. Only such subspaces are allowed. | A subspace in a general position would contain no roots at all. | solid@3,100
+= 1lpsx8qr | Then \Phi\cap U is a root system in U .
+The roots inside | The roots that happen to lie in $U$ form a root system again. Mirrors of roots in $U$ carry $U$ to itself. | So the slice has a root polytope of its own. | solid@2,100
+= ifndh119 | Let \pi_U be the orthogonal projection onto U , and define
+The projection | $\pi_U$ sends every vector to the nearest point of $U$. Then the definition of the constant follows. | “Orthogonal” means that the difference is perpendicular to $U$. | dist
+= e03ik42g | \kappa(\Phi,U)=\min\{\kappa\ge1:\ \pi_U(\mathcal{P}_\Phi)\subseteq\kap
+Two definitions | The first number belongs to one slice. It is the least factor of at least 1 for which the enlarged small polytope covers the projection. The second number is the worst case over all slices. | There are only finitely many slices, so the maximum exists. | stretch
++ For $B_3$ and the slice without node 2 the factor is $\frac32$. The slider shows that no smaller factor is enough.
+= 2v49au1t | Hopkins and Postnikov [3] proved \kappa(\Phi)<2 type by type and compu
+The first proof of the bound | Hopkins and Postnikov checked the types one after another and found the exact value for each of them. | They needed the bound 2 for a formula that counts lattice points. | table
+= 1gce7g122 | Cellini and Marietti [1, Section 7] reduced the bound to one inequalit
+A reduction | Cellini and Marietti showed that it is enough to look at the slices that miss one simple root. Then one inequality is left for each node. | Here too the slices of the nodes are the decisive ones. | known@1
+= zjdwg92n | They expressed the constant in it by fundamental weights and highest r
+Their constant | It is a sum over the neighbours of the node that is taken out. Each term comes from a component of the smaller diagram. | This is an exact expression as well, but it does not show the index of connection. | bars
+= 3iwz9o1c | Li [4] gave a proof of \kappa(\Phi)<2 without the classification.
+A proof without lists | Alex Chengyu Li’s preprint of 2026 proves the bound for all root systems with one argument. | That answers the neighbouring problem OPAC-018. | known@2
+= 14ftaty27 | Li showed that the projection p of a root \alpha\notin U lies in 2¦p¦^
+Li’s estimate | A projected root of length $|p|$ needs a factor of at most $2|p|^2/|\alpha|^2$. Since a projection is shorter than the root, this is below 2. | The present paper shows that the estimate is exact for long roots. | dist
+= 1l4c15k12 | In 2019 Hopkins [2] posed the following problem.
+The source | The problem was posted on the blog Open Problems in Algebraic Combinatorics on 13 October 2019. | Its number there is OPAC-019. | known
+= okcky73r | Give a root-system-theoretic interpretation of \kappa(\Phi,U) or of \k
+What is asked | The values were known, but nobody had said what they count or measure. The problem suggests four standard numbers as candidates. | The Coxeter number looks right for $E_8$ but fails for $E_7$. | known@3
+= 1akkj7ls | We assume that \Phi is irreducible.
+One piece | A root system is irreducible if it is not made of two parts that are perpendicular to each other. Its diagram is then connected. | This is the main case. | pieces
+= gjsopcs | Remark 3.2 treats the general case.
+The general case | A root system with several pieces has the largest of the constants of its pieces. | So nothing is lost by the assumption. | pieces
+= 1ums5vvr | A root is long if no root is longer.
+Long roots | In an irreducible root system at most two lengths occur. The larger one is called long. | In $B_2$ the long roots are $\sqrt2$ times as long as the short ones. | long
+= 1xx0hjv14 | So all roots are long if they have the same length.
+One length only | In the types $A$, $D$ and $E$ all roots have the same length. There every root counts as long. | This convention keeps the statements short. | minor@D5,3
+= q714ps3y | Write \beta^\vee=2\beta/¦\beta¦^2 for the coroot of \beta , choose sim
+Coroots, simple roots, weights | A coroot has the direction of its root, and its length is 2 divided by the length of the root. Simple roots form a basis of roots. The fundamental weight $\omega_s$ is perpendicular to all simple roots except $\alpha_s$. | $\delta_{st}$ is 1 if $s=t$ and 0 otherwise. | inverse
+> $A_2:\ |\alpha_1|^2=|\alpha_2|^2=2,\ (\alpha_1,\alpha_2)=-1$ | the simple roots form an angle of $120^\circ$
+> $\omega_1=\frac23\alpha_1+\frac13\alpha_2$ | test it: the inner products with $\alpha_1,\alpha_2$ are $\frac43-\frac13=1$ and $-\frac23+\frac23=0$
+= 1xa6h0m1q | The index of connection f(\Phi) is the determinant of the Cartan matri
+The index of connection | The Cartan matrix holds the numbers $2(\alpha_i,\alpha_j)/|\alpha_j|^2$. Its determinant is a whole number. For a chain with $n$ nodes it is $n+1$. | This is one of the four numbers named in the problem. | minor@A4,2
+> $A_2:\ \det\begin{pmatrix}2&-1\\-1&2\end{pmatrix}=3$ | two nodes, so the index is 3
+= 6170d01e | It is also the index of the root lattice in the weight lattice.
+Why “index” | The roots generate a lattice, and the fundamental weights generate a finer one. The determinant tells how many copies of the coarse lattice fill the fine one. | The index of $E_8$ is 1: both lattices are equal. | inverse@A3,1
+= 171ef8dm | For n=1 we put f(\varnothing)=1 .
+The empty diagram | If the diagram has one node, nothing is left after it is taken out. An empty matrix has the determinant 1. | So the formula also makes sense for $A_1$. | minor
+= hhd250z | Let \Phi be irreducible and U a \Phi -subspace.
+The assumption | One irreducible root system and one slice. The slice may have any dimension from 1 up to the whole space. | The theorem is stronger than a statement on hyperplanes. | dist
+= wpbkyo2o | \kappa(\Phi,U)=\max\Bigl(\{1\}\cup\Bigl\{2-\frac{2\,\operatorname{dist
+The factor of a slice | For each long root outside $U$ take its distance from $U$. Close roots give large values. The number 1 stands in the set because the factor is never smaller than 1. | For $U=V$ there are no roots outside, and the factor is 1. | dist@71
+> $|\alpha|^2=2,\ \operatorname{dist}(\alpha,U)^2=\frac12$ | a long root of $D_4$ next to the slice without the middle node
+> $2-\frac{2\cdot1/2}{2}=\frac32$ | the factor of this slice
+= 1u1i5wb33 | Let \Phi be irreducible, let \alpha be a long root, and for 1\le s\le 
+The slices of the nodes | Leave out one simple root and take the span of the others. This gives a hyperplane, one for each node. | $n$ nodes give $n$ slices. | solid@2,100
+= 1j6fqm216 | Its Dynkin diagram is that of \Phi without the node s .
+The smaller diagram | The simple roots that remain are the simple roots of the slice. So the diagram of the slice is the old one without the node. | It may fall into several pieces. | minor@E6,4
+= zr7po1a | If n\ge2 , then
+At least two nodes | With a single node the slice would be the zero space, and that is not allowed. | The constant of $A_1$ is 1. | minor@A4,1
+= 1v178xj2g | \kappa(\Phi,U_s)=\max\Bigl(1,\ 2-\frac{¦\alpha¦^2}{2¦\omega_s¦^2}\Bigr
+The factor at a node, twice | The first form uses the length of the fundamental weight. The second one replaces it by two determinants. A long weight, or a large index after the node is removed, gives a factor near 2. | The two forms are equal by Cramer’s rule. | inverse@D4,2
+= 11btblv15 | The largest factor belongs to one of these slices.
+The worst slice | Among all slices, of all dimensions, the largest factor occurs at one of the $n$ nodes. | This is the content of Lemma 2.5. | bars@E7
+= swubk12m | \kappa(\Phi)=\max\Bigl(1,\ 2-\min_s\frac{¦\alpha¦^2}{2¦\omega_s¦^2}\Bi
+The formula | A minimum over the nodes takes the place of a maximum over all slices. All ingredients can be read from the Dynkin diagram. | This is the main result. | minor@E7,4
+> $D_4:\ f=4$ | the whole diagram
+> $2\cdot2\cdot2=8$ | without the middle node three single nodes are left
+> $\kappa(D_4)=2-\frac48=\frac32$ | the same value as in the published table
+= 1wckhdv1p | The quotient ¦\alpha¦^2/¦\alpha_s¦^2 is 1 if \alpha_s is long, and oth
+The correction for short roots | The square lengths of long and short roots differ by a factor 2 in the types $B$, $C$ and $F$ and by 3 in $G_2$. | For the best node of every type the correction is 1. | minor@C4,3
+> $C_4,\ s=3:\ 2-2\cdot\frac{2}{3\cdot2}=\frac43$ | node 3 is short, so the quotient counts twice
+> $C_4,\ s=4:\ 2-\frac24=\frac32$ | node 4 is long, and this is the larger value
+= si8k9k27 | With the usual scaling ¦\alpha¦^2=2 the first formula reads \kappa(\Ph
+The shortest form | If long roots have square length 2, the constant is 2 minus the reciprocal of the largest square length of a fundamental weight. | For $E_8$: $2-\frac1{30}$. | inverse@F4,2
+= 1rykzd02i | Every hyperplane that is spanned by roots is the image of some U_s und
+All hyperplanes | The mirrors of the roots carry slices to slices. Every hyperplane that is full of roots can be carried to one of the slices $U_s$. | Mirrors do not change any length. So the factors agree. | chamber@90
+= ptxf3f18 | So the theorem gives \kappa(\Phi,U) for all hyperplanes U .
+What follows | The factor of every such hyperplane is now known, not just the largest one. | For smaller slices one uses Theorem 1.1. | bars@C4
+= 3l0nr91t | If all roots have the same length, then \kappa(\Phi)=\max\bigl(1,\,2-f
+One length only | The correction is always 1. So the smallest quotient belongs to the node that leaves the largest index of connection. | This covers the types $A$, $D$ and $E$. | bars@D5
+> $A_4:\ f(\Phi)=5,\quad f(\Phi_s)=4,6,6,4$ | the products $1\cdot4,\ 2\cdot3,\ 3\cdot2,\ 4\cdot1$
+> $\kappa(A_4)=2-\frac56=\frac76$ | the larger index is 6
+= 1bqob792q | So 2-\kappa(\Phi) compares two indices of connection: that of \Phi and
+In words | The distance of the constant from 2 is the quotient of the index before and the largest index after one node has been removed. | This is the interpretation that the paper proposes. | minor@D4,2
+= rl2g3rc | block 2. Proofs
+Section 2 | Five lemmas and the two proofs. Lemmas 2.1 to 2.3 deal with one slice. Lemmas 2.4 and 2.5 compare the slices. | Each lemma is short. | line
+= 1n061miu | We use the following standard facts.
+Known tools | These facts can be found in every textbook on root systems. | Lean uses them from its library Mathlib. | chamber
+= wh9zro1h | For roots \beta and \gamma the numbers (\beta,\gamma^\vee) are integer
+Whole numbers | The inner product of a root with a coroot is always a whole number. This is the crystallographic condition. | It is used in Lemmas 2.1, 2.3 and 2.5. | levels@B4,2
+= v1t34539 | Every root is a combination of simple roots with coefficients of one s
+One sign | Written with simple roots, a root has either only nonnegative or only nonpositive coefficients. For coroots the same is true. | So roots split into positive and negative ones. | descend
+= 1lrjwqy2e | Every vector can be moved by the Weyl group W into the closed dominant
+The chamber | The dominant chamber contains the vectors whose inner products with all simple roots are at least 0. Mirrors can carry any vector there. | They can also carry it to the opposite chamber, where all inner products are at most 0. | chamber@200
+= 1bqh0x12 | Let \alpha be a long root and \beta\ne\alpha a root.
+The setting | One long root and any other root. The other root may be long or short. | The lemma compares their directions. | line@0
+= 15br9mmj | Then (\beta,\alpha^\vee)\le1 .
+At most 1 | The number $(\beta,\alpha^\vee)$ tells how far $\beta$ reaches in the direction of $\alpha$, measured in halves of $\alpha$. Only $\alpha$ itself reaches 2. | If $\alpha$ were short, the number could be 2 or 3. | line@100
+= evc9501v | If (\beta,\alpha^\vee)\ge2 , then (\beta,\alpha)\ge¦\alpha¦^2 , and ¦\
+The calculation | The number is whole. If it is not at most 1, it is at least 2. Then the inner product is at least $|\alpha|^2$, and the square of the difference cannot be positive. | The last step uses that $\beta$ is not longer than $\alpha$. | long
+> $|\beta-\alpha|^2=|\beta|^2-2(\beta,\alpha)+|\alpha|^2$ | expand the square
+> $\le|\beta|^2-2|\alpha|^2+|\alpha|^2=|\beta|^2-|\alpha|^2$ | insert $(\beta,\alpha)\ge|\alpha|^2$
+= 1t9m0o3b | So \beta=\alpha .
+No difference | A vector whose square length is at most 0 is the zero vector. So the two roots are equal, and this case was excluded. | That ends the proof. | long
+= 8lbbkt1q | If \Phi is irreducible, then \mathcal{P}_\Phi is the convex hull of th
+Long roots at the corners | The convex hull of the long roots already contains the short ones. So the short roots add nothing to the polytope. | In $B_3$ the short roots lie in the middle of the square faces. | solid@1,0
+= kt2qeor | Let \beta be a root that is not long.
+A short root | If all roots have the same length, no such $\beta$ exists, and the lemma is clear. | Otherwise the types are $B$, $C$, $F$ and $G$. | long@B2
+= aprj7017 | The long roots span a W -invariant subspace, which is V .
+Long roots fill the space | Mirrors keep lengths, so they carry long roots to long roots. In an irreducible system only the zero space and the whole space are carried to themselves. | This is where “irreducible” is used. | long@G2
+= mh8enh1u | So some long root \alpha has (\alpha,\beta)\neq0 , and after a change 
+A long root that is not perpendicular | If $\beta$ were perpendicular to all long roots, it would be perpendicular to the whole space. If the inner product is negative, take $-\alpha$. | $-\alpha$ is a long root too. | long@B2
+= y5ezarg | Put m=(\alpha,\beta^\vee) .
+A Cartan integer | $m$ counts how many copies of $\beta$ are subtracted when $\alpha$ is reflected in $\beta$. | For $B_2$ it is 2 and for $G_2$ it can be 3. | long@G2
+= 1c5n28p1m | Then m and (\beta,\alpha^\vee)=m¦\beta¦^2/¦\alpha¦^2<m are positive in
+At least 2 | The same two roots give two whole numbers. The one measured with the longer root is smaller, and it is at least 1. So the other is at least 2. | $|\beta|\lt|\alpha|$ makes the first strictly larger. | long@B2
+= j1awiz2a | The reflection \alpha'=\alpha-m\beta is a long root, and \beta=\frac2m
+The mirror image | The mirror of $\beta$ sends $\alpha$ to $\alpha-m\beta$. Solve this for $\beta$. The short root is then written with two long roots. | Mirrors keep lengths, so $\alpha'$ is long. | long@B2
+> $\alpha'=\alpha-m\beta$ | the mirror of $\beta$
+> $\beta=\frac1m(\alpha-\alpha')$ | solve for $\beta$
+> $\beta=\frac2m\cdot\frac{\alpha+(-\alpha')}2$ | a multiple of a midpoint
+= 69e8oz26 | Since 0 lies in the hull of \pm\alpha and \frac2m\le1 , the root \beta
+Inside the hull | The bracket is the midpoint of $\alpha$ and $-\alpha'$. Multiplying by $\frac2m$ moves this point towards 0, and 0 is in the hull. | For $m=2$ it stays where it is. | long@G2
+= d90vdjp | The next estimate is due to Li [4].
+Credit | The estimate is from a preprint by Alex Chengyu Li. Without it the formula would only be a lower bound. | Li’s own text is explained on the page for OPAC-018. | dual
+= 1lgn0tyk | We include a short proof.
+A shortened proof | The argument is Li’s. It is repeated here so that the paper is complete. | Lean uses Li’s own files for this step. | orbit
+= 12t2onj1a | Let U be a \Phi -subspace, \alpha\notin U a root and p=\pi_U(\alpha) .
+The setting | A root outside the slice and its projection $p$. The root may be long or short. | Roots inside the slice do not move at all. | dist@100
+= 11cx1llz | Then p\in\frac{2¦p¦^2}{¦\alpha¦^2}\,\mathcal{P}_{\Phi\cap U} .
+The estimate | The square of the cosine of the angle between $\alpha$ and $U$, doubled, is enough as a factor. | The angle is never 0 here, so the number is below 2. | dist@40
+= cb072r2f | Let \beta_1,\dots,\beta_m be simple roots of \Psi=\Phi\cap U , and let
+Dual basis | Each $b_j$ is perpendicular to all simple roots of the slice except $\beta_j$. Such vectors are the natural coordinates for inner products. | They point in the directions of the fundamental weights of the slice. | dual@A2,0,0
+= siuy6i1f | The Weyl group of \Psi fixes \mathcal{P}_\Psi and commutes with \pi_U 
+Symmetries of the slice | These mirrors carry the roots of the slice to themselves. They move nothing in the directions perpendicular to $U$. | So one may turn the root first and project afterwards, or the other way round. | chamber
+= mqcvo9x | So we may assume (\alpha,\beta_j)\le0 for all j .
+The opposite chamber | Turn $\alpha$ with mirrors of the slice until all inner products are at most 0. The claim does not change. | This is the fact on chambers from the start of the section. | dual@A2,1,1
+= ug9tfut | Put d=¦\alpha¦^2/2 and s_j=-(\beta_j,\alpha^\vee) .
+Short names | $d$ is half the square length of $\alpha$. The numbers $s_j$ are Cartan integers with the sign changed. | With these names the next formulas are short. | dual@B2,1,0
+= f78bk4p | Each s_j is an integer, s_j\ge0 , and
+Whole and nonnegative | They are whole by the crystallographic condition and nonnegative by the choice of the chamber. | Both properties are needed below. | square@1,2
+= 1wefw6mq | p=\sum_j(\alpha,\beta_j)\,b_j=-d\sum_js_jb_j .
+The projection in coordinates | The coordinate of $p$ at $b_j$ is $(p,\beta_j)$. This equals $(\alpha,\beta_j)$, because $\alpha-p$ is perpendicular to the slice. | And $(\alpha,\beta_j)=-d\,s_j$. | dual@A2,2,1
+= gf2vhh1b | Since (\beta_i,\beta_j)\le0 for i\neq j , we have (b_i,b_j)\ge0 for al
+Acute dual vectors | Simple roots meet at angles of at least $90^\circ$. Their dual vectors then meet at angles of at most $90^\circ$. | In the plane the two angles add up to $180^\circ$. | dual@B2,1,1
+= 134e836l | Hence ¦p¦^2\ge d^2\sum_js_j^2¦b_j¦^2 .
+Dropping the mixed terms | Expand $|p|^2$ as a double sum. The terms with $i\neq j$ are not negative, so they can be left out. | What remains is a sum of squares. | dual@A2,1,2
+> $|p|^2=d^2\sum_{i,j}s_is_j(b_i,b_j)$ | expand the double sum
+> $\ge d^2\sum_js_j^2(b_j,b_j)$ | the terms with $i\ne j$ are at least 0
+= 1m15i4e2r | The reflections in the roots \beta_i with i\ne j generate a group that
+Mirrors that keep one direction | $b_j$ is perpendicular to all $\beta_i$ with $i\neq j$. So their mirrors do not move it. Any other fixed vector is perpendicular to the same roots and lies on the same line. | One line is left in $U$, because one simple root is left. | orbit@1
+= 1oe3hwq2m | The average of the orbit of \beta_j under this group is fixed and has 
+The average | Apply all products of these mirrors to $\beta_j$ and take the mean of the results. The mean does not move any more. Its inner product with $b_j$ is still 1. | Each image has the inner product 1 with $b_j$, because $b_j$ is fixed. | orbit@2
+= 1sl0wvt14 | So it is b_j/¦b_j¦^2 , and this point lies in \mathcal{P}_\Psi .
+Which point it is | The only multiple of $b_j$ that has the inner product 1 with $b_j$ is $b_j/|b_j|^2$. An average of roots lies in their convex hull. | So we know a point of the polytope in the direction $b_j$. | orbit@3
+> $a=c\,b_j,\quad (a,b_j)=1$ | what is known about the average $a$
+> $c\,|b_j|^2=1$ | so $c=1/|b_j|^2$
+= 1uikx74r | Therefore b_j\in¦b_j¦^2\,\mathcal{P}_\Psi .
+The same in another form | Multiply by $|b_j|^2$. So the polytope has to be enlarged by at most this number to reach $b_j$. | This is true for each $j$. | orbit@3
+= lgp4lp1i | Since \mathcal{P}_\Psi=-\mathcal{P}_\Psi is convex, p\in r\,\mathcal{P
+Adding the pieces | If points lie in multiples of a convex body around 0, their sum lies in the sum of these multiples. The minus sign does no harm, because roots come in pairs $\pm\beta$. | The sum of the multiples is $r$. | dual@A2,1,1
+= 1dsgx7n1a | r=d\sum_js_j¦b_j¦^2\le d\sum_js_j^2¦b_j¦^2\le\frac{¦p¦^2}{d}=\frac{2¦p
+The three steps | For whole numbers $s_j\le s_j^2$. Then the bound for $|p|^2$ is used. At the end $d$ is replaced by $|\alpha|^2/2$. | The result is Li’s estimate. | square
+> $s_j\le s_j^2$ | true for 0, 1, 2, 3, …
+> $d\sum_js_j^2|b_j|^2\le\frac{|p|^2}d$ | the bound for $|p|^2$, divided by $d$
+> $\frac{|p|^2}d=\frac{2|p|^2}{|\alpha|^2}$ | since $d=|\alpha|^2/2$
+= uyiwv6g | Proof of Theorem 1.1.
+The proof | One direction is Li’s lemma, the other one is a linear form. | Both directions are needed for an exact value. | line
+= nxr57xo | Let \Psi=\Phi\cap U and \kappa\ge1 .
+Names | $\Psi$ is the set of the roots in the slice, and $\kappa$ is a factor that is tested. | The least good factor is wanted. | stretch@2,120
+= 1fcrhbr33 | By Lemma 2.2 we have \pi_U(\mathcal{P}_\Phi)\subseteq\kappa\mathcal{P}
+Test the corners | A linear map carries a convex hull to the convex hull of the images. So the whole projection is covered as soon as the projected corners are covered. | By Lemma 2.2 the corners are long roots. | stretch@2,150
+= 3hryugx | For \alpha\in U this holds since \kappa\ge1 .
+Roots that do not move | Such a root equals its projection and lies in the small polytope. Any factor of at least 1 is enough. | That is the reason for the 1 in the formula. | stretch@1,100
+= 7290olw | Let \alpha\notin U be long and p=\pi_U(\alpha) .
+One root | From here on a single long root outside the slice is studied. | The maximum over all of them is taken at the end. | dist
+= 1u6mcopa | We show that
+The claim | The next line says exactly which factors are large enough for this root. | It is an equivalence, not just an estimate. | line
+= 1qfpeh01t | p\in\kappa\,\mathcal{P}_\Psi\quad\Longleftrightarrow\quad\kappa\ge\fra
+Exactly when | Smaller factors fail and larger ones work. So the number on the right is the least factor for this root. | In the picture it is $\frac32$. | line@150
+= 1m1yx7g17 | Lemma 2.3 gives one direction, since 0\in\mathcal{P}_\Psi .
+Large factors work | By Li’s lemma $p$ lies in the polytope enlarged by $2|p|^2/|\alpha|^2$. If 0 is inside, enlarging more keeps every point. | This gives the direction from right to left. | dual@A2,1,1
+= rzamsb1i | For the other one consider the linear form \lambda(x)=2(p,x)/¦\alpha¦^
+A linear form | It measures how far a point reaches in the direction of $p$. The scale is chosen to fit Lemma 2.1. | Its level sets are parallel lines or planes. | line@50
+= 1xxjf282m | For \beta\in\Psi we have \lambda(\beta)=2(\alpha,\beta)/¦\alpha¦^2=(\b
+At most 1 on the roots | For $\beta$ in the slice $(p,\beta)=(\alpha,\beta)$, because $\alpha-p$ is perpendicular to the slice. Then Lemma 2.1 applies. | $\beta$ and $\alpha$ are different, because only one of them lies in $U$. | line@100
+= 1g9bw3o24 | So \lambda\le1 on \mathcal{P}_\Psi , and p\in\kappa\mathcal{P}_\Psi im
+Small factors fail | A linear form that is at most 1 on the roots is at most 1 on their hull, and at most $\kappa$ on the enlarged hull. At $p$ its value is $2|p|^2/|\alpha|^2$. | So $\kappa$ cannot be smaller than that. | line@150
+> $\lambda(p)=\frac{2(p,p)}{|\alpha|^2}=\frac{2|p|^2}{|\alpha|^2}$ | the value at $p$
+> $p\in\kappa\mathcal P_\Psi\ \Rightarrow\ \lambda(p)\le\kappa$ | the form is at most $\kappa$ on the enlarged body
+= 1kqt6le12 | Finally ¦p¦^2=¦\alpha¦^2-\operatorname{dist}(\alpha,U)^2 .
+Pythagoras | The root, its projection and the perpendicular form a right triangle. So $2|p|^2/|\alpha|^2=2-2\operatorname{dist}(\alpha,U)^2/|\alpha|^2$. | This is the form in the theorem. | dist
+> $|\alpha|^2=|p|^2+\operatorname{dist}(\alpha,U)^2$ | Pythagoras
+> $\frac{2|p|^2}{|\alpha|^2}=2-\frac{2\operatorname{dist}(\alpha,U)^2}{|\alpha|^2}$ | the term of the theorem
+= darhjs1b | In other words, Li's estimate is an equality for long roots.
+The new point | Li needed only an upper bound below 2. The linear form shows that nothing is lost for long roots. | This turns the estimate into a formula. | gap@3
+= 1cz9ms0q | For short roots it can be strict.
+Short roots | Lemma 2.1 fails if $\alpha$ is short. Then the linear form can exceed 1 on the slice. | So the estimate may be larger than needed. | gap@5
+= 10weew31i | In C_4 with the long roots \pm2e_i let U be the span of e_1-e_2 , e_2-
+An example | In $C_4$ the long roots are $\pm2e_i$ and the short ones are $\pm e_i\pm e_j$. The slice has the type $A_2\times A_1$. | It is the slice without node 3. | minor@C4,3
+= 1h64b3v2c | For the short root e_1+e_4 the estimate gives \frac53 , but the projec
+The numbers | The projection of $e_1+e_4$ is $\frac13(2,-1,-1,3)$. Its square length is $\frac53$, and $|\alpha|^2=2$. The true factor is $\frac23+\frac12=\frac76$. | The two parts of the slice are perpendicular, so their factors add up. | gap@3
+> $(1,0,0)-\frac13(1,1,1)=\frac13(2,-1,-1)$ | the first three coordinates, made perpendicular to $(1,1,1)$
+> $\frac13(2,-1,-1)=\frac13(e_1-e_2)+\frac13(e_1-e_3)$ | the factor $\frac23$ in $A_2$
+> $e_4=\frac12\cdot2e_4$ | the factor $\frac12$ in $A_1$
+= 7ckhis1d | For every s there is a long root \alpha with (\alpha^\vee,\omega_s)=1 
+Level 1 is never empty | The level of a root at the node $s$ is the whole number $(\alpha^\vee,\omega_s)$. The lemma finds a long root with level exactly 1. | A short simple root has level 1 as well, but it is not long. | levels@C4,2
+= qqenkf13 | For a root \gamma write c_t(\gamma)=(\gamma^\vee,\omega_t) .
+The levels | $c_t$ is the level at the node $t$. Every root has $n$ levels, one for each node. | They are written in the nodes of the picture. | descend@E6,4
+= 1ct3kuq1k | This is the coefficient of \alpha_t^\vee in \gamma^\vee , so it is an 
+Coefficients | If the coroot is written with simple coroots, $(\gamma^\vee,\omega_t)$ picks out one coefficient, by the definition of $\omega_t$. | Coefficients of coroots are whole numbers. | descend@F4,3
+= wmtonl11 | The long roots span V , so some long root has c_s>0 .
+There is a start | If all long roots had level 0 at $s$, they would lie in the hyperplane $U_s$. But they span $V$. If a level is negative, take the negative root. | This uses Lemma 2.2’s first step. | levels@B4,4
+= qexv8t1p | Among all long roots with c_s>0 choose \alpha such that \sum_tc_t(\alp
+The lowest one | Among the long roots above level 0 take one with the smallest sum of all coefficients. There are finitely many roots, so it exists. | The picture goes there step by step. | descend
+= ps9lrp11 | Since c_s(\alpha)>0 , all c_t(\alpha) are nonnegative.
+All levels are nonnegative | The coefficients of a coroot have one sign. One of them is positive, so none is negative. | Hence the sum is a fair measure of height. | descend@D5,3
+= 1kbh8wy1u | From 0<(\alpha^\vee,\alpha)=\sum_tc_t(\alpha)(\alpha_t^\vee,\alpha) we
+A simple root on its side | The square length is positive. It is a sum of products, so one product is positive. Its first factor is not negative, so the second factor is positive. | The pairing $(\alpha^\vee,\alpha)$ is always 2. | descend@C4,2
+= xivhr8u | If \alpha=\alpha_t , then t=s and c_s(\alpha)=1 .
+The simple case | A simple root has the level 1 at its own node and 0 at all others. Since the level at $s$ is positive, $t$ must be $s$. | Then the lemma is proved. | levels@A4,2
+= oklg72x | Otherwise (\alpha_t,\alpha^\vee)=1 by Lemma 2.1.
+The other case | The number is a positive whole number, and by Lemma 2.1 it is at most 1. | Here it matters again that $\alpha$ is long. | descend@E7,4
+= 1mtylos1v | The reflection \alpha' of \alpha in \alpha_t is long, and \alpha'^\vee
+One step down | The mirror of $\alpha_t$ subtracts exactly one simple coroot. Mirrors keep lengths, so the new root is long too. | In the picture one number becomes smaller by 1. | descend@E6,4
+> $\alpha'^\vee=\alpha^\vee-(\alpha_t,\alpha^\vee)\,\alpha_t^\vee$ | the mirror of $\alpha_t$ for coroots
+> $(\alpha_t,\alpha^\vee)=1$ | so exactly one simple coroot is subtracted
+= 8spynf1p | So \sum_tc_t(\alpha')<\sum_tc_t(\alpha) , and by the choice of \alpha 
+It must fall to 0 | The new root has a smaller sum. If its level at $s$ were positive, $\alpha$ would not have been the lowest one. | So its level at $s$ is at most 0. | descend@D5,3
+= 1oy8o0zk | But c_s(\alpha')\ge c_s(\alpha)-1 .
+By at most 1 | Only the coefficient at $t$ changes, and only by 1. So the level at $s$ falls by 1 or not at all. Both together give $c_s(\alpha)\le1$. | It was positive, so it is 1. | descend@A4,2
+= thafb915 | Let U be a \Phi -subspace and \alpha\notin U a long root.
+The setting | Any slice, of any dimension, and a long root outside it. | The lemma compares it with the slices of the nodes. | hyper@0
+= 139b1es1j | Then there is an s with \operatorname{dist}(\alpha,U)\ge¦\alpha¦^2/(2¦
+A lower bound | Some node $s$ gives a distance that is at most the distance from $U$. Its value is known from the fundamental weight. | $s$ may depend on $U$ and $\alpha$. | hyper@3
+= 14csh052b | Among the subspaces that are spanned by roots, contain U and do not co
+As large as possible | Add roots to the slice as long as $\alpha$ stays outside. There are finitely many such subspaces, so the process ends. | $H$ is the result. | hyper@1
+= sawcayk | Let \beta\notin H be a root.
+Any other root | Take a root that is not in $H$. Adding it must destroy the property that $\alpha$ is outside. | Otherwise $H$ would not be maximal. | hyper@2
+= imgm227 | Then H+\mathbb{R}\beta contains \alpha , so \alpha=h+c\beta with h\in 
+One direction is missing | $\alpha$ is a vector of $H$ plus a multiple of $\beta$, and the multiple is not 0. Solve for $\beta$. | So every root lies in $H$ plus the line of $\alpha$. | hyper@2
+= 14fo4k51i | Since the roots span V , we get V=H+\mathbb{R}\alpha , and H is a hype
+A hyperplane | All roots lie in $H+\mathbb R\alpha$, and the roots span the space. So $H$ has one dimension less than $V$. | In the picture $H$ is the plane. | hyper@2
+= 169h6ge1x | Since \operatorname{dist}(\alpha,U)\ge\operatorname{dist}(\alpha,H) , 
+Distances shrink | $H$ contains $U$. The nearest point of a larger set is never farther away. | So a lower bound for $H$ is enough. | hyper@1
+= 1j7kso9p | Let v\ne0 be perpendicular to H .
+The perpendicular vector | A hyperplane has one perpendicular line. $v$ is a vector on it. | $H$ consists of all vectors perpendicular to $v$. | hyper@3
+= r3qec617 | We apply an element of W and assume that v is dominant.
+Turn the picture | Apply mirrors to everything: to $H$, to $v$ and to $\alpha$. Distances stay the same and roots go to roots. | After that $v$ has no negative inner product with a simple root. | chamber@200
+= 18nyjg4u | Let T be the set of all t with (v,\alpha_t)>0 .
+The positive nodes | $T$ collects the nodes at which $v$ has a positive inner product with the simple root. At all others the inner product is 0. | It will turn out that $T$ has one element. | chamber@60
+= o4g7gq1h | If a root \beta=\sum_tn_t\alpha_t lies in H , then 0=(v,\beta)=\sum_tn
+Roots in the hyperplane | A root in $H$ is perpendicular to $v$. Write it with simple roots and expand the inner product. | Every $(v,\alpha_t)$ is at least 0. | chamber@90
+= mb5fcew | All n_t have the same sign, so n_t=0 for t\in T .
+No cancellation | The terms of the sum all have the same sign, and the sum is 0. So every term is 0. For $t\in T$ the second factor is positive, so $n_t=0$. | This uses that the coefficients of a root have one sign. | chamber@90
+= w6xz6u19 | Therefore H lies in the span of the \alpha_t with t\notin T .
+Where H lies | $H$ is spanned by roots, and these roots use only the simple roots outside $T$. | So $H$ lies in their span. | minor@D5,3
+= 3nju1j13 | This space has dimension n-¦T¦ , and T\ne\varnothing .
+Count dimensions | Simple roots are linearly independent, so the span has the dimension $n-|T|$. If $T$ were empty, $v$ would be perpendicular to everything. | But $v\neq0$. | chamber@60
+= 34o9fvw | So ¦T¦=1 , say T=\{s\} , and v is a multiple of \omega_s .
+One node | $H$ has the dimension $n-1$, so $|T|\le1$. A vector that is perpendicular to all simple roots except $\alpha_s$ is a multiple of $\omega_s$. | So $H$ is the slice $U_s$. | chamber@30
+= 5htsle2t | \operatorname{dist}(\alpha,H)=\frac{¦(\alpha,\omega_s)¦}{¦\omega_s¦}=\
+The distance | The distance from a hyperplane is the inner product with the perpendicular vector, divided by its length. Write $\alpha$ as $\frac{|\alpha|^2}2\alpha^\vee$. Then a whole number appears. | The last step uses that it is at least 1 in absolute value. | levels@E8,4
+> $(\alpha,\omega_s)=\frac{|\alpha|^2}2(\alpha^\vee,\omega_s)$ | because $\alpha=\frac{|\alpha|^2}2\alpha^\vee$
+> $|(\alpha^\vee,\omega_s)|\ge1$ | a whole number that is not 0
+= bz6n7613 | since (\alpha^\vee,\omega_s) is an integer and is not 0 .
+Not zero | The number is whole. It would be 0 only if $\alpha$ were perpendicular to $\omega_s$, and then $\alpha$ would lie in $H$. | So its absolute value is at least 1. | levels@E6,4
+= uojb67g | Proof of Theorem 1.2.
+The proof | First the factor at each node, then the maximum, then the change from weights to determinants. | The last part is linear algebra. | minor
+= lp18d61a | The slice U_s is the hyperplane perpendicular to \omega_s .
+Perpendicular to a weight | $\omega_s$ is perpendicular to all simple roots except $\alpha_s$. These span $U_s$, which has one dimension less than $V$. | So $U_s$ consists of all vectors perpendicular to $\omega_s$. | solid@2,100
+= 1slxedi3a | So a long root \gamma\notin U_s has \operatorname{dist}(\gamma,U_s)=\f
+Distances come in steps | The distance of a long root from the slice is its level times a fixed step length. All long roots have the same length, so the step is the same for all. | Level 0 would mean that the root lies in the slice. | levels@E7,4
+= 1ux59n8o | By Lemma 2.4 the value 1 occurs.
+The first step occurs | So the nearest long root outside the slice is exactly one step away. | Without this lemma the formula would only be an upper bound. | levels@C4,3
+= 1ezpz6j18 | So Theorem 1.1 gives the first formula for \kappa(\Phi,U_s) .
+Insert the distance | The step length is $|\alpha|^2/(2|\omega_s|)$. Square it, double it and divide by $|\alpha|^2$. The result is $|\alpha|^2/(2|\omega_s|^2)$. | This is the first form of the formula. | dist
+> $2\cdot\Bigl(\frac{|\alpha|^2}{2|\omega_s|}\Bigr)^2\cdot\frac1{|\alpha|^2}=\frac{|\alpha|^2}{2|\omega_s|^2}$ | square, double and divide
+= sej4z614 | Let M be the larger of 1 and 2-\min_s¦\alpha¦^2/(2¦\omega_s¦^2) .
+A name | $M$ is the number that the theorem claims. | It will be shown that no slice exceeds it and that one slice reaches it. | bars
+= uab8uc18 | Theorem 1.1 and Lemma 2.5 give \kappa(\Phi,U)\le M for every U .
+No slice exceeds it | The distance from any slice is at least one of the step lengths. So its factor is at most the value at that node. | This holds for slices of every dimension. | bars@D5
+= 1d0g979w | If M=1 , then \kappa(\Phi)=1 , since \kappa(\Phi,V)=1 .
+The smallest case | Then no factor is larger than 1. The whole space is a slice too, and its factor is 1. | $A_2$, $A_3$ and $B_2$ are of this kind. | table@A,3
+= 1e7q600q | If n=1 , then \omega_1=\alpha_1/2 and M=1 .
+Rank 1 | There is one positive root, and the weight is half of it. The formula gives 0, and the maximum with 1 is 1. | The only slice is the line itself. | table@A,2
+= 1szxip51i | Otherwise M=\kappa(\Phi,U_s) for a node s where the minimum is attaine
+The best node reaches it | If $M$ is above 1, there are at least two nodes. The slice of the best node is allowed and has the factor $M$. | So the maximum is reached. | bars@E8
+= 11mvcenj | This proves \kappa(\Phi)=M .
+Done | Nothing exceeds $M$ and something reaches it. So $M$ is the constant. | Next the weights are replaced by determinants. | bars@F4
+= 1en6x011a | Let C=\bigl((\alpha_s,\alpha_t^\vee)\bigr)_{s,t} be the Cartan matrix.
+The Cartan matrix | The entry in row $s$ and column $t$ is the inner product of $\alpha_s$ with the coroot of $\alpha_t$. The diagonal entries are 2. | For roots of one length the other entries are 0 and $-1$. | minor@B4,2
+= 8qi7vj1s | If \omega_s=\sum_tm_{st}\alpha_t , then \delta_{st}=(\omega_s,\alpha_t
+The inverse matrix | Write the weights with simple roots and use their definition. The product of the coefficient matrix and the Cartan matrix is the identity matrix. | So the coefficients are the entries of the inverse. | inverse@A2,1
+> $\delta_{st}=\sum_rm_{sr}(\alpha_r,\alpha_t^\vee)=\sum_rm_{sr}C_{rt}$ | insert the sum for $\omega_s$
+> $(m_{st})\,C=1$ | the product is the identity matrix
+= 14g42gl2e | ¦\omega_s¦^2=\sum_tm_{st}(\omega_s,\alpha_t)=m_{ss}\frac{¦\alpha_s¦^2}
+The length of a weight | Expand one factor of $(\omega_s,\omega_s)$. Only the term with $t=s$ survives, and $(\omega_s,\alpha_s)=|\alpha_s|^2/2$. The diagonal entry of the inverse is a quotient of determinants. | This links lengths with the index of connection. | inverse@F4,2
+= gmfg881s | by Cramer's rule, because C without row and column s is the Cartan mat
+Cramer’s rule | A diagonal entry of an inverse matrix is the determinant without that row and column, divided by the full determinant. | Deleting a row and a column here means deleting a node. | minor@D4,2
+= 16egrkmm | The formulas with f follow.
+The end | Put the last expression into $|\alpha|^2/(2|\omega_s|^2)$. The quotient turns over, and the quotient of the square lengths appears. | The theorem is proved. | minor@F4,2
+> $\frac{|\alpha|^2}{2|\omega_s|^2}=\frac{|\alpha|^2}{2}\cdot\frac{2}{|\alpha_s|^2}\cdot\frac{f(\Phi)}{f(\Phi_s)}$ | insert the length of the weight
+> $=\frac{|\alpha|^2}{|\alpha_s|^2}\cdot\frac{f(\Phi)}{f(\Phi_s)}$ | the 2 cancels
+= zjt8orm | block 3. Values and remarks
+Section 3 | The table, a pattern for diagrams with three arms, root systems with several pieces, and the computer check. | It adds nothing to the proofs. | table
+= fzmaddr | The values of Theorem 1.2 for n\ge2 .
+The table | It shows the node that gives the largest factor in each type. | The determinants of chains and small diagrams are easy to compute. | table@D,8
+= 1xicjjyg | For A_2 the value is 1 .
+A special case | For $A_2$ the two fractions give $2-\frac12-1=\frac12$. The factor is never below 1, so the constant is 1. | The same rule gives exactly 1 for $A_3$. | table@A,2
+= 1brv7qa2r | Hopkins and Postnikov computed the values type by type with the coroot
+Two conventions | Coroots of a root system form a root system in which long and short are exchanged. So $B_n$ and $C_n$ change places, and $F_4$ and $G_2$ are read backwards. | With this in mind all published values agree. | bars@F4
+= 79hi2h45 | For a simply laced diagram with a branch node and arms with p-1 , q-1 
+Three chains | Without the branch node the diagram falls into three chains. Their indices are $p$, $q$ and $r$, so the product is $pqr$. The index of the whole diagram is $pqr$ times the bracket. | The bracket must be positive, or the root system would be infinite. | arms@2,3,5
+= 12du7kc26 | So 2-\kappa(\Phi)=\frac1p+\frac1q+\frac1r-1 for the types D_n and E_n 
+The pattern | Divide the two indices. Only the bracket is left. | This holds for $D_n$ and $E_n$. In type $A$ there is no branch node. | arms@2,2,4
+> $2-\kappa=\frac{f(\Phi)}{f(\Phi_s)}=\frac{pqr\,(\frac1p+\frac1q+\frac1r-1)}{pqr}$ | the product cancels
+= 176iwuni | For E_8 this is \frac1{30} .
+The smallest distance | Among the exceptional systems $E_8$ comes closest to 2. | $\frac12+\frac13+\frac15=\frac{31}{30}$. | arms@2,3,5
+= w9g3tw1c | It is a coincidence that 30 is also the Coxeter number of E_8 .
+Two different 30s | The Coxeter number of $E_8$ is 30, the number of roots divided by the rank: $240/8$. In the formula 30 is the product $2\cdot3\cdot5$. | One equal value does not make a rule. | known@3
+= 1uwi5mv1e | For E_7 the formula gives \frac1{12} , and the Coxeter number is 18 .
+The test | $E_7$ has 126 roots and the rank 7, so its Coxeter number is 18. The formula gives $\frac12+\frac13+\frac14-1=\frac1{12}$. | So the Coxeter number is not the answer. | arms@2,3,4
+> $h=\frac{126}7=18$ | the Coxeter number of $E_7$
+> $2-\kappa(E_7)=\frac{2}{2\cdot3\cdot4}=\frac1{12}$ | the index of $E_7$ is 2
+= 12jikjc1u | Let \Phi=\Phi_1\cup\dots\cup\Phi_k with irreducible \Phi_i in perpendi
+Several pieces | Any root system is a union of irreducible ones in perpendicular spaces. | The two theorems apply to each piece. | pieces@D4,E6
+= 1w4f59024 | A \Phi -subspace is the sum of the spaces U_i=U\cap V_i , and the proj
+Slices split | A slice is spanned by roots, and each root lies in one of the pieces. So the slice is a sum of smaller slices. A projected root stays in the space of its piece. | The pieces do not disturb each other. | pieces@A5,B4
+= 15sl8053d | Since \mathcal{P}_{\Phi\cap U}\cap U_i=\mathcal{P}_{\Phi_i\cap U_i} fo
+The largest one decides | In the space of one piece the polytope of the whole slice looks like the polytope of that piece. So each piece has its own factor, and all must be covered. | The largest factor does it. | pieces@E8,G2
+= 182cy2cn | What is checked by computer.
+The computer check | This remark separates what a computer has proved from what it has only calculated. | A checked proof is not the same as a refereed paper. | known@3
+= 10ygx4m4n | Theorems 1.1 and 1.2 for irreducible \Phi are proved in Lean 4 with Ma
+What Lean has proved | Both theorems, for every irreducible root system. In Lean the index of connection is defined by determinants, as in this paper. | Mathlib is Lean’s library of mathematics. | minor
+= 1xvryi51b | The Lean proof uses Li's published Lean files for Lemma 2.3.
+Li’s files | Li published a Lean proof of the estimate together with the preprint. It is used here unchanged. | So credit for this part belongs to Li. | dual
+= 4zpa0919 | The table and the remarks are not part of the Lean proof.
+What is not in Lean | The table uses the values of determinants for each type, and the remarks are short arguments by hand. Lean has not seen them. | The program in the next sentence covers the table. | table
+= 124crc61e | A separate program computes the table with exact fractions.
+Exact arithmetic | The program works with fractions, not with rounded numbers. It also tests small root systems directly from the definition, root by root. | It compares every node with the published lists. | table@C,9
+= wfa87b1t | Source: https://github.com/SimonRJ/simonrj.github.io/tree/main/researc
+The files | The folder holds the paper, the Lean project and the program. | Everything can be run again by anyone. | known@3
+= fhz1of | block References
+Sources | The problem, two earlier papers on the bound, and Li’s preprint. | Each entry has a link. | known

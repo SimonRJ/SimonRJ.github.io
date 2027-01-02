@@ -177,7 +177,7 @@ def main():
             for pk in json.load(open(man)).get('packages', []):
                 if pk.get('name') == 'mathlib':
                     e['mathlib'] = pk.get('inputRev') or pk.get('rev', '')[:12]
-        e['usesMathlib'] = any(re.search(r'^\s*(?:public\s+)?import\s+Mathlib', t, re.M) for t in texts.values())
+        e['usesMathlib'] = any(re.search(r'^\s*(?:public\s+)?import\s+Mathlib', t, re.M) for t in texts.values()) or 'dependsRoot' in p
         mains = []
         chk = p.get('check')
         if chk and chk in texts:
@@ -198,7 +198,8 @@ def main():
             while dep:
                 for rel, src in project_files(dep['root']):
                     add(z, dep['root'].removeprefix('research/') + '/' + rel, src)
-                dep = by_id.get(dep.get('dependsOn'))
+                # OPAC-018 is Alex Chengyu Li's archive, not one of our projects, so OPAC-019 names its folder.
+                dep = {'root': dep['dependsRoot']} if dep.get('dependsRoot') else by_id.get(dep.get('dependsOn'))
         e['zip'] = 'zips/' + zname
         e['zipBytes'] = os.path.getsize(zpath)
         out.append(e)

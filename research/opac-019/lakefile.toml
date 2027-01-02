@@ -1,0 +1,20 @@
+name = "Kappa"
+defaultTargets = ["Kappa"]
+
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "6f6d267d6dab648062ec50502204cf512cd7274f"
+
+# Alex Chengyu Li's proof of OPAC-018, used for the upper bound. Its files stay unchanged in their own folder.
+[[lean_lib]]
+name = "RootPolytopeProjections"
+srcDir = "../opac-018/lean"
+globs = ["RootPolytopeProjections.+"]
+
+[[lean_lib]]
+name = "Kappa"

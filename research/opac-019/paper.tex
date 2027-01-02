@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A formula for the projection constant of a root polytope},
+ pdfauthor={Simon Watts},
+ pdfkeywords={root system, root polytope, projection, fundamental weight, index of connection}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Pol}{\mathcal{P}}
+\newcommand{\ip}[2]{(#1,#2)}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\spn}{span}
+\title{A formula for the projection constant of a root polytope}
+\author{Simon Watts}
+\date{2 January 2027. Not peer reviewed}
+\begin{document}
+\begin{abstract}
+Project the root polytope of a root system $\Phi$ orthogonally onto a subspace $U$ spanned by roots. Hopkins and Postnikov showed that the image lies in $\kappa$ times the root polytope of $\Phi\cap U$ for some $\kappa<2$, and Hopkins asked for an interpretation of the least such $\kappa\ge1$ in terms of standard invariants of $\Phi$. We show that for irreducible $\Phi$ this constant is the larger of $1$ and $2-2\,\dist(\alpha,U)^2/|\alpha|^2$, where $\alpha$ is a long root outside $U$ that is nearest to $U$. The maximum over all $U$ is
+\[
+ \kappa(\Phi)=\max\Bigl(1,\ 2-\min_s\ \frac{|\alpha|^2}{|\alpha_s|^2}\cdot\frac{f(\Phi)}{f(\Phi_s)}\Bigr),
+\]
+where $s$ runs over the nodes of the Dynkin diagram, $\Phi_s$ is the root system of the diagram without the node $s$, and $f$ is the index of connection. For example $2-\kappa(E_8)=\frac1{30}$ because $f(E_8)=1$ and $f(A_1\times A_2\times A_4)=2\cdot3\cdot5$. The proof does not use the classification of root systems. The formulas have been checked in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The problem and the answer}
+Let $\Phi$ be a finite, reduced, crystallographic root system that spans the Euclidean space $V$. Its \emph{root polytope} is $\Pol_\Phi=\conv(\Phi)$. A subspace $U\ne0$ of $V$ is called a \emph{$\Phi$-subspace} if it is spanned by roots. Then $\Phi\cap U$ is a root system in $U$. Let $\pi_U$ be the orthogonal projection onto $U$, and define
+\[
+ \kappa(\Phi,U)=\min\{\kappa\ge1:\ \pi_U(\Pol_\Phi)\subseteq\kappa\,\Pol_{\Phi\cap U}\},\qquad
+ \kappa(\Phi)=\max_U\kappa(\Phi,U).
+\]
+Hopkins and Postnikov~\cite{HP} proved $\kappa(\Phi)<2$ type by type and computed the values. Cellini and Marietti~\cite[Section~7]{CM} reduced the bound to one inequality for each simple root. They expressed the constant in it by fundamental weights and highest roots of the components of a smaller diagram. Li~\cite{Li} gave a proof of $\kappa(\Phi)<2$ without the classification. Li showed that the projection $p$ of a root $\alpha\notin U$ lies in $2|p|^2/|\alpha|^2$ times $\Pol_{\Phi\cap U}$. In 2019 Hopkins~\cite{H} posed the following problem.
+\begin{problem}
+Give a root-system-theoretic interpretation of $\kappa(\Phi,U)$ or of $\kappa(\Phi)$, for example in terms of the rank, the Coxeter number, the degrees or the index of connection.
+\end{problem}
+We assume that $\Phi$ is irreducible. Remark~\ref{rem:red} treats the general case. A root is \emph{long} if no root is longer. So all roots are long if they have the same length. Write $\beta^\vee=2\beta/|\beta|^2$ for the coroot of $\beta$, choose simple roots $\alpha_1,\dots,\alpha_n$, and let $\omega_1,\dots,\omega_n$ be the fundamental weights, so $\ip{\omega_s}{\alpha_t^\vee}=\delta_{st}$. The \emph{index of connection} $f(\Phi)$ is the determinant of the Cartan matrix of $\Phi$. It is also the index of the root lattice in the weight lattice. For $n=1$ we put $f(\varnothing)=1$.
+
+\begin{theorem}\label{thm:slice}
+Let $\Phi$ be irreducible and $U$ a $\Phi$-subspace. Then
+\[
+ \kappa(\Phi,U)=\max\Bigl(\{1\}\cup\Bigl\{2-\frac{2\,\dist(\alpha,U)^2}{|\alpha|^2}:\ \alpha\text{ a long root},\ \alpha\notin U\Bigr\}\Bigr).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+Let $\Phi$ be irreducible, let $\alpha$ be a long root, and for $1\le s\le n$ let $U_s$ be the span of the simple roots other than $\alpha_s$ and $\Phi_s=\Phi\cap U_s$. Its Dynkin diagram is that of $\Phi$ without the node $s$. If $n\ge2$, then
+\[
+ \kappa(\Phi,U_s)=\max\Bigl(1,\ 2-\frac{|\alpha|^2}{2|\omega_s|^2}\Bigr)
+ =\max\Bigl(1,\ 2-\frac{|\alpha|^2}{|\alpha_s|^2}\cdot\frac{f(\Phi)}{f(\Phi_s)}\Bigr).
+\]
+The largest factor belongs to one of these slices. So
+\[
+ \kappa(\Phi)=\max\Bigl(1,\ 2-\min_s\frac{|\alpha|^2}{2|\omega_s|^2}\Bigr)
+ =\max\Bigl(1,\ 2-\min_s\ \frac{|\alpha|^2}{|\alpha_s|^2}\cdot\frac{f(\Phi)}{f(\Phi_s)}\Bigr).
+\]
+\end{theorem}
+The quotient $|\alpha|^2/|\alpha_s|^2$ is $1$ if $\alpha_s$ is long, and otherwise it is $2$ or $3$. With the usual scaling $|\alpha|^2=2$ the first formula reads $\kappa(\Phi)=\max\bigl(1,\,2-1/\max_s|\omega_s|^2\bigr)$.
+
+Every hyperplane that is spanned by roots is the image of some $U_s$ under the Weyl group (see the proof of Lemma~\ref{lem:far}). So the theorem gives $\kappa(\Phi,U)$ for all hyperplanes $U$. If all roots have the same length, then $\kappa(\Phi)=\max\bigl(1,\,2-f(\Phi)/\max_sf(\Phi_s)\bigr)$. So $2-\kappa(\Phi)$ compares two indices of connection: that of $\Phi$ and the largest one that is left after one node is taken out.
+
+\section{Proofs}
+We use the following standard facts. For roots $\beta$ and $\gamma$ the numbers $\ip\beta{\gamma^\vee}$ are integers. Every root is a combination of simple roots with coefficients of one sign, and the same holds for coroots, where the coefficients are integers. Every vector can be moved by the Weyl group $W$ into the closed dominant chamber, and also into its negative.
+
+\begin{lemma}\label{lem:one}
+Let $\alpha$ be a long root and $\beta\ne\alpha$ a root. Then $\ip\beta{\alpha^\vee}\le1$.
+\end{lemma}
+\begin{proof}
+If $\ip\beta{\alpha^\vee}\ge2$, then $\ip\beta\alpha\ge|\alpha|^2$, and $|\beta-\alpha|^2\le|\beta|^2-|\alpha|^2\le0$. So $\beta=\alpha$.
+\end{proof}
+
+\begin{lemma}\label{lem:long}
+If $\Phi$ is irreducible, then $\Pol_\Phi$ is the convex hull of the long roots.
+\end{lemma}
+\begin{proof}
+Let $\beta$ be a root that is not long. The long roots span a $W$-invariant subspace, which is $V$. So some long root $\alpha$ has $\ip\alpha\beta\neq0$, and after a change of sign $\ip\alpha\beta>0$. Put $m=\ip\alpha{\beta^\vee}$. Then $m$ and $\ip\beta{\alpha^\vee}=m|\beta|^2/|\alpha|^2<m$ are positive integers, so $m\ge2$. The reflection $\alpha'=\alpha-m\beta$ is a long root, and
+$\beta=\frac2m\bigl(\frac12\alpha+\frac12(-\alpha')\bigr)$. Since $0$ lies in the hull of $\pm\alpha$ and $\frac2m\le1$, the root $\beta$ lies in the hull of the long roots.
+\end{proof}
+
+The next estimate is due to Li~\cite{Li}. We include a short proof.
+\begin{lemma}[Li]\label{lem:li}
+Let $U$ be a $\Phi$-subspace, $\alpha\notin U$ a root and $p=\pi_U(\alpha)$. Then $p\in\frac{2|p|^2}{|\alpha|^2}\,\Pol_{\Phi\cap U}$.
+\end{lemma}
+\begin{proof}
+Let $\beta_1,\dots,\beta_m$ be simple roots of $\Psi=\Phi\cap U$, and let $b_1,\dots,b_m\in U$ be the dual basis, $\ip{b_i}{\beta_j}=\delta_{ij}$. The Weyl group of $\Psi$ fixes $\Pol_\Psi$ and commutes with $\pi_U$. So we may assume $\ip\alpha{\beta_j}\le0$ for all $j$. Put $d=|\alpha|^2/2$ and $s_j=-\ip{\beta_j}{\alpha^\vee}$. Each $s_j$ is an integer, $s_j\ge0$, and
+\[
+ p=\sum_j\ip\alpha{\beta_j}\,b_j=-d\sum_js_jb_j .
+\]
+Since $\ip{\beta_i}{\beta_j}\le0$ for $i\neq j$, we have $\ip{b_i}{b_j}\ge0$ for all $i,j$. Hence $|p|^2\ge d^2\sum_js_j^2|b_j|^2$.
+
+The reflections in the roots $\beta_i$ with $i\ne j$ generate a group that fixes $b_j$, and every fixed vector in $U$ is a multiple of $b_j$. The average of the orbit of $\beta_j$ under this group is fixed and has the same inner product with $b_j$ as $\beta_j$, which is $1$. So it is $b_j/|b_j|^2$, and this point lies in $\Pol_\Psi$. Therefore $b_j\in|b_j|^2\,\Pol_\Psi$. Since $\Pol_\Psi=-\Pol_\Psi$ is convex, $p\in r\,\Pol_\Psi$ with
+\[
+ r=d\sum_js_j|b_j|^2\le d\sum_js_j^2|b_j|^2\le\frac{|p|^2}{d}=\frac{2|p|^2}{|\alpha|^2}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slice}]
+Let $\Psi=\Phi\cap U$ and $\kappa\ge1$. By Lemma~\ref{lem:long} we have $\pi_U(\Pol_\Phi)\subseteq\kappa\Pol_\Psi$ if and only if $\pi_U(\alpha)\in\kappa\Pol_\Psi$ for every long root $\alpha$. For $\alpha\in U$ this holds since $\kappa\ge1$. Let $\alpha\notin U$ be long and $p=\pi_U(\alpha)$. We show that
+\[
+ p\in\kappa\,\Pol_\Psi\quad\Longleftrightarrow\quad\kappa\ge\frac{2|p|^2}{|\alpha|^2}.
+\]
+Lemma~\ref{lem:li} gives one direction, since $0\in\Pol_\Psi$. For the other one consider the linear form $\lambda(x)=2\ip px/|\alpha|^2$ on $U$. For $\beta\in\Psi$ we have $\lambda(\beta)=2\ip\alpha\beta/|\alpha|^2=\ip\beta{\alpha^\vee}\le1$ by Lemma~\ref{lem:one}, since $\beta\in U$ and $\alpha\notin U$. So $\lambda\le1$ on $\Pol_\Psi$, and $p\in\kappa\Pol_\Psi$ implies $2|p|^2/|\alpha|^2=\lambda(p)\le\kappa$.
+Finally $|p|^2=|\alpha|^2-\dist(\alpha,U)^2$.
+\end{proof}
+In other words, Li's estimate is an equality for long roots. For short roots it can be strict. In $C_4$ with the long roots $\pm2e_i$ let $U$ be the span of $e_1-e_2$, $e_2-e_3$ and $2e_4$. For the short root $e_1+e_4$ the estimate gives $\frac53$, but the projection lies in $\frac76\Pol_{\Phi\cap U}$.
+
+\begin{lemma}\label{lem:attained}
+For every $s$ there is a long root $\alpha$ with $\ip{\alpha^\vee}{\omega_s}=1$.
+\end{lemma}
+\begin{proof}
+For a root $\gamma$ write $c_t(\gamma)=\ip{\gamma^\vee}{\omega_t}$. This is the coefficient of $\alpha_t^\vee$ in $\gamma^\vee$, so it is an integer. The long roots span $V$, so some long root has $c_s>0$. Among all long roots with $c_s>0$ choose $\alpha$ such that $\sum_tc_t(\alpha)$ is least. Since $c_s(\alpha)>0$, all $c_t(\alpha)$ are nonnegative. From $0<\ip{\alpha^\vee}{\alpha}=\sum_tc_t(\alpha)\ip{\alpha_t^\vee}{\alpha}$ we get a $t$ with $\ip{\alpha}{\alpha_t}>0$.
+
+If $\alpha=\alpha_t$, then $t=s$ and $c_s(\alpha)=1$. Otherwise $\ip{\alpha_t}{\alpha^\vee}=1$ by Lemma~\ref{lem:one}. The reflection $\alpha'$ of $\alpha$ in $\alpha_t$ is long, and $\alpha'^\vee=\alpha^\vee-\alpha_t^\vee$. So $\sum_tc_t(\alpha')<\sum_tc_t(\alpha)$, and by the choice of $\alpha$ we have $c_s(\alpha')\le0$. But $c_s(\alpha')\ge c_s(\alpha)-1$. Hence $c_s(\alpha)=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:far}
+Let $U$ be a $\Phi$-subspace and $\alpha\notin U$ a long root. Then there is an $s$ with $\dist(\alpha,U)\ge|\alpha|^2/(2|\omega_s|)$.
+\end{lemma}
+\begin{proof}
+Among the subspaces that are spanned by roots, contain $U$ and do not contain $\alpha$, let $H$ be a maximal one. Let $\beta\notin H$ be a root. Then $H+\R\beta$ contains $\alpha$, so $\alpha=h+c\beta$ with $h\in H$ and $c\ne0$, and $\beta\in H+\R\alpha$. Since the roots span $V$, we get $V=H+\R\alpha$, and $H$ is a hyperplane. Since $\dist(\alpha,U)\ge\dist(\alpha,H)$, it suffices to treat $H$.
+
+Let $v\ne0$ be perpendicular to $H$. We apply an element of $W$ and assume that $v$ is dominant. Let $T$ be the set of all $t$ with $\ip v{\alpha_t}>0$. If a root $\beta=\sum_tn_t\alpha_t$ lies in $H$, then $0=\ip v\beta=\sum_tn_t\ip v{\alpha_t}$. All $n_t$ have the same sign, so $n_t=0$ for $t\in T$. Therefore $H$ lies in the span of the $\alpha_t$ with $t\notin T$. This space has dimension $n-|T|$, and $T\ne\varnothing$. So $|T|=1$, say $T=\{s\}$, and $v$ is a multiple of $\omega_s$. Hence
+\[
+ \dist(\alpha,H)=\frac{|\ip\alpha{\omega_s}|}{|\omega_s|}=\frac{|\alpha|^2}{2}\cdot\frac{|\ip{\alpha^\vee}{\omega_s}|}{|\omega_s|}\ge\frac{|\alpha|^2}{2|\omega_s|},
+\]
+since $\ip{\alpha^\vee}{\omega_s}$ is an integer and is not $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n\ge2$. The slice $U_s$ is the hyperplane perpendicular to $\omega_s$. So a long root $\gamma\notin U_s$ has $\dist(\gamma,U_s)=\frac{|\alpha|^2}2\,|\ip{\gamma^\vee}{\omega_s}|/|\omega_s|$, and here $\ip{\gamma^\vee}{\omega_s}$ is a nonzero integer. By Lemma~\ref{lem:attained} the value $1$ occurs. So Theorem~\ref{thm:slice} gives the first formula for $\kappa(\Phi,U_s)$.
+
+Let $M$ be the larger of $1$ and $2-\min_s|\alpha|^2/(2|\omega_s|^2)$. Theorem~\ref{thm:slice} and Lemma~\ref{lem:far} give $\kappa(\Phi,U)\le M$ for every $U$. If $M=1$, then $\kappa(\Phi)=1$, since $\kappa(\Phi,V)=1$. If $n=1$, then $\omega_1=\alpha_1/2$ and $M=1$. Otherwise $M=\kappa(\Phi,U_s)$ for a node $s$ where the minimum is attained. This proves $\kappa(\Phi)=M$.
+
+Let $C=\bigl(\ip{\alpha_s}{\alpha_t^\vee}\bigr)_{s,t}$ be the Cartan matrix. If $\omega_s=\sum_tm_{st}\alpha_t$, then $\delta_{st}=\ip{\omega_s}{\alpha_t^\vee}=\sum_rm_{sr}C_{rt}$, so $(m_{st})=C^{-1}$. Therefore
+\[
+ |\omega_s|^2=\sum_tm_{st}\ip{\omega_s}{\alpha_t}=m_{ss}\frac{|\alpha_s|^2}{2}=\frac{|\alpha_s|^2}2\,(C^{-1})_{ss}=\frac{|\alpha_s|^2}2\cdot\frac{f(\Phi_s)}{f(\Phi)}
+\]
+by Cramer's rule, because $C$ without row and column $s$ is the Cartan matrix of $\Phi_s$. The formulas with $f$ follow.
+\end{proof}
+
+\section{Values and remarks}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+$\Phi$ & $f(\Phi)$ & best node: $\Phi_s$ & $|\alpha|^2/|\alpha_s|^2$ & $f(\Phi_s)$ & $\kappa(\Phi)$\\
+\midrule
+$A_n$, $a+b=n+1$, $0\le a-b\le1$ & $n+1$ & $A_{a-1}\times A_{b-1}$ & $1$ & $ab$ & $2-\frac1a-\frac1b$\\
+$B_n$, $n\ge2$ & $2$ & $A_{n-2}\times A_1$ & $1$ & $2(n-1)$ & $2-\frac1{n-1}$\\
+$C_n$, $n\ge3$ & $2$ & $A_{n-1}$ & $1$ & $n$ & $2-\frac2n$\\
+$D_n$, $n\ge4$ & $4$ & $A_{n-3}\times A_1\times A_1$ & $1$ & $4(n-2)$ & $2-\frac1{n-2}$\\
+$E_6$ & $3$ & $A_2\times A_2\times A_1$ & $1$ & $18$ & $2-\frac16$\\
+$E_7$ & $2$ & $A_3\times A_2\times A_1$ & $1$ & $24$ & $2-\frac1{12}$\\
+$E_8$ & $1$ & $A_4\times A_2\times A_1$ & $1$ & $30$ & $2-\frac1{30}$\\
+$F_4$ & $1$ & $A_2\times A_1$ & $1$ & $6$ & $2-\frac16$\\
+$G_2$ & $1$ & $A_1$ & $1$ & $2$ & $2-\frac12$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The values of Theorem~\ref{thm:main} for $n\ge2$. For $A_2$ the value is $1$. Hopkins and Postnikov computed the values type by type with the coroots $\Phi^\vee$ in place of $\Phi$, which exchanges $B_n$ and $C_n$.}
+\end{table}
+
+\begin{remark}
+For a simply laced diagram with a branch node and arms with $p-1$, $q-1$ and $r-1$ nodes the components of $\Phi_s$ at the branch node $s$ are $A_{p-1}$, $A_{q-1}$ and $A_{r-1}$, and $f(\Phi)=pqr\bigl(\frac1p+\frac1q+\frac1r-1\bigr)$. So $2-\kappa(\Phi)=\frac1p+\frac1q+\frac1r-1$ for the types $D_n$ and $E_n$, where the branch node is the best one. For $E_8$ this is $\frac1{30}$. It is a coincidence that $30$ is also the Coxeter number of $E_8$. For $E_7$ the formula gives $\frac1{12}$, and the Coxeter number is $18$.
+\end{remark}
+
+\begin{remark}\label{rem:red}
+Let $\Phi=\Phi_1\cup\dots\cup\Phi_k$ with irreducible $\Phi_i$ in perpendicular spaces $V_i$. A $\Phi$-subspace is the sum of the spaces $U_i=U\cap V_i$, and the projection of a root of $\Phi_i$ lies in $U_i$. Since $\Pol_{\Phi\cap U}\cap U_i=\Pol_{\Phi_i\cap U_i}$ for $U_i\neq0$, we get $\kappa(\Phi,U)=\max_i\kappa(\Phi_i,U_i)$ over the $i$ with $U_i\ne0$, and $\kappa(\Phi)=\max_i\kappa(\Phi_i)$.
+\end{remark}
+
+\begin{remark}
+\emph{What is checked by computer.} Theorems~\ref{thm:slice} and~\ref{thm:main} for irreducible $\Phi$ are proved in Lean~4 with Mathlib, with the index of connection defined as the determinant of the Cartan matrix and $f(\Phi_s)$ as the determinant without row and column $s$. The Lean proof uses Li's published Lean files for Lemma~\ref{lem:li}. The table and the remarks are not part of the Lean proof. A separate program computes the table with exact fractions. Source: \url{https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019}.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{CM} P. Cellini and M. Marietti, \emph{Root systems, affine subspaces, and projections}, \href{https://arxiv.org/abs/2109.00944}{arXiv:2109.00944} (2021).
+\bibitem{H} S. Hopkins, \emph{Root polytope projections}, Open Problems in Algebraic Combinatorics (blog), 13 October 2019, \url{https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/}.
+\bibitem{HP} S. Hopkins and A. Postnikov, \emph{A positive formula for the Ehrhart-like polynomials from root system chip-firing}, Algebr. Comb. \textbf{2} (2019), 1159--1196, \href{https://doi.org/10.5802/alco.79}{doi:10.5802/alco.79}.
+\bibitem{Li} A. C. Li, \emph{A classification-free proof of the root-polytope projection theorem}, preprint (2026), \href{https://doi.org/10.2139/ssrn.7413938}{doi:10.2139/ssrn.7413938}, version 1.1.0 \href{https://doi.org/10.5281/zenodo.22837660}{doi:10.5281/zenodo.22837660}; Lean files \href{https://doi.org/10.5281/zenodo.22313850}{doi:10.5281/zenodo.22313850}.
+\end{thebibliography}
+\end{document}

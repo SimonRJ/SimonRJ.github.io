@@ -87,6 +87,16 @@ add('opac-018', theorem='publication_root_polytope_projection_lt_two', file='Roo
             'The supporting bounds on single roots and on the fundamental weights.'],
     outside=[r'The exact best value of $\kappa$ is a different question. It is OPAC-019.'])
 
+add('opac-019', theorem='kappa_isGreatest_index', file='Kappa/Index.lean', label='Theorem 1.2 of the paper',
+    setup=[r'Let $\Phi$ be a finite irreducible reduced crystallographic root system with simple roots $\alpha_s$, and $\alpha$ a long root. Let $f(\Phi)$ be the determinant of the Cartan matrix and $f(\Phi_s)$ the determinant without the row and column of $\alpha_s$.',
+           r'For a subspace $U\ne0$ spanned by roots let $\kappa(\Phi,U)$ be the least $\kappa\ge1$ with $\pi_U(P_\Phi)\subseteq\kappa\,P_{\Phi\cap U}$. The number $\kappa(\Phi)$ is the largest of them.'],
+    maths=r'$$\kappa(\Phi)=\max\Bigl(1,\;\max_s\Bigl(2-\frac{|\alpha|^2}{|\alpha_s|^2}\cdot\frac{f(\Phi)}{f(\Phi_s)}\Bigr)\Bigr).$$',
+    proved=[r'For one subspace, $\kappa(\Phi,U)$ is the largest of $1$ and the numbers $2-2\,\mathrm{dist}(\alpha,U)^2/|\alpha|^2$ for the long roots $\alpha$ outside $U$ (Theorem 1.1).',
+            'The same formula for the subspace spanned by all simple roots but one.',
+            'The least factor and the largest factor are attained.'],
+    outside=['The table of values for the single types. It is calculated with exact fractions by check.py.',
+             'Reducible root systems.'])
+
 add('opac-021', theorem='opac021_localized_greene', file='OPAC021.lean', label='Lu’s Corollary 7.1',
     setup=[r'For a permutation $w$ of $1,\ldots,n$, let $A_k$ be the largest total score of $k$ disjoint subsequences of $w$. A nonempty subsequence scores one more than its number of ascents.',
            r'Cut $w$ into $k$ consecutive pieces and add up the longest decreasing subsequence of each piece. Let $D_k$ be the largest total.',

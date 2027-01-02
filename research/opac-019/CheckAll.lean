@@ -1,0 +1,12 @@
+import Kappa
+
+#check @RootPolytopeProjections.EuclideanRootSystem.kappaSlice_isGreatest
+#print axioms RootPolytopeProjections.EuclideanRootSystem.kappaSlice_isGreatest
+#check @RootPolytopeProjections.EuclideanRootSystem.kappaSlice_deletedSubspace
+#print axioms RootPolytopeProjections.EuclideanRootSystem.kappaSlice_deletedSubspace
+#check @RootPolytopeProjections.EuclideanRootSystem.kappa_isGreatest_weights
+#print axioms RootPolytopeProjections.EuclideanRootSystem.kappa_isGreatest_weights
+#check @RootPolytopeProjections.EuclideanRootSystem.kappaSlice_deletedSubspace_index
+#print axioms RootPolytopeProjections.EuclideanRootSystem.kappaSlice_deletedSubspace_index
+#check @RootPolytopeProjections.EuclideanRootSystem.kappa_isGreatest_index
+#print axioms RootPolytopeProjections.EuclideanRootSystem.kappa_isGreatest_index
