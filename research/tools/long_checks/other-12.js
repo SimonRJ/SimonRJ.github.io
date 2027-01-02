@@ -2,7 +2,7 @@
 module.exports = ({film, ok, J, S: str, sum}) => {
 const span = n => Array.from({length: n}, (_, i) => i), P = film('other-12-problem'), T = film('other-12-solution'), SQ = new Set(span(3000).map(i => i * i)), count = (a, q, n) => span(n).filter(j => SQ.has(a + q * j)).length, near = (a, b, e = 1e-9) => ok.ok(Math.abs(a - b) <= e * Math.max(1, Math.abs(b)), a + ' ' + b);
 /* the lists of the problem film */
-ok.deepEqual(J(P.JUMP), [1, 25, 49, 73, 97, 121]); ok.deepEqual(J(P.ROWS).map(([a, q]) => count(a, q, 6)), [2, 3, 4].map((v, i) => P.count(...J(P.ROWS)[i], 6))); ok.equal(count(1, 24, 6), 4); ok.equal(count(1, 1, 100), 10);
+ok.deepEqual(J(P.JUMP), [1, 25, 49, 73, 97, 121]); ok.deepEqual(J(P.ROWS).map(([a, q]) => count(a, q, 6)), [2, 3, 4]); ok.equal(count(1, 24, 6), 4); ok.equal(count(1, 1, 100), 10);
 J(P.A).forEach((v, i) => ok.equal(v, count(1, 1, i + 1))); J(P.B).forEach((v, i) => ok.equal(v, count(1, 24, i + 1))); J(P.SHARE).forEach(([n, c]) => { let k = 0; for (let x = 1; x * x <= 1 + 24 * (n - 1); x++) if (x % 24 && (x * x - 1) % 24 === 0) k++; ok.equal(c, k); });
 span(5000).forEach(x => ok.equal(x * x % 24 === 1, x % 2 > 0 && x % 3 > 0)); [5, 7, 11, 13, 17].forEach(r => ok.equal((r * r - 1) % 24, 0));
 const pent = new Set(span(40).flatMap(k => [k * (3 * k - 1) / 2, k * (3 * k + 1) / 2])); ok.deepEqual(J(P.UPS), [...pent].map(v => v + 1).filter(n => n > 6 && n < 53).sort((a, b) => a - b)); ok.deepEqual(J(P.UPS), [8, 13, 16, 23, 27, 36, 41, 52]);
