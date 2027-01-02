@@ -21,6 +21,8 @@ same(P.COUNTS, [3, 4, 5].map(n => fulls(clock(n)))); [2, 4, 6, 8].forEach(n => {
 ok.ok(fits(J(P.MIXED), P.MBEST) && P.MBEST.length === 5); ok.ok(fits(J(P.MIXED), [[0, 2], [1, 0], [2, 3], [3, 1], [4, 4]]));
 { const H = J(P.HIDDEN); ok.equal(fulls(H), 0); ok.equal(P.HCOUNT, 0); span(6).forEach(i => span(6).forEach(j => ok.equal(H[i][j] < 3, (i < 3) === (j < 3)))); }
 { const p = J(P.STUCK), L = clock(7); ok.ok(fits(L, p)); same(p.map(c => c[0]), [0, 1, 2, 3, 4]); [5, 6].forEach(i => span(7).forEach(j => ok.ok(!fits(L, [...p, [i, j]])))); }
+/* addition modulo 30: 29 cells, and row 29, column 15 and symbol 29 remain */
+{ const n = T.WIDE, p = J(T.NEAR30), L = clock(n); ok.equal(n, 30); ok.equal(p.length, 29); ok.ok(fits(L, p)); ok.ok(!p.some(c => c[0] === 29 || c[1] === 15 || L[c[0]][c[1]] === 29)); }
 /* the walk with three colours */
 const loop = (L, [x, y, u, v, c], [a, b, d]) => { ok.equal(L[x][y], a); ok.equal(L[u][y], b); ok.equal(L[u][v], d); ok.equal(L[x][v], c); };
 J(T.SAME).forEach(w => loop(clock(5), w, J(T.TRIO))); ok.equal(T.SAME[0][4], T.SAME[1][4]); ok.notEqual(T.SAME[0][0], T.SAME[1][0]); for (let n = 3; n < 8; n++) span(n ** 4).forEach(q => { const [x, a, b, c] = [0, 1, 2, 3].map(k => Math.floor(q / n ** k) % n), y = (a - x + n) % n, u = (b - y + n) % n, v = (c - u + n) % n; ok.equal((x + v) % n, (a - b + c + n) % n); });
