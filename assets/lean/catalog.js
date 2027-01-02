@@ -227,7 +227,7 @@ window.LEAN_CATALOG = [
 "repo": "SimonRJ/simonrj.github.io",
 "slug": "opac-019",
 "title": "What is the constant κ(Φ)?",
-"problemStatus": "Open",
+"problemStatus": "Proposed",
 "repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019",
 "browse": "https://github.com/SimonRJ/simonrj.github.io/tree/3c71e4a594ee2c3b7add488a6c55ebd68fbed50e/research/opac-019",
 "base": "../research/opac-019/",
@@ -271,7 +271,7 @@ window.LEAN_CATALOG = [
 }
 ],
 "zip": "zips/opac-019-3c71e4a.zip",
-"zipBytes": 73918,
+"zipBytes": 74016,
 "fileCount": 5,
 "lineCount": 1231,
 "flagged": []
