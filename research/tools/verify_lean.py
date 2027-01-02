@@ -130,6 +130,8 @@ def snapshot(run, jobs, cat):
              'tree': source(sha, p['root'])}
         if p.get('dependsOn'):
             q['dependsOn'] = p['dependsOn']
+            if p.get('dependsRoot'):  # this project has no record of its own here
+                q['dependsTree'] = source(sha, p['dependsRoot'])
         q.update(extract(api(f"actions/jobs/{job['id']}/logs", True), p))
         if slug in ('stanley-22', 'opac-038', 'other-03', 'other-04', 'other-20'):
             import base64

@@ -61,6 +61,7 @@
       "root": "research/opac-019",
       "tree": "d48be925542d376351613a7dc8434e21d699eb30",
       "dependsOn": "OPAC-018",
+      "dependsTree": "9bde411659575fe09229b1b2a665265c400c648f",
       "count": 5,
       "output": [
         "'RootPolytopeProjections.EuclideanRootSystem.kappaSlice_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -485,7 +486,7 @@
       'Viewer commit   ' + q.viewer,
       'Lean files of ' + p.slug + '   ' + q.tree
     ];
-    if (q.dependsOn) lines.push('Lean files of ' + q.dependsOn.toLowerCase() + '   ' + (evidence.projects[q.dependsOn.toLowerCase()].tree));
+    if (q.dependsOn) lines.push('Lean files of ' + q.dependsOn.toLowerCase() + '   ' + (q.dependsTree || evidence.projects[q.dependsOn.toLowerCase()].tree));
     lines.push('Job completed   ' + q.completed);
     meta.append(tag('pre', lines.join('\n')), link('The workflow', repo + '/blob/' + built + '/.github/workflows/lean.yml'),
       ' · ', link('How records are collected', 'https://github.com/SimonRJ/SimonRJ.github.io/blob/main/research/tools/verify_lean.py'));
