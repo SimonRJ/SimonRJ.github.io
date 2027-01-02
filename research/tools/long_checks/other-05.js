@@ -9,6 +9,9 @@ const num = (names, R) => J(R).map(([a, b]) => [names.indexOf(a), names.indexOf(
 near(delta(3, [[0, 1]]), 1 / 3); near(delta(4, num('abcd', P.N)), 2 / 5); same(J(P.ASK).map(a => a[2]), [2, 5, 4, 3, 5, 3].map((_, i) => share(4, num('abcd', P.N), ...[[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]][i]))); same(J(P.ASK)[0], ['a', 'b', 2]); ok.equal(J(P.ASK)[2][2], 4);
 /* average places add up to 1 + 2 + 3 + 4; from pairs: place = 1 + sum of the chances to stand behind another thing */
 near(sum(J(P.MEAN).map(m => m[1])), 10); J(P.MEAN).forEach(([, v], x) => near(v, 1 + sum(span(4).filter(y => y !== x).map(y => share(4, num('abcd', P.N), y, x) / 5))));
+{ const v = J(P.MEAN).map(m => m[1]), w = [...v].sort((a, b) => a - b); ok.equal(v.map(x => x.toFixed(1)).join(), '1.8,1.4,3.6,3.2'); ok.ok(w.slice(1).some((x, i) => x - w[i] < 1)); }
+/* the row of blocks: single elements and copies of the order with three elements, and its best value is exactly one third */
+{ let n = 0; const B = J(P.ROWS).map(r => { const b = span(r === 'V' ? 3 : 1).map(i => n + i); n += b.length; return b; }), R = B.flatMap((b, i) => [...(b.length > 1 ? [[b[0], b[1]]] : []), ...B.slice(i + 1).flatMap(c => b.flatMap(x => c.map(y => [x, y])))]); ok.equal(n, 9); near(delta(n, R), 1 / 3); }
 /* the game */
 { const R = num('abcde', P.GAME); let asked = R.slice(); J(P.PLAY).forEach(([L, q], i) => { if (q) { const [a, b, yes] = q, p = ['abcde'.indexOf(a), 'abcde'.indexOf(b)]; ok.equal(yes, P.SECRET.indexOf(a) < P.SECRET.indexOf(b)); asked.push(yes ? p : [p[1], p[0]]); } ok.equal(L.length, count(5, asked)); ok.ok(L.includes(P.SECRET)); }); ok.equal(J(P.PLAY).at(-1)[0].length, 1); ok.equal(P.PLAY.length, 5); }
 /* all rule books on up to five things, each kind once */
