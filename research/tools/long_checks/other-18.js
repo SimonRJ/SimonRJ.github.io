@@ -26,4 +26,6 @@ same([...J(Q.G34)].map(String).sort(), grow(2, 4, 34)[0].map(String).sort()); ok
 okay(J(Q.W34), 4, 34); okay(J(Q.W177), 5, 177); okay(J(Q.W1131), 6, 1131); okay(J(Q.W3703), 7, 3703);
 J(Q.WHEELS).forEach(([k, p, n]) => { ok.equal(n, (k - 1) * p + 1); const c = J({34: Q.W34, 177: Q.W177, 1131: Q.W1131, 3703: Q.W3703}[n]); c.forEach((v, i) => { if (i % p && i + p < n) ok.equal(v, c[i + p]); }); });
 same(J(Q.KNOWN).map(q => q.slice(0, 2)), P.KNOWN); same(Q.DIGITS, [9, 35, 178, 1132, 3704].map(n => Math.floor(n * Math.log10(2)) + 1)); same(Q.LOW, [3, 4, 5, 6, 7].map(k => k * 2 ** (k - 1)));
+/* neighbouring remainders: the longest run of one colour, with multiples of p counted for either colour, is shorter than the progression */
+[[11, 4, 0], [617, 7, 1]].forEach(([p, k, i]) => { let m = 0; [1, p - 1].forEach(v => { let r = 0; for (let x = 0; x < 2 * p; x++) { const e = x % p ? pow(x, (p - 1) / 2, p) : v; r = e === v ? r + 1 : 0; m = Math.max(m, r); } }); ok.equal(m, J(Q.RUNS)[i]); ok.ok(m < k); });
 };
