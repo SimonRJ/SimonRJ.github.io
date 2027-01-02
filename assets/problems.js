@@ -12699,7 +12699,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-17-problem.jpg",
 "long": {
 "id": "other-17-problem",
-"src": "/assets/long/other-17-problem.js?v=f2cebb5c4c5d",
+"src": "/assets/long/other-17-problem.js?v=e52755b97bc2",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
