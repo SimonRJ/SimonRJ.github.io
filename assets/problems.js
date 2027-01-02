@@ -10924,7 +10924,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-09-problem.jpg",
 "long": {
 "id": "other-09-problem",
-"src": "/assets/long/other-09-problem.js?v=0cbd379015a5",
+"src": "/assets/long/other-09-problem.js?v=5f84fdbfcc1c",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -10975,7 +10975,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-09-partial.jpg",
 "long": {
 "id": "other-09-partial",
-"src": "/assets/long/other-09-partial.js?v=f44ef98fe9dc",
+"src": "/assets/long/other-09-partial.js?v=2b43d0e14670",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
