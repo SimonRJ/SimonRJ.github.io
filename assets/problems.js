@@ -13076,7 +13076,7 @@ window.PROBLEMS = [
 "poster": "problems/videos/other-19-problem.jpg",
 "long": {
 "id": "other-19-problem",
-"src": "/assets/long/other-19-problem.js?v=da0114951df6",
+"src": "/assets/long/other-19-problem.js?v=21e149585133",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
