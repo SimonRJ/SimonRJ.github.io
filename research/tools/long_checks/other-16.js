@@ -21,4 +21,6 @@ const bits = a => span(4).filter(i => a >> i & 1).length; same(P.MIDDLE, span(16
 same(J(P.DIGITS), [1, 1, 1, 2, 3, 4, 7, 13, 23, 42, 79]); ok.equal((BigInt(Math.round(P.GUESS * 1e5)) * 10n ** 73n).toString().length, 79); ok.ok(BigInt(893345) * 10n ** 73n > 1n << 252n); same(P.REST, [106, 210]); ok.equal(210 % 10, 0); ok.equal(106 % 10, 6); ok.equal(79 - 4 - 1, 74);
 // every known value lies above its own middle layer
 J(P.KNOWN).forEach((v, n) => { let m = 1n; for (let i = 1n; i <= BigInt(n >> 1); i++) m = m * (BigInt(n) - i + 1n) / i; ok.ok(BigInt(v) >= 1n << m); });
+/* two steps at once, from one switch to three; and the sizes of the squares shown */
+same(P.DOUBLE, [[3, 2, 1], [2, 4, 2], [1, 2, 3]]); ok.equal(sum(J(P.DOUBLE).flat()), 20); { const t = tables[1]; t.forEach((f, i) => t.forEach((g, j) => ok.equal(P.DOUBLE[i][j], t.filter(e => (e & f & g) === e).length * t.filter(e => (e & (f | g)) === (f | g)).length))); } same([4, 6, 8].map(n => String(BigInt(P.KNOWN[n]) ** 2n).length), [5, 14, 46]);
 };
