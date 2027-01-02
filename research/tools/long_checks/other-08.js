@@ -29,6 +29,8 @@ J(T.SMALL).forEach(([v, r]) => { same(r, [1, 2].map(a => Math.min(...v.map(w => 
 { const v = J(T.PAIR); near(T.T0, 1 / 24); ok.ok(clear(v.slice(0, 2), 1, 24, 3)); ok.ok(!clear(v, 1, 24, 4)); ok.ok(clear(v, 13, 24, 4)); }
 // every list of three speeds up to 40 has a lonely time, as the proof says
 for (let a = 1; a <= 24; a++) for (let b = a + 1; b <= 32; b++) for (let c = b + 1; c <= 40; c++) { const v = [a, b, c]; if (gcd(gcd(a, b), c) === 1) { let good = false; for (const x of v) { for (let q = 0; q <= x && !good; q++) for (const e of [4 * q - 1, 4 * q + 1]) if (e > 0 && clear(v, e, 4 * x, 4)) { good = true; break; } if (good) break; } ok.ok(good, S(v)); } }
+/* 14 and 15 runners: the two lists that resist reach exactly 1/14; enough primes lie below the largest one used */
+J(T.RESIST).forEach(v => { ok.equal(v.length, 13); near(top(v), 1 / 14); }); J(T.MORE).forEach(([, n, m]) => { const q = span(m + 1).filter(x => x > 1 && span(Math.floor(Math.sqrt(x)) + 1).slice(2).every(d => x % d)); ok.equal(q[q.length - 1], m); ok.ok(q.length >= n); });
 /* eight runners */
 { const prime = n => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return n > 1; }, L = span(164).filter(n => n >= 31 && prime(n) && n !== 41); same(T.PRIMES, L); ok.equal(L.length, 27); const f = L.reduce((a, p) => a * BigInt(p), 840n), [a, b] = limit(7); ok.ok(f * b > a); ok.equal(String(f).length, 56); ok.equal(String(a / b).length, 55); ok.ok(String(f).startsWith('182')); near(T.EIGHT.limit, 54 + Math.log10(Number(a / b / 10n ** 40n) / 1e14), 1e-6); ok.equal([2, 3, 4, 5, 6, 7, 8].reduce((l, d) => l * d / gcd(l, d)), 840); }
 };
