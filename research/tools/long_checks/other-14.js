@@ -23,4 +23,6 @@ const part = J(T.TREE).map(row => sum(row.map(([, share, p]) => share * ent([p, 
 { const g = 1 - T.EDGE; for (let i = 0; i <= 20000; i++) { const x = g + (1 - g) * i / 20000; ok.ok(g * T.h(x * x) - x * T.h(x) > -1e-12); } }
 // and on random mixtures of two chances with average at most 0.38, the union is at least as surprising
 for (let i = 1; i < 40; i++) for (let j = 0; j <= 40; j++) for (let k = 1; k < 20; k++) { const p = i / 40, q = j / 40, w = k / 20; if (w * p + (1 - w) * q > .38) continue; const u = (a, b) => T.h(a + b - a * b); ok.ok(w * w * u(p, p) + 2 * w * (1 - w) * u(p, q) + (1 - w) ** 2 * u(q, q) >= w * T.h(p) + (1 - w) * T.h(q) - 1e-12); }
+/* the inequality for two values x and y: never negative on a fine grid, and zero at x = y = 0.618... */
+near(T.G, 1 - T.EDGE); near(T.pair(T.G, T.G), 0, 1e-9); for (let i = 0; i <= 300; i++) for (let j = 0; j <= 300; j++) { const e = n => T.h(n), x = i / 300, y = j / 300, v = e(x * y) - (x * e(y) + y * e(x)) / (2 * T.G); ok.ok(v > -1e-9, x + ' ' + y); near(T.pair(x, y), v); }
 };

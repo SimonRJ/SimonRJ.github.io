@@ -16,4 +16,6 @@ same(F(P.TEN).sort((a, b) => a - b), all(5, 3)); ok.equal(P.TEN.length, 10); ok.
 /* coins: chance of one colour, and 2^(n-1) is never above the known values */
 ok.equal(span(32).filter(r => r === 0 || r === 31).length / 32, 1 / 16); same(P.KNOWN, [1, 3, 7, 23]); J(P.KNOWN).forEach((v, i) => ok.ok(v >= 2 ** i && v <= (i + 1) ** 2 * 2 ** (i + 1))); ok.ok(16 <= P.LOW && P.LOW < P.NEWLOW && P.NEWLOW < P.HIGH && P.HIGH < 126); same([P.LOW, P.NEWLOW, P.HIGH], [32, 35, 51]);
 ok.equal(all(11, 5).length, P.SETS11); ok.equal(P.WAYS, Math.floor(sum(span(32).map(i => Math.log10((462 - i) / (i + 1))))) + 1);
+/* three red and three blue: ten ways, and every set of three is one-coloured in exactly one of them */
+{ const C = J(P.SPLITS).map(col); ok.equal(C.length, 10); C.forEach(c => ok.equal(size(c), 3)); ok.equal(new Set(C.flatMap(c => [c, 63 ^ c])).size, 20); all(6, 3).forEach(e => ok.equal(C.filter(c => !works([e], c, 6)).length, 1)); J(P.GLUED).forEach((e, i) => ok.ok(!works([bits(e)], C[P.KILLED[i]], 6))); ok.ok(C.filter(c => works(F(P.GLUED), c, 6)).length >= 4); }
 };
