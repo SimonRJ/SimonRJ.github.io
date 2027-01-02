@@ -26,7 +26,7 @@ Touch only your own films and their check files. Do not edit the shared files (`
 
 ## The look since 31 December 2026: the dark stage
 
-Simon saw the two new films of Other-20 and made them the standard for every video: “Same style, same colours, same everything.” All long films are being rebuilt in this look, Simon’s Six first. A film without `night: true` is in the old look and still has to be redone.
+Simon saw the two new films of Other-20 and made them the standard for every video: “Same style, same colours, same everything.” Since 2 January 2027 all long films are in this look. Every new film needs `night: true` and has to follow it too.
 
 - **`night: true` and the whole stage.** The picture fills all of the 640 × 430 units. Never an animation on the left with boxes of text on the right.
 - **Short notes without boxes**, set in the picture beside the thing they are about: a formula or one short sentence, with a curved arrow (`to`, `bend`) where it helps. They float in and leave when the picture moves on. Put a heading of one line at the top or the bottom.
