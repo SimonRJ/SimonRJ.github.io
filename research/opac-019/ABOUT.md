@@ -17,7 +17,7 @@ OPAC · Geometry & algebra
 
 ## Status
 
-A preprint of 2 January 2027 by Simon Watts, who runs this site, gives a formula. Take one node out of the Dynkin diagram and compare the index of connection, the determinant of the Cartan matrix, before and after. The node with the largest quotient gives κ(Φ). A second formula gives κ(Φ,U) from the distance between U and the nearest long root outside it. Lean 4 has checked both theorems for irreducible root systems. The upper estimate is due to Alex Chengyu Li. The preprint has not been peer reviewed. The problem asks for an interpretation, so whether this formula settles it is for others to judge.
+A preprint of 2 January 2027 by Simon Watts, who runs this site, gives a formula. Take one node out of the Dynkin diagram and compare the index of connection, the determinant of the Cartan matrix, before and after. The node with the largest quotient gives κ(Φ). A second formula gives κ(Φ,U) from the distance between U and the nearest long root outside it. Lean 4 has checked both theorems for irreducible root systems. The upper estimate is due to Alex Chengyu Li. The formula, its proof and the Lean files were made with Anthropic’s AI system Claude. The preprint has not been peer reviewed, and no person has checked the proof yet. The problem asks for an interpretation, so whether this formula settles it is for others to judge.
 
 Sources: [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/) · [doi:10.5802/alco.79](https://doi.org/10.5802/alco.79) · [arXiv 2109.00944](https://arxiv.org/abs/2109.00944) · [doi:10.5281/zenodo.22837660](https://doi.org/10.5281/zenodo.22837660)
 

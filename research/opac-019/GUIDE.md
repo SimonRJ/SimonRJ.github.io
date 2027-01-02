@@ -8,7 +8,8 @@ Let Φ be an irreducible reduced crystallographic root system, P the convex hull
 roots. κ(Φ, U) is the least number κ ≥ 1 such that κ times the convex hull of the roots in U covers the orthogonal projection of P
 onto U. κ(Φ) is the largest of these numbers. Sam Hopkins asked in 2019 what these constants mean.
 
-**The result is by Simon Watts. It has not been peer reviewed.** Whether the formula is the interpretation the question asks for
+**The preprint is by Simon Watts. Anthropic's Claude found the formula and the proof and wrote the Lean files and the text.
+It has not been peer reviewed, and no person has checked the proof yet.** Whether the formula is the interpretation the question asks for
 is for others to judge.
 
 ## The result
