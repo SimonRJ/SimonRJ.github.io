@@ -11,7 +11,7 @@ The source of [simonrj.github.io](https://simonrj.github.io/) and of all the wor
 The library covers 89 problems: 38 from [Open Problems in Algebraic Combinatorics](https://realopacblog.wordpress.com/) (OPAC), 25 from [Richard Stanley’s list](https://math.mit.edu/~rstan/papers/problems.pdf), 20 others and the six conjectures of [Simon’s Six](simons-six/), which are open and have a folder of their own.
 
 <!-- table: written by research/tools/build.py -->
-The 83 problems from OPAC, Stanley and other sources: 33 solved · 1 solved, with a gap in the proof · 5 disproved · 1 announced · 3 proof proposed · 23 open with partial results · 17 open. The status, its sources and the review date come from [`problems/register.csv`](problems/register.csv).
+The 83 problems from OPAC, Stanley and other sources: 33 solved · 1 solved, with a gap in the proof · 5 disproved · 1 announced · 4 proof proposed · 23 open with partial results · 16 open. The status, its sources and the review date come from [`problems/register.csv`](problems/register.csv).
 
 ### OPAC
 
@@ -35,7 +35,7 @@ The 83 problems from OPAC, Stanley and other sources: 33 solved · 1 solved, wit
 | [OPAC-016](research/opac-016/) | Unimodal hooks in higher Lie characters | Open · partial | No complete formalisation listed | [Page](https://simonrj.github.io/problems/opac-016.html) · [Lean](https://simonrj.github.io/lean/#opac-016) |  |
 | [OPAC-017](research/opac-017/) | Making cyclic descents on conjugacy classes explicit | Open · partial | Planned | [Page](https://simonrj.github.io/problems/opac-017.html) · [Paper explained](https://simonrj.github.io/read/opac-017.html) |  |
 | [OPAC-018](research/opac-018/) | Squashed root polytopes never double | Solved | External source linked with the paper | [Page](https://simonrj.github.io/problems/opac-018.html) · [Paper explained](https://simonrj.github.io/read/opac-018.html) · [Lean](https://simonrj.github.io/lean/#opac-018) | Lean 4 project, guide, licence |
-| [OPAC-019](research/opac-019/) | What is the constant κ(Φ)? | Open | Planned | [Page](https://simonrj.github.io/problems/opac-019.html) |  |
+| [OPAC-019](research/opac-019/) | What is the constant κ(Φ)? | Proof proposed | Published Lean formalisation | [Page](https://simonrj.github.io/problems/opac-019.html) · [Paper explained](https://simonrj.github.io/read/opac-019.html) · [Lean](https://simonrj.github.io/lean/#opac-019) | Paper, Lean 4.32.0-rc1 project, check program |
 | [OPAC-020](research/opac-020/) | The restriction problem | Open · partial | Planned | [Page](https://simonrj.github.io/problems/opac-020.html) · [Paper explained](https://simonrj.github.io/read/opac-020.html) |  |
 | [OPAC-021](research/opac-021/) | A direct proof of the localized Greene theorem | Solved | Published Lean formalisation | [Page](https://simonrj.github.io/problems/opac-021.html) · [Paper explained](https://simonrj.github.io/read/opac-021.html) · [Lean](https://simonrj.github.io/lean/#opac-021) | Thin Lean 4 project depending on the opac-022 folder (Mathlib v4.37.1), guide, axiom check |
 | [OPAC-022](research/opac-022/) | Localized Greene–Kleitman invariants for posets | Solved | Published Lean formalisation | [Page](https://simonrj.github.io/problems/opac-022.html) · [Paper explained](https://simonrj.github.io/read/opac-022.html) · [Lean](https://simonrj.github.io/lean/#opac-022) | Lean 4 project (14 modules, ~8,000 lines, Mathlib v4.37.1), guide, axiom check |

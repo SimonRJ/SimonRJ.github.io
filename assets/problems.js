@@ -3247,41 +3247,78 @@ window.PROBLEMS = [
 "num": "019",
 "title": "What is the constant κ(Φ)?",
 "topic": "Geometry & algebra",
-"status": "open",
-"label": "Open",
-"explain": "The projection factors are bounded and many exact values are known. Explaining the sharp factors through standard root system invariants remains open.",
-"reviewed": "2027-01-01",
-"lean": false,
-"leanStatus": "none",
-"leanLabel": "No project listed",
+"status": "pending",
+"label": "Proposed",
+"explain": "A preprint of 2 January 2027 by Simon Watts, who runs this site, gives a formula. Take one node out of the Dynkin diagram and compare the index of connection, the determinant of the Cartan matrix, before and after. The node with the largest quotient gives κ(Φ). A second formula gives κ(Φ,U) from the distance between U and the nearest long root outside it. Lean 4 has checked both theorems for irreducible root systems. The upper estimate is due to Alex Chengyu Li. The preprint has not been peer reviewed. The problem asks for an interpretation, so whether this formula settles it is for others to judge.",
+"reviewed": "2027-01-02",
+"lean": true,
+"leanStatus": "full",
+"leanLabel": "Complete",
 "leanSupplement": "",
 "publication": {
-"label": "Partial results",
-"note": "Hopkins and Postnikov give bounds and values by root system type.",
-"url": "https://doi.org/10.5802/alco.79"
+"label": "Preprint",
+"note": "Watts, 2 January 2027, published with the Lean source. Not peer reviewed.",
+"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019"
 },
 "sources": [
+"https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019",
 "https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
-"https://doi.org/10.5802/alco.79"
+"https://doi.org/10.5802/alco.79",
+"https://arxiv.org/abs/2109.00944",
+"https://doi.org/10.5281/zenodo.22837660"
 ],
 "page": "/problems/opac-019.html",
 "original": "https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/",
 "history": {
 "posed_by": "Sam Hopkins",
 "posed_year": 2019,
-"solved_by": null,
-"solved_year": null,
+"solved_by": "Simon Watts",
+"solved_year": 2027,
 "checked": true,
-"note": "First recorded in the OPAC post"
+"note": "First recorded in the OPAC post. The formula is in a preprint of 2 January 2027, not peer reviewed"
 },
 "slots": [
 {
-"title": "What is the constant κ(Φ)?",
-"meta": "Hopkins and Postnikov give bounds and values by root system type.",
-"href": "https://doi.org/10.5802/alco.79",
+"title": "Both formulas in Lean 4",
+"meta": "5 Lean files · Complete · Uses OPAC-018",
+"href": "lean/#opac-019",
 "state": "available",
-"badge": "Partial result",
-"kind": "paper",
+"also": [
+{
+"title": "Source on GitHub",
+"href": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019"
+}
+],
+"kind": "lean"
+},
+{
+"title": "A formula for the projection constant of a root polytope",
+"meta": "Simon Watts · paper with the Lean source · not peer reviewed",
+"href": "https://github.com/SimonRJ/simonrj.github.io/blob/main/research/opac-019/paper.pdf",
+"state": "proposed",
+"also": [
+{
+"title": "The bound and the values by type (Hopkins and Postnikov)",
+"href": "https://doi.org/10.5802/alco.79"
+},
+{
+"title": "Reduction to single nodes (Cellini and Marietti, Section 7)",
+"href": "https://arxiv.org/abs/2109.00944"
+},
+{
+"title": "The upper estimate (Li, preprint)",
+"href": "https://doi.org/10.5281/zenodo.22837660"
+}
+],
+"kind": "paper"
+},
+{
+"title": "What is the constant κ of a root system?",
+"meta": "One node taken out of the Dynkin diagram gives the exact number · The full paper with a note for every sentence and formula, and 20 pictures and activities",
+"href": "read/opac-019.html",
+"state": "available",
+"badge": "Interactive",
+"kind": "explained",
 "also": []
 }
 ],
@@ -3295,6 +3332,18 @@ window.PROBLEMS = [
 "statement": "Problem. Give a root-system-theoretic interpretation of $\\kappa(\\Phi,U)$ or of $\\kappa(\\Phi)$, for example in terms of standard invariants such as the rank, the Coxeter number, the degrees or the index of connection of $\\Phi$.",
 "source": "OPAC post (S. Hopkins), 13 Oct 2019, OPAC-019",
 "checked": true
+},
+"solution": {
+"formal": {
+"definitions": [
+"$\\Phi$ is irreducible. A root is long if no root is longer. $\\alpha_1,\\dots,\\alpha_n$ are simple roots, and $\\Phi_s$ is the root system of the Dynkin diagram without the node $s$.",
+"$f(\\Phi)$ is the index of connection, the determinant of the Cartan matrix. The empty diagram has $f=1$."
+],
+"statement": "Proposed theorem. Let $\\alpha$ be a long root. Then $$\\kappa(\\Phi)=\\max\\Bigl(1,\\ 2-\\min_s\\ \\frac{|\\alpha|^2}{|\\alpha_s|^2}\\cdot\\frac{f(\\Phi)}{f(\\Phi_s)}\\Bigr).$$ For a single $\\Phi$-subspace $U$, $\\kappa(\\Phi,U)$ is the largest of $1$ and the numbers $2-2\\operatorname{dist}(\\beta,U)^2/|\\beta|^2$, where $\\beta$ runs over the long roots outside $U$.",
+"source": "S. Watts, A formula for the projection constant of a root polytope (2 January 2027), Theorems 1.1 and 1.2",
+"checked": true,
+"caveat": "Unrefereed preprint by the author of this site. Lean 4 has checked both theorems for irreducible root systems. The upper estimate is from Li’s preprint. The problem asks for an interpretation and does not say what counts as one."
+}
 }
 },
 "videos": {
@@ -3303,7 +3352,18 @@ window.PROBLEMS = [
 "poster": "problems/videos/opac-019-problem.jpg",
 "long": {
 "id": "opac-019-problem",
-"src": "/assets/long/opac-019-problem.js?v=64a26dd3f82a",
+"src": "/assets/long/opac-019-problem.js?v=b76b7c8e8a73",
+"kit": [
+"/assets/long/kit.css?v=c93a650a04e9",
+"/assets/films/kit.js?v=5bfdc1d93501",
+"/assets/long/kit.js?v=047267cd5409"
+]
+}
+},
+"solution": {
+"long": {
+"id": "opac-019-solution",
+"src": "/assets/long/opac-019-solution.js?v=0eef0596564d",
 "kit": [
 "/assets/long/kit.css?v=c93a650a04e9",
 "/assets/films/kit.js?v=5bfdc1d93501",
@@ -3320,7 +3380,16 @@ window.PROBLEMS = [
 "checked": true,
 "note": "Submitted by Sam Hopkins; the question is first recorded in this post. Background: Hopkins and Postnikov, Algebr. Comb. 2 (2019), Table 8."
 },
-"solutions": []
+"solutions": [
+{
+"text": "S. Watts, A formula for the projection constant of a root polytope, preprint with Lean 4 source, GitHub (2 January 2027). https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019",
+"bibtex": "@misc{Watts2027projection,\n  author = {Watts, Simon},\n  title = {A formula for the projection constant of a root polytope},\n  howpublished = {GitHub, SimonRJ/simonrj.github.io, folder research/opac-019},\n  note = {2 January 2027},\n  year = {2027},\n  url = {https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019}\n}",
+"url": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019",
+"pdf": "https://simonrj.github.io/research/opac-019/paper.pdf",
+"checked": true,
+"note": "Paper and Lean source in the same folder. No DOI. Not peer reviewed."
+}
+]
 }
 },
 {

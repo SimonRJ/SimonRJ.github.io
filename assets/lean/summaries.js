@@ -152,6 +152,28 @@ window.LEAN_SUMMARIES = {
 "code": "theorem EuclideanRootSystem.publication_root_polytope_projection_lt_two\n    (U : Submodule ℝ E) (hspan : Φ.IsRootSpanned U) [Nontrivial U] :\n    ∃ κ : ℝ, 1 ≤ κ ∧ κ < 2 ∧\n      U.orthogonalProjectionOnto '' Φ.rootPolytope ⊆\n        κ • (Φ.rootSubsystem U hspan).rootPolytope",
 "also": []
 },
+"opac-019": {
+"theorem": "kappa_isGreatest_index",
+"file": "Kappa/Index.lean",
+"label": "Theorem 1.2 of the paper",
+"setup": [
+"Let $\\Phi$ be a finite irreducible reduced crystallographic root system with simple roots $\\alpha_s$, and $\\alpha$ a long root. Let $f(\\Phi)$ be the determinant of the Cartan matrix and $f(\\Phi_s)$ the determinant without the row and column of $\\alpha_s$.",
+"For a subspace $U\\ne0$ spanned by roots let $\\kappa(\\Phi,U)$ be the least $\\kappa\\ge1$ with $\\pi_U(P_\\Phi)\\subseteq\\kappa\\,P_{\\Phi\\cap U}$. The number $\\kappa(\\Phi)$ is the largest of them."
+],
+"maths": "$$\\kappa(\\Phi)=\\max\\Bigl(1,\\;\\max_s\\Bigl(2-\\frac{|\\alpha|^2}{|\\alpha_s|^2}\\cdot\\frac{f(\\Phi)}{f(\\Phi_s)}\\Bigr)\\Bigr).$$",
+"proved": [
+"For one subspace, $\\kappa(\\Phi,U)$ is the largest of $1$ and the numbers $2-2\\,\\mathrm{dist}(\\alpha,U)^2/|\\alpha|^2$ for the long roots $\\alpha$ outside $U$ (Theorem 1.1).",
+"The same formula for the subspace spanned by all simple roots but one.",
+"The least factor and the largest factor are attained."
+],
+"outside": [
+"The table of values for the single types. It is calculated with exact fractions by check.py.",
+"Reducible root systems."
+],
+"line": 155,
+"code": "theorem kappa_isGreatest_index [Nonempty ι] [Φ.pairing.IsIrreducible] {i : ι}\n    (hi : Φ.IsLong i) :\n    IsGreatest ({1} ∪ Set.range fun s : b.support =>\n      2 - ‖Φ.pairing.root i‖ ^ 2 / ‖Φ.pairing.root s‖ ^ 2 *\n        ((Φ.indexOfConnection b : ℝ) / Φ.deletedIndexOfConnection b s)) Φ.kappa",
+"also": []
+},
 "opac-021": {
 "theorem": "opac021_localized_greene",
 "file": "OPAC021.lean",

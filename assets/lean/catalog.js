@@ -217,6 +217,66 @@ window.LEAN_CATALOG = [
 "flagged": []
 },
 {
+"id": "OPAC-019",
+"root": "research/opac-019",
+"headline": "Kappa/Index.lean",
+"check": "CheckAll.lean",
+"status": "full",
+"dependsOn": "OPAC-018",
+"dependsRoot": "research/opac-018/lean",
+"repo": "SimonRJ/simonrj.github.io",
+"slug": "opac-019",
+"title": "What is the constant κ(Φ)?",
+"problemStatus": "Open",
+"repoUrl": "https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019",
+"browse": "https://github.com/SimonRJ/simonrj.github.io/tree/3c71e4a594ee2c3b7add488a6c55ebd68fbed50e/research/opac-019",
+"base": "../research/opac-019/",
+"commit": "3c71e4a594ee2c3b7add488a6c55ebd68fbed50e",
+"scan": {
+"sorry": 0,
+"admit": 0,
+"axiom": 0,
+"native_decide": 0,
+"theorems": 35,
+"defs": 9
+},
+"toolchain": "leanprover/lean4:v4.32.0-rc1",
+"mathlib": "6f6d267d6dab648062ec50502204cf512cd7274f",
+"usesMathlib": true,
+"mains": [
+{
+"name": "RootPolytopeProjections.EuclideanRootSystem.kappaSlice_isGreatest",
+"file": "Kappa/Slice.lean",
+"line": 283
+},
+{
+"name": "RootPolytopeProjections.EuclideanRootSystem.kappaSlice_deletedSubspace",
+"file": "Kappa/Weights.lean",
+"line": 346
+},
+{
+"name": "RootPolytopeProjections.EuclideanRootSystem.kappa_isGreatest_weights",
+"file": "Kappa/Weights.lean",
+"line": 651
+},
+{
+"name": "RootPolytopeProjections.EuclideanRootSystem.kappaSlice_deletedSubspace_index",
+"file": "Kappa/Index.lean",
+"line": 146
+},
+{
+"name": "RootPolytopeProjections.EuclideanRootSystem.kappa_isGreatest_index",
+"file": "Kappa/Index.lean",
+"line": 155
+}
+],
+"zip": "zips/opac-019-3c71e4a.zip",
+"zipBytes": 73918,
+"fileCount": 5,
+"lineCount": 1231,
+"flagged": []
+},
+{
 "id": "OPAC-021",
 "root": "research/opac-021",
 "headline": "OPAC021.lean",

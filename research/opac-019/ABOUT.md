@@ -6,26 +6,37 @@ OPAC · Geometry & algebra
 
 | | |
 | --- | --- |
-| Mathematical status | Open (reviewed 1 January 2027) |
+| Mathematical status | Proof proposed (reviewed 2 January 2027) |
 | Year posed (earliest) | 2019 |
-| Lean 4 in this project | Planned |
+| Year solved/disproved | 2027-01-02 (preprint) |
+| Lean 4 in this project | Published Lean formalisation |
 | Introduction | [Problem page](https://simonrj.github.io/problems/opac-019.html) · [Film](https://simonrj.github.io/problems/videos/opac-019-problem.mp4) |
 | Original question | [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/) |
 | Field guide | October 2026, page 25 (assessment: Open) |
+| Explained paper | [Read it with explanations](https://simonrj.github.io/read/opac-019.html) |
 
 ## Status
 
-The projection factors are bounded and many exact values are known. Explaining the sharp factors through standard root system invariants remains open.
+A preprint of 2 January 2027 by Simon Watts, who runs this site, gives a formula. Take one node out of the Dynkin diagram and compare the index of connection, the determinant of the Cartan matrix, before and after. The node with the largest quotient gives κ(Φ). A second formula gives κ(Φ,U) from the distance between U and the nearest long root outside it. Lean 4 has checked both theorems for irreducible root systems. The upper estimate is due to Alex Chengyu Li. The preprint has not been peer reviewed. The problem asks for an interpretation, so whether this formula settles it is for others to judge.
 
-Sources: [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/) · [doi:10.5802/alco.79](https://doi.org/10.5802/alco.79)
+Sources: [realopacblog.wordpress.com](https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/) · [doi:10.5802/alco.79](https://doi.org/10.5802/alco.79) · [arXiv 2109.00944](https://arxiv.org/abs/2109.00944) · [doi:10.5281/zenodo.22837660](https://doi.org/10.5281/zenodo.22837660)
 
 ## Work in this folder
 
-Nothing yet. New work on this problem goes here.
+Simon Watts’s paper and Lean 4 proof of a formula for the constant κ, with a program that checks the values. The Lean project uses Alex Chengyu Li’s files in the folder opac-018.
+
+- **Start here:** [GUIDE.md](GUIDE.md)
+- **Contents:** Paper, Lean 4.32.0-rc1 project, check program
+- **Checked:** Clean `lake build` (3,228 jobs), axiom check and kernel replay on 2 January 2027, with no `sorry`, `admit` or `native_decide`.
+
+Files: [GUIDE.md](GUIDE.md) · [Kappa/](Kappa/) · [axioms.txt](axioms.txt) · [check.py](check.py) · [CheckAll.lean](CheckAll.lean) · [Kappa.lean](Kappa.lean) · [lakefile.toml](lakefile.toml) · [LICENSE](LICENSE) · [paper.pdf](paper.pdf) · [paper.tex](paper.tex)
 
 ## Behind the web pages
 
 The website's own files stay where its addresses need them. These belong to this problem:
 
 - Long film: [assets/long/opac-019-problem.js](../../assets/long/opac-019-problem.js)
+- Long film: [assets/long/opac-019-solution.js](../../assets/long/opac-019-solution.js)
 - Film on the front page: [assets/films/opac-019.js](../../assets/films/opac-019.js)
+- Notes for the explained paper: [research/tools/notes/opac-019.txt](../../research/tools/notes/opac-019.txt)
+- Text of the explained paper: [research/tools/originals/opac-019.txt](../../research/tools/originals/opac-019.txt)

@@ -3,12 +3,12 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OPAC-019 · What is the constant κ(Φ)? · Geometry &amp; algebra</title>
-<meta name="description" content="Open · Geometry &amp; algebra. The projection factors are bounded and many exact values are known. Explaining the sharp factors through standard root system invariants remains open.">
+<meta name="description" content="Proposed · Geometry &amp; algebra. A preprint of 2 January 2027 by Simon Watts, who runs this site, gives a formula. Take one node out of the Dynkin diagram and compare the index of connection, the determinant of the Cartan matrix, before and…">
 <link rel="canonical" href="https://simonrj.github.io/problems/opac-019.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Combinatorics Library">
 <meta property="og:title" content="OPAC-019 · What is the constant κ(Φ)? · Geometry &amp; algebra"><meta property="og:url" content="https://simonrj.github.io/problems/opac-019.html">
-<meta property="og:description" content="Open · Geometry &amp; algebra. The projection factors are bounded and many exact values are known. Explaining the sharp factors through standard root system invariants remains open.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-019 · What is the constant κ(Φ)? · Geometry & algebra", "url": "https://simonrj.github.io/problems/opac-019.html", "description": "Open · Geometry & algebra. The projection factors are bounded and many exact values are known. Explaining the sharp factors through standard root system invariants remains open.", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
+<meta property="og:description" content="Proposed · Geometry &amp; algebra. A preprint of 2 January 2027 by Simon Watts, who runs this site, gives a formula. Take one node out of the Dynkin diagram and compare the index of connection, the determinant of the Cartan matrix, before and…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OPAC-019 · What is the constant κ(Φ)? · Geometry & algebra", "url": "https://simonrj.github.io/problems/opac-019.html", "description": "Proposed · Geometry & algebra. A preprint of 2 January 2027 by Simon Watts, who runs this site, gives a formula. Take one node out of the Dynkin diagram and compare the index of connection, the determinant of the Cartan matrix, before and…", "isPartOf": {"@type": "WebSite", "name": "Combinatorics Library", "url": "https://simonrj.github.io/"}}</script>
 <link rel="alternate" type="application/rss+xml" title="Research updates" href="/feed.xml">
 <meta property="og:image" content="https://simonrj.github.io/assets/share/opac-019.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OPAC-019 · What is the constant κ(Φ)? · Geometry &amp; algebra"><meta name="twitter:card" content="summary_large_image">
@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/list.css?v=547fd014e95a">
 <script src="/assets/discovery.js?v=087d0eb454a5" defer></script>
 <script src="/assets/library-nav.js?v=774185ca50a8" defer></script>
-<script src="/assets/lean/catalog.js?v=ff976adadbbf" defer></script>
-<script src="/assets/problems.js?v=bca53145f5ea" defer></script>
+<script src="/assets/lean/catalog.js?v=5ae182603ae9" defer></script>
+<script src="/assets/problems.js?v=990269a3903c" defer></script>
 <script src="/assets/welcome.js?v=e37e7782b404" defer></script>
 <script src="/assets/workspace.js?v=e53b7c2c30f6" defer></script>
 </head>
@@ -41,21 +41,32 @@
 </nav>
 <main id="main" tabindex="-1"><article class="static-record">
 <a href="/problems/">All problems</a>
-<h1>OPAC-019 · What is the constant κ(Φ)?</h1>
-<p>Open · Lean 4 — No project listed · Partial results</p>
+<h1>OPAC-019 · What is the constant κ(Φ)?</h1><div class="paper-actions"><a href="/publications/opac-019.html">Publication</a><a href="https://simonrj.github.io/research/opac-019/paper.pdf">PDF</a></div>
+<p>Proposed · Lean 4 — <a href="/lean/#opac-019">Complete</a> · Preprint</p>
 <p>Posed by · Sam Hopkins (2019)</p>
-<p>The projection factors are bounded and many exact values are known. Explaining the sharp factors through standard root system invariants remains open.</p>
-<p>Catalogue review · 2027-01-01</p>
+<p>Proof proposed by Simon Watts (2027)</p>
+<p>A preprint of 2 January 2027 by Simon Watts, who runs this site, gives a formula. Take one node out of the Dynkin diagram and compare the index of connection, the determinant of the Cartan matrix, before and after. The node with the largest quotient gives κ(Φ). A second formula gives κ(Φ,U) from the distance between U and the nearest long root outside it. Lean 4 has checked both theorems for irreducible root systems. The upper estimate is due to Alex Chengyu Li. The preprint has not been peer reviewed. The problem asks for an interpretation, so whether this formula settles it is for others to judge.</p>
+<p>Catalogue review · 2027-01-02</p>
 <h2 id="question">Question</h2>
 <p>$\Phi$ is a crystallographic root system in a Euclidean space $V$. A subspace $\{0\}\ne U\subseteq V$ is a $\Phi$-subspace if $\Phi\cap U$ spans $U$ (then $\Phi\cap U$ is a root system in $U$); $\pi_U$ denotes orthogonal projection onto $U$.</p>
 <p>$\operatorname{ConvHull}(\Phi)$ is the root polytope. For a $\Phi$-subspace $U$, $\kappa(\Phi,U)$ is the least $\kappa\ge1$ with $\pi_U(\operatorname{ConvHull}(\Phi))\subseteq\kappa\cdot\operatorname{ConvHull}(\Phi\cap U)$, and $\kappa(\Phi)=\max_U\kappa(\Phi,U)$.</p>
 <p>$\kappa(\Phi)&lt;2$ always, $\kappa(\Phi)$ can be arbitrarily close to $2$, and $2-\kappa(\Phi)$ is of order $\operatorname{rank}(\Phi)^{-1}$; among irreducible root systems $E_8$ minimises $(2-\kappa(\Phi))\cdot\operatorname{rank}(\Phi)$, with value $8/30$.</p>
 <p>Problem. Give a root-system-theoretic interpretation of $\kappa(\Phi,U)$ or of $\kappa(\Phi)$, for example in terms of standard invariants such as the rank, the Coxeter number, the degrees or the index of connection of $\Phi$.</p>
+<h2>Proposed answer</h2>
+<p>$\Phi$ is irreducible. A root is long if no root is longer. $\alpha_1,\dots,\alpha_n$ are simple roots, and $\Phi_s$ is the root system of the Dynkin diagram without the node $s$.</p>
+<p>$f(\Phi)$ is the index of connection, the determinant of the Cartan matrix. The empty diagram has $f=1$.</p>
+<p>Proposed theorem. Let $\alpha$ be a long root. Then $$\kappa(\Phi)=\max\Bigl(1,\ 2-\min_s\ \frac{|\alpha|^2}{|\alpha_s|^2}\cdot\frac{f(\Phi)}{f(\Phi_s)}\Bigr).$$ For a single $\Phi$-subspace $U$, $\kappa(\Phi,U)$ is the largest of $1$ and the numbers $2-2\operatorname{dist}(\beta,U)^2/|\beta|^2$, where $\beta$ runs over the long roots outside $U$.</p>
+<p>Unrefereed preprint by the author of this site. Lean 4 has checked both theorems for irreducible root systems. The upper estimate is from Li’s preprint. The problem asks for an interpretation and does not say what counts as one.</p>
 <h2>References and resources</h2>
 <p><a href="https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/">S. Hopkins, Root polytope projections, Open Problems in Algebraic Combinatorics (blog), 13 October 2019. https://realopacblog.wordpress.com/2019/10/13/root-polytope-projections/</a></p>
-<p><a href="https://doi.org/10.5802/alco.79">What is the constant κ(Φ)?</a> · Hopkins and Postnikov give bounds and values by root system type.</p>
+<p><a href="https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019">S. Watts, A formula for the projection constant of a root polytope, preprint with Lean 4 source, GitHub (2 January 2027). https://github.com/SimonRJ/simonrj.github.io/tree/main/research/opac-019</a></p>
+<p><a href="https://github.com/SimonRJ/simonrj.github.io/blob/main/research/opac-019/paper.pdf">A formula for the projection constant of a root polytope</a> · Simon Watts · paper with the Lean source · not peer reviewed</p>
+<p><a href="https://doi.org/10.5802/alco.79">The bound and the values by type (Hopkins and Postnikov)</a></p>
+<p><a href="https://arxiv.org/abs/2109.00944">Reduction to single nodes (Cellini and Marietti, Section 7)</a></p>
+<p><a href="https://doi.org/10.5281/zenodo.22837660">The upper estimate (Li, preprint)</a></p>
 <h2 id="video">Films</h2>
-<p><a href="/problems/videos/opac-019-problem.mp4">Problem video</a></p><div class="paper-more"><strong>Related problems</strong><a href="/problems/opac-008.html">OPAC-008 · Filtering the cohomology of the Grassmannian</a><a href="/problems/opac-018.html">OPAC-018 · Squashed root polytopes never double</a><a href="/problems/opac-031.html">OPAC-031 · Coinvariants in commuting and anticommuting variables</a></div><a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
+<p><a href="/problems/videos/opac-019-problem.mp4">Problem video</a></p>
+<p>Solution video · it is drawn live on this page</p><div class="paper-more"><strong>Related problems</strong><a href="/problems/opac-008.html">OPAC-008 · Filtering the cohomology of the Grassmannian</a><a href="/problems/opac-018.html">OPAC-018 · Squashed root polytopes never double</a><a href="/problems/opac-031.html">OPAC-031 · Coinvariants in commuting and anticommuting variables</a></div><a href="/read/">Explained Papers</a> · <a href="/updates/">Updates</a> · <a href="/simon-watts/">Simon Watts</a>
 </article></main>
 </div>
 </body></html>
